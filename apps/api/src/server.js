@@ -169,6 +169,12 @@ for (const satelliteOrigin of [
   // like the other satellites.
   'https://topspeedappliancerepair.com',
   'https://www.topspeedappliancerepair.com',
+  // Turbo AI Powered Search standalone site (2026-11-28): its own
+  // Vercel project serves the search page from this origin while its
+  // JavaScript calls this API — without the origin here the browser
+  // blocked every search/ask call ("Search hit a problem") even
+  // though the API itself was healthy.
+  'https://turbo-ai-powered-search.vercel.app',
 ]) {
   if (!corsOrigin.includes(satelliteOrigin)) corsOrigin.push(satelliteOrigin);
 }
