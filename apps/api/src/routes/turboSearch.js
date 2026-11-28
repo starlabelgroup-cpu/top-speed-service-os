@@ -60,7 +60,10 @@ router.post('/turbo-search/ask', async (req, res) => {
   if (!question) return res.status(400).json({ ok: false, error: 'question is required' });
   try {
     const out = await turboAsk(question, {
-      provider: req.body?.provider || 'openai',
+      // No provider chosen → the engine priority decides (Muse AI
+      // main, OpenAI second, other AI last — Ramone directive
+      // 2026-11-28). An explicit choice is honored exactly.
+      provider: req.body?.provider || undefined,
       model: req.body?.model || undefined,
     });
     res.json({ ok: true, ...out });

@@ -28,8 +28,8 @@ export const TURBO_PROVIDERS = [
     id: 'openai',
     name: 'OpenAI',
     keyNames: ['OPENAI_API_KEY_V2', 'OPENAI_API_KEY'],
-    capabilities: ['embeddings', 'chat'],
-    note: 'Corpus embeddings + default answer provider.',
+    capabilities: ['embeddings', 'chat', 'web-search'],
+    note: 'SECOND answer engine (Ramone directive 2026-11-28: Muse AI main, OpenAI second, other AI last) + corpus embeddings + web search.',
   },
   {
     id: 'google',
@@ -43,7 +43,7 @@ export const TURBO_PROVIDERS = [
     name: 'Anthropic Claude',
     keyNames: ['ANTHROPIC_API_KEY'],
     capabilities: ['chat'],
-    note: 'Answer provider.',
+    note: 'MAIN answer engine — Muse AI runs Turbo Search first (Ramone directive 2026-11-28). Answers the moment ANTHROPIC_API_KEY lands in the server environment; until then the second engine answers and says so.',
   },
   {
     id: 'perplexity',
@@ -58,10 +58,36 @@ export function providerStatus() {
   return TURBO_PROVIDERS.map((p) => ({
     id: p.id,
     name: p.name,
+    role: providerRole(p.id),
     status: keyFrom(...p.keyNames) ? 'CONNECTED' : 'NOT_CONNECTED',
     capabilities: p.capabilities,
     note: p.note,
   }));
+}
+
+/**
+ * Answer-engine priority (Ramone directive 2026-11-28: "Should run
+ * muse ai main — then open ai second — then Claude and other ai
+ * last"). Muse AI (Anthropic Claude) is the main engine, OpenAI is
+ * second, and the remaining AI platforms follow. When no provider is
+ * explicitly chosen, Ask walks this list and the first CONNECTED
+ * engine answers — and the response names the engine and its role, so
+ * a stand-in answer is never passed off as the main engine's work.
+ * Embeddings are NOT part of this priority: the corpus vectors live in
+ * OpenAI's embedding space, so retrieval always embeds with OpenAI.
+ */
+export const ANSWER_PRIORITY = ['anthropic', 'openai', 'google', 'perplexity'];
+const PROVIDER_ROLES = { anthropic: 'main', openai: 'second', google: 'additional', perplexity: 'additional' };
+export function providerRole(id) {
+  return PROVIDER_ROLES[id] || 'additional';
+}
+export function resolveAnswerProvider(requested) {
+  if (requested) return { provider: requested, explicit: true, role: providerRole(requested) };
+  for (const id of ANSWER_PRIORITY) {
+    const p = TURBO_PROVIDERS.find((x) => x.id === id);
+    if (p && keyFrom(...p.keyNames)) return { provider: id, explicit: false, role: providerRole(id) };
+  }
+  return { provider: ANSWER_PRIORITY[0], explicit: false, role: providerRole(ANSWER_PRIORITY[0]) };
 }
 
 /**
@@ -93,13 +119,18 @@ export const TURBO_MODEL_CATALOG = {
 };
 
 export function modelCatalog() {
-  return TURBO_PROVIDERS.map((p) => ({
-    provider: p.id,
-    name: p.name,
-    status: keyFrom(...p.keyNames) ? 'CONNECTED' : 'NOT_CONNECTED',
-    defaultModel: TURBO_MODEL_CATALOG[p.id]?.defaultModel || null,
-    models: TURBO_MODEL_CATALOG[p.id]?.models || [],
-  }));
+  // Emitted in answer-priority order (main engine first) so every
+  // surface's model picker lists Muse AI at the top.
+  return ANSWER_PRIORITY.map((id) => TURBO_PROVIDERS.find((p) => p.id === id))
+    .filter(Boolean)
+    .map((p) => ({
+      provider: p.id,
+      name: p.name,
+      role: providerRole(p.id),
+      status: keyFrom(...p.keyNames) ? 'CONNECTED' : 'NOT_CONNECTED',
+      defaultModel: TURBO_MODEL_CATALOG[p.id]?.defaultModel || null,
+      models: TURBO_MODEL_CATALOG[p.id]?.models || [],
+    }));
 }
 
 function resolveModel(provider, requested) {
@@ -177,7 +208,7 @@ async function postJson(url, headers, payload, timeoutMs = 30000) {
 
 /** Embed one query text in the corpus embedding space (OpenAI). Returns null when unavailable. */
 export async function embedQuery(text) {
-  const provider = TURBO_PROVIDERS[0];
+  const provider = TURBO_PROVIDERS.find((p) => p.id === 'openai');
   const key = keyFrom(...provider.keyNames);
   if (!key) return null;
   const base = process.env.OPENAI_API_BASE || 'https://api.openai.com';
@@ -256,4 +287,47 @@ export async function chatAnswer(providerId, { system, user, maxTokens = 600, mo
   const err = new Error(`Unknown provider: ${provider.id}`);
   err.code = 'PROVIDER_UNKNOWN';
   throw err;
+}
+
+/**
+ * Web search — "search anything and anywhere" (Ramone directive
+ * 2026-11-28). Runs on OpenAI's web search (the second engine's
+ * platform) and returns a grounded answer plus the real pages it came
+ * from, so anything beyond the Top Speed corpus still gets an
+ * accurate, cited answer instead of a dead end. Returns null when
+ * OpenAI is not connected or the web search yields nothing usable.
+ */
+export async function webAnswer(question) {
+  const provider = TURBO_PROVIDERS.find((p) => p.id === 'openai');
+  const key = provider ? keyFrom(...provider.keyNames) : null;
+  if (!key) return null;
+  const base = process.env.OPENAI_API_BASE || 'https://api.openai.com';
+  const data = await postJson(
+    `${base}/v1/responses`,
+    { authorization: `Bearer ${key}` },
+    {
+      model: 'gpt-4o-mini',
+      tools: [{ type: 'web_search_preview' }],
+      input: `Answer this question using web search. Be accurate, concise and factual, and prefer recent, authoritative sources.\n\nQuestion: ${String(question).slice(0, 500)}`,
+    },
+    45000,
+  );
+  let text = '';
+  const citations = [];
+  const seen = new Set();
+  for (const item of data?.output || []) {
+    if (item.type !== 'message') continue;
+    for (const part of item.content || []) {
+      if (part.type !== 'output_text') continue;
+      text += part.text || '';
+      for (const ann of part.annotations || []) {
+        if (ann.type === 'url_citation' && ann.url && !seen.has(ann.url)) {
+          seen.add(ann.url);
+          citations.push({ title: ann.title || ann.url, url: ann.url, type: 'web' });
+        }
+      }
+    }
+  }
+  if (!text.trim()) return null;
+  return { answer: text.trim(), citations };
 }

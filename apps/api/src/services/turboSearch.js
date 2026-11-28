@@ -16,7 +16,7 @@
  */
 import { TURBO_SEARCH_DOCS, turboDocText } from '../data/turboSearchDocs.js';
 import { TURBO_SEARCH_VECTORS, TURBO_EMBEDDING_MODEL } from '../data/turboSearchVectors.js';
-import { embedQuery, chatAnswer, providerStatus, modelCatalog, TURBO_AGENTS } from './turboSearchProviders.js';
+import { embedQuery, chatAnswer, providerStatus, modelCatalog, TURBO_AGENTS, resolveAnswerProvider, webAnswer } from './turboSearchProviders.js';
 
 const PHONE = '(844) 460-7038';
 
@@ -258,10 +258,33 @@ const ASK_SYSTEM = [
 ].join('\n');
 
 export async function turboAsk(question, opts = {}) {
-  const provider = opts.provider || 'openai';
+  // Engine choice (Ramone directive 2026-11-28): Muse AI is the main
+  // engine, OpenAI second, other AI last. An explicitly chosen provider
+  // is honored exactly (including its honest not-connected error); with
+  // no choice, the first connected engine in priority order answers
+  // and the response says which engine and role actually answered.
+  const pick = resolveAnswerProvider(opts.provider);
+  const provider = pick.provider;
   const found = await turboSearch(question, { limit: 5, staff: !!opts.staff });
   const sources = found.results;
   if (!sources.length) {
+    // Anything/anywhere: a question Top Speed's own information does
+    // not cover goes to live web search instead of a dead end, and the
+    // answer is labeled as coming from the web.
+    const web = await webAnswer(question).catch(() => null);
+    if (web) {
+      return {
+        answer: web.answer,
+        citations: web.citations,
+        provider: 'openai',
+        providerRole: 'web-search',
+        model: 'gpt-4o-mini · web search',
+        source: 'web',
+        note: 'Nothing in Top Speed\'s published information covers this, so Turbo answered from the open web.',
+        mode: found.mode,
+        recommendations: found.recommendations || [],
+      };
+    }
     return {
       answer: `I don't have that detail in Top Speed's published information. Call ${PHONE} or book online at https://topspeedserviceos.com/book and a Service Setter will confirm it for you.`,
       citations: [],
@@ -280,14 +303,19 @@ export async function turboAsk(question, opts = {}) {
     maxTokens: 500,
     model: opts.model,
   });
-  return {
+  const out = {
     answer: String(answer || '').trim(),
     citations: sources.map((s) => ({ title: s.title, url: s.url, type: s.type })),
     provider,
+    providerRole: pick.role,
     model: opts.model || null,
     mode: found.mode,
     recommendations: found.recommendations || [],
   };
+  if (!pick.explicit && pick.role !== 'main') {
+    out.note = 'Muse AI is Turbo Search\'s main engine and is not connected yet, so the second engine (OpenAI) answered this one.';
+  }
+  return out;
 }
 
 export function turboStatus() {

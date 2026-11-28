@@ -19,13 +19,16 @@
  * search.
  */
 import { turboSearch } from './turboSearch.js';
-import { providerStatus } from './turboSearchProviders.js';
+import { providerStatus, webAnswer } from './turboSearchProviders.js';
 import { salesProductsRepo } from '../db/salesOsRepo.js';
 
 const SHOP_BASE = 'https://topspeedappliances.com';
 
 export function turboSourceStatus() {
-  const perplexity = providerStatus().find((p) => p.id === 'perplexity');
+  const providers = providerStatus();
+  const perplexity = providers.find((p) => p.id === 'perplexity');
+  const openai = providers.find((p) => p.id === 'openai');
+  const webLive = (openai && openai.status === 'CONNECTED') || (perplexity && perplexity.status === 'CONNECTED');
   return [
     { id: 'platform', name: 'Top Speed platform — services, symptoms, cities, FAQs, pages', status: 'LIVE' },
     { id: 'parts', name: 'Genuine OEM parts catalog (staff only)', status: 'LIVE' },
@@ -44,9 +47,11 @@ export function turboSourceStatus() {
     },
     {
       id: 'web',
-      name: 'The open web',
-      status: perplexity && perplexity.status === 'CONNECTED' ? 'LIVE' : 'NOT_CONNECTED',
-      note: 'Runs on Perplexity Sonar — activates when the Perplexity API key is in the server environment.',
+      name: 'The open web — anything, anywhere',
+      status: webLive ? 'LIVE' : 'NOT_CONNECTED',
+      note: openai && openai.status === 'CONNECTED'
+        ? 'Live via OpenAI web search: questions and searches beyond the Top Speed corpus get accurate, cited answers from the open web. Perplexity Sonar joins as a second web engine when its key lands.'
+        : 'Activates when a web-capable AI key (OpenAI or Perplexity) is in the server environment.',
     },
   ];
 }
@@ -126,6 +131,34 @@ export async function turboSuperSearch(query, opts = {}) {
   shopResults.forEach((r, i) => {
     merged.splice(Math.min(2 + i * 2, merged.length), 0, r);
   });
+
+  // Anything/anywhere: when Top Speed's own sources come back thin,
+  // the open web fills the gap with real pages (citations from Turbo's
+  // web search), labeled as web results — never blended in silently.
+  if (merged.length < 5) {
+    try {
+      const web = await webAnswer(query);
+      if (web && web.citations.length) {
+        const cards = web.citations.slice(0, 3).map((c, i) => ({
+          id: `web:${i}:${c.url}`,
+          type: 'web',
+          source: 'web',
+          title: c.title,
+          snippet: 'From the open web — Turbo searched beyond Top Speed for this one. Open the page to read more.',
+          url: c.url,
+          score: 0,
+        }));
+        merged.push(...cards);
+        sources.push({ id: 'web', status: 'LIVE', returned: cards.length });
+      } else {
+        sources.push({ id: 'web', status: 'LIVE', returned: 0 });
+      }
+    } catch (err) {
+      sources.push({ id: 'web', status: 'ERROR', returned: 0, error: 'web source unavailable for this query' });
+    }
+  } else {
+    sources.push({ id: 'web', status: 'LIVE', returned: 0 });
+  }
   return {
     query,
     mode: platform.mode,
