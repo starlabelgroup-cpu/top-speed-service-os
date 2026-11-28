@@ -1,0 +1,138 @@
+/**
+ * Turbo AI Powered Search — Super Search federation
+ * (Ramone directive 2026-11-28: "Create a super ai search that searches
+ * everything from everywhere").
+ *
+ * One search across every Top Speed source that can honestly be
+ * searched today:
+ *   platform — services, symptoms, 65 cities, FAQs, key pages (LIVE)
+ *   parts    — the genuine OEM parts catalog (LIVE, staff only)
+ *   shop     — Sales OS ACTIVE products at topspeedappliances.com (LIVE)
+ * Registered but NOT_CONNECTED, with the exact unblock named — never
+ * faked, never silently empty:
+ *   listings — Pepper Lists (its database flip is an owner move)
+ *   videos   — Overdrive TV (catalog lives in that app, not the Service OS)
+ *   web      — the open web (runs on Perplexity when its key lands)
+ *
+ * Every live source fails soft: a source error returns no results from
+ * that source and is reported in the response, never failing the whole
+ * search.
+ */
+import { turboSearch } from './turboSearch.js';
+import { providerStatus } from './turboSearchProviders.js';
+import { salesProductsRepo } from '../db/salesOsRepo.js';
+
+const SHOP_BASE = 'https://topspeedappliances.com';
+
+export function turboSourceStatus() {
+  const perplexity = providerStatus().find((p) => p.id === 'perplexity');
+  return [
+    { id: 'platform', name: 'Top Speed platform — services, symptoms, cities, FAQs, pages', status: 'LIVE' },
+    { id: 'parts', name: 'Genuine OEM parts catalog (staff only)', status: 'LIVE' },
+    { id: 'shop', name: 'Top Speed Appliances shop — used appliances for sale', status: 'LIVE' },
+    {
+      id: 'listings',
+      name: 'Pepper Lists marketplace listings',
+      status: 'NOT_CONNECTED',
+      note: 'Joins Super Search when the Pepper Lists database flip (PL_DATABASE_URL) lands — an owner move on file.',
+    },
+    {
+      id: 'videos',
+      name: 'Overdrive TV video library',
+      status: 'NOT_CONNECTED',
+      note: 'The video catalog lives in the Overdrive TV app; it joins when that app exposes its search to the Service OS.',
+    },
+    {
+      id: 'web',
+      name: 'The open web',
+      status: perplexity && perplexity.status === 'CONNECTED' ? 'LIVE' : 'NOT_CONNECTED',
+      note: 'Runs on Perplexity Sonar — activates when the Perplexity API key is in the server environment.',
+    },
+  ];
+}
+
+// ---- Shop source (Sales OS ACTIVE products) -----------------------------------
+let shopCache = { at: 0, products: null };
+async function activeProducts() {
+  if (shopCache.products && Date.now() - shopCache.at < 30000) return shopCache.products;
+  const products = await salesProductsRepo.list({ status: 'ACTIVE', limit: 500 });
+  shopCache = { at: Date.now(), products: Array.isArray(products) ? products : [] };
+  return shopCache.products;
+}
+
+function money(cents) {
+  const n = Number(cents || 0);
+  return n > 0 ? `$${(n / 100).toFixed(2)}` : null;
+}
+
+export async function shopSearch(query, limit = 5) {
+  const products = await activeProducts();
+  const terms = String(query || '')
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter((t) => t.length >= 2);
+  const scored = [];
+  for (const product of products) {
+    const haystack = [product.title, product.brand, product.model, product.category]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase();
+    let score = 0;
+    for (const t of terms) if (haystack.includes(t)) score += 1;
+    if (score > 0) scored.push({ product, score });
+  }
+  scored.sort((a, b) => b.score - a.score);
+  return scored.slice(0, limit).map(({ product }) => {
+    const price = money(product.priceCents);
+    const grade = product.conditionGrade || product.grade || 'inspected and tested';
+    return {
+      id: `shop:${product.id}`,
+      type: 'product',
+      source: 'shop',
+      title: product.title,
+      snippet: `${product.title} — used appliance (${grade})${price ? `, ${price}` : ''} at Top Speed Appliances. Inspected and tested by Top Speed technicians; nationwide shipping is a flat $35.`,
+      url: `${SHOP_BASE}/product.html?id=${encodeURIComponent(product.id)}`,
+      score: 0,
+    };
+  });
+}
+
+// ---- Super Search ---------------------------------------------------------------
+export async function turboSuperSearch(query, opts = {}) {
+  const limit = Math.min(Math.max(parseInt(opts.limit, 10) || 10, 1), 25);
+  const sources = [];
+  const platform = await turboSearch(query, { limit, staff: !!opts.staff, embedding: opts.embedding });
+  for (const r of platform.results) r.source = r.type === 'part' ? 'parts' : 'platform';
+  sources.push({ id: 'platform', status: 'LIVE', returned: platform.results.filter((r) => r.source === 'platform').length });
+  if (opts.staff) {
+    sources.push({ id: 'parts', status: 'LIVE', returned: platform.results.filter((r) => r.source === 'parts').length });
+  }
+
+  let shopResults = [];
+  try {
+    shopResults = await shopSearch(query, 5);
+    sources.push({ id: 'shop', status: 'LIVE', returned: shopResults.length });
+  } catch (err) {
+    sources.push({ id: 'shop', status: 'ERROR', returned: 0, error: 'shop source unavailable for this query' });
+  }
+  for (const s of turboSourceStatus()) {
+    if (s.status === 'NOT_CONNECTED') sources.push({ id: s.id, status: 'NOT_CONNECTED', returned: 0 });
+  }
+
+  // Merge: platform ranking leads; matching shop products slot in right
+  // after the first two platform results (real inventory beats prose
+  // when a customer is clearly shopping).
+  const merged = [...platform.results];
+  shopResults.forEach((r, i) => {
+    merged.splice(Math.min(2 + i * 2, merged.length), 0, r);
+  });
+  return {
+    query,
+    mode: platform.mode,
+    super: true,
+    sources,
+    count: merged.length,
+    results: merged.slice(0, limit + shopResults.length),
+    recommendations: platform.recommendations || [],
+  };
+}

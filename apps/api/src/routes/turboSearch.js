@@ -16,6 +16,7 @@
  */
 import { Router } from 'express';
 import { turboSearch, turboAsk, turboStatus } from '../services/turboSearch.js';
+import { turboSuperSearch, turboSourceStatus } from '../services/turboSearchSources.js';
 import { authenticate, requireRole } from '../middleware/auth.js';
 import { ROLES } from '../config/security.js';
 
@@ -32,7 +33,7 @@ const STAFF_ROLES = [
 ];
 
 router.get('/turbo-search/status', (req, res) => {
-  res.json({ ok: true, ...turboStatus() });
+  res.json({ ok: true, ...turboStatus(), sources: turboSourceStatus() });
 });
 
 router.get('/turbo-search/search', async (req, res) => {
@@ -43,6 +44,10 @@ router.get('/turbo-search/search', async (req, res) => {
     .map((t) => t.trim())
     .filter(Boolean);
   try {
+    if (String(req.query.sources || '') === 'super') {
+      const out = await turboSuperSearch(q, { limit: req.query.limit });
+      return res.json({ ok: true, ...out });
+    }
     const out = await turboSearch(q, { limit: req.query.limit, types: types.length ? types : undefined });
     res.json({ ok: true, ...out });
   } catch (err) {
@@ -54,11 +59,17 @@ router.post('/turbo-search/ask', async (req, res) => {
   const question = String(req.body?.question || '').trim();
   if (!question) return res.status(400).json({ ok: false, error: 'question is required' });
   try {
-    const out = await turboAsk(question, { provider: req.body?.provider || 'openai' });
+    const out = await turboAsk(question, {
+      provider: req.body?.provider || 'openai',
+      model: req.body?.model || undefined,
+    });
     res.json({ ok: true, ...out });
   } catch (err) {
     if (err.code === 'PROVIDER_NOT_CONNECTED') {
       return res.status(503).json({ ok: false, error: err.message, provider: err.provider });
+    }
+    if (err.code === 'MODEL_UNKNOWN') {
+      return res.status(400).json({ ok: false, error: err.message, provider: err.provider, models: err.models });
     }
     res.status(500).json({ ok: false, error: 'ask failed' });
   }

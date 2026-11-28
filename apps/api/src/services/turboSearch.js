@@ -16,7 +16,7 @@
  */
 import { TURBO_SEARCH_DOCS, turboDocText } from '../data/turboSearchDocs.js';
 import { TURBO_SEARCH_VECTORS, TURBO_EMBEDDING_MODEL } from '../data/turboSearchVectors.js';
-import { embedQuery, chatAnswer, providerStatus } from './turboSearchProviders.js';
+import { embedQuery, chatAnswer, providerStatus, modelCatalog, TURBO_AGENTS } from './turboSearchProviders.js';
 
 const PHONE = '(844) 460-7038';
 
@@ -162,13 +162,92 @@ export async function turboSearch(query, opts = {}) {
       url: entry.doc.url,
       score: Math.round(entry.score * 10000) / 10000,
     }));
-  return {
+  const out = {
     query,
     mode: vecRank ? 'hybrid' : 'keyword',
     embeddingError,
     count: results.length,
     results,
   };
+  out.recommendations = speedyRecommendations(query, results);
+  return out;
+}
+
+/**
+ * Speedy AI recommendations for Turbo Search (Ramone directive
+ * 2026-11-28: "Add speedy ai recommendations to turbo search").
+ * Same card shape Speedy's own panel renders ({t, d, a, c}) and the
+ * same rules Speedy follows: book the fix first ($99 diagnostic
+ * credited), offer photo diagnosis for symptom questions, and add ONE
+ * ecosystem pairing only when the customer's situation genuinely
+ * touches it (owner rule in services/speedy.js, 2026-11-15). Every
+ * fact stated is a locked platform fact.
+ */
+export function speedyRecommendations(query, results) {
+  const recs = [];
+  const q = String(query || '').toLowerCase();
+  const topService = (results || []).find((r) => r.type === 'service');
+  const topSymptom = (results || []).find((r) => r.type === 'symptom');
+  if (topService) {
+    recs.push({
+      t: `Book ${topService.title}`,
+      d: 'The $99 diagnostic is credited toward the repair when you approve it.',
+      a: 'https://topspeedserviceos.com/book',
+      c: 'Book now',
+    });
+  }
+  if (/\b(property manager|property management|landlord|hoa|rental propert)/.test(q)) {
+    recs.push({
+      t: 'Appliance Connect Pro',
+      d: 'For property managers: service requests across all your properties, photo reports, and one monthly invoice.',
+      a: 'https://topspeedserviceos.com/appliance-connect-pro',
+      c: 'Open',
+    });
+  } else if (/\b(restaurant|commercial|business|hotel|facility|office)/.test(q)) {
+    recs.push({
+      t: 'Appliance Pro — the commercial door',
+      d: 'Equipment registry, priority dispatch, and a custom quote — commercial work never uses the residential $99 diagnostic.',
+      a: 'https://topspeedserviceos.com/commercial',
+      c: 'Open',
+    });
+  } else if (/\b(vent|lint)/.test(q)) {
+    recs.push({
+      t: 'Cleanout Vents',
+      d: 'Dryer vent cleaning is handled by our network partner Cleanout Vents.',
+      a: 'tel:+19549317997',
+      c: 'Call 954-931-7997',
+    });
+  } else if (/\b(sell|selling|declutter|marketplace)/.test(q)) {
+    recs.push({
+      t: 'Pepper Lists',
+      d: 'Selling something? Snap a photo and Pepper Lists drafts the listing for you.',
+      a: 'https://pepperlists.com',
+      c: 'Open',
+    });
+  } else if (/\b(technician|provider|looking for work|job)/.test(q)) {
+    recs.push({
+      t: 'Work with Top Speed',
+      d: 'Technicians and providers join the network through Speedy Pro — Field Pro work orders and Appliance Plug in the Tech App.',
+      a: 'https://topspeedserviceos.com/provider-join',
+      c: 'Open',
+    });
+  } else if (/\b(refer|friend|offer|reward|discount|deal)/.test(q)) {
+    recs.push({
+      t: 'Refer & Earn',
+      d: 'Your friend gets $25 off their first repair, and you earn service credit when their job completes.',
+      a: 'https://topspeedserviceos.com/offers-rewards',
+      c: 'Open',
+    });
+  }
+  if (topSymptom && recs.length < 3) {
+    recs.push({
+      t: 'Not sure what’s wrong?',
+      d: 'Send Speedy AI a photo for a preliminary read before you book.',
+      a: 'https://topspeedserviceos.com/speedy',
+      c: 'Ask Speedy',
+    });
+  }
+  return recs.slice(0, 3);
 }
 
 const ASK_SYSTEM = [
@@ -187,7 +266,9 @@ export async function turboAsk(question, opts = {}) {
       answer: `I don't have that detail in Top Speed's published information. Call ${PHONE} or book online at https://topspeedserviceos.com/book and a Service Setter will confirm it for you.`,
       citations: [],
       provider: null,
+      model: null,
       mode: found.mode,
+      recommendations: found.recommendations || [],
     };
   }
   const sourceText = sources
@@ -197,12 +278,15 @@ export async function turboAsk(question, opts = {}) {
     system: ASK_SYSTEM,
     user: `Question: ${question}\n\nSources:\n${sourceText}`,
     maxTokens: 500,
+    model: opts.model,
   });
   return {
     answer: String(answer || '').trim(),
     citations: sources.map((s) => ({ title: s.title, url: s.url, type: s.type })),
     provider,
+    model: opts.model || null,
     mode: found.mode,
+    recommendations: found.recommendations || [],
   };
 }
 
@@ -216,5 +300,7 @@ export function turboStatus() {
     embeddingModel: TURBO_EMBEDDING_MODEL,
     embeddedDocuments: vectorById.size,
     providers: providerStatus(),
+    models: modelCatalog(),
+    agents: TURBO_AGENTS,
   };
 }

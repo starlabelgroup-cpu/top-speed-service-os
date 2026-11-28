@@ -33,6 +33,11 @@
     '.tsw-ask{background:#0A265C;color:#fff}',
     '.tsw-body{overflow-y:auto;padding:0 12px 12px}',
     '.tsw-status{color:#71809A;font-size:13px;min-height:16px;padding:0 2px}',
+    '.tsw-recs{display:none;flex-direction:column;gap:6px;margin-bottom:10px}',
+    '.tsw-rec-h{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#71809A}',
+    '.tsw-rec{background:#FFF7E8;border:1px solid #F0DFAE;border-radius:11px;padding:8px 10px;font-size:13.5px;line-height:1.45}',
+    '.tsw-rec b{color:#0A265C}',
+    '.tsw-rec a{font-weight:800;color:#0B7CFF;text-decoration:none;white-space:nowrap}',
     '.tsw-answer{background:#EAF3FF;border:1px solid #D9E3F2;border-radius:12px;padding:11px 13px;font-size:14.5px;line-height:1.55;white-space:pre-wrap;margin-bottom:10px;display:none}',
     '.tsw-answer a{display:inline-block;margin:8px 6px 0 0;background:#fff;border:1px solid #D9E3F2;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700;color:#0B7CFF;text-decoration:none}',
     '.tsw-card{border:1px solid #D9E3F2;border-radius:12px;padding:10px 12px;margin-bottom:8px}',
@@ -83,9 +88,11 @@
   var body = el('div', 'tsw-body');
   var status = el('div', 'tsw-status');
   var answer = el('div', 'tsw-answer');
+  var recs = el('div', 'tsw-recs');
   var results = el('div');
   body.appendChild(status);
   body.appendChild(answer);
+  body.appendChild(recs);
   body.appendChild(results);
 
   panel.appendChild(head);
@@ -106,15 +113,33 @@
       results.appendChild(card);
     });
   }
+  function renderRecs(list) {
+    recs.textContent = '';
+    if (!list || !list.length) { recs.style.display = 'none'; return; }
+    recs.appendChild(el('div', 'tsw-rec-h', 'Speedy recommends'));
+    list.forEach(function (r) {
+      var card = el('div', 'tsw-rec');
+      card.appendChild(el('b', null, r.t));
+      card.appendChild(document.createTextNode(' — ' + r.d + ' '));
+      if (r.a) {
+        var a = el('a', null, (r.c || 'Open') + ' →');
+        a.href = r.a;
+        card.appendChild(a);
+      }
+      recs.appendChild(card);
+    });
+    recs.style.display = 'flex';
+  }
   function doSearch(q, keepAnswer) {
     if (!q) return;
     if (!keepAnswer) answer.style.display = 'none';
-    status.textContent = 'Searching…';
-    fetch(API + '/turbo-search/search?limit=6&q=' + encodeURIComponent(q))
+    status.textContent = 'Searching everything…';
+    fetch(API + '/turbo-search/search?sources=super&limit=6&q=' + encodeURIComponent(q))
       .then(function (res) { return res.json(); })
       .then(function (data) {
         if (!data.ok) { status.textContent = 'Search hit a problem — please try again.'; return; }
         status.textContent = data.count ? data.count + ' result' + (data.count === 1 ? '' : 's') : 'No matches — try different words, or call (844) 460-7038.';
+        renderRecs(data.recommendations);
         renderResults(data.results);
       })
       .catch(function () { status.textContent = 'Search hit a problem — please try again.'; });
@@ -139,6 +164,7 @@
           answer.appendChild(a);
         });
         answer.style.display = 'block';
+        renderRecs(data.recommendations);
         doSearch(q, true);
       })
       .catch(function () { status.textContent = 'Ask hit a problem — please try again.'; });

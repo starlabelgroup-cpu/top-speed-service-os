@@ -64,6 +64,84 @@ export function providerStatus() {
   }));
 }
 
+/**
+ * Model catalog (Ramone directive 2026-11-28: "Add all models open ai
+ * and muse ai and agents"). OpenAI entries are the canonical chat
+ * models verified on Top Speed's own OpenAI account on 2026-11-28
+ * (103 models on the account; dated snapshots and audio/realtime/
+ * transcribe variants omitted). Claude/Gemini/Perplexity entries are
+ * those platforms' current chat models — usable the moment their API
+ * key lands in the server environment; until then the provider reports
+ * NOT_CONNECTED and choosing one fails honestly.
+ */
+export const TURBO_MODEL_CATALOG = {
+  openai: {
+    defaultModel: 'gpt-4o-mini',
+    models: [
+      'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-5.6-luna',
+      'gpt-5.5', 'gpt-5.5-pro', 'gpt-5.4', 'gpt-5.4-mini', 'gpt-5.4-nano', 'gpt-5.4-pro',
+      'gpt-5.3-codex', 'gpt-5.2', 'gpt-5.2-pro', 'gpt-5.1', 'gpt-5', 'gpt-5-mini', 'gpt-5-nano', 'gpt-5-pro',
+      'gpt-4.1', 'gpt-4.1-mini', 'gpt-4o', 'gpt-4o-mini', 'o3',
+    ],
+  },
+  google: { defaultModel: 'gemini-2.5-flash', models: ['gemini-2.5-pro', 'gemini-2.5-flash'] },
+  anthropic: {
+    defaultModel: 'claude-sonnet-4-5',
+    models: ['claude-opus-4-5', 'claude-sonnet-4-5', 'claude-haiku-4-5'],
+  },
+  perplexity: { defaultModel: 'sonar', models: ['sonar', 'sonar-pro', 'sonar-reasoning'] },
+};
+
+export function modelCatalog() {
+  return TURBO_PROVIDERS.map((p) => ({
+    provider: p.id,
+    name: p.name,
+    status: keyFrom(...p.keyNames) ? 'CONNECTED' : 'NOT_CONNECTED',
+    defaultModel: TURBO_MODEL_CATALOG[p.id]?.defaultModel || null,
+    models: TURBO_MODEL_CATALOG[p.id]?.models || [],
+  }));
+}
+
+function resolveModel(provider, requested) {
+  const catalog = TURBO_MODEL_CATALOG[provider.id];
+  if (!catalog) return requested || null;
+  if (requested) {
+    if (!catalog.models.includes(requested)) {
+      const err = new Error(
+        `Model ${requested} is not in the ${provider.name} catalog for Turbo Search. Available: ${catalog.models.join(', ')}`,
+      );
+      err.code = 'MODEL_UNKNOWN';
+      err.provider = provider.id;
+      err.models = catalog.models;
+      throw err;
+    }
+    return requested;
+  }
+  return catalog.defaultModel;
+}
+
+/** AI agents that can drive Turbo Search (Ramone directive 2026-11-28). */
+export const TURBO_AGENTS = [
+  {
+    id: 'speedy',
+    name: 'Speedy AI',
+    surface: 'Customer and public surfaces',
+    access: 'Turbo Search + Ask over the public corpus',
+  },
+  {
+    id: 'pepper',
+    name: 'Pepper (Ask Pepper)',
+    surface: 'Staff workstations and the Tech App',
+    access: 'Turbo Search + Ask + staff parts search',
+  },
+  {
+    id: 'external-ai-agents',
+    name: 'External AI agents — ChatGPT, Claude, Gemini, Copilot and any MCP client',
+    surface: 'Model Context Protocol',
+    access: 'MCP endpoint /api/v1/turbo-search/mcp with tools turbo_search and turbo_ask',
+  },
+];
+
 function requireKey(provider) {
   const key = keyFrom(...provider.keyNames);
   if (!key) {
@@ -112,14 +190,15 @@ export async function embedQuery(text) {
   return Array.isArray(vec) ? vec : null;
 }
 
-/** Run a chat completion on the chosen provider. Throws PROVIDER_NOT_CONNECTED when its key is absent. */
-export async function chatAnswer(providerId, { system, user, maxTokens = 600 }) {
+/** Run a chat completion on the chosen provider + model. Throws PROVIDER_NOT_CONNECTED when its key is absent, MODEL_UNKNOWN for a model outside the catalog. */
+export async function chatAnswer(providerId, { system, user, maxTokens = 600, model: requestedModel }) {
   const provider = TURBO_PROVIDERS.find((p) => p.id === providerId) || TURBO_PROVIDERS[0];
   const key = requireKey(provider);
+  const model = resolveModel(provider, requestedModel);
   if (provider.id === 'openai') {
     const base = process.env.OPENAI_API_BASE || 'https://api.openai.com';
     const data = await postJson(`${base}/v1/chat/completions`, { authorization: `Bearer ${key}` }, {
-      model: process.env.OPENAI_MODEL || 'gpt-4o-mini',
+      model,
       temperature: 0.3,
       max_tokens: maxTokens,
       messages: [
@@ -131,7 +210,7 @@ export async function chatAnswer(providerId, { system, user, maxTokens = 600 }) 
   }
   if (provider.id === 'perplexity') {
     const data = await postJson('https://api.perplexity.ai/chat/completions', { authorization: `Bearer ${key}` }, {
-      model: process.env.PERPLEXITY_MODEL || 'sonar',
+      model,
       temperature: 0.3,
       max_tokens: maxTokens,
       messages: [
@@ -142,7 +221,6 @@ export async function chatAnswer(providerId, { system, user, maxTokens = 600 }) 
     return data?.choices?.[0]?.message?.content || '';
   }
   if (provider.id === 'google') {
-    const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
     const data = await postJson(
       `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,
       {},
@@ -159,7 +237,7 @@ export async function chatAnswer(providerId, { system, user, maxTokens = 600 }) 
       'x-api-key': key,
       'anthropic-version': '2023-06-01',
     }, {
-      model: process.env.ANTHROPIC_MODEL || 'claude-sonnet-4-5',
+      model,
       max_tokens: maxTokens,
       temperature: 0.3,
       system,
