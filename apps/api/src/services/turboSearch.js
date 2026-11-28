@@ -161,6 +161,7 @@ export async function turboSearch(query, opts = {}) {
       snippet: snippet(entry.doc, query),
       url: entry.doc.url,
       score: Math.round(entry.score * 10000) / 10000,
+      kwScore: entry.kwScore,
     }));
   const out = {
     query,
@@ -267,7 +268,16 @@ export async function turboAsk(question, opts = {}) {
   const provider = pick.provider;
   const found = await turboSearch(question, { limit: 5, staff: !!opts.staff });
   const sources = found.results;
-  if (!sources.length) {
+  // Grounding gate: vector search alone always finds *something*
+  // semantically near, even for questions the corpus does not cover
+  // at all (a World Series question "matches" error-code pages). A
+  // question counts as covered only when the retrieved docs share
+  // real terms with it — a strong top hit, or several weak ones.
+  // Everything else goes to the web instead of a grounded dead end.
+  const grounded =
+    sources.length > 0 &&
+    ((sources[0].kwScore || 0) >= 2 || sources.filter((s) => (s.kwScore || 0) >= 1).length >= 2);
+  if (!grounded) {
     // Anything/anywhere: a question Top Speed's own information does
     // not cover goes to live web search instead of a dead end, and the
     // answer is labeled as coming from the web.
