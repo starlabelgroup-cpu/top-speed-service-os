@@ -129,6 +129,7 @@ footer{color:#9ca8ba;font-size:12px;line-height:1.6;padding:22px 2px 6px}
         <a class="cc-nav-link active" href="#top"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span>ApplianceMan</span></a>
         <a class="cc-nav-link" href="#sec-account"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.8"/><path d="M4.8 20.2a7.4 7.4 0 0 1 14.4 0"/></svg><span>Master account</span></a>
         <a class="cc-nav-link" href="#sec-pepper"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.8 22l8.7-11.5H12z"/></svg><span>Pepper briefing</span><span class="cc-ai-nav-dot"></span></a>
+        <a class="cc-nav-link" href="#sec-pepper-ops"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 7l1.5 1.5L13.5 5.5"/></svg><span>Rule Book &amp; Tasks</span></a>
         <a class="cc-nav-link" href="#sec-now"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg><span>Right now</span><span class="cc-ai-nav-dot"></span></a>
         <a class="cc-nav-link" href="#sec-depts"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>Departments</span></a>
         <a class="cc-nav-link" href="#platform-links"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>All Platform Links</span></a>
@@ -240,6 +241,23 @@ footer{color:#9ca8ba;font-size:12px;line-height:1.6;padding:22px 2px 6px}
           <span class="small mut">Files the digest as a draft report in the log above — sends nothing.</span>
         </div>
         <div id="pepperDigestMsg"></div>
+      </div></div>
+
+      <h2 class="sec" id="sec-pepper-ops">Pepper Rule Book &amp; Pepper Tasks</h2>
+      <div class="grid"><div class="card wide">
+        <p class="small mut" style="margin-top:0">The law of the operation — every rule Pepper runs under, numbered with tags and tracked as <b>kept</b> or <b>broken</b> — and <b>Pepper Tasks</b>, the single ledger of every task given, with done and missed reported to you each time. Kept current by Pepper · updated <span id="pepperOpsUpdated">…</span>.</p>
+        <h3 style="font-size:15px;margin:18px 0 0;color:#182742">The Rule Book — ApplianceMan / Pepper</h3>
+        <div class="rows" id="pepperRulebook"><span class="mut small"><span class="spin"></span> Loading the Rule Book…</span></div>
+        <h3 style="font-size:15px;margin:18px 0 0;color:#182742">Rule compliance — kept, broken, flagged</h3>
+        <div class="rows" id="pepperCompliance"><span class="mut small"><span class="spin"></span> Loading the compliance log…</span></div>
+        <h3 style="font-size:15px;margin:18px 0 0;color:#182742">Pepper Tasks — open on Pepper</h3>
+        <div class="rows" id="pepperTasksOpen"><span class="mut small"><span class="spin"></span> Loading tasks…</span></div>
+        <h3 style="font-size:15px;margin:18px 0 0;color:#182742">Pepper Tasks — waiting on you</h3>
+        <div class="rows" id="pepperTasksWaiting"><span class="mut small"><span class="spin"></span> Loading tasks…</span></div>
+        <h3 style="font-size:15px;margin:18px 0 0;color:#182742">Pepper Tasks — people waiting</h3>
+        <div class="rows" id="pepperTasksPeople"><span class="mut small"><span class="spin"></span> Loading tasks…</span></div>
+        <h3 style="font-size:15px;margin:18px 0 0;color:#182742">Pepper Tasks — done, reported</h3>
+        <div class="rows" id="pepperTasksDone"><span class="mut small"><span class="spin"></span> Loading tasks…</span></div>
       </div></div>
 
       <h2 class="sec" id="sec-account">Master account</h2>
@@ -728,9 +746,63 @@ function loadQuickBooks(){
   });
 }
 
+function poTaskRows(list, cls){
+  if (!list || !list.length) return row('b', 'Nothing here right now.');
+  return list.map(function(t){
+    return row(cls, '<b>' + esc(t.id) + '</b> · ' + esc(t.title) + '<br><span class="small mut">' + esc(t.meta) + '</span>');
+  }).join('');
+}
+function loadPepperOps(){
+  var rb = document.getElementById('pepperRulebook'); if (!rb) return;
+  get('/pepper-ops/rulebook', true).then(function(res){
+    var d = data(res.j);
+    var upd = document.getElementById('pepperOpsUpdated');
+    if (upd && d && d.updated) upd.textContent = d.updated;
+    if (!res.ok || !d || !d.families){
+      rb.innerHTML = row('y', '<b>The Rule Book could not be loaded right now.</b> Pepper keeps the working copy and re-serves it with the next update.');
+      return;
+    }
+    var html = row('b', '<b>' + esc(d.ruleCount) + ' rules</b> across ' + esc(d.families.length) + ' families — GOV governance · AUTH authority · OPS operations · PRICE pricing · HON honesty · SEP separation · MKT marketing · TECH technical · TASK task system.');
+    d.families.forEach(function(f){
+      html += row('b', '<b>' + esc(f.family) + ' — ' + esc(f.label) + '</b>');
+      f.rules.forEach(function(r){
+        html += row('b', '<b>[' + esc(r.tag) + '] ' + esc(r.title) + '</b> — ' + esc(r.text) + ' <span class="small mut">(' + esc(r.source) + ')</span>');
+      });
+    });
+    rb.innerHTML = html;
+  });
+  get('/pepper-ops/compliance', true).then(function(res){
+    var el = document.getElementById('pepperCompliance'); if (!el) return;
+    var d = data(res.j);
+    if (!res.ok || !d || !d.log){ el.innerHTML = row('y', 'The compliance log could not be loaded right now.'); return; }
+    var html = '';
+    d.log.forEach(function(day){
+      day.entries.forEach(function(e){
+        var cls = e.status === 'KEPT' ? 'g' : (e.status === 'BROKEN' ? 'r' : 'y');
+        html += row(cls, '<b>[' + esc(e.tag) + '] ' + esc(e.status) + '</b> · ' + esc(day.date) + ' — ' + esc(e.text));
+      });
+    });
+    (d.watch || []).forEach(function(w){ html += row('y', '<b>Watch:</b> ' + esc(w)); });
+    el.innerHTML = html || row('b', 'No compliance events logged yet.');
+  });
+  get('/pepper-ops/tasks', true).then(function(res){
+    var d = data(res.j);
+    var o = document.getElementById('pepperTasksOpen'), w = document.getElementById('pepperTasksWaiting'), p = document.getElementById('pepperTasksPeople'), dn = document.getElementById('pepperTasksDone');
+    if (!res.ok || !d){
+      if (o) o.innerHTML = row('y', 'Pepper Tasks could not be loaded right now.');
+      if (w) w.innerHTML = ''; if (p) p.innerHTML = ''; if (dn) dn.innerHTML = '';
+      return;
+    }
+    if (o) o.innerHTML = poTaskRows(d.openPepper, 'y');
+    if (w) w.innerHTML = poTaskRows(d.waitingRamone, 'y');
+    if (p) p.innerHTML = poTaskRows(d.peopleWaiting, 'r');
+    if (dn) dn.innerHTML = poTaskRows(d.done, 'g');
+  });
+}
 function loadAll(){
   loadVerifyPanel(); bindVerifyPanel();
   loadPepperBriefing(); bindPepperBriefing();
+  loadPepperOps();
   loadQuickBooks();
   document.getElementById('updatedLine').innerHTML = '<span class="spin"></span> Refreshing live data…';
   var done = 0; function tick(){ done++; if (done >= 6){ document.getElementById('updatedLine').textContent = 'Live — updated ' + new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + '. Tap Refresh anytime.'; } }
