@@ -197,15 +197,23 @@ export async function chatAnswer(providerId, { system, user, maxTokens = 600, mo
   const model = resolveModel(provider, requestedModel);
   if (provider.id === 'openai') {
     const base = process.env.OPENAI_API_BASE || 'https://api.openai.com';
-    const data = await postJson(`${base}/v1/chat/completions`, { authorization: `Bearer ${key}` }, {
-      model,
-      temperature: 0.3,
-      max_tokens: maxTokens,
-      messages: [
-        { role: 'system', content: system },
-        { role: 'user', content: user },
-      ],
-    });
+    // GPT-5 / o-series models reject max_tokens and temperature —
+    // they take max_completion_tokens and their default temperature.
+    // Verified against the account on 2026-11-28 (gpt-5.4-mini 400'd
+    // on the legacy parameter shape, 200 on the new one).
+    const newGen = /^(gpt-5|o3|o4)/.test(model);
+    const payload = newGen
+      ? { model, max_completion_tokens: maxTokens, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] }
+      : {
+          model,
+          temperature: 0.3,
+          max_tokens: maxTokens,
+          messages: [
+            { role: 'system', content: system },
+            { role: 'user', content: user },
+          ],
+        };
+    const data = await postJson(`${base}/v1/chat/completions`, { authorization: `Bearer ${key}` }, payload);
     return data?.choices?.[0]?.message?.content || '';
   }
   if (provider.id === 'perplexity') {
