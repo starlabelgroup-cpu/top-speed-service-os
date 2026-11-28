@@ -110,9 +110,9 @@ function tsRenderResults(results) {
     tsResults.appendChild(card);
   });
 }
-function tsSearch(q) {
+function tsSearch(q, keepAnswer) {
   if (!q) return;
-  tsAnswer.style.display = 'none';
+  if (!keepAnswer) tsAnswer.style.display = 'none';
   tsStatus.textContent = 'Searching…';
   fetch(TS_API + '/turbo-search/search?limit=8&q=' + encodeURIComponent(q))
     .then(function (res) { return res.json(); })
@@ -148,7 +148,7 @@ function tsAsk(q) {
         tsAnswer.appendChild(cites);
       }
       tsAnswer.style.display = 'block';
-      tsSearch(q);
+      tsSearch(q, true);
     })
     .catch(function () { tsStatus.textContent = 'Ask hit a problem — please try again.'; });
 }
