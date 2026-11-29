@@ -130,6 +130,7 @@ footer{color:#9ca8ba;font-size:12px;line-height:1.6;padding:22px 2px 6px}
         <a class="cc-nav-link" href="#sec-account"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.8"/><path d="M4.8 20.2a7.4 7.4 0 0 1 14.4 0"/></svg><span>Master account</span></a>
         <a class="cc-nav-link" href="#sec-pepper"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.8 22l8.7-11.5H12z"/></svg><span>Pepper briefing</span><span class="cc-ai-nav-dot"></span></a>
         <a class="cc-nav-link" href="#sec-pepper-ops"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 7l1.5 1.5L13.5 5.5"/></svg><span>Rule Book &amp; Tasks</span></a>
+        <a class="cc-nav-link" href="#sec-vault"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6" fill="currentColor" stroke="none"/></svg><span>Turbo Vault</span></a>
         <a class="cc-nav-link" href="#sec-now"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg><span>Right now</span><span class="cc-ai-nav-dot"></span></a>
         <a class="cc-nav-link" href="#sec-depts"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>Departments</span></a>
         <a class="cc-nav-link" href="#platform-links"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>All Platform Links</span></a>
@@ -258,6 +259,42 @@ footer{color:#9ca8ba;font-size:12px;line-height:1.6;padding:22px 2px 6px}
         <div class="rows" id="pepperTasksPeople"><span class="mut small"><span class="spin"></span> Loading tasks…</span></div>
         <h3 style="font-size:15px;margin:18px 0 0;color:#182742">Pepper Tasks — done, reported</h3>
         <div class="rows" id="pepperTasksDone"><span class="mut small"><span class="spin"></span> Loading tasks…</span></div>
+      </div></div>
+
+      <h2 class="sec" id="sec-vault">Turbo Vault — Business Asset Database</h2>
+      <div class="grid"><div class="card wide">
+        <p class="small mut" style="margin-top:0">The owner's encrypted database for every business asset — platforms, apps, websites, landing &amp; city pages, domains, accounts &amp; passwords, passcodes, API keys, emails, phones, addresses, tax ID, licenses, documents, code files and tech packs. <b>Owner-only:</b> this section opens only for the Master (COMPANY_OWNER) session. Secrets are AES-256-GCM encrypted, stay locked behind a password step-up even here, and every reveal is logged. Full door: <a href="https://turbo-vault.vercel.app" target="_blank" rel="noopener" style="color:#e65766;font-weight:700">turbo-vault.vercel.app →</a></p>
+        <div class="rows" id="vaultStatus"><span class="mut small"><span class="spin"></span> Checking the vault…</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px">
+          <input id="vaultSearch" type="search" placeholder="Search the vault…" style="flex:1;min-width:180px;padding:9px 11px;border:1px solid #d7dee9;border-radius:9px;font-size:14px">
+          <select id="vaultCatFilter" style="padding:9px 11px;border:1px solid #d7dee9;border-radius:9px;font-size:14px"><option value="">All categories</option></select>
+          <button id="vaultAddBtn" type="button" style="background:#182742;color:#fff;border:none;border-radius:9px;padding:9px 16px;font-weight:700;cursor:pointer">+ Add asset</button>
+          <button id="vaultLogBtn" type="button" style="background:#fff;color:#182742;border:1px solid #d7dee9;border-radius:9px;padding:9px 16px;font-weight:700;cursor:pointer">Access log</button>
+        </div>
+        <div class="rows" id="vaultItems"></div>
+        <div id="vaultEditor" style="display:none;margin-top:16px;border-top:1px solid #e4eaf2;padding-top:14px">
+          <h3 style="font-size:15px;margin:0 0 8px;color:#182742" id="vaultEditorTitle">Add asset</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 12px">
+            <label class="small mut">Title *<input id="vaultETitle" style="width:100%;padding:9px 11px;border:1px solid #d7dee9;border-radius:9px;font-size:14px;margin-top:4px"></label>
+            <label class="small mut">Category *<select id="vaultECategory" style="width:100%;padding:9px 11px;border:1px solid #d7dee9;border-radius:9px;font-size:14px;margin-top:4px"></select></label>
+            <label class="small mut">Username<input id="vaultEUsername" style="width:100%;padding:9px 11px;border:1px solid #d7dee9;border-radius:9px;font-size:14px;margin-top:4px"></label>
+            <label class="small mut">Email<input id="vaultEEmail" style="width:100%;padding:9px 11px;border:1px solid #d7dee9;border-radius:9px;font-size:14px;margin-top:4px"></label>
+            <label class="small mut">Website / URL<input id="vaultEUrl" style="width:100%;padding:9px 11px;border:1px solid #d7dee9;border-radius:9px;font-size:14px;margin-top:4px"></label>
+            <label class="small mut">Expires / renews<input id="vaultEExpires" type="date" style="width:100%;padding:9px 11px;border:1px solid #d7dee9;border-radius:9px;font-size:14px;margin-top:4px"></label>
+            <label class="small mut">Secret label<input id="vaultESecretLabel" placeholder="Password / API key / Tax ID…" style="width:100%;padding:9px 11px;border:1px solid #d7dee9;border-radius:9px;font-size:14px;margin-top:4px"></label>
+            <label class="small mut">Secret value (encrypted)<input id="vaultESecret" type="password" autocomplete="new-password" placeholder="Blank = unchanged" style="width:100%;padding:9px 11px;border:1px solid #d7dee9;border-radius:9px;font-size:14px;margin-top:4px"></label>
+          </div>
+          <label class="small mut" style="display:block;margin-top:8px">Summary<input id="vaultESummary" style="width:100%;padding:9px 11px;border:1px solid #d7dee9;border-radius:9px;font-size:14px;margin-top:4px"></label>
+          <label class="small mut" style="display:block;margin-top:8px">Notes<textarea id="vaultENotes" rows="2" style="width:100%;padding:9px 11px;border:1px solid #d7dee9;border-radius:9px;font-size:14px;margin-top:4px"></textarea></label>
+          <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+            <button id="vaultESave" type="button" style="background:#e65766;color:#fff;border:none;border-radius:9px;padding:9px 18px;font-weight:700;cursor:pointer">Save asset</button>
+            <button id="vaultECancel" type="button" style="background:#fff;color:#182742;border:1px solid #d7dee9;border-radius:9px;padding:9px 16px;font-weight:700;cursor:pointer">Cancel</button>
+            <button id="vaultEDelete" type="button" style="display:none;background:#fff;color:#b3261e;border:1px solid #e5b4b0;border-radius:9px;padding:9px 16px;font-weight:700;cursor:pointer">Delete</button>
+          </div>
+          <div id="vaultEMsg" class="small" style="margin-top:8px"></div>
+        </div>
+        <div id="vaultRevealZone" style="margin-top:12px"></div>
+        <div class="rows" id="vaultLog" style="margin-top:8px"></div>
       </div></div>
 
       <h2 class="sec" id="sec-account">Master account</h2>
@@ -799,10 +836,180 @@ function loadPepperOps(){
     if (dn) dn.innerHTML = poTaskRows(d.done, 'g');
   });
 }
+/* Turbo Vault (2026-11-28, Ramone's directive): the workstation face of
+   the owner's encrypted business asset database. The API enforces the
+   real security — COMPANY_OWNER only, AES-256-GCM secret envelopes,
+   password step-up unlock for reveals, full access log. This panel is
+   a door: it renders metadata only, and a secret appears here solely
+   after an unlock + reveal, both logged server-side. */
+var vaultCats = [], vaultItems = [], vaultEditId = null, vaultGrant = '', vaultGrantExp = 0, vaultPendingReveal = null, vaultBound = false;
+function vaultSend(method, path, body, withUnlock){
+  var h = hdr(); h['Content-Type'] = 'application/json';
+  if (withUnlock && vaultGrant) h['x-vault-unlock'] = vaultGrant;
+  return fetch(API + path, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined })
+    .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return { ok: r.ok, status: r.status, j: j }; }); })
+    .catch(function(){ return { ok: false, status: 0, j: null }; });
+}
+function vaultCatName(slug){
+  for (var i = 0; i < vaultCats.length; i++) if (vaultCats[i].slug === slug) return vaultCats[i].name;
+  return slug;
+}
+function renderVaultItems(){
+  var box = document.getElementById('vaultItems'); if (!box) return;
+  var q = (document.getElementById('vaultSearch').value || '').toLowerCase();
+  var cat = document.getElementById('vaultCatFilter').value || '';
+  var list = vaultItems.filter(function(it){
+    if (cat && it.categorySlug !== cat) return false;
+    if (!q) return true;
+    return [it.title, it.summary, it.username, it.email, it.url, (it.tags || []).join(' ')].join(' ').toLowerCase().indexOf(q) !== -1;
+  });
+  if (!list.length){ box.innerHTML = row('b', 'Nothing in the vault matches — add the first asset with <b>+ Add asset</b>.'); return; }
+  box.innerHTML = list.map(function(it){
+    var meta = [];
+    if (it.username) meta.push('user <b>' + esc(it.username) + '</b>');
+    if (it.email) meta.push(esc(it.email));
+    if (it.url) meta.push(esc(it.url));
+    var badges = [];
+    if (it.hasSecret) badges.push('encrypted secret');
+    if (it.hasFile) badges.push('document: ' + (it.fileName || 'file'));
+    if (it.expiresAt) badges.push('renews ' + String(it.expiresAt).slice(0, 10));
+    return row('b', '<b>' + esc(it.title) + '</b> · ' + esc(vaultCatName(it.categorySlug)) +
+      (meta.length ? '<br><span class="small mut">' + meta.join(' · ') + '</span>' : '') +
+      (it.summary ? '<br><span class="small">' + esc(it.summary) + '</span>' : '') +
+      (badges.length ? '<br><span class="small mut">' + badges.map(esc).join(' · ') + '</span>' : '') +
+      '<br><button type="button" data-vault-open="' + esc(it.id) + '" style="margin-top:6px;background:#fff;border:1px solid #d7dee9;border-radius:8px;padding:5px 12px;font-weight:700;cursor:pointer">Open</button>' +
+      ((it.hasSecret || it.hasFile) ? ' <button type="button" data-vault-reveal="' + esc(it.id) + '" style="margin-top:6px;background:#fff;border:1px solid #e5b4b0;color:#b3261e;border-radius:8px;padding:5px 12px;font-weight:700;cursor:pointer">Reveal</button>' : ''));
+  }).join('');
+}
+function vaultOpenEditor(id){
+  var it = null;
+  vaultItems.forEach(function(x){ if (x.id === id) it = x; });
+  vaultEditId = id || null;
+  document.getElementById('vaultEditorTitle').textContent = it ? 'Edit asset' : 'Add asset';
+  document.getElementById('vaultEDelete').style.display = it ? '' : 'none';
+  document.getElementById('vaultETitle').value = it ? it.title : '';
+  document.getElementById('vaultECategory').value = it ? it.categorySlug : (document.getElementById('vaultCatFilter').value || 'custom');
+  document.getElementById('vaultEUsername').value = it ? (it.username || '') : '';
+  document.getElementById('vaultEEmail').value = it ? (it.email || '') : '';
+  document.getElementById('vaultEUrl').value = it ? (it.url || '') : '';
+  document.getElementById('vaultEExpires').value = it && it.expiresAt ? String(it.expiresAt).slice(0, 10) : '';
+  document.getElementById('vaultESecretLabel').value = it ? (it.secretLabel || '') : '';
+  document.getElementById('vaultESecret').value = '';
+  document.getElementById('vaultESummary').value = it ? (it.summary || '') : '';
+  document.getElementById('vaultENotes').value = it ? (it.notes || '') : '';
+  document.getElementById('vaultEMsg').textContent = '';
+  document.getElementById('vaultEditor').style.display = '';
+}
+function vaultDoReveal(id){
+  vaultSend('POST', '/vault/items/' + id + '/reveal', {}, true).then(function(res){
+    var zone = document.getElementById('vaultRevealZone');
+    if (!res.ok){ zone.innerHTML = row('r', '<b>Reveal failed.</b> ' + esc((res.j && (res.j.message || res.j.error)) || '')); return; }
+    var html = '';
+    if (res.j.secret) html += row('r', '<b>' + esc(res.j.secretLabel || 'Secret') + ':</b> <span style="font-family:ui-monospace,Menlo,monospace;word-break:break-all">' + esc(res.j.secret) + '</span>');
+    if (res.j.fileDataUrl) html += row('b', '<b>Document:</b> <a href="' + esc(res.j.fileDataUrl) + '" download="' + esc(res.j.fileName || 'document') + '" style="color:#e65766;font-weight:700">Download ' + esc(res.j.fileName || 'document') + '</a>');
+    if (!html) html = row('b', 'No secret or document is stored on this asset.');
+    html += row('b', '<span class="small mut">This reveal was written to the vault access log.</span>');
+    zone.innerHTML = html;
+  });
+}
+function vaultStartReveal(id){
+  vaultPendingReveal = id;
+  if (vaultGrant && Date.now() < vaultGrantExp){ vaultDoReveal(id); return; }
+  var zone = document.getElementById('vaultRevealZone');
+  zone.innerHTML = row('y', '<b>The vault is locked.</b> Re-enter your account password to reveal secrets for 10 minutes.<br>' +
+    '<span style="display:inline-flex;gap:8px;margin-top:8px;flex-wrap:wrap"><input id="vaultUnlockPass" type="password" autocomplete="current-password" placeholder="Account password" style="padding:9px 11px;border:1px solid #d7dee9;border-radius:9px;font-size:14px">' +
+    '<button type="button" id="vaultUnlockBtn" style="background:#e65766;color:#fff;border:none;border-radius:9px;padding:9px 16px;font-weight:700;cursor:pointer">Unlock vault</button></span>');
+  document.getElementById('vaultUnlockBtn').addEventListener('click', function(){
+    var pw = document.getElementById('vaultUnlockPass').value;
+    vaultSend('POST', '/vault/unlock', { password: pw }, false).then(function(res){
+      if (!res.ok || !res.j.unlock){ document.getElementById('vaultRevealZone').innerHTML = row('r', '<b>Unlock failed.</b> ' + esc((res.j && res.j.error) || 'That password did not match.')); return; }
+      vaultGrant = res.j.unlock.token; vaultGrantExp = Date.now() + (res.j.unlock.expiresInSeconds || 600) * 1000;
+      if (vaultPendingReveal) vaultDoReveal(vaultPendingReveal);
+    });
+  });
+}
+function loadVault(){
+  var st = document.getElementById('vaultStatus'); if (!st) return;
+  get('/vault/status', true).then(function(res){
+    if (res.status === 403){ st.innerHTML = row('y', '<b>Owner-only.</b> The Turbo Vault opens only for the Master (COMPANY_OWNER) session — this sign-in does not have vault access, and nothing about the vault is shown here.'); document.getElementById('vaultItems').innerHTML = ''; return; }
+    if (!res.ok){ st.innerHTML = row('y', '<b>The vault could not be reached right now.</b> The dedicated door at <a href="https://turbo-vault.vercel.app" target="_blank" rel="noopener" style="color:#e65766;font-weight:700">turbo-vault.vercel.app</a> reads the same API.'); return; }
+    var s = res.j;
+    var html = row(s.database === 'connected' ? 'g' : 'y', '<b>Turbo Vault</b> — database ' + esc(s.database) + ' · encryption ' + esc(s.encryption) + ' · ' + esc(s.items == null ? '—' : s.items) + ' asset(s) · ' + esc(s.categories) + ' categories.');
+    if (s.encryption !== 'configured') html += row('y', '<b>Secret storage is not switched on yet:</b> the vault encryption key (TURBO_VAULT_KEY) still has to be set on the API deployment. Assets can be organized now; secret values and documents save once the key is in.');
+    st.innerHTML = html;
+    get('/vault/categories', true).then(function(cres){
+      var d = data(cres.j); if (!cres.ok || !d) return;
+      vaultCats = d.categories || [];
+      var opts = vaultCats.map(function(c){ return '<option value="' + esc(c.slug) + '">' + esc(c.name) + '</option>'; }).join('');
+      document.getElementById('vaultCatFilter').innerHTML = '<option value="">All categories</option>' + opts;
+      document.getElementById('vaultECategory').innerHTML = opts;
+    });
+    get('/vault/items', true).then(function(ires){
+      var d = data(ires.j); if (!ires.ok || !d) return;
+      vaultItems = d.items || [];
+      renderVaultItems();
+    });
+  });
+  if (!vaultBound){
+    vaultBound = true;
+    document.getElementById('vaultSearch').addEventListener('input', renderVaultItems);
+    document.getElementById('vaultCatFilter').addEventListener('change', renderVaultItems);
+    document.getElementById('vaultAddBtn').addEventListener('click', function(){ vaultOpenEditor(null); });
+    document.getElementById('vaultECancel').addEventListener('click', function(){ document.getElementById('vaultEditor').style.display = 'none'; });
+    document.getElementById('vaultItems').addEventListener('click', function(e){
+      var o = e.target.getAttribute && e.target.getAttribute('data-vault-open');
+      var r = e.target.getAttribute && e.target.getAttribute('data-vault-reveal');
+      if (o) vaultOpenEditor(o);
+      if (r) vaultStartReveal(r);
+    });
+    document.getElementById('vaultESave').addEventListener('click', function(){
+      var body = {
+        title: document.getElementById('vaultETitle').value.trim(),
+        categorySlug: document.getElementById('vaultECategory').value,
+        username: document.getElementById('vaultEUsername').value.trim() || null,
+        email: document.getElementById('vaultEEmail').value.trim() || null,
+        url: document.getElementById('vaultEUrl').value.trim() || null,
+        expiresAt: document.getElementById('vaultEExpires').value || null,
+        secretLabel: document.getElementById('vaultESecretLabel').value.trim() || null,
+        summary: document.getElementById('vaultESummary').value.trim() || null,
+        notes: document.getElementById('vaultENotes').value.trim() || null
+      };
+      var secret = document.getElementById('vaultESecret').value;
+      if (secret) body.secret = secret;
+      var msg = document.getElementById('vaultEMsg');
+      if (!body.title){ msg.textContent = 'A title is required.'; return; }
+      vaultSend(vaultEditId ? 'PATCH' : 'POST', vaultEditId ? '/vault/items/' + vaultEditId : '/vault/items', body, false).then(function(res){
+        if (!res.ok){ msg.textContent = (res.j && (res.j.message || res.j.error)) || 'Save failed.'; return; }
+        document.getElementById('vaultEditor').style.display = 'none';
+        loadVault();
+      });
+    });
+    document.getElementById('vaultEDelete').addEventListener('click', function(){
+      if (!vaultEditId) return;
+      if (!window.confirm('Delete this asset from the vault? This cannot be undone.')) return;
+      vaultSend('DELETE', '/vault/items/' + vaultEditId, null, false).then(function(res){
+        if (!res.ok){ document.getElementById('vaultEMsg').textContent = 'Delete failed.'; return; }
+        document.getElementById('vaultEditor').style.display = 'none';
+        loadVault();
+      });
+    });
+    document.getElementById('vaultLogBtn').addEventListener('click', function(){
+      get('/vault/access-log?limit=25', true).then(function(res){
+        var box = document.getElementById('vaultLog'); var d = data(res.j);
+        if (!res.ok || !d || !d.entries){ box.innerHTML = row('y', 'The access log could not be loaded.'); return; }
+        if (!d.entries.length){ box.innerHTML = row('b', 'No vault access has been logged yet.'); return; }
+        box.innerHTML = d.entries.map(function(en){
+          return row('b', '<b>' + esc(en.action) + '</b> · ' + esc(fmtWhen(en.createdAt)) + (en.itemId ? ' · item ' + esc(String(en.itemId).slice(0, 8)) + '…' : ''));
+        }).join('');
+      });
+    });
+  }
+}
 function loadAll(){
   loadVerifyPanel(); bindVerifyPanel();
   loadPepperBriefing(); bindPepperBriefing();
   loadPepperOps();
+  loadVault();
   loadQuickBooks();
   document.getElementById('updatedLine').innerHTML = '<span class="spin"></span> Refreshing live data…';
   var done = 0; function tick(){ done++; if (done >= 6){ document.getElementById('updatedLine').textContent = 'Live — updated ' + new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + '. Tap Refresh anytime.'; } }
