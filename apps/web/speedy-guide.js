@@ -491,9 +491,17 @@
   [300, 900, 2000, 4000].forEach(function (ms) { setTimeout(detectRaise, ms); });
   if (window.MutationObserver && document.body) {
     var dockObs = new MutationObserver(detectRaise);
-    dockObs.observe(document.body, { childList: true });
-    setTimeout(function () { dockObs.disconnect(); }, 15000);
+    dockObs.observe(document.body, { childList: true, subtree: true });
+    setTimeout(function () { dockObs.disconnect(); }, 60000);
   }
+  /* PT-227 D-2 follow-up: the Offers pill mounts only after its promotions
+     feed fetch returns, which can land after every retry above - and its
+     mount is a subtree change the first observer window could miss. Watch
+     for the pill directly and re-run the layout the moment it exists. */
+  var pillWatch = setInterval(function () {
+    if (document.querySelector('.tsp-btn')) { detectRaise(); clearInterval(pillWatch); }
+  }, 1200);
+  setTimeout(function () { clearInterval(pillWatch); }, 45000);
 
   /* ---- Activity tracking: pops only ever appear in a natural pause ---- */
   var lastAct = Date.now();
