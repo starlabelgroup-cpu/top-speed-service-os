@@ -20,6 +20,7 @@
   style.textContent = [
     '.tsq-btn{position:fixed;right:18px;bottom:96px;z-index:99990;background:#0A265C;color:#fff;border:2px solid #E31E24;border-radius:999px;padding:11px 18px;font:700 14.5px "Inter",system-ui,sans-serif;cursor:pointer;box-shadow:0 12px 30px rgba(10,38,92,.35);display:flex;align-items:center;gap:8px}',
     '.tsq-btn:hover{background:#0E3276}',
+    'body:has(.tsw-panel.open) .tsq-btn{opacity:0;visibility:hidden;pointer-events:none}',
     '.tsq-panel{position:fixed;right:18px;bottom:150px;z-index:99991;width:min(430px,calc(100vw - 24px));max-height:min(72vh,640px);background:#fff;border:1px solid #D9E3F2;border-radius:18px;box-shadow:0 24px 60px rgba(10,38,92,.30);display:none;flex-direction:column;overflow:hidden;font-family:"Inter",system-ui,sans-serif;color:#0C1B33}',
     '.tsq-panel.tsq-open{display:flex}',
     '.tsq-head{background:#0A265C;color:#fff;padding:13px 16px;display:flex;align-items:center;gap:9px}',
