@@ -335,7 +335,7 @@ const techProfileSchema = z.object({
   phone: z.string().trim().max(30).optional(),
   businessName: z.string().trim().min(2).max(160).optional(),
   vehicle: z.object({
-    year: z.string().trim().max(8).nullable().optional(),
+    year: z.string().trim().max(60).nullable().optional(),
     make: z.string().trim().max(40).nullable().optional(),
     model: z.string().trim().max(40).nullable().optional(),
     color: z.string().trim().max(30).nullable().optional(),
