@@ -412,19 +412,28 @@
       var bn = document.querySelector('.bnav');
       if (bn && dockH(bn)) bar = Math.max(0, window.innerHeight - Math.round(bn.getBoundingClientRect().top));
     }
-    /* left column: chip above the bar, Guide above the chip */
+    /* left column: chip above the bar, Guide above the chip. The Offers &
+       Promos pill (.tsp-btn, added 2026-11-28) also lives in this corner on
+       desktop - when it is present and not center-docked, the whole column
+       stacks above it (PT-227 D-2: the pill rendered on top of the Guide). */
+    var base = bar;
+    var pill = document.querySelector('.tsp-btn');
+    if (pill && dockH(pill) && !pill.classList.contains('tsp-docked')) {
+      var pillTop = Math.max(0, window.innerHeight - Math.round(pill.getBoundingClientRect().top));
+      if (pillTop > base) base = pillTop;
+    }
     var chip = document.getElementById('tsosAccountSwitcher');
     var chipH = dockH(chip);
-    if (chip && chipH) chip.style.bottom = (bar + GAP) + 'px';
-    var chipTop = chipH ? bar + GAP + chipH : 0;
-    var guideBottom = chipH ? chipTop + GAP : bar + 12;
+    if (chip && chipH) chip.style.bottom = (base + GAP) + 'px';
+    var chipTop = chipH ? base + GAP + chipH : 0;
+    var guideBottom = chipH ? chipTop + GAP : base + 12;
     btn.style.bottom = 'calc(' + guideBottom + 'px + env(safe-area-inset-bottom,0px))';
     var btnH = dockH(btn) || 45;
     var cards = root.querySelectorAll('.sg-card');
     for (var i = 0; i < cards.length; i++) {
       cards[i].style.bottom = 'calc(' + (guideBottom + btnH + 10) + 'px + env(safe-area-inset-bottom,0px))';
     }
-    root.classList.toggle('sg-up', bar > 0 || chipH > 0);
+    root.classList.toggle('sg-up', bar > 0 || chipH > 0 || base > bar);
     /* right column: Speedy button above the bar; widget panel above it */
     var sBtn = document.getElementById('speedyBtn') || document.querySelector('.tsw-btn');
     var rightTop = 0;
