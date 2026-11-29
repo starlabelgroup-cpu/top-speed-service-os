@@ -4285,3 +4285,63 @@ model UpdateTask {
   @@index([cycleId, status])
   @@index([platformId])
 }
+
+// ─── Turbo Vault (2026-11-28) ────────────────────────────────────
+// The owner's business asset database. Secrets and file payloads are
+// stored ONLY as AES-256-GCM envelopes (secretCipher / fileCipher);
+// the key lives in the deployment environment, never in the database.
+// Every route is COMPANY_OWNER-gated and every access is logged.
+model VaultItem {
+  id           String    @id @default(uuid()) @db.Uuid
+  companyId    String    @db.Uuid
+  categorySlug String
+  title        String
+  kind         String    @default("asset")
+  summary      String?   @db.Text
+  url          String?
+  username     String?
+  email        String?
+  phone        String?
+  address      String?   @db.Text
+  secretCipher String?   @db.Text
+  secretLabel  String?
+  fileCipher   String?   @db.Text
+  fileName     String?
+  fileMime     String?
+  tags         String[]  @default([])
+  expiresAt    DateTime?
+  notes        String?   @db.Text
+  createdById  String    @db.Uuid
+  updatedById  String    @db.Uuid
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  accessLogs VaultAccessLog[]
+
+  @@index([companyId, categorySlug])
+  @@index([companyId, title])
+}
+
+model VaultCustomCategory {
+  id          String   @id @default(uuid()) @db.Uuid
+  companyId   String   @db.Uuid
+  slug        String
+  name        String
+  description String?
+  createdAt   DateTime @default(now())
+
+  @@unique([companyId, slug])
+}
+
+model VaultAccessLog {
+  id        String    @id @default(uuid()) @db.Uuid
+  companyId String    @db.Uuid
+  itemId    String?   @db.Uuid
+  item      VaultItem? @relation(fields: [itemId], references: [id], onDelete: SetNull)
+  userId    String    @db.Uuid
+  action    String
+  createdAt DateTime  @default(now())
+
+  @@index([companyId, createdAt])
+  @@index([itemId])
+}

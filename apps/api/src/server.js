@@ -52,6 +52,7 @@ import salesFeedsRouter from './routes/salesFeeds.js';
 import campaignEngineRouter from './routes/campaignEngine.js';
 import pepperOpsRouter from './routes/pepperOps.js';
 import turboSearchRouter from './routes/turboSearch.js';
+import vaultRouter from './routes/vault.js';
 import osUpdatesRouter from './routes/osUpdates.js';
 import geoRouter from './routes/geo.js';
 import videoFactoryRouter from './routes/videoFactory.js';
@@ -175,6 +176,7 @@ for (const satelliteOrigin of [
   // blocked every search/ask call ("Search hit a problem") even
   // though the API itself was healthy.
   'https://turbo-ai-powered-search.vercel.app',
+  'https://turbo-vault.vercel.app',
 ]) {
   if (!corsOrigin.includes(satelliteOrigin)) corsOrigin.push(satelliteOrigin);
 }
@@ -209,6 +211,7 @@ app.use('/api/v1/ad-studio/my-creatives', express.json({ limit: '10mb' }));
 // Appliance Plug incident — the first real plate read).
 app.use('/api/v1/provider/assignments', express.json({ limit: '14mb' }));
 app.use('/api/v1/pepper/photo', express.json({ limit: '14mb' }));
+app.use('/api/v1/vault', express.json({ limit: '6mb' }));
 // Twilio voice webhooks post application/x-www-form-urlencoded, which the
 // JSON parsers below would leave unparsed; give that path its own parser.
 app.use('/api/v1/twilio', express.urlencoded({ extended: false, limit: '16kb' }));
@@ -331,6 +334,7 @@ app.use('/api/v1', salesFeedsRouter);
 app.use('/api/v1', campaignEngineRouter);
 app.use('/api/v1', pepperOpsRouter);
 app.use('/api/v1', turboSearchRouter);
+app.use('/api/v1', vaultRouter);
 app.use('/api/v1', osUpdatesRouter);
 app.use('/api/v1', geoRouter);
 app.use('/api/v1', videoFactoryRouter);
