@@ -2344,7 +2344,11 @@ function sb2LoadField() {
   var exc = document.getElementById('sb2FieldExc');
   stats.textContent = ''; techs.textContent = ''; exc.textContent = '';
   sb2Card(stats, 'Field board', 'Loading…', 'Reading the one Service Book');
-  apiFetch('/bookos/service-book/overview').then(function (j) {
+  fetch(TSOS_API + '/bookos/service-book/overview', { headers: { 'Authorization': 'Bearer ' + tsosToken() } }).then(function (r) {
+    if (r.status === 401 || r.status === 403) throw new Error('signin');
+    if (!r.ok) throw new Error('load');
+    return r.json();
+  }).then(function (j) {
     var d = (j && j.data) || {};
     var dsp = d.dispatchers || {}; var brd = dsp.board || {}; var cap = dsp.capacity || {};
     var ex = dsp.exceptions || {}; var set = d.setters || {};
