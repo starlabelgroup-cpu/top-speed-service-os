@@ -44,6 +44,16 @@ export const HOUSE_PROMOS = [
     tag: 'Home Repairs',
   },
   {
+    id: 'promo-turbo-search',
+    kind: 'promo',
+    advertiserName: 'Top Speed Appliance',
+    headline: 'Turbo AI Powered Search — ask for anything',
+    copy: 'Repairs, parts, services, how-tos and straight answers — one search across Top Speed and the web, in plain words. Free to use, no account needed. Try it right here on this site, or open the full search.',
+    ctaText: 'Try Turbo Search',
+    ctaUrl: 'https://turbo-ai-powered-search.vercel.app/',
+    tag: 'Turbo Search',
+  },
+  {
     id: 'promo-review-credit',
     kind: 'promo',
     advertiserName: 'Top Speed Appliance',

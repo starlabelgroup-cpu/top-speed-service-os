@@ -159,6 +159,23 @@ export const AD_CREATIVE_SEEDS = [
     formats: ['1600x1600', '1200x628'], destinationUrl: REFER,
   },
   {
+    key: 'text-turbo-search', kind: 'TEXT',
+    title: 'Turbo AI Powered Search — Ask for Anything',
+    headline: 'Turbo AI Powered Search — Ask for Anything',
+    subline: 'Repairs, parts, services, how-tos and straight answers — one search across Top Speed and the web, in plain words. Free to use, no account needed.',
+    ctaText: 'Try Turbo Search', serviceTag: null, cityTag: null,
+    assetKind: 'NONE', assetRef: null, formats: [], destinationUrl: 'https://turbo-ai-powered-search.vercel.app/',
+  },
+  {
+    key: 'visual-turbo-search', kind: 'IMAGE',
+    title: 'Turbo AI Powered Search — ask for anything',
+    headline: 'Turbo AI Powered Search — ask for anything',
+    subline: 'Repairs, parts, services, how-tos and straight answers in one search',
+    ctaText: 'Try Turbo Search', serviceTag: null, cityTag: null,
+    assetKind: 'VISUAL', assetRef: 'offer-turbo-search',
+    formats: ['1200x628', '1080x1080', '1080x1920'], destinationUrl: 'https://turbo-ai-powered-search.vercel.app/',
+  },
+  {
     key: 'text-free-account', kind: 'TEXT',
     title: 'Create Your Free Top Speed Account',
     headline: 'Create Your Free Top Speed Account',

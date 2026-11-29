@@ -389,6 +389,17 @@ export const ADS_STREAM_OFFERS = [
     cta: { label: 'Book a repair', url: 'https://topspeedserviceos.com/book' },
   },
   {
+    key: 'turbo-search',
+    kind: 'TURBO_SEARCH',
+    title: 'Turbo AI Powered Search — ask for anything',
+    lines: [
+      'Repairs, parts, services, how-tos and straight answers in one search',
+      'Searches Top Speed and the web, and answers in plain words',
+      'Free to use — no account needed',
+    ],
+    cta: { label: 'Try Turbo Search', url: 'https://turbo-ai-powered-search.vercel.app/' },
+  },
+  {
     key: 'referral-rewards',
     kind: 'REFERRAL',
     title: 'Refer & earn — Top Speed referral rewards',
