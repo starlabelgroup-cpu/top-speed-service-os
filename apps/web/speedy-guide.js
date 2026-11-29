@@ -418,9 +418,16 @@
        stacks above it (PT-227 D-2: the pill rendered on top of the Guide). */
     var base = bar;
     var pill = document.querySelector('.tsp-btn');
-    if (pill && dockH(pill) && !pill.classList.contains('tsp-docked')) {
-      var pillTop = Math.max(0, window.innerHeight - Math.round(pill.getBoundingClientRect().top));
-      if (pillTop > base) base = pillTop;
+    if (pill && dockH(pill)) {
+      /* Geometry, not class (D-2 v3): the pill carries tsp-docked whenever
+         a .stickybar exists in the DOM - even display:none on desktop - so
+         the class says nothing about where the pill sits. The left-corner
+         pill is anchored at left:16px; the center-docked pill is not. */
+      var pr = pill.getBoundingClientRect();
+      if (pr.left <= 40) {
+        var pillTop = Math.max(0, window.innerHeight - Math.round(pr.top));
+        if (pillTop > base) base = pillTop;
+      }
     }
     var chip = document.getElementById('tsosAccountSwitcher');
     var chipH = dockH(chip);
