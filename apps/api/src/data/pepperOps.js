@@ -19,7 +19,7 @@
  */
 
 
-export const PEPPER_OPS_UPDATED = '2026-11-28';
+export const PEPPER_OPS_UPDATED = '2026-11-29';
 
 
 export const RULEBOOK = [
@@ -165,6 +165,7 @@ export const PEPPER_TASKS = {
     { id: 'PT-217', title: 'PEPPERLISTS — Figma DONE (brand + 10 web pages + 10 app screens, zGwqwERC4E5GOqYkRxvdwX); Expo app built + pushed (pepperlists-app main 6f3fc89b), EAS project 1b3eafc4 linked, first build submitting; remaining: APK delivery, tech pack onto pepperlists.com, live render verification', meta: 'Owner: Pepper · Open since 2026-11-28' },
     { id: 'PT-218', title: '3 more PepperLists Figma screens/pages (Ramone, 2026-11-28) — DONE: App 11 Checkout, App 12 Order Tracking, Web 11 Become a Seller designed + metadata-verified in zGwqwERC4E5GOqYkRxvdwX; the same run fixed app frames 06–10 overlapping 01–05 (moved to their own row)', meta: 'Owner: Pepper · Open since 2026-11-28 · Done 2026-11-28, closes on Ramone’s word' },
     { id: 'PT-219', title: 'SUPER LOGO DESIGNS for all apps — futuristic marks, lockups and launcher icons for Connect, Pro, Field Pro, Network Pro, Turbo Vault and PepperLists; then applied fleet-wide (rides PT-216)', meta: 'Owner: Pepper · Open since 2026-11-28' },
+    { id: 'PT-221', title: 'PROMOTIONS + ADS DISPLAY — GET /promotions feed + Offers embed LIVE and browser-verified on the flagship, cleanoutvents.com, topspeedrepairs.com (81 pages) and the shop; Connect + Pro v1.1.2 carry the in-app PromosSection (EAS builds bbb0eded / 509448c1 building — APKs on finish); remaining: the .net embed via repo-source edit + Ramone’s production promote (the local .net tree failed a security check)', meta: 'Owner: Pepper · Open since 2026-11-29' },
   ],
   waitingRamone: [
     { id: 'PT-201', title: 'Office OS one-time registration — service@ + master password (12+ chars); form verified ready', meta: 'Waiting since 2026-11-28' },
@@ -203,5 +204,6 @@ export const PEPPER_TASKS = {
     { id: 'PT-114', title: 'Turbo Smart AI Search Engine v3 — engine priority Claude main → OpenAI second → Gemini/Perplexity last; standalone CORS fix; web search live via OpenAI; grounding gate drilled (World Series question answered with real citations, repair questions stay grounded)', meta: 'Done 2026-11-28' },
     { id: 'PT-115', title: 'Turbo AI homepage rebuilt to Ramone’s uploaded concept — dark design, ask box with camera + mic + Turbo Auto, six action cards; browser-verified end to end', meta: 'Done 2026-11-28' },
     { id: 'PT-213', title: 'Turbo Search repo + standalone Vercel launch — github.com/starlabelgroup-cpu/turbo-ai-powered-search created with Muse app access, pushed and deployed; live at turbo-ai-powered-search.vercel.app', meta: 'Done 2026-11-28' },
+    { id: 'PT-220', title: 'SERVICE BOOK 2.0 — /book-os front door: System 1 Service Setters (appointments) + System 2 Service Dispatchers (live field panel) over one shared book; GET /bookos/service-book/overview staff-gated (401 verified); browser-verified after fixing the sign-in bounce that wiped the panel', meta: 'Done 2026-11-29' },
   ],
 };
