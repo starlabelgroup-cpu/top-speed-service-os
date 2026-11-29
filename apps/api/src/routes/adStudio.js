@@ -24,6 +24,7 @@ import {
   EXTERNAL_ADS, EXTERNAL_ADS_BOARD_LABEL, EXTERNAL_ADS_VERIFIED_ON,
   AD_SERVING_PROVIDER_ENTRIES, AD_SERVING_PROVIDERS_LABEL, AD_SERVING_PROVIDERS_VERIFIED_ON,
 } from '../data/externalAds.js';
+import { HOUSE_PROMOS } from '../data/promotions.js';
 import { POSTER_IMAGE_NAMES, SCENARIO_IMAGE_NAMES } from './app.js';
 import { publicAccess, publicPlan, requirePlanFeature, resolveAccess } from '../services/adPlans.js';
 import { campaignOutcomeReport, flywheelLoopStages, recordedCostCents } from '../services/adOutcomes.js';
@@ -1114,6 +1115,33 @@ router.get('/ad-studio/display', (req, res) => {
     if (campaign.bannerId) void bumpBannerCounter(campaign.bannerId, 'impressions');
   }
   return res.json({ data: campaigns.map(displayItem) });
+});
+
+// ─── Promotions feed (public, 2026-11-29) ────────────────────────────
+/**
+ * The unified promotions + ads feed behind the cross-platform promo
+ * display (Ramone directive 2026-11-29: customer apps + all public
+ * sites show promotions and ads). House promotions (the standing real
+ * offers in data/promotions.js) ride FIRST, then the same ACTIVE +
+ * BANNER campaigns the Flywheel display feed serves — house campaigns
+ * and owner-approved advertiser campaigns alike. Nothing unapproved
+ * can appear: promos are code-reviewed standing offers, and ads pass
+ * the Ad Studio owner-approval gate before they can be ACTIVE.
+ *
+ * Impressions are NOT bumped here (the /ad-studio/display serve owns
+ * impression counting); ad clicks still route through clickPath,
+ * which counts the click and lands the visitor on the destination.
+ */
+router.get('/promotions', (req, res) => {
+  const campaigns = store.adCampaigns
+    .filter((c) => c.status === 'ACTIVE' && c.placement === 'BANNER')
+    .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+  return res.json({
+    data: {
+      promos: HOUSE_PROMOS,
+      ads: campaigns.map((c) => ({ kind: 'ad', ...displayItem(c) })),
+    },
+  });
 });
 
 /**

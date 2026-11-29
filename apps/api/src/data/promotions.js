@@ -1,0 +1,56 @@
+/**
+ * House promotions — the standing, owner-approved Top Speed offers that
+ * ride the promotions feed ahead of Ad Studio ads (Ramone directive
+ * 2026-11-29: "Create apps display promotions and ads in all platforms"
+ * — customer apps + all public sites, promos + approved ads).
+ *
+ * HONESTY RULE: every entry here is a real, live program with its real
+ * terms, exactly as Ramone set them. No invented discounts, no figures
+ * he has not approved. If a program ends, remove its entry — the feed
+ * renders nothing for a promo that is not listed here.
+ *
+ * Programs (all live, see MEMORY.md):
+ *  1. Referral rewards (approved 2026-11-12): the referred friend gets
+ *     $25 off their first repair; the referrer earns a $25 credit per
+ *     completed referral, $35 each at 5–9 referrals, $50 each at 10+,
+ *     plus a $100 bonus at 10 referrals and $250 at 25; credits expire
+ *     12 months after issue. The monthly cap was never set by Ramone,
+ *     so no cap is stated.
+ *  2. Platform review credit: $25 credit for a platform review (live,
+ *     separate from the referral program).
+ *  3. Residential diagnostic: $99, collected at booking, credited
+ *     toward the approved repair, still due if the customer declines.
+ *     RESIDENTIAL ONLY — never present this price as commercial.
+ */
+export const HOUSE_PROMOS = [
+  {
+    id: 'promo-referral',
+    kind: 'promo',
+    advertiserName: 'Top Speed Appliance',
+    headline: 'Refer a friend — you both save $25',
+    copy: 'Your friend gets $25 off their first repair, and you earn a $25 credit for every completed referral — $35 each at 5–9 referrals, $50 each at 10+, with a $100 bonus at 10 and $250 at 25. Credits are good for 12 months.',
+    ctaText: 'Start referring',
+    ctaUrl: 'https://topspeedserviceos.com/app',
+    tag: 'Referral Program',
+  },
+  {
+    id: 'promo-diagnostic',
+    kind: 'promo',
+    advertiserName: 'Top Speed Appliance',
+    headline: '$99 diagnostic — credited toward your repair',
+    copy: 'For homes: the $99 diagnostic is credited toward your repair when you approve it. Flat $210 labor, parts separate, and every repair is backed by our 90-day parts & labor warranty.',
+    ctaText: 'Book Service',
+    ctaUrl: 'https://topspeedserviceos.com/book',
+    tag: 'Home Repairs',
+  },
+  {
+    id: 'promo-review-credit',
+    kind: 'promo',
+    advertiserName: 'Top Speed Appliance',
+    headline: 'Get a $25 credit for your review',
+    copy: 'Had a repair with us? Leave a review on the platform and earn a $25 credit toward your next service.',
+    ctaText: 'Open the app',
+    ctaUrl: 'https://topspeedserviceos.com/app',
+    tag: 'Loyalty',
+  },
+];
