@@ -71,23 +71,37 @@
      landed on top of each other. Measure the host button's real geometry
      and stack this pill 12px above its top whenever they would collide. */
   function stackAboveFloat() {
-    /* Measure every right-column float this pill could land on: a host
-       page's own button (.os-float-btn, the .net's Tell Speedy) and the
-       Speedy chat button (.tsw-btn), which the Speedy Guide's layout
-       conductor raises above tall bottom bars — on the /listings pages
-       that raised it straight into this pill's slot (PT-227 D-8). Stack
-       12px above the highest intruder. The conductor settles over
-       several seconds, so re-check on an interval as well as on resize. */
+    /* Stack this pill above whatever it would actually land on.
+       Geometry, not guesses (PT-227 D-8/D-12): a candidate counts when
+       its rect INTERSECTS the pill's rect — the old right-column-only
+       rule skipped wide launchers (a full-width Ask Speedy / Chat bar
+       starts left of mid-screen), and on a tablet that left this pill
+       sitting on top of the Ask Speedy option. Candidates: the host
+       page's own float (.os-float-btn), the Speedy chat button in all
+       its forms (.tsw-btn, #speedyBtn), and the bottom bars
+       (.stickybar, .os-stickybar). The Speedy panel itself is never a
+       candidate — while it is open the D-9 rule hides this pill.
+       Capped at 45% of the viewport so nothing can stack it away. */
+    var pill = btn.getBoundingClientRect();
+    if (!pill.height) return;
     var need = 0;
-    var floats = document.querySelectorAll('.os-float-btn, .tsw-btn, #speedyBtn');
+    var floats = document.querySelectorAll('.os-float-btn, .tsw-btn, #speedyBtn, .stickybar, .os-stickybar');
     for (var i = 0; i < floats.length; i++) {
-      var r = floats[i].getBoundingClientRect();
-      if (!r.height || r.left < window.innerWidth / 2) continue;
+      var f = floats[i];
+      if (f === btn || f === panel) continue;
+      var r = f.getBoundingClientRect();
+      if (!r.height || !r.width) continue;
+      var cs = window.getComputedStyle(f);
+      if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+      if (r.right <= pill.left || r.left >= pill.right) continue; // no horizontal overlap
+      if (r.bottom <= pill.top || r.top >= pill.bottom) continue; // no vertical overlap
       var n = (window.innerHeight - r.top) + 12;
       if (n > need) need = n;
     }
     if (!need) return;
-    var cur = btn.classList.contains('tsq-docked') ? 80 : 96;
+    var max = Math.round(window.innerHeight * 0.45);
+    if (need > max) need = max;
+    var cur = parseInt(btn.style.bottom, 10) || (btn.classList.contains('tsq-docked') ? 80 : 96);
     if (need > cur) {
       btn.style.bottom = need + 'px';
       panel.style.bottom = (need + 56) + 'px';
@@ -101,6 +115,16 @@
     stackAboveFloat();
     if (dockTries++ < 12) setTimeout(dockCheck, 400);
   })();
+  if (window.MutationObserver) {
+    var stackDeb = null;
+    var stackObs = new MutationObserver(function () {
+      if (stackDeb) return;
+      stackDeb = setTimeout(function () { stackDeb = null; stackAboveFloat(); }, 300);
+    });
+    stackObs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
+    setTimeout(function () { stackObs.disconnect(); }, 90000);
+  }
+  window.addEventListener('orientationchange', function () { setTimeout(stackAboveFloat, 350); });
   var stackWatch = 0;
   var stackTimer = setInterval(function () {
     stackAboveFloat();
