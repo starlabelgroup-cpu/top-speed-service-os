@@ -21,8 +21,8 @@
  */
 (function () {
   'use strict';
-  var API = 'https://topspeedserviceos.com/api/v1/promotions';
-  var CLICK_BASE = 'https://topspeedserviceos.com/api/v1';
+  var API = 'https://top-speed-service-os.vercel.app/api/v1/promotions';
+  var CLICK_BASE = 'https://top-speed-service-os.vercel.app/api/v1';
 
   var css = [
     '.tsp-btn{position:fixed;left:16px;bottom:16px;z-index:99990;display:none;align-items:center;gap:8px;',
