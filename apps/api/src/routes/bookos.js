@@ -1278,4 +1278,91 @@ router.put('/bookos/capacity-settings', ...staffOnly, async (req, res) => {
   return res.json({ data: { settings } });
 });
 
+
+/* =====================================================================
+ * Service Book 2.0 (Ramone, 2026-11-29): ONE book, two systems.
+ * This overview is the shared record both systems work from — the
+ * same store.bookings the setter queue, the appointments, the
+ * dispatch board and the ops queues already read. System 1
+ * (Service Setters — appointment setting) and System 2 (Service
+ * Dispatchers — field management) are two views over this one
+ * payload; nothing here stores a second copy of anything.
+ * ===================================================================== */
+router.get('/bookos/service-book/overview', ...staffOnly, async (req, res) => {
+  const date = todayDateString();
+  const bookings = visibleBookings(req);
+  const active = bookings.filter((b) => b.status !== 'CANCELLED');
+  const byStatus = {};
+  for (const b of active) byStatus[b.status] = (byStatus[b.status] || 0) + 1;
+  const todaysAppointments = active.filter(
+    (b) => b.appointment?.status === 'SET' && b.appointment.date === date,
+  );
+  const appointmentsByWindow = {};
+  for (const b of todaysAppointments) {
+    const w = b.appointment.window || 'UNSET';
+    appointmentsByWindow[w] = (appointmentsByWindow[w] || 0) + 1;
+  }
+  const complaints = await complaintSignals(req);
+  const exceptions = deriveExceptions(bookings, { complaints });
+  const exceptionCounts = {};
+  for (const item of exceptions) exceptionCounts[item.type] = (exceptionCounts[item.type] || 0) + 1;
+  const recovery = deriveRecoveryQueues(bookings);
+  const recoveryCounts = {};
+  for (const [key, rows] of Object.entries(recovery)) recoveryCounts[key] = rows.length;
+  const settings = await loadDispatchSettings(req.companyId);
+  const technicians = (store.providers || []).filter((p) => p.active);
+  const ceilingJobs = capacityCeiling({ technicians: technicians.length, settings });
+  const fieldTechs = technicians
+    .map((p) => {
+      const jobs = todaysAppointments.filter((b) => b.dispatch?.providerId === p.id);
+      return {
+        providerId: p.id,
+        businessName: p.businessName,
+        system: p.companyCrew ? 'COMPANY' : 'NETWORK',
+        jobsToday: jobs.length,
+        jobs: jobs.map((b) => ({
+          bookingId: b.id,
+          referenceCode: b.referenceCode || null,
+          status: b.status,
+          window: b.appointment?.window || null,
+          city: b.city,
+          appliance: b.appliance,
+        })),
+      };
+    })
+    .filter((t) => t.jobsToday > 0);
+  return res.json({
+    data: {
+      product: 'Service Book 2.0',
+      generatedAt: new Date().toISOString(),
+      date,
+      book: { totalActive: active.length, byStatus },
+      setters: {
+        queueWaiting: byStatus.PENDING_DISPATCH || 0,
+        appointmentsToday: todaysAppointments.length,
+        appointmentsByWindow,
+        areaReview: active.filter((b) => effectiveAreaStatus(b) === 'AREA_REVIEW').length,
+        waitlist: active.filter((b) => effectiveAreaStatus(b) === 'OUT_OF_AREA').length,
+        recovery: recoveryCounts,
+      },
+      dispatchers: {
+        board: {
+          pendingDispatch: byStatus.PENDING_DISPATCH || 0,
+          matchPendingApproval: byStatus.MATCH_PENDING_APPROVAL || 0,
+          confirmed: byStatus.CONFIRMED || 0,
+          completed: byStatus.COMPLETED || 0,
+        },
+        exceptions: { total: exceptions.length, counts: exceptionCounts },
+        capacity: {
+          technicians: technicians.length,
+          ceilingJobs,
+          bookedToday: todaysAppointments.length,
+          remainingJobs: Math.max(0, ceilingJobs - todaysAppointments.length),
+        },
+        fieldTechs,
+      },
+    },
+  });
+});
+
 export default router;

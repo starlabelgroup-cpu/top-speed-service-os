@@ -11,7 +11,7 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Appliance Pro" />
-<title>Service Book Pro — Top Speed CRM Dispatch Console</title>
+<title>Service Book 2.0 — Appointment Setting &amp; Dispatch | Top Speed</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0A265C;--navy2:#061A42;--blue:#0066FF;--sky:#00AEEF;--red:#E30613;--bg:#EEF2F8;--card:#fff;--ink:#0F1E3D;--mut:#64748B;--line:#DCE4F0;--green:#0E9F6E;--amber:#D97706;--chip:#EAF0FF}
@@ -140,7 +140,7 @@ body:not(.live) .gated{display:none!important}</style>
 <body class="cc-bookos">
 <div class="flag"></div>
 <header class="top"><div class="topin">
-<div class="brand"><div class="logo">TS</div><div><h1>Service Book Pro</h1><p>Dispatch Console • Top Speed CRM • Service Setters</p></div></div>
+<div class="brand"><div class="logo">TS</div><div><h1>Service Book 2.0</h1><p>One book • Service Setters + Service Dispatchers • Top Speed CRM</p></div></div>
 <div class="pills"><span class="pill live" id="modePill">● STAFF ONLY</span><span class="pill">Thu, Nov 5, 2026 • Broward</span><a class="pill red" href="tel:8444607038" style="text-decoration:none"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 3.6h3.4l1.4 4.2-2.1 1.7a13.5 13.5 0 0 0 6.2 6.2l1.7-2.1 4.2 1.4v3.4a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 3.2 5.7a2 2 0 0 1 2-2.1z"/><path d="M4 21.2h16" stroke="#E8322E"/></svg> 844-460-7038</a><span class="cmenu-wrap"><button class="pill cmenu-btn" type="button" onclick="cmenuToggle()"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg> Consoles</button><span class="cmenu" id="cmenuPanel">
 <a href="/applianceman">ApplianceMan<small>The super-manager directory</small></a>
 <a href="/dispatch-dashboard">Dispatch Dashboard<small>Service Setters — intake, assignment, board</small></a>
@@ -154,6 +154,33 @@ body:not(.live) .gated{display:none!important}</style>
 <button type="button" onclick="staffSignOut()">Sign out</button>
 </span></span></div>
 </div></header>
+<!-- SERVICE BOOK 2.0 — TWO SYSTEMS, ONE BOOK (Ramone 2026-11-29) -->
+<style>
+.sb2band{max-width:1280px;margin:14px auto 0;padding:0 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.sb2tab{flex:1 1 260px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;cursor:pointer;color:inherit;font:inherit}
+.sb2tab b{display:block;font-size:16px}
+.sb2tab small{opacity:.75}
+.sb2tab.on{border-color:#E8322E;box-shadow:0 0 0 1px #E8322E inset}
+.sb2one{align-self:center;opacity:.8;font-size:13px;padding:4px 2px}
+.sb2stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding:0 16px 12px}
+.sb2tech{border-top:1px solid var(--line);padding:10px 0}
+.sb2chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:12px;margin-left:8px;opacity:.85}
+</style>
+<div class="sb2band" role="tablist" aria-label="Service Book 2.0 systems">
+<button type="button" class="sb2tab on" id="sb2TabSetters" onclick="sb2Show('setters')"><b>System 1 — Service Setters</b><small>Appointment Setting System — the console below</small></button>
+<button type="button" class="sb2tab" id="sb2TabField" onclick="sb2Show('field')"><b>System 2 — Service Dispatchers</b><small>Field Management System — board, techs, capacity, exceptions</small></button>
+<span class="sb2one">One Service Book 2.0 — both systems work the same book.</span>
+</div>
+<section class="panel" id="sb2FieldPanel" style="display:none;margin:14px auto 0;max-width:1248px" aria-label="Service Dispatchers — Field Management System">
+<div class="ph"><div><h2>Service Dispatchers — Field Management</h2><p>Live from the same Service Book the setters work: board state, techs in the field, capacity and exceptions. <span id="sb2FieldWhen"></span></p></div><span class="badge">LIVE</span></div>
+<div class="sb2stats" id="sb2FieldStats"></div>
+<div id="sb2FieldTechs" style="padding:0 16px 8px"></div>
+<div id="sb2FieldExc" style="padding:0 16px 12px"></div>
+<div style="padding:0 16px 16px;display:flex;gap:10px;flex-wrap:wrap">
+<a class="pill red" style="text-decoration:none" href="/dispatch-dashboard">Open the full Dispatch Dashboard</a>
+<button type="button" class="pill" onclick="sb2LoadField()">Refresh field data</button>
+</div>
+</section>
 
 <main class="wrap">
 <img src="/api/v1/app/scenario-images/dispatch-morning-board.webp" alt="Illustration: the Service Setters morning dispatch board — the day's jobs, windows and routes laid out before the first van rolls" style="width:min(480px,100%);height:auto;border-radius:14px;display:block;margin:0 0 16px" loading="lazy">
@@ -327,7 +354,7 @@ body:not(.live) .gated{display:none!important}</style>
 <div class="areas"><b style="color:#fff">One system, two doors:</b> Customers enter at <b style="color:#fff">topspeedappliance.net</b> · Providers join at <b style="color:#fff">topspeedapplianceservice.com</b> · Service Setters run both from this Book OS. &nbsp;|&nbsp; Serving Fort Lauderdale, Sunrise, Plantation, Davie, Hollywood, Pompano Beach, Coral Springs, Tamarac, Lauderdale Lakes, Lauderhill, Weston &amp; Pembroke Pines.</div>
 </section>
 
-<footer>Top Speed Appliance LLC • Service Book Pro • Top Speed CRM • $99 diagnostic collected at booking, credited toward repair • 844-460-7038</footer>
+<footer>Top Speed Appliance LLC • Service Book 2.0 • Top Speed CRM • $99 diagnostic collected at booking, credited toward repair • 844-460-7038</footer>
 </main>
 <div class="toast" id="toast"></div>
 
@@ -2293,6 +2320,70 @@ function plchqSynOutcome(i,status){
     }
   },500);
 })();
+</script>
+
+<script>
+var sb2FieldLoaded = false;
+function sb2Show(which) {
+  var f = which === 'field';
+  document.getElementById('sb2TabSetters').classList.toggle('on', !f);
+  document.getElementById('sb2TabField').classList.toggle('on', f);
+  document.getElementById('sb2FieldPanel').style.display = f ? '' : 'none';
+  if (f && !sb2FieldLoaded) sb2LoadField();
+}
+function sb2Card(parent, label, value, sub) {
+  var d = document.createElement('div'); d.className = 'metric';
+  var s = document.createElement('small'); s.textContent = label;
+  var b = document.createElement('b'); b.textContent = value;
+  var sp = document.createElement('span'); sp.textContent = sub || '';
+  d.appendChild(s); d.appendChild(b); d.appendChild(sp); parent.appendChild(d);
+}
+function sb2LoadField() {
+  var stats = document.getElementById('sb2FieldStats');
+  var techs = document.getElementById('sb2FieldTechs');
+  var exc = document.getElementById('sb2FieldExc');
+  stats.textContent = ''; techs.textContent = ''; exc.textContent = '';
+  sb2Card(stats, 'Field board', 'Loading…', 'Reading the one Service Book');
+  apiFetch('/bookos/service-book/overview').then(function (j) {
+    var d = (j && j.data) || {};
+    var dsp = d.dispatchers || {}; var brd = dsp.board || {}; var cap = dsp.capacity || {};
+    var ex = dsp.exceptions || {}; var set = d.setters || {};
+    stats.textContent = '';
+    sb2Card(stats, 'Confirmed on board', String(brd.confirmed || 0), 'Dispatched & confirmed for today');
+    sb2Card(stats, 'Awaiting approval', String(brd.matchPendingApproval || 0), 'Matched — a dispatcher approves');
+    sb2Card(stats, 'Waiting to dispatch', String(brd.pendingDispatch || 0), 'In the setter queue now: ' + String(set.queueWaiting || 0));
+    sb2Card(stats, 'Exceptions open', String(ex.total || 0), 'Need office intervention');
+    sb2Card(stats, 'Capacity today', String(cap.bookedToday || 0) + ' / ' + String(cap.ceilingJobs || 0), String(cap.remainingJobs || 0) + ' jobs of room left');
+    sb2Card(stats, 'Jobs in the book', String((d.book || {}).totalActive || 0), 'One record, both systems');
+    document.getElementById('sb2FieldWhen').textContent = 'Updated ' + new Date(d.generatedAt || Date.now()).toLocaleTimeString() + ' • ' + (d.date || '');
+    var list = dsp.fieldTechs || [];
+    if (!list.length) {
+      var p = document.createElement('p'); p.textContent = 'No techs have appointed jobs today yet. As setters set appointments and dispatchers confirm them, the field roster appears here.';
+      techs.appendChild(p);
+    } else {
+      list.forEach(function (tech) {
+        var row = document.createElement('div'); row.className = 'sb2tech';
+        var head = document.createElement('b'); head.textContent = tech.businessName || 'Technician';
+        var chip = document.createElement('span'); chip.className = 'sb2chip'; chip.textContent = (tech.system || '') + ' • ' + tech.jobsToday + ' job' + (tech.jobsToday === 1 ? '' : 's') + ' today';
+        row.appendChild(head); row.appendChild(chip);
+        (tech.jobs || []).forEach(function (job) {
+          var line = document.createElement('div');
+          line.textContent = (job.referenceCode || job.bookingId) + ' • ' + (job.window || 'window unset') + ' • ' + (job.city || '') + ' • ' + (job.appliance || '') + ' • ' + (job.status || '');
+          row.appendChild(line);
+        });
+        techs.appendChild(row);
+      });
+    }
+    var counts = ex.counts || {}; var kinds = Object.keys(counts);
+    var ep = document.createElement('p');
+    ep.textContent = kinds.length ? 'Exceptions by type: ' + kinds.map(function (k) { return k + ' × ' + counts[k]; }).join(' • ') : 'No exceptions open — the field is clear.';
+    exc.appendChild(ep);
+    sb2FieldLoaded = true;
+  }).catch(function () {
+    stats.textContent = '';
+    sb2Card(stats, 'Field board', 'Sign in', 'Sign in with your staff account to load live field data.');
+  });
+}
 </script>
 </body>
 </html>
