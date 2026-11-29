@@ -179,12 +179,31 @@
     });
     recs.style.display = 'flex';
   }
+  // One automatic retry behind a timeout: a cold function or a dropped
+  // connection on the visitor's network must not dead-end the panel on
+  // the first try (PT-227 D-11).
+  function fetchJson(url, opts, timeoutMs) {
+    function attempt(left) {
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = ctl ? setTimeout(function () { ctl.abort(); }, timeoutMs) : null;
+      var o = opts || {};
+      if (ctl) o.signal = ctl.signal;
+      return fetch(url, o)
+        .then(function (res) { return res.json(); })
+        .then(function (data) { if (timer) clearTimeout(timer); return data; })
+        .catch(function (err) {
+          if (timer) clearTimeout(timer);
+          if (left > 0) return new Promise(function (res2) { setTimeout(res2, 900); }).then(function () { return attempt(left - 1); });
+          throw err;
+        });
+    }
+    return attempt(1);
+  }
   function doSearch(q, keepAnswer) {
     if (!q) return;
     if (!keepAnswer) answer.style.display = 'none';
     status.textContent = 'Searching everything…';
-    fetch(API + '/turbo-search/search?sources=super&limit=6&q=' + encodeURIComponent(q))
-      .then(function (res) { return res.json(); })
+    fetchJson(API + '/turbo-search/search?sources=super&limit=6&q=' + encodeURIComponent(q), null, 20000)
       .then(function (data) {
         if (!data.ok) { status.textContent = 'Search hit a problem — please try again.'; return; }
         status.textContent = data.count ? data.count + ' result' + (data.count === 1 ? '' : 's') : 'No matches — try different words, or call (844) 460-7038.';
@@ -196,12 +215,11 @@
   function doAsk(q) {
     if (!q) return;
     status.textContent = 'Turbo is checking published information…';
-    fetch(API + '/turbo-search/ask', {
+    fetchJson(API + '/turbo-search/ask', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ question: q }),
-    })
-      .then(function (res) { return res.json(); })
+    }, 45000)
       .then(function (data) {
         if (!data.ok) { status.textContent = data.error || 'Ask hit a problem — please try again.'; return; }
         status.textContent = '';
