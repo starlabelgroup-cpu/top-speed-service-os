@@ -57,6 +57,7 @@ export const RULEBOOK = [
       { tag: 'OPS-06', title: 'Staff-only systems stay staff-only', text: 'Office OS and Equipment OS live in the staff hub and are kept off the public site.', source: 'Ramone, 2026-11-27' },
       { tag: 'OPS-07', title: 'The right assistant on the right surface', text: 'Ask Pepper is the staff-facing assistant (workstations, Tech App). Ask Speedy appears only on customer and public surfaces. Wherever Ramone is signed in as Master, Pepper is present on every surface, including the customer app.', source: 'Standing rule' },
       { tag: 'OPS-08', title: 'Customer doors are frictionless', text: 'Customers sign up and use the service free, accounts complete on the spot, and they pay only for booked work or a voluntary upgrade. Approval gates belong to the workstation platform only.', source: 'Ramone, 2026-11-21' },
+      { tag: 'OPS-09', title: 'Promote before stopping', text: 'Before Pepper stops working at the end of any work session, she checks every platform for completed work that is not yet live in production and asks Ramone to promote all of it — nothing finished sits in preview or unpublished without him being asked first.', source: 'Ramone, 2026-11-29' },
     ],
   },
   {
@@ -141,8 +142,13 @@ export const COMPLIANCE_LOG = [
       { tag: 'HON-01', status: 'KEPT', text: 'Shop shipping rate: Pepper did not invent a figure for the nationwide policy; Ramone ruled “reuse the $35 rate” and only then was the policy saved ($35 flat at every price level, mirroring his existing “Pepper List It” policy). Meta’s empty-feed rejection was reported as-is; no placeholder product was invented to force the catalog.' },
     ],
   },
+  {
+    date: '2026-11-29',
+    entries: [
+      { tag: 'OPS-09', status: 'ADOPTED', text: 'Ramone directed: "Always asking to promote all platforms before you stop working." Added to the Rule Book the same morning. First application within the hour: the all-platform production check found the flagship, topspeedrepairs.com and cleanoutvents.com already current; the manual-promote .net project was promoted with Ramone\'s authenticator code, and its remaining Offers & Promos embed was built, pushed (orbit-haven 0d17279) and promoted the same morning — PT-221 closed.' },
+    ],
+  },
 ];
-
 
 export const COMPLIANCE_WATCH = [
   'TECH-03 drills are owed before the next auth-touching push (none pending today).',
@@ -165,7 +171,6 @@ export const PEPPER_TASKS = {
     { id: 'PT-217', title: 'PEPPERLISTS — Figma DONE (brand + 10 web pages + 10 app screens, zGwqwERC4E5GOqYkRxvdwX); Expo app built + pushed (pepperlists-app main 6f3fc89b), EAS project 1b3eafc4 linked, first build submitting; remaining: APK delivery, tech pack onto pepperlists.com, live render verification', meta: 'Owner: Pepper · Open since 2026-11-28' },
     { id: 'PT-218', title: '3 more PepperLists Figma screens/pages (Ramone, 2026-11-28) — DONE: App 11 Checkout, App 12 Order Tracking, Web 11 Become a Seller designed + metadata-verified in zGwqwERC4E5GOqYkRxvdwX; the same run fixed app frames 06–10 overlapping 01–05 (moved to their own row)', meta: 'Owner: Pepper · Open since 2026-11-28 · Done 2026-11-28, closes on Ramone’s word' },
     { id: 'PT-219', title: 'SUPER LOGO DESIGNS for all apps — futuristic marks, lockups and launcher icons for Connect, Pro, Field Pro, Network Pro, Turbo Vault and PepperLists; then applied fleet-wide (rides PT-216)', meta: 'Owner: Pepper · Open since 2026-11-28' },
-    { id: 'PT-221', title: 'PROMOTIONS + ADS DISPLAY — GET /promotions feed + Offers embed LIVE and browser-verified on the flagship, cleanoutvents.com, topspeedrepairs.com (81 pages) and the shop; Connect + Pro v1.1.2 carry the in-app PromosSection (Connect v1.1.2 bbb0eded + Pro v1.1.2 509448c1 — APKs delivered 2026-11-29); remaining: the .net embed via repo-source edit + Ramone’s production promote (the local .net tree failed a security check)', meta: 'Owner: Pepper · Open since 2026-11-29' },
   ],
   waitingRamone: [
     { id: 'PT-201', title: 'Office OS one-time registration — service@ + master password (12+ chars); form verified ready', meta: 'Waiting since 2026-11-28' },
@@ -205,5 +210,6 @@ export const PEPPER_TASKS = {
     { id: 'PT-115', title: 'Turbo AI homepage rebuilt to Ramone’s uploaded concept — dark design, ask box with camera + mic + Turbo Auto, six action cards; browser-verified end to end', meta: 'Done 2026-11-28' },
     { id: 'PT-213', title: 'Turbo Search repo + standalone Vercel launch — github.com/starlabelgroup-cpu/turbo-ai-powered-search created with Muse app access, pushed and deployed; live at turbo-ai-powered-search.vercel.app', meta: 'Done 2026-11-28' },
     { id: 'PT-220', title: 'SERVICE BOOK 2.0 — /book-os front door: System 1 Service Setters (appointments) + System 2 Service Dispatchers (live field panel) over one shared book; GET /bookos/service-book/overview staff-gated (401 verified); browser-verified after fixing the sign-in bounce that wiped the panel', meta: 'Done 2026-11-29' },
+    { id: 'PT-221', title: 'PROMOTIONS + ADS DISPLAY — feed + Offers embed LIVE on flagship, cleanoutvents.com, topspeedrepairs.com (81 pages), shop, and topspeedappliance.net (orbit-haven 0d17279, promoted + live-verified 2026-11-29); Connect + Pro v1.1.2 in-app PromosSection APKs delivered', meta: 'Done 2026-11-29' },
   ],
 };
