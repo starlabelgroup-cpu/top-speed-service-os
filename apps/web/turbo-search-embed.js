@@ -70,11 +70,22 @@
      landed on top of each other. Measure the host button's real geometry
      and stack this pill 12px above its top whenever they would collide. */
   function stackAboveFloat() {
-    var f = document.querySelector('.os-float-btn');
-    if (!f) return;
-    var r = f.getBoundingClientRect();
-    if (!r.height) return;
-    var need = (window.innerHeight - r.top) + 12;
+    /* Measure every right-column float this pill could land on: a host
+       page's own button (.os-float-btn, the .net's Tell Speedy) and the
+       Speedy chat button (.tsw-btn), which the Speedy Guide's layout
+       conductor raises above tall bottom bars — on the /listings pages
+       that raised it straight into this pill's slot (PT-227 D-8). Stack
+       12px above the highest intruder. The conductor settles over
+       several seconds, so re-check on an interval as well as on resize. */
+    var need = 0;
+    var floats = document.querySelectorAll('.os-float-btn, .tsw-btn, #speedyBtn');
+    for (var i = 0; i < floats.length; i++) {
+      var r = floats[i].getBoundingClientRect();
+      if (!r.height || r.left < window.innerWidth / 2) continue;
+      var n = (window.innerHeight - r.top) + 12;
+      if (n > need) need = n;
+    }
+    if (!need) return;
     var cur = btn.classList.contains('tsq-docked') ? 80 : 96;
     if (need > cur) {
       btn.style.bottom = need + 'px';
@@ -89,6 +100,11 @@
     stackAboveFloat();
     if (dockTries++ < 12) setTimeout(dockCheck, 400);
   })();
+  var stackWatch = 0;
+  var stackTimer = setInterval(function () {
+    stackAboveFloat();
+    if (++stackWatch >= 20) clearInterval(stackTimer);
+  }, 1000);
   window.addEventListener('resize', stackAboveFloat);
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-label', 'Turbo AI Powered Search');
