@@ -45,6 +45,7 @@
     '.tsw-title{display:block;font-weight:700;font-size:15px;color:#0A265C;text-decoration:none;margin-bottom:3px}',
     '.tsw-snip{margin:0;color:#33445E;font-size:13.5px;line-height:1.5}',
     '@media(max-width:640px){.tsw-btn{bottom:88px;right:12px}.tsw-panel{right:12px;bottom:142px}}',
+    '@media(max-width:760px){.tsw-btn.tsw-docked{bottom:calc(80px + env(safe-area-inset-bottom,0px));right:14px}.tsw-panel.tsw-docked{bottom:calc(140px + env(safe-area-inset-bottom,0px));right:12px}}',
   ].join('\n');
   document.head.appendChild(style);
 
@@ -58,6 +59,19 @@
   var btn = el('button', 'tsw-btn', 'Turbo Search');
   btn.setAttribute('aria-label', 'Open Turbo AI Powered Search');
   var panel = el('div', 'tsw-panel');
+  /* On pages with a bottom action bar (flagship .stickybar / .net
+     .os-stickybar), join the single float row above the bar instead of
+     stacking over the chat button. The bar may render after this script
+     (React), so re-check briefly. */
+  var dockTries = 0;
+  (function dockCheck() {
+    if (document.querySelector('.stickybar, .os-stickybar')) {
+      btn.classList.add('tsw-docked');
+      panel.classList.add('tsw-docked');
+      return;
+    }
+    if (dockTries++ < 12) setTimeout(dockCheck, 400);
+  })();
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-label', 'Turbo AI Powered Search');
 

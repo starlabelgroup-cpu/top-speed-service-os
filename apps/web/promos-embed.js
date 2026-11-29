@@ -34,6 +34,7 @@
     'max-height:min(70vh,560px);overflow:auto;background:#0a1428;color:#eef2f7;border:1px solid #2b4a7f;',
     'border-radius:16px;box-shadow:0 18px 48px rgba(2,8,23,.55);display:none;font-family:Inter,system-ui,sans-serif}',
     '.tsp-panel.tsp-on{display:block}',
+    '@media(max-width:760px){.tsp-btn.tsp-docked{left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom,0px))}.tsp-panel.tsp-docked{left:50%;transform:translateX(-50%);bottom:calc(140px + env(safe-area-inset-bottom,0px))}}',
     '.tsp-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px}',
     '.tsp-head b{font-size:16px;letter-spacing:.02em}',
     '.tsp-x{background:none;border:0;color:#9fb4d0;font-size:20px;cursor:pointer;line-height:1;padding:2px 4px}',
@@ -89,6 +90,18 @@
 
     var panel = el('div', 'tsp-panel');
     panel.setAttribute('role', 'dialog');
+    /* On pages with a bottom action bar, center the pill above the bar
+       (over its middle Call button) instead of covering the bar's left
+       button. The bar may render after this script, so re-check. */
+    var dockTries = 0;
+    (function dockCheck() {
+      if (document.querySelector('.stickybar, .os-stickybar')) {
+        btn.classList.add('tsp-docked');
+        panel.classList.add('tsp-docked');
+        return;
+      }
+      if (dockTries++ < 12) setTimeout(dockCheck, 400);
+    })();
     panel.setAttribute('aria-label', 'Offers and promotions');
     var head = el('div', 'tsp-head');
     head.appendChild(el('b', null, 'Offers & Promotions'));
