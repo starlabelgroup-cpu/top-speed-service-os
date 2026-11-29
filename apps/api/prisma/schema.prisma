@@ -155,6 +155,20 @@ model User {
   layer2Required Boolean @default(false)
   layer2Phone    String?
   layer2Channel  String?
+  // Authenticator app (TOTP) — PT-229 (2026-11-29): the third Layer 2
+  // channel ('AUTHENTICATOR' in layer2Channel), the standard RFC 6238
+  // code system. totpSecretEnc holds the confirmed secret ONLY as an
+  // AES-256-GCM envelope (services/totp.js; key derived from
+  // JWT_SECRET) — plaintext is never stored. totpPendingEnc is the
+  // same envelope for an unconfirmed setup key. totpRecovery is a
+  // JSON array of scrypt hashes of the single-use recovery codes.
+  // totpLastCounter is the highest accepted TOTP counter (replay
+  // protection). All null until the account enrolls.
+  totpSecretEnc   String?
+  totpPendingEnc  String?
+  totpEnabledAt   DateTime?
+  totpRecovery    Json?
+  totpLastCounter Int?
   // Tech settings (2026-11-19, Directive 6): per-account field-tech
   // settings that have no shared record to live on — vehicle,
   // notification preferences, and a company tech's personal service

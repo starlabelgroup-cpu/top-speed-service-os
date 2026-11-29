@@ -5,8 +5,12 @@ import { recordSignInSession } from '../services/sessions.js';
 import { termsStatusForUser } from '../services/legalTerms.js';
 import { publicUser } from './auth.js';
 import {
+  beginTotpEnrollment,
+  confirmTotpEnrollment,
+  disableTotp,
   layer2StatusView,
   layer2UsersRepo,
+  regenerateTotpRecovery,
   sendLayer2Code,
   updateLayer2Settings,
   verifyLayer2Code,
@@ -30,7 +34,11 @@ const router = Router();
 
 const sendSchema = z.object({
   challenge: z.string().min(10).max(4096),
-  channel: z.enum(['EMAIL', 'SMS', 'email', 'sms']).optional(),
+  channel: z.enum(['EMAIL', 'SMS', 'AUTHENTICATOR', 'email', 'sms', 'authenticator']).optional(),
+});
+
+const totpCodeSchema = z.object({
+  code: z.string().trim().min(1).max(32),
 });
 
 const verifySchema = z.object({
@@ -39,7 +47,7 @@ const verifySchema = z.object({
 });
 
 const settingsSchema = z.object({
-  channel: z.enum(['EMAIL', 'SMS', 'email', 'sms']).optional(),
+  channel: z.enum(['EMAIL', 'SMS', 'AUTHENTICATOR', 'email', 'sms', 'authenticator']).optional(),
   phone: z.string().trim().max(30).nullable().optional(),
 });
 
@@ -158,6 +166,65 @@ router.post('/auth/layer2/disable', authenticate, async (req, res) => {
     if (!user) return res.status(404).json({ error: 'Account not found' });
     const view = await updateLayer2Settings(user, { required: false });
     return res.json({ layer2: view });
+  } catch (error) {
+    return serviceError(res, error);
+  }
+});
+
+// ---------------------------------------------------------------------------
+// Authenticator app (TOTP) enrollment — PT-229. Session-only, like
+// every settings route above: begin returns the one-time setup key
+// (QR SVG + manual secret); confirm takes the first live code and
+// returns the recovery codes exactly once; disable and regenerate
+// both demand proof of possession first.
+// ---------------------------------------------------------------------------
+router.post('/auth/layer2/totp/begin', authenticate, async (req, res) => {
+  try {
+    const user = await layer2UsersRepo.findById(req.user.id);
+    if (!user) return res.status(404).json({ error: 'Account not found' });
+    return res.json({ authenticator: await beginTotpEnrollment(user) });
+  } catch (error) {
+    return serviceError(res, error);
+  }
+});
+
+router.post('/auth/layer2/totp/confirm', authenticate, async (req, res) => {
+  const parsed = totpCodeSchema.safeParse(req.body ?? {});
+  if (!parsed.success) {
+    return res.status(400).json({ error: 'Invalid confirm request', details: parsed.error.flatten() });
+  }
+  try {
+    const user = await layer2UsersRepo.findById(req.user.id);
+    if (!user) return res.status(404).json({ error: 'Account not found' });
+    return res.json(await confirmTotpEnrollment(user, parsed.data.code));
+  } catch (error) {
+    return serviceError(res, error);
+  }
+});
+
+router.post('/auth/layer2/totp/disable', authenticate, async (req, res) => {
+  const parsed = totpCodeSchema.safeParse(req.body ?? {});
+  if (!parsed.success) {
+    return res.status(400).json({ error: 'Invalid disable request', details: parsed.error.flatten() });
+  }
+  try {
+    const user = await layer2UsersRepo.findById(req.user.id);
+    if (!user) return res.status(404).json({ error: 'Account not found' });
+    return res.json(await disableTotp(user, parsed.data.code));
+  } catch (error) {
+    return serviceError(res, error);
+  }
+});
+
+router.post('/auth/layer2/totp/recovery', authenticate, async (req, res) => {
+  const parsed = totpCodeSchema.safeParse(req.body ?? {});
+  if (!parsed.success) {
+    return res.status(400).json({ error: 'Invalid recovery request', details: parsed.error.flatten() });
+  }
+  try {
+    const user = await layer2UsersRepo.findById(req.user.id);
+    if (!user) return res.status(404).json({ error: 'Account not found' });
+    return res.json(await regenerateTotpRecovery(user, parsed.data.code));
   } catch (error) {
     return serviceError(res, error);
   }

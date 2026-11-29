@@ -3,6 +3,17 @@ import { ROLES } from '../config/security.js';
 import { createId, store } from '../data/store.js';
 import { DATABASE_ENABLED, db } from '../db/client.js';
 import { hashPassword, verifyPassword } from './passwords.js';
+import {
+  decryptSecret,
+  encryptSecret,
+  generateRecoveryCodes,
+  generateTotpSecret,
+  hashRecoveryCodes,
+  matchRecoveryCode,
+  otpauthUri,
+  verifyTotp,
+} from './totp.js';
+import { qrSvg } from './qrCodes.js';
 import { isMasterAccount } from './speedyVerify.js';
 import { queueNotification } from './notifications.js';
 import { channelConfigured, drainEntries, normalizePhone, twilioTrialState } from './senders.js';
@@ -44,6 +55,15 @@ import { channelConfigured, drainEntries, normalizePhone, twilioTrialState } fro
  * routes/speedyVerify.js. The Master is exempt by construction, not
  * by a flag someone could flip.
  *
+ * PT-229 (2026-11-29, Ramone's directive — "same code system like
+ * others", scope: the Vault + ALL workstation/staff sign-ins) adds
+ * the AUTHENTICATOR channel: RFC 6238 TOTP (services/totp.js) with
+ * QR enrollment and single-use recovery codes, and makes Layer 2
+ * mandatory by role for every staff role (LAYER2_MANDATORY_ROLES).
+ * EMAIL stays the always-available fallback channel, so a staff
+ * member whose authenticator is not set up yet still completes
+ * sign-in with an emailed code — the mandate cannot lock staff out.
+ *
  * Codes are 6 digits, stored ONLY as a scrypt hash (services/
  * passwords format) on the LoginChallenge row, and never logged.
  * Delivery goes through the real notification outbox + senders
@@ -80,8 +100,31 @@ export const LAYER2 = {
 export function layer2RoleMandatory(user) {
   if (!user) return false;
   const roles = Array.isArray(user.roles) ? user.roles : [];
-  return roles.includes(ROLES.CONTENT_CREATOR);
+  return roles.some((role) => LAYER2_MANDATORY_ROLES.includes(role));
 }
+
+/**
+ * Roles whose Layer 2 step is mandatory BY ROLE. Content Creator /
+ * Publisher came first (2026-11-19). PT-229 (2026-11-29, Ramone's
+ * directive: 2-step on the Vault + ALL workstation/staff sign-ins)
+ * extends the mandate to every staff role that signs in to a
+ * workstation or a tech app: platform/company admins, Service
+ * Setters dispatchers, provider owners, and both technician
+ * families. COMPANY_OWNER is deliberately absent — the Master is
+ * exempt by Rule Zero and layer2Applies() short-circuits him before
+ * this list is ever read. Customer and self-serve marketing roles
+ * keep the existing contract (on for new accounts, opt-in for
+ * grandfathered ones).
+ */
+export const LAYER2_MANDATORY_ROLES = [
+  ROLES.CONTENT_CREATOR,
+  ROLES.PLATFORM_ADMIN,
+  ROLES.COMPANY_ADMIN,
+  ROLES.DISPATCHER,
+  ROLES.PROVIDER_OWNER,
+  ROLES.PROVIDER_TECH,
+  ROLES.TECHNICIAN,
+];
 
 export function layer2Applies(user) {
   return Boolean(user) && !isMasterAccount(user) && (user.layer2Required === true || layer2RoleMandatory(user));
@@ -112,17 +155,24 @@ export function smsDestination(user) {
   return user?.layer2Phone || user?.phone || null;
 }
 
+/** True once the account has confirmed an authenticator (TOTP) secret. */
+export function totpEnrolled(user) {
+  return Boolean(user?.totpSecretEnc && user?.totpEnabledAt);
+}
+
 /** Channels this account can actually receive a code on right now. */
 export function availableChannels(user) {
   const smsTo = smsDestination(user);
   return [
     { channel: 'EMAIL', destination: maskEmail(user?.email), available: Boolean(user?.email) },
     { channel: 'SMS', destination: maskPhone(smsTo), available: Boolean(smsTo) },
+    { channel: 'AUTHENTICATOR', destination: 'Authenticator app', available: totpEnrolled(user) },
   ];
 }
 
 export function preferredChannel(user) {
   const pref = String(user?.layer2Channel || '').toUpperCase();
+  if (pref === 'AUTHENTICATOR' && totpEnrolled(user)) return 'AUTHENTICATOR';
   if (pref === 'SMS' && smsDestination(user)) return 'SMS';
   return 'EMAIL';
 }
@@ -374,8 +424,29 @@ function generateCode() {
 export async function sendLayer2Code(challengeToken, rawChannel) {
   const { record, user } = await loadChallenge(challengeToken);
   const channel = String(rawChannel || preferredChannel(user)).toUpperCase();
-  if (channel !== 'EMAIL' && channel !== 'SMS') {
-    fail(400, 'LAYER2_CHANNEL_INVALID', 'Choose email or text for your code.');
+  if (channel !== 'EMAIL' && channel !== 'SMS' && channel !== 'AUTHENTICATOR') {
+    fail(400, 'LAYER2_CHANNEL_INVALID', 'Choose email, text, or your authenticator app for your code.');
+  }
+  if (channel === 'AUTHENTICATOR') {
+    // Nothing is sent: the code lives in the account's authenticator
+    // app. Mark the challenge so verifyLayer2Code takes the TOTP /
+    // recovery path. No send-cap or cooldown consumption — there is
+    // no delivery to throttle — and any earlier emailed/texted code
+    // on this challenge is cleared so only the authenticator path
+    // can complete it.
+    if (!totpEnrolled(user)) {
+      fail(400, 'LAYER2_TOTP_NOT_ENROLLED', 'No authenticator app is set up on this account yet — use the email or text code instead.', {
+        channels: availableChannels(user),
+      });
+    }
+    await challengesRepo.update(record.id, { channel: 'AUTHENTICATOR', codeHash: null, attempts: 0 });
+    return {
+      sent: false,
+      channel: 'AUTHENTICATOR',
+      authenticator: true,
+      destination: 'Authenticator app',
+      expiresInSeconds: LAYER2.codeTtlSeconds,
+    };
   }
   const now = Date.now();
   // The resend cooldown throttles repeat sends on the SAME channel
@@ -481,6 +552,48 @@ export async function verifyLayer2Code(challengeToken, rawCode) {
     await challengesRepo.update(record.id, { status: 'CONSUMED', consumedAt: new Date() });
     return { user, speedyVerified: payload.sv === true, alreadySatisfied: true, tempAuth: payload.ta === true };
   }
+  if (record.channel === 'AUTHENTICATOR' || (!record.codeHash && totpEnrolled(user))) {
+    if (!totpEnrolled(user)) {
+      fail(400, 'LAYER2_TOTP_NOT_ENROLLED', 'No authenticator app is set up on this account yet — sign in again and use the email or text code instead.', {
+        channels: availableChannels(user),
+      });
+    }
+    // Authenticator path (PT-229): a live TOTP code from the
+    // account's app, or one of its single-use recovery codes. Same
+    // attempt discipline as sent codes — maxAttempts wrong entries
+    // invalidate the challenge — but the Master lockout rules are
+    // untouched: this only ever runs for accounts Layer 2 applies
+    // to, and layer2Applies() already exempted the Master above.
+    const matchedCounter = verifyTotp(decryptSecret(user.totpSecretEnc), rawCode, {
+      lastCounter: typeof user.totpLastCounter === 'number' ? user.totpLastCounter : -1,
+    });
+    let recoveryIndex = -1;
+    if (matchedCounter === null) {
+      recoveryIndex = await matchRecoveryCode(user.totpRecovery, rawCode);
+    }
+    if (matchedCounter === null && recoveryIndex === -1) {
+      const attempts = (record.attempts || 0) + 1;
+      if (attempts >= LAYER2.maxAttempts) {
+        await challengesRepo.update(record.id, {
+          attempts, status: 'INVALIDATED', consumedAt: new Date(),
+        });
+        fail(403, 'LAYER2_CHALLENGE_INVALIDATED', 'Too many wrong codes — this sign-in was cancelled. Sign in again to get a fresh code.');
+      }
+      await challengesRepo.update(record.id, { attempts });
+      fail(401, 'LAYER2_INVALID_CODE', "That code isn't right — check it and try again.", {
+        attemptsRemaining: LAYER2.maxAttempts - attempts,
+      });
+    }
+    if (matchedCounter !== null) {
+      await usersRepo.update(user.id, { totpLastCounter: matchedCounter });
+    } else {
+      const remaining = [...(Array.isArray(user.totpRecovery) ? user.totpRecovery : [])];
+      remaining.splice(recoveryIndex, 1);
+      await usersRepo.update(user.id, { totpRecovery: remaining });
+    }
+    await challengesRepo.update(record.id, { status: 'CONSUMED', consumedAt: new Date() });
+    return { user, speedyVerified: payload.sv === true, alreadySatisfied: false, tempAuth: payload.ta === true };
+  }
   if (!record.codeHash) {
     fail(400, 'LAYER2_CODE_NOT_SENT', 'Request a code first — choose email or text and we will send one.');
   }
@@ -531,6 +644,12 @@ export function layer2StatusView(user) {
     phone: maskPhone(smsDestination(user)),
     smsConfigured: channelConfigured('sms'),
     emailConfigured: channelConfigured('email'),
+    authenticator: {
+      enrolled: totpEnrolled(user),
+      pending: Boolean(user.totpPendingEnc) && !totpEnrolled(user),
+      enabledAt: user.totpEnabledAt ?? null,
+      recoveryRemaining: Array.isArray(user.totpRecovery) ? user.totpRecovery.length : 0,
+    },
   };
 }
 
@@ -541,7 +660,7 @@ export async function updateLayer2Settings(user, { required, phone, channel } = 
       fail(400, 'LAYER2_MASTER_EXEMPT', 'The Master account is exempt from Layer 2 by Rule Zero — it can never be switched on.');
     }
     if (!required && layer2RoleMandatory(user)) {
-      fail(400, 'LAYER2_ROLE_REQUIRED', '2-step sign-in is mandatory for Content Creator / Publisher accounts — it cannot be switched off.');
+      fail(400, 'LAYER2_ROLE_REQUIRED', '2-step sign-in is mandatory for staff and Content Creator / Publisher accounts — it cannot be switched off.');
     }
     fields.layer2Required = required;
   }
@@ -558,8 +677,11 @@ export async function updateLayer2Settings(user, { required, phone, channel } = 
   }
   if (channel !== undefined && channel !== null && channel !== '') {
     const normalized = String(channel).toUpperCase();
-    if (normalized !== 'EMAIL' && normalized !== 'SMS') {
-      fail(400, 'LAYER2_CHANNEL_INVALID', 'Choose email or text for your code.');
+    if (normalized !== 'EMAIL' && normalized !== 'SMS' && normalized !== 'AUTHENTICATOR') {
+      fail(400, 'LAYER2_CHANNEL_INVALID', 'Choose email, text, or authenticator app for your code.');
+    }
+    if (normalized === 'AUTHENTICATOR' && !totpEnrolled(user)) {
+      fail(400, 'LAYER2_TOTP_NOT_ENROLLED', 'Set up your authenticator app first, then choose it as your code channel.');
     }
     fields.layer2Channel = normalized;
   }
@@ -570,4 +692,122 @@ export async function updateLayer2Settings(user, { required, phone, channel } = 
   }
   const updated = Object.keys(fields).length ? await usersRepo.update(user.id, fields) : user;
   return layer2StatusView(updated || { ...user, ...fields });
+}
+
+// ---------------------------------------------------------------------------
+// Authenticator (TOTP) enrollment — PT-229. All four actions need a
+// real session (routes/layer2.js `authenticate`): a Layer 2 challenge
+// token can never enroll or strip an authenticator. The Master is
+// refused here for the SIGN-IN layer by the same Rule Zero
+// construction as updateLayer2Settings — his code step lives at the
+// Turbo Vault door, under his own hand, never on his platform
+// sign-in.
+// ---------------------------------------------------------------------------
+export async function beginTotpEnrollment(user) {
+  if (isMasterAccount(user)) {
+    fail(400, 'LAYER2_MASTER_EXEMPT', 'The Master account is exempt from Layer 2 by Rule Zero — authenticator enrollment for sign-in stays off for the owner account.');
+  }
+  if (totpEnrolled(user)) {
+    fail(400, 'LAYER2_TOTP_ALREADY_ENROLLED', 'An authenticator app is already set up on this account. Disable it first if you need to start over.');
+  }
+  const secret = generateTotpSecret();
+  await usersRepo.update(user.id, { totpPendingEnc: encryptSecret(secret) });
+  const uri = otpauthUri(secret, user.email);
+  return {
+    secret,
+    otpauthUri: uri,
+    qrSvg: qrSvg(uri),
+    expiresNote: 'This setup key stays valid until you confirm it with a code from your app.',
+  };
+}
+
+export async function confirmTotpEnrollment(user, rawCode) {
+  if (isMasterAccount(user)) {
+    fail(400, 'LAYER2_MASTER_EXEMPT', 'The Master account is exempt from Layer 2 by Rule Zero — authenticator enrollment for sign-in stays off for the owner account.');
+  }
+  if (totpEnrolled(user)) {
+    fail(400, 'LAYER2_TOTP_ALREADY_ENROLLED', 'An authenticator app is already set up on this account.');
+  }
+  if (!user.totpPendingEnc) {
+    fail(400, 'LAYER2_TOTP_NO_PENDING', 'Start authenticator setup first, then confirm it with a code.');
+  }
+  const matchedCounter = verifyTotp(decryptSecret(user.totpPendingEnc), rawCode, { lastCounter: -1 });
+  if (matchedCounter === null) {
+    fail(401, 'LAYER2_INVALID_CODE', "That code isn't right — check the app entry and try again.");
+  }
+  const recoveryCodes = generateRecoveryCodes();
+  const updated = await usersRepo.update(user.id, {
+    totpSecretEnc: user.totpPendingEnc,
+    totpPendingEnc: null,
+    totpEnabledAt: new Date(),
+    totpLastCounter: matchedCounter,
+    totpRecovery: await hashRecoveryCodes(recoveryCodes),
+    layer2Required: true,
+    layer2Channel: 'AUTHENTICATOR',
+  });
+  return {
+    recoveryCodes,
+    recoveryNote: 'Save these recovery codes somewhere safe — each one signs you in once if you lose your authenticator app. They are shown only now.',
+    layer2: layer2StatusView(updated || user),
+  };
+}
+
+async function proveTotpPossession(user, rawCode) {
+  if (!totpEnrolled(user)) {
+    fail(400, 'LAYER2_TOTP_NOT_ENROLLED', 'No authenticator app is set up on this account.');
+  }
+  const matchedCounter = verifyTotp(decryptSecret(user.totpSecretEnc), rawCode, {
+    lastCounter: typeof user.totpLastCounter === 'number' ? user.totpLastCounter : -1,
+  });
+  if (matchedCounter !== null) {
+    await usersRepo.update(user.id, { totpLastCounter: matchedCounter });
+    return 'totp';
+  }
+  const recoveryIndex = await matchRecoveryCode(user.totpRecovery, rawCode);
+  if (recoveryIndex !== -1) {
+    const remaining = [...(Array.isArray(user.totpRecovery) ? user.totpRecovery : [])];
+    remaining.splice(recoveryIndex, 1);
+    await usersRepo.update(user.id, { totpRecovery: remaining });
+    return 'recovery';
+  }
+  fail(401, 'LAYER2_INVALID_CODE', "That code isn't right — check it and try again.");
+}
+
+export async function disableTotp(user, rawCode) {
+  await proveTotpPossession(user, rawCode);
+  const fields = {
+    totpSecretEnc: null,
+    totpPendingEnc: null,
+    totpEnabledAt: null,
+    totpRecovery: null,
+    totpLastCounter: null,
+  };
+  if (String(user.layer2Channel || '').toUpperCase() === 'AUTHENTICATOR') {
+    fields.layer2Channel = 'EMAIL';
+  }
+  const updated = await usersRepo.update(user.id, fields);
+  return { layer2: layer2StatusView(updated || { ...user, ...fields }) };
+}
+
+export async function regenerateTotpRecovery(user, rawCode) {
+  // Regenerating demands the authenticator itself, not a recovery
+  // code — a spent-or-stolen recovery code must not mint fresh ones.
+  if (!totpEnrolled(user)) {
+    fail(400, 'LAYER2_TOTP_NOT_ENROLLED', 'No authenticator app is set up on this account.');
+  }
+  const matchedCounter = verifyTotp(decryptSecret(user.totpSecretEnc), rawCode, {
+    lastCounter: typeof user.totpLastCounter === 'number' ? user.totpLastCounter : -1,
+  });
+  if (matchedCounter === null) {
+    fail(401, 'LAYER2_INVALID_CODE', "That code isn't right — check it and try again.");
+  }
+  const recoveryCodes = generateRecoveryCodes();
+  await usersRepo.update(user.id, {
+    totpLastCounter: matchedCounter,
+    totpRecovery: await hashRecoveryCodes(recoveryCodes),
+  });
+  return {
+    recoveryCodes,
+    recoveryNote: 'Your old recovery codes no longer work. Save these new ones somewhere safe — they are shown only now.',
+  };
 }
