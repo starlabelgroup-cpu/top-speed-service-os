@@ -64,14 +64,32 @@
      stacking over the chat button. The bar may render after this script
      (React), so re-check briefly. */
   var dockTries = 0;
+  /* Free-space rule (PT-227 D-5): never sit on a host page's own floating
+     button. The .net's native red "Tell Speedy" pill (.os-float-btn) moves
+     to bottom:88px at <=640px, directly under this pill's slot, so the two
+     landed on top of each other. Measure the host button's real geometry
+     and stack this pill 12px above its top whenever they would collide. */
+  function stackAboveFloat() {
+    var f = document.querySelector('.os-float-btn');
+    if (!f) return;
+    var r = f.getBoundingClientRect();
+    if (!r.height) return;
+    var need = (window.innerHeight - r.top) + 12;
+    var cur = btn.classList.contains('tsq-docked') ? 80 : 96;
+    if (need > cur) {
+      btn.style.bottom = need + 'px';
+      panel.style.bottom = (need + 56) + 'px';
+    }
+  }
   (function dockCheck() {
     if (document.querySelector('.stickybar, .os-stickybar')) {
       btn.classList.add('tsq-docked');
       panel.classList.add('tsq-docked');
-      return;
     }
+    stackAboveFloat();
     if (dockTries++ < 12) setTimeout(dockCheck, 400);
   })();
+  window.addEventListener('resize', stackAboveFloat);
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-label', 'Turbo AI Powered Search');
 
