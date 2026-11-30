@@ -494,8 +494,24 @@ function kpi(n, l, s){ return '<div class="card kpi"><div class="l">' + esc(l) +
 function setSt(id, txt){ var el = document.getElementById(id); if (el) el.textContent = txt || ''; }
 function fmtWhen(iso){ try { return new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch(e){ return ''; } }
 
-function showGate(html){ document.getElementById('gate').innerHTML = html; document.getElementById('portal').style.display = 'none'; }
+function showGate(html){
+  var prevEmail = '', prevPass = '', prevFocus = '';
+  var oE = document.getElementById('liEmail'), oP = document.getElementById('liPass');
+  if (oE) prevEmail = oE.value || '';
+  if (oP) prevPass = oP.value || '';
+  if (oE && document.activeElement === oE) prevFocus = 'liEmail';
+  else if (oP && document.activeElement === oP) prevFocus = 'liPass';
+  document.getElementById('gate').innerHTML = html;
+  document.getElementById('portal').style.display = 'none';
+  var nE = document.getElementById('liEmail'), nP = document.getElementById('liPass');
+  if (nE && prevEmail) nE.value = prevEmail;
+  if (nP && prevPass) nP.value = prevPass;
+  if (prevFocus === 'liEmail' && nE) nE.focus();
+  else if (prevFocus === 'liPass' && nP) nP.focus();
+}
 function loginGate(msg){
+  if (document.getElementById('loginForm') && loginGate._lastMsg === (msg || '')) return;
+  loginGate._lastMsg = msg || '';
   showGate('<div class="gate"><h2>ApplianceMan sign-in</h2><p>This hub is for Top Speed managers only. Sign in with your Service OS account — the same login as Book OS and the CRM.</p>' +
   '<form id="loginForm"><label>EMAIL</label><input id="liEmail" type="email" autocomplete="username" required>' +
   '<label>PASSWORD</label><input id="liPass" type="password" autocomplete="current-password" required>' +
