@@ -12,6 +12,7 @@
  * audit view. The Master is never locked out of the audit list.
  */
 import { Router } from 'express';
+import { db } from '../db/client.js';
 import { authenticate } from '../middleware/auth.js';
 import { STAFF_ROLES } from '../config/security.js';
 import {
@@ -53,7 +54,21 @@ async function staffOwnsOrAdmin(req, sessionId) {
 router.post('/guided-sessions', authenticate, async (req, res, next) => {
   try {
     if (!isStaff(req)) return res.status(403).json({ error: 'Staff only' });
-    const { session, code } = await createSession({ staffUser: req.user });
+    // The session token carries no display name (middleware/auth.js) —
+    // look it up so the visitor's consent card names a person, not just
+    // an email. Cosmetic only: never block a session on it.
+    let staffUser = req.user;
+    try {
+      const prisma = db();
+      const profile = prisma?.user
+        ? await prisma.user.findUnique({ where: { id: req.user.id }, select: { firstName: true, lastName: true, email: true } })
+        : null;
+      if (profile) {
+        const displayName = [profile.firstName, profile.lastName].filter(Boolean).join(' ').trim();
+        staffUser = { ...req.user, name: displayName || req.user.name, email: profile.email || req.user.email };
+      }
+    } catch { /* keep the token identity */ }
+    const { session, code } = await createSession({ staffUser });
     return res.status(201).json({ ok: true, data: { ...session, code } });
   } catch (error) { return next(error); }
 });
