@@ -82,9 +82,14 @@
     host.appendChild(strip);
   }
 
+  var mountedHosts = [];
   function mount() {
-    var hosts = document.querySelectorAll('[data-tsl-listings]');
+    var hosts = [];
+    document.querySelectorAll('[data-tsl-listings]').forEach(function (h) {
+      if (mountedHosts.indexOf(h) === -1 && !h.getAttribute('data-tsl-mounted')) hosts.push(h);
+    });
     if (!hosts.length) return;
+    hosts.forEach(function (h) { h.setAttribute('data-tsl-mounted', '1'); mountedHosts.push(h); });
     fetch(API, { headers: { 'Content-Type': 'application/json' } })
       .then(function (r) { return r.json(); })
       .then(function (j) {
@@ -103,6 +108,21 @@
       });
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
-  else mount();
+  // SPA hosts (the .net React app) render the mount div after the
+  // script loads and swap it on route changes — watch for hosts.
+  function watch() {
+    mount();
+    if (window.MutationObserver && document.documentElement) {
+      var pending = false;
+      var obs = new MutationObserver(function () {
+        if (pending) return;
+        pending = true;
+        setTimeout(function () { pending = false; mount(); }, 80);
+      });
+      obs.observe(document.documentElement, { childList: true, subtree: true });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch);
+  else watch();
 })();
