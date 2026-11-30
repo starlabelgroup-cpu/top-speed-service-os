@@ -171,6 +171,12 @@ for (const satelliteOrigin of [
   // like the other satellites.
   'https://topspeedappliancerepair.com',
   'https://www.topspeedappliancerepair.com',
+  // Florida Appliance Repair satellite (2026-11-29): the landing
+  // site's booking form and the fleet embeds call this API from its
+  // own origin — without these entries the browser preflight blocks
+  // every call, so its form could not submit at all.
+  'https://floridaappliancerepair.com',
+  'https://www.floridaappliancerepair.com',
   // Turbo AI Powered Search standalone site (2026-11-28): its own
   // Vercel project serves the search page from this origin while its
   // JavaScript calls this API — without the origin here the browser
