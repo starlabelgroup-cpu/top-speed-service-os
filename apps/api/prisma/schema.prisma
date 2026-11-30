@@ -4364,3 +4364,29 @@ model VaultAccessLog {
   @@index([companyId, createdAt])
   @@index([itemId])
 }
+
+// Guided Sessions (PT-232, 2026-11-29) — cobrowsing for the Ecosystem.
+// One row per session: the code is stored ONLY as a scrypt hash plus a
+// keyed lookup; the live snapshot is wiped when the session ends and
+// only the audit fields (who/when/how long/end reason) remain.
+model GuidedSession {
+  id           String    @id @default(uuid()) @db.Uuid
+  codeLookup   String    @unique
+  codeHash     String
+  codeAttempts Int       @default(0)
+  status       String    @default("WAITING")
+  staffId      String
+  staffName    String
+  visitorKind  String?
+  pageUrl      String?
+  snapshot     Json?
+  events       Json      @default("[]")
+  createdAt    DateTime  @default(now())
+  expiresAt    DateTime
+  consentedAt  DateTime?
+  endedAt      DateTime?
+  endReason    String?
+
+  @@index([status, expiresAt])
+  @@index([staffId, createdAt])
+}

@@ -53,6 +53,7 @@ import campaignEngineRouter from './routes/campaignEngine.js';
 import pepperOpsRouter from './routes/pepperOps.js';
 import turboSearchRouter from './routes/turboSearch.js';
 import listingsRouter from './routes/listings.js';
+import guidedSessionsRouter from './routes/guidedSessions.js';
 import vaultRouter from './routes/vault.js';
 import osUpdatesRouter from './routes/osUpdates.js';
 import geoRouter from './routes/geo.js';
@@ -224,6 +225,7 @@ app.use('/api/v1/ad-studio/my-creatives', express.json({ limit: '10mb' }));
 app.use('/api/v1/provider/assignments', express.json({ limit: '14mb' }));
 app.use('/api/v1/pepper/photo', express.json({ limit: '14mb' }));
 app.use('/api/v1/vault', express.json({ limit: '6mb' }));
+app.use('/api/v1/guided-sessions', express.json({ limit: '1mb' }));
 // Twilio voice webhooks post application/x-www-form-urlencoded, which the
 // JSON parsers below would leave unparsed; give that path its own parser.
 app.use('/api/v1/twilio', express.urlencoded({ extended: false, limit: '16kb' }));
@@ -347,6 +349,7 @@ app.use('/api/v1', campaignEngineRouter);
 app.use('/api/v1', pepperOpsRouter);
 app.use('/api/v1', turboSearchRouter);
 app.use('/api/v1', listingsRouter);
+app.use('/api/v1', guidedSessionsRouter);
 app.use('/api/v1', vaultRouter);
 app.use('/api/v1', osUpdatesRouter);
 app.use('/api/v1', geoRouter);
