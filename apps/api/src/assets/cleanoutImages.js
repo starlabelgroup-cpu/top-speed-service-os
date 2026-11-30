@@ -3,9 +3,9 @@
  * to ride inline as base64 inside cleanoutvents.com's single-page
  * HTML (1.66 MB of the 2.34 MB page). They now serve from the API
  * at GET /api/v1/cleanout/img/<name>.webp so the page itself is
- * ~68 KB and every photo caches on its own. Photos were resized
- * 1920px -> 1100px wide (their display slot is ~540px) and
- * re-encoded WebP q80: 1,662 KB inline -> 301 KB total.
+ * ~68 KB and every image caches on its own. The illustrations
+ * were resized 1920px -> 1100px wide (their display slot is
+ * ~540px) and re-encoded WebP q80: 1,662 KB inline -> 301 KB.
  * Format rule: base64 chunks join with ` +` line endings — the
  * last chunk ends `',` — exactly like the other asset modules.
  */
@@ -807,7 +807,7 @@ const hero = bytes(
   'base64',
 );
 
-const vents_wall = bytes(
+const lint_clog = bytes(
   'UklGRvJvAABXRUJQVlA4IOZvAABQ1QKdASpMBN0CPm02lkikIqUhIrGKKKANiWdu/A88MrADvW2T' +
   'iM4eyTNts6p/hFBl1L/a2Xn0n+A/IbrZfMPtfng9Ae2/O86A8lX+v/wX98+Iv6d/7f+B/f////YT' +
   '+pH6xf5vsrf4H/s+pH+gf7/1gPTX/bfUY/rX/P///Yo/+b1APNr/8/tA/tl+83tM///WJvS/+z/w' +
@@ -1314,7 +1314,7 @@ const vents_wall = bytes(
   'base64',
 );
 
-const dryer_vent = bytes(
+const before_after = bytes(
   'UklGRmRzAABXRUJQVlA4IFhzAADQxQKdASpMBN0CPm02lkgkIyUhJLP6WKANiWVu+++PP432cmVl' +
   'O+uYHM2d3J6v6ycS79fJNPrsCgTZL/jf5PvdYx9j/tf8Z+7H+P+BLi/t89Zfev2Z/bv3//B7+F+v' +
   'HmH9P/0vOK5+/Qnsu/5X7O+5z9A//X+7fAH/HP7R+0Pt4/5H7O+9z+0f9/8yvgh/U/9r+8PvV/8n' +
@@ -1837,7 +1837,7 @@ const dryer_vent = bytes(
   'base64',
 );
 
-const roof_vent = bytes(
+const tech_cleaning = bytes(
   'UklGRtDeAABXRUJQVlA4IMTeAABQTQSdASpMBN0CPm0ylUgkIqSjpXGLEJANiWVu2M3IefDonP8A' +
   'ccV5X/4+3bj/4l/T/zfp6ch+En0X8T/n/Wr4h9p+db1T5wf+l6y/6D/uPYU/o3+k89/10fvR+M3w' +
   'f/ef1bv/X+6fwN/snqY/2j/r9d76Rnm8es9+9npranr6w/5X+c9dXyP+a/6H+S60f5z/D/vDzjop' +
@@ -2842,7 +2842,7 @@ const roof_vent = bytes(
   'base64',
 );
 
-const crew_work = bytes(
+const overheat_risk = bytes(
   'UklGRpqSAABXRUJQVlA4II6SAABwLAOdASpMBN0CPm00lkikIqemIrH6qPANiWdu1Mukm/Cl5FYm' +
   '/o/0ZM5wLEf+lif1f9rfw/6r1JuX/ViKr/s8V/bf/V6Db9fpL/t/qH/370zeobzafuv+yXu5/979' +
   '2ff5/a/UP/vHVHf5H1I/51/uP//7SPrMf3P/xcHh0Y/k//A/6nqU+Yf1v/W5kuZOc1/Of0dn3/vO' +
@@ -3505,7 +3505,7 @@ const crew_work = bytes(
   'base64',
 );
 
-const lint_line = bytes(
+const condo_service = bytes(
   'UklGRgz1AABXRUJQVlA4IAD1AAAQGASdASpMBN0CPm0wlUgkKD+hpbGsG/ANiWNu2EGHv8P+pO7b' +
   '9jnQPv+Q+MTfckEO8X4zfWd/yenEiC/MOAXw/M54z/sf9z8w/CZkn4f/P/xX7pf5n4TuO/Gr3v5M' +
   '/vHz6YzXXf+HzSfZv5L/sf6P/NfuJ8t/+P+1Xvj/qP+e/6n5//+v7F/6N/ZP+7/lfdD/6P3W+Av9' +
@@ -4610,7 +4610,7 @@ const lint_line = bytes(
   'base64',
 );
 
-const homes = bytes(
+const vent_cover = bytes(
   'UklGRpi9AABXRUJQVlA4IIy9AABQgQOdASpMBN0CPm00lkikIqUoI5EqSQANiWVuUAhl7gQTB7Bk' +
   '1/nc/dS1F7cl0/ZpG08BCpP/T36sa/Cf7P+Y9SHjXvX+GfiPuL+Yv+15Re8/9Xz6eov1B7Pv+r6x' +
   'P1F+0vwJfsl56v7Y+/b96PVH+73q4/+T2J/3D1N/7b1X/o7/yf0f//t7Tv7yem1qc/xP/Z/87/Qe' +
@@ -5469,10 +5469,10 @@ const homes = bytes(
 export const CLEANOUT_IMAGES = {
   'logo.webp': logo,
   'hero.webp': hero,
-  'vents-wall.webp': vents_wall,
-  'dryer-vent.webp': dryer_vent,
-  'roof-vent.webp': roof_vent,
-  'crew-work.webp': crew_work,
-  'lint-line.webp': lint_line,
-  'homes.webp': homes,
+  'lint-clog.webp': lint_clog,
+  'before-after.webp': before_after,
+  'tech-cleaning.webp': tech_cleaning,
+  'overheat-risk.webp': overheat_risk,
+  'condo-service.webp': condo_service,
+  'vent-cover.webp': vent_cover,
 };
