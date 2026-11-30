@@ -453,6 +453,11 @@ function tsosToken(){return localStorage.getItem('tsos_token')||''}
 function sessionExpired(){
   try { if (window.TSOSVault && TSOSVault.expireActive) TSOSVault.expireActive(); } catch(e){}
   try { localStorage.removeItem('tsos_token'); } catch(e){}
+  /* Gate stability (P-16, 2026-11-29): never reload out from under a
+     sign-in being typed. If the staff form holds input or focus, the
+     user is already at the gate — there is no app state to reset. */
+  var seE = document.getElementById('staffEmail'), seP = document.getElementById('staffPw');
+  if ((seE && seE.value) || (seP && seP.value) || document.activeElement === seE || document.activeElement === seP) return;
   location.reload();
 }
 function apiFetch(path,opts){

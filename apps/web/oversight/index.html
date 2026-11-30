@@ -278,6 +278,18 @@ function gateMsg(html){
   el('gate').innerHTML = '<div class="gate"><h2>Management Oversight</h2><p>' + html + '</p></div>';
 }
 function loginGate(msg){
+  /* Gate stability (P-16, 2026-11-29 — the ApplianceMan pattern):
+     suppress duplicate renders (a 401 storm must not re-render the
+     gate while the user types) and preserve the sign-in fields'
+     values and focus across the swap. */
+  if (el('lgEmail') && loginGate._lastMsg === (msg || '')) return;
+  loginGate._lastMsg = msg || '';
+  var prevEmail = '', prevPass = '', prevFocus = '';
+  var oE = el('lgEmail'), oP = el('lgPass');
+  if (oE) prevEmail = oE.value || '';
+  if (oP) prevPass = oP.value || '';
+  if (oE && document.activeElement === oE) prevFocus = 'lgEmail';
+  else if (oP && document.activeElement === oP) prevFocus = 'lgPass';
   el('portal').style.display = 'none';
   el('gate').innerHTML =
     '<div class="gate"><h2>Management Oversight</h2>' +
@@ -289,6 +301,11 @@ function loginGate(msg){
     '<button id="lgVerifyBtn" type="button" style="display:none">Verify &amp; sign in</button>' +
     '<div class="err" id="lgErr"></div>' +
     '<button id="lgBtn" type="button">Sign in</button></div>';
+  var nE = el('lgEmail'), nP = el('lgPass');
+  if (nE && prevEmail) nE.value = prevEmail;
+  if (nP && prevPass) nP.value = prevPass;
+  if (prevFocus === 'lgEmail' && nE) nE.focus();
+  else if (prevFocus === 'lgPass' && nP) nP.focus();
   function submit(){
     var email = el('lgEmail').value.trim(), pass = el('lgPass').value;
     var err = el('lgErr'); err.style.display = 'none';
