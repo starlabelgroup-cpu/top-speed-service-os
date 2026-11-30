@@ -177,7 +177,7 @@
       body.innerHTML = '';
       body.appendChild(el('p', null, 'Loading your 2-step status…'));
       call('GET', '/auth/layer2/status').then(function (r) {
-        var d = (r.j && (r.j.data || r.j)) || {};
+        var d = (r.j && (r.j.layer2 || r.j.data || r.j)) || {};
         body.innerHTML = '';
         if (r.status !== 200) { body.appendChild(el('p', 'l2s-err', d.error || 'Status could not be read.')); return; }
         var exempt = pick(d, ['exempt', 'isMaster', 'master']) === true;
@@ -185,8 +185,8 @@
           body.appendChild(el('p', null, 'This is the Master account. Sign-in codes never gate the Master (Rule Zero) — your code step lives at the Turbo Vault door, with its own recovery codes. Nothing to set up here.'));
           return;
         }
-        var enrolled = pick(d, ['totpEnabled', 'authenticatorEnrolled', 'totp']) === true;
-        var l2on = pick(d, ['enabled', 'layer2Enabled', 'required']);
+        var enrolled = !!(d.authenticator && d.authenticator.enrolled === true);
+        var l2on = d.required === true;
         var row = el('div', 'l2s-row');
         row.appendChild(el('span', 'l2s-pill ' + (l2on ? 'on' : 'off'), '2-step sign-in: ' + (l2on ? 'ON' : 'OFF')));
         row.appendChild(el('span', 'l2s-pill ' + (enrolled ? 'on' : 'off'), 'Authenticator app: ' + (enrolled ? 'ON' : 'NOT SET UP')));
@@ -197,26 +197,53 @@
           b.addEventListener('click', beginEnrollment);
           body.appendChild(b);
         } else {
-          body.appendChild(el('p', null, 'Your authenticator app is your second step at sign-in. If you lose the phone, a saved recovery code signs you in once.'));
+          var remaining = d.authenticator && typeof d.authenticator.recoveryRemaining === 'number' ? d.authenticator.recoveryRemaining : null;
+          body.appendChild(el('p', null, 'Your authenticator app is your second step at sign-in. If you lose the phone, a saved recovery code signs you in once.' + (remaining !== null ? ' You have ' + remaining + ' recovery code' + (remaining === 1 ? '' : 's') + ' left.' : '')));
           var row2 = el('div', 'l2s-row');
           var regen = el('button', 'l2s-btn navy', 'New recovery codes');
+          var remove = el('button', 'l2s-btn ghost', 'Remove authenticator');
+          var codeBox = el('div');
+          function codeStep(path, confirmLabel, onOk) {
+            codeBox.innerHTML = '';
+            codeBox.appendChild(el('p', null, 'Enter the 6-digit code from your authenticator app to confirm:'));
+            var crow = el('div', 'l2s-row');
+            var cinput = el('input', 'l2s-code');
+            cinput.setAttribute('inputmode', 'numeric');
+            cinput.setAttribute('maxlength', '6');
+            cinput.setAttribute('placeholder', '••••••');
+            var go = el('button', 'l2s-btn', confirmLabel);
+            var cxl = el('button', 'l2s-btn ghost', 'Cancel');
+            var cerr = el('div', 'l2s-err');
+            go.addEventListener('click', function () {
+              var code = (cinput.value || '').replace(/[\s-]/g, '');
+              if (!/^\d{6}$/.test(code)) { cerr.textContent = 'Enter the 6-digit code from the app.'; return; }
+              go.disabled = true;
+              call('POST', path, { code: code }).then(function (r2) {
+                go.disabled = false;
+                var d2 = (r2.j && (r2.j.data || r2.j)) || {};
+                if (r2.status === 200) { onOk(d2); return; }
+                cerr.textContent = d2.error || 'That code did not work — try again.';
+              }).catch(function () { go.disabled = false; cerr.textContent = 'Could not reach the sign-in service.'; });
+            });
+            cxl.addEventListener('click', function () { codeBox.innerHTML = ''; });
+            crow.appendChild(cinput); crow.appendChild(go); crow.appendChild(cxl);
+            codeBox.appendChild(crow);
+            codeBox.appendChild(cerr);
+            cinput.focus();
+          }
           regen.addEventListener('click', function () {
-            regen.disabled = true;
-            call('POST', '/auth/layer2/totp/recovery', {}).then(function (r2) {
-              regen.disabled = false;
-              var d2 = (r2.j && (r2.j.data || r2.j)) || {};
+            codeStep('/auth/layer2/totp/recovery', 'Get new codes', function (d2) {
               var codes = pick(d2, ['recoveryCodes', 'codes']);
-              if (r2.status === 200 && Array.isArray(codes) && codes.length) { showRecoveryCodes(codes, 'Your new recovery codes — the old ones no longer work. Shown once: save them now.'); return; }
-              body.appendChild(el('p', 'l2s-err', d2.error || 'Could not regenerate codes.'));
+              if (Array.isArray(codes) && codes.length) { showRecoveryCodes(codes, 'Your new recovery codes — the old ones no longer work. Shown once: save them now.'); return; }
+              load();
             });
           });
-          var remove = el('button', 'l2s-btn ghost', 'Remove authenticator');
           remove.addEventListener('click', function () {
-            remove.disabled = true;
-            call('POST', '/auth/layer2/totp/disable', {}).then(function () { load(); });
+            codeStep('/auth/layer2/totp/disable', 'Remove authenticator', function () { load(); });
           });
           row2.appendChild(regen); row2.appendChild(remove);
           body.appendChild(row2);
+          body.appendChild(codeBox);
         }
       }).catch(function () {
         body.innerHTML = '';
