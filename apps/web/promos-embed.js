@@ -123,15 +123,25 @@
     });
   }
 
+  /* Pages may reserve the pill's space with a [data-tsp-reserve]
+     placeholder so the button does not pop in late (P-14, 2026-11-29).
+     The moment the feed settles — items, empty, or error — the
+     placeholder goes away: the real button replaces it, or the page
+     stays honestly dark with no dead pill. */
+  function clearReserve() {
+    document.querySelectorAll('[data-tsp-reserve]').forEach(function (n) { n.remove(); });
+  }
+
   function load() {
     fetch(API, { headers: { Accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
+        clearReserve();
         if (!j || !j.data) return;
         var items = (j.data.promos || []).concat(j.data.ads || []);
         render(items);
       })
-      .catch(function () { /* honest dark: no feed, no display */ });
+      .catch(function () { clearReserve(); /* honest dark: no feed, no display */ });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load);
