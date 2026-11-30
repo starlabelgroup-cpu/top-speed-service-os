@@ -43,7 +43,16 @@
   document.head.appendChild(css);
 
   function token() {
-    try { if (window.tsosToken) return window.tsosToken(); } catch (e) {}
+    try { if (window.tsosToken) { var t = window.tsosToken(); if (t) return t; } } catch (e) {}
+    try { var lt = window.localStorage.getItem('tsos_token'); if (lt) return lt; } catch (e) {}
+    try {
+      var raw = window.localStorage.getItem('tsos_sessions_v1');
+      if (raw) {
+        var v = JSON.parse(raw);
+        var a = v && v.active && v.accounts && v.accounts[v.active];
+        if (a && a.token) return a.token;
+      }
+    } catch (e) {}
     return null;
   }
   function call(method, path, body) {
@@ -71,7 +80,16 @@
     var body = el('div');
     box.appendChild(body);
     root.appendChild(box);
-    if (!token()) { body.appendChild(el('p', null, 'Sign in to manage your 2-step settings.')); return; }
+    if (!token()) {
+      body.appendChild(el('p', null, 'Sign in to manage your 2-step settings.'));
+      var tries = 0;
+      var watcher = setInterval(function () {
+        tries++;
+        if (token()) { clearInterval(watcher); mount(root); }
+        else if (tries >= 20) clearInterval(watcher);
+      }, 1500);
+      return;
+    }
 
     function showRecoveryCodes(codes, note) {
       body.innerHTML = '';
