@@ -175,9 +175,12 @@ for (const satelliteOrigin of [
   // Florida Appliance Repair satellite (2026-11-29): the landing
   // site's booking form and the fleet embeds call this API from its
   // own origin — without these entries the browser preflight blocks
-  // every call, so its form could not submit at all.
-  'https://floridaappliancerepair.com',
-  'https://www.floridaappliancerepair.com',
+  // every call, so its form could not submit at all. The operating
+  // domain is floridappliancerepair.com (one 'a' — "florid" +
+  // "appliance"); the double-a spelling is a different, parked
+  // domain and is deliberately NOT allowed.
+  'https://floridappliancerepair.com',
+  'https://www.floridappliancerepair.com',
   'https://florida-appliance-repair.vercel.app',
   // Turbo AI Powered Search standalone site (2026-11-28): its own
   // Vercel project serves the search page from this origin while its
