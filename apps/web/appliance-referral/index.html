@@ -189,7 +189,7 @@ footer a{color:#cfe0f5}
   try { code = (new URLSearchParams(location.search).get('c') || '').trim(); } catch (e) { return; }
   if (!code || !/^[A-Za-z0-9_-]{4,32}$/.test(code)) return;
   try { sessionStorage.setItem('tsos_referral_code', code); } catch (e) { /* best-effort */ }
-  var links = document.querySelectorAll('a[href^="https://topspeedserviceos.com/book"], a[href^="https://topspeedserviceos.com/refer"]');
+  var links = document.querySelectorAll('a[href^="https://topspeedserviceos.com/book"], a[href^="https://topspeedserviceos.com/refer"], a[href^="https://topspeedserviceos.com/signup"]');
   for (var i = 0; i < links.length; i++) {
     var h = links[i].getAttribute('href');
     links[i].setAttribute('href', h + (h.indexOf('?') === -1 ? '?c=' : '&c=') + encodeURIComponent(code));
