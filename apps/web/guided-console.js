@@ -189,7 +189,7 @@
       startBtn.disabled = true;
       call('POST', '/guided-sessions', {}).then(function (r) {
         startBtn.disabled = false;
-        if (r.status !== 201 || !r.j.data) { setStatus('Could not start a session.'); return; }
+        if (r.status !== 201 || !r.j.data) { setStatus('Could not start a session. (' + r.status + ((r.j && r.j.error) ? ' — ' + r.j.error : '') + ')'); return; }
         current = { id: r.j.data.id, timer: null };
         stage.innerHTML = '';
         stage.appendChild(el('p', null, 'Read this code to the visitor — it works for 10 minutes:'));
@@ -197,7 +197,7 @@
         setStatus('Waiting — the visitor enters the code and taps Allow…');
         current.timer = setInterval(poll, 1500);
         poll();
-      }).catch(function () { startBtn.disabled = false; setStatus('Could not start a session.'); });
+      }).catch(function (err) { startBtn.disabled = false; setStatus('Could not start a session. (' + ((err && err.message) || 'network error') + ')'); });
     });
 
     function loadList() {
