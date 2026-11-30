@@ -32,7 +32,7 @@
 
 const BOOK = 'https://topspeedserviceos.com/book';
 const APP = 'https://topspeedserviceos.com/app';
-const REFER = 'https://topspeedserviceos.com/refer';
+const REFER = 'https://www.appliancereferral.com/appliance-referral';
 const SPEEDY = 'https://topspeedserviceos.com/speedy';
 const SIGNUP = 'https://topspeedserviceos.com/signup';
 

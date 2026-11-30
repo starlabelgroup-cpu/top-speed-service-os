@@ -409,7 +409,7 @@ export const ADS_STREAM_OFFERS = [
       'One-time bonuses: $100 at 10 lifetime referrals · $250 at 25',
       'Your friend gets $25 off their first repair · Credits expire 12 months after the day they are issued',
     ],
-    cta: { label: 'Get your referral link', url: 'https://topspeedserviceos.com/refer' },
+    cta: { label: 'Get your referral link', url: 'https://www.appliancereferral.com/appliance-referral' },
   },
 ];
 

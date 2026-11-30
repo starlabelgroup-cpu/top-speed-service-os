@@ -30,7 +30,7 @@ export const HOUSE_PROMOS = [
     headline: 'Refer a friend — you both save $25',
     copy: 'Your friend gets $25 off their first repair, and you earn a $25 credit for every completed referral — $35 each at 5–9 referrals, $50 each at 10+, with a $100 bonus at 10 and $250 at 25. Credits are good for 12 months.',
     ctaText: 'Start referring',
-    ctaUrl: 'https://topspeedserviceos.com/app',
+    ctaUrl: 'https://www.appliancereferral.com/appliance-referral',
     tag: 'Referral Program',
   },
   {
