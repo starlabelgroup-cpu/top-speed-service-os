@@ -4,7 +4,7 @@ import { createPublicKey, sign as cryptoSign, verify as cryptoVerify } from 'nod
 import { createId, PLATFORM_COMPANY_ID, store } from '../data/store.js';
 import { DATABASE_ENABLED, db } from '../db/client.js';
 import { authenticate, optionalAuthenticate, requireRole } from '../middleware/auth.js';
-import { MARKETING_ROLES, PUBLIC_SELF_SERVE_ROLES, ROLES } from '../config/security.js';
+import { MARKETING_ROLES, PUBLIC_SELF_SERVE_ROLES, ROLES, pickLoginMatch } from '../config/security.js';
 import { DUMMY_HASH_PROMISE, hashPassword, verifyPassword } from '../services/passwords.js';
 import { recordSignInSession } from '../services/sessions.js';
 import { createSessionHandoff } from '../services/sessionHandoff.js';
@@ -885,10 +885,14 @@ router.post('/auth/login', async (req, res, next) => {
       await verifyPassword(password, await DUMMY_HASH_PROMISE);
       return res.status(401).json({ error: 'Email or password is incorrect' });
     }
-    let user = null;
+    // Every candidate whose password verifies is a match; the most
+    // privileged one wins (pickLoginMatch — Rule Zero: a same-email
+    // twin never shadows the Master).
+    const passwordMatches = [];
     for (const candidate of candidates) {
-      if (await verifyPassword(password, candidate.passwordHash)) { user = candidate; break; }
+      if (await verifyPassword(password, candidate.passwordHash)) passwordMatches.push(candidate);
     }
+    let user = pickLoginMatch(passwordMatches);
     // Temporary passwords (2026-11-17): when the real password did not
     // match, an office-issued temporary password is an ADDITIONAL
     // accepted credential — it carries the sign-in through the same

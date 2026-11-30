@@ -474,7 +474,7 @@ function boot(){
     var roles = (me.user.roles && me.user.roles.length) ? me.user.roles : (me.user.role ? [me.user.role] : []);
     var isManager = roles.some(function(r){ return MANAGERS.indexOf(r) !== -1; });
     if (!isManager){
-      if (window.TSOSAccess) { window.TSOSAccess.showRestricted('MANAGER ONLY'); } else { showGate('<div class="gate"><h2>Managers only</h2><p>This account (' + esc(me.user.email || '') + ') does not hold a manager role. The Remote Manager is restricted to Top Speed managers and the owner.</p></div>'); }
+      if (window.TSOSAccess) { window.TSOSAccess.showRestricted('MANAGER ONLY', me.user.email); } else { showGate('<div class="gate"><h2>Managers only</h2><p>This account (' + esc(me.user.email || '') + ') does not hold a manager role. The Remote Manager is restricted to Top Speed managers and the owner.</p></div>'); }
       return;
     }
     document.getElementById('gate').innerHTML = '';

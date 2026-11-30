@@ -75,7 +75,7 @@
 
   var LOCK_SVG = '<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#E94E5C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.2" r="1.3" fill="#E94E5C" stroke="none"/></svg>';
 
-  function showRestricted(label) {
+  function showRestricted(label, email) {
     var entry = entryFor(window.location.pathname || '');
     var text = label || (entry && entry.label) || 'STAFF ONLY';
     var homeHref = hasToken() ? '/app' : '/portal';
@@ -108,6 +108,14 @@
     h.textContent = 'Restricted area';
     var p = document.createElement('p');
     p.textContent = "This area is " + text + " — your account doesn't have access.";
+    /* Name the account when the caller knows it (2026-11-29): a
+       restricted screen that hides WHICH account was rejected turned
+       a wrong-account sign-in into a mystery. textContent only. */
+    var who = null;
+    if (email) {
+      who = document.createElement('p');
+      who.textContent = 'You are signed in as ' + email + '. If that is not the account you meant, sign out and sign in with the right one.';
+    }
     var row = document.createElement('div');
     row.className = 'row';
     var home = document.createElement('a');
@@ -123,6 +131,7 @@
     card.appendChild(icon);
     card.appendChild(h);
     card.appendChild(p);
+    if (who) card.appendChild(who);
     card.appendChild(row);
     wrap.appendChild(card);
     body.appendChild(wrap);

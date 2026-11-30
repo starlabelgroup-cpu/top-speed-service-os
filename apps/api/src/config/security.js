@@ -101,3 +101,40 @@ export const MANAGER_ROLES = [ROLES.COMPANY_ADMIN, ROLES.COMPANY_OWNER, ROLES.PL
  *   Turbo Boss or Manager.
  * Campaign approval stays owner-only, exactly as before.
  */
+
+/* Same-email login match (2026-11-29): accounts are unique per
+ * (companyId, email), so one email can name several accounts and the
+ * password picks among them. When more than one matches, the sign-in
+ * must land on the most privileged one — deterministically. Rule
+ * Zero: a same-email twin must never shadow the Master (a password
+ * sign-in landed on a non-manager twin of the owner email and the
+ * Oversight console read that session as "no access"). Privilege
+ * first, then active above inactive. Pure: drilled directly. */
+export const LOGIN_ROLE_PRIORITY = [
+  ROLES.COMPANY_OWNER,
+  ROLES.PLATFORM_ADMIN,
+  ROLES.COMPANY_ADMIN,
+  ROLES.MARKETING_MANAGER,
+  ROLES.AD_SPECIALIST,
+  ROLES.CONTENT_CREATOR,
+  ROLES.DISPATCHER,
+  ROLES.PROVIDER_OWNER,
+  ROLES.PROVIDER_TECH,
+  ROLES.TECHNICIAN,
+  ROLES.CUSTOMER,
+];
+
+export function loginMatchRank(user) {
+  const roles = Array.isArray(user?.roles) ? user.roles : [];
+  for (let i = 0; i < LOGIN_ROLE_PRIORITY.length; i += 1) {
+    if (roles.includes(LOGIN_ROLE_PRIORITY[i])) return i;
+  }
+  return LOGIN_ROLE_PRIORITY.length;
+}
+
+export function pickLoginMatch(matches) {
+  if (!Array.isArray(matches) || !matches.length) return null;
+  return matches
+    .slice()
+    .sort((a, b) => (loginMatchRank(a) - loginMatchRank(b)) || (Number(b?.active === true) - Number(a?.active === true)))[0];
+}

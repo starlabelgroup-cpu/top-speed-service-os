@@ -362,7 +362,7 @@ function boot(){
     var me = data(res.j);
     if (!res.ok || !me) { sessionExpired(); return; }
     if (!isManager(me)) {
-      if (window.TSOSAccess) { window.TSOSAccess.showRestricted('MANAGER ONLY'); return; } gateMsg('This console is managers only. You are signed in as <b>' + esc(me.email || 'this account') + '</b>, which does not have a manager role. <a href="/app" style="color:#e94e5c;font-weight:700">Open the customer app</a> or <a href="#" id="gOut" style="color:#e94e5c;font-weight:700">sign out</a> and use a manager account.');
+      if (window.TSOSAccess) { window.TSOSAccess.showRestricted('MANAGER ONLY', me.email); return; } gateMsg('This console is managers only. You are signed in as <b>' + esc(me.email || 'this account') + '</b>, which does not have a manager role. <a href="/app" style="color:#e94e5c;font-weight:700">Open the customer app</a> or <a href="#" id="gOut" style="color:#e94e5c;font-weight:700">sign out</a> and use a manager account.');
       var g = el('gOut'); if (g) g.addEventListener('click', function(e){ e.preventDefault(); signOut(); });
       return;
     }
