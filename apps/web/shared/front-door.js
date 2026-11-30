@@ -36,6 +36,7 @@
   function hasSession() {
     try {
       if (window.localStorage.getItem('tsos_token')) return true;
+      if (window.sessionStorage && window.sessionStorage.getItem('tv_token')) return true;
       var raw = window.localStorage.getItem('tsos_sessions_v1');
       if (raw) {
         var v = JSON.parse(raw);
