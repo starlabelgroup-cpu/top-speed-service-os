@@ -196,6 +196,7 @@ for (const satelliteOrigin of [
   // without these entries the browser preflight blocks every call.
   'https://appliancereferral.com',
   'https://www.appliancereferral.com',
+  'https://appliancereferral-site.vercel.app',
 ]) {
   if (!corsOrigin.includes(satelliteOrigin)) corsOrigin.push(satelliteOrigin);
 }
