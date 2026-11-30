@@ -177,6 +177,7 @@ for (const satelliteOrigin of [
   // every call, so its form could not submit at all.
   'https://floridaappliancerepair.com',
   'https://www.floridaappliancerepair.com',
+  'https://florida-appliance-repair.vercel.app',
   // Turbo AI Powered Search standalone site (2026-11-28): its own
   // Vercel project serves the search page from this origin while its
   // JavaScript calls this API — without the origin here the browser
