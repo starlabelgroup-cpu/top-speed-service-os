@@ -183,5 +183,30 @@ footer a{color:#cfe0f5}
 <script src="/ads-stream.js" defer></script>
 <script src="/speedy-guide.js" defer></script>
 <script src="/shared/attribution-capture.js" defer></script>
+<script>
+(function () {
+  var code = '';
+  try { code = (new URLSearchParams(location.search).get('c') || '').trim(); } catch (e) { return; }
+  if (!code || !/^[A-Za-z0-9_-]{4,32}$/.test(code)) return;
+  try { sessionStorage.setItem('tsos_referral_code', code); } catch (e) { /* best-effort */ }
+  var links = document.querySelectorAll('a[href^="https://topspeedserviceos.com/book"], a[href^="https://topspeedserviceos.com/refer"]');
+  for (var i = 0; i < links.length; i++) {
+    var h = links[i].getAttribute('href');
+    links[i].setAttribute('href', h + (h.indexOf('?') === -1 ? '?c=' : '&c=') + encodeURIComponent(code));
+  }
+  fetch('https://top-speed-service-os.vercel.app/api/v1/referrals/resolve/' + encodeURIComponent(code))
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      var d = (j && j.data) || {};
+      if (!d.found) return;
+      var b = document.createElement('div');
+      b.setAttribute('role', 'status');
+      b.style.cssText = 'background:#0A265C;color:#fff;font-family:Barlow,system-ui,sans-serif;font-size:16px;font-weight:600;text-align:center;padding:12px 16px;';
+      b.textContent = (d.referrerFirstName ? d.referrerFirstName + ' sent you \u2014 ' : 'You were referred \u2014 ') + ((d.welcomeOffer && d.welcomeOffer.text) || 'your welcome offer is attached to this visit.');
+      document.body.insertBefore(b, document.body.firstChild);
+    })
+    .catch(function () { /* the code is held either way */ });
+})();
+</script>
 </body>
 </html>

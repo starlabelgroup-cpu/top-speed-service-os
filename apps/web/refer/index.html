@@ -303,7 +303,7 @@ form.invite input:focus{outline:2px solid #1280FF;border-color:#1280FF}
    in ?c=, or saved from an earlier visit). No code yet? The options share
    the public /refer page, where the same welcome offer is explained. */
 (function(){
-  var PUBLIC_LINK='https://topspeedserviceos.com/refer';
+  var PUBLIC_LINK='https://www.appliancereferral.com/appliance-referral';
   var SUBJECT='Top Speed Appliance — $25 off your first repair';
   function $(id){ return document.getElementById(id); }
   function currentLink(){
@@ -312,7 +312,7 @@ form.invite input:focus{outline:2px solid #1280FF;border-color:#1280FF}
     if(ic&&ic.value.trim()) code=ic.value.trim().toUpperCase();
     if(!code){ try{ code=(new URLSearchParams(location.search).get('c')||'').trim().toUpperCase(); }catch(e){} }
     if(!code){ try{ code=(sessionStorage.getItem('tsos_referral_code')||'').trim().toUpperCase(); }catch(e){} }
-    return code?('https://topspeedserviceos.com/refer?c='+encodeURIComponent(code)):PUBLIC_LINK;
+    return code?('https://www.appliancereferral.com/appliance-referral?c='+encodeURIComponent(code)):PUBLIC_LINK;
   }
   function render(){
     var link=currentLink();

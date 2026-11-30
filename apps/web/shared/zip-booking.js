@@ -1152,7 +1152,11 @@
       var em = state.email.trim();
       if (em) payload.customer.email = em;
       try {
-        var rc = sessionStorage.getItem('tsos_ref_code') || '';
+        var rc = sessionStorage.getItem('tsos_referral_code') || sessionStorage.getItem('tsos_ref_code') || '';
+        if (!rc) {
+          var qsRc = new URLSearchParams(location.search);
+          rc = qsRc.get('c') || qsRc.get('ref') || '';
+        }
         if (rc) payload.referralCode = rc;
       } catch (e) { /* private mode */ }
       try {

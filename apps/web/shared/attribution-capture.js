@@ -44,6 +44,14 @@
       var v = params.get(PARAMS[i][0]);
       if (v) { found[PARAMS[i][1]] = String(v).slice(0, 500); any = true; }
     }
+    // ApplianceReferral interconnection: a referral code arriving on ANY
+    // page (share links use ?c=, some surfaces use ?ref=) is held under
+    // the same session key the referral pages write, so the booking
+    // forms pick it up wherever the visitor lands.
+    var refCode = params.get('c') || params.get('ref');
+    if (refCode && /^[A-Za-z0-9_-]{4,32}$/.test(refCode)) {
+      try { sessionStorage.setItem('tsos_referral_code', refCode); } catch (e) { /* best-effort */ }
+    }
     if (!any) return;
     var existing = read();
     if (existing && existing.ts && (Date.now() - existing.ts) < MAX_AGE) return; // first touch stands
@@ -67,6 +75,12 @@
        (values already on the payload — e.g. read from the current
        URL by the form itself — always win). Returns the payload. */
     attach: function (payload) {
+      try {
+        if (payload && !payload.referralCode) {
+          var heldCode = sessionStorage.getItem('tsos_referral_code');
+          if (heldCode) payload.referralCode = heldCode;
+        }
+      } catch (e) { /* best-effort */ }
       var at = window.TSOSAttribution.get();
       if (at && payload) {
         for (var k in at) {
