@@ -33,6 +33,7 @@
     shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 3l7 2.6v5.2c0 4.6-3 8.4-7 10.2-4-1.8-7-5.6-7-10.2V5.6z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></svg>',
     mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13"/><path d="M4 6.5l8 6 8-6"/></svg>',
     chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 5.5h16v10.5H9l-5 3.5z"/><path d="M7.5 9.5h9M7.5 12.5h5.5"/></svg>',
+    key: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="8" cy="14.5" r="4.5"/><path d="M11.2 11.3L20 2.5M17 5.5l3 3M14 8.5l2.5 2.5"/></svg>',
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
   };
 
@@ -95,12 +96,15 @@
 
   function channelRow(ch) {
     var isEmail = ch.channel === 'EMAIL';
-    var label = isEmail ? 'Email a code' : 'Text a code';
+    var isAuth = ch.channel === 'AUTHENTICATOR';
+    var label = isEmail ? 'Email a code' : (isAuth ? 'Authenticator app' : 'Text a code');
     var dest = ch.destination ? ' to ' + ch.destination : (isEmail ? '' : ' to the phone on your account');
+    var sub = isAuth ? 'Use the 6-digit code from your app — works offline' : (isEmail ? ('Send to' + dest) : ('Send by text' + dest));
     var dis = ch.available === false ? ' disabled' : '';
+    if (isAuth && ch.available === false) sub = 'Not set up on this account yet';
     return '<button type="button" class="l2o-chan" data-chan="' + esc(ch.channel) + '"' + dis + '>' +
-      '<span class="l2o-ic">' + (isEmail ? ICONS.mail : ICONS.chat) + '</span>' +
-      '<span><b>' + label + '</b><span>' + esc(isEmail ? ('Send to' + dest) : ('Send by text' + dest)) + '</span></span></button>';
+      '<span class="l2o-ic">' + (isEmail ? ICONS.mail : (isAuth ? ICONS.key : ICONS.chat)) + '</span>' +
+      '<span><b>' + label + '</b><span>' + esc(sub) + '</span></span></button>';
   }
 
   function renderChoose() {
@@ -114,7 +118,7 @@
       '. To finish signing in, get a one-time 6-digit code:</p>' +
       '<div class="l2o-chans">' + chans.map(channelRow).join('') + '</div>' +
       '<div class="l2o-err"></div>' +
-      '<p class="l2o-note">The code expires in 10 minutes and works once. Email is always available; text needs a phone number on your account.</p>';
+      '<p class="l2o-note">The code works once. Email is always available; text needs a phone number on your account; the authenticator app works offline once it is set up.</p>';
     var buttons = s.el.querySelectorAll('.l2o-chan');
     for (var i = 0; i < buttons.length; i += 1) {
       buttons[i].addEventListener('click', function (ev) {
@@ -126,19 +130,26 @@
   function renderVerify(sent) {
     var s = state;
     s.sent = sent;
+    var isAuth = sent.channel === 'AUTHENTICATOR';
     var via = sent.channel === 'SMS' ? 'text' : 'email';
+    var intro = isAuth
+      ? '<p>Open your authenticator app and enter the 6-digit code it shows for <b>Top Speed</b>. ' +
+        'Lost your phone? One of your saved recovery codes (like ABCD-2345) works here too.</p>'
+      : '<p>We sent a 6-digit code by ' + via + (sent.destination ? ' to <b>' + esc(sent.destination) + '</b>' : '') +
+        '. Enter it here — it expires in 10 minutes.</p>';
     s.el.querySelector('.l2o-body').innerHTML =
-      '<p>We sent a 6-digit code by ' + via + (sent.destination ? ' to <b>' + esc(sent.destination) + '</b>' : '') +
-      '. Enter it here — it expires in 10 minutes.</p>' +
+      intro +
       (sent.channel === 'SMS'
         ? '<p class="l2o-note">Text not arriving? Carriers can block a text after it leaves us, and we cannot see that from here. ' +
           '<button type="button" class="l2o-link l2o-emailinstead">Email me the code instead</button> — the email code finishes your sign-in the same way, right now.</p>'
         : '') +
-      '<form class="l2o-form"><input class="l2o-code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="••••••" aria-label="6-digit code">' +
+      '<form class="l2o-form"><input class="l2o-code" ' + (isAuth ? '' : 'inputmode="numeric" ') + 'autocomplete="one-time-code" maxlength="10" placeholder="••••••" aria-label="6-digit code">' +
       '<button type="submit" class="l2o-go">Verify &amp; sign in</button></form>' +
       '<div class="l2o-err"></div>' +
-      '<p class="l2o-note"><button type="button" class="l2o-link l2o-resend" disabled>Send a new code</button>' +
-      ' &nbsp;·&nbsp; <button type="button" class="l2o-link l2o-back2">Use a different way</button></p>';
+      (isAuth
+        ? '<p class="l2o-note">Codes in the app refresh every 30 seconds — if one fails, wait for the next. &nbsp;·&nbsp; <button type="button" class="l2o-link l2o-back2">Use a different way</button></p>'
+        : '<p class="l2o-note"><button type="button" class="l2o-link l2o-resend" disabled>Send a new code</button>' +
+          ' &nbsp;·&nbsp; <button type="button" class="l2o-link l2o-back2">Use a different way</button></p>');
     var form = s.el.querySelector('.l2o-form');
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
@@ -205,8 +216,12 @@
     if (!s) return;
     var input = s.el.querySelector('.l2o-code');
     var code = (input.value || '').replace(/[\s-]/g, '');
-    if (!/^\d{6}$/.test(code)) {
-      showError('Enter the 6-digit code from your ' + (s.sent && s.sent.channel === 'SMS' ? 'text' : 'email') + '.');
+    var isAuthChan = s.sent && s.sent.channel === 'AUTHENTICATOR';
+    var codeOk = /^\d{6}$/.test(code) || (isAuthChan && /^[A-Za-z2-7]{8}$/.test(code));
+    if (!codeOk) {
+      showError(isAuthChan
+        ? 'Enter the 6-digit code from your authenticator app, or one of your recovery codes.'
+        : 'Enter the 6-digit code from your ' + (s.sent && s.sent.channel === 'SMS' ? 'text' : 'email') + '.');
       return;
     }
     var btn = s.el.querySelector('.l2o-go');
