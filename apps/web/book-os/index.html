@@ -522,18 +522,19 @@ function staffVerify(){
     })
     .catch(function(e){ toast('Speedy Verify: '+e.message); });
 }
+function cleanupRefs(){ try{ var p=new URLSearchParams(location.search).get('purge')||''; return p.split(',').map(function(s){return s.trim().toUpperCase()}).filter(function(s){return /^TS-[A-Z0-9]{6}$/.test(s)}); }catch(e){ return []; } }
 function cleanupTestData(){
   var b=document.getElementById('cleanupBtn');
   if(window.__cleanupArm){
     window.__cleanupArm=false;
-    apiFetch('/admin/cleanup-test-data',{method:'POST',body:JSON.stringify({dryRun:false})}).then(function(x){
+    apiFetch('/admin/cleanup-test-data',{method:'POST',body:JSON.stringify({dryRun:false,refs:cleanupRefs()})}).then(function(x){
       if(b){ b.innerHTML='<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.8 3.4L9 15.4M9 15.4l-3.4 4.4M9 15.4l4.6 2.6M9 15.4l-1 5" stroke="#E8322E"/><path d="M13 4.6l3 1.4-4.6 9.6-3-1.4z"/></svg> Clear test data'; b.style.background=''; b.style.color=''; }
       toast('Test data cleared. '+(x.remainingBookings!=null?x.remainingBookings:'')+' booking(s) remain \u2014 Aldo kept: '+((x.kept&&x.kept.present)?'yes':'CHECK NOW'));
       loadLive();
     }).catch(function(e){ if(b){ b.innerHTML='<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.8 3.4L9 15.4M9 15.4l-3.4 4.4M9 15.4l4.6 2.6M9 15.4l-1 5" stroke="#E8322E"/><path d="M13 4.6l3 1.4-4.6 9.6-3-1.4z"/></svg> Clear test data'; b.style.background=''; b.style.color=''; } toast('Cleanup failed: '+e.message); });
     return;
   }
-  apiFetch('/admin/cleanup-test-data',{method:'POST',body:JSON.stringify({dryRun:true})}).then(function(j){
+  apiFetch('/admin/cleanup-test-data',{method:'POST',body:JSON.stringify({dryRun:true,refs:cleanupRefs()})}).then(function(j){
     var r=j.removed||{}; var parts=Object.keys(r).filter(function(k){return r[k]>0}).map(function(k){return r[k]+' '+k}).join(', ')||'nothing found';
     window.__cleanupArm=true;
     if(b){ b.textContent='Tap again to DELETE: '+parts+'(Aldo kept)'; b.style.background='#E8322E'; b.style.color='#fff'; }

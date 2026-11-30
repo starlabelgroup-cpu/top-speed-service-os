@@ -49,7 +49,7 @@ const DRILL_CONN_REFS = ['TS-8VC98U'];
 const digits = (v) => String(v || '').replace(/\D/g, '');
 const isDrillEmail = (e) => /^pepper-.*@example\.com$/i.test(String(e || ''));
 
-async function identify(prisma) {
+async function identify(prisma, extraRefs = []) {
   // --- users: every drill account is a pepper-*@example.com address ------
   const userRows = await prisma.user.findMany({ where: { email: { startsWith: 'pepper-' } } });
   const drillUsers = userRows.filter((u) => isDrillEmail(u.email));
@@ -90,6 +90,19 @@ async function identify(prisma) {
     if (c && !drillCustomers.has(c.id)) drillCustomers.set(c.id, c);
   }
 
+  // --- owner-named references: bookings the owner explicitly lists for --
+  // --- removal join the drill set here; the hard exclusions below still --
+  // --- win, and the protected-booking abort still applies. ---------------
+  if (extraRefs.length) {
+    for (const b of bookingRows) {
+      if (extraRefs.includes(b.referenceCode) && !drillBookings.includes(b)) drillBookings.push(b);
+    }
+    for (const b of drillBookings) {
+      const c = customerRows.find((x) => x.id === b.customerId);
+      if (c && !drillCustomers.has(c.id)) drillCustomers.set(c.id, c);
+    }
+  }
+
   // --- HARD EXCLUSIONS (applied last, they always win) -------------------
   for (const [id, c] of [...drillCustomers]) {
     if (KEEP_PHONES.has(digits(c.phone)) || KEEP_NAMES.has(c.name)) drillCustomers.delete(id);
@@ -98,7 +111,7 @@ async function identify(prisma) {
     if (KEEP_REFS.has(b.referenceCode)) return false;
     const c = customerRows.find((x) => x.id === b.customerId);
     if (c && (KEEP_PHONES.has(digits(c.phone)) || KEEP_NAMES.has(c.name))) return false;
-    return drillCustomers.has(b.customerId) || DRILL_REFS.includes(b.referenceCode) || /drill/i.test(b.issue || '');
+    return drillCustomers.has(b.customerId) || DRILL_REFS.includes(b.referenceCode) || extraRefs.includes(b.referenceCode) || /drill/i.test(b.issue || '');
   });
   // Bookings whose customer was excluded for safety stay, and their
   // customers stay too.
@@ -209,9 +222,11 @@ function sweepStore(plan) {
 router.post('/admin/cleanup-test-data', ...ownerOnly, async (req, res) => {
   if (!DATABASE_ENABLED) return res.status(503).json({ error: 'Database is not connected, so there is nothing to clean.' });
   const dryRun = req.body?.dryRun !== false;
+  const rawRefs = Array.isArray(req.body?.refs) ? req.body.refs : [];
+  const extraRefs = [...new Set(rawRefs.map((r) => String(r || '').trim().toUpperCase()).filter((r) => /^TS-[A-Z0-9]{6}$/.test(r) && !KEEP_REFS.has(r)))].slice(0, 50);
   const prisma = db();
   try {
-    const plan = await identify(prisma);
+    const plan = await identify(prisma, extraRefs);
     const removed = {
       users: plan.drillUsers.length,
       customers: plan.drillCustomers.size,
@@ -227,7 +242,7 @@ router.post('/admin/cleanup-test-data', ...ownerOnly, async (req, res) => {
     const kept = { reference: 'TS-BRWT9Y', present: Boolean(plan.keptBooking) };
     if (dryRun) {
       return res.json({
-        ok: true, dryRun: true, removed, kept,
+        ok: true, dryRun: true, removed, kept, requestedRefs: extraRefs,
         bookingReferences: plan.drillBookings.map((b) => b.referenceCode).filter(Boolean),
       });
     }
@@ -247,7 +262,7 @@ router.post('/admin/cleanup-test-data', ...ownerOnly, async (req, res) => {
     ]);
     sweepStore(plan);
     const remaining = await prisma.serviceRequest.count();
-    return res.json({ ok: true, dryRun: false, removed, kept, remainingBookings: remaining });
+    return res.json({ ok: true, dryRun: false, removed, kept, requestedRefs: extraRefs, remainingBookings: remaining });
   } catch (error) {
     return res.status(500).json({ error: error.message || 'Cleanup failed' });
   }
