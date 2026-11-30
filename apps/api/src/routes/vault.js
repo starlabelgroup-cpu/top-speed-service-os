@@ -20,6 +20,14 @@ import { authenticate, requireCompany, requireRole } from '../middleware/auth.js
 import { DUMMY_HASH_PROMISE, verifyPassword } from '../services/passwords.js';
 import { decryptSecret, encryptSecret, vaultEncryptionConfigured } from '../services/vaultCrypto.js';
 import { issueVaultUnlock, verifyVaultUnlock } from '../services/vaultUnlock.js';
+import {
+  vaultTotpEnrolled,
+  beginVaultTotp,
+  confirmVaultTotp,
+  verifyVaultUnlockCode,
+  disableVaultTotp,
+  regenerateVaultRecovery,
+} from '../services/vaultTotp.js';
 
 /**
  * Turbo Vault — the owner's business asset database (Ramone directive
@@ -316,6 +324,25 @@ router.post('/vault/unlock', ownerGate, requireDb, async (req, res) => {
   if (unlockThrottled(req.user.id)) {
     return res.status(429).json({ error: 'Too many failed unlock attempts — wait a few minutes and try again.' });
   }
+  const code = typeof req.body?.code === 'string' ? req.body.code.trim() : '';
+  if (code) {
+    const prisma = vaultDb();
+    const user = await prisma.user.findUnique({ where: { id: req.user.id } });
+    if (!user) return res.status(404).json({ error: 'Account not found.' });
+    const save = (fields) => prisma.user.update({ where: { id: req.user.id }, data: fields });
+    try {
+      const { method } = await verifyVaultUnlockCode(user, code, save);
+      unlockFailures.delete(req.user.id);
+      const grant = issueVaultUnlock(req.user);
+      if (!grant) return res.status(503).json({ error: 'Unlock is not available on this deployment (JWT_SECRET missing).' });
+      await logVaultAccess({ companyId: req.companyId, userId: req.user.id, action: 'unlock_totp' });
+      return res.json({ unlock: grant, method });
+    } catch (error) {
+      recordUnlockFailure(req.user.id);
+      await logVaultAccess({ companyId: req.companyId, userId: req.user.id, action: 'unlock_failed' });
+      return res.status(error.status || 500).json({ error: error.message || 'That code did not work.', code: error.code });
+    }
+  }
   const password = typeof req.body?.password === 'string' ? req.body.password : '';
   const prisma = vaultDb();
   const user = await prisma.user.findUnique({ where: { id: req.user.id } });
@@ -331,6 +358,75 @@ router.post('/vault/unlock', ownerGate, requireDb, async (req, res) => {
   if (!grant) return res.status(503).json({ error: 'Unlock is not available on this deployment (JWT_SECRET missing).' });
   await logVaultAccess({ companyId: req.companyId, userId: req.user.id, action: 'unlock' });
   return res.json({ unlock: grant });
+});
+
+// Vault authenticator (PT-229 Stage 3): the vault door's own code step,
+// separate from Layer 2 — the Master is exempt from the sign-in layer
+// by Rule Zero, so the vault holds its own enrollment. All owner-only.
+async function vaultTotpContext(req) {
+  const prisma = vaultDb();
+  const user = await prisma.user.findUnique({ where: { id: req.user.id } });
+  const save = (fields) => prisma.user.update({ where: { id: req.user.id }, data: fields });
+  return { user, save };
+}
+function vaultTotpError(res, error) {
+  return res.status(error.status || 500).json({ error: error.message || 'That code did not work.', code: error.code });
+}
+
+router.get('/vault/totp', ownerGate, requireDb, async (req, res) => {
+  const { user } = await vaultTotpContext(req);
+  if (!user) return res.status(404).json({ error: 'Account not found.' });
+  return res.json({ enrolled: vaultTotpEnrolled(user), enabledAt: user.vaultTotpEnabledAt ?? null });
+});
+
+router.post('/vault/totp/begin', ownerGate, requireDb, async (req, res) => {
+  try {
+    const { user, save } = await vaultTotpContext(req);
+    if (!user) return res.status(404).json({ error: 'Account not found.' });
+    const result = await beginVaultTotp(user, save);
+    return res.json({ authenticator: result });
+  } catch (error) {
+    return vaultTotpError(res, error);
+  }
+});
+
+router.post('/vault/totp/confirm', ownerGate, requireDb, async (req, res) => {
+  try {
+    const { user, save } = await vaultTotpContext(req);
+    if (!user) return res.status(404).json({ error: 'Account not found.' });
+    const code = typeof req.body?.code === 'string' ? req.body.code : '';
+    const result = await confirmVaultTotp(user, code, save);
+    await logVaultAccess({ companyId: req.companyId, userId: req.user.id, action: 'totp_enrolled' });
+    return res.json(result);
+  } catch (error) {
+    return vaultTotpError(res, error);
+  }
+});
+
+router.post('/vault/totp/recovery', ownerGate, requireDb, async (req, res) => {
+  try {
+    const { user, save } = await vaultTotpContext(req);
+    if (!user) return res.status(404).json({ error: 'Account not found.' });
+    const code = typeof req.body?.code === 'string' ? req.body.code : '';
+    const result = await regenerateVaultRecovery(user, code, save);
+    await logVaultAccess({ companyId: req.companyId, userId: req.user.id, action: 'totp_recovery_regenerated' });
+    return res.json(result);
+  } catch (error) {
+    return vaultTotpError(res, error);
+  }
+});
+
+router.post('/vault/totp/disable', ownerGate, requireDb, async (req, res) => {
+  try {
+    const { user, save } = await vaultTotpContext(req);
+    if (!user) return res.status(404).json({ error: 'Account not found.' });
+    const code = typeof req.body?.code === 'string' ? req.body.code : '';
+    await disableVaultTotp(user, code, save);
+    await logVaultAccess({ companyId: req.companyId, userId: req.user.id, action: 'totp_disabled' });
+    return res.json({ enrolled: false });
+  } catch (error) {
+    return vaultTotpError(res, error);
+  }
 });
 
 // The ONLY door a secret value leaves through: owner + fresh unlock

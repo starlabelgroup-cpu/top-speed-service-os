@@ -169,6 +169,11 @@ model User {
   totpEnabledAt   DateTime?
   totpRecovery    Json?
   totpLastCounter Int?
+  vaultTotpSecretEnc  String?
+  vaultTotpPendingEnc String?
+  vaultTotpEnabledAt  DateTime?
+  vaultTotpRecovery   Json?
+  vaultTotpLastCounter Int?
   // Tech settings (2026-11-19, Directive 6): per-account field-tech
   // settings that have no shared record to live on — vehicle,
   // notification preferences, and a company tech's personal service
