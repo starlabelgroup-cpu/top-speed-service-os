@@ -22,8 +22,18 @@ import {
 const router = Router();
 const ADMIN_ROLES = ['COMPANY_OWNER', 'PLATFORM_ADMIN', 'COMPANY_ADMIN'];
 
+function hasRole(req, set) {
+  // The platform session carries roles as an ARRAY (req.user.roles,
+  // middleware/auth.js) — there is no singular req.user.role.
+  return Boolean(req.user && Array.isArray(req.user.roles) && req.user.roles.some((r) => set.includes(r)));
+}
+
 function isStaff(req) {
-  return req.user && STAFF_ROLES.includes(req.user.role);
+  return hasRole(req, STAFF_ROLES);
+}
+
+function isAdmin(req) {
+  return hasRole(req, ADMIN_ROLES);
 }
 
 function relayFrom(req) {
@@ -35,7 +45,7 @@ function relayFrom(req) {
 async function staffOwnsOrAdmin(req, sessionId) {
   const mirror = await getMirror({ sessionId });
   if (!mirror) return null;
-  if (mirror.staffId && mirror.staffId !== req.user.id && !ADMIN_ROLES.includes(req.user.role)) return null;
+  if (mirror.staffId && mirror.staffId !== req.user.id && !isAdmin(req)) return null;
   return mirror;
 }
 
@@ -52,7 +62,7 @@ router.post('/guided-sessions', authenticate, async (req, res, next) => {
 router.get('/guided-sessions', authenticate, async (req, res, next) => {
   try {
     if (!isStaff(req)) return res.status(403).json({ error: 'Staff only' });
-    const all = ADMIN_ROLES.includes(req.user.role);
+    const all = isAdmin(req);
     const rows = await listSessions({ staffId: req.user.id, all });
     return res.json({ ok: true, data: rows });
   } catch (error) { return next(error); }
