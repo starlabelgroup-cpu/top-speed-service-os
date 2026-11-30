@@ -37,6 +37,19 @@
 
   var CALL = { label: 'Call 844-460-7038', href: 'tel:+18444607038' };
 
+  /* ---- Thin satellite hosts (single-page / SPA sites with no Service
+     OS pages of their own — Florida Appliance Repair, Cleanout Vents):
+     the guide's routes ARE Service OS pages, so root-relative hrefs
+     resolve to the Service OS origin there. Full sites (the flagship,
+     .net, repairs) keep resolving to their own pages. ---- */
+  var OS_ORIGIN = 'https://topspeedserviceos.com';
+  var THIN_HOSTS = ['floridappliancerepair.com', 'www.floridappliancerepair.com', 'florida-appliance-repair.vercel.app', 'cleanoutvents.com', 'www.cleanoutvents.com'];
+  var ON_THIN_HOST = THIN_HOSTS.indexOf(location.hostname) !== -1;
+  function osHref(href) {
+    if (!ON_THIN_HOST || !href || href.charAt(0) !== '/') return href;
+    return OS_ORIGIN + href;
+  }
+
   /* ---- Main routes: the highway. Book + Call are ALWAYS here. ---- */
   var MAIN_ROUTES = [
     { label: 'Book a Repair', href: '/book' },
@@ -276,22 +289,22 @@
   var CHATICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.8 1.8 0 0 1 5.8 3.7h12.4A1.8 1.8 0 0 1 20 5.5v8.3a1.8 1.8 0 0 1-1.8 1.8H13l-4.6 3.9v-3.9H5.8A1.8 1.8 0 0 1 4 13.8z"/><path d="M7.6 9.3h.01M12 9.3h.01M16.4 9.3h.01" stroke-width="2.6"/></svg>';
 
   function linkRow(item) {
-    return '<a class="sg-link" href="' + esc(item.href) + '">' + esc(item.label) + '<span class="sg-arrow" aria-hidden="true">&rarr;</span></a>';
+    return '<a class="sg-link" href="' + esc(osHref(item.href)) + '">' + esc(item.label) + '<span class="sg-arrow" aria-hidden="true">&rarr;</span></a>';
   }
   function catLink(item) {
     var attrs = item.handoff ? ' data-handoff="1"' : '';
     var hay = (item.label + ' ' + (item.keys || '')).toLowerCase();
-    return '<a class="sg-link sg-cat-link" data-keys="' + esc(hay) + '"' + attrs + ' href="' + esc(item.href) + '">' + esc(item.label) + '<span class="sg-arrow" aria-hidden="true">&rarr;</span></a>';
+    return '<a class="sg-link sg-cat-link" data-keys="' + esc(hay) + '"' + attrs + ' href="' + esc(osHref(item.href)) + '">' + esc(item.label) + '<span class="sg-arrow" aria-hidden="true">&rarr;</span></a>';
   }
   function catGroup(group) {
     return '<div class="sg-group"><div class="sg-sec">' + esc(group.title) + '</div>' + group.items.map(catLink).join('') + '</div>';
   }
   function tile(item) {
     var cls = item.href.indexOf('tel:') === 0 ? 'sg-tile sg-call' : 'sg-tile';
-    return '<a class="' + cls + '" href="' + esc(item.href) + '">' + esc(item.label) + '</a>';
+    return '<a class="' + cls + '" href="' + esc(osHref(item.href)) + '">' + esc(item.label) + '</a>';
   }
   function miniLink(item) {
-    return '<a class="sg-mini" href="' + esc(item.href) + '">' + esc(item.label) + '</a>';
+    return '<a class="sg-mini" href="' + esc(osHref(item.href)) + '">' + esc(item.label) + '</a>';
   }
 
   /* ---- Build DOM ---- */
@@ -608,7 +621,7 @@
     var tswBtn = document.querySelector('.tsw-btn');
     if (tswBtn) { tswBtn.click(); return; }
     if (typeof window.toggleSpeedy === 'function') { window.toggleSpeedy(); return; }
-    location.href = '/speedy';
+    location.href = osHref('/speedy');
   }
 
   /* ---- Tour ---- */
@@ -627,7 +640,7 @@
       '</div>';
     tour.querySelector('.sg-x').addEventListener('click', stopTour);
     var acts = tour.querySelectorAll('.sg-act');
-    acts[0].addEventListener('click', function () { location.href = s.href; });
+    acts[0].addEventListener('click', function () { location.href = osHref(s.href); });
     acts[1].addEventListener('click', function () {
       if (last) { stopTour(); } else { tourIdx++; renderTour(); }
     });
