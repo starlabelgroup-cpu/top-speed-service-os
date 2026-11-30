@@ -464,7 +464,62 @@ export async function hydrateStore() {
     console.error('hydrateAcademyCompletions failed (academy certifications degraded, platform continues)', error?.message || error);
   }
 
+  lastCoreDbIds = { customers: new Set(customerRows.map((r) => r.id)), bookings: new Set(bookingRows.map((r) => r.id)), assignments: new Set(assignmentRows.map((r) => r.id)) };
+
   return { providers: providerRows.length, customers: customerRows.length, bookings: bookingRows.length, assignments: assignmentRows.length, referrals: flywheel.referrals ?? 0, notifications: flywheel.notifications ?? 0, videoRequests: video.videoRequests ?? 0, referralJourneys: referralProgram.journeys ?? 0, referralCredits: referralProgram.credits ?? 0 };
+}
+
+
+// Ids the database held at this instance's last core load. Used by
+// refreshCoreBookings() to prune records deleted in the database without
+// ever touching records that only exist locally (in-flight creates are
+// never in this set, so they are never pruned).
+let lastCoreDbIds = null;
+
+/**
+ * Re-read the dispatch core (customers, bookings, assignments) from the
+ * database into the working store. Warm serverless instances otherwise
+ * serve a snapshot from their cold start, so records created or deleted
+ * through other instances never converge (2026-11-30: a live web booking
+ * flickered in and out of Book OS and appeared to vanish). Called by the
+ * server.js freshness middleware when the snapshot is older than its TTL.
+ */
+export async function refreshCoreBookings() {
+  if (!DATABASE_ENABLED) return { skipped: true };
+  const prisma = db();
+
+  const customerRows = await prisma.customer.findMany();
+  const customersById = new Map();
+  for (const row of customerRows) {
+    const record = customerFromRow(row);
+    customersById.set(record.id, record);
+    store.customers.set(record.id, record);
+  }
+
+  const bookingRows = await prisma.serviceRequest.findMany();
+  const bookingIds = new Set();
+  for (const row of bookingRows) {
+    const booking = bookingFromRow(row, customersById.get(row.customerId) || store.customers.get(row.customerId));
+    bookingIds.add(booking.id);
+    store.bookings.set(booking.id, booking);
+  }
+
+  const assignmentRows = await prisma.dispatchAssignment.findMany();
+  const assignmentIds = new Set();
+  for (const row of assignmentRows) {
+    const assignment = assignmentFromRow(row);
+    assignmentIds.add(assignment.id);
+    store.dispatchAssignments.set(assignment.id, assignment);
+  }
+
+  if (lastCoreDbIds) {
+    for (const id of lastCoreDbIds.customers) if (!customersById.has(id)) store.customers.delete(id);
+    for (const id of lastCoreDbIds.bookings) if (!bookingIds.has(id)) store.bookings.delete(id);
+    for (const id of lastCoreDbIds.assignments) if (!assignmentIds.has(id)) store.dispatchAssignments.delete(id);
+  }
+  lastCoreDbIds = { customers: new Set(customersById.keys()), bookings: bookingIds, assignments: assignmentIds };
+
+  return { customers: customerRows.length, bookings: bookingRows.length, assignments: assignmentRows.length };
 }
 
 export async function persistCustomer(record) {

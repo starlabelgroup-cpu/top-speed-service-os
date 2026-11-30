@@ -92,7 +92,7 @@ import handoffRouter from './routes/handoff.js';
 import enginesRouter from './routes/engines.js';
 import { authRateLimit, generalRateLimit } from './middleware/rateLimit.js';
 import { DATABASE_ENABLED, databaseStatus } from './db/client.js';
-import { hydrateStore } from './db/bookingsRepo.js';
+import { hydrateStore, refreshCoreBookings } from './db/bookingsRepo.js';
 import { providersStatus } from './services/senders.js';
 import { speedyStatus } from './services/speedy.js';
 import { SERVICE_AREAS } from './config/serviceAreas.js';
@@ -276,21 +276,53 @@ app.get('/api/v1/service-areas', (req, res) => {
 // the app — awaiting before the app takes the request breaks body streams
 // on Vercel (see api/index.js).
 let hydration = null;
+let hydratedAt = 0;
+let coreRefresh = null;
+const CORE_REFRESH_TTL_MS = 15000;
 app.use('/api/v1', async (req, res, next) => {
   if (!DATABASE_ENABLED) return next();
   if (!hydration) {
-    hydration = hydrateStore().catch((error) => {
-      // Do not cache a failed hydration — the next request retries.
-      hydration = null;
-      throw error;
-    });
+    hydration = hydrateStore()
+      .then((counts) => {
+        hydratedAt = Date.now();
+        return counts;
+      })
+      .catch((error) => {
+        // Do not cache a failed hydration — the next request retries.
+        hydration = null;
+        throw error;
+      });
   }
   try {
     await hydration;
-    return next();
   } catch (error) {
     return next(error);
   }
+  // Core-data freshness (2026-11-30): a warm instance's store is a
+  // snapshot from its cold start, so a booking created through another
+  // instance stayed invisible here until this instance recycled — Book OS
+  // queues, boards and scorecards flickered and live bookings appeared
+  // to vanish. When the snapshot is older than the TTL, re-read the
+  // dispatch core (customers, bookings, assignments) from the database
+  // before serving. A failed refresh serves the snapshot rather than
+  // failing the request, and still stamps the clock so a sick database
+  // is retried at most once per TTL.
+  if (Date.now() - hydratedAt > CORE_REFRESH_TTL_MS) {
+    if (!coreRefresh) {
+      coreRefresh = refreshCoreBookings()
+        .catch((error) => {
+          console.error('core refresh failed (serving snapshot)', error?.message || error);
+        })
+        .then(() => {
+          hydratedAt = Date.now();
+        })
+        .finally(() => {
+          coreRefresh = null;
+        });
+    }
+    await coreRefresh;
+  }
+  return next();
 });
 
 // Device-session revocation guard (2026-11-20, F3): refuses a
