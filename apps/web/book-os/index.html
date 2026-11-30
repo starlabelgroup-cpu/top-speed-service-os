@@ -195,7 +195,8 @@ body:not(.live) .gated{display:none!important}</style>
 <div class="notice gated" id="modeNotice"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><circle cx="12" cy="15" r="1.5" fill="#E8322E" stroke="none"/></svg> <strong>Staff only.</strong> Book OS runs on live Service OS data. Sign in below with your Service Setters or owner account to work the queue.</div>
 
 
-<!-- STAFF SIGN-IN / LIVE MODE -->
+<section class="panel" gated style="margin-bottom:18px"><div data-os-hub></div></section>
+  <!-- STAFF SIGN-IN / LIVE MODE -->
 <section class="panel" id="staffPanel" style="margin-bottom:18px">
 <div class="ph"><div><h2>Staff Sign-In — Live Book OS</h2><p>Service Setters &amp; dispatch: sign in with your Service OS account to work the <b>live</b> queue, today’s appointments and the dispatch board. Signed out, this page stays a demo preview with sample data.</p></div><span class="badge" id="staffState">SIGNED OUT</span></div>
 <div id="staffLogin" style="padding:0 16px 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:end">
@@ -2389,5 +2390,6 @@ function sb2LoadField() {
   });
 }
 </script>
+<script src="/os-hub-embed.js" defer></script>
 </body>
 </html>
