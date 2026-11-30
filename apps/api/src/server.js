@@ -190,6 +190,12 @@ for (const satelliteOrigin of [
   // though the API itself was healthy.
   'https://turbo-ai-powered-search.vercel.app',
   'https://turbo-vault.vercel.app',
+  // ApplianceReferral standalone site (2026-11-30): appliancereferral.com
+  // moved to its own repo + Vercel project; its landing resolves referral
+  // codes and its customer dashboard reads /referrals/me from this origin —
+  // without these entries the browser preflight blocks every call.
+  'https://appliancereferral.com',
+  'https://www.appliancereferral.com',
 ]) {
   if (!corsOrigin.includes(satelliteOrigin)) corsOrigin.push(satelliteOrigin);
 }
