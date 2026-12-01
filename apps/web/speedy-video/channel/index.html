@@ -108,11 +108,11 @@
   var API = 'https://top-speed-service-os.vercel.app/api/v1';
   var CHANNELS = [
     { id:'appliance-tv', name:'Overdrive Appliance TV', desc:'The flagship channel — Top Speed films, live in rotation.', live:true },
-    { id:'master-tv', name:'Appliance Master TV', desc:'Deep-dive masterclasses from senior techs.', live:false },
-    { id:'smart-home-tv', name:'Smart Home TV', desc:'Connected appliances and the smart home.', live:false },
+    { id:'master-tv', name:'Appliance Master TV', desc:'Appliance news and business news — every category, with Ask Speedy.', live:false },
+    { id:'smart-home-tv', name:'Smart Home TV', desc:'The smart home reality series — real homes, every category of smart home technology.', live:false },
     { id:'marketplace-tv', name:'Appliance Marketplace TV', desc:'Buying, selling and valuing appliances.', live:false },
     { id:'pro-tv', name:'Appliance Pro TV', desc:'For commercial accounts and property teams.', live:false },
-    { id:'ts360-tv', name:'Top Speed 360 TV', desc:'The whole network, behind the scenes.', live:false },
+    { id:'ts360-tv', name:'Top Speed 360 TV', desc:'Home of the Top Speed 360 Super Pack — every channel, one membership.', live:false },
     { id:'speed-local-tv', name:'Speed Local Business TV', desc:'Local businesses on TV — every business category, with Turbo Search and Ask Speedy.', live:false }
   ];
   function esc(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -202,6 +202,55 @@
       }).join('') || '<p class="sub">The business categories are warming up.</p>';
     }).catch(function(){
       $('bizGrid').innerHTML = '<p class="sub">The business categories are warming up — check back in a moment.</p>';
+    });
+  }
+  if (ch.id === 'ts360-tv') {
+    var pack = document.createElement('section');
+    pack.innerHTML = '<h2>The Top Speed 360 Super Pack</h2>' +
+      '<p class="sub">This channel is the home of the Super Pack: every Top Speed channel, the full video library and the live network under one membership — on the web today, and on Roku, Amazon Fire TV, Apple TV and Android TV as the platform channels launch. Membership is free today with a Top Speed account.</p>' +
+      '<div class="grid"><div class="card"><div class="kind">Membership</div>' +
+      '<div class="t">Top Speed 360 Super Pack</div><div class="s">All seven channels, the library, the live channel and member-first premieres.</div>' +
+      '<div class="from">Free with your Top Speed account</div>' +
+      '<a href="/top-speed-360">See the Super Pack →</a></div></div>';
+    $('chMain').appendChild(pack);
+  }
+  if (ch.id === 'smart-home-tv') {
+    var ssec = document.createElement('section');
+    ssec.innerHTML = '<h2>The Smart Home TV reality series</h2>' +
+      '<p class="sub">Real homes, real smart technology — the reality series is organized by the categories below. Every category is real in the library today, and fills as episodes are produced.</p>' +
+      '<div class="grid" id="smartGrid"></div>';
+    $('chMain').appendChild(ssec);
+    fetch(API + '/media-os/video-catalog').then(function(r){ return r.json(); }).then(function(j){
+      var d = j && j.data;
+      var cats = (d && d.smartCategories) || [];
+      $('smartGrid').innerHTML = cats.map(function(x){
+        return '<div class="card"><div class="kind">Series category</div>' +
+          '<div class="t">' + esc(x.name) + '</div><div class="s">' + esc(x.blurb || '') + '</div>' +
+          '<div class="from">' + (x.count ? x.count + (x.count === 1 ? ' video' : ' videos') + ' in the library' : 'In the library — first episodes in production') + '</div>' +
+          '<a href="/speedy-video?cat=' + encodeURIComponent(x.name) + '">Browse the category →</a></div>';
+      }).join('') || '<p class="sub">The series categories are warming up.</p>';
+    }).catch(function(){
+      $('smartGrid').innerHTML = '<p class="sub">The series categories are warming up — check back in a moment.</p>';
+    });
+  }
+  if (ch.id === 'master-tv') {
+    var nsec = document.createElement('section');
+    nsec.innerHTML = '<h2>Appliance news & business news</h2>' +
+      '<p class="sub">Appliance Master TV is the network news channel — appliance news and business news, organized by the categories below. Every category is real in the library today, and fills as news programs are produced. Ask Speedy (bottom right) anything about a story or a category.</p>' +
+      '<div class="grid" id="newsGrid"></div>' +
+      '<p class="sub" style="margin-top:14px">Read the latest from the News desk on the <a href="/news">Top Speed News page</a>.</p>';
+    $('chMain').appendChild(nsec);
+    fetch(API + '/media-os/video-catalog').then(function(r){ return r.json(); }).then(function(j){
+      var d = j && j.data;
+      var cats = (d && d.newsCategories) || [];
+      $('newsGrid').innerHTML = cats.map(function(x){
+        return '<div class="card"><div class="kind">News category</div>' +
+          '<div class="t">' + esc(x.name) + '</div><div class="s">' + esc(x.blurb || '') + '</div>' +
+          '<div class="from">' + (x.count ? x.count + (x.count === 1 ? ' video' : ' videos') + ' in the library' : 'In the library — first stories in production') + '</div>' +
+          '<a href="/speedy-video?cat=' + encodeURIComponent(x.name) + '">Browse the category →</a></div>';
+      }).join('') || '<p class="sub">The news categories are warming up.</p>';
+    }).catch(function(){
+      $('newsGrid').innerHTML = '<p class="sub">The news categories are warming up — check back in a moment.</p>';
     });
   }
 })();

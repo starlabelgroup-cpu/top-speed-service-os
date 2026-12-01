@@ -144,6 +144,46 @@ function businessTags(v) {
   return ruleTags(v, BUSINESS_CATEGORIES);
 }
 
+/* Smart Home TV categories (Ramone directive, 2026-12-01): all categories
+ * of smart home technology for the Smart Home TV reality series. Always in
+ * the catalog; deterministic tagging, same pattern as the other lineups. */
+const SMART_CATEGORIES = [
+  { name: 'Smart Kitchen Appliances', blurb: 'Connected fridges, ovens and dishwashers in real kitchens.', words: ['smart refrigerator', 'smart fridge', 'smart oven', 'smart dishwasher', 'smart kitchen', 'connected kitchen'] },
+  { name: 'Smart Laundry', blurb: 'Smart washers and dryers that report, remind and save.', words: ['smart washer', 'smart dryer', 'smart laundry'] },
+  { name: 'Smart Climate Control', blurb: 'Smart thermostats, HVAC and air quality.', words: ['smart thermostat', 'thermostat', 'smart hvac', 'air quality', 'smart fan'] },
+  { name: 'Smart Lighting', blurb: 'Smart bulbs, switches and lighting scenes.', words: ['smart lighting', 'smart bulb', 'smart bulbs', 'smart switch', 'smart switches', 'lighting scenes'] },
+  { name: 'Smart Security & Cameras', blurb: 'Cameras, video doorbells and alarm systems.', words: ['security camera', 'security cameras', 'video doorbell', 'smart doorbell', 'alarm system', 'smart camera'] },
+  { name: 'Smart Locks & Access', blurb: 'Smart locks, keyless entry and garage access.', words: ['smart lock', 'smart locks', 'smart garage', 'keyless entry', 'access control'] },
+  { name: 'Voice, Hubs & Networking', blurb: 'Voice assistants, smart hubs and mesh Wi-Fi.', words: ['voice assistant', 'alexa', 'google home', 'smart hub', 'home hub', 'mesh wifi', 'smart speaker'] },
+  { name: 'Smart Entertainment', blurb: 'Smart TVs, streaming and whole-home audio.', words: ['smart tv', 'streaming', 'home theater', 'soundbar'] },
+  { name: 'Smart Energy & Solar', blurb: 'Solar, home batteries, EV chargers and energy monitors.', words: ['solar', 'smart energy', 'energy monitor', 'ev charger', 'home battery', 'smart plug', 'smart plugs'] },
+  { name: 'Smart Cleaning & Robots', blurb: 'Robot vacuums, mops and automated cleaning.', words: ['robot vacuum', 'robot mop', 'smart cleaning', 'smart vacuum'] },
+];
+
+function smartTags(v) {
+  return ruleTags(v, SMART_CATEGORIES);
+}
+
+/* Appliance Master news categories (Ramone directive, 2026-12-01):
+ * appliance news and business news for the Appliance Master TV news
+ * channel. Always in the catalog; deterministic tagging, same pattern. */
+const NEWS_CATEGORIES = [
+  { name: 'Appliance Industry News', blurb: 'Manufacturer news, product launches and the appliance industry.', words: ['industry news', 'manufacturer', 'product launch', 'new model', 'appliance news'] },
+  { name: 'Recalls & Safety Alerts', blurb: 'Appliance recalls and safety notices that matter.', words: ['recall', 'recalls', 'safety alert', 'safety notice'] },
+  { name: 'New Appliance Technology', blurb: 'New appliance technology and innovation.', words: ['new technology', 'innovation', 'unveiled'] },
+  { name: 'Repair Trade News', blurb: 'News for the repair trade: parts, distributors and the service industry.', words: ['repair industry', 'trade news', 'distributor', 'parts industry', 'service industry'] },
+  { name: 'Business Headlines', blurb: 'The day in business and the economy.', words: ['business news', 'economy', 'market news', 'stocks'] },
+  { name: 'Small Business & Owners', blurb: 'Running and growing a business, owner to owner.', words: ['small business', 'business owner', 'entrepreneur', 'owners'] },
+  { name: 'Marketing & Growth', blurb: 'Marketing, advertising and growth that works.', words: ['marketing', 'advertising', 'social media', 'branding', 'growth'] },
+  { name: 'Money & Finance', blurb: 'Business money: finance, lending and taxes.', words: ['finance', 'lending', 'loan', 'taxes', 'interest rates', 'banking'] },
+  { name: 'Local Business News', blurb: 'Broward and South Florida business news.', words: ['local business', 'broward', 'fort lauderdale', 'florida business', 'local economy'] },
+  { name: 'AI & Technology News', blurb: 'AI and technology news for business.', words: ['artificial intelligence', 'ai news', 'openai', 'chatgpt', 'automation'] },
+];
+
+function newsTags(v) {
+  return ruleTags(v, NEWS_CATEGORIES);
+}
+
 const SYMPTOM_RULES = [
   { match: ['dryer'], videoTitle: 'GE Dryer — Duct Trap Felt Seal Replacement', reason: 'Your dryer pick — a step-by-step RepairClinic part replacement.' },
   { match: ['washer', 'washing machine'], videoTitle: 'GE Washer — Upper Ball Joint Replacement', reason: 'Your washer pick — a step-by-step RepairClinic part replacement.' },
@@ -263,6 +303,8 @@ async function build() {
     for (const tag of applianceTags(v)) set.add(tag);
     for (const tag of proTags(v)) set.add(tag);
     for (const tag of businessTags(v)) set.add(tag);
+    for (const tag of smartTags(v)) set.add(tag);
+    for (const tag of newsTags(v)) set.add(tag);
     mergedAssignments.set(v.id, [...set]);
   }
   const countOf = (name) => videos.filter((v) => mergedAssignments.get(v.id).includes(name)).length;
@@ -275,6 +317,8 @@ async function build() {
   }
   const mergedProCategories = PRO_CATEGORIES.map((c) => ({ name: c.name, blurb: c.blurb, count: countOf(c.name) }));
   const mergedBusinessCategories = BUSINESS_CATEGORIES.map((c) => ({ name: c.name, blurb: c.blurb, count: countOf(c.name) }));
+  const mergedSmartCategories = SMART_CATEGORIES.map((c) => ({ name: c.name, blurb: c.blurb, count: countOf(c.name) }));
+  const mergedNewsCategories = NEWS_CATEGORIES.map((c) => ({ name: c.name, blurb: c.blurb, count: countOf(c.name) }));
   const payload = {
     generatedAt: new Date().toISOString(),
     brain,
@@ -285,6 +329,8 @@ async function build() {
     categories: mergedCategories,
     proCategories: mergedProCategories,
     businessCategories: mergedBusinessCategories,
+    smartCategories: mergedSmartCategories,
+    newsCategories: mergedNewsCategories,
     videos: videos.map((v) => ({ ...v, categories: mergedAssignments.get(v.id) || [] })),
     picks: result.picks,
   };

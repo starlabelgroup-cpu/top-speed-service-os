@@ -17,6 +17,7 @@ import { mediaFacebookRepo } from '../db/mediaFacebookRepo.js';
 import { getVideoCatalog } from '../services/videoCatalog.js';
 import { getChannels, getChannelLive, getChannelEpg } from '../services/channelGuide.js';
 import { getMuxStatus, listMuxAssets, createMuxUpload } from '../services/mux.js';
+import { buildStreamFeed } from '../services/streamFeed.js';
 
 /**
  * Top Speed Media OS — Phase 1 API on the Service OS backend
@@ -162,6 +163,16 @@ router.get('/media-os/video-catalog', async (req, res) => {
     return res.json({ data: await getVideoCatalog() });
   } catch {
     return res.status(500).json({ error: 'Video catalog unavailable right now' });
+  }
+});
+
+/** Top Speed 360 Super Pack streaming feed — Roku / Fire TV-ready JSON
+ *  built from the real catalog (see services/streamFeed.js). Public. */
+router.get('/media-os/feeds/360.json', async (req, res) => {
+  try {
+    return res.json(await buildStreamFeed());
+  } catch {
+    return res.status(500).json({ error: 'Streaming feed unavailable right now' });
   }
 });
 

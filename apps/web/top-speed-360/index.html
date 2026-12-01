@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top Speed 360 Super Pack — Every Channel. One Membership.</title>
+<meta name="description" content="The Top Speed 360 Super Pack: every Top Speed channel, the full video library and the live network under one membership — web today, Roku, Fire TV, Apple TV and Android TV as the platform channels launch.">
+<meta name="theme-color" content="#060D1D">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#060D1D; --panel:#0C1729; --panel2:#101E36; --line:#1D2F4D;
+    --ink:#F5F7FB; --soft:#B9C9D8; --muted:#7E93AB;
+    --red:#E8322E; --orange:#FF7A18; --green:#1F9D66;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+  /* header */
+  header.top{border-bottom:3px solid var(--red);background:#04070F}
+  .topbar{display:flex;align-items:center;gap:14px;padding:12px 0}
+  .topbar img.logo{height:40px;width:auto;display:block}
+  .topnav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .topnav a{text-decoration:none;font-weight:700;font-size:13.5px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+  .topnav a.cta{background:var(--red);border-color:var(--red);color:#fff}
+  /* hero */
+  .hero{padding:30px 0 8px}
+  .kicker{font-family:Michroma,sans-serif;font-size:12px;letter-spacing:.24em;color:var(--orange);text-transform:uppercase}
+  h1{font-family:Michroma,sans-serif;font-weight:400;font-size:clamp(28px,4.6vw,46px);line-height:1.12;margin:10px 0 8px}
+  .hero p.lede{color:var(--soft);font-size:16.5px;line-height:1.55;max-width:720px;margin:0}
+  .livenow{display:flex;align-items:center;gap:10px;margin:18px 0 12px;font-weight:700;font-size:14.5px}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(232,50,46,.22)}
+  .livenow .onair{color:var(--soft);font-weight:600}
+  .player{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#000}
+  .player iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+  /* channels */
+  section{padding:26px 0 4px}
+  h2{font-family:Michroma,sans-serif;font-weight:400;font-size:19px;letter-spacing:.04em;margin:0 0 6px}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .chrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+  .chcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;display:block}
+  .chcard:hover{border-color:var(--orange)}
+  .chcard .nm{font-weight:800;font-size:15.5px;line-height:1.3}
+  .chcard .ds{color:var(--soft);font-size:13px;line-height:1.45;margin-top:5px}
+  .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;padding:4px 9px;border-radius:999px;margin-bottom:9px}
+  .badge.live{background:var(--red);color:#fff}
+  .badge.soon{background:var(--panel2);color:var(--soft);border:1px solid var(--line)}
+  /* ask speedy */
+  .ask{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .askrow{display:flex;gap:10px;flex-wrap:wrap}
+  .askrow input{flex:1 1 260px;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;font-size:15px;padding:13px 14px}
+  .askrow button{background:var(--red);color:#fff;border:0;border-radius:12px;font:inherit;font-weight:800;padding:13px 20px;cursor:pointer}
+  .pick{margin-top:14px;border:1px solid var(--orange);border-radius:12px;padding:14px 16px;display:none}
+  .pick .t{font-weight:800;font-size:16px}
+  .pick .r{color:var(--soft);font-size:14px;margin-top:4px;line-height:1.5}
+  .pick button{margin-top:10px;background:var(--orange);color:#131313;border:0;border-radius:999px;font:inherit;font-weight:800;font-size:13.5px;padding:9px 16px;cursor:pointer}
+  /* catalog */
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+  .chip{border:1px solid var(--line);background:var(--panel);color:var(--soft);border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+  .chip.on{background:var(--red);border-color:var(--red);color:#fff}
+  .searchrow{margin:10px 0 16px}
+  .searchrow input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;font-size:15px;padding:13px 14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:7px}
+  .card .kind{font-size:11px;font-weight:800;letter-spacing:.09em;color:var(--orange);text-transform:uppercase}
+  .card .t{font-weight:800;font-size:16px;line-height:1.3}
+  .card .s{color:var(--soft);font-size:13.5px;line-height:1.5;flex:1}
+  .card .from{color:var(--muted);font-size:12.5px}
+  .card .cats{display:flex;gap:6px;flex-wrap:wrap}
+  .card .cats span{font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--soft)}
+  .card button{align-self:flex-start;background:var(--red);color:#fff;border:0;border-radius:999px;font:inherit;font-weight:800;font-size:13.5px;padding:9px 18px;cursor:pointer}
+  .card button.ghost{background:transparent;border:1px solid var(--line);color:var(--soft)}
+  .empty{color:var(--muted);font-size:14.5px;padding:14px 0;display:none}
+  /* watch modal */
+  .modal{position:fixed;inset:0;background:rgba(2,5,12,.88);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+  .modal.open{display:flex}
+  .mbox{width:min(920px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .mhead{display:flex;align-items:center;gap:10px;padding:13px 16px}
+  .mhead .t{font-weight:800;font-size:15.5px;flex:1;line-height:1.3}
+  .mhead button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:999px;font:inherit;font-weight:800;padding:7px 14px;cursor:pointer}
+  .mframe{width:100%;aspect-ratio:16/9;background:#000}
+  .mframe iframe,.mframe video{display:block;width:100%;height:100%;border:0}
+  /* footer */
+  footer{margin-top:40px;border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:13.5px;line-height:1.6}
+  footer .cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  footer .cta-row a{text-decoration:none;font-weight:800;font-size:14.5px;padding:12px 20px;border-radius:999px}
+  footer .cta-row a.b{background:var(--red);color:#fff}
+  footer .cta-row a.c{border:1px solid var(--line);color:var(--ink)}
+  @media (max-width:640px){ .topbar img.logo{height:32px} .topnav a{padding:8px 11px;font-size:12.5px} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap topbar">
+    <a href="https://topspeedserviceos.com/" aria-label="Top Speed home"><img class="logo" src="/logo-header.jpg" alt="Top Speed"></a>
+    <nav class="topnav">
+      <a href="https://topspeedserviceos.com/overdrive">Engage Overdrive TV</a>
+      <a href="https://topspeedserviceos.com/media">Media OS</a>
+      <a href="https://topspeedserviceos.com/track">Track My Tech</a>
+      <a class="cta" href="https://topspeedserviceos.com/book">Book Service</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="kicker">Top Speed 360</div>
+    <h1>The Super Pack.</h1>
+    <p class="lede">Every Top Speed channel, the full video library and the live network — one membership, on every screen you own. Free today with your Top Speed account.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+      <a href="https://topspeedserviceos.com/signup" style="background:#E8322E;color:#fff;font-weight:800;padding:12px 20px;border-radius:12px;text-decoration:none">Join free — create your account</a>
+      <a href="https://topspeedserviceos.com/login" style="border:1px solid #1D2F4D;color:#F5F7FB;font-weight:700;padding:12px 20px;border-radius:12px;text-decoration:none">Sign in</a>
+      <a href="/speedy-video/channel?c=appliance-tv" style="border:1px solid #1D2F4D;color:#F5F7FB;font-weight:700;padding:12px 20px;border-radius:12px;text-decoration:none">Watch what's live</a>
+    </div>
+  </div>
+
+  <section>
+    <h2>Inside the pack</h2>
+    <p class="sub">Seven channels on the network. One is broadcasting live today; the rest are in production and say so honestly — and every one of them is included in the same membership.</p>
+    <div class="chrow"><a class="chcard" href="/speedy-video/channel?c=appliance-tv"><span class="badge live">● LIVE NOW</span><div class="nm">Overdrive Appliance TV</div><div class="ds">The flagship channel — Top Speed films, live in rotation.</div></a><a class="chcard" href="/speedy-video/channel?c=master-tv"><span class="badge soon">IN PRODUCTION</span><div class="nm">Appliance Master TV</div><div class="ds">Appliance news and business news — every category, with Ask Speedy.</div></a><a class="chcard" href="/speedy-video/channel?c=smart-home-tv"><span class="badge soon">IN PRODUCTION</span><div class="nm">Smart Home TV</div><div class="ds">The smart home reality series — real homes, every category of smart home technology.</div></a><a class="chcard" href="/speedy-video/channel?c=marketplace-tv"><span class="badge soon">IN PRODUCTION</span><div class="nm">Appliance Marketplace TV</div><div class="ds">Buying, selling and valuing appliances.</div></a><a class="chcard" href="/speedy-video/channel?c=pro-tv"><span class="badge soon">IN PRODUCTION</span><div class="nm">Appliance Pro TV</div><div class="ds">For commercial accounts and property teams — the commercial categories.</div></a><a class="chcard" href="/speedy-video/channel?c=ts360-tv"><span class="badge soon">IN PRODUCTION</span><div class="nm">Top Speed 360 TV</div><div class="ds">Home of the Top Speed 360 Super Pack — every channel, one membership.</div></a><a class="chcard" href="/speedy-video/channel?c=speed-local-tv"><span class="badge soon">IN PRODUCTION</span><div class="nm">Speed Local Business TV</div><div class="ds">Local businesses on TV — every business category, with Turbo Search and Ask Speedy.</div></a></div>
+  </section>
+
+  <section>
+    <h2>Watch anywhere</h2>
+    <p class="sub">The Super Pack starts on the web and follows you to the TV. Platform statuses are stated exactly as they stand today.</p>
+    <div class="grid"><div class="card"><span class="badge live">LIVE NOW</span><div class="t" style="margin-top:8px">Web — topspeedserviceos.com</div><div class="s">Watch the full network in any browser today — phone, tablet, computer.</div><a href="/speedy-video">Watch now →</a></div><div class="card"><span class="badge soon">IN PRODUCTION</span><div class="t" style="margin-top:8px">Roku</div><div class="s">Our Roku-ready streaming feed is built and live. The channel launches the day the Roku developer account opens.</div><div class="from">Feed ready — account step pending</div></div><div class="card"><span class="badge soon">IN PRODUCTION</span><div class="t" style="margin-top:8px">Amazon Fire TV</div><div class="s">The same live streaming feed powers Fire TV. The app launches with the Amazon developer account.</div><div class="from">Feed ready — account step pending</div></div><div class="card"><span class="badge soon">IN PRODUCTION</span><div class="t" style="margin-top:8px">Apple TV</div><div class="s">Rides the Apple Developer enrollment already in motion for Top Speed.</div><div class="from">Feed ready — account step pending</div></div><div class="card"><span class="badge soon">IN PRODUCTION</span><div class="t" style="margin-top:8px">Android TV / Google TV</div><div class="s">Joins the same membership on Android TV and Google TV devices.</div><div class="from">Feed ready — account step pending</div></div><div class="card"><span class="badge soon">ON THE ROADMAP</span><div class="t" style="margin-top:8px">Samsung & LG Smart TVs</div><div class="s">Native apps for Samsung Tizen and LG webOS follow the first platform launches.</div><div class="from">Feed ready — account step pending</div></div></div>
+  </section>
+
+  <section>
+    <h2>Membership</h2>
+    <p class="sub">One Top Speed account is your membership — the same account you book and track repairs with.</p>
+    <div class="grid">
+      <div class="card"><div class="kind">Included</div><div class="t">Every channel</div><div class="s">All seven network channels, the Speedy Video library and the live channel.</div></div>
+      <div class="card"><div class="kind">Included</div><div class="t">Member-first premieres</div><div class="s">New channels and series open to members first as they launch.</div></div>
+      <div class="card"><div class="kind">Included</div><div class="t">Exclusive member drops</div><div class="s">Member-only programs and offers as the network grows.</div></div>
+      <div class="card"><div class="kind">Honest terms</div><div class="t">Free today</div><div class="s">Membership is free with your Top Speed account. Paid tiers arrive only when payments connect — no card, no charge, no fake checkout.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>For platforms &amp; partners</h2>
+    <p class="sub">Building for Top Speed 360? Our streaming feed is live and generated from the real catalog — the same feed the Roku and Fire TV channels plug into.</p>
+    <p class="sub"><a href="https://top-speed-service-os.vercel.app/api/v1/media-os/feeds/360.json">Top Speed 360 streaming feed (JSON)</a></p>
+  </section>
+
+  <p class="sub" style="margin:26px 0 8px">Top Speed Appliance LLC · Top Speed 360 · Part of the Top Speed network</p>
+</main>
+
+<script src="https://topspeedserviceos.com/speedy-widget.js" defer></script>
+<script src="https://topspeedserviceos.com/turbo-search-embed.js" defer></script>
+</body>
+</html>
