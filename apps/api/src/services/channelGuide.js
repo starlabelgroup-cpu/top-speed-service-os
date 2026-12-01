@@ -38,7 +38,6 @@ const FILMS = [
   { id: 'odtv-arrival', title: 'Overdrive — Guided Arrival', sub: 'Full-screen GPS navigation, then the tech sets up to work.', duration: 10, url: ORIGIN + '/overdrive/overdrive-film-v5.mp4' },
   { id: 'odtv-greeting', title: 'Overdrive — The Greeting', sub: 'The tech arrives and meets the customer at the door.', duration: 10, url: ORIGIN + '/overdrive/overdrive-film-v4.mp4' },
   { id: 'odtv-crew', title: 'Overdrive — The Branded Crew', sub: 'The wrapped van and the uniform: the crew, on brand.', duration: 10, url: ORIGIN + '/overdrive/overdrive-film-v3.mp4' },
-  { id: 'odtv-repair', title: 'Overdrive — The Repair', sub: 'Diagnostics at work: a refrigerator fan motor, found and fixed.', duration: 10, url: ORIGIN + '/overdrive/overdrive-film-v2.mp4' },
 ];
 
 /* On-demand, NOT in the timed rotation (labeled honestly in the EPG). */

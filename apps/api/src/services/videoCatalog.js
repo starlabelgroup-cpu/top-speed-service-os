@@ -25,7 +25,6 @@ const CHANNEL_PROGRAMS = [
   { id: 'odtv-arrival', title: 'Overdrive — Guided Arrival', sub: 'Full-screen GPS navigation, then the tech sets up to work.', kind: 'film', from: 'Media OS · Top Speed Appliance' },
   { id: 'odtv-greeting', title: 'Overdrive — The Greeting', sub: 'The tech arrives and meets the customer at the door.', kind: 'film', from: 'Media OS · Top Speed Appliance' },
   { id: 'odtv-crew', title: 'Overdrive — The Branded Crew', sub: 'The wrapped van and the uniform: the crew, on brand.', kind: 'film', from: 'Media OS · Top Speed Appliance' },
-  { id: 'odtv-repair', title: 'Overdrive — The Repair', sub: 'Diagnostics at work: a refrigerator fan motor, found and fixed.', kind: 'film', from: 'Media OS · Top Speed Appliance' },
   { id: 'yt-dryer-felt', title: 'GE Dryer — Duct Trap Felt Seal Replacement', sub: 'Step-by-step part replacement from the RepairClinic library (5,000+ repair videos).', kind: 'yt', from: 'RepairClinic · via YouTube' },
   { id: 'yt-washer-joint', title: 'GE Washer — Upper Ball Joint Replacement', sub: 'Step-by-step part replacement from the RepairClinic library.', kind: 'yt', from: 'RepairClinic · via YouTube' },
   { id: 'yt-playlist', title: 'Appliance Repair Playlist', sub: 'The PartSelect repair playlist — diagnosis and repair walkthroughs from their technician library.', kind: 'ytlist', from: 'PartSelect · via YouTube' },
@@ -66,7 +65,6 @@ const CATEGORY_RULES = [
 const SYMPTOM_RULES = [
   { match: ['dryer'], videoTitle: 'GE Dryer — Duct Trap Felt Seal Replacement', reason: 'Your dryer pick — a step-by-step RepairClinic part replacement.' },
   { match: ['washer', 'washing machine'], videoTitle: 'GE Washer — Upper Ball Joint Replacement', reason: 'Your washer pick — a step-by-step RepairClinic part replacement.' },
-  { match: ['fridge', 'refrigerator', 'not cooling', 'freezer', 'ice'], videoTitle: 'Overdrive — The Repair', reason: 'Watch a refrigerator fan-motor diagnosis and repair, found and fixed on camera.' },
   { match: ['track', 'arrival', 'on the way', 'coming', 'where is my tech'], videoTitle: 'Overdrive — Guided Arrival', reason: 'See how live tracking and the guided arrival work on a real job.' },
   { match: ['live', 'question', 'talk to'], videoTitle: 'Shop Talk Live', reason: 'The Media OS live show takes repair questions live.' },
   { match: ['repair', 'fix', 'diagnos', 'broken', 'help'], videoTitle: 'Appliance Repair Playlist', reason: 'The PartSelect repair playlist — diagnosis and repair walkthroughs from their technician library.' },

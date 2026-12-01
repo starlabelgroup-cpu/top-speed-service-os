@@ -468,7 +468,6 @@ var PROGRAMS = [
  {kind:'film', src:'/overdrive/overdrive-film-v5.mp4', title:'Overdrive — Guided Arrival', sub:'Full-screen GPS navigation, then the tech sets up to work.', from:'Media OS · Top Speed Appliance'},
  {kind:'film', src:'/overdrive/overdrive-film-v4.mp4', title:'Overdrive — The Greeting', sub:'The tech arrives and meets the customer at the door.', from:'Media OS · Top Speed Appliance'},
  {kind:'film', src:'/overdrive/overdrive-film-v3.mp4', title:'Overdrive — The Branded Crew', sub:'The wrapped van and the uniform: the crew, on brand.', from:'Media OS · Top Speed Appliance'},
- {kind:'film', src:'/overdrive/overdrive-film-v2.mp4', title:'Overdrive — The Repair', sub:'Diagnostics at work: a refrigerator fan motor, found and fixed.', from:'Media OS · Top Speed Appliance'},
  {kind:'yt', id:'_lXZJYwwO4s', title:'GE Dryer — Duct Trap Felt Seal Replacement', sub:'Step-by-step part replacement from the RepairClinic library (5,000+ repair videos).', from:'RepairClinic · via YouTube'},
  {kind:'yt', id:'inBSiqUItBk', title:'GE Washer — Upper Ball Joint Replacement', sub:'Step-by-step part replacement from the RepairClinic library.', from:'RepairClinic · via YouTube'},
  {kind:'ytlist', list:'PLD984081941E1E8CD', title:'Appliance Repair Playlist', sub:'The PartSelect repair playlist — diagnosis and repair walkthroughs from their technician library.', from:'PartSelect · via YouTube'},
@@ -746,7 +745,7 @@ document.getElementById('odtv-ask').addEventListener('keydown', function(ev){ if
    on-demand; the sync re-aligns the channel once it has sat untouched a
    minute, and always on the big-play and back-to-channel taps. */
 var OD_API = 'https://top-speed-service-os.vercel.app/api/v1/media-os';
-var OD_ID2IDX = { 'odtv-film': 0, 'odtv-arrival': 1, 'odtv-greeting': 2, 'odtv-crew': 3, 'odtv-repair': 4 };
+var OD_ID2IDX = { 'odtv-film': 0, 'odtv-arrival': 1, 'odtv-greeting': 2, 'odtv-crew': 3 };
 var lastManual = 0;
 cards.forEach(function(b, i){ if (PROGRAMS[i].kind === 'film') b.addEventListener('click', function(){ lastManual = Date.now(); }); });
 function seekTo(off){
