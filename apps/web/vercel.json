@@ -1297,6 +1297,31 @@
       ],
       "destination": "https://www.pepperlists.com/pepper-lists-robots.txt",
       "permanent": true
+    },
+    {
+      "source": "/logo-header.jpg",
+      "destination": "/api/v1/app/brand-images/lockup-wide",
+      "permanent": false
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": "/api/v1/app/brand-images/mascot",
+      "permanent": false
+    },
+    {
+      "source": "/favicon.svg",
+      "destination": "/api/v1/app/brand-images/mascot",
+      "permanent": false
+    },
+    {
+      "source": "/favicon-32.png",
+      "destination": "/api/v1/app/brand-images/mascot",
+      "permanent": false
+    },
+    {
+      "source": "/icon-192.png",
+      "destination": "/api/v1/app/brand-images/mascot",
+      "permanent": false
     }
   ],
   "rewrites": [
