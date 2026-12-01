@@ -113,7 +113,7 @@ async function brainCatalog(videos) {
     '"categories": an array of 5 to 9 objects {"name": short category name, "blurb": one short line}.',
     'Categories must be useful to a homeowner: by appliance (Refrigerator, Washer, Dryer, Oven & Range, Dishwasher), by job (Diagnostics, Repair How-To, Parts, Maintenance), or by format (How It Works, Live Q&A) — choose what fits the actual videos.',
     '"assignments": an object mapping each video index (as a string) to an array of 1 to 3 category names taken ONLY from your categories list.',
-    '"picks": an array of 5 to 7 objects {"match": [2 to 5 lowercase keyword phrases a customer might type], "videoTitle": the EXACT title of one video, "reason": one short line}. Cover the common problems the videos can actually help with.',
+    '"picks": an array of 5 to 7 objects {"match": [2 to 5 lowercase keyword phrases a customer might type — the FIRST entry must be the single appliance word alone, e.g. "dryer"], "videoTitle": the EXACT title of one video, "reason": one short line}. Cover the common problems the videos can actually help with.',
     'Never invent videos, categories outside the list, or facts the titles do not support.',
   ].join('\n');
   const raw = await chatAnswer('openai', { system, user: 'Videos:\n' + list, maxTokens: 1300 });
@@ -154,7 +154,9 @@ async function brainCatalog(videos) {
     picks.push({ match, videoTitle, reason: String(p?.reason || '').trim().slice(0, 160) });
     if (picks.length >= 7) break;
   }
-  return { categories: liveCategories, assignments, picks: picks.length ? picks : SYMPTOM_RULES };
+  const covered = new Set(picks.map((p) => p.videoTitle));
+  for (const rp of SYMPTOM_RULES) if (!covered.has(rp.videoTitle)) picks.push(rp);
+  return { categories: liveCategories, assignments, picks: picks.slice(0, 10) };
 }
 
 /* ── cached entry point ────────────────────────────────────────────── */
