@@ -15,6 +15,7 @@ import {
 } from '../services/mediaFacebook.js';
 import { mediaFacebookRepo } from '../db/mediaFacebookRepo.js';
 import { getVideoCatalog } from '../services/videoCatalog.js';
+import { getMuxStatus, listMuxAssets, createMuxUpload } from '../services/mux.js';
 
 /**
  * Top Speed Media OS — Phase 1 API on the Service OS backend
@@ -384,6 +385,36 @@ function publicFacebookPost(row) {
     updatedAt: row.updatedAt,
   };
 }
+
+// ─── admin: Mux video infrastructure ────────────────────────
+// Integration state is probed live (services/mux.js): NOT_CONNECTED
+// until Mux itself answers with the owner's credentials.
+router.get('/media-os/admin/mux/status', ...mediaOnly, async (req, res) => {
+  return res.json({ data: await getMuxStatus() });
+});
+
+router.get('/media-os/admin/mux/assets', ...mediaOnly, async (req, res) => {
+  const status = await getMuxStatus();
+  if (status.state !== 'CONNECTED') return res.status(409).json({ error: 'Mux is not connected', data: status });
+  try {
+    return res.json({ data: await listMuxAssets() });
+  } catch (e) {
+    return res.status(502).json({ error: 'Mux asset list failed', detail: e.code || 'MUX_ERROR' });
+  }
+});
+
+router.post('/media-os/admin/mux/uploads', ...mediaOnly, async (req, res) => {
+  const status = await getMuxStatus();
+  if (status.state !== 'CONNECTED') return res.status(409).json({ error: 'Mux is not connected', data: status });
+  try {
+    const origin = String(req.body?.corsOrigin || req.headers.origin || '*').slice(0, 200);
+    const upload = await createMuxUpload({ corsOrigin: origin, passthrough: String(req.body?.title || '').slice(0, 120) });
+    appendEvent('media.mux.upload.created', { by: actorOf(req), uploadId: upload.uploadId });
+    return res.status(201).json({ data: upload });
+  } catch (e) {
+    return res.status(502).json({ error: 'Mux upload creation failed', detail: e.code || 'MUX_ERROR' });
+  }
+});
 
 router.get('/media-os/admin/facebook-queue', ...mediaOnly, async (req, res) => {
   const rows = await mediaFacebookRepo.listQueue(200);
