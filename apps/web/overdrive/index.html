@@ -139,6 +139,26 @@ footer a{color:#cfe0ff;text-decoration:none;font-weight:600}
 .odtv-card h4{margin:0 0 4px;font-size:15.5px;line-height:1.3}
 .odtv-card p{margin:0;color:var(--mut);font-size:13px;line-height:1.45}
 .odtv-note{padding:10px 18px 16px;color:var(--mut);font-size:13px;margin:0}
+.odtv-strip{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 18px 0}
+.odtv-strip .cap{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--mut);margin-right:2px}
+.odtv-strip .st{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--mut)}
+.odtv-strip .st.now{background:var(--red);border-color:#ff5050;color:#fff;font-weight:700}
+.odtv-strip .st.next{border-color:#5a2326;color:#ffb3b3}
+.odtv-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 18px 0}
+.odtv-tools input[type=search]{flex:1 1 210px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;color:var(--txt);padding:9px 14px;font-size:13.5px}
+.odtv-fchip{border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;cursor:pointer}
+.odtv-fchip.on{background:#7db4ff;border-color:#7db4ff;color:#060d1d}
+.odtv-save{display:inline-block;margin-top:10px;font-size:11px;font-weight:800;letter-spacing:.08em;border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:#7db4ff;cursor:pointer}
+.odtv-save.saved{background:#7db4ff;color:#060d1d;border-color:#7db4ff}
+.odtv-savedwrap{padding:4px 18px 14px}
+.odtv-savedwrap h5{margin:10px 0 8px;font-size:12px;letter-spacing:.14em;color:var(--mut)}
+.odtv-srow{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:8px;background:var(--panel2)}
+.odtv-srow b{font-size:13.5px;flex:1}
+.odtv-srow button{border:1px solid var(--line);background:transparent;color:var(--txt);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.odtv-studio{margin:0 18px 16px;border:1px solid var(--line);border-radius:12px;padding:14px 15px;background:var(--panel2)}
+.odtv-studio h5{margin:0 0 4px;font-size:14.5px}
+.odtv-studio p{margin:0 0 8px;color:var(--mut);font-size:13px}
+.odtv-studio a{color:#7db4ff;font-weight:700;font-size:13.5px}
 @media(prefers-reduced-motion:reduce){.odtv-dot{animation:none}}
 
 </style>
@@ -206,8 +226,26 @@ footer a{color:#cfe0ff;text-decoration:none;font-weight:600}
         </div>
         <button type="button" class="odtv-mini" id="odtv-tochannel" hidden>BACK TO CHANNEL</button>
       </div>
+      <div class="odtv-strip" id="odtv-strip" aria-label="Channel guide"><span class="cap">CHANNEL GUIDE</span></div>
+      <div class="odtv-tools">
+        <input type="search" id="odtv-q" placeholder="Search programs" aria-label="Search programs">
+        <button type="button" class="odtv-fchip on" data-f="all">All</button>
+        <button type="button" class="odtv-fchip" data-f="channel">Channel films</button>
+        <button type="button" class="odtv-fchip" data-f="knowhow">Know-how</button>
+        <button type="button" class="odtv-fchip" data-f="live">Live</button>
+        <button type="button" class="odtv-fchip" data-f="saved">Saved (<span id="odtv-savedcount">0</span>)</button>
+      </div>
       <div class="odtv-guide" id="odtv-guide" role="list" aria-label="Program guide"></div>
       <p class="odtv-note">The channel plays Media OS programs in order, around the clock. Repair know-how streams from each publisher's own YouTube player and stays credited on screen. The LIVE badge appears only during a real live broadcast — nothing else wears it.</p>
+      <div class="odtv-savedwrap" id="odtv-savedwrap" hidden>
+        <h5>YOUR SAVED LIST</h5>
+        <div id="odtv-savedlist"></div>
+      </div>
+      <div class="odtv-studio">
+        <h5>Publish on Overdrive TV — Media OS Studio</h5>
+        <p>Creators and publishers: register your channel with Media OS Studio and your programs can join the Overdrive TV lineup. Publishing and scheduling run through the Media OS console.</p>
+        <a href="/media">Open Media OS Studio →</a>
+      </div>
     </div>
 
     <div class="cta-row">
@@ -473,6 +511,66 @@ video.addEventListener('ended', function(){ if (mode === 'channel') playChannel(
 video.addEventListener('error', function(){ if (mode === 'channel') playChannel(chanIdx + 1); }, true);
 bigplay.addEventListener('click', function(){ playChannel(chanIdx); });
 toChannel.addEventListener('click', function(){ yt.removeAttribute('src'); playChannel(chanIdx); });
+/* Overdrive TV 3.0 fold-in: channel guide strip, library search/filter, saved list */
+var strip = document.getElementById('odtv-strip');
+var filmIdx = [];
+PROGRAMS.forEach(function(p, i){ if (p.kind === 'film') filmIdx.push(i); });
+var stripEls = filmIdx.map(function(pi, k){
+  var sp = document.createElement('span'); sp.className = 'st'; sp.textContent = (k + 1) + '. ' + PROGRAMS[pi].title.replace('Overdrive \u2014 ', '');
+  strip.appendChild(sp); return sp;
+});
+function updateStrip(){
+  stripEls.forEach(function(sp, k){
+    sp.classList.toggle('now', mode === 'channel' && filmIdx[k] === chanIdx);
+    sp.classList.toggle('next', mode === 'channel' && filmIdx[k] === (chanIdx + 1) % 5);
+  });
+}
+var _rc = refreshChips;
+refreshChips = function(){ _rc(); updateStrip(); };
+function savedTitles(){ try { return JSON.parse(localStorage.getItem('odtv_saved') || '[]'); } catch(e){ return []; } }
+function storeSaved(a){ try { localStorage.setItem('odtv_saved', JSON.stringify(a)); } catch(e){} }
+var saveBtns = [];
+function applyFilter(){
+  var q = (document.getElementById('odtv-q').value || '').toLowerCase(); var a = savedTitles();
+  cards.forEach(function(b, i){
+    var p = PROGRAMS[i];
+    var grp = p.kind === 'film' ? 'channel' : (p.kind === 'live' ? 'live' : 'knowhow');
+    var okF = curF === 'all' || curF === grp || (curF === 'saved' && a.indexOf(p.title) >= 0);
+    var okQ = !q || (p.title + ' ' + p.sub).toLowerCase().indexOf(q) >= 0;
+    b.style.display = (okF && okQ) ? '' : 'none';
+  });
+}
+function renderSaved(){
+  var a = savedTitles();
+  document.getElementById('odtv-savedcount').textContent = a.length;
+  var wrap = document.getElementById('odtv-savedwrap'); var list = document.getElementById('odtv-savedlist');
+  wrap.hidden = a.length === 0; list.innerHTML = '';
+  a.forEach(function(t){
+    var i = PROGRAMS.findIndex(function(p){ return p.title === t; }); if (i < 0) return; var p = PROGRAMS[i];
+    var row = document.createElement('div'); row.className = 'odtv-srow';
+    var bb = document.createElement('b'); bb.textContent = p.title;
+    var play = document.createElement('button'); play.type = 'button'; play.textContent = 'Play';
+    play.addEventListener('click', function(){ if (p.kind === 'film') playChannel(i); else if (p.kind === 'live') playLive(p); else playYouTube(p); document.getElementById('odtv').scrollIntoView({behavior:'smooth', block:'start'}); });
+    var rm = document.createElement('button'); rm.type = 'button'; rm.textContent = 'Remove';
+    rm.addEventListener('click', function(){ var x = savedTitles(); x.splice(x.indexOf(t), 1); storeSaved(x); saveBtns.forEach(function(sv2){ sv2.paint(); }); renderSaved(); applyFilter(); });
+    row.appendChild(bb); row.appendChild(play); row.appendChild(rm); list.appendChild(row);
+  });
+}
+var curF = 'all';
+cards.forEach(function(b, i){
+  var p = PROGRAMS[i];
+  var sv = document.createElement('span');
+  sv.className = 'odtv-save'; sv.setAttribute('role', 'button'); sv.setAttribute('tabindex', '0');
+  function paint(){ var on = savedTitles().indexOf(p.title) >= 0; sv.textContent = on ? '\u2605 SAVED' : '\u2606 SAVE'; sv.classList.toggle('saved', on); }
+  sv.addEventListener('click', function(ev){ ev.stopPropagation(); var a = savedTitles(); var j = a.indexOf(p.title); if (j >= 0) a.splice(j, 1); else a.push(p.title); storeSaved(a); paint(); renderSaved(); applyFilter(); });
+  sv.addEventListener('keydown', function(ev){ if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); sv.click(); } });
+  b.appendChild(sv); saveBtns.push({ el: sv, paint: paint }); paint();
+});
+document.getElementById('odtv-q').addEventListener('input', applyFilter);
+Array.prototype.forEach.call(document.querySelectorAll('.odtv-fchip'), function(ch){
+  ch.addEventListener('click', function(){ curF = ch.getAttribute('data-f'); Array.prototype.forEach.call(document.querySelectorAll('.odtv-fchip'), function(c){ c.classList.toggle('on', c === ch); }); applyFilter(); });
+});
+renderSaved(); updateStrip();
 showOnly('bigplay');
 refreshChips();
 })();
