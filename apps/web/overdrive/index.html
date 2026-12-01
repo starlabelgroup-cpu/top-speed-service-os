@@ -150,6 +150,17 @@ footer a{color:#cfe0ff;text-decoration:none;font-weight:600}
 .odtv-slate-badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.14em;border:1px solid #5a2326;color:#ffb3b3;border-radius:999px;padding:4px 11px;margin-bottom:12px}
 #odtv-chslate h3{font-size:clamp(20px,3.4vw,28px);margin:0 0 8px}
 #odtv-chslate p{color:var(--mut);font-size:14.5px;line-height:1.6;max-width:620px;margin:0 auto 10px}
+.odtv-smartrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 18px 0}
+.odtv-smartrow .cap{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--mut)}
+.odtv-brainnote{font-size:11px;color:#7db4ff}
+.odtv-askrow{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px 0}
+.odtv-askrow input[type=text]{flex:1 1 260px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;color:var(--txt);padding:10px 15px;font-size:13.5px}
+.odtv-askbtn{background:var(--red);border:1px solid #ff5050;color:#fff;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:800;cursor:pointer}
+.odtv-pick{margin:12px 18px 0;border:1px solid #3d4c74;border-radius:12px;padding:13px 15px;background:var(--panel2)}
+.odtv-pick .cap{font-size:10px;font-weight:800;letter-spacing:.14em;color:#7db4ff;display:block;margin-bottom:5px}
+.odtv-pick b{font-size:15px}
+.odtv-pick p{margin:4px 0 9px;color:var(--mut);font-size:13px}
+.odtv-pick button,.odtv-pick a{border:1px solid var(--line);background:transparent;color:var(--txt);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
 .odtv-strip{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 18px 0}
 .odtv-strip .cap{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--mut);margin-right:2px}
 .odtv-strip .st{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--mut)}
@@ -254,6 +265,12 @@ footer a{color:#cfe0ff;text-decoration:none;font-weight:600}
         <button type="button" class="odtv-fchip" data-f="live">Live</button>
         <button type="button" class="odtv-fchip" data-f="saved">Saved (<span id="odtv-savedcount">0</span>)</button>
       </div>
+      <div class="odtv-smartrow"><span class="cap">SPEEDY SMART CATEGORIES</span><span id="odtv-smartchips" style="display:inline-flex;gap:8px;flex-wrap:wrap"></span><span class="odtv-brainnote" id="odtv-brainnote"></span></div>
+      <div class="odtv-askrow">
+        <input type="text" id="odtv-ask" placeholder="Tell Speedy what's wrong — e.g. dryer not heating, fridge not cooling" aria-label="Tell Speedy what's wrong">
+        <button type="button" class="odtv-askbtn" id="odtv-askbtn">Ask Speedy</button>
+      </div>
+      <div class="odtv-pick" id="odtv-pick" hidden></div>
       <div class="odtv-guide" id="odtv-guide" role="list" aria-label="Program guide"></div>
       <p class="odtv-note">The channel plays Media OS programs in order, around the clock. Repair know-how streams from each publisher's own YouTube player and stays credited on screen. The LIVE badge appears only during a real live broadcast — nothing else wears it.</p>
       <div class="odtv-savedwrap" id="odtv-savedwrap" hidden>
@@ -602,6 +619,93 @@ Array.prototype.forEach.call(document.querySelectorAll('.odtv-fchip'), function(
   ch.addEventListener('click', function(){ curF = ch.getAttribute('data-f'); Array.prototype.forEach.call(document.querySelectorAll('.odtv-fchip'), function(c){ c.classList.toggle('on', c === ch); }); applyFilter(); });
 });
 renderSaved(); updateStrip();
+/* Speedy smart categories + picks, driven by the Speedy/OpenAI video catalog */
+var curSmart = '';
+var smartCats = {};
+var PICKS = [
+  { match: ['dryer'], videoTitle: 'GE Dryer \u2014 Duct Trap Felt Seal Replacement', reason: 'Your dryer pick \u2014 a step-by-step RepairClinic part replacement.' },
+  { match: ['washer', 'washing machine'], videoTitle: 'GE Washer \u2014 Upper Ball Joint Replacement', reason: 'Your washer pick \u2014 a step-by-step RepairClinic part replacement.' },
+  { match: ['fridge', 'refrigerator', 'not cooling', 'freezer', 'ice'], videoTitle: 'Overdrive \u2014 The Repair', reason: 'Watch a refrigerator fan-motor diagnosis and repair, found and fixed on camera.' },
+  { match: ['track', 'arrival', 'on the way', 'coming'], videoTitle: 'Overdrive \u2014 Guided Arrival', reason: 'See how live tracking and the guided arrival work on a real job.' },
+  { match: ['live', 'question', 'talk'], videoTitle: 'Shop Talk Live', reason: 'The Media OS live show takes repair questions live.' },
+  { match: ['repair', 'fix', 'diagnos', 'broken', 'help'], videoTitle: 'Appliance Repair Playlist', reason: 'The PartSelect repair playlist \u2014 diagnosis and repair walkthroughs.' }
+];
+var _af2 = applyFilter;
+applyFilter = function(){
+  _af2();
+  if (!curSmart) return;
+  cards.forEach(function(b, i){
+    if (b.style.display !== 'none' && (smartCats[PROGRAMS[i].title] || []).indexOf(curSmart) < 0) b.style.display = 'none';
+  });
+};
+function buildSmartChips(catList){
+  var wrap = document.getElementById('odtv-smartchips');
+  wrap.innerHTML = '';
+  var all = document.createElement('button');
+  all.type = 'button'; all.className = 'odtv-fchip' + (curSmart ? '' : ' on'); all.textContent = 'All';
+  all.addEventListener('click', function(){ curSmart = ''; buildSmartChips(catList); applyFilter(); });
+  wrap.appendChild(all);
+  catList.forEach(function(c){
+    var name = typeof c === 'string' ? c : c.name;
+    var count = typeof c === 'string' ? PROGRAMS.filter(function(p){ return (smartCats[p.title] || []).indexOf(name) >= 0; }).length : c.count;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'odtv-fchip' + (curSmart === name ? ' on' : '');
+    b.textContent = name + ' (' + count + ')';
+    b.addEventListener('click', function(){ curSmart = name; buildSmartChips(catList); applyFilter(); });
+    wrap.appendChild(b);
+  });
+}
+(function localSmart(){
+  var RULES = [ ['Dryer', ['dryer']], ['Washer', ['washer']], ['Refrigerator', ['refrigerator', 'fridge', 'fan motor']], ['Diagnostics', ['diagnos', 'fan motor']], ['Repair How-To', ['replacement', 'step-by-step', 'walkthrough']], ['How It Works', ['network works', 'guided arrival', 'greeting', 'branded crew']], ['Live Q&A', ['live']] ];
+  PROGRAMS.forEach(function(p){
+    var hay = (p.title + ' ' + p.sub).toLowerCase(); var cats = [];
+    RULES.forEach(function(r){ if (r[1].some(function(w){ return hay.indexOf(w) >= 0; })) cats.push(r[0]); });
+    smartCats[p.title] = cats;
+  });
+  buildSmartChips(RULES.map(function(r){ return r[0]; }).filter(function(n){ return PROGRAMS.some(function(p){ return (smartCats[p.title] || []).indexOf(n) >= 0; }); }));
+})();
+fetch('https://top-speed-service-os.vercel.app/api/v1/media-os/video-catalog').then(function(r){ return r.json(); }).then(function(j){
+  var d = j && j.data; if (!d || !d.categories) return;
+  smartCats = {};
+  (d.videos || []).forEach(function(v){ smartCats[v.title] = v.categories || []; });
+  if (Array.isArray(d.picks) && d.picks.length) PICKS = d.picks;
+  buildSmartChips(d.categories);
+  document.getElementById('odtv-brainnote').textContent = d.brain === 'openai' ? 'by Speedy AI · OpenAI' : 'organized from the library';
+  applyFilter();
+}).catch(function(){});
+function speedyPick(){
+  var q = (document.getElementById('odtv-ask').value || '').toLowerCase();
+  var box = document.getElementById('odtv-pick');
+  if (!q) { box.hidden = true; return; }
+  var found = null;
+  for (var k = 0; k < PICKS.length; k++) {
+    var pk = PICKS[k];
+    if ((pk.match || []).some(function(m){ return q.indexOf(String(m).toLowerCase()) >= 0; })) { found = pk; break; }
+  }
+  box.innerHTML = '';
+  var cap = document.createElement('span'); cap.className = 'cap'; cap.textContent = 'SPEEDY PICK';
+  box.appendChild(cap);
+  if (found) {
+    var i = PROGRAMS.findIndex(function(p){ return p.title === found.videoTitle; });
+    var b = document.createElement('b'); b.textContent = found.videoTitle;
+    var rs = document.createElement('p'); rs.textContent = found.reason || '';
+    box.appendChild(b); box.appendChild(rs);
+    if (i >= 0) {
+      var play = document.createElement('button'); play.type = 'button'; play.textContent = 'Play it now';
+      play.addEventListener('click', function(){ var p = PROGRAMS[i]; if (p.kind === 'film') playChannel(i); else if (p.kind === 'live') playLive(p); else playYouTube(p); document.getElementById('odtv').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      box.appendChild(play);
+    }
+  } else {
+    var b2 = document.createElement('b'); b2.textContent = 'No exact video match yet';
+    var p2 = document.createElement('p'); p2.textContent = 'Speedy could not match that to a program in the library yet. Ask Speedy directly \u2014 it can diagnose the problem and book the visit.';
+    var a2 = document.createElement('a'); a2.href = '/speedy'; a2.textContent = 'Talk to Speedy \u2192';
+    box.appendChild(b2); box.appendChild(p2); box.appendChild(a2);
+  }
+  box.hidden = false;
+}
+document.getElementById('odtv-askbtn').addEventListener('click', speedyPick);
+document.getElementById('odtv-ask').addEventListener('keydown', function(ev){ if (ev.key === 'Enter') { ev.preventDefault(); speedyPick(); } });
+
 showOnly('bigplay');
 refreshChips();
 })();
