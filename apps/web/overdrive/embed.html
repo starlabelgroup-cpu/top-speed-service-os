@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engage Overdrive TV — Embed Player</title>
+<meta name="description" content="Engage Overdrive TV by Media OS — the Top Speed Appliance TV channel, embeddable on any Top Speed surface.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#060d1d;color:#f5f7fb;font-family:'Michroma',sans-serif}
+  body{padding:14px}
+  .ode-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .ode-logo{font-size:14px;letter-spacing:.06em}
+  .ode-logo b{color:#ff7a18}
+  .ode-by{font-size:9.5px;color:#8fa3c8;letter-spacing:.14em}
+  .ode-badge{margin-left:auto;font-size:9.5px;font-weight:700;letter-spacing:.14em;border-radius:999px;padding:4px 10px;border:1px solid #5a2326;color:#ffb3b3}
+  .ode-badge.live{background:#f22f39;border-color:#ff5050;color:#fff}
+  .ode-channels{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+  .ode-chip{border:1px solid #26355c;background:#0a1428;color:#aebadd;border-radius:999px;padding:6px 11px;font-size:10px;letter-spacing:.05em;cursor:pointer;font-family:inherit}
+  .ode-chip.on{background:#7db4ff;border-color:#7db4ff;color:#060d1d;font-weight:700}
+  .ode-chip .dot{color:#f22f39}
+  .ode-screen{position:relative;background:#000;border:1px solid #26355c;border-radius:14px;overflow:hidden;aspect-ratio:16/9}
+  .ode-screen video{width:100%;height:100%;display:block;object-fit:cover}
+  .ode-bigplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(3,5,9,.45);border:0;cursor:pointer;width:100%}
+  .ode-bigplay span{display:inline-flex;align-items:center;gap:10px;background:#f22f39;color:#fff;font-size:12.5px;letter-spacing:.06em;padding:13px 22px;border-radius:10px;border:1px solid #ff5050}
+  .ode-bigplay svg{width:15px;height:15px;fill:#fff}
+  .ode-slate{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;background:radial-gradient(120% 120% at 50% 0%,#0d1a36 0%,#060d1d 70%)}
+  .ode-slate.show{display:flex}
+  .ode-slate h2{font-size:clamp(16px,3.4vw,24px);margin-bottom:8px}
+  .ode-slate p{font-size:clamp(10.5px,2vw,12.5px);color:#aebadd;line-height:1.6;max-width:520px}
+  .ode-slate .prod{margin-top:12px;font-size:9.5px;letter-spacing:.14em;color:#ffb3b3;border:1px solid #5a2326;border-radius:999px;padding:4px 11px}
+  .ode-now{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 2px 0}
+  .ode-now .lbl{font-size:9px;letter-spacing:.16em;color:#f22f39}
+  .ode-now b{font-size:12.5px;flex:1;min-width:140px}
+  .ode-mini{background:transparent;border:1px solid #26355c;color:#f5f7fb;border-radius:999px;padding:6px 13px;font-size:10px;cursor:pointer;font-family:inherit}
+  .ode-foot{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;padding-top:11px;border-top:1px solid #1b2947}
+  .ode-foot a{color:#7db4ff;font-size:11px;text-decoration:none;font-weight:700}
+  .ode-foot .mut{color:#8fa3c8;font-size:10px;margin-left:auto}
+</style>
+</head>
+<body>
+  <div class="ode-head">
+    <span class="ode-logo">ENGAGE <b>OVERDRIVE TV</b></span>
+    <span class="ode-by">BY MEDIA OS</span>
+    <span class="ode-badge live" id="ode-badge">ON AIR</span>
+  </div>
+  <div class="ode-channels" id="ode-channels" role="tablist" aria-label="Channels"></div>
+  <div class="ode-screen">
+    <video id="ode-video" playsinline preload="metadata" aria-label="Engage Overdrive TV channel player"></video>
+    <button type="button" class="ode-bigplay" id="ode-bigplay" aria-label="Watch the channel"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>WATCH THE CHANNEL</span></button>
+    <div class="ode-slate" id="ode-slate">
+      <h2 id="ode-slate-name"></h2>
+      <p id="ode-slate-desc"></p>
+      <span class="prod">IN PRODUCTION — FIRST PROGRAMS IN THE MEDIA OS STUDIO PIPELINE</span>
+    </div>
+  </div>
+  <div class="ode-now">
+    <span class="lbl" id="ode-now-lbl">NOW PLAYING</span>
+    <b id="ode-now-title">The Overdrive Film</b>
+    <button type="button" class="ode-mini" id="ode-prev">Prev</button>
+    <button type="button" class="ode-mini" id="ode-next">Next</button>
+  </div>
+  <div class="ode-foot">
+    <a href="https://topspeedserviceos.com/overdrive" target="_blank" rel="noopener">Watch the full channel →</a>
+    <a href="https://topspeedserviceos.com/book" target="_blank" rel="noopener">Book a repair</a>
+    <span class="mut">Top Speed Appliance · Media OS</span>
+  </div>
+<script>
+(function(){
+  var CHANNELS = [
+    {id:'appliance-tv', name:'Overdrive Appliance TV', live:true, desc:'Repairs and diagnostics — the live channel.'},
+    {id:'master-tv', name:'Appliance Master TV', live:false, desc:'Technician education: diagnostics, repair technique and certification training from the Media OS studio.'},
+    {id:'smart-home-tv', name:'Smart Home TV', live:false, desc:'Automation, connected appliances and the smart home — setup, pairing and troubleshooting.'},
+    {id:'marketplace-tv', name:'Appliance Marketplace TV', live:false, desc:'Shopping and reviews: appliance spotlights, comparisons and buying guidance.'},
+    {id:'pro-tv', name:'Appliance Pro TV', live:false, desc:'Commercial equipment for businesses — kitchens, laundries and property portfolios.'},
+    {id:'ts360-tv', name:'Top Speed 360 TV', live:false, desc:'Inside Top Speed: operations, the crew on the road, and company stories.'},
+    {id:'speed-local-tv', name:'Speed Local TV', live:false, desc:'Community and local business spotlights from across the service area.'}
+  ];
+  var FILMS = [
+    {src:'/overdrive/overdrive-film-v6.mp4', title:'The Overdrive Film'},
+    {src:'/overdrive/overdrive-film-v5.mp4', title:'Overdrive — Guided Arrival'},
+    {src:'/overdrive/overdrive-film-v4.mp4', title:'Overdrive — The Greeting'},
+    {src:'/overdrive/overdrive-film-v3.mp4', title:'Overdrive — The Branded Crew'},
+    {src:'/overdrive/overdrive-film-v2.mp4', title:'Overdrive — The Repair'}
+  ];
+  var video = document.getElementById('ode-video'),
+      bigplay = document.getElementById('ode-bigplay'),
+      slate = document.getElementById('ode-slate'),
+      badge = document.getElementById('ode-badge'),
+      nowLbl = document.getElementById('ode-now-lbl'),
+      nowTitle = document.getElementById('ode-now-title'),
+      bar = document.getElementById('ode-channels'),
+      idx = 0, current = 'appliance-tv';
+  function setFilm(i){
+    idx = ((i % FILMS.length) + FILMS.length) % FILMS.length;
+    if (video.getAttribute('src') !== FILMS[idx].src) video.src = FILMS[idx].src;
+    nowTitle.textContent = FILMS[idx].title;
+  }
+  function playFilm(i){
+    setFilm(i);
+    bigplay.style.display = 'none';
+    var pr = video.play(); if (pr && pr.catch) pr.catch(function(){ bigplay.style.display = 'flex'; });
+  }
+  function selectChannel(id){
+    current = id;
+    var ch = CHANNELS.filter(function(c){ return c.id === id; })[0] || CHANNELS[0];
+    Array.prototype.forEach.call(bar.children, function(el, k){ el.classList.toggle('on', CHANNELS[k].id === id); });
+    if (ch.live) {
+      slate.classList.remove('show');
+      video.style.display = 'block';
+      badge.textContent = 'ON AIR'; badge.classList.add('live');
+      nowLbl.textContent = 'NOW PLAYING'; setFilm(idx);
+      bigplay.style.display = video.paused ? 'flex' : 'none';
+    } else {
+      video.pause(); video.style.display = 'none'; bigplay.style.display = 'none';
+      document.getElementById('ode-slate-name').textContent = ch.name;
+      document.getElementById('ode-slate-desc').textContent = ch.desc;
+      slate.classList.add('show');
+      badge.textContent = 'IN PRODUCTION'; badge.classList.remove('live');
+      nowLbl.textContent = 'COMING SOON'; nowTitle.textContent = ch.name;
+    }
+  }
+  CHANNELS.forEach(function(ch){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'ode-chip'; b.setAttribute('role', 'tab');
+    b.textContent = ch.name.replace(' TV', '');
+    if (ch.live) { var d = document.createElement('span'); d.className = 'dot'; d.textContent = ' ●'; b.appendChild(d); }
+    b.addEventListener('click', function(){ selectChannel(ch.id); });
+    bar.appendChild(b);
+  });
+  bigplay.addEventListener('click', function(){ playFilm(idx); });
+  document.getElementById('ode-next').addEventListener('click', function(){ if (current === 'appliance-tv') playFilm(idx + 1); });
+  document.getElementById('ode-prev').addEventListener('click', function(){ if (current === 'appliance-tv') playFilm(idx - 1); });
+  video.addEventListener('ended', function(){ playFilm(idx + 1); });
+  var q = new URLSearchParams(location.search).get('channel');
+  selectChannel(q && CHANNELS.some(function(c){ return c.id === q; }) ? q : 'appliance-tv');
+})();
+</script>
+</body>
+</html>

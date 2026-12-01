@@ -139,6 +139,17 @@ footer a{color:#cfe0ff;text-decoration:none;font-weight:600}
 .odtv-card h4{margin:0 0 4px;font-size:15.5px;line-height:1.3}
 .odtv-card p{margin:0;color:var(--mut);font-size:13px;line-height:1.45}
 .odtv-note{padding:10px 18px 16px;color:var(--mut);font-size:13px;margin:0}
+.odtv-channels{display:flex;gap:8px;flex-wrap:wrap;padding:13px 18px 0}
+.odtv-chchip{border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:999px;padding:7px 13px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+.odtv-chchip.on{background:#7db4ff;border-color:#7db4ff;color:#060d1d}
+.odtv-chchip .soon{font-size:9px;letter-spacing:.12em;border:1px solid #5a2326;color:#ffb3b3;border-radius:999px;padding:2px 7px}
+.odtv-chchip.on .soon{border-color:#060d1d;color:#060d1d}
+#odtv-chslate{display:none;padding:30px 18px 26px;text-align:center}
+.odtv.ch-slate #odtv-chslate{display:block}
+.odtv.ch-slate .odtv-screen,.odtv.ch-slate .odtv-now,.odtv.ch-slate .odtv-strip,.odtv.ch-slate .odtv-tools,.odtv.ch-slate .odtv-guide,.odtv.ch-slate .odtv-note,.odtv.ch-slate .odtv-savedwrap,.odtv.ch-slate .odtv-studio{display:none}
+.odtv-slate-badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.14em;border:1px solid #5a2326;color:#ffb3b3;border-radius:999px;padding:4px 11px;margin-bottom:12px}
+#odtv-chslate h3{font-size:clamp(20px,3.4vw,28px);margin:0 0 8px}
+#odtv-chslate p{color:var(--mut);font-size:14.5px;line-height:1.6;max-width:620px;margin:0 auto 10px}
 .odtv-strip{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 18px 0}
 .odtv-strip .cap{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--mut);margin-right:2px}
 .odtv-strip .st{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--mut)}
@@ -185,6 +196,7 @@ footer a{color:#cfe0ff;text-decoration:none;font-weight:600}
         <span class="odtv-by">by Media OS</span>
         <span class="odtv-status" id="odtv-status"><i class="odtv-dot"></i><span id="odtv-status-txt">ON AIR — CHANNEL</span></span>
       </div>
+      <div class="odtv-channels" id="odtv-channels" role="tablist" aria-label="Channels"></div>
       <div class="odtv-screen">
         <svg class="bg" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <rect x="0" y="0" width="640" height="300" fill="#0b0e14"/>
@@ -226,6 +238,13 @@ footer a{color:#cfe0ff;text-decoration:none;font-weight:600}
         </div>
         <button type="button" class="odtv-mini" id="odtv-tochannel" hidden>BACK TO CHANNEL</button>
       </div>
+      <div id="odtv-chslate">
+        <span class="odtv-slate-badge">IN PRODUCTION</span>
+        <h3 id="odtv-chslate-name"></h3>
+        <p id="odtv-chslate-desc"></p>
+        <p>First programs are in the Media OS studio pipeline. The live channel today is Overdrive Appliance TV — repairs and diagnostics — and it is one tap back above.</p>
+        <p class="od-links" style="justify-content:center;display:flex;gap:10px;flex-wrap:wrap"><a href="/book">Book a repair →</a><a href="/media">Media OS Studio →</a></p>
+      </div>
       <div class="odtv-strip" id="odtv-strip" aria-label="Channel guide"><span class="cap">CHANNEL GUIDE</span></div>
       <div class="odtv-tools">
         <input type="search" id="odtv-q" placeholder="Search programs" aria-label="Search programs">
@@ -254,6 +273,18 @@ footer a{color:#cfe0ff;text-decoration:none;font-weight:600}
       <a class="btn btn-navy" href="tel:+18444607038">Call (844) 460-7038</a>
     </div>
     <p style="color:var(--mut);font-size:14px;margin-top:14px">Open Monday–Friday, 8am–7pm. Repairs happen at your location — we serve homes and properties across our 65-city service area.</p>
+  </div>
+</section>
+
+<!-- OVERDRIVE TV EMBED -->
+<section>
+  <div class="wrap">
+    <div class="kicker">Engage Overdrive TV · Embed</div>
+    <h2>Take Overdrive TV anywhere</h2>
+    <p class="lede">One script tag puts the channel on any Top Speed surface — satellite sites, landing pages, city pages and partner pages. Set data-channel to any of the seven channels; the six upcoming channels show their in-production slate until their first programs publish. This player is the embed itself, running live:</p>
+    <script src="/overdrive-embed.js" data-channel="appliance-tv" data-title="ENGAGE OVERDRIVE TV — LIVE EMBED"></script>
+    <p style="color:var(--mut);font-size:13.5px;margin-top:16px">Add it to any page with one line:</p>
+    <p style="background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto"><code style="font-size:12.5px;color:#7db4ff">&lt;script src="https://topspeedserviceos.com/overdrive-embed.js" data-channel="appliance-tv" defer&gt;&lt;/script&gt;</code></p>
   </div>
 </section>
 
@@ -573,6 +604,42 @@ Array.prototype.forEach.call(document.querySelectorAll('.odtv-fchip'), function(
 renderSaved(); updateStrip();
 showOnly('bigplay');
 refreshChips();
+})();
+</script>
+
+<script>
+(function(){
+  var CHANNELS = [
+    {id:'appliance-tv', name:'Overdrive Appliance TV', live:true, desc:''},
+    {id:'master-tv', name:'Appliance Master TV', live:false, desc:'Technician education: diagnostics, repair technique and certification training from the Media OS studio.'},
+    {id:'smart-home-tv', name:'Smart Home TV', live:false, desc:'Automation, connected appliances and the smart home — setup, pairing and troubleshooting.'},
+    {id:'marketplace-tv', name:'Appliance Marketplace TV', live:false, desc:'Shopping and reviews: appliance spotlights, comparisons and buying guidance.'},
+    {id:'pro-tv', name:'Appliance Pro TV', live:false, desc:'Commercial equipment for businesses — kitchens, laundries and property portfolios.'},
+    {id:'ts360-tv', name:'Top Speed 360 TV', live:false, desc:'Inside Top Speed: operations, the crew on the road, and company stories.'},
+    {id:'speed-local-tv', name:'Speed Local TV', live:false, desc:'Community and local business spotlights from across the service area.'}
+  ];
+  var tv = document.getElementById('odtv');
+  var bar = document.getElementById('odtv-channels');
+  if (!tv || !bar) return;
+  var slateName = document.getElementById('odtv-chslate-name'), slateDesc = document.getElementById('odtv-chslate-desc');
+  CHANNELS.forEach(function(ch){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'odtv-chchip' + (ch.live ? ' on' : ''); b.setAttribute('role', 'tab');
+    b.textContent = ch.name;
+    if (!ch.live) { var sp = document.createElement('span'); sp.className = 'soon'; sp.textContent = 'SOON'; b.appendChild(sp); }
+    b.addEventListener('click', function(){
+      Array.prototype.forEach.call(bar.children, function(el){ el.classList.remove('on'); });
+      b.classList.add('on');
+      if (ch.live) { tv.classList.remove('ch-slate'); }
+      else {
+        var v = document.getElementById('odtv-video'); if (v) v.pause();
+        var y = document.getElementById('odtv-yt'); if (y) y.removeAttribute('src');
+        slateName.textContent = ch.name; slateDesc.textContent = ch.desc;
+        tv.classList.add('ch-slate');
+      }
+    });
+    bar.appendChild(b);
+  });
 })();
 </script>
 </body>
