@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { ROLES, STAFF_ROLES } from '../config/security.js';
 import { areasForZip, effectiveArea, effectiveAreaStatus, normalizePublishedCityName, PUBLISHED_CITY_NAMES, SERVICE_CITIES } from '../config/serviceAreas.js';
 import { addBookingEvent, appendEvent, store } from '../data/store.js';
-import { persistAssignment, persistBooking } from '../db/bookingsRepo.js';
+import { persistAssignment, persistBooking, persistCustomer } from '../db/bookingsRepo.js';
 import {
   OPS_THRESHOLDS,
   capacityCeiling,
@@ -830,6 +830,107 @@ router.post('/bookos/bookings/:id/resolve-area', ...staffOnly, async (req, res) 
   });
   await persistBooking(booking);
   return res.json({ data: { bookingId: booking.id, referenceCode: booking.referenceCode || null, area: booking.area, areaStatus: booking.areaStatus } });
+});
+
+/**
+ * Edit a booking's core details in place (PT-256 slice 1, Ramone
+ * 2026-11-30): the record stays exactly where it is — same booking,
+ * same status, same place in every list — only the fields the setter
+ * submits change. Customer contact fields live on the customer
+ * record; job fields live on the booking. Every edit is event-logged
+ * with the fields touched (never the values) and reported.
+ */
+const editBookingSchema = z.object({
+  customerName: z.string().trim().min(1).max(120).optional(),
+  customerPhone: z.string().trim().min(7).max(24).optional(),
+  customerEmail: z.string().trim().max(160).optional(),
+  serviceAddress: z.string().trim().max(240).optional(),
+  city: z.string().trim().min(1).max(80).optional(),
+  zip: z.string().trim().min(3).max(12).optional(),
+  appliance: z.string().trim().min(1).max(120).optional(),
+  issue: z.string().trim().max(600).optional(),
+  editedBy: z.string().trim().min(2).default('Service Setters'),
+});
+
+router.post('/bookos/bookings/:id/edit', ...staffOnly, async (req, res) => {
+  const parsed = editBookingSchema.safeParse(req.body || {});
+  if (!parsed.success) {
+    return res.status(400).json({ error: 'Invalid edit request', details: parsed.error.flatten() });
+  }
+  const booking = loadVisibleBooking(req, res);
+  if (!booking) return;
+  const d = parsed.data;
+  if (d.customerEmail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.customerEmail)) {
+    return res.status(400).json({ error: 'Email looks invalid' });
+  }
+  const customerTouched = ['customerName', 'customerPhone', 'customerEmail', 'serviceAddress', 'city', 'zip']
+    .some((k) => d[k] !== undefined);
+  if (customerTouched && !booking.customer) {
+    return res.status(409).json({ error: 'This booking has no customer record to edit' });
+  }
+  const changed = [];
+  const cust = booking.customer || null;
+  const setCust = (field, value, label) => {
+    if (value === undefined || !cust) return;
+    if (String(cust[field] ?? '') !== String(value)) { cust[field] = value; changed.push(label); }
+  };
+  const setBook = (field, value, label) => {
+    if (value === undefined) return;
+    if (String(booking[field] ?? '') !== String(value)) { booking[field] = value; changed.push(label); }
+  };
+  setCust('name', d.customerName, 'customerName');
+  setCust('phone', d.customerPhone, 'customerPhone');
+  setCust('email', d.customerEmail, 'customerEmail');
+  setCust('address', d.serviceAddress, 'serviceAddress');
+  setBook('serviceAddress', d.serviceAddress, 'serviceAddress');
+  setBook('city', d.city, 'city');
+  setBook('zip', d.zip, 'zip');
+  setCust('city', d.city, 'city');
+  setCust('zip', d.zip, 'zip');
+  setBook('appliance', d.appliance, 'appliance');
+  setBook('issue', d.issue, 'issue');
+  const fields = [...new Set(changed)];
+  if (fields.length) {
+    booking.updatedAt = new Date().toISOString();
+    addBookingEvent(booking, 'BOOKING_EDITED', d.editedBy, { fields });
+    await appendEvent('BOOKING_EDITED', {
+      source: booking.source || null,
+      actor: ROLES.DISPATCHER,
+      entityType: 'BOOKING',
+      entityId: booking.id,
+      referenceCode: booking.referenceCode || null,
+      details: { team: 'Service Setters', editedBy: d.editedBy, fields },
+    });
+    emitReport({
+      department: 'dispatch',
+      type: 'JOB_BOOKING_EDITED',
+      title: 'Booking edited \u2014 ' + (booking.referenceCode || booking.id),
+      detail: { bookingId: booking.id, bookingReference: booking.referenceCode || null, customerName: booking.customer?.name || null, service: booking.appliance || null, city: booking.city || null, fields, editedBy: d.editedBy },
+      source: booking.source || null,
+      reference: booking.referenceCode || null,
+      eventKey: 'booking:' + booking.id + ':edited:' + booking.updatedAt + ':report',
+    });
+    await persistBooking(booking);
+    if (cust) await persistCustomer(cust);
+    if (fields.includes('city') || fields.includes('zip')) clearAvailabilityCache();
+  }
+  return res.json({
+    data: {
+      bookingId: booking.id,
+      referenceCode: booking.referenceCode || null,
+      changed: fields,
+      booking: {
+        customerName: booking.customer?.name || null,
+        customerPhone: booking.customer?.phone || null,
+        customerEmail: booking.customer?.email || null,
+        serviceAddress: booking.serviceAddress || booking.customer?.address || null,
+        city: booking.city || null,
+        zip: booking.zip || null,
+        appliance: booking.appliance || null,
+        issue: booking.issue || null,
+      },
+    },
+  });
 });
 
 

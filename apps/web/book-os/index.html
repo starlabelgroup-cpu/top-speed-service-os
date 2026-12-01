@@ -627,6 +627,7 @@ function renderLiveQueue(items){
     var mediaSec=hasMedia?'<div class="qmedia" id="qm-'+i+'" hidden><div class="qm-load">Customer media loads here when opened \u2014 photos and videos are not downloaded for the whole queue.</div></div>':'';
     actions+='<button class="btn ghost" id="qmnyb-'+i+'" aria-expanded="false" onclick="toggleMoney('+i+')">Estimate · Invoice · Receipt</button>';
     var moneySec='<div class="qmedia" id="qmoney-'+i+'" hidden><div class="qm-load">Money loads here when opened.</div></div>';
+    actions+='<button class="btn ghost" onclick="liveEdit('+i+')"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M13.5 6.5l3 3"/></svg> Edit</button>';
     actions+='<button class="btn ghost" id="rm-'+i+'" onclick="liveRemove('+i+')"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg> Remove</button>';
     return '<article class="qcard jd-card" onclick="jdOpen(event,\'queue\','+i+')"><div class="qtop"><b>'+escH(q.customerName||'Customer')+' <span style="color:var(--mut);font-weight:600;font-size:12px">'+escH(q.referenceCode||'')+'</span></b><span class="age">'+ageLabel(q.ageMinutes)+'</span></div><div class="meta"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.4 4.4 0 0 1 5.9-4L18 4.9l2.3 2.3 2.7-2.6a4.4 4.4 0 0 1-5.9 5.2L8 18.9a2 2 0 0 1-2.9 0l-1.2-1.2a2 2 0 0 1 0-2.9z" transform="translate(-1.2 .6) scale(.94)"/></svg> '+escH(q.appliance||'')+'<br><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2S5 15.6 5 9.9a7 7 0 0 1 14 0c0 5.7-7 11.3-7 11.3z"/><circle cx="12" cy="9.9" r="2.6" stroke="#E8322E"/><circle cx="12" cy="9.9" r=".9" fill="#E8322E" stroke="none"/></svg> '+escH(q.zip||'')+' \u00b7 '+escH(q.city||'')+' &nbsp;\u2022&nbsp; '+escH(q.issue||'')+'</div><div class="tags"><span class="tag src">'+escH(q.source||'WEB')+'</span>'+(q.surfaceLabel?'<span class="tag">From: '+escH(q.surfaceLabel)+'</span>':'')+'<span class="tag win">'+winTag+'</span><span class="tag">$99 DIAG \u00b7 AT BOOKING</span>'+(q.area?'<span class="tag" style="background:#dcebfd;color:#0a265c"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2S5 15.6 5 9.9a7 7 0 0 1 14 0c0 5.7-7 11.3-7 11.3z"/><circle cx="12" cy="9.9" r="2.6" stroke="#E8322E"/><circle cx="12" cy="9.9" r=".9" fill="#E8322E" stroke="none"/></svg> AREA: '+escH(q.area)+'</span>':'')+(q.needsAreaReview?'<span class="tag" style="background:#fde8e8;color:#b00020">AREA REVIEW</span>':'')+(q.geoCity?'<span class="tag" style="background:#e5f4ea;color:#0f7a3d">Location-verified: '+escH(q.geoCity)+' \u00b7 '+escH(q.geoTier||'')+'</span>':'')+(q.payment&&q.payment.diagnosticPaid?'<span class="tag" style="background:#e5f4ea;color:#0f7a3d"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.8l5.2 5.2L20 6.8"/><circle cx="19" cy="17.5" r="1.15" fill="#E8322E" stroke="none"/></svg> $99 PAID ONLINE</span>':'')+'</div><div class="actions">'+actions+((q.payment&&q.payment.diagnosticPaid)?'':'<button class="btn ghost" onclick="livePayLink('+i+')"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="2.2"/><path d="M3 10.2h18" stroke="#E8322E"/></svg> Pay Link</button>')+'</div>'+jdHintHtml()+mediaSec+moneySec+'</article>';
   }).join('');
@@ -900,13 +901,13 @@ function jdOpen(ev,kind,key){
   if(kind==='queue'){ item=liveQueue[key]; jdColLabel='Setter Queue'; if(item&&!item.status) item=Object.assign({},item,{status:'PENDING_DISPATCH'}); }
   else { var rec=liveBoardItems[key]; if(rec){ item=rec.item; jdColLabel=rec.colLabel; if(item&&!item.status) item=Object.assign({},item,{status:rec.col}); } }
   if(!item||!item.bookingId) return;
-  jdItem=item; jdOpenId=item.bookingId;
+  jdItem=item; jdOpenId=item.bookingId; jdMode='view'; jdBkCache=null;
   jdRender(item,null);
   if(window.wsCtaOpen) wsCtaOpen(item);
   document.getElementById('jdBack').style.display='block';
   jdEnrich(item);
 }
-function jdClose(){ jdOpenId=null; jdItem=null; if(window.wsCtaClose) wsCtaClose(); var b=document.getElementById('jdBack'); if(b) b.style.display='none'; }
+function jdClose(){ jdOpenId=null; jdItem=null; jdMode='view'; jdBkCache=null; if(window.wsCtaClose) wsCtaClose(); var b=document.getElementById('jdBack'); if(b) b.style.display='none'; }
 function jdBackdrop(ev){ if(ev&&ev.target===document.getElementById('jdBack')) jdClose(); }
 document.addEventListener('keydown',function(ev){ if(ev.key==='Escape') jdClose(); });
 function jdModel(item,bk){
@@ -943,6 +944,8 @@ function jdModel(item,bk){
 }
 function jdRender(item,bk){
   var m=jdModel(item,bk);
+  jdLastModel=m;
+  if(jdMode==='edit'){ jdRenderEdit(m); return; }
   document.getElementById('jdTitle').textContent=(m.appliance||'Appliance job')+' \u2014 '+(m.customerName||'Customer');
   document.getElementById('jdSub').textContent=(m.referenceCode||'')+(jdColLabel?' \u00b7 '+jdColLabel:'');
   var h='';
@@ -986,8 +989,61 @@ function jdRender(item,bk){
   if(m.dispatch&&m.dispatch.approvedBy) h+=jdRow('Approved by',escH(m.dispatch.approvedBy));
   if(m.dispatch&&m.dispatch.approvedAt) h+=jdRow('Approved at',escH(jdDateTime(m.dispatch.approvedAt)));
   h+='</div>';
+  h+='<div style="margin-top:14px"><button class="btn primary" type="button" onclick="jdShowEdit()">Edit booking</button></div>';
   document.getElementById('jdBody').innerHTML=h;
   if(m.providerId) jdResolveProvider(m.providerId,m.bookingId);
+}
+var jdMode='view', jdLastModel=null, jdBkCache=null;
+/* ============ EDIT BOOKING (PT-256 slice 1, 2026-11-30) ============
+   Every booking opens in the job-detail drawer; the Edit booking
+   button swaps the drawer into this form. Saving posts to
+   /bookos/bookings/:id/edit — the record stays exactly where it is
+   in the queue and on the board; only the edited fields change. */
+function jdRenderEdit(m){
+  document.getElementById('jdTitle').textContent=(m.appliance||'Appliance job')+' \u2014 '+(m.customerName||'Customer');
+  document.getElementById('jdSub').textContent=(m.referenceCode||'')+' \u00b7 Editing \u2014 the record stays right where it is';
+  var mel=document.getElementById('jdMoney'); if(mel) mel.innerHTML='';
+  var f=function(id,label,val){ return '<label style="display:block;margin:12px 0 4px;font-size:12.5px;font-weight:700;color:var(--mut)">'+label+'</label><input id="'+id+'" type="text" value="'+escH(val||'')+'" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:var(--card);color:var(--ink);box-sizing:border-box">'; };
+  var h='<div class="jd-sec">Edit booking</div>';
+  h+=f('jeName','Customer name',m.customerName);
+  h+=f('jePhone','Phone',m.customerPhone);
+  h+=f('jeEmail','Email',m.customerEmail);
+  h+=f('jeAddr','Service address',m.serviceAddress);
+  h+=f('jeCity','City',m.city);
+  h+=f('jeZip','ZIP',m.zip);
+  h+=f('jeApp','Appliance',m.appliance);
+  h+='<label style="display:block;margin:12px 0 4px;font-size:12.5px;font-weight:700;color:var(--mut)">Issue</label><textarea id="jeIssue" rows="3" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:var(--card);color:var(--ink);box-sizing:border-box">'+escH(m.issue||'')+'</textarea>';
+  h+='<div id="jeMsg" style="margin-top:10px;font-size:13px"></div>';
+  h+='<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn primary" type="button" onclick="jdSaveEdit()">Save changes</button><button class="btn ghost" type="button" onclick="jdCancelEdit()">Cancel</button></div>';
+  document.getElementById('jdBody').innerHTML=h;
+}
+function jdShowEdit(){ if(!jdItem) return; jdMode='edit'; jdRender(jdItem, jdBkCache); }
+function jdCancelEdit(){ jdMode='view'; if(jdItem){ jdRender(jdItem, jdBkCache); jdEnrich(jdItem); } }
+function jdSaveEdit(){
+  var m=jdLastModel; if(!m) return;
+  var v=function(id){ var el=document.getElementById(id); return el?el.value.trim():''; };
+  var msg=document.getElementById('jeMsg');
+  var body={ editedBy: wsActor(), customerName: v('jeName'), customerPhone: v('jePhone'), customerEmail: v('jeEmail'), serviceAddress: v('jeAddr'), city: v('jeCity'), zip: v('jeZip'), appliance: v('jeApp'), issue: v('jeIssue') };
+  if(msg) msg.innerHTML='Saving\u2026';
+  apiFetch('/bookos/bookings/'+encodeURIComponent(m.bookingId)+'/edit',{method:'POST',body:JSON.stringify(body)})
+    .then(function(j){
+      var ch=(j.data&&j.data.changed)||[];
+      jdMode='view';
+      toast(ch.length?('\u2713 Booking updated \u2014 '+ch.length+' field'+(ch.length===1?'':'s')+' saved. The record stays right here.'):'No changes to save.');
+      jdClose();
+      loadLive();
+    })
+    .catch(function(e){ if(msg) msg.innerHTML='<span style="color:#b00020">Save failed: '+escH(e.message)+'</span>'; });
+}
+function liveEdit(i){
+  var q=liveQueue[i]; if(!q) return;
+  jdColLabel='Setter Queue';
+  jdItem=Object.assign({},q,{status:'PENDING_DISPATCH'});
+  jdOpenId=jdItem.bookingId; jdMode='edit'; jdBkCache=null;
+  jdRender(jdItem,null);
+  if(window.wsCtaOpen) wsCtaOpen(jdItem);
+  document.getElementById('jdBack').style.display='block';
+  jdEnrich(jdItem);
 }
 function jdResolveProvider(providerId,bookingId){
   function apply(rows){
@@ -1000,6 +1056,7 @@ function jdResolveProvider(providerId,bookingId){
   apiFetch('/bookos/providers').then(function(j){ jdProvidersCache=j.data||[]; apply(jdProvidersCache); }).catch(function(){});
 }
 function jdRenderMoney(d){
+  if(jdMode==='edit') return;
   var el=document.getElementById('jdMoney'); if(!el) return;
   var est=d.estimate, dec=d.estimateDecision, inv=d.invoice, pay=d.payments||{};
   var h='<div class="jd-sec">Money \u2014 read-only summary</div><div class="jd-rows">';
@@ -1022,6 +1079,7 @@ function jdEnrich(item){
   if(mel) mel.innerHTML='<div class="jd-sec">Money \u2014 read-only summary</div><div class="qm-load">Loading the money record\u2026</div>';
   apiFetch('/bookings/'+encodeURIComponent(id)).then(function(j){
     if(jdOpenId!==id||!jdItem) return;
+    jdBkCache=j.data||null;
     jdRender(jdItem,j.data||null);
     if(window.wsCtaEnrich) wsCtaEnrich(j.data||null);
   }).catch(function(){});
