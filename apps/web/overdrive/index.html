@@ -566,8 +566,8 @@ PROGRAMS.forEach(function(p, i){
 });
 video.addEventListener('ended', function(){ if (mode === 'channel') playChannel(chanIdx + 1); });
 video.addEventListener('error', function(){ if (mode === 'channel') playChannel(chanIdx + 1); }, true);
-bigplay.addEventListener('click', function(){ playChannel(chanIdx); });
-toChannel.addEventListener('click', function(){ yt.removeAttribute('src'); playChannel(chanIdx); });
+bigplay.addEventListener('click', function(){ lastManual = 0; playChannel(chanIdx); syncChannel(true); });
+toChannel.addEventListener('click', function(){ yt.removeAttribute('src'); lastManual = 0; playChannel(chanIdx); syncChannel(true); });
 /* Overdrive TV 3.0 fold-in: channel guide strip, library search/filter, saved list */
 var strip = document.getElementById('odtv-strip');
 var filmIdx = [];
@@ -734,6 +734,52 @@ function speedyPick(){
 }
 document.getElementById('odtv-askbtn').addEventListener('click', speedyPick);
 document.getElementById('odtv-ask').addEventListener('keydown', function(ev){ if (ev.key === 'Enter') { ev.preventDefault(); speedyPick(); } });
+
+/* Live channel sync — Media OS channel guide (Codex build, page wiring stage).
+   The channel is a real broadcast: every viewer lands on the same film at the
+   same offset, driven by the Media OS live + EPG feeds. Manual film picks stay
+   on-demand; the sync re-aligns the channel once it has sat untouched a
+   minute, and always on the big-play and back-to-channel taps. */
+var OD_API = 'https://top-speed-service-os.vercel.app/api/v1/media-os';
+var OD_ID2IDX = { 'odtv-film': 0, 'odtv-arrival': 1, 'odtv-greeting': 2, 'odtv-crew': 3, 'odtv-repair': 4 };
+var lastManual = 0;
+cards.forEach(function(b, i){ if (PROGRAMS[i].kind === 'film') b.addEventListener('click', function(){ lastManual = Date.now(); }); });
+function seekTo(off){
+  if (!(off > 1)) return;
+  function apply(){ try { if (video.duration && off < video.duration - 0.4) video.currentTime = off; } catch(e){} }
+  if (video.readyState >= 1) apply();
+  else video.addEventListener('loadedmetadata', function h(){ video.removeEventListener('loadedmetadata', h); apply(); });
+}
+function syncChannel(seek){
+  fetch(OD_API + '/channels/appliance-tv/live').then(function(r){ return r.json(); }).then(function(j){
+    var d = j && j.data; if (!d || d.state !== 'live' || !d.live || !d.live.program) return;
+    var idx = OD_ID2IDX[d.live.program.id]; if (idx == null) return;
+    if (mode !== 'channel') return;
+    if (idx !== chanIdx) { playChannel(idx); if (seek) seekTo(d.live.offsetSeconds); }
+    else if (seek && Math.abs((video.currentTime || 0) - (d.live.offsetSeconds || 0)) > 3) seekTo(d.live.offsetSeconds);
+    setStatus('ON AIR \u2014 LIVE CHANNEL', false);
+  }).catch(function(){});
+}
+/* Prime the guide with what is actually on air right now. */
+fetch(OD_API + '/channels/appliance-tv/live').then(function(r){ return r.json(); }).then(function(j){
+  var d = j && j.data; if (!d || d.state !== 'live' || !d.live || !d.live.program) return;
+  var idx = OD_ID2IDX[d.live.program.id]; if (idx == null || mode !== 'idle') return;
+  chanIdx = idx;
+  setNow('ON AIR NOW', PROGRAMS[idx]);
+  refreshChips();
+}).catch(function(){});
+/* The guide strip follows the Media OS EPG rotation order. */
+fetch(OD_API + '/channels/appliance-tv/epg').then(function(r){ return r.json(); }).then(function(j){
+  var rot = j && j.data && j.data.rotation; if (!rot || !rot.length) return;
+  var order = [];
+  rot.forEach(function(r2){ var ix = OD_ID2IDX[r2.id]; if (ix != null) order.push(ix); });
+  if (order.length !== stripEls.length) return;
+  var pos = {}; filmIdx.forEach(function(pi, k){ pos[pi] = k; });
+  var sorted = order.map(function(pi){ return stripEls[pos[pi]]; });
+  sorted.forEach(function(sp){ strip.appendChild(sp); });
+  stripEls = sorted; filmIdx = order; updateStrip();
+}).catch(function(){});
+setInterval(function(){ if (mode === 'channel' && Date.now() - lastManual > 60000) syncChannel(true); }, 20000);
 
 showOnly('bigplay');
 refreshChips();
