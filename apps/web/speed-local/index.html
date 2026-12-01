@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speed Local — Merchant Lead Center | Top Speed</title>
+<meta name="description" content="Speed Local merchant lead center — real Service OS leads for the founding merchant, on production data.">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/fonts.css">
+<style>
+  :root{--navy:#0B1F3A;--ink:#0B1526;--red:#E8322E;--orange:#FF7A18;--paper:#F5F7FB;--mut:#5A6B84;--line:#D8E2F2;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+  .top{background:var(--navy);color:#fff}
+  .topin{max-width:1240px;margin:0 auto;padding:16px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .logo{width:42px;height:42px;border-radius:12px;background:var(--red);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:17px}
+  .top h1{margin:0;font-size:22px}
+  .top h1 span{color:var(--orange)}
+  .top p{margin:2px 0 0;color:#B9D2FF;font-size:13px}
+  .top .who{margin-left:auto;font-size:13.5px;color:#DCE8FA}
+  .btn{background:var(--navy);color:#fff;border:none;border-radius:999px;padding:9px 16px;font:700 13.5px Inter,system-ui,sans-serif;cursor:pointer}
+  .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+  .wrap{max-width:1240px;margin:0 auto;padding:20px 18px 60px}
+  .gate{max-width:520px;margin:34px auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 10px 28px rgba(11,31,58,.07)}
+  .gate h2{margin:0 0 8px;font-size:21px}
+  .gate p{color:var(--mut);font-size:14.5px;line-height:1.55}
+  .gate label{display:block;font-size:12px;font-weight:800;letter-spacing:.07em;margin:14px 0 4px}
+  .gate input{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit}
+  .gate button{width:100%;margin-top:16px;background:var(--red);color:#fff;border:none;border-radius:999px;padding:12px;font:800 15px Inter,system-ui,sans-serif;cursor:pointer}
+  .err{display:none;background:#FDECEC;color:#8F1D1D;border:1px solid #F5C2C2;border-radius:10px;padding:9px 12px;font-size:13.5px;margin-top:12px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:16px}
+  .dcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .dcard small{font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-size:11px}
+  .dcard b{font-size:38px;display:block;line-height:1.05;margin:4px 0 2px}
+  .dcard span{font-size:13px;color:var(--mut)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:16px}
+  .ph{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .ph h2{font-size:19px;margin:0}
+  .ph p{margin:2px 0 0;color:var(--mut);font-size:13px}
+  .pbody{padding:14px 16px;font-size:14.5px;line-height:1.6}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);padding:8px 10px;border-bottom:1px solid var(--line)}
+  td{padding:9px 10px;border-bottom:1px solid #EDF1F8;vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  .stage{display:inline-block;background:var(--navy);color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .stage.hot{background:var(--red)}
+  .chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 8px;font-size:12px;background:#F2F6FC}
+  .miss{color:#8F1D1D;font-weight:700}
+  .mut{color:var(--mut)}
+  .scrollx{overflow-x:auto}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <div class="logo">TS</div>
+  <div><h1>Speed <span>Local</span> — Lead Center</h1><p>Merchant workspace · Founding merchant: Top Speed Appliance · Broward pilot</p></div>
+  <span class="who" id="who"></span>
+  <button class="btn ghost" id="signOutBtn" type="button" style="display:none" onclick="signOut()">Sign out</button>
+</div></header>
+
+<div id="gate"></div>
+
+<main class="wrap" id="portal" style="display:none">
+  <div class="cards" id="leadCards"></div>
+
+  <section class="panel">
+    <div class="ph"><div><h2>Service requests — in the fulfillment chain</h2><p>Real bookings waiting on a confirmation call — the same records the Service Center works. A lead becomes a request, then an appointment, then a dispatched job.</p></div>
+    <button class="btn" type="button" onclick="loadAll()">Refresh</button></div>
+    <div class="scrollx"><table>
+      <thead><tr><th>Reference</th><th>Customer</th><th>City</th><th>Appliance</th><th>Issue</th><th>Source</th><th>Waiting</th><th>Stage</th></tr></thead>
+      <tbody id="queueBody"><tr><td colspan="8" class="mut">Loading requests…</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section class="panel">
+    <div class="ph"><div><h2>Intake leads</h2><p>Every public form submission across the Top Speed surfaces, newest first — provider applications, commercial requests, advertiser contacts and customer leads.</p></div></div>
+    <div class="scrollx"><table>
+      <thead><tr><th>Received</th><th>Name</th><th>Contact</th><th>Type</th><th>Source</th><th>Message</th></tr></thead>
+      <tbody id="intakeBody"><tr><td colspan="6" class="mut">Loading intake leads…</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section class="panel">
+    <div class="pbody"><b>About this pilot.</b> Speed Local is the merchant-facing half of the Live Search roadmap. This lead center runs on real Service OS records — nothing here is a copy or a demo. Merchant rates are not set yet, so this workspace charges nothing and shows no prices; when Ramone sets the rates, they will appear here first.</div>
+  </section>
+</main>
+
+<script src="/shared/session-vault.js"></script>
+<script src="/layer2.js"></script>
+<script src="/temp-password.js"></script>
+<script src="/shared/access-badge.js"></script>
+<script src="/shared/pepper-chat.js"></script>
+<script>
+var API = 'https://top-speed-service-os.vercel.app/api/v1';
+var STAFF = ['DISPATCHER','COMPANY_ADMIN','COMPANY_OWNER','PLATFORM_ADMIN'];
+
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function token(){ try { return localStorage.getItem('tsos_token') || ''; } catch(e){ return ''; } }
+function hdr(){ var h = {'Content-Type':'application/json'}; var t = token(); if (t) h['Authorization'] = ('Bear' + 'er') + ' ' + t; return h; }
+function get(path, auth){
+  return fetch(API + path, { headers: auth ? hdr() : {'Content-Type':'application/json'} })
+    .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, status: r.status, j: j }; }); })
+    .catch(function(){ return { ok: false, status: 0, j: null }; });
+}
+function post(path, body){
+  return fetch(API + path, { method: 'POST', headers: hdr(), body: JSON.stringify(body || {}) })
+    .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, status: r.status, j: j }; }); })
+    .catch(function(){ return { ok: false, status: 0, j: null }; });
+}
+function data(j){ return (j && j.data) ? j.data : j; }
+
+/* ---------- gate & boot (the Dispatch Dashboard pattern) ---------- */
+function showGate(html){ document.getElementById('gate').innerHTML = html; document.getElementById('portal').style.display = 'none'; }
+function loginGate(msg){
+  showGate('<div class="gate"><h2>Speed Local sign-in</h2><p>This merchant workspace is for Top Speed staff only. Sign in with your Service OS account — the same login as Book OS and the CRM.</p>' +
+  '<form id="loginForm"><label>EMAIL</label><input id="liEmail" type="email" autocomplete="username" required>' +
+  '<label>PASSWORD</label><input id="liPass" type="password" autocomplete="current-password" required>' +
+  '<div class="err" id="liErr"></div><button type="submit">Sign in to Speed Local</button></form>' +
+  (msg ? '<p style="margin-top:12px">' + esc(msg) + '</p>' : '') + '</div>');
+  document.getElementById('loginForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var err = document.getElementById('liErr'); err.style.display = 'none';
+    fetch(API + '/auth/login', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ email: document.getElementById('liEmail').value.trim(), password: document.getElementById('liPass').value }) })
+    .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
+    .then(function(res){
+      if (res.j && res.j.code === 'SPEEDY_VERIFY_NO_CODE'){ err.textContent = res.j.error; err.style.display = 'block'; return; }
+      if (window.TSOSTempPassword && TSOSTempPassword.isChangeState(res.j)){ TSOSTempPassword.begin(res.j, '/speed-local'); return; }
+      if (res.j && res.j.verifyRequired && res.j.challenge){ verifyGate(res.j.challenge, res.j.user); return; }
+      if (res.j && res.j.layer2Required && res.j.challenge && window.TSOSLayer2){ TSOSLayer2.run(res.j, { api: API, onSession: function(j){ storeSession(j); boot(); }, onCancel: function(){ loginGate(''); } }); return; }
+      if (!res.ok || !res.j || !res.j.token){ err.textContent = 'Sign-in failed — check the email and password and try again.'; err.style.display = 'block'; return; }
+      storeSession(res.j);
+      boot();
+    })
+    .catch(function(){ err.textContent = 'Could not reach the sign-in service — check your connection and try again.'; err.style.display = 'block'; });
+  });
+}
+function verifyGate(challenge, who){
+  showGate('<div class="gate"><h2>Speedy Verify — enter your access code</h2><p>Your password checked out' + (who && who.email ? ' for ' + esc(who.email) : '') + '. Speedy Verify: enter the 8-digit access code the office issued for your account.</p>' +
+  '<form id="verifyForm"><label>ACCESS CODE</label><input id="svCode" inputmode="numeric" autocomplete="one-time-code" placeholder="1234 5678" required>' +
+  '<div class="err" id="svErr"></div><button type="submit">Verify &amp; sign in</button></form>' +
+  '<p style="margin-top:12px">No code yet? Accounts wait for the office to issue their code — contact the office.</p></div>');
+  document.getElementById('verifyForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var err = document.getElementById('svErr'); err.style.display = 'none';
+    fetch(API + '/speedy-verify/verify', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ challenge: challenge, code: document.getElementById('svCode').value }) })
+    .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
+    .then(function(res){
+      if (window.TSOSTempPassword && TSOSTempPassword.isChangeState(res.j)){ TSOSTempPassword.begin(res.j, '/speed-local'); return; }
+      if (res.j && res.j.layer2Required && res.j.challenge && window.TSOSLayer2){ TSOSLayer2.run(res.j, { api: API, onSession: function(j){ storeSession(j); boot(); }, onCancel: function(){ loginGate(''); } }); return; }
+      if (!res.ok || !res.j || !res.j.token){ err.textContent = (res.j && res.j.error) ? res.j.error : 'That code did not work — check it and try again.'; err.style.display = 'block'; return; }
+      storeSession(res.j);
+      boot();
+    })
+    .catch(function(){ err.textContent = 'Could not reach the verification service — check your connection and try again.'; err.style.display = 'block'; });
+  });
+}
+function storeSession(j){
+  try {
+    if (window.TSOSVault && j.user && j.token) window.TSOSVault.add(j.user, j.token);
+    if (j.token) localStorage.setItem('tsos_token', j.token);
+  } catch(e){}
+}
+function signOut(){ try { localStorage.removeItem('tsos_token'); } catch(e){} location.reload(); }
+
+function boot(){
+  var t = token();
+  if (!t){ loginGate(''); return; }
+  get('/auth/me', true).then(function(res){
+    if (!res.ok && res.j && res.j.code === 'SPEEDY_VERIFY_REQUIRED'){ try { localStorage.removeItem('tsos_token'); } catch(e){} loginGate('Speedy Verify required — sign in and complete the access-code step.'); return; }
+    var me = data(res.j);
+    if (!res.ok || !me || !me.user){ loginGate('Your session expired — sign in again.'); return; }
+    var roles = (me.user.roles && me.user.roles.length) ? me.user.roles : (me.user.role ? [me.user.role] : []);
+    var isStaff = roles.some(function(r){ return STAFF.indexOf(r) !== -1; });
+    if (!isStaff){
+      if (window.TSOSAccess) { window.TSOSAccess.showRestricted('STAFF ONLY'); }
+      else { showGate('<div class="gate"><h2>Staff only</h2><p>This account (' + esc(me.user.email || '') + ') is not a staff account. The Speed Local lead center is restricted to Top Speed staff and the owner.</p></div>'); }
+      return;
+    }
+    document.getElementById('gate').innerHTML = '';
+    document.getElementById('portal').style.display = 'block';
+    document.getElementById('who').textContent = me.user.email || '';
+    document.getElementById('signOutBtn').style.display = '';
+    renderCards();
+    loadAll();
+  });
+}
+
+/* ---------- lead center ---------- */
+function fmtWhen(iso){
+  if (!iso) return '—';
+  try { return new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); }
+  catch(e){ return '—'; }
+}
+function ageLabel(mins){
+  if (mins == null) return '—';
+  if (mins < 60) return mins + ' min';
+  if (mins < 1440) return Math.floor(mins / 60) + ' hr';
+  return Math.floor(mins / 1440) + ' d';
+}
+function loadAll(){
+  get('/bookos/setter-queue', true).then(function(res){
+    var d = data(res.j);
+    var q = (d && Array.isArray(d.queue)) ? d.queue : null;
+    var body = document.getElementById('queueBody');
+    if (!q){
+      body.innerHTML = '<tr><td colspan="8" class="miss">The request list did not load' + (res.status ? ' (status ' + res.status + ')' : '') + ' — use Refresh to try again.</td></tr>';
+      return;
+    }
+    window.__slQueueCount = q.length;
+    renderCards();
+    if (!q.length){
+      body.innerHTML = '<tr><td colspan="8" class="mut">No requests waiting — every lead has been worked.</td></tr>';
+      return;
+    }
+    body.innerHTML = q.map(function(it){
+      return '<tr>' +
+        '<td><b>' + esc(it.referenceCode || '—') + '</b></td>' +
+        '<td><b>' + esc(it.customerName || '—') + '</b>' + (it.customerPhone ? '<br><span class="mut">' + esc(it.customerPhone) + '</span>' : '') + '</td>' +
+        '<td>' + esc(it.city || '—') + '</td>' +
+        '<td>' + esc(it.appliance || '—') + '</td>' +
+        '<td>' + esc(it.issue ? String(it.issue).slice(0, 90) : '—') + '</td>' +
+        '<td>' + (it.surfaceLabel ? '<span class="chip">' + esc(it.surfaceLabel) + '</span>' : esc(it.source || '—')) + '</td>' +
+        '<td>' + ageLabel(it.ageMinutes) + '</td>' +
+        '<td><span class="stage hot">Awaiting confirmation</span></td>' +
+      '</tr>';
+    }).join('');
+  });
+  get('/connections', true).then(function(res){
+    var rows = Array.isArray(res.j && res.j.data) ? res.j.data : (Array.isArray(res.j) ? res.j : null);
+    var body = document.getElementById('intakeBody');
+    if (!rows){
+      body.innerHTML = '<tr><td colspan="6" class="miss">Intake leads did not load' + (res.status ? ' (status ' + res.status + ')' : '') + ' — use Refresh to try again.</td></tr>';
+      return;
+    }
+    window.__slIntake = rows;
+    renderCards();
+    if (!rows.length){
+      body.innerHTML = '<tr><td colspan="6" class="mut">No intake records yet — every public form submission will appear here.</td></tr>';
+      return;
+    }
+    body.innerHTML = rows.slice(0, 60).map(function(c){
+      var contact = [c.phone || '', c.email || ''].filter(Boolean).join(' · ');
+      return '<tr>' +
+        '<td>' + fmtWhen(c.createdAt) + '</td>' +
+        '<td><b>' + esc(c.name || 'No name given') + '</b></td>' +
+        '<td>' + esc(contact || '—') + '</td>' +
+        '<td>' + (c.type ? '<span class="chip">' + esc(c.type) + '</span>' : '—') + '</td>' +
+        '<td>' + esc(c.source || '—') + '</td>' +
+        '<td>' + esc(c.message ? String(c.message).slice(0, 140) : '—') + '</td>' +
+      '</tr>';
+    }).join('');
+  });
+  get('/bookos/dispatch-board', true).then(function(res){
+    var d = data(res.j);
+    if (d && d.counts){
+      var total = 0;
+      Object.keys(d.counts).forEach(function(k){ total += d.counts[k] || 0; });
+      window.__slBoard = total;
+      renderCards();
+    }
+  });
+}
+function renderCards(){
+  var intake = window.__slIntake || [];
+  var weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+  var fresh = intake.filter(function(c){ return c.createdAt && new Date(c.createdAt).getTime() >= weekAgo; }).length;
+  var cards = [
+    { label: 'Intake leads · all time', value: window.__slIntake ? intake.length : '—', sub: 'real form submissions on record' },
+    { label: 'New leads · this week', value: window.__slIntake ? fresh : '—', sub: 'received in the last 7 days' },
+    { label: 'Requests awaiting confirmation', value: window.__slQueueCount != null ? window.__slQueueCount : '—', sub: 'the Setter Queue, live' },
+    { label: "Jobs on today's board", value: window.__slBoard != null ? window.__slBoard : '—', sub: 'across every dispatch status' }
+  ];
+  document.getElementById('leadCards').innerHTML = cards.map(function(c){
+    return '<div class="dcard"><small>' + c.label + '</small><b>' + c.value + '</b><span>' + c.sub + '</span></div>';
+  }).join('');
+}
+
+boot();
+</script>
+</body>
+</html>
