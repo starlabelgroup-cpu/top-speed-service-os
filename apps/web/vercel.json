@@ -1300,7 +1300,7 @@
     },
     {
       "source": "/logo-header.jpg",
-      "destination": "/api/v1/app/brand-images/lockup-wide",
+      "destination": "/api/v1/app/brand-images/network-lockup",
       "permanent": false
     },
     {
