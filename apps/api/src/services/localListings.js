@@ -80,7 +80,12 @@ export async function localListings(query, opts = {}) {
   }
 
   // Search term: drop the near-me phrasing; keep the service words.
+  // Appliance-repair asks search the trade phrase 'appliance repair' —
+  // the raw appliance phrase ('dryer repair') fuzzy-matches dry cleaners
+  // and laundromats in POI data instead of repair shops.
   let term = ql.replace(/\bnear me\b/g, ' ').replace(/\bnearby\b/g, ' ').replace(/\bnear\s+[a-z][a-z\s]{1,30}$/g, ' ').replace(/\s+/g, ' ').trim();
+  const APPLIANCE_WORDS = ['dryer', 'washer', 'refrigerator', 'fridge', 'oven', 'stove', 'dishwasher', 'freezer', 'appliance'];
+  if (term.includes('repair') && APPLIANCE_WORDS.some((w) => term.includes(w))) term = 'appliance repair';
   if (!SERVICE_WORDS.some((w) => term.includes(w))) term = (term + ' appliance repair').trim();
   if (!term) term = 'appliance repair';
 
@@ -94,6 +99,9 @@ export async function localListings(query, opts = {}) {
     const p = f.properties || {};
     const name = p.name;
     if (!name || seen.has(name)) continue;
+    // Repair asks never list dry cleaners — a POI text-search artifact.
+    const cats = (p.poi_category || []).join(' ').toLowerCase();
+    if (term.includes('repair') && (/dry clean/i.test(name) || cats.includes('dry clean'))) continue;
     seen.add(name);
     const coords = (p.coordinates && [p.coordinates.longitude, p.coordinates.latitude]) || (f.geometry && f.geometry.coordinates) || [];
     const address = p.full_address || p.address || '';
@@ -108,7 +116,10 @@ export async function localListings(query, opts = {}) {
       action: 'View map',
     });
   }
-  others.sort((a, b) => (a.distanceMi == null ? 999 : a.distanceMi) - (b.distanceMi == null ? 999 : b.distanceMi));
+  // Real appliance shops first (name or category says 'appliance'),
+  // then by distance — POI text search is loose, so relevance leads.
+  const applianceRank = (r) => (/appliance/i.test(r.name) || (r.categories || []).join(' ').toLowerCase().includes('appliance') ? 0 : 1);
+  others.sort((a, b) => applianceRank(a) - applianceRank(b) || (a.distanceMi == null ? 999 : a.distanceMi) - (b.distanceMi == null ? 999 : b.distanceMi));
 
   const network = {
     name: 'Top Speed Appliance',

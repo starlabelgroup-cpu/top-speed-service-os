@@ -159,6 +159,7 @@ export async function turboSuperSearch(query, opts = {}) {
     merged.splice(Math.min(2 + i * 2, merged.length), 0, r);
   });
 
+  let webCardCount = 0;
   // Anything/anywhere (Ramone directive 2026-12-01): Turbo Search covers
   // ALL knowledge, not just the Top Speed corpus — the open web runs on
   // every super search and its pages ride along labeled as web results,
@@ -176,7 +177,12 @@ export async function turboSuperSearch(query, opts = {}) {
           url: c.url,
           score: 0,
         }));
-        merged.push(...cards);
+        // Slot web cards into the visible window (after the first few
+        // platform results) instead of appending past the slice cutoff.
+        webCardCount = cards.length;
+        cards.forEach((card, i) => {
+          merged.splice(Math.min(4 + i * 3, merged.length), 0, card);
+        });
         sources.push({ id: 'web', status: 'LIVE', returned: cards.length });
       } else {
         sources.push({ id: 'web', status: 'LIVE', returned: 0 });
@@ -206,7 +212,7 @@ export async function turboSuperSearch(query, opts = {}) {
     super: true,
     sources,
     count: merged.length,
-    results: merged.slice(0, limit + shopResults.length),
+    results: merged.slice(0, limit + shopResults.length + webCardCount),
     recommendations: platform.recommendations || [],
     local,
   };
