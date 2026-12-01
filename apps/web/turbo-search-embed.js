@@ -237,6 +237,7 @@
     return attempt(1);
   }
   var myCoords = null;
+  var coordsSettled = false;
   var lastQuery = '';
   // Near-me searches may use the visitor's shared location for real
   // distances. It is only requested for near-me wording, the search runs
@@ -244,9 +245,9 @@
   // default service area (the results say which center was used).
   function withCoords(q, cb) {
     if (!/near me|nearby/i.test(q) || !navigator.geolocation) { cb(); return; }
-    if (myCoords) { cb(); return; }
+    if (myCoords || coordsSettled) { cb(); return; }
     var done = false;
-    var finish = function () { if (!done) { done = true; cb(); } };
+    var finish = function () { if (!done) { done = true; coordsSettled = true; cb(); } };
     try {
       navigator.geolocation.getCurrentPosition(function (pos) {
         myCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
