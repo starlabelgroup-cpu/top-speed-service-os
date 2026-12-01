@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro Tech Web — Workforce Registry | Top Speed</title>
+<meta name="description" content="Pro Tech Web — the Top Speed workforce registry in the browser: divisions, field numbers, territories, levels and endorsements.">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/fonts.css">
+<style>
+  :root{--navy:#0B1F3A;--ink:#0B1526;--red:#E8322E;--paper:#F5F7FB;--mut:#5A6B84;--line:#D8E2F2;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+  .top{background:var(--navy);color:#fff}
+  .topin{max-width:1240px;margin:0 auto;padding:16px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .logo{width:42px;height:42px;border-radius:12px;background:var(--red);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:17px}
+  .top h1{margin:0;font-size:22px}
+  .top p{margin:2px 0 0;color:#B9D2FF;font-size:13px}
+  .top .who{margin-left:auto;font-size:13.5px;color:#DCE8FA}
+  .btn{background:var(--navy);color:#fff;border:none;border-radius:999px;padding:9px 16px;font:700 13.5px Inter,system-ui,sans-serif;cursor:pointer}
+  .btn.red{background:var(--red)}
+  .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+  .wrap{max-width:1240px;margin:0 auto;padding:20px 18px 60px}
+  .gate{max-width:520px;margin:34px auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 10px 28px rgba(11,31,58,.07)}
+  .gate h2{margin:0 0 8px;font-size:21px}
+  .gate p{color:var(--mut);font-size:14.5px;line-height:1.55}
+  .gate label{display:block;font-size:12px;font-weight:800;letter-spacing:.07em;margin:14px 0 4px}
+  .gate input{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit}
+  .gate button{width:100%;margin-top:16px;background:var(--red);color:#fff;border:none;border-radius:999px;padding:12px;font:800 15px Inter,system-ui,sans-serif;cursor:pointer}
+  .err{display:none;background:#FDECEC;color:#8F1D1D;border:1px solid #F5C2C2;border-radius:10px;padding:9px 12px;font-size:13.5px;margin-top:12px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:16px}
+  .dcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .dcard small{font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-size:11px}
+  .dcard b{font-size:38px;display:block;line-height:1.05;margin:4px 0 2px}
+  .dcard span{font-size:13px;color:var(--mut)}
+  .dcard .code{color:var(--red);font-weight:900}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:16px}
+  .ph{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .ph h2{font-size:19px;margin:0}
+  .ph p{margin:2px 0 0;color:var(--mut);font-size:13px}
+  .pbody{padding:14px 16px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);padding:8px 10px;border-bottom:1px solid var(--line)}
+  td{padding:9px 10px;border-bottom:1px solid #EDF1F8;vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  .div{display:inline-block;background:var(--navy);color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:3px 9px}
+  .chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 8px;font-size:12px;margin:0 4px 4px 0;background:#F2F6FC}
+  .miss{color:#8F1D1D;font-weight:700}
+  .ok{color:#0F7A3D;font-weight:700}
+  .mut{color:var(--mut)}
+  #bfResult{font-size:14px;margin-top:10px}
+  .scrollx{overflow-x:auto}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <div class="logo">TS</div>
+  <div><h1>Pro Tech Web</h1><p>Workforce registry — divisions · field numbers · territories · levels · endorsements</p></div>
+  <span class="who" id="who"></span>
+  <button class="btn ghost" id="signOutBtn" type="button" style="display:none" onclick="signOut()">Sign out</button>
+</div></header>
+
+<div id="gate"></div>
+
+<main class="wrap" id="portal" style="display:none">
+  <div class="cards" id="divCards"></div>
+
+  <section class="panel">
+    <div class="ph"><div><h2>Registry backfill</h2><p>Fills gaps only — derives each provider's division, issues field numbers where missing, and numbers technician accounts. It never overwrites an existing division or number, so it is safe to run again.</p></div>
+    <button class="btn red" type="button" id="bfBtn" onclick="runBackfill()">Run registry backfill</button></div>
+    <div class="pbody" id="bfResult">The same registry powers the Digital ID in Field Pro and Network Pro and the division boost in Dispatch.</div>
+  </section>
+
+  <section class="panel">
+    <div class="ph"><div><h2>Workforce registry</h2><p id="regWhen">Every provider on the book, with its Pro Tech registry details.</p></div>
+    <button class="btn" type="button" onclick="loadRegistry()">Refresh</button></div>
+    <div class="scrollx"><table>
+      <thead><tr><th>Provider</th><th>Type</th><th>Status</th><th>Division</th><th>Field number</th><th>Territory</th><th>Level</th><th>Endorsements</th></tr></thead>
+      <tbody id="regBody"><tr><td colspan="8" class="mut">Loading the registry…</td></tr></tbody>
+    </table></div>
+  </section>
+</main>
+
+<script src="/shared/session-vault.js"></script>
+<script src="/layer2.js"></script>
+<script src="/temp-password.js"></script>
+<script src="/shared/access-badge.js"></script>
+<script src="/shared/pepper-chat.js"></script>
+<script>
+var API = 'https://top-speed-service-os.vercel.app/api/v1';
+var STAFF = ['DISPATCHER','COMPANY_ADMIN','COMPANY_OWNER','PLATFORM_ADMIN'];
+var DIV_NAMES = { TSF: 'Top Speed Field Team', NP: 'Network Pro Team', APF: 'Appliance Pro Commercial Field Team', CNP: 'Commercial Network Pro Team' };
+
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function token(){ try { return localStorage.getItem('tsos_token') || ''; } catch(e){ return ''; } }
+function hdr(){ var h = {'Content-Type':'application/json'}; var t = token(); if (t) h['Authorization'] = ('Bear' + 'er') + ' ' + t; return h; }
+function get(path, auth){
+  return fetch(API + path, { headers: auth ? hdr() : {'Content-Type':'application/json'} })
+    .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, status: r.status, j: j }; }); })
+    .catch(function(){ return { ok: false, status: 0, j: null }; });
+}
+function post(path, body){
+  return fetch(API + path, { method: 'POST', headers: hdr(), body: JSON.stringify(body || {}) })
+    .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, status: r.status, j: j }; }); })
+    .catch(function(){ return { ok: false, status: 0, j: null }; });
+}
+function data(j){ return (j && j.data) ? j.data : j; }
+
+/* ---------- gate & boot (the Dispatch Dashboard pattern) ---------- */
+function showGate(html){ document.getElementById('gate').innerHTML = html; document.getElementById('portal').style.display = 'none'; }
+function loginGate(msg){
+  showGate('<div class="gate"><h2>Pro Tech Web sign-in</h2><p>This workspace is for Top Speed staff only. Sign in with your Service OS account — the same login as Book OS and the CRM.</p>' +
+  '<form id="loginForm"><label>EMAIL</label><input id="liEmail" type="email" autocomplete="username" required>' +
+  '<label>PASSWORD</label><input id="liPass" type="password" autocomplete="current-password" required>' +
+  '<div class="err" id="liErr"></div><button type="submit">Sign in to Pro Tech Web</button></form>' +
+  (msg ? '<p style="margin-top:12px">' + esc(msg) + '</p>' : '') + '</div>');
+  document.getElementById('loginForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var err = document.getElementById('liErr'); err.style.display = 'none';
+    fetch(API + '/auth/login', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ email: document.getElementById('liEmail').value.trim(), password: document.getElementById('liPass').value }) })
+    .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
+    .then(function(res){
+      if (res.j && res.j.code === 'SPEEDY_VERIFY_NO_CODE'){ err.textContent = res.j.error; err.style.display = 'block'; return; }
+      if (window.TSOSTempPassword && TSOSTempPassword.isChangeState(res.j)){ TSOSTempPassword.begin(res.j, '/pro-tech'); return; }
+      if (res.j && res.j.verifyRequired && res.j.challenge){ verifyGate(res.j.challenge, res.j.user); return; }
+      if (res.j && res.j.layer2Required && res.j.challenge && window.TSOSLayer2){ TSOSLayer2.run(res.j, { api: API, onSession: function(j){ storeSession(j); boot(); }, onCancel: function(){ loginGate(''); } }); return; }
+      if (!res.ok || !res.j || !res.j.token){ err.textContent = 'Sign-in failed — check the email and password and try again.'; err.style.display = 'block'; return; }
+      storeSession(res.j);
+      boot();
+    })
+    .catch(function(){ err.textContent = 'Could not reach the sign-in service — check your connection and try again.'; err.style.display = 'block'; });
+  });
+}
+function verifyGate(challenge, who){
+  showGate('<div class="gate"><h2>Speedy Verify — enter your access code</h2><p>Your password checked out' + (who && who.email ? ' for ' + esc(who.email) : '') + '. Speedy Verify: enter the 8-digit access code the office issued for your account.</p>' +
+  '<form id="verifyForm"><label>ACCESS CODE</label><input id="svCode" inputmode="numeric" autocomplete="one-time-code" placeholder="1234 5678" required>' +
+  '<div class="err" id="svErr"></div><button type="submit">Verify &amp; sign in</button></form>' +
+  '<p style="margin-top:12px">No code yet? Accounts wait for the office to issue their code — contact the office.</p></div>');
+  document.getElementById('verifyForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var err = document.getElementById('svErr'); err.style.display = 'none';
+    fetch(API + '/speedy-verify/verify', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ challenge: challenge, code: document.getElementById('svCode').value }) })
+    .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
+    .then(function(res){
+      if (window.TSOSTempPassword && TSOSTempPassword.isChangeState(res.j)){ TSOSTempPassword.begin(res.j, '/pro-tech'); return; }
+      if (res.j && res.j.layer2Required && res.j.challenge && window.TSOSLayer2){ TSOSLayer2.run(res.j, { api: API, onSession: function(j){ storeSession(j); boot(); }, onCancel: function(){ loginGate(''); } }); return; }
+      if (!res.ok || !res.j || !res.j.token){ err.textContent = (res.j && res.j.error) ? res.j.error : 'That code did not work — check it and try again.'; err.style.display = 'block'; return; }
+      storeSession(res.j);
+      boot();
+    })
+    .catch(function(){ err.textContent = 'Could not reach the verification service — check your connection and try again.'; err.style.display = 'block'; });
+  });
+}
+function storeSession(j){
+  try {
+    if (window.TSOSVault && j.user && j.token) window.TSOSVault.add(j.user, j.token);
+    if (j.token) localStorage.setItem('tsos_token', j.token);
+  } catch(e){}
+}
+function signOut(){ try { localStorage.removeItem('tsos_token'); } catch(e){} location.reload(); }
+
+function boot(){
+  var t = token();
+  if (!t){ loginGate(''); return; }
+  get('/auth/me', true).then(function(res){
+    if (!res.ok && res.j && res.j.code === 'SPEEDY_VERIFY_REQUIRED'){ try { localStorage.removeItem('tsos_token'); } catch(e){} loginGate('Speedy Verify required — sign in and complete the access-code step.'); return; }
+    var me = data(res.j);
+    if (!res.ok || !me || !me.user){ loginGate('Your session expired — sign in again.'); return; }
+    var roles = (me.user.roles && me.user.roles.length) ? me.user.roles : (me.user.role ? [me.user.role] : []);
+    var isStaff = roles.some(function(r){ return STAFF.indexOf(r) !== -1; });
+    if (!isStaff){
+      if (window.TSOSAccess) { window.TSOSAccess.showRestricted('STAFF ONLY'); }
+      else { showGate('<div class="gate"><h2>Staff only</h2><p>This account (' + esc(me.user.email || '') + ') is not a staff account. Pro Tech Web is restricted to Top Speed staff and the owner.</p></div>'); }
+      return;
+    }
+    document.getElementById('gate').innerHTML = '';
+    document.getElementById('portal').style.display = 'block';
+    document.getElementById('who').textContent = me.user.email || '';
+    document.getElementById('signOutBtn').style.display = '';
+    loadRegistry();
+  });
+}
+
+/* ---------- registry ---------- */
+function endorsementsHtml(list){
+  var arr = [];
+  if (Array.isArray(list)) arr = list;
+  else if (typeof list === 'string' && list) { try { var p = JSON.parse(list); arr = Array.isArray(p) ? p : [list]; } catch(e){ arr = [list]; } }
+  if (!arr.length) return '<span class="mut">—</span>';
+  return arr.map(function(x){ return '<span class="chip">' + esc(x) + '</span>'; }).join('');
+}
+function loadRegistry(){
+  var body = document.getElementById('regBody');
+  body.innerHTML = '<tr><td colspan="8" class="mut">Loading the registry…</td></tr>';
+  get('/workforce/registry', true).then(function(res){
+    var d = data(res.j);
+    if (!res.ok || !d || !Array.isArray(d.providers)){
+      body.innerHTML = '<tr><td colspan="8" class="miss">The registry did not load' + (res.status ? ' (status ' + res.status + ')' : '') + ' — use Refresh to try again.</td></tr>';
+      return;
+    }
+    var providers = d.providers;
+    var unassigned = providers.filter(function(p){ return !p.division || !p.fieldNumber; }).length;
+    var cards = Object.keys(DIV_NAMES).map(function(code){
+      return '<div class="dcard"><small><span class="code">' + code + '</span> · ' + esc(DIV_NAMES[code]) + '</small><b>' + (d.byDivision[code] || 0) + '</b><span>on the registry</span></div>';
+    }).join('');
+    cards += '<div class="dcard"><small>Total workforce</small><b>' + d.total + '</b><span>' + (unassigned ? unassigned + ' awaiting division or field number — run the backfill' : 'every record carries a division and a field number') + '</span></div>';
+    document.getElementById('divCards').innerHTML = cards;
+    document.getElementById('regWhen').textContent = 'Every provider on the book, with its Pro Tech registry details · updated ' + new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    if (!providers.length){
+      body.innerHTML = '<tr><td colspan="8" class="mut">No provider records yet.</td></tr>';
+      return;
+    }
+    body.innerHTML = providers.map(function(p){
+      return '<tr>' +
+        '<td><b>' + esc(p.businessName || '—') + '</b>' + (p.companyCrew ? ' <span class="chip">Company crew</span>' : '') + '</td>' +
+        '<td>' + esc(p.type || '—') + '</td>' +
+        '<td>' + (p.active ? '<span class="ok">Active</span>' : '<span class="mut">Inactive</span>') + '</td>' +
+        '<td>' + (p.division ? '<span class="div">' + esc(p.division) + '</span>' : '<span class="miss">Unassigned</span>') + '</td>' +
+        '<td>' + (p.fieldNumber ? esc(p.fieldNumber) : '<span class="miss">Not issued</span>') + '</td>' +
+        '<td>' + esc(p.territory || '—') + '</td>' +
+        '<td>' + esc(p.level || '—') + '</td>' +
+        '<td>' + endorsementsHtml(p.endorsements) + '</td>' +
+      '</tr>';
+    }).join('');
+  });
+}
+function runBackfill(){
+  var btn = document.getElementById('bfBtn');
+  var out = document.getElementById('bfResult');
+  btn.disabled = true;
+  out.textContent = 'Running the backfill — filling gaps only…';
+  post('/workforce/backfill', {}).then(function(res){
+    btn.disabled = false;
+    var d = data(res.j);
+    if (!res.ok || !d){
+      out.innerHTML = '<span class="miss">The backfill did not complete' + (res.status ? ' (status ' + res.status + ')' : '') + ' — nothing was changed by this attempt. Try again.</span>';
+      return;
+    }
+    if (d.skipped){
+      out.innerHTML = '<span class="miss">Backfill skipped: ' + esc(d.skipped) + '</span>';
+      return;
+    }
+    var changed = (d.providersDivision || 0) + (d.providersNumbered || 0) + (d.usersDivision || 0) + (d.usersNumbered || 0);
+    out.innerHTML = (changed
+      ? '<span class="ok">Backfill complete.</span> Providers: ' + (d.providersDivision || 0) + ' divisions set, ' + (d.providersNumbered || 0) + ' field numbers issued · Technician accounts: ' + (d.usersDivision || 0) + ' divisions set, ' + (d.usersNumbered || 0) + ' field numbers issued.'
+      : '<span class="ok">Backfill complete — no gaps found.</span> Every record already carries its division and field number.');
+    loadRegistry();
+  });
+}
+
+boot();
+</script>
+</body>
+</html>
