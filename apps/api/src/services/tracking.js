@@ -53,15 +53,19 @@ export function activeAssignmentFor(bookingId) {
 export function computeTracking(booking) {
   const activeAssignment = activeAssignmentFor(booking.id);
   const hasTech = Boolean(activeAssignment);
+  // A SET appointment means the customer has a confirmed appointment, even
+  // before dispatch moves the booking status (Ramone directive 2026-11-30 —
+  // the appointment and the tracker were disconnected; see PEPPER-TASKS).
+  const apptSet = booking.appointment?.status === 'SET';
   let stage = 0;
   if (booking.status === 'COMPLETED') stage = 3;
   else if (hasTech) stage = 2;
-  else if (booking.status === 'CONFIRMED' || booking.status === 'MATCH_PENDING_APPROVAL') stage = 1;
+  else if (booking.status === 'CONFIRMED' || booking.status === 'MATCH_PENDING_APPROVAL' || apptSet) stage = 1;
 
   const history = Array.isArray(booking.history) ? booking.history : [];
   const hasEvent = (type) => history.some((e) => e.type === type);
   let stageIndex = 0;
-  if (booking.status === 'CONFIRMED' || booking.status === 'MATCH_PENDING_APPROVAL') stageIndex = Math.max(stageIndex, 1);
+  if (booking.status === 'CONFIRMED' || booking.status === 'MATCH_PENDING_APPROVAL' || apptSet) stageIndex = Math.max(stageIndex, 1);
   if (hasTech) stageIndex = Math.max(stageIndex, 2);
   if (hasEvent('TECH_EN_ROUTE')) stageIndex = Math.max(stageIndex, 3);
   if (hasEvent('TECH_ARRIVED')) stageIndex = Math.max(stageIndex, 4);

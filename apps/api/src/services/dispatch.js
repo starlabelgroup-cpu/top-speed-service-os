@@ -35,7 +35,8 @@ export function suggestProviders(booking, { limit = 5 } = {}) {
         provider.serviceCities.includes(area) ? `Serves the ${area} area` : 'Service-area review required',
       ],
     }))
-    .filter((candidate) => candidate.matchScore >= 65)
+    // Ramone directive 2026-11-30: the score gate is ABOLISHED. Every active
+    // provider is a candidate; matchScore ranks the list, it never excludes.
     .sort((a, b) => b.matchScore - a.matchScore)
     .slice(0, limit);
 }
@@ -77,11 +78,33 @@ export function matchProviders(booking) {
 }
 
 export function approveDispatch(booking, providerId, approvedBy) {
-  const assignment = [...store.dispatchAssignments.values()].find(
+  let assignment = [...store.dispatchAssignments.values()].find(
     (item) => item.bookingId === booking.id && item.providerId === providerId && item.status === 'PROPOSED',
   );
 
-  if (!assignment) return null;
+  if (!assignment) {
+    // Dispatcher manual assign — Ramone directive 2026-11-30: the
+    // proposed-only lockout is ABOLISHED. Any active provider on the roster
+    // can be assigned directly, even when the matcher proposed nobody; the
+    // assignment is created on the spot and approved below.
+    const provider = (store.providers || []).find((p) => p.id === providerId && p.active);
+    if (!provider) return null;
+    assignment = {
+      id: createId(),
+      companyId: booking.companyId,
+      bookingId: booking.id,
+      providerId: provider.id,
+      providerCompanyId: provider.companyId,
+      status: 'PROPOSED',
+      dispatchMode: 'HYBRID',
+      approvalRequired: true,
+      matchScore: scoreProvider(provider, { ...booking, city: booking.area || booking.city }),
+      createdAt: new Date().toISOString(),
+      approvedBy: null,
+      approvedAt: null,
+    };
+    store.dispatchAssignments.set(assignment.id, assignment);
+  }
 
   assignment.status = 'APPROVED';
   assignment.approvedBy = approvedBy;
