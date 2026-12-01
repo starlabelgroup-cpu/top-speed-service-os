@@ -45,6 +45,17 @@
     '.tsq-tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0A265C;background:#EAF3FF;border-radius:5px;padding:2px 6px;margin-bottom:5px}',
     '.tsq-title{display:block;font-weight:700;font-size:15px;color:#0A265C;text-decoration:none;margin-bottom:3px}',
     '.tsq-snip{margin:0;color:#33445E;font-size:13.5px;line-height:1.5}',
+    '.tsq-local-h{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#71809A;margin:2px 0 7px}',
+    '.tsq-top{border:1.5px solid #0A265C;background:#F4F8FF;border-radius:12px;padding:10px 12px;margin-bottom:8px}',
+    '.tsq-top .tsq-title{font-size:15.5px}',
+    '.tsq-badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.05em;color:#fff;background:#E31E24;border-radius:5px;padding:2px 6px;margin-left:6px;vertical-align:2px}',
+    '.tsq-num{display:inline-block;font-size:10.5px;font-weight:800;color:#0A265C;background:#DCE8FA;border-radius:5px;padding:2px 6px;margin-bottom:5px}',
+    '.tsq-meta{margin:0;color:#33445E;font-size:13px;line-height:1.5}',
+    '.tsq-meta a{font-weight:800;color:#0B7CFF;text-decoration:none;white-space:nowrap}',
+    '.tsq-pager{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:2px 0 10px}',
+    '.tsq-pager span{font-size:12.5px;color:#71809A;font-weight:700;margin-right:2px}',
+    '.tsq-pg{border:1px solid #A9BEE0;background:#fff;color:#0A265C;border-radius:8px;padding:4px 10px;font-weight:700;cursor:pointer;font-size:13px}',
+    '.tsq-pg.on{background:#0A265C;color:#fff;border-color:#0A265C}',
     '@media(max-width:640px){.tsq-btn{bottom:88px;right:12px}.tsq-panel{right:12px;bottom:142px}}',
     '@media(max-width:760px){.tsq-btn.tsq-docked{bottom:calc(80px + env(safe-area-inset-bottom,0px));right:14px}.tsq-panel.tsq-docked{bottom:calc(140px + env(safe-area-inset-bottom,0px));right:12px}}',
   ].join('\n');
@@ -162,10 +173,12 @@
   var status = el('div', 'tsq-status');
   var answer = el('div', 'tsq-answer');
   var recs = el('div', 'tsq-recs');
+  var localBox = el('div');
   var results = el('div');
   body.appendChild(status);
   body.appendChild(answer);
   body.appendChild(recs);
+  body.appendChild(localBox);
   body.appendChild(results);
 
   panel.appendChild(head);
@@ -223,18 +236,99 @@
     }
     return attempt(1);
   }
-  function doSearch(q, keepAnswer) {
+  var myCoords = null;
+  var lastQuery = '';
+  // Near-me searches may use the visitor's shared location for real
+  // distances. It is only requested for near-me wording, the search runs
+  // either way after a short wait, and a denial simply falls back to the
+  // default service area (the results say which center was used).
+  function withCoords(q, cb) {
+    if (!/near me|nearby/i.test(q) || !navigator.geolocation) { cb(); return; }
+    if (myCoords) { cb(); return; }
+    var done = false;
+    var finish = function () { if (!done) { done = true; cb(); } };
+    try {
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        myCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+        finish();
+      }, finish, { timeout: 1500, maximumAge: 300000 });
+    } catch (e) { finish(); }
+    setTimeout(finish, 1700);
+  }
+  function listingMeta(r) {
+    var bits = [];
+    if (r.address) bits.push(r.address);
+    if (r.distanceMi != null) bits.push(r.distanceMi + ' mi away');
+    if (r.phone) bits.push(r.phone);
+    return bits.join(' · ');
+  }
+  function renderLocal(loc, q) {
+    localBox.textContent = '';
+    if (!loc || !loc.listings || !loc.listings.length) return;
+    localBox.appendChild(el('div', 'tsq-local-h', 'Nearby — ' + loc.centerLabel));
+    (loc.top || []).forEach(function (r, i) {
+      var card = el('div', 'tsq-top');
+      card.appendChild(el('span', 'tsq-num', 'Top ' + (i + 1) + ' recommendation'));
+      var title = el('span', 'tsq-title', r.name);
+      if (r.network) title.appendChild(el('span', 'tsq-badge', 'Top Speed Network'));
+      card.appendChild(title);
+      var meta = el('p', 'tsq-meta', listingMeta(r));
+      if (r.url) {
+        meta.appendChild(document.createTextNode(' '));
+        var a = el('a', null, (r.action || 'Open') + ' →');
+        a.href = r.url;
+        meta.appendChild(a);
+      }
+      card.appendChild(meta);
+      localBox.appendChild(card);
+    });
+    var skip = loc.page === 1 ? (loc.top || []).length : 0;
+    loc.listings.slice(skip).forEach(function (r) {
+      var card = el('div', 'tsq-card');
+      var tagRow = el('div');
+      tagRow.appendChild(el('span', 'tsq-tag', 'Listing'));
+      if (r.network) tagRow.appendChild(el('span', 'tsq-badge', 'Top Speed Network'));
+      card.appendChild(tagRow);
+      var a = el('a', 'tsq-title', r.name);
+      a.href = r.url;
+      card.appendChild(a);
+      card.appendChild(el('p', 'tsq-snip', listingMeta(r)));
+      localBox.appendChild(card);
+    });
+    if (loc.pages > 1) {
+      var pager = el('div', 'tsq-pager');
+      pager.appendChild(el('span', null, 'Page ' + loc.page + ' of ' + loc.pages));
+      for (var n = 1; n <= loc.pages; n++) {
+        (function (n) {
+          var b = el('button', 'tsq-pg' + (n === loc.page ? ' on' : ''), String(n));
+          b.type = 'button';
+          b.addEventListener('click', function () { doSearch(q, n, true); });
+          pager.appendChild(b);
+        })(n);
+      }
+      localBox.appendChild(pager);
+    }
+  }
+  function doSearch(q, page, keepAnswer) {
     if (!q) return;
+    if (typeof page === 'boolean') { keepAnswer = page; page = 1; }
+    page = page || 1;
     if (!keepAnswer) answer.style.display = 'none';
     status.textContent = 'Searching everything…';
-    fetchJson(API + '/turbo-search/search?sources=super&limit=6&q=' + encodeURIComponent(q), null, 20000)
-      .then(function (data) {
-        if (!data.ok) { status.textContent = 'Search hit a problem — please try again.'; return; }
-        status.textContent = data.count ? data.count + ' result' + (data.count === 1 ? '' : 's') : 'No matches — try different words, or call (844) 460-7038.';
-        renderRecs(data.recommendations);
-        renderResults(data.results);
-      })
-      .catch(function () { status.textContent = 'Search hit a problem — please try again.'; });
+    withCoords(q, function () {
+      var url = API + '/turbo-search/search?sources=super&limit=6&page=' + page + '&q=' + encodeURIComponent(q);
+      if (myCoords) url += '&lat=' + myCoords.lat + '&lng=' + myCoords.lng;
+      fetchJson(url, null, 25000)
+        .then(function (data) {
+          if (!data.ok) { status.textContent = 'Search hit a problem — please try again.'; return; }
+          lastQuery = q;
+          status.textContent = data.count ? data.count + ' result' + (data.count === 1 ? '' : 's') : 'No matches — try different words, or call (844) 460-7038.';
+          renderRecs(data.recommendations);
+          renderLocal(data.local, q);
+          renderResults(data.results);
+        })
+        .catch(function () { status.textContent = 'Search hit a problem — please try again.'; });
+    });
   }
   function doAsk(q) {
     if (!q) return;

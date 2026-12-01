@@ -20,6 +20,7 @@
  */
 import { turboSearch } from './turboSearch.js';
 import { providerStatus, webAnswer } from './turboSearchProviders.js';
+import { localListings, localIntent } from './localListings.js';
 import { salesProductsRepo } from '../db/salesOsRepo.js';
 import { PRODUCT_CATEGORIES, SALES_CATEGORY_INFO } from './salesOs.js';
 
@@ -158,10 +159,11 @@ export async function turboSuperSearch(query, opts = {}) {
     merged.splice(Math.min(2 + i * 2, merged.length), 0, r);
   });
 
-  // Anything/anywhere: when Top Speed's own sources come back thin,
-  // the open web fills the gap with real pages (citations from Turbo's
-  // web search), labeled as web results — never blended in silently.
-  if (merged.length < 5) {
+  // Anything/anywhere (Ramone directive 2026-12-01): Turbo Search covers
+  // ALL knowledge, not just the Top Speed corpus — the open web runs on
+  // every super search and its pages ride along labeled as web results,
+  // never blended in silently.
+  {
     try {
       const web = await webAnswer(query);
       if (web && web.citations.length) {
@@ -182,9 +184,22 @@ export async function turboSuperSearch(query, opts = {}) {
     } catch (err) {
       sources.push({ id: 'web', status: 'ERROR', returned: 0, error: 'web source unavailable for this query' });
     }
-  } else {
-    sources.push({ id: 'web', status: 'LIVE', returned: 0 });
   }
+  // Local listings (Ramone directive 2026-12-01): near-me asks also get
+  // Google-listing-style nearby businesses — Top Speed network pinned,
+  // top 3 as recommendations, the rest paginated. A local failure never
+  // breaks the search itself.
+  let local = null;
+  const hasCoords = Number.isFinite(parseFloat(opts.lat)) && Number.isFinite(parseFloat(opts.lng));
+  if (localIntent(query) || hasCoords) {
+    try {
+      local = await localListings(query, opts);
+      sources.push({ id: 'local', status: 'LIVE', returned: local ? local.total : 0 });
+    } catch (err) {
+      sources.push({ id: 'local', status: 'ERROR', returned: 0, error: 'local listings unavailable for this query' });
+    }
+  }
+
   return {
     query,
     mode: platform.mode,
@@ -193,5 +208,6 @@ export async function turboSuperSearch(query, opts = {}) {
     count: merged.length,
     results: merged.slice(0, limit + shopResults.length),
     recommendations: platform.recommendations || [],
+    local,
   };
 }

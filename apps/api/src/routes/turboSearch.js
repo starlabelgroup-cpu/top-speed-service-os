@@ -45,7 +45,7 @@ router.get('/turbo-search/search', async (req, res) => {
     .filter(Boolean);
   try {
     if (String(req.query.sources || '') === 'super') {
-      const out = await turboSuperSearch(q, { limit: req.query.limit });
+      const out = await turboSuperSearch(q, { limit: req.query.limit, lat: req.query.lat, lng: req.query.lng, page: req.query.page });
       return res.json({ ok: true, ...out });
     }
     const out = await turboSearch(q, { limit: req.query.limit, types: types.length ? types : undefined });
