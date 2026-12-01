@@ -250,7 +250,26 @@ export async function saveEstimateForJob(booking, input, ctx) {
     referenceCode: booking.referenceCode,
     details: { estimateId: estimate.id, version: estimate.version, totalCents: estimate.totalCents },
   });
-  return { ok: true, estimate };
+  // Ramone's rule (voice call 2026-12-01): the customer approval link
+  // goes out AUTOMATICALLY on every estimate save — SMS, email and
+  // in-app — replacing the manual-only Link Center send. The helper
+  // never throws; the save stands whatever the channels do, and the
+  // send is recorded on the job so the office can see it went.
+  // Dynamic import on purpose: estimateNotify's dependency chain
+  // (linkCenter, estimateApproval) already imports this module, so a
+  // static import would close a cycle — this keeps the boot graph
+  // exactly as it was and loads the sender lazily per save.
+  const { notifyEstimateApproval } = await import('./estimateNotify.js');
+  const approvalSend = await notifyEstimateApproval(booking, { actor: ctx.actor });
+  if (approvalSend.ok && approvalSend.sent.length) {
+    addBookingEvent(booking, 'ESTIMATE_APPROVAL_SENT', ctx.actor, {
+      ...(ctx.assignmentId ? { assignmentId: ctx.assignmentId } : {}),
+      estimateId: estimate.id,
+      channels: approvalSend.sent.map((s) => s.channel),
+    });
+    await persistBooking(booking);
+  }
+  return { ok: true, estimate, approvalSend: { sent: approvalSend.sent } };
 }
 
 export async function authorizeEstimateForJob(booking, input, ctx) {
