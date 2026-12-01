@@ -626,7 +626,7 @@ var PICKS = [
   { match: ['dryer'], videoTitle: 'GE Dryer \u2014 Duct Trap Felt Seal Replacement', reason: 'Your dryer pick \u2014 a step-by-step RepairClinic part replacement.' },
   { match: ['washer', 'washing machine'], videoTitle: 'GE Washer \u2014 Upper Ball Joint Replacement', reason: 'Your washer pick \u2014 a step-by-step RepairClinic part replacement.' },
   { match: ['fridge', 'refrigerator', 'not cooling', 'freezer', 'ice'], videoTitle: 'Overdrive \u2014 The Repair', reason: 'Watch a refrigerator fan-motor diagnosis and repair, found and fixed on camera.' },
-  { match: ['track', 'arrival', 'on the way', 'coming'], videoTitle: 'Overdrive \u2014 Guided Arrival', reason: 'See how live tracking and the guided arrival work on a real job.' },
+  { match: ['track', 'arrival', 'on the way', 'coming', 'tech', 'eta', 'where is my tech'], videoTitle: 'Overdrive \u2014 Guided Arrival', reason: 'See how live tracking and the guided arrival work on a real job.' },
   { match: ['live', 'question', 'talk'], videoTitle: 'Shop Talk Live', reason: 'The Media OS live show takes repair questions live.' },
   { match: ['repair', 'fix', 'diagnos', 'broken', 'help'], videoTitle: 'Appliance Repair Playlist', reason: 'The PartSelect repair playlist \u2014 diagnosis and repair walkthroughs.' }
 ];
@@ -668,7 +668,7 @@ fetch('https://top-speed-service-os.vercel.app/api/v1/media-os/video-catalog').t
   var d = j && j.data; if (!d || !d.categories) return;
   smartCats = {};
   (d.videos || []).forEach(function(v){ smartCats[v.title] = v.categories || []; });
-  if (Array.isArray(d.picks) && d.picks.length) PICKS = d.picks;
+  if (Array.isArray(d.picks) && d.picks.length) { var _have = {}; PICKS.forEach(function(x){ _have[x.videoTitle] = 1; }); d.picks.forEach(function(x){ if (!_have[x.videoTitle]) PICKS.push(x); }); PICKS = d.picks.concat(PICKS.filter(function(x){ return d.picks.indexOf(x) < 0; })); }
   buildSmartChips(d.categories);
   document.getElementById('odtv-brainnote').textContent = d.brain === 'openai' ? 'by Speedy AI · OpenAI' : 'organized from the library';
   applyFilter();
@@ -677,11 +677,31 @@ function speedyPick(){
   var q = (document.getElementById('odtv-ask').value || '').toLowerCase();
   var box = document.getElementById('odtv-pick');
   if (!q) { box.hidden = true; return; }
-  var found = null;
+  var STOPW = { the:1, and:1, for:1, not:1, with:1, from:1, how:1, can:1, you:1, your:1, its:1, has:1, have:1, does:1, was:1, are:1, get:1, got:1 };
+  var SYN = { fridge:'refrigerator', refrigerator:'fridge', freezer:'refrigerator', stove:'oven', range:'oven' };
+  function toks(str){
+    var out = {};
+    String(str).toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).forEach(function(w){
+      if (w.length < 3 || STOPW[w]) return;
+      out[w] = 1;
+      if (/ing$/.test(w) && w.length > 5) out[w.slice(0, -3)] = 1;
+      if (/s$/.test(w) && w.length > 4) out[w.slice(0, -1)] = 1;
+      if (SYN[w]) out[SYN[w]] = 1;
+    });
+    return out;
+  }
+  var qToks = toks(q);
+  var found = null, bestScore = 0;
   for (var k = 0; k < PICKS.length; k++) {
     var pk = PICKS[k];
-    if ((pk.match || []).some(function(m){ return q.indexOf(String(m).toLowerCase()) >= 0; })) { found = pk; break; }
+    var anchors = {};
+    (pk.match || []).forEach(function(m){ var t = toks(m); for (var w in t) anchors[w] = 1; });
+    var tt = toks(pk.videoTitle); for (var w2 in tt) anchors[w2] = 1;
+    var score = 0;
+    for (var qw in qToks) if (anchors[qw]) score++;
+    if (score > bestScore) { bestScore = score; found = pk; }
   }
+  if (!bestScore) found = null;
   box.innerHTML = '';
   var cap = document.createElement('span'); cap.className = 'cap'; cap.textContent = 'SPEEDY PICK';
   box.appendChild(cap);
