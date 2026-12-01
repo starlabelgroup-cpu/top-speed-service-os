@@ -2,6 +2,7 @@ import { store } from '../data/store.js';
 import { windowById } from './bookos.js';
 import { certificationFactor } from './academyCerts.js';
 import { distanceToJob } from './dispatchMap.js';
+import { eligibleDivisionsForSegment } from './fieldNumbers.js';
 
 /**
  * Service Setters operations layer (2026-11-17, Operations Blueprint
@@ -614,6 +615,31 @@ export function rankAssignmentCandidates(booking, { limit = 8 } = {}) {
         });
       }
 
+      // Pro Tech divisions (PT-259 slice 3): one weighed factor beside
+      // the others. A division that serves this booking's segment adds
+      // points and a pro reason; a different division is labeled for
+      // the setter with NO score change; an unregistered provider is
+      // simply unlabeled. Per Ramone's 2026-11-30 ruling the score
+      // only ever SORTS — nothing here removes a candidate or blocks
+      // an assignment.
+      const seg = segmentOf(booking);
+      let divisionMatch = null;
+      if (provider.division) {
+        divisionMatch = eligibleDivisionsForSegment(seg).includes(provider.division);
+        if (divisionMatch) {
+          score += 15;
+          reasons.push({
+            kind: 'pro',
+            label: `Division match — ${provider.division} serves ${seg === 'COMMERCIAL' ? 'commercial' : 'residential'} work`,
+          });
+        } else {
+          reasons.push({
+            kind: 'con',
+            label: `Different division — ${provider.division} (${seg === 'COMMERCIAL' ? 'residential' : 'commercial'} division)`,
+          });
+        }
+      }
+
       const baseScore =
         (specialty ? 60 : 0) + (servesArea ? 30 : 0) + (rating != null ? Math.round(rating * 2) : 0);
       // Distance ordering (2026-11-20, D7): straight-line miles from
@@ -635,6 +661,12 @@ export function rankAssignmentCandidates(booking, { limit = 8 } = {}) {
         // dispatch pipeline this target belongs to — setters see the
         // side on every assignment target.
         system: provider.companyCrew ? 'COMPANY' : 'NETWORK',
+        // Pro Tech registry (PT-259): the candidate's division + field
+        // number for the setter's view; divisionMatch is the weighed
+        // factor above (true/false), null when unregistered.
+        division: provider.division || null,
+        fieldNumber: provider.fieldNumber || null,
+        divisionMatch,
         type: provider.type,
         rating,
         specialties: provider.specialties || [],

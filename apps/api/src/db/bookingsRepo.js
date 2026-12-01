@@ -307,6 +307,13 @@ export async function hydrateStore() {
       // canonical Field Team id as the fallback so the classification
       // holds even before the migration's data fix lands.
       companyCrew: row.companyCrew === true || row.id === '30000000-0000-4000-8000-000000000003',
+      // Pro Tech registry (PT-259): division + field number ride the
+      // mirror so dispatch ranking and the consoles can show them.
+      division: row.division ?? null,
+      fieldNumber: row.fieldNumber ?? null,
+      territory: row.territory ?? null,
+      level: row.level ?? null,
+      endorsements: row.endorsements || [],
     });
   }
 
