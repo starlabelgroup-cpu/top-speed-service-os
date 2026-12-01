@@ -368,7 +368,7 @@ async function loadTechAccount(userId) {
   return null;
 }
 
-function techProfileView(req, provider, user) {
+function techProfileView(req, provider, user, regProvider) {
   const settings = (user?.techSettings && typeof user.techSettings === 'object' ? user.techSettings : null)
     || memoryTechSettings.get(req.user.id)
     || {};
@@ -391,6 +391,18 @@ function techProfileView(req, provider, user) {
           specialties: provider.specialties || [],
         }
       : null,
+    // Pro Tech registry (PT-259 slice 2): the Digital ID data — division,
+    // field number, level, endorsements. Nulls are honest: a number that
+    // has not been issued yet reads as pending, never invented.
+    registry: {
+      division: user?.division ?? regProvider?.division ?? null,
+      fieldNumber: user?.fieldNumber ?? null,
+      employeeNumber: user?.employeeNumber ?? null,
+      providerNumber: regProvider?.fieldNumber ?? null,
+      territory: regProvider?.territory ?? null,
+      level: regProvider?.level ?? null,
+      endorsements: regProvider?.endorsements ?? [],
+    },
     vehicle: settings.vehicle || null,
     // The tech's own view carries the photo itself (their settings
     // preview); every other surface reads only photo.set / the
@@ -433,7 +445,13 @@ router.get('/provider/profile', ...providerBoard, async (req, res) => {
   const provider = myProvider(req);
   if (!provider && !isOversightViewer(req)) return noProvider(res);
   const user = await loadTechAccount(req.user.id).catch(() => null);
-  return res.json({ data: techProfileView(req, provider, user) });
+  const regProvider = DATABASE_ENABLED && provider
+    ? await db().provider.findUnique({
+        where: { id: provider.id },
+        select: { division: true, fieldNumber: true, territory: true, level: true, endorsements: true },
+      }).catch(() => null)
+    : null;
+  return res.json({ data: techProfileView(req, provider, user, regProvider) });
 });
 
 router.patch('/provider/profile', ...providerOnly, async (req, res) => {
