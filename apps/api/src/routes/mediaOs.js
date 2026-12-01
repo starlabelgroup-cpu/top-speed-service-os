@@ -15,6 +15,7 @@ import {
 } from '../services/mediaFacebook.js';
 import { mediaFacebookRepo } from '../db/mediaFacebookRepo.js';
 import { getVideoCatalog } from '../services/videoCatalog.js';
+import { getChannels, getChannelLive, getChannelEpg } from '../services/channelGuide.js';
 import { getMuxStatus, listMuxAssets, createMuxUpload } from '../services/mux.js';
 
 /**
@@ -162,6 +163,26 @@ router.get('/media-os/video-catalog', async (req, res) => {
   } catch {
     return res.status(500).json({ error: 'Video catalog unavailable right now' });
   }
+});
+
+/** Engage Overdrive TV — catalog-driven channel guide (blueprint
+ *  fold-in, 2026-11-30): the channel lineup, what's live now on the
+ *  wall-clock rotation, and the EPG, all served from the Media OS
+ *  catalog side so every surface agrees. Public like the catalog. */
+router.get('/media-os/channels', (req, res) => {
+  return res.json({ data: getChannels() });
+});
+
+router.get('/media-os/channels/:id/live', (req, res) => {
+  const live = getChannelLive(req.params.id);
+  if (!live) return res.status(404).json({ error: 'Unknown channel' });
+  return res.json({ data: live });
+});
+
+router.get('/media-os/channels/:id/epg', (req, res) => {
+  const epg = getChannelEpg(req.params.id);
+  if (!epg) return res.status(404).json({ error: 'Unknown channel' });
+  return res.json({ data: epg });
 });
 
 router.get('/media-os/content/:slug', (req, res) => {
