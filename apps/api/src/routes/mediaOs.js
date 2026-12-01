@@ -14,6 +14,7 @@ import {
   MEDIA_FACEBOOK_PAGE,
 } from '../services/mediaFacebook.js';
 import { mediaFacebookRepo } from '../db/mediaFacebookRepo.js';
+import { getVideoCatalog } from '../services/videoCatalog.js';
 
 /**
  * Top Speed Media OS — Phase 1 API on the Service OS backend
@@ -149,6 +150,17 @@ router.get('/media-os/content', (req, res) => {
   if (division) items = items.filter((c) => c.division === division);
   items = [...items].sort((a, b) => String(b.publishedAt || b.updatedAt).localeCompare(String(a.publishedAt || a.updatedAt)));
   return res.json({ data: items.map(publicContent) });
+});
+
+/** Smart video catalog — categories + picks by the Speedy/OpenAI brain
+ *  (cached server-side; see services/videoCatalog.js for the honesty
+ *  rules). Public like /media-os/content. */
+router.get('/media-os/video-catalog', async (req, res) => {
+  try {
+    return res.json({ data: await getVideoCatalog() });
+  } catch {
+    return res.status(500).json({ error: 'Video catalog unavailable right now' });
+  }
 });
 
 router.get('/media-os/content/:slug', (req, res) => {
