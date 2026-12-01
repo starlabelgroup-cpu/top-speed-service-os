@@ -131,12 +131,118 @@ export function computeTracking(booking) {
     stageIndex,
     stageLabels: STAGE8_LABELS,
     stageLabel8: STAGE8_LABELS[stageIndex],
+    journey: journeyOf(booking),
     technician,
     etaMinutes,
     technicianLocation,
     appliance: booking.appliance,
     city: booking.city,
     preferredWindow: booking.preferredWindow ?? null,
+  };
+}
+
+/**
+ * Two-visit journey (Ramone's spec, 2026-12-01) — the customer-facing
+ * shape of a job: Visit 1 (booking day → en route → close by →
+ * arriving → diagnostics), then either an onsite-repair finish or the
+ * office parts flow (parts ordering → pickup/delivery → storage &
+ * distribution → office confirmation → scheduling → dispatch) into
+ * Visit 2 (15-minute call → en route → close by → arrival → repair
+ * underway → job done). Every step state derives from the same real
+ * booking history events and status the 8-stage engine above reads;
+ * nothing here is generated. Step states: 'done' | 'now' | 'todo' |
+ * 'skip' (a branch the job did not take).
+ */
+export function journeyOf(booking) {
+  const history = Array.isArray(booking?.history) ? booking.history : [];
+  const completed = booking?.status === 'COMPLETED';
+  const apptSet = booking?.appointment?.status === 'SET';
+  const confirmed =
+    booking?.status === 'CONFIRMED' || booking?.status === 'MATCH_PENDING_APPROVAL' || apptSet;
+  const idxOf = (type, from = 0) => history.findIndex((e, i) => i >= from && e.type === type);
+  const has = (type, from = 0) => idxOf(type, from) !== -1;
+
+  // The parts branch starts at the first awaiting-parts / PO event.
+  let partsIdx = history.findIndex(
+    (e) => e.type === 'JOB_AWAITING_PARTS' || e.type === 'PART_PURCHASE_ORDER_CREATED',
+  );
+  if (partsIdx === -1 && booking?.status === 'AWAITING_PARTS') partsIdx = Math.max(0, history.length - 1);
+  const needsParts = partsIdx !== -1;
+  const after = needsParts ? partsIdx + 1 : Number.POSITIVE_INFINITY;
+
+  const v1EnRoute = has('TECH_EN_ROUTE');
+  const v1Arrived = has('TECH_ARRIVED');
+  const v1Diag = has('DIAGNOSIS_STARTED');
+  const poCreated = has('PART_PURCHASE_ORDER_CREATED');
+  const poReceived = has('PART_PURCHASE_ORDER_RECEIVED');
+  const v2Appt =
+    needsParts &&
+    (has('APPOINTMENT_SET', after) || has('APPOINTMENT_RESCHEDULED', after) || has('APPOINTMENT_REMINDER', after));
+  const v2EnRoute = needsParts && has('TECH_EN_ROUTE', after);
+  const v2Arrived = needsParts && has('TECH_ARRIVED', after);
+  const v2Work = needsParts && has('TECH_WORK_STARTED', after);
+
+  // Sequential states: the first unfinished step of a live run reads
+  // 'now', finished steps 'done', the rest 'todo'.
+  const seq = (flags) => {
+    let nowUsed = false;
+    return flags.map((done) => {
+      if (done) return 'done';
+      if (!nowUsed) { nowUsed = true; return 'now'; }
+      return 'todo';
+    });
+  };
+  const zip = (labels, states) => labels.map((label, i) => ({ label, state: states[i] }));
+
+  const visit1 = zip(
+    ['Booking day', 'En route', 'Close by', 'Arriving', 'Diagnostics', 'Parts ordering or onsite repair'],
+    seq([confirmed, v1EnRoute, v1Arrived, v1Arrived, v1Diag, needsParts || completed]),
+  );
+  const officeLabels = [
+    'Parts ordering',
+    'Parts pickup or delivery',
+    'Parts storage & distribution',
+    'Office confirmation to customer',
+    'Scheduling',
+    'Technician dispatch',
+  ];
+  const office = needsParts
+    ? zip(officeLabels, seq([poCreated, poReceived, poReceived, v2Appt, v2Appt, v2EnRoute]))
+    : zip(officeLabels, officeLabels.map(() => (completed ? 'skip' : 'todo')));
+  const visit2Labels = ['15-minute call before', 'En route', 'Close by', 'Arrival', 'Repair underway', 'Job done'];
+  const visit2 = needsParts
+    ? zip(visit2Labels, seq([v2EnRoute, v2EnRoute, v2Arrived, v2Arrived, v2Work || completed, completed]))
+    : zip(visit2Labels, visit2Labels.map(() => (completed ? 'skip' : 'todo')));
+
+  // Visit 2 has no 'now' step until the office has scheduled it —
+  // the 15-minute call is only next once the return visit exists.
+  if (needsParts && !v2Appt && !v2EnRoute) {
+    for (const s of visit2) if (s.state === 'now') s.state = 'todo';
+  }
+
+  // A completed job finished its whole taken path — show it done.
+  if (completed) {
+    for (const s of visit1) s.state = 'done';
+    if (needsParts) {
+      for (const s of office) s.state = 'done';
+      for (const s of visit2) s.state = 'done';
+    }
+  }
+
+  const phase = completed
+    ? 'DONE'
+    : v2EnRoute || v2Arrived || v2Appt
+      ? 'VISIT_2'
+      : needsParts
+        ? 'OFFICE'
+        : 'VISIT_1';
+  return {
+    phase,
+    needsParts,
+    outcome: needsParts ? 'PARTS' : completed ? 'ONSITE_REPAIR' : null,
+    visit1,
+    office,
+    visit2,
   };
 }
 
