@@ -72,6 +72,18 @@ enum ProviderType {
   INTERNAL_TEAM
 }
 
+// Pro Tech workforce divisions (PT-259, 2026-12-01, from the Enterprise
+// Workforce Blueprint Ramone approved): TSF residential employees,
+// NP residential contractors, APF commercial employees, CNP commercial
+// contractors. Field numbers ride alongside the permanent UUID and the
+// existing employeeNumber — identity is never replaced.
+enum WorkforceDivision {
+  TSF
+  NP
+  APF
+  CNP
+}
+
 enum InvoiceStatus {
   DRAFT
   SENT
@@ -191,6 +203,11 @@ model User {
   // customer / business / PM / advertiser accounts, and null on the
   // Master account (COMPANY_OWNER displays "MASTER" instead).
   employeeNumber String? @unique
+  // Pro Tech registry (PT-259): the individual's division + field number
+  // (TSF-FL-BRO-000001; office tracks use SS/SD-style prefixes). Added
+  // alongside employeeNumber, which stays the permanent staff number.
+  division       WorkforceDivision?
+  fieldNumber    String?      @unique
   // Temporary passwords (2026-11-17): the office (Master, via Work Time
   // Account Access) can issue a TEMPORARY password for any account.
   // The holder signs in with it, passes the same gates as always
@@ -555,6 +572,13 @@ model Provider {
   // team — its accounts sign in at the Company Tech door; every other
   // provider belongs to the Service Network door.
   companyCrew   Boolean      @default(false)
+  // Pro Tech registry (PT-259): division + provider-company field number
+  // (NPP-FL-BRO-000001) + home territory + level (1-7) + endorsements.
+  division      WorkforceDivision?
+  fieldNumber   String?      @unique
+  territory     String?
+  level         Int?
+  endorsements  String[]     @default([])
   createdAt     DateTime     @default(now())
   updatedAt     DateTime     @updatedAt
 
@@ -4389,4 +4413,16 @@ model GuidedSession {
 
   @@index([status, expiresAt])
   @@index([staffId, createdAt])
+}
+
+// Transactional field-number sequences (PT-259): one row per
+// (prefix, territory); serials are issued inside a transaction so a
+// number is never duplicated or reused.
+model FieldNumberCounter {
+  id         String @id @default(uuid()) @db.Uuid
+  prefix     String
+  territory  String
+  lastSerial Int    @default(0)
+
+  @@unique([prefix, territory])
 }
