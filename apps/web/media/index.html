@@ -182,6 +182,9 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
     <button class="chip" data-div="SOCIAL" type="button">Social</button>
     <button class="chip" data-div="LIVE" type="button">Live</button>
   </div>
+  <div class="chips" id="smartChips" style="margin-top:8px"></div>
+  <div style="margin:10px 0 6px"><input type="search" id="pubQ" placeholder="Search published — title or topic" style="width:100%;max-width:430px;background:var(--panel);border:1px solid var(--line);border-radius:999px;color:var(--txt);padding:9px 14px;font-size:13.5px"></div>
+  <p class="small mut" id="smartNote" style="margin:0 0 6px"></p>
   <div id="pubGrid"><div class="empty"><span class="spin"></span> Loading published content…</div></div>
 
   <div id="staffDoor" style="margin-top:26px">
@@ -261,6 +264,14 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
       </form>
       <div class="msg" id="assetMsg"></div>
     </div>
+  <div class="console" id="muxCard">
+      <h3>Video infrastructure — Mux</h3>
+      <p class="small mut">Mux hosts and streams the channel's video — uploads, encoding, playback, thumbnails and transcripts. The connection state is probed live against Mux and reads CONNECTED only when Mux answers with the owner's API token.</p>
+      <div id="muxBody" style="margin-top:10px"><span class="mut small"><span class="spin"></span> Probing Mux…</span></div>
+      <div id="muxAssets" style="margin-top:8px"></div>
+      <div style="margin-top:10px"><button class="btn ghost sm" id="muxRefresh" type="button">Re-check connection</button></div>
+    </div>
+
   <div class="console" id="finCard">
     <h3>Finance snapshot — QuickBooks</h3>
     <p class="small mut">Media OS runs on the same Service OS as the books. This card shows the QuickBooks connection and, for staff, the latest synced figures — real data only, stamped with its sync time.</p>
@@ -780,6 +791,71 @@ if (tok()){
 
 <script>
 (function(){function chk(){var sz=document.getElementById('staffZone'),d=document.getElementById('staffDoor');if(!sz||!d)return;d.style.display=(sz.style.display!=='none')?'none':'';}chk();setTimeout(chk,1500);setTimeout(chk,4000);var sz=document.getElementById('staffZone');if(sz&&window.MutationObserver){new MutationObserver(chk).observe(sz,{attributes:true,attributeFilter:['style']});}})();
+</script>
+
+<script>
+(function(){
+  var APIB = (typeof API !== 'undefined' && API) ? API : 'https://top-speed-service-os.vercel.app/api/v1';
+  var catByTitle = {}; var curSmart = '';
+  function applyPub(){
+    var qEl = document.getElementById('pubQ'); var q = qEl ? (qEl.value || '').toLowerCase() : '';
+    Array.prototype.forEach.call(document.querySelectorAll('#pubGrid .card'), function(card){
+      var h = card.querySelector('h3'); var title = h ? h.textContent : '';
+      var text = card.textContent.toLowerCase();
+      var cats = catByTitle[title] || [];
+      var okC = !curSmart || cats.indexOf(curSmart) >= 0 || text.indexOf(curSmart.toLowerCase()) >= 0;
+      var okQ = !q || text.indexOf(q) >= 0;
+      card.style.display = (okC && okQ) ? '' : 'none';
+    });
+  }
+  fetch(APIB + '/media-os/video-catalog').then(function(r){ return r.json(); }).then(function(j){
+    var d = j && j.data; if (!d) return;
+    (d.videos || []).forEach(function(v){ catByTitle[v.title] = v.categories || []; });
+    var wrap = document.getElementById('smartChips'); if (!wrap) return;
+    var all = document.createElement('button'); all.className = 'chip on'; all.type = 'button'; all.textContent = 'All smart categories';
+    all.addEventListener('click', function(){ curSmart = ''; Array.prototype.forEach.call(wrap.children, function(x){ x.classList.toggle('on', x === all); }); applyPub(); });
+    wrap.appendChild(all);
+    (d.categories || []).forEach(function(c){
+      var b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.textContent = c.name + ' (' + c.count + ')';
+      b.addEventListener('click', function(){ curSmart = c.name; Array.prototype.forEach.call(wrap.children, function(x){ x.classList.toggle('on', x === b); }); applyPub(); });
+      wrap.appendChild(b);
+    });
+    var note = document.getElementById('smartNote');
+    if (note) note.textContent = d.brain === 'openai' ? 'Smart categories by Speedy AI (OpenAI), generated from the real published library.' : 'Smart categories organized from the real published library.';
+    applyPub();
+  }).catch(function(){});
+  var qEl = document.getElementById('pubQ'); if (qEl) qEl.addEventListener('input', applyPub);
+  var grid = document.getElementById('pubGrid');
+  if (grid && window.MutationObserver) new MutationObserver(function(){ applyPub(); }).observe(grid, { childList: true });
+})();
+</script>
+<script>
+(function(){
+  var loaded = false;
+  function esc2(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function renderMux(st){
+    var el = document.getElementById('muxBody'); if (!el) return;
+    if (st.state === 'CONNECTED') {
+      el.innerHTML = '<p class="small"><strong style="color:#35d99a">CONNECTED</strong> · ' + esc2(st.detail) + '</p>';
+      authFetch('/media-os/admin/mux/assets').then(function(r){ return r.json(); }).then(function(j){
+        var box = document.getElementById('muxAssets'); if (!box) return;
+        var a = (j && j.data) || [];
+        box.innerHTML = a.length ? '<p class="small mut">' + a.length + ' video asset(s) on Mux. Newest: ' + esc2(a[0].id) + ' · ' + esc2(a[0].status || '') + '</p>' : '<p class="small mut">No video assets on Mux yet — uploads land here once the studio starts sending video.</p>';
+      }).catch(function(){});
+    } else {
+      el.innerHTML = '<p class="small"><strong style="color:#ffb3b3">' + esc2(String(st.state).replace('_', ' ')) + '</strong> · ' + esc2(st.detail) + '</p>';
+    }
+  }
+  function loadMux(){
+    if (typeof authFetch !== 'function') return;
+    authFetch('/media-os/admin/mux/status').then(function(r){ return r.json(); }).then(function(j){ renderMux((j && j.data) || { state: 'UNREACHABLE', detail: 'No answer from the status probe.' }); }).catch(function(){ renderMux({ state: 'UNREACHABLE', detail: 'Status could not be loaded.' }); });
+  }
+  function maybe(){ var sz = document.getElementById('staffZone'); if (sz && sz.style.display !== 'none' && !loaded) { loaded = true; loadMux(); } }
+  maybe(); setTimeout(maybe, 1600); setTimeout(maybe, 4200);
+  var sz = document.getElementById('staffZone');
+  if (sz && window.MutationObserver) new MutationObserver(maybe).observe(sz, { attributes: true, attributeFilter: ['style'] });
+  document.addEventListener('click', function(ev){ if (ev.target && ev.target.id === 'muxRefresh') loadMux(); });
+})();
 </script>
 </body>
 </html>
