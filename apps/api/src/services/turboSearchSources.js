@@ -21,6 +21,7 @@
 import { turboSearch } from './turboSearch.js';
 import { providerStatus, webAnswer } from './turboSearchProviders.js';
 import { salesProductsRepo } from '../db/salesOsRepo.js';
+import { PRODUCT_CATEGORIES, SALES_CATEGORY_INFO } from './salesOs.js';
 
 const SHOP_BASE = 'https://topspeedappliances.com';
 
@@ -87,7 +88,7 @@ export async function shopSearch(query, limit = 5) {
     if (score > 0) scored.push({ product, score });
   }
   scored.sort((a, b) => b.score - a.score);
-  return scored.slice(0, limit).map(({ product }) => {
+  const productResults = scored.slice(0, limit).map(({ product }) => {
     const price = money(product.priceCents);
     const grade = product.conditionGrade || product.grade || 'inspected and tested';
     return {
@@ -100,6 +101,31 @@ export async function shopSearch(query, limit = 5) {
       score: 0,
     };
   });
+
+  // Sales categories (Ramone directive, 2026-12-01): the appliance sales
+  // categories themselves are searchable in Turbo Search, so a shopping
+  // query lands on the shop category page even between inventory arrivals.
+  const catResults = [];
+  for (const key of PRODUCT_CATEGORIES) {
+    if (key === 'OTHER') continue;
+    const info = SALES_CATEGORY_INFO[key];
+    if (!info) continue;
+    const hay = (info.label + ' ' + info.words.join(' ')).toLowerCase();
+    let score = 0;
+    for (const term of terms) if (hay.includes(term)) score += 1;
+    if (score > 0) catResults.push({ key, info, score });
+  }
+  catResults.sort((a, b) => b.score - a.score);
+  const categoryDocs = catResults.slice(0, 2).map(({ key, info }) => ({
+    id: `shop-category:${key}`,
+    type: 'category',
+    source: 'shop',
+    title: `Used ${info.label} for Sale — Top Speed Appliances`,
+    snippet: `Shop used ${info.label.toLowerCase()} at Top Speed Appliances — every unit inspected and tested by Top Speed technicians, with flat $35 nationwide shipping. Live inventory changes as units arrive — see what is on the floor today.`,
+    url: `${SHOP_BASE}/category.html?c=${key}`,
+    score: 0,
+  }));
+  return [...productResults, ...categoryDocs];
 }
 
 // ---- Super Search ---------------------------------------------------------------

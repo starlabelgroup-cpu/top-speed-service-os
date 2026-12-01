@@ -113,7 +113,7 @@
     { id:'marketplace-tv', name:'Appliance Marketplace TV', desc:'Buying, selling and valuing appliances.', live:false },
     { id:'pro-tv', name:'Appliance Pro TV', desc:'For commercial accounts and property teams.', live:false },
     { id:'ts360-tv', name:'Top Speed 360 TV', desc:'The whole network, behind the scenes.', live:false },
-    { id:'speed-local-tv', name:'Speed Local TV', desc:'Local pros and neighborhood know-how.', live:false }
+    { id:'speed-local-tv', name:'Speed Local Business TV', desc:'Local businesses on TV — every business category, with Turbo Search and Ask Speedy.', live:false }
   ];
   function esc(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function $(id){ return document.getElementById(id); }
@@ -179,6 +179,29 @@
       }).join('') || '<p class="sub">The commercial categories are warming up.</p>';
     }).catch(function(){
       $('proGrid').innerHTML = '<p class="sub">The commercial categories are warming up — check back in a moment.</p>';
+    });
+  }
+  if (ch.id === 'speed-local-tv') {
+    var bsec = document.createElement('section');
+    bsec.innerHTML = '<h2>Business categories</h2>' +
+      '<p class="sub">Speed Local Business TV carries local businesses by category — every category below is real in the library today, and fills as local business programs are produced. Search the whole network with Turbo Search (bottom right), or ask Speedy.</p>' +
+      '<div class="grid" id="bizGrid"></div>';
+    $('chMain').appendChild(bsec);
+    var tsScript = document.createElement('script');
+    tsScript.src = 'https://topspeedserviceos.com/turbo-search-embed.js';
+    tsScript.defer = true;
+    document.body.appendChild(tsScript);
+    fetch(API + '/media-os/video-catalog').then(function(r){ return r.json(); }).then(function(j){
+      var d = j && j.data;
+      var cats = (d && d.businessCategories) || [];
+      $('bizGrid').innerHTML = cats.map(function(x){
+        return '<div class="card"><div class="kind">Business category</div>' +
+          '<div class="t">' + esc(x.name) + '</div><div class="s">' + esc(x.blurb || '') + '</div>' +
+          '<div class="from">' + (x.count ? x.count + (x.count === 1 ? ' video' : ' videos') + ' in the library' : 'In the library — first videos in production') + '</div>' +
+          '<a href="/speedy-video?cat=' + encodeURIComponent(x.name) + '">Browse the category →</a></div>';
+      }).join('') || '<p class="sub">The business categories are warming up.</p>';
+    }).catch(function(){
+      $('bizGrid').innerHTML = '<p class="sub">The business categories are warming up — check back in a moment.</p>';
     });
   }
 })();

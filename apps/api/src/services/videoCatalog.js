@@ -123,6 +123,27 @@ function proTags(v) {
   return tags;
 }
 
+/* Speed Local Business TV categories (Ramone directive, 2026-12-01): the
+ * business categories for the Speed Local channel. They always exist in the
+ * catalog, and tagging is deterministic from the video's own title and sub,
+ * the same pattern as the appliance and Pro categories. */
+const BUSINESS_CATEGORIES = [
+  { name: 'Home Services', blurb: 'Plumbers, electricians, HVAC, appliance repair and more.', words: ['home services', 'plumbing', 'plumber', 'electrician', 'hvac', 'appliance repair', 'handyman', 'cleaning service', 'pest control', 'lawn care'] },
+  { name: 'Restaurants & Food', blurb: 'Restaurants, cafes, bakeries and food businesses.', words: ['restaurant', 'cafe', 'coffee shop', 'bakery', 'food truck', 'pizza', 'catering', 'diner'] },
+  { name: 'Auto Services', blurb: 'Auto repair, tires, oil and body shops.', words: ['auto repair', 'car repair', 'mechanic', 'tire shop', 'oil change', 'auto body', 'transmission'] },
+  { name: 'Beauty & Wellness', blurb: 'Salons, barbers, spas and wellness businesses.', words: ['salon', 'barber', 'spa', 'nail salon', 'massage', 'beauty'] },
+  { name: 'Health & Medical', blurb: 'Dentists, clinics, pharmacies and medical practices.', words: ['dentist', 'dental', 'doctor', 'clinic', 'pharmacy', 'chiropractor', 'medical', 'therapy'] },
+  { name: 'Shopping & Retail', blurb: 'Stores, boutiques and retail businesses.', words: ['retail', 'boutique', 'shopping', 'store', 'marketplace'] },
+  { name: 'Professional Services', blurb: 'Accountants, attorneys, real estate, insurance and consultants.', words: ['accountant', 'accounting', 'attorney', 'lawyer', 'real estate', 'insurance', 'consultant', 'marketing agency'] },
+  { name: 'Fitness & Recreation', blurb: 'Gyms, fitness studios and recreation businesses.', words: ['gym', 'fitness', 'yoga', 'personal training', 'sports'] },
+  { name: 'Events & Entertainment', blurb: 'Venues, entertainment and event businesses.', words: ['event venue', 'entertainment', 'live music', 'party rental', 'wedding venue'] },
+  { name: 'Pets & Veterinary', blurb: 'Pet care, grooming and veterinary businesses.', words: ['pet', 'veterinary', 'vet clinic', 'dog grooming'] },
+];
+
+function businessTags(v) {
+  return ruleTags(v, BUSINESS_CATEGORIES);
+}
+
 const SYMPTOM_RULES = [
   { match: ['dryer'], videoTitle: 'GE Dryer — Duct Trap Felt Seal Replacement', reason: 'Your dryer pick — a step-by-step RepairClinic part replacement.' },
   { match: ['washer', 'washing machine'], videoTitle: 'GE Washer — Upper Ball Joint Replacement', reason: 'Your washer pick — a step-by-step RepairClinic part replacement.' },
@@ -241,6 +262,7 @@ async function build() {
     const set = new Set(result.assignments.get(v.id) || []);
     for (const tag of applianceTags(v)) set.add(tag);
     for (const tag of proTags(v)) set.add(tag);
+    for (const tag of businessTags(v)) set.add(tag);
     mergedAssignments.set(v.id, [...set]);
   }
   const countOf = (name) => videos.filter((v) => mergedAssignments.get(v.id).includes(name)).length;
@@ -252,6 +274,7 @@ async function build() {
     if (n) mergedCategories.push({ name: c.name, blurb: c.blurb, count: n });
   }
   const mergedProCategories = PRO_CATEGORIES.map((c) => ({ name: c.name, blurb: c.blurb, count: countOf(c.name) }));
+  const mergedBusinessCategories = BUSINESS_CATEGORIES.map((c) => ({ name: c.name, blurb: c.blurb, count: countOf(c.name) }));
   const payload = {
     generatedAt: new Date().toISOString(),
     brain,
@@ -261,6 +284,7 @@ async function build() {
         : 'The AI brain did not answer, so this catalog was organized by the built-in rules from the real video library.',
     categories: mergedCategories,
     proCategories: mergedProCategories,
+    businessCategories: mergedBusinessCategories,
     videos: videos.map((v) => ({ ...v, categories: mergedAssignments.get(v.id) || [] })),
     picks: result.picks,
   };

@@ -169,7 +169,7 @@
     { id:'marketplace-tv', name:'Appliance Marketplace TV', desc:'Buying, selling and valuing appliances.', live:false },
     { id:'pro-tv', name:'Appliance Pro TV', desc:'For commercial accounts and property teams.', live:false },
     { id:'ts360-tv', name:'Top Speed 360 TV', desc:'The whole network, behind the scenes.', live:false },
-    { id:'speed-local-tv', name:'Speed Local TV', desc:'Local pros and neighborhood know-how.', live:false }
+    { id:'speed-local-tv', name:'Speed Local Business TV', desc:'Local businesses on TV — every business category, with Turbo Search and Ask Speedy.', live:false }
   ];
   // Partner-library play targets (the same verified videos the Overdrive
   // guide carries). Films resolve their file from the live EPG instead.
@@ -186,13 +186,6 @@
   try { saved = JSON.parse(localStorage.getItem('speedy_saved') || '[]'); } catch (e) { saved = []; }
   if (!Array.isArray(saved)) saved = [];
   function persistSaved(){ try { localStorage.setItem('speedy_saved', JSON.stringify(saved)); } catch (e) {} }
-  function catMatch(v, cat){
-    var toks = String(cat).split(',');
-    return (v.categories || []).some(function(c){
-      var cl = String(c).toLowerCase();
-      return toks.some(function(x){ x = x.trim().toLowerCase(); return !!x && (cl === x || cl.indexOf(x) >= 0); });
-    });
-  }
 
   function esc(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function $(id){ return document.getElementById(id); }
@@ -223,7 +216,7 @@
   function renderGrid(){
     var q = ($('libQ').value || '').toLowerCase().trim();
     var shown = videos.filter(function(v){
-      var catOk = activeCat === 'All' || (activeCat === 'Saved' ? saved.indexOf(v.id) >= 0 : catMatch(v, activeCat));
+      var catOk = activeCat === 'All' || (activeCat === 'Saved' ? saved.indexOf(v.id) >= 0 : (v.categories || []).indexOf(activeCat) >= 0);
       var qOk = !q || (v.title + ' ' + (v.sub || '')).toLowerCase().indexOf(q) >= 0;
       return catOk && qOk;
     });
@@ -262,14 +255,8 @@
       ? 'Categories and picks by Speedy AI (OpenAI), from the real library.'
       : 'Categories from the library index.';
     var cats = ['All', 'Saved'].concat((d.categories || []).map(function(c){ return c.name; }));
-    var wantCat = '';
-    try { wantCat = new URLSearchParams(window.location.search).get('cat') || ''; } catch (e) {}
-    var wantLabel = wantCat.split(',').map(function(s){ return s.trim(); }).filter(Boolean).join(' & ');
-    if (wantCat && cats.indexOf(wantCat) < 0) cats.splice(1, 0, wantCat);
     $('chipRow').innerHTML = cats.map(function(c){
-      var lbl = (wantCat && c === wantCat) ? wantLabel : c;
-      var on = wantCat ? (c === wantCat) : (c === 'All');
-      return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-cat="' + esc(c) + '">' + esc(lbl) + '</button>';
+      return '<button type="button" class="chip' + (c === 'All' ? ' on' : '') + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
     }).join('');
     Array.prototype.forEach.call(document.querySelectorAll('[data-cat]'), function(b){
       b.addEventListener('click', function(){
@@ -278,7 +265,6 @@
         renderGrid();
       });
     });
-    if (wantCat) activeCat = wantCat;
     renderGrid();
   }).catch(function(){
     $('brainNote').textContent = 'The library is warming up — the live channel above is playing now.';

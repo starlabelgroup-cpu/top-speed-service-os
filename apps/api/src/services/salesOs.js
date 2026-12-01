@@ -40,8 +40,25 @@ import { stripeApi, stripeConfigured } from './stripe.js';
 
 export const PRODUCT_CATEGORIES = [
   'REFRIGERATOR', 'WASHER', 'DRYER', 'OVEN_RANGE', 'DISHWASHER',
-  'FREEZER_ICE_MAKER', 'MICROWAVE', 'GARBAGE_DISPOSAL', 'OTHER',
+  'FREEZER_ICE_MAKER', 'MICROWAVE', 'GARBAGE_DISPOSAL', 'COMMERCIAL', 'OTHER',
 ];
+
+/* Appliance sales category info (Ramone directive, 2026-12-01): the label,
+ * blurb and search words for every sales category. Turbo AI Powered Search
+ * reads this table so the sales categories themselves are searchable and
+ * land on the shop category pages at topspeedappliances.com. */
+export const SALES_CATEGORY_INFO = {
+  REFRIGERATOR: { label: 'Refrigerators', blurb: 'Fridge & French-door models', words: ['refrigerator', 'fridge', 'french door', 'side-by-side'] },
+  WASHER: { label: 'Washers', blurb: 'Top-load & front-load', words: ['washer', 'washing machine', 'laundry'] },
+  DRYER: { label: 'Dryers', blurb: 'Electric & gas dryers', words: ['dryer', 'laundry'] },
+  OVEN_RANGE: { label: 'Ovens & Ranges', blurb: 'Ranges, ovens & cooktops', words: ['oven', 'range', 'stove', 'cooktop'] },
+  DISHWASHER: { label: 'Dishwashers', blurb: 'Built-in dishwashers', words: ['dishwasher'] },
+  FREEZER_ICE_MAKER: { label: 'Freezers & Ice Makers', blurb: 'Freezers & ice makers', words: ['freezer', 'ice maker', 'icemaker'] },
+  MICROWAVE: { label: 'Microwaves', blurb: 'Countertop & over-range', words: ['microwave'] },
+  GARBAGE_DISPOSAL: { label: 'Garbage Disposals', blurb: 'Disposals & more', words: ['garbage disposal', 'disposal'] },
+  COMMERCIAL: { label: 'Commercial Appliances', blurb: 'For restaurants, laundromats & facilities', words: ['commercial', 'restaurant', 'laundromat', 'walk-in', 'reach-in', 'business'] },
+  OTHER: { label: 'More Appliances', blurb: 'Other quality finds', words: ['second hand', 'second-hand'] },
+};
 
 /**
  * The condition scale (one scale, used everywhere): LIKE_NEW is a
