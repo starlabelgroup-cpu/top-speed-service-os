@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Watch — Speedy Video</title>
+<meta name="description" content="Watch on Speedy Video: Top Speed films and real repair know-how, organized and recommended by Speedy AI.">
+<meta name="theme-color" content="#060D1D">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#060D1D; --panel:#0C1729; --panel2:#101E36; --line:#1D2F4D;
+    --ink:#F5F7FB; --soft:#B9C9D8; --muted:#7E93AB;
+    --red:#E8322E; --orange:#FF7A18; --green:#1F9D66;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+  header.top{border-bottom:3px solid var(--red);background:#04070F}
+  .topbar{display:flex;align-items:center;gap:14px;padding:12px 0}
+  .topbar img.logo{height:40px;width:auto;display:block}
+  .topnav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .topnav a{text-decoration:none;font-weight:700;font-size:13.5px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+  .topnav a.cta{background:var(--red);border-color:var(--red);color:#fff}
+  .back{display:inline-block;margin:20px 0 12px;color:var(--soft);text-decoration:none;font-weight:700;font-size:14px}
+  .back:hover{color:var(--ink)}
+  .player{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#000}
+  .player iframe,.player video{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+  .slate{padding:44px 22px;text-align:center;background:var(--panel)}
+  .slate .big{font-family:Michroma,sans-serif;font-size:19px;line-height:1.35}
+  .slate p{color:var(--soft);font-size:14.5px;line-height:1.55;max-width:560px;margin:10px auto 16px}
+  .slate a{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:800;font-size:14.5px;padding:12px 20px;border-radius:999px}
+  h1{font-weight:800;font-size:clamp(22px,3.4vw,32px);line-height:1.2;margin:18px 0 6px}
+  .vsub{color:var(--soft);font-size:15.5px;line-height:1.55;margin:0;max-width:760px}
+  .meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 4px}
+  .meta .from{color:var(--muted);font-size:13px}
+  .cats{display:flex;gap:6px;flex-wrap:wrap}
+  .cats span{font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--soft)}
+  .savebtn{background:transparent;border:1px solid var(--line);color:var(--soft);border-radius:999px;font:inherit;font-weight:800;font-size:13.5px;padding:9px 18px;cursor:pointer}
+  .savebtn.on{border-color:var(--orange);color:var(--orange)}
+  section{padding:26px 0 4px}
+  h2{font-family:Michroma,sans-serif;font-weight:400;font-size:19px;letter-spacing:.04em;margin:0 0 6px}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:7px}
+  .card .kind{font-size:11px;font-weight:800;letter-spacing:.09em;color:var(--orange);text-transform:uppercase}
+  .card .t{font-weight:800;font-size:16px;line-height:1.3}
+  .card .s{color:var(--soft);font-size:13.5px;line-height:1.5;flex:1}
+  .card .from{color:var(--muted);font-size:12.5px}
+  .card a{align-self:flex-start;background:var(--red);color:#fff;border-radius:999px;font-weight:800;font-size:13.5px;padding:9px 18px;text-decoration:none}
+  .ask{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .askrow{display:flex;gap:10px;flex-wrap:wrap}
+  .askrow input{flex:1 1 260px;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;font-size:15px;padding:13px 14px}
+  .askrow button{background:var(--red);color:#fff;border:0;border-radius:12px;font:inherit;font-weight:800;padding:13px 20px;cursor:pointer}
+  .pick{margin-top:14px;border:1px solid var(--orange);border-radius:12px;padding:14px 16px;display:none}
+  .pick .t{font-weight:800;font-size:16px}
+  .pick .r{color:var(--soft);font-size:14px;margin-top:4px;line-height:1.5}
+  .pick button{margin-top:10px;background:var(--orange);color:#131313;border:0;border-radius:999px;font:inherit;font-weight:800;font-size:13.5px;padding:9px 16px;cursor:pointer}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:13.5px;line-height:1.6}
+  footer .cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  footer .cta-row a{text-decoration:none;font-weight:800;font-size:14.5px;padding:12px 20px;border-radius:999px}
+  footer .cta-row a.b{background:var(--red);color:#fff}
+  footer .cta-row a.c{border:1px solid var(--line);color:var(--ink)}
+  @media (max-width:640px){ .topbar img.logo{height:32px} .topnav a{padding:8px 11px;font-size:12.5px} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap topbar">
+    <a href="https://topspeedserviceos.com/" aria-label="Top Speed home"><img class="logo" src="/logo-header.jpg" alt="Top Speed"></a>
+    <nav class="topnav">
+      <a href="/speedy-video">Speedy Video</a>
+      <a href="https://topspeedserviceos.com/overdrive">Engage Overdrive TV</a>
+      <a href="https://topspeedserviceos.com/track">Track My Tech</a>
+      <a class="cta" href="https://topspeedserviceos.com/book">Book Service</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <a class="back" href="/speedy-video">← All videos</a>
+  <div class="player" id="player"><div class="slate"><div class="big">Loading the player…</div></div></div>
+  <h1 id="vTitle">Loading…</h1>
+  <p class="vsub" id="vSub"></p>
+  <div class="meta">
+    <button class="savebtn" id="saveBtn" type="button">☆ Save</button>
+    <span class="cats" id="vCats"></span>
+    <span class="from" id="vFrom"></span>
+  </div>
+
+  <section>
+    <h2>Up next</h2>
+    <p class="sub">More from the Speedy Video library.</p>
+    <div class="grid" id="upGrid"></div>
+  </section>
+
+  <section>
+    <h2>Ask Speedy</h2>
+    <p class="sub">Describe the problem in plain words and Speedy picks the video.</p>
+    <div class="ask">
+      <div class="askrow">
+        <input id="askQ" type="text" placeholder="What's wrong with your appliance?" autocomplete="off">
+        <button id="askBtn" type="button">Find my video</button>
+      </div>
+      <div class="pick" id="pickBox">
+        <div class="t" id="pickTitle"></div>
+        <div class="r" id="pickReason"></div>
+        <button id="pickPlay" type="button">Play it now</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cta-row">
+      <a class="b" href="https://topspeedserviceos.com/book">Book a repair</a>
+      <a class="c" href="tel:+18444607038">Call (844) 460-7038</a>
+    </div>
+    Speedy Video is part of the Top Speed network. Videos from partner libraries play on their own platforms and are credited on every card. Mon–Fri 8am–7pm · 90-day parts &amp; labor warranty on completed repairs.
+  </div>
+</footer>
+
+<script src="https://topspeedserviceos.com/speedy-widget.js" defer></script>
+<script>
+(function(){
+  var API = 'https://top-speed-service-os.vercel.app/api/v1';
+  var YT = {
+    'yt-dryer-felt': 'https://www.youtube.com/embed/_lXZJYwwO4s',
+    'yt-washer-joint': 'https://www.youtube.com/embed/inBSiqUItBk',
+    'yt-playlist': 'https://www.youtube.com/embed/videoseries?list=PLD984081941E1E8CD'
+  };
+  function esc(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function $(id){ return document.getElementById(id); }
+  var vid = new URLSearchParams(window.location.search).get('v') || '';
+  var videos = [], picks = [], filmUrl = {}, current = null;
+  var saved = [];
+  try { saved = JSON.parse(localStorage.getItem('speedy_saved') || '[]'); } catch (e) { saved = []; }
+  if (!Array.isArray(saved)) saved = [];
+
+  function slate(big, text, href, label){
+    $('player').innerHTML = '<div class="slate"><div class="big">' + esc(big) + '</div><p>' + esc(text) + '</p>' +
+      (href ? '<a href="' + esc(href) + '">' + esc(label) + '</a>' : '') + '</div>';
+  }
+  function paintSave(){
+    var on = current && saved.indexOf(current.id) >= 0;
+    $('saveBtn').textContent = on ? '★ Saved' : '☆ Save';
+    $('saveBtn').classList.toggle('on', !!on);
+  }
+  $('saveBtn').addEventListener('click', function(){
+    if (!current) return;
+    var ix = saved.indexOf(current.id);
+    if (ix >= 0) saved.splice(ix, 1); else saved.push(current.id);
+    try { localStorage.setItem('speedy_saved', JSON.stringify(saved)); } catch (e) {}
+    paintSave();
+  });
+
+  function renderPlayer(){
+    var v = current;
+    if (!v) {
+      document.title = 'Not in the library — Speedy Video';
+      $('vTitle').textContent = 'That video is not in the library';
+      $('vSub').textContent = 'It may have been moved. The full library is one tap away.';
+      slate('Not in the library', 'Browse the whole Speedy Video library instead.', '/speedy-video', 'Open the library');
+      $('saveBtn').style.display = 'none';
+      return;
+    }
+    document.title = v.title + ' — Speedy Video';
+    $('vTitle').textContent = v.title;
+    $('vSub').textContent = v.sub || '';
+    $('vFrom').textContent = v.from || '';
+    $('vCats').innerHTML = (v.categories || []).map(function(c){ return '<span>' + esc(c) + '</span>'; }).join('');
+    paintSave();
+    if (v.kind === 'film') {
+      var url = filmUrl[v.id];
+      if (url) $('player').innerHTML = '<video src="' + esc(url) + '" controls autoplay playsinline></video>';
+      else slate('This film plays on the live channel', 'The Overdrive films run in rotation on Overdrive Appliance TV.', '/speedy-video/channel?c=appliance-tv', 'Watch the live channel');
+      return;
+    }
+    if (YT[v.id]) {
+      $('player').innerHTML = '<iframe src="' + YT[v.id] + '" title="' + esc(v.title) + '" allowfullscreen allow="autoplay; encrypted-media"></iframe>';
+      return;
+    }
+    if (v.kind === 'live') {
+      slate('Premiere to be announced', v.title + ' is the Media OS live show — repair questions answered live. The premiere date will be announced here; meanwhile the live channel is on air now.', '/speedy-video/channel?c=appliance-tv', 'Watch the live channel');
+      return;
+    }
+    slate('Watch in the Media OS library', 'This video is published in the Media OS library.', 'https://topspeedserviceos.com/media', 'Open Media OS');
+  }
+
+  function renderUpNext(){
+    var rest = videos.filter(function(x){ return !current || x.id !== current.id; });
+    $('upGrid').innerHTML = rest.map(function(v){
+      return '<div class="card"><div class="kind">' + esc(v.kind === 'yt' || v.kind === 'ytlist' ? 'Partner library' : v.kind === 'live' ? 'Live show' : 'Top Speed film') + '</div>' +
+        '<div class="t">' + esc(v.title) + '</div><div class="s">' + esc(v.sub || '') + '</div>' +
+        '<div class="from">' + esc(v.from || '') + '</div>' +
+        '<a href="/speedy-video/watch?v=' + encodeURIComponent(v.id) + '">▶ Watch</a></div>';
+    }).join('');
+  }
+
+  var catP = fetch(API + '/media-os/video-catalog').then(function(r){ return r.json(); });
+  var epgP = fetch(API + '/media-os/channels/appliance-tv/epg').then(function(r){ return r.json(); }).catch(function(){ return null; });
+  Promise.all([catP, epgP]).then(function(res){
+    var d = res[0] && res[0].data;
+    videos = (d && d.videos) || [];
+    picks = (d && d.picks) || [];
+    var ed = res[1] && res[1].data;
+    var list = (ed && (ed.programs || ed.rotation || ed.epg)) || [];
+    list.forEach(function(p){ if (p && p.id && p.url) filmUrl[p.id] = p.url; });
+    current = videos.filter(function(x){ return x.id === vid; })[0] || null;
+    renderPlayer();
+    renderUpNext();
+  }).catch(function(){
+    $('vTitle').textContent = 'The library is warming up';
+    $('vSub').textContent = 'Give it a moment and reload — or watch the live channel.';
+    slate('The live channel is on air', 'Overdrive Appliance TV broadcasts around the clock.', '/speedy-video/channel?c=appliance-tv', 'Watch the live channel');
+  });
+
+  /* ---------- ask speedy (same matcher as the library page) ---------- */
+  var STOP = { the:1, a:1, an:1, is:1, it:1, my:1, our:1, your:1, not:1, no:1, wont:1, won:1, doesnt:1, does:1, do:1, and:1, or:1, of:1, to:1, in:1, on:1, with:1, for:1, i:1, we:1, me:1 };
+  var SYN = { fridge:'refrigerator', freezer:'refrigerator', stove:'oven', range:'oven' };
+  function tokens(s){
+    return String(s || '').toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(function(w){
+      return w.length >= 3 && !STOP[w];
+    }).map(function(w){
+      var t = w.replace(/ing$/,'').replace(/s$/,'');
+      return SYN[t] || SYN[w] || t;
+    });
+  }
+  function findPick(q){
+    var qt = tokens(q);
+    if (!qt.length) return null;
+    var best = null, bestScore = 0;
+    picks.forEach(function(p){
+      var mt = tokens((p.match || []).join(' '));
+      var score = 0;
+      qt.forEach(function(t){ if (mt.indexOf(t) >= 0) score += 2; });
+      (p.match || []).forEach(function(m){ if (String(q).toLowerCase().indexOf(String(m).toLowerCase()) >= 0) score += 3; });
+      if (score > bestScore) { bestScore = score; best = p; }
+    });
+    return bestScore > 0 ? best : null;
+  }
+  function ask(){
+    var p = findPick($('askQ').value || '');
+    var box = $('pickBox');
+    if (!p) {
+      $('pickTitle').textContent = 'No exact video match yet';
+      $('pickReason').textContent = 'Try the appliance and the problem — “washer leaking”, “fridge not cooling”. Or book a tech and we will handle it in person.';
+      $('pickPlay').style.display = 'none';
+      box.style.display = 'block';
+      return;
+    }
+    $('pickTitle').textContent = 'Speedy pick: ' + p.videoTitle;
+    $('pickReason').textContent = p.reason || '';
+    var btn = $('pickPlay');
+    btn.style.display = '';
+    btn.onclick = function(){
+      var v = videos.filter(function(x){ return x.title === p.videoTitle; })[0];
+      if (v) window.location.href = '/speedy-video/watch?v=' + encodeURIComponent(v.id);
+    };
+    box.style.display = 'block';
+  }
+  $('askBtn').addEventListener('click', ask);
+  $('askQ').addEventListener('keydown', function(ev){ if (ev.key === 'Enter') ask(); });
+})();
+</script>
+</body>
+</html>

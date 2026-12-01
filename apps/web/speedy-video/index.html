@@ -158,13 +158,6 @@
   </div>
 </footer>
 
-<div class="modal" id="watchModal" role="dialog" aria-modal="true">
-  <div class="mbox">
-    <div class="mhead"><div class="t" id="watchTitle"></div><button id="watchClose" type="button">Close</button></div>
-    <div class="mframe" id="watchFrame"></div>
-  </div>
-</div>
-
 <script src="https://topspeedserviceos.com/speedy-widget.js" defer></script>
 <script>
 (function(){
@@ -189,24 +182,21 @@
   var videos = [];     // catalog videos
   var picks = [];      // brain picks
   var activeCat = 'All';
+  var saved = [];
+  try { saved = JSON.parse(localStorage.getItem('speedy_saved') || '[]'); } catch (e) { saved = []; }
+  if (!Array.isArray(saved)) saved = [];
+  function persistSaved(){ try { localStorage.setItem('speedy_saved', JSON.stringify(saved)); } catch (e) {} }
 
   function esc(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function $(id){ return document.getElementById(id); }
 
   /* ---------- channels row ---------- */
   $('chRow').innerHTML = CHANNELS.map(function(c){
-    return '<a class="chcard" href="#live" data-ch="' + c.id + '">' +
+    return '<a class="chcard" href="/speedy-video/channel?c=' + c.id + '">' +
       '<span class="badge ' + (c.live ? 'live' : 'soon') + '">' + (c.live ? '● LIVE NOW' : 'IN PRODUCTION') + '</span>' +
       '<div class="nm">' + esc(c.name) + '</div><div class="ds">' + esc(c.desc) + '</div></a>';
   }).join('');
   $('liveFrame').src = '/overdrive/embed?channel=appliance-tv';
-  Array.prototype.forEach.call(document.querySelectorAll('[data-ch]'), function(el){
-    el.addEventListener('click', function(ev){
-      ev.preventDefault();
-      $('liveFrame').src = '/overdrive/embed?channel=' + el.getAttribute('data-ch');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  });
 
   /* ---------- live state ---------- */
   fetch(API + '/media-os/channels/appliance-tv/live').then(function(r){ return r.json(); }).then(function(j){
@@ -215,48 +205,24 @@
     else $('onAir').textContent = 'Overdrive Appliance TV';
   }).catch(function(){ $('onAir').textContent = 'Overdrive Appliance TV'; });
 
-  fetch(API + '/media-os/channels/appliance-tv/epg').then(function(r){ return r.json(); }).then(function(j){
-    var d = j && j.data;
-    var list = (d && (d.programs || d.rotation || d.epg)) || [];
-    list.forEach(function(p){ if (p && p.id && p.url) filmUrl[p.id] = p.url; });
-  }).catch(function(){});
 
-  /* ---------- watch modal ---------- */
-  var modal = $('watchModal'), frame = $('watchFrame');
-  function openWatch(title, html){
-    $('watchTitle').textContent = title;
-    frame.innerHTML = html;
-    modal.classList.add('open');
-  }
-  function closeWatch(){ modal.classList.remove('open'); frame.innerHTML = ''; }
-  $('watchClose').addEventListener('click', closeWatch);
-  modal.addEventListener('click', function(ev){ if (ev.target === modal) closeWatch(); });
-
+  /* ---------- watch page ---------- */
   function playVideo(v){
     if (!v) return;
-    if (v.kind === 'film') {
-      var url = filmUrl[v.id];
-      if (url) { openWatch(v.title, '<video src="' + esc(url) + '" controls autoplay playsinline></video>'); }
-      else { window.location.href = 'https://topspeedserviceos.com/overdrive'; }
-      return;
-    }
-    if (YT[v.id]) { openWatch(v.title, '<iframe src="' + YT[v.id] + '" title="' + esc(v.title) + '" allowfullscreen allow="autoplay; encrypted-media"></iframe>'); return; }
-    if (v.kind === 'live') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
-    window.location.href = 'https://topspeedserviceos.com/overdrive';
+    window.location.href = '/speedy-video/watch?v=' + encodeURIComponent(v.id);
   }
 
   /* ---------- library ---------- */
   function renderGrid(){
     var q = ($('libQ').value || '').toLowerCase().trim();
     var shown = videos.filter(function(v){
-      var catOk = activeCat === 'All' || (v.categories || []).indexOf(activeCat) >= 0;
+      var catOk = activeCat === 'All' || (activeCat === 'Saved' ? saved.indexOf(v.id) >= 0 : (v.categories || []).indexOf(activeCat) >= 0);
       var qOk = !q || (v.title + ' ' + (v.sub || '')).toLowerCase().indexOf(q) >= 0;
       return catOk && qOk;
     });
     $('libGrid').innerHTML = shown.map(function(v){
-      var btn = v.kind === 'live'
-        ? '<button type="button" class="ghost" data-live="1">Premiere to be announced</button>'
-        : '<button type="button" data-play="' + esc(v.id) + '">▶ Watch</button>';
+      var btn = '<button type="button" data-play="' + esc(v.id) + '">▶ Watch</button>' +
+        '<button type="button" class="ghost" data-save="' + esc(v.id) + '">' + (saved.indexOf(v.id) >= 0 ? '★ Saved' : '☆ Save') + '</button>';
       return '<div class="card"><div class="kind">' + esc(v.kind === 'yt' || v.kind === 'ytlist' ? 'Partner library' : v.kind === 'live' ? 'Live show' : 'Top Speed film') + '</div>' +
         '<div class="t">' + esc(v.title) + '</div><div class="s">' + esc(v.sub || '') + '</div>' +
         ((v.categories && v.categories.length) ? '<div class="cats">' + v.categories.map(function(c){ return '<span>' + esc(c) + '</span>'; }).join('') + '</div>' : '') +
@@ -269,8 +235,14 @@
         playVideo(v);
       });
     });
-    Array.prototype.forEach.call(document.querySelectorAll('[data-live]'), function(b){
-      b.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-save]'), function(b){
+      b.addEventListener('click', function(){
+        var id = b.getAttribute('data-save');
+        var ix = saved.indexOf(id);
+        if (ix >= 0) saved.splice(ix, 1); else saved.push(id);
+        persistSaved();
+        renderGrid();
+      });
     });
   }
 
@@ -282,7 +254,7 @@
     $('brainNote').textContent = d.brain === 'openai'
       ? 'Categories and picks by Speedy AI (OpenAI), from the real library.'
       : 'Categories from the library index.';
-    var cats = ['All'].concat((d.categories || []).map(function(c){ return c.name; }));
+    var cats = ['All', 'Saved'].concat((d.categories || []).map(function(c){ return c.name; }));
     $('chipRow').innerHTML = cats.map(function(c){
       return '<button type="button" class="chip' + (c === 'All' ? ' on' : '') + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
     }).join('');

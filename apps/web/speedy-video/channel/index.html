@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Channel — Speedy Video</title>
+<meta name="description" content="Speedy Video channels: Overdrive Appliance TV live now, with six more channels in production — honestly labeled.">
+<meta name="theme-color" content="#060D1D">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#060D1D; --panel:#0C1729; --panel2:#101E36; --line:#1D2F4D;
+    --ink:#F5F7FB; --soft:#B9C9D8; --muted:#7E93AB;
+    --red:#E8322E; --orange:#FF7A18; --green:#1F9D66;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+  header.top{border-bottom:3px solid var(--red);background:#04070F}
+  .topbar{display:flex;align-items:center;gap:14px;padding:12px 0}
+  .topbar img.logo{height:40px;width:auto;display:block}
+  .topnav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .topnav a{text-decoration:none;font-weight:700;font-size:13.5px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+  .topnav a.cta{background:var(--red);border-color:var(--red);color:#fff}
+  .back{display:inline-block;margin:20px 0 12px;color:var(--soft);text-decoration:none;font-weight:700;font-size:14px}
+  .back:hover{color:var(--ink)}
+  .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;padding:4px 9px;border-radius:999px;margin-bottom:9px}
+  .badge.live{background:var(--red);color:#fff}
+  .badge.soon{background:var(--panel2);color:var(--soft);border:1px solid var(--line)}
+  h1{font-family:Michroma,sans-serif;font-weight:400;font-size:clamp(26px,4vw,40px);line-height:1.15;margin:4px 0 8px}
+  .lede{color:var(--soft);font-size:16px;line-height:1.55;max-width:720px;margin:0}
+  .livenow{display:flex;align-items:center;gap:10px;margin:18px 0 12px;font-weight:700;font-size:14.5px}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(232,50,46,.22)}
+  .livenow .onair{color:var(--soft);font-weight:600}
+  .player{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#000}
+  .player iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+  .slate{border:1px solid var(--line);border-radius:18px;padding:40px 22px;text-align:center;background:var(--panel)}
+  .slate .big{font-family:Michroma,sans-serif;font-size:19px;line-height:1.35}
+  .slate p{color:var(--soft);font-size:14.5px;line-height:1.55;max-width:560px;margin:10px auto 16px}
+  .slate a{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:800;font-size:14.5px;padding:12px 20px;border-radius:999px}
+  section{padding:26px 0 4px}
+  h2{font-family:Michroma,sans-serif;font-weight:400;font-size:19px;letter-spacing:.04em;margin:0 0 6px}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:7px}
+  .card .kind{font-size:11px;font-weight:800;letter-spacing:.09em;color:var(--orange);text-transform:uppercase}
+  .card .t{font-weight:800;font-size:16px;line-height:1.3}
+  .card .s{color:var(--soft);font-size:13.5px;line-height:1.5;flex:1}
+  .card .from{color:var(--muted);font-size:12.5px}
+  .card a{align-self:flex-start;background:var(--red);color:#fff;border-radius:999px;font-weight:800;font-size:13.5px;padding:9px 18px;text-decoration:none}
+  .chrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+  .chcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;display:block}
+  .chcard:hover{border-color:var(--orange)}
+  .chcard.here{border-color:var(--orange)}
+  .chcard .nm{font-weight:800;font-size:15.5px;line-height:1.3}
+  .chcard .ds{color:var(--soft);font-size:13px;line-height:1.45;margin-top:5px}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:13.5px;line-height:1.6}
+  footer .cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  footer .cta-row a{text-decoration:none;font-weight:800;font-size:14.5px;padding:12px 20px;border-radius:999px}
+  footer .cta-row a.b{background:var(--red);color:#fff}
+  footer .cta-row a.c{border:1px solid var(--line);color:var(--ink)}
+  @media (max-width:640px){ .topbar img.logo{height:32px} .topnav a{padding:8px 11px;font-size:12.5px} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap topbar">
+    <a href="https://topspeedserviceos.com/" aria-label="Top Speed home"><img class="logo" src="/logo-header.jpg" alt="Top Speed"></a>
+    <nav class="topnav">
+      <a href="/speedy-video">Speedy Video</a>
+      <a href="https://topspeedserviceos.com/overdrive">Engage Overdrive TV</a>
+      <a href="https://topspeedserviceos.com/track">Track My Tech</a>
+      <a class="cta" href="https://topspeedserviceos.com/book">Book Service</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <a class="back" href="/speedy-video">← Speedy Video home</a>
+  <div id="chHead"></div>
+  <div id="chMain"></div>
+
+  <section>
+    <h2>All channels</h2>
+    <p class="sub">Seven channels on the network. One is broadcasting live today; the rest are in production and say so honestly.</p>
+    <div class="chrow" id="chRow"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cta-row">
+      <a class="b" href="https://topspeedserviceos.com/book">Book a repair</a>
+      <a class="c" href="tel:+18444607038">Call (844) 460-7038</a>
+    </div>
+    Speedy Video is part of the Top Speed network. Videos from partner libraries play on their own platforms and are credited on every card. Mon–Fri 8am–7pm · 90-day parts &amp; labor warranty on completed repairs.
+  </div>
+</footer>
+
+<script src="https://topspeedserviceos.com/speedy-widget.js" defer></script>
+<script>
+(function(){
+  var API = 'https://top-speed-service-os.vercel.app/api/v1';
+  var CHANNELS = [
+    { id:'appliance-tv', name:'Overdrive Appliance TV', desc:'The flagship channel — Top Speed films, live in rotation.', live:true },
+    { id:'master-tv', name:'Appliance Master TV', desc:'Deep-dive masterclasses from senior techs.', live:false },
+    { id:'smart-home-tv', name:'Smart Home TV', desc:'Connected appliances and the smart home.', live:false },
+    { id:'marketplace-tv', name:'Appliance Marketplace TV', desc:'Buying, selling and valuing appliances.', live:false },
+    { id:'pro-tv', name:'Appliance Pro TV', desc:'For commercial accounts and property teams.', live:false },
+    { id:'ts360-tv', name:'Top Speed 360 TV', desc:'The whole network, behind the scenes.', live:false },
+    { id:'speed-local-tv', name:'Speed Local TV', desc:'Local pros and neighborhood know-how.', live:false }
+  ];
+  function esc(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function $(id){ return document.getElementById(id); }
+  var cid = new URLSearchParams(window.location.search).get('c') || 'appliance-tv';
+  var ch = CHANNELS.filter(function(c){ return c.id === cid; })[0] || CHANNELS[0];
+
+  document.title = ch.name + ' — Speedy Video';
+  $('chHead').innerHTML =
+    '<span class="badge ' + (ch.live ? 'live' : 'soon') + '">' + (ch.live ? '● LIVE NOW' : 'IN PRODUCTION') + '</span>' +
+    '<h1>' + esc(ch.name) + '</h1><p class="lede">' + esc(ch.desc) + '</p>';
+
+  $('chRow').innerHTML = CHANNELS.map(function(c){
+    return '<a class="chcard' + (c.id === ch.id ? ' here' : '') + '" href="/speedy-video/channel?c=' + c.id + '">' +
+      '<span class="badge ' + (c.live ? 'live' : 'soon') + '">' + (c.live ? '● LIVE NOW' : 'IN PRODUCTION') + '</span>' +
+      '<div class="nm">' + esc(c.name) + '</div><div class="ds">' + esc(c.desc) + '</div></a>';
+  }).join('');
+
+  if (ch.live) {
+    $('chMain').innerHTML =
+      '<div class="livenow"><span class="dot"></span><span>ON AIR NOW</span><span class="onair" id="onAir">Tuning the channel…</span></div>' +
+      '<div class="player"><iframe id="liveFrame" title="Overdrive Appliance TV — live channel" allowfullscreen></iframe></div>' +
+      '<section><h2>On this channel</h2><p class="sub">Every program on Overdrive Appliance TV — watch any of them on demand.</p><div class="grid" id="progGrid"></div></section>';
+    $('liveFrame').src = '/overdrive/embed?channel=appliance-tv';
+    fetch(API + '/media-os/channels/appliance-tv/live').then(function(r){ return r.json(); }).then(function(j){
+      var d = j && j.data;
+      if (d && d.live && d.live.program) $('onAir').textContent = d.live.program.title + (d.live.program.sub ? ' — ' + d.live.program.sub : '');
+      else $('onAir').textContent = 'Overdrive Appliance TV';
+    }).catch(function(){ $('onAir').textContent = 'Overdrive Appliance TV'; });
+    fetch(API + '/media-os/video-catalog').then(function(r){ return r.json(); }).then(function(j){
+      var d = j && j.data;
+      var videos = (d && d.videos) || [];
+      $('progGrid').innerHTML = videos.map(function(v){
+        return '<div class="card"><div class="kind">' + esc(v.kind === 'yt' || v.kind === 'ytlist' ? 'Partner library' : v.kind === 'live' ? 'Live show' : 'Top Speed film') + '</div>' +
+          '<div class="t">' + esc(v.title) + '</div><div class="s">' + esc(v.sub || '') + '</div>' +
+          '<div class="from">' + esc(v.from || '') + '</div>' +
+          '<a href="/speedy-video/watch?v=' + encodeURIComponent(v.id) + '">▶ Watch</a></div>';
+      }).join('');
+    }).catch(function(){
+      $('progGrid').innerHTML = '<p class="sub">The program list is warming up — the live channel above is playing now.</p>';
+    });
+  } else {
+    $('chMain').innerHTML =
+      '<div class="slate" style="margin-top:18px"><div class="big">In production</div>' +
+      '<p>' + esc(ch.name) + ' is being built — ' + esc(ch.desc.charAt(0).toLowerCase() + ch.desc.slice(1)) + ' No broadcast yet, and nothing here is dressed up as live. When the first programs are real, they will appear on this page.</p>' +
+      '<a href="/speedy-video/channel?c=appliance-tv">Watch what\'s live now — Overdrive Appliance TV</a></div>';
+  }
+})();
+</script>
+</body>
+</html>
