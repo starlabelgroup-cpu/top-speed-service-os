@@ -9,6 +9,7 @@ import { SERVICE_HERO_WEBP, SERVICE_COMMERCIAL_WEBP, SERVICE_VAN_WEBP, PM_VISIT_
 import { PL_SELL_WEBP, PL_BOOK_WEBP } from '../assets/pepperListsImages.js';
 import { MASCOT_HERO_WEBP, MASCOT_HERO_LIGHT_WEBP, MASCOT_HEAD_WEBP } from '../assets/mascotImages.js';
 import { LOGO_LOCKUP_A_WEBP, LOGO_LOCKUP_B_WEBP, LOGO_HORSE_HEAD_WEBP } from '../assets/logoImages.js';
+import { SK_BADGE_WEBP, SK_MASCOT_WEBP, SK_WORDMARK_WEBP, SK_SHIRT_FRONT_WEBP, SK_SHIRT_BACK_WEBP, SK_POLO_FRONT_WEBP, SK_CAP_WEBP, SK_JACKET_BACK_WEBP } from '../assets/brandImages.js';
 import { MASTERPIECE_ROCKET_REPAIR_WEBP } from '../assets/masterpieceImages.js';
 import { POSTER_FRIDGE_NOT_COOLING_WEBP, POSTER_SAME_DAY_WEBP, POSTER_WASHER_DRYER_WEBP, POSTER_ASK_SPEEDY_WEBP, POSTER_CITIES_WEBP, POSTER_DIAGNOSTIC_WEBP } from '../assets/posterImages.js';
 import { SCENE_NEED_WARM_FRIDGE, SCENE_NEED_WASHER_LEAK, SCENE_REPAIR_FRIDGE_DIAGNOSIS, SCENE_INSTALL_DELIVERY_ARRIVAL, SCENE_BOOK_CALENDAR_PICK, SCENE_SPEEDY_SYMPTOM_GUIDE, SCENE_SPEEDY_PHOTO_FRIDGE, SCENE_TRACK_MAP_PHONE, SCENE_TRACK_DOORBELL, SCENE_REVIEW_STARS_PHONE, SCENE_DISPATCH_MORNING_BOARD, SCENE_PAY_QUOTE_TABLET, SCENE_BOOK_FORM_PHONE, SCENE_NEED_DRYER_NO_HEAT, SCENE_CARE_PLAN_CALENDAR, SCENE_PAY_RECEIPT_PHONE, SCENE_SPEEDY_CHAT_COUCH, SCENE_NEED_RESTAURANT_COOLER_DOWN, SCENE_NEED_LAUNDROMAT_STOPPED, SCENE_COMMERCIAL_RESTAURANT_RANGE, SCENE_COMMERCIAL_LAUNDROMAT_ROWS, SCENE_PAY_COMMERCIAL_PORTAL, SCENE_BOOK_PM_BATCH, SCENE_NEED_NEIGHBOR_DRYER_DIED, SCENE_REVIEW_NEIGHBOR_CHAT, SCENE_REVIEW_REFER_FRIEND, SCENE_NEED_TENANT_DISCOVERY, SCENE_REVIEW_REPEAT_CUSTOMER } from '../assets/scenarioImages.js';
@@ -196,6 +197,43 @@ const LOGO_IMAGE_FILES = {
 
 router.get('/app/logo-images/:name', (req, res) => {
   const bytes = LOGO_IMAGE_FILES[req.params.name];
+  if (!bytes) return res.status(404).json({ error: 'Image not found' });
+  res.set({
+    'Content-Type': 'image/webp',
+    'Cache-Control': 'public, max-age=86400',
+    'Access-Control-Allow-Origin': '*',
+    'Cross-Origin-Resource-Policy': 'cross-origin',
+  });
+  return res.send(bytes);
+});
+
+/**
+ * Speed King Uniforms brand system (2026-11-30): Ramone's uniform
+ * branding package — primary badge, Speedy Tech mascot, TOP SPEED
+ * wordmark and the garment sheets — embedded in assets/brandImages.js
+ * and served here as image/webp. Public brand assets.
+ */
+const BRAND_IMAGE_FILES = {
+  'badge': SK_BADGE_WEBP,
+  'mascot': SK_MASCOT_WEBP,
+  'wordmark': SK_WORDMARK_WEBP,
+  'shirt-front': SK_SHIRT_FRONT_WEBP,
+  'shirt-back': SK_SHIRT_BACK_WEBP,
+  'polo-front': SK_POLO_FRONT_WEBP,
+  'cap': SK_CAP_WEBP,
+  'jacket-back': SK_JACKET_BACK_WEBP,
+  'badge.webp': SK_BADGE_WEBP,
+  'mascot.webp': SK_MASCOT_WEBP,
+  'wordmark.webp': SK_WORDMARK_WEBP,
+  'shirt-front.webp': SK_SHIRT_FRONT_WEBP,
+  'shirt-back.webp': SK_SHIRT_BACK_WEBP,
+  'polo-front.webp': SK_POLO_FRONT_WEBP,
+  'cap.webp': SK_CAP_WEBP,
+  'jacket-back.webp': SK_JACKET_BACK_WEBP,
+};
+
+router.get('/app/brand-images/:name', (req, res) => {
+  const bytes = BRAND_IMAGE_FILES[req.params.name];
   if (!bytes) return res.status(404).json({ error: 'Image not found' });
   res.set({
     'Content-Type': 'image/webp',
