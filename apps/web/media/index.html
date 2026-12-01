@@ -261,13 +261,13 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
       </form>
       <div class="msg" id="assetMsg"></div>
     </div>
-  </div>
-
   <div class="console" id="finCard">
     <h3>Finance snapshot — QuickBooks</h3>
     <p class="small mut">Media OS runs on the same Service OS as the books. This card shows the QuickBooks connection and, for staff, the latest synced figures — real data only, stamped with its sync time.</p>
     <div id="mediaFinBody" style="margin-top:10px"><span class="mut small"><span class="spin"></span> Checking the QuickBooks connection…</span></div>
   </div>
+  </div>
+
 </main>
 
 <footer>
@@ -773,7 +773,9 @@ if (tok()){
 </script>
 <script src="/shared/session-vault.js" defer></script><script src="/shared/account-switcher.js" defer></script>
 <script src="/shared/access-badge.js" defer></script>
-<script src="/shared/pepper-chat.js" defer></script>
+<script>
+(function(){try{if(localStorage.getItem('tsos_token')){var sc=document.createElement('script');sc.src='/shared/pepper-chat.js';document.body.appendChild(sc);}}catch(e){}})();
+</script>
 <script src="/shared/page-slider.js" defer></script>
 
 <script>
