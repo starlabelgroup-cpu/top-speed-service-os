@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script src="/shared/front-door.js" data-mode="signin"></script>
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Media OS — Top Speed Appliance</title>
@@ -183,6 +183,11 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
     <button class="chip" data-div="LIVE" type="button">Live</button>
   </div>
   <div id="pubGrid"><div class="empty"><span class="spin"></span> Loading published content…</div></div>
+
+  <div id="staffDoor" style="margin-top:26px">
+    <h2 class="sec">Media console — staff</h2>
+    <p class="sub">Staff only. <a href="/login">Staff sign-in →</a> opens the Media console — drafts, reviews, scheduling and the asset rights registry. The public sees Published only.</p>
+  </div>
 
   <div id="staffZone" style="display:none">
     <h2 class="sec">Media console — staff</h2>
@@ -770,5 +775,9 @@ if (tok()){
 <script src="/shared/access-badge.js" defer></script>
 <script src="/shared/pepper-chat.js" defer></script>
 <script src="/shared/page-slider.js" defer></script>
+
+<script>
+(function(){function chk(){var sz=document.getElementById('staffZone'),d=document.getElementById('staffDoor');if(!sz||!d)return;d.style.display=(sz.style.display!=='none')?'none':'';}chk();setTimeout(chk,1500);setTimeout(chk,4000);var sz=document.getElementById('staffZone');if(sz&&window.MutationObserver){new MutationObserver(chk).observe(sz,{attributes:true,attributeFilter:['style']});}})();
+</script>
 </body>
 </html>
