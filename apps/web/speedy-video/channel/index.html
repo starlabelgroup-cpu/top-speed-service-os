@@ -160,6 +160,27 @@
       '<p>' + esc(ch.name) + ' is being built — ' + esc(ch.desc.charAt(0).toLowerCase() + ch.desc.slice(1)) + ' No broadcast yet, and nothing here is dressed up as live. When the first programs are real, they will appear on this page.</p>' +
       '<a href="/speedy-video/channel?c=appliance-tv">Watch what\'s live now — Overdrive Appliance TV</a></div>';
   }
+  if (ch.id === 'pro-tv') {
+    var sec = document.createElement('section');
+    sec.innerHTML = '<h2>Commercial appliance categories</h2>' +
+      '<p class="sub">Appliance Pro TV organizes commercial repair videos the same way the main library organizes home appliances — every category below is real in the library today, and fills as commercial programs are produced.</p>' +
+      '<div class="grid" id="proGrid"></div>';
+    $('chMain').appendChild(sec);
+    fetch(API + '/media-os/video-catalog').then(function(r){ return r.json(); }).then(function(j){
+      var d = j && j.data;
+      var cats = ((d && d.proCategories) || []).slice();
+      var parent = ((d && d.categories) || []).filter(function(x){ return x.name === 'Commercial'; })[0];
+      if (parent) cats.unshift({ name: 'All Commercial', blurb: parent.blurb, count: parent.count, link: 'Commercial' });
+      $('proGrid').innerHTML = cats.map(function(x){
+        return '<div class="card"><div class="kind">Commercial category</div>' +
+          '<div class="t">' + esc(x.name) + '</div><div class="s">' + esc(x.blurb || '') + '</div>' +
+          '<div class="from">' + (x.count ? x.count + (x.count === 1 ? ' video' : ' videos') + ' in the library' : 'In the library — first videos in production') + '</div>' +
+          '<a href="/speedy-video?cat=' + encodeURIComponent(x.link || x.name) + '">Browse the category →</a></div>';
+      }).join('') || '<p class="sub">The commercial categories are warming up.</p>';
+    }).catch(function(){
+      $('proGrid').innerHTML = '<p class="sub">The commercial categories are warming up — check back in a moment.</p>';
+    });
+  }
 })();
 </script>
 </body>

@@ -62,6 +62,67 @@ const CATEGORY_RULES = [
   { name: 'Live Q&A', blurb: 'Live shows and repair questions answered on air.', words: ['live', 'shop talk'] },
 ];
 
+/* Appliance repair video categories (Ramone directive, 2026-12-01): the six
+ * channel categories from the Videos page. They ALWAYS exist in the catalog
+ * (even at zero videos, so every channel link lands on a real category), and
+ * appliance tagging is deterministic: a video whose title or sub names an
+ * appliance carries that category no matter what the brain assigned. */
+const APPLIANCE_CATEGORIES = [
+  { name: 'Refrigerator', blurb: 'Refrigerator and freezer repair videos.', words: ['refrigerator', 'fridge', 'freezer', 'ice maker', 'icemaker'] },
+  { name: 'Washer', blurb: 'Washer repair and care videos.', words: ['washer', 'washing'] },
+  { name: 'Dryer', blurb: 'Dryer repair and care videos.', words: ['dryer'] },
+  { name: 'Oven & Range', blurb: 'Oven, range and cooktop repair videos.', words: ['oven', 'range', 'stove', 'cooktop', 'igniter'] },
+  { name: 'Dishwasher', blurb: 'Dishwasher repair and install videos.', words: ['dishwasher'] },
+  { name: 'Commercial', blurb: 'Commercial appliance service videos.', words: ['commercial', 'restaurant', 'laundromat'] },
+];
+
+function wordSet(v) {
+  const hay = (v.title + ' ' + (v.sub || '')).toLowerCase();
+  return { hay, words: new Set(hay.split(/[^a-z0-9]+/).filter(Boolean)) };
+}
+
+function ruleTags(v, rules) {
+  const { hay, words } = wordSet(v);
+  const tags = [];
+  for (const rule of rules) {
+    const hit = rule.words.some((w) => (w.includes(' ') ? hay.includes(w) : words.has(w)));
+    if (hit) tags.push(rule.name);
+  }
+  return tags;
+}
+
+function applianceTags(v) {
+  return ruleTags(v, APPLIANCE_CATEGORIES);
+}
+
+/* Appliance Pro TV categories (Ramone directive, 2026-12-01): the same
+ * treatment for the commercial channel. The Pro categories always exist in
+ * the catalog, and a video joins one only with a real commercial signal, so
+ * residential videos never leak into the Pro lineup. */
+const PRO_CATEGORIES = [
+  { name: 'Commercial Refrigeration', blurb: 'Walk-ins, reach-ins and commercial refrigeration videos.' },
+  { name: 'Commercial Cooking', blurb: 'Commercial ovens, ranges and cooking equipment videos.' },
+  { name: 'Commercial Laundry', blurb: 'Laundromat and commercial laundry equipment videos.' },
+  { name: 'Ice Machines', blurb: 'Commercial ice machine service videos.' },
+  { name: 'Commercial Dishwashing', blurb: 'Commercial dishwashing equipment videos.' },
+];
+
+function proTags(v) {
+  const { hay, words } = wordSet(v);
+  const iceMachine = hay.includes('ice machine') || hay.includes('ice machines');
+  const signal =
+    words.has('commercial') || hay.includes('walk-in') || hay.includes('reach-in') ||
+    hay.includes('laundromat') || hay.includes('dish machine') || iceMachine;
+  if (!signal) return [];
+  const tags = [];
+  if (words.has('refrigeration') || words.has('refrigerator') || hay.includes('walk-in') || hay.includes('reach-in')) tags.push('Commercial Refrigeration');
+  if (words.has('oven') || words.has('range') || words.has('fryer') || words.has('stove') || words.has('cooktop')) tags.push('Commercial Cooking');
+  if (words.has('washer') || words.has('dryer') || words.has('laundry') || hay.includes('laundromat')) tags.push('Commercial Laundry');
+  if (iceMachine) tags.push('Ice Machines');
+  if (words.has('dishwasher') || hay.includes('dish machine')) tags.push('Commercial Dishwashing');
+  return tags;
+}
+
 const SYMPTOM_RULES = [
   { match: ['dryer'], videoTitle: 'GE Dryer — Duct Trap Felt Seal Replacement', reason: 'Your dryer pick — a step-by-step RepairClinic part replacement.' },
   { match: ['washer', 'washing machine'], videoTitle: 'GE Washer — Upper Ball Joint Replacement', reason: 'Your washer pick — a step-by-step RepairClinic part replacement.' },
@@ -174,6 +235,23 @@ async function build() {
     brain = 'rules-fallback';
     result = ruleCatalog(videos);
   }
+  // Merge the deterministic appliance + Pro categories over the brain/rules result.
+  const mergedAssignments = new Map();
+  for (const v of videos) {
+    const set = new Set(result.assignments.get(v.id) || []);
+    for (const tag of applianceTags(v)) set.add(tag);
+    for (const tag of proTags(v)) set.add(tag);
+    mergedAssignments.set(v.id, [...set]);
+  }
+  const countOf = (name) => videos.filter((v) => mergedAssignments.get(v.id).includes(name)).length;
+  const mergedCategories = APPLIANCE_CATEGORIES.map((c) => ({ name: c.name, blurb: c.blurb, count: countOf(c.name) }));
+  const applianceNames = new Set(APPLIANCE_CATEGORIES.map((c) => c.name));
+  for (const c of result.categories) {
+    if (applianceNames.has(c.name)) continue;
+    const n = countOf(c.name);
+    if (n) mergedCategories.push({ name: c.name, blurb: c.blurb, count: n });
+  }
+  const mergedProCategories = PRO_CATEGORIES.map((c) => ({ name: c.name, blurb: c.blurb, count: countOf(c.name) }));
   const payload = {
     generatedAt: new Date().toISOString(),
     brain,
@@ -181,8 +259,9 @@ async function build() {
       brain === 'openai'
         ? 'Categories and picks generated by Speedy AI (OpenAI) from the real video library.'
         : 'The AI brain did not answer, so this catalog was organized by the built-in rules from the real video library.',
-    categories: result.categories,
-    videos: videos.map((v) => ({ ...v, categories: result.assignments.get(v.id) || [] })),
+    categories: mergedCategories,
+    proCategories: mergedProCategories,
+    videos: videos.map((v) => ({ ...v, categories: mergedAssignments.get(v.id) || [] })),
     picks: result.picks,
   };
   cache = payload;
