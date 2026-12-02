@@ -91,6 +91,15 @@
   footer .cta-row a{text-decoration:none;font-weight:800;font-size:14.5px;padding:12px 20px;border-radius:999px}
   footer .cta-row a.b{background:var(--red);color:#fff}
   footer .cta-row a.c{border:1px solid var(--line);color:var(--ink)}
+
+  /* PT-278: ecosystem catalog + directory */
+  .card .go{font-weight:800;font-size:13.5px;text-decoration:none;color:var(--orange)}
+  .card .go:hover{text-decoration:underline}
+  .card .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+  details.dir{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin:8px 0}
+  details.dir summary{cursor:pointer;font-weight:800;font-size:14.5px}
+  .dirgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 14px;padding:12px 0 4px;color:var(--soft);font-size:13.5px;overflow-wrap:anywhere}
+  .price{font-family:Michroma,sans-serif;font-size:24px;margin:2px 0}
   @media (max-width:640px){ .topbar img.logo{height:32px} .topnav a{padding:8px 11px;font-size:12.5px} }
 </style>
 </head>
@@ -99,6 +108,7 @@
   <div class="wrap topbar">
     <a href="https://topspeedserviceos.com/" aria-label="Top Speed home"><img class="logo" src="/logo-header.jpg" alt="Top Speed"></a>
     <nav class="topnav">
+      <a href="#explore">Explore 360</a>
       <a href="https://topspeedserviceos.com/overdrive">Engage Overdrive TV</a>
       <a href="https://topspeedserviceos.com/media">Media OS</a>
       <a href="https://topspeedserviceos.com/track">Track My Tech</a>
@@ -125,6 +135,17 @@
     <div class="chrow"><a class="chcard" href="/speedy-video/channel?c=appliance-tv"><span class="badge live">● LIVE NOW</span><div class="nm">Overdrive Appliance TV</div><div class="ds">The flagship channel — Top Speed films, live in rotation.</div></a><a class="chcard" href="/speedy-video/channel?c=master-tv"><span class="badge soon">IN PRODUCTION</span><div class="nm">Appliance Master TV</div><div class="ds">Appliance news and business news — every category, with Ask Speedy.</div></a><a class="chcard" href="/speedy-video/channel?c=smart-home-tv"><span class="badge soon">IN PRODUCTION</span><div class="nm">Smart Home TV</div><div class="ds">The smart home reality series — real homes, every category of smart home technology.</div></a><a class="chcard" href="/speedy-video/channel?c=marketplace-tv"><span class="badge soon">IN PRODUCTION</span><div class="nm">Appliance Marketplace TV</div><div class="ds">Buying, selling and valuing appliances.</div></a><a class="chcard" href="/speedy-video/channel?c=pro-tv"><span class="badge soon">IN PRODUCTION</span><div class="nm">Appliance Pro TV</div><div class="ds">For commercial accounts and property teams — the commercial categories.</div></a><a class="chcard" href="/speedy-video/channel?c=ts360-tv"><span class="badge soon">IN PRODUCTION</span><div class="nm">Top Speed 360 TV</div><div class="ds">Home of the Top Speed 360 Super Pack — every channel, one membership.</div></a><a class="chcard" href="/speedy-video/channel?c=speed-local-tv"><span class="badge soon">IN PRODUCTION</span><div class="nm">Speed Local Business TV</div><div class="ds">Local businesses on TV — every business category, with Turbo Search and Ask Speedy.</div></a></div>
   </section>
 
+
+  <section id="explore">
+    <h2>Explore Top Speed 360</h2>
+    <p class="sub">The whole ecosystem on one page — every platform that is live today links straight to it. The rest are on the roadmap and say so. Search or filter by family.</p>
+    <div class="chips" id="ts360chips"></div>
+    <div class="searchrow"><input id="ts360q" type="search" placeholder="Search apps, services and departments" aria-label="Search Top Speed 360 platforms"></div>
+    <p class="sub" id="ts360count" aria-live="polite"></p>
+    <div class="grid" id="ts360grid"></div>
+    <p class="empty" id="ts360empty">Nothing matches that search yet.</p>
+  </section>
+
   <section>
     <h2>Watch anywhere</h2>
     <p class="sub">The Super Pack starts on the web and follows you to the TV. Platform statuses are stated exactly as they stand today.</p>
@@ -142,6 +163,32 @@
     </div>
   </section>
 
+
+  <section id="tiers">
+    <h2>Media tiers — proposed</h2>
+    <p class="sub">The Super Pack media tiers from the Top Speed 360 plan. These are proposed test prices — subscriptions are not on sale, membership is free today, and paid tiers arrive only when payments connect.</p>
+    <div class="grid">
+      <div class="card"><div class="kind">Media Free</div><div class="price">$0</div><div class="s">Selected videos, games and publications — free with your Top Speed account today.</div><span class="badge live">LIVE NOW</span></div>
+      <div class="card"><div class="kind">Media Plus</div><div class="price">$9.99<span style="font-size:13px;color:var(--muted)">/month</span></div><div class="s">Eligible premium video, Overdrive TV, live events, games and publishing.</div><span class="badge soon">PROPOSED</span></div>
+      <div class="card"><div class="kind">Media Pro</div><div class="price">$19.99<span style="font-size:13px;color:var(--muted)">/month</span></div><div class="s">Media Plus and selected professional training and technical publications.</div><span class="badge soon">PROPOSED</span></div>
+    </div>
+  </section>
+
+  <section id="account">
+    <h2>One account. Top Speed 360 ID.</h2>
+    <p class="sub">Today, one Top Speed account signs you into booking, tracking and the Super Pack. Top Speed 360 ID extends that single sign-in across every platform as each one joins — one identity for customers, technicians, property managers, commercial accounts and creators, with privileged roles granted by administrators, never by self-registration.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a href="https://topspeedserviceos.com/signup" style="background:#E8322E;color:#fff;font-weight:800;padding:12px 20px;border-radius:12px;text-decoration:none">Create your account</a>
+      <a href="https://topspeedserviceos.com/login" style="border:1px solid #1D2F4D;color:#F5F7FB;font-weight:700;padding:12px 20px;border-radius:12px;text-decoration:none">Sign in</a>
+    </div>
+  </section>
+
+  <section id="directory">
+    <h2>Department directory — proposed</h2>
+    <p class="sub">The planned @topspeed360.com department addresses from the Top Speed 360 plan. They activate with the new domain — until then, every department is reachable today through Book, Call or Ask Speedy on this site.</p>
+    <div id="ts360dir"></div>
+  </section>
+
   <section>
     <h2>For platforms &amp; partners</h2>
     <p class="sub">Building for Top Speed 360? Our streaming feed is live and generated from the real catalog — the same feed the Roku and Fire TV channels plug into.</p>
@@ -151,6 +198,84 @@
   <p class="sub" style="margin:26px 0 8px">Top Speed Appliance LLC · Top Speed 360 · Part of the Top Speed network</p>
 </main>
 
+
+<script>
+(function(){
+  var APPS=[
+    ['Service','Service OS','Dispatch, jobs and the whole operation on one backend','live','https://topspeedserviceos.com/'],
+    ['Service','Book OS','Booking and the Service Book — appointments set in minutes','live','https://topspeedserviceos.com/book'],
+    ['Service','Field Pro 2.0','Company technician work orders and diagnostics','app',null],
+    ['Service','Network Pro','Independent technician assignments and payouts','app',null],
+    ['Service','Commercial Field Pro','Commercial technician operations','planned',null],
+    ['Service','Commercial Network Pro','Commercial contractor network','planned',null],
+    ['Customers','Appliance Connect','Home appliance records, repair booking and tracking','live','https://topspeedserviceos.com/app'],
+    ['Customers','Property Pro','Property and tenant maintenance','live','https://topspeedserviceos.com/property-management'],
+    ['Customers','Appliance Pro','Commercial equipment and service accounts','live','https://topspeedserviceos.com/commercial'],
+    ['Commerce','Appliance Exchange','The Top Speed appliance shop','live','https://topspeedappliances.com/'],
+    ['Commerce','SpeedStock Pro','Parts and truck inventory','planned',null],
+    ['Commerce','SpeedParts','Parts marketplace','planned',null],
+    ['Media','Speedy Video','Video sharing, creator channels, shorts and search','live','https://topspeedserviceos.com/speedy-video'],
+    ['Media','360 Super Pack Media','Every channel, one membership — this page','live','https://topspeedserviceos.com/top-speed-360'],
+    ['Media','Engage Overdrive TV','On-demand appliance video','live','https://topspeedserviceos.com/overdrive'],
+    ['Media','Overdrive Live','Live streaming and events','planned',null],
+    ['Media','SpeedCast','Podcasts and audio','planned',null],
+    ['Media','Top Speed Reader','Digital books and magazines','planned',null],
+    ['Media','Gaming OS','Games and repair simulations','planned',null],
+    ['Media','Publishing OS','Magazines, ebooks and technical publications','planned',null],
+    ['Intelligence','Speedy AI','The appliance assistant on every customer surface','live','https://topspeedserviceos.com/speedy'],
+    ['Intelligence','Turbo Search','AI-powered search across the network and the open web','live','https://topspeedserviceos.com/'],
+    ['Intelligence','Appliance Master AI','Industry research and analytics','planned',null],
+    ['Education','Top Speed Academy','Professional training','live','https://topspeedserviceos.com/academy'],
+    ['Business','Speed Local','Local business discovery and the live listings directory','live','https://topspeedserviceos.com/listings'],
+    ['Business','Enterprise Hub','Corporate management','planned',null],
+    ['Business','Flywheel AI AdStream','Advertising network','planned',null],
+    ['Technology','Developer OS','API and integration platform','planned',null]
+  ];
+  var GROUPS=['All','Service','Customers','Commerce','Media','Intelligence','Education','Business','Technology'];
+  var DIR={
+    'Corporate':'info corporate admin executive operations support legal compliance hr careers partnerships investors',
+    'Technicians':'tech fieldpro networkpro commercialtech commercialnetwork dispatch booking service providers diagnostics warranty quality training',
+    'Customer accounts':'customers applianceconnect property commercial appliancepro maintenance estimates accounts billing payments refunds claims',
+    'Media':'media speedyvideo mediasubscriptions speedcast reader videoupload copyright moderation mediabilling overdrive streaming live studios creators gaming games publishing editorial news press licensing subscriptions',
+    'Commerce':'parts speedstock suppliers wholesale marketplace orders shipping logistics returns procurement',
+    'Technology and marketing':'speedyai intelligence developers api cloud security privacy marketing advertising speedlocal flywheel sales academy notifications noreply'
+  };
+  var group='All';
+  var chips=document.getElementById('ts360chips');
+  GROUPS.forEach(function(g){
+    var b=document.createElement('button');
+    b.type='button'; b.className='chip'+(g==='All'?' on':''); b.textContent=g;
+    b.addEventListener('click',function(){
+      group=g;
+      Array.prototype.forEach.call(chips.children,function(c){c.classList.toggle('on',c.textContent===g);});
+      render();
+    });
+    chips.appendChild(b);
+  });
+  function esc(s){return String(s).replace(/</g,'&lt;');}
+  function render(){
+    var q=document.getElementById('ts360q').value.toLowerCase();
+    var list=APPS.filter(function(a){
+      return (group==='All'||a[0]===group) && a.join(' ').toLowerCase().indexOf(q)>-1;
+    });
+    document.getElementById('ts360count').textContent=list.length+' of '+APPS.length+' platforms';
+    document.getElementById('ts360empty').style.display=list.length?'none':'block';
+    document.getElementById('ts360grid').innerHTML=list.map(function(a){
+      var badge = a[3]==='live' ? '<span class="badge live">LIVE</span>'
+               : a[3]==='app' ? '<span class="badge soon">LIVE · TECH APP</span>'
+               : '<span class="badge soon">PLANNED</span>';
+      var go = a[4] ? '<a class="go" href="'+a[4]+'">Open \u2192</a>' : '<span></span>';
+      return '<article class="card"><span class="kind">'+esc(a[0])+'</span><div class="t">'+esc(a[1])+'</div><div class="s">'+esc(a[2])+'</div><div class="foot">'+badge+go+'</div></article>';
+    }).join('');
+  }
+  document.getElementById('ts360q').addEventListener('input',render);
+  render();
+  document.getElementById('ts360dir').innerHTML=Object.keys(DIR).map(function(g){
+    var emails=DIR[g].split(' ').map(function(e){return '<span>'+e+'@topspeed360.com</span>';}).join('');
+    return '<details class="dir"><summary>'+g+'</summary><div class="dirgrid">'+emails+'</div></details>';
+  }).join('');
+})();
+</script>
 <script src="https://topspeedserviceos.com/speedy-widget.js" defer></script>
 <script src="https://topspeedserviceos.com/turbo-search-embed.js" defer></script>
 </body>
