@@ -391,6 +391,18 @@ export const SYSTEM_MAP_AREAS = [
     related: ['navigator', 'pepper-console'],
     keywords: ['interconnect', 'platform interconnect', 'wiring', 'handoff', 'receivers', 'event feed', 'cross-platform', 'surfaces', 'connections'],
   },
+  {
+    id: 'innovation-os',
+    name: 'Innovation OS — Portfolio Registry',
+    group: 'Command & Consoles',
+    location: 'topspeedserviceos.com/innovation-os',
+    url: '/innovation-os',
+    purpose: 'The enterprise innovation register: 900 numbered portfolio slots — 500 recovered concept names plus 400 slots filled December 2, 2026 from the Innovation package themes and new concepts, each labeled by source. Search, category and stage filters, per-slot stage and research notes, JSON export, and the job contribution calculator, all under the innovation governance pipeline.',
+    access: 'All staff (DISPATCHER, COMPANY_ADMIN, COMPANY_OWNER, PLATFORM_ADMIN)',
+    actions: ['Search and filter the 900-slot portfolio', 'Move a concept through the stage pipeline', 'Record research notes per slot', 'Export the registry as JSON', 'Run the job contribution calculator'],
+    related: ['navigator', 'pepper-console', 'platform-interconnect'],
+    keywords: ['innovation os', 'innovation', 'portfolio registry', 'concepts', 'r&d', 'research and development', '900 slots', 'contribution calculator'],
+  },
 
   /* --------------------------------- Money --------------------------------- */
   {
@@ -474,6 +486,18 @@ export const SYSTEM_MAP_AREAS = [
     actions: ['Work local listings and directory presence', 'Run the reviews engine'],
     related: ['marketing-os', 'page-studio'],
     keywords: ['local os', 'top speed local os', 'local presence', 'directories', 'maps', 'listings', 'reviews engine'],
+  },
+  {
+    id: 'speed-local',
+    name: 'Speed Local — Merchant Lead Center',
+    group: 'Marketing, Media & Ads',
+    location: 'topspeedserviceos.com/speed-local',
+    url: '/speed-local',
+    purpose: 'The merchant-facing half of the Live Search roadmap: live lead cards (intake leads, new leads this week, requests awaiting confirmation, jobs on today\'s board), the real Setter Queue requests and intake leads \u2014 all on live Service OS records. Merchant rates are not set yet, so the workspace shows no prices.',
+    access: 'All staff (DISPATCHER, COMPANY_ADMIN, COMPANY_OWNER, PLATFORM_ADMIN)',
+    actions: ['Read live lead cards', 'Work the Setter Queue requests', 'Review intake leads across every surface'],
+    related: ['local-os', 'marketing-os', 'book-os'],
+    keywords: ['speed local', 'lead center', 'merchant workspace', 'live search', 'leads', 'merchant leads'],
   },
   {
     id: 'page-studio',
@@ -794,6 +818,18 @@ export const SYSTEM_MAP_AREAS = [
     actions: ['Network recruiting and information', 'Route providers to Speedy Pro'],
     related: ['speedy-pro', 'provider-join'],
     keywords: ['provider network', 'network site', 'topspeedapplianceservice', 'service network', 'network businesses'],
+  },
+  {
+    id: 'pro-tech',
+    name: 'Pro Tech — Workforce Registry',
+    group: 'Network & Referrals',
+    location: 'topspeedserviceos.com/pro-tech',
+    url: '/pro-tech',
+    purpose: 'The workforce registry: every company and network technician across the four divisions (TSF company techs, NP network pros, APF Appliance Pro field, CNP commercial network pros), with field numbers, levels L1\u2013L7 and territories \u2014 plus the one-click registry backfill for staff.',
+    access: 'All staff (DISPATCHER, COMPANY_ADMIN, COMPANY_OWNER, PLATFORM_ADMIN)',
+    actions: ['Read the full workforce registry by division', 'Run the registry backfill (staff action)', 'Check field numbers, levels and territories'],
+    related: ['speedy-pro', 'provider-join', 'navigator'],
+    keywords: ['pro tech', 'workforce registry', 'technician registry', 'divisions', 'field numbers', 'tsf', 'network pro registry', 'backfill'],
   },
   {
     id: 'speedy-pro',
