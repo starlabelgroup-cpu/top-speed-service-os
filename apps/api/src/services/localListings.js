@@ -93,15 +93,33 @@ export async function localListings(query, opts = {}) {
     '&types=poi&proximity=' + center.lng + ',' + center.lat + '&limit=10&country=US&access_token=' + MAPBOX_TOKEN;
   const d = await mapboxJson(url);
 
+  // Trade gate (P-27 / PT-267, Ramone approved 2026-12-01): the Mapbox POI
+  // pull is loose — past the Top 3 the tail drifted into handyman, marine
+  // electronics, sliding-door and iPhone repair shops. Every kept listing
+  // must match the trade the visitor asked for (name or POI categories),
+  // and known off-trade artifacts are dropped even on a loose match.
+  const APPLIANCE_TRADE = ['appliance', 'refrigeration', 'refrigerator', 'hvac', 'air conditioning', 'air conditioner', 'heating', 'cooling'];
+  const tradeTerms = [];
+  if (APPLIANCE_WORDS.some((w) => ql.includes(w)) || term.includes('appliance')) tradeTerms.push(...APPLIANCE_TRADE);
+  if (ql.includes('hvac') || ql.includes('air condition')) tradeTerms.push('hvac', 'air conditioning', 'air conditioner', 'heating', 'cooling');
+  if (ql.includes('plumb')) tradeTerms.push('plumb');
+  if (ql.includes('electric')) tradeTerms.push('electric');
+  if (ql.includes('clean')) tradeTerms.push('clean');
+  if (!tradeTerms.length) tradeTerms.push(...APPLIANCE_TRADE);
+  const OFF_TRADE = ['handyman', 'marine', 'boat', 'iphone', 'cell phone', 'mobile phone', 'computer repair', 'electronics repair', 'sliding door', 'garage door', 'dry clean', 'laundromat', 'auto repair', 'car repair', 'locksmith'];
+  const tradeMatch = (text) => tradeTerms.some((t) => text.includes(t));
+  const offTrade = (text) => OFF_TRADE.some((t) => text.includes(t));
+
   const seen = new Set();
   const others = [];
   for (const f of d.features || []) {
     const p = f.properties || {};
     const name = p.name;
     if (!name || seen.has(name)) continue;
-    // Repair asks never list dry cleaners — a POI text-search artifact.
     const cats = (p.poi_category || []).join(' ').toLowerCase();
-    if (term.includes('repair') && (/dry clean/i.test(name) || cats.includes('dry clean'))) continue;
+    const text = (name + ' ' + cats).toLowerCase();
+    if (offTrade(text)) continue;
+    if (!tradeMatch(text)) continue;
     seen.add(name);
     const coords = (p.coordinates && [p.coordinates.longitude, p.coordinates.latitude]) || (f.geometry && f.geometry.coordinates) || [];
     const address = p.full_address || p.address || '';
