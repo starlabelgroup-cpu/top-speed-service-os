@@ -206,7 +206,8 @@ footer h4{color:#ffb3ab;font-size:12px;letter-spacing:.24em;margin-bottom:14px;f
             </select></div>
           <div class="field"><label for="fYears">Years in trade</label><input id="fYears" type="number" min="0" max="70" placeholder="8"></div>
         </div>
-        <div class="field"><label>Cities you serve</label>
+        <div class="field"><label>Cities you serve — 104 areas across Broward, Miami-Dade &amp; Palm Beach</label>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px"><input type="search" id="pjFilter" placeholder="Filter cities…" aria-label="Filter cities" style="flex:1;min-width:170px;background:var(--panel);border:1px solid var(--line);border-radius:999px;color:var(--txt);padding:8px 13px;font-size:13.5px"><button type="button" id="pjAll" style="background:none;border:1px solid var(--line);border-radius:999px;color:var(--txt);padding:8px 13px;font-size:13px;cursor:pointer">Select all</button><button type="button" id="pjClear" style="background:none;border:1px solid var(--line);border-radius:999px;color:var(--txt);padding:8px 13px;font-size:13px;cursor:pointer">Clear</button><span id="pjCount" style="font-size:13px;opacity:.75">0 selected</span></div>
           <div class="chips" id="cityChips"></div>
         </div>
         <div class="field"><label for="fAbout">About your business (optional)</label><textarea id="fAbout" placeholder="Team of 3 techs, all major brands, commercial accounts welcome…"></textarea></div>
@@ -246,10 +247,25 @@ footer h4{color:#ffb3ab;font-size:12px;letter-spacing:.24em;margin-bottom:14px;f
 </footer>
 <script>
 (function(){
-  var CITIES=['Lauderhill','Plantation','Sunrise','Tamarac','Fort Lauderdale','Lauderdale Lakes','North Lauderdale','Davie','Coral Springs','Pompano Beach','Oakland Park','Margate'];
+  var CITIES=["Coconut Creek", "Cooper City", "Coral Springs", "Dania Beach", "Davie", "Deerfield Beach", "Fort Lauderdale", "Hallandale Beach", "Hillsboro Beach", "Hollywood", "Lauderdale Lakes", "Lauderdale-by-the-Sea", "Lauderhill", "Lazy Lake", "Lighthouse Point", "Margate", "Miramar", "North Lauderdale", "Oakland Park", "Parkland", "Pembroke Park", "Pembroke Pines", "Plantation", "Pompano Beach", "Sea Ranch Lakes", "Southwest Ranches", "Sunrise", "Tamarac", "West Park", "Weston", "Wilton Manors", "Aventura", "Bal Harbour", "Bay Harbor Islands", "Biscayne Park", "Coral Gables", "Cutler Bay", "Doral", "El Portal", "Florida City", "Golden Beach", "Hialeah", "Hialeah Gardens", "Homestead", "Indian Creek", "Key Biscayne", "Medley", "Miami", "Miami Beach", "Miami Gardens", "Miami Lakes", "Miami Shores", "Miami Springs", "North Bay Village", "North Miami", "North Miami Beach", "Opa-locka", "Palmetto Bay", "Pinecrest", "South Miami", "Sunny Isles Beach", "Surfside", "Sweetwater", "Virginia Gardens", "West Miami", "Atlantis", "Belle Glade", "Boca Raton", "Boynton Beach", "Briny Breezes", "Cloud Lake", "Delray Beach", "Glen Ridge", "Golf", "Greenacres", "Gulf Stream", "Haverhill", "Highland Beach", "Hypoluxo", "Juno Beach", "Jupiter", "Jupiter Inlet Colony", "Lake Clarke Shores", "Lake Park", "Lake Worth Beach", "Lantana", "Loxahatchee Groves", "Manalapan", "Mangonia Park", "North Palm Beach", "Ocean Ridge", "Pahokee", "Palm Beach", "Palm Beach Gardens", "Palm Beach Shores", "Palm Springs", "Riviera Beach", "Royal Palm Beach", "South Bay", "South Palm Beach", "Tequesta", "Wellington", "West Palm Beach", "Westlake"];
   var chips=document.getElementById('cityChips');
-  chips.innerHTML=CITIES.map(function(c){return '<button type="button" class="chip">'+c+'</button>';}).join('');
-  chips.addEventListener('click',function(e){ if(e.target.classList.contains('chip')) e.target.classList.toggle('on'); });
+  var pjCount=document.getElementById('pjCount');
+  function pjSync(){ var n=chips.querySelectorAll('.chip.on').length; pjCount.textContent=n+' selected'; }
+  chips.innerHTML=CITIES.map(function(c){return '<button type="button" class="chip" aria-pressed="false">'+c+'</button>';}).join('');
+  chips.addEventListener('click',function(e){ if(e.target.classList.contains('chip')){ e.target.classList.toggle('on'); e.target.setAttribute('aria-pressed', e.target.classList.contains('on')?'true':'false'); pjSync(); } });
+  document.getElementById('pjFilter').addEventListener('input',function(e){
+    var q=e.target.value.trim().toLowerCase();
+    chips.querySelectorAll('.chip').forEach(function(ch){ ch.style.display=(!q||ch.textContent.toLowerCase().indexOf(q)>-1)?'':'none'; });
+  });
+  document.getElementById('pjAll').addEventListener('click',function(){
+    chips.querySelectorAll('.chip').forEach(function(ch){ if(ch.style.display!=='none'){ ch.classList.add('on'); ch.setAttribute('aria-pressed','true'); } });
+    pjSync();
+  });
+  document.getElementById('pjClear').addEventListener('click',function(){
+    chips.querySelectorAll('.chip.on').forEach(function(ch){ ch.classList.remove('on'); ch.setAttribute('aria-pressed','false'); });
+    pjSync();
+  });
+  pjSync();
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
   document.getElementById('applyForm').addEventListener('submit',function(e){
     e.preventDefault();
