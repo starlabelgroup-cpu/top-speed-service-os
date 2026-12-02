@@ -527,6 +527,124 @@
 
 <script>
 (function(){
+  var AREAS=['Lauderhill','Plantation','Sunrise','Tamarac','Fort Lauderdale','Lauderdale Lakes','North Lauderdale','Davie','Coral Springs','Pompano Beach','Oakland Park','Margate'];
+  var APPLIANCES=['Refrigerator','Washer','Dryer','Oven/Range','Dishwasher','Freezer/Ice Maker','Microwave','Cooktop','Garbage Disposal','Wine Cooler','Installation','Commercial'];
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+  /* ---- tap-to-select chip system with filter tools ---- */
+  var toolStyle=document.createElement('style');
+  toolStyle.textContent='.chiptools{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:0 0 9px}' +
+    '.chiptools input{flex:1 1 150px;padding:8px 11px;border:1.5px solid var(--line);border-radius:999px;font:inherit;font-size:13.5px;background:var(--surface);color:var(--ink)}' +
+    '.chiptools button{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}' +
+    '.chiptools .cnt{font-size:12.5px;font-weight:700;color:var(--ink-2);margin-left:auto}';
+  document.head.appendChild(toolStyle);
+
+  function selected(box){ return [].map.call(box.querySelectorAll('.chip.on'), function(c){ return c.textContent; }); }
+  function buildGroup(boxId, items, filterHint){
+    var box=document.getElementById(boxId);
+    var tools=document.createElement('div');
+    tools.className='chiptools';
+    tools.innerHTML='<input type="search" placeholder="' + esc(filterHint) + '" aria-label="' + esc(filterHint) + '">' +
+      '<button type="button" data-act="all">Select all</button><button type="button" data-act="clear">Clear</button>' +
+      '<span class="cnt" aria-live="polite"></span>';
+    box.parentNode.insertBefore(tools, box);
+    box.innerHTML=items.map(function(x){ return '<button type="button" class="chip" aria-pressed="false">' + esc(x) + '</button>'; }).join('');
+    var cnt=tools.querySelector('.cnt');
+    function refresh(){ var n=selected(box).length; cnt.textContent=n ? n + ' selected' : ''; }
+    box.addEventListener('click', function(e){
+      if (!e.target.classList.contains('chip')) return;
+      e.target.classList.toggle('on');
+      e.target.setAttribute('aria-pressed', e.target.classList.contains('on') ? 'true' : 'false');
+      refresh();
+    });
+    var search=tools.querySelector('input');
+    search.addEventListener('input', function(){
+      var q=search.value.trim().toLowerCase();
+      [].forEach.call(box.querySelectorAll('.chip'), function(c){
+        c.style.display=(!q || c.textContent.toLowerCase().indexOf(q) > -1) ? '' : 'none';
+      });
+    });
+    tools.addEventListener('click', function(e){
+      var act=e.target.getAttribute('data-act');
+      if (!act) return;
+      [].forEach.call(box.querySelectorAll('.chip'), function(c){
+        if (c.style.display === 'none') return;
+        if (act === 'all'){ c.classList.add('on'); c.setAttribute('aria-pressed','true'); }
+        if (act === 'clear'){ c.classList.remove('on'); c.setAttribute('aria-pressed','false'); }
+      });
+      refresh();
+    });
+    refresh();
+    return box;
+  }
+  var areaBox=buildGroup('areaChips', AREAS, 'Filter cities\u2026');
+  var appBox=buildGroup('applianceChips', APPLIANCES, 'Filter appliances\u2026');
+
+  /* ---- validation + submit (same intake as the provider-join application) ---- */
+  var form=document.getElementById('applyForm');
+  var errBox=document.getElementById('formErr');
+  function fail(msg){
+    errBox.textContent=msg;
+    errBox.classList.add('show');
+    errBox.scrollIntoView({ behavior:'smooth', block:'center' });
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    errBox.classList.remove('show');
+    var biz=document.getElementById('fBiz').value.trim();
+    var contact=document.getElementById('fContact').value.trim();
+    var phone=document.getElementById('fPhone').value.trim();
+    var email=document.getElementById('fEmail').value.trim();
+    var years=document.getElementById('fYears').value;
+    var areas=selected(areaBox);
+    var apps=selected(appBox);
+    if (biz.length < 2) return fail('Please add your business name.');
+    if (contact.length < 2) return fail('Please add the contact name.');
+    if (phone.replace(/\D/g,'').length < 10) return fail('Please add a valid phone number \u2014 Service Setters will call this number.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Please add a valid email address.');
+    if (!areas.length) return fail('Please tap to select at least one service area you cover.');
+    if (!apps.length) return fail('Please tap to select at least one appliance you service.');
+    if (!years) return fail('Please select your years in business.');
+    var payload={ name: contact, phone: phone, email: email, type:'PROVIDER_APPLICATION', source:'network-page-apply',
+      message:['Business: ' + biz,
+        'Contact: ' + contact,
+        'Years in business: ' + years,
+        'Service areas: ' + areas.join(', '),
+        'Appliances serviced: ' + apps.join(', ')].join('\n') };
+    try{ if (window.TSOSAttribution) TSOSAttribution.attach(payload); }catch(e2){}
+    var btn=form.querySelector('button[type="submit"]');
+    btn.disabled=true; btn.textContent='Sending\u2026';
+    var slowT=setTimeout(function(){ btn.textContent='Still working \u2014 slow connection\u2026'; }, 10000);
+    var ctrl=window.AbortController ? new AbortController() : null;
+    var hardT=ctrl ? setTimeout(function(){ ctrl.abort(); }, 25000) : null;
+    fetch('https://top-speed-service-os.vercel.app/api/v1/connections', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined })
+      .then(function(r){ clearTimeout(slowT); if (hardT) clearTimeout(hardT); return r.json().then(function(j){ return { s:r.status, j:j }; }); })
+      .then(function(x){
+        btn.disabled=false; btn.textContent='Submit application';
+        if (x.s !== 201 && x.s !== 200) return fail('Something went wrong sending that. Or call 844-460-7038 and ask for Service Setters.');
+        var ref=(x.j.data && (x.j.data.reference || x.j.data.id)) || 'received';
+        document.getElementById('doneName').textContent=contact.split(' ')[0] || 'friend';
+        document.getElementById('refCode').textContent=ref;
+        document.getElementById('doneSummary').textContent=biz + ' \u00b7 ' + areas.length + (areas.length === 1 ? ' area' : ' areas') + ' \u00b7 ' + apps.length + (apps.length === 1 ? ' appliance' : ' appliances') + ' \u00b7 ' + years;
+        form.style.display='none';
+        var done=document.getElementById('applyDone');
+        done.classList.add('show');
+        done.scrollIntoView({ behavior:'smooth', block:'center' });
+      })
+      .catch(function(e3){
+        clearTimeout(slowT); if (hardT) clearTimeout(hardT);
+        btn.disabled=false; btn.textContent='Submit application';
+        fail(e3 && e3.name === 'AbortError' ? 'This is taking too long \u2014 your connection may have stalled. Check your signal and tap Submit application again.' : 'Something went wrong sending that. Or call 844-460-7038 and ask for Service Setters.');
+      });
+  });
+  document.getElementById('applyAgain').addEventListener('click', function(){
+    document.getElementById('applyDone').classList.remove('show');
+    form.reset();
+    [].forEach.call(form.querySelectorAll('.chip.on'), function(c){ c.classList.remove('on'); c.setAttribute('aria-pressed','false'); });
+    [].forEach.call(form.querySelectorAll('.chiptools .cnt'), function(c){ c.textContent=''; });
+    form.style.display='';
+    form.scrollIntoView({ behavior:'smooth', block:'center' });
+  });
 })();
 </script>
 <script src="/install.js"></script>
