@@ -89,7 +89,7 @@
         <select id="cat" aria-label="Category"><option value="">All categories</option></select>
         <select id="stage" aria-label="Stage"><option value="">All stages</option></select>
       </div>
-      <p class="mut" style="margin:12px 0 0">Recovered names are preserved exactly as recovered — never rewritten. Unrecovered slots stay locked to Unverified: their original text is missing and is never invented. Stage and note edits save in this browser.</p>
+      <p class="mut" style="margin:12px 0 0">Recovered names are preserved exactly as recovered — never rewritten. The 400 slots whose original text was never recovered were filled on December 2, 2026 by Ramone's direction, from the package itself: its named themes first, then new concepts in the package's categories. Every filled slot carries its true source label and starts at Idea. Stage and note edits save in this browser.</p>
     </div>
     <div class="pbody"><div class="igrid" id="list"></div>
     <p class="mut" id="moreNote" style="display:none"></p></div>
@@ -106,7 +106,7 @@
       <p><b>Stage pipeline:</b> Idea → Research → Validation → Feasibility → Prototype → Pilot → Commercialization → Optimization → Expansion → Integration. The registry's working statuses (Idea, Research, Validation, Feasibility, Prototype, Pilot, Launched, Unverified) map onto it — Launched covers commercialization and beyond.</p>
       <p><b>Scoring:</b> demand 25% · revenue potential 20% · feasibility 20% · integration fit 15% · competitive advantage 10% · inverse risk 10%.</p>
       <p><b>Record fields:</b> ID, name, division, problem, solution, target market, revenue, budget, stack, regulation, IP, validation, stage, integrations, KPIs.</p>
-      <p><b>Guardrails:</b> human verification is mandatory for diagnostics; ApplianceScore is experimental, not a safety certification; forensics, robotics, materials and manufacturing require qualified experts and approvals; no unlicensed financial products; trademark and prior-art review before commercialization. The portfolio holds 500 recovered names and 400 open slots — it is never described as 900 validated inventions.</p>
+      <p><b>Guardrails:</b> human verification is mandatory for diagnostics; ApplianceScore is experimental, not a safety certification; forensics, robotics, materials and manufacturing require qualified experts and approvals; no unlicensed financial products; trademark and prior-art review before commercialization. The portfolio holds 500 recovered names and 400 slots filled December 2, 2026 from the package's themes and new concepts, each labeled by source — it is never described as 900 validated inventions.</p>
     </div>
   </section>
 </main>
@@ -222,7 +222,7 @@ function regRender(){
   var filtered = rows.filter(function(r){
     return (String(r.name) + ' ' + r.id).toLowerCase().indexOf(q) > -1 && (!cat || r.category === cat) && (!stg || r.status === stg);
   });
-  document.getElementById('summary').textContent = filtered.length + ' shown / ' + rows.length + ' slots · ' + rows.filter(function(r){ return r.source === 'Recovered concept name'; }).length + ' recovered names';
+  document.getElementById('summary').textContent = filtered.length + ' shown / ' + rows.length + ' slots · ' + rows.filter(function(r){ return r.source === 'Recovered concept name'; }).length + ' recovered names · ' + rows.filter(function(r){ return r.source !== 'Recovered concept name'; }).length + ' filled slots';
   var show = filtered.slice(0, 300);
   var more = document.getElementById('moreNote');
   if (filtered.length > show.length){ more.style.display = 'block'; more.textContent = 'Showing the first ' + show.length + ' of ' + filtered.length + ' matches — refine the search or filters to see the rest.'; }
@@ -243,7 +243,7 @@ function regCards(){
   var cards = [
     { label: 'Portfolio slots', value: rows.length, sub: 'numbered 1–900, preserved' },
     { label: 'Recovered names', value: rec, sub: 'exact recovered concept names' },
-    { label: 'Unrecovered slots', value: rows.length - rec, sub: 'original text missing — never invented' },
+    { label: 'Filled open slots', value: rows.length - rec, sub: 'package themes + new concepts, labeled by source' },
     { label: 'Categories', value: Object.keys(cats).length, sub: 'across the recovered portfolio' }
   ];
   document.getElementById('sumCards').innerHTML = cards.map(function(c){
