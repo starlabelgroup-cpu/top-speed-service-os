@@ -140,14 +140,15 @@ export async function localListings(query, opts = {}) {
     }
   };
   collect(d.features);
-  // Wider second pass (P-33 / PT-273, Ramone approved 2026-12-01): at some
-  // centers (Miami) the first POI pool is entirely off-trade, so the gate
-  // above honestly returns only the network pin. When — and only when —
-  // the first pass yields zero trade-true listings, sweep four offset
-  // centers (~12 km N/S/E/W) through the SAME gate and merge the survivors.
-  // Distances still measure from the visitor's center; nothing off-trade
-  // is ever admitted.
-  if (!others.length) {
+  // Wider second pass (P-33 / PT-273, Ramone approved 2026-12-01; Florida
+  // sweep P-34, Ramone approved 2026-12-01): at some centers (Miami) the
+  // first POI pool is entirely off-trade, so the gate above honestly
+  // returns only the network pin; other Florida metros come back with a
+  // single shop. When the first pass yields one or zero trade-true
+  // listings, sweep four offset centers (~12 km N/S/E/W) through the SAME
+  // gate and merge the survivors. Distances still measure from the
+  // visitor's center; nothing off-trade is ever admitted.
+  if (others.length <= 1) {
     const OFF = 0.11;
     const offsets = [
       { lat: center.lat + OFF, lng: center.lng },
