@@ -89,9 +89,12 @@ export async function localListings(query, opts = {}) {
   if (!SERVICE_WORDS.some((w) => term.includes(w))) term = (term + ' appliance repair').trim();
   if (!term) term = 'appliance repair';
 
-  const url = 'https://api.mapbox.com/search/searchbox/v1/forward?q=' + encodeURIComponent(term) +
-    '&types=poi&proximity=' + center.lng + ',' + center.lat + '&limit=10&country=US&access_token=' + MAPBOX_TOKEN;
-  const d = await mapboxJson(url);
+  const fetchPois = async (c) => {
+    const u = 'https://api.mapbox.com/search/searchbox/v1/forward?q=' + encodeURIComponent(term) +
+      '&types=poi&proximity=' + c.lng + ',' + c.lat + '&limit=10&country=US&access_token=' + MAPBOX_TOKEN;
+    try { const r = await mapboxJson(u); return (r && r.features) || []; } catch { return []; }
+  };
+  const d = { features: await fetchPois(center) };
 
   // Trade gate (P-27 / PT-267, Ramone approved 2026-12-01): the Mapbox POI
   // pull is loose — past the Top 3 the tail drifted into handyman, marine
@@ -112,27 +115,51 @@ export async function localListings(query, opts = {}) {
 
   const seen = new Set();
   const others = [];
-  for (const f of d.features || []) {
-    const p = f.properties || {};
-    const name = p.name;
-    if (!name || seen.has(name)) continue;
-    const cats = (p.poi_category || []).join(' ').toLowerCase();
-    const text = (name + ' ' + cats).toLowerCase();
-    if (offTrade(text)) continue;
-    if (!tradeMatch(text)) continue;
-    seen.add(name);
-    const coords = (p.coordinates && [p.coordinates.longitude, p.coordinates.latitude]) || (f.geometry && f.geometry.coordinates) || [];
-    const address = p.full_address || p.address || '';
-    others.push({
-      name,
-      address,
-      phone: p.phone || null,
-      categories: p.poi_category || [],
-      distanceMi: coords.length === 2 ? haversineMi(center.lat, center.lng, coords[1], coords[0]) : null,
-      network: false,
-      url: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(name + ' ' + address),
-      action: 'View map',
-    });
+  const collect = (features) => {
+    for (const f of features || []) {
+      const p = f.properties || {};
+      const name = p.name;
+      if (!name || seen.has(name)) continue;
+      const cats = (p.poi_category || []).join(' ').toLowerCase();
+      const text = (name + ' ' + cats).toLowerCase();
+      if (offTrade(text)) continue;
+      if (!tradeMatch(text)) continue;
+      seen.add(name);
+      const coords = (p.coordinates && [p.coordinates.longitude, p.coordinates.latitude]) || (f.geometry && f.geometry.coordinates) || [];
+      const address = p.full_address || p.address || '';
+      others.push({
+        name,
+        address,
+        phone: p.phone || null,
+        categories: p.poi_category || [],
+        distanceMi: coords.length === 2 ? haversineMi(center.lat, center.lng, coords[1], coords[0]) : null,
+        network: false,
+        url: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(name + ' ' + address),
+        action: 'View map',
+      });
+    }
+  };
+  collect(d.features);
+  // Wider second pass (P-33 / PT-273, Ramone approved 2026-12-01): at some
+  // centers (Miami) the first POI pool is entirely off-trade, so the gate
+  // above honestly returns only the network pin. When — and only when —
+  // the first pass yields zero trade-true listings, sweep four offset
+  // centers (~12 km N/S/E/W) through the SAME gate and merge the survivors.
+  // Distances still measure from the visitor's center; nothing off-trade
+  // is ever admitted.
+  if (!others.length) {
+    const OFF = 0.11;
+    const offsets = [
+      { lat: center.lat + OFF, lng: center.lng },
+      { lat: center.lat - OFF, lng: center.lng },
+      { lat: center.lat, lng: center.lng + OFF },
+      { lat: center.lat, lng: center.lng - OFF },
+    ];
+    for (const c of offsets) {
+      collect(await fetchPois(c));
+      if (others.length >= 9) break;
+    }
+    if (others.length > 9) others.length = 9;
   }
   // Real appliance shops first (name or category says 'appliance'),
   // then by distance — POI text search is loose, so relevance leads.
