@@ -219,7 +219,7 @@
   // One automatic retry behind a timeout: a cold function or a dropped
   // connection on the visitor's network must not dead-end the panel on
   // the first try (PT-227 D-11).
-  function fetchJson(url, opts, timeoutMs) {
+  function fetchJson(url, opts, timeoutMs, retries) {
     function attempt(left) {
       var ctl = window.AbortController ? new AbortController() : null;
       var timer = ctl ? setTimeout(function () { ctl.abort(); }, timeoutMs) : null;
@@ -234,7 +234,7 @@
           throw err;
         });
     }
-    return attempt(1);
+    return attempt(retries == null ? 1 : retries);
   }
   var myCoords = null;
   var coordsSettled = false;
@@ -310,25 +310,91 @@
       localBox.appendChild(pager);
     }
   }
+  var searchSeq = 0;
+  function countLine(data) {
+    return data.count ? data.count + ' result' + (data.count === 1 ? '' : 's') : 'No matches — try different words, or call (844) 460-7038.';
+  }
+  function renderFull(data, q) {
+    lastQuery = q;
+    status.textContent = countLine(data);
+    renderRecs(data.recommendations);
+    renderLocal(data.local, q);
+    renderResults(data.results);
+  }
+  // Results-first rendering (PT-227 D-17, PT-289): the platform leg
+  // answers in about a second and paints immediately; the federated
+  // super leg (shop, open web, nearby listings) runs in parallel and
+  // re-renders the full merged set when it lands. The panel never
+  // blocks on the slowest source, and if the super leg times out the
+  // platform results stay standing. Final content and ranking are the
+  // super response's, exactly as before — only the wait changes.
   function doSearch(q, page, keepAnswer) {
     if (!q) return;
     if (typeof page === 'boolean') { keepAnswer = page; page = 1; }
     page = page || 1;
     if (!keepAnswer) answer.style.display = 'none';
     status.textContent = 'Searching everything…';
+    var seq = ++searchSeq;
+    if (page > 1) {
+      // Pager taps re-run the federated leg alone, as before — the
+      // nearby listings they page through live only in that response.
+      withCoords(q, function () {
+        var url = API + '/turbo-search/search?sources=super&limit=6&page=' + page + '&q=' + encodeURIComponent(q);
+        if (myCoords) url += '&lat=' + myCoords.lat + '&lng=' + myCoords.lng;
+        fetchJson(url, null, 25000)
+          .then(function (data) {
+            if (seq !== searchSeq) return;
+            if (!data.ok) { status.textContent = 'Search hit a problem — please try again.'; return; }
+            renderFull(data, q);
+          })
+          .catch(function () { if (seq === searchSeq) status.textContent = 'Search hit a problem — please try again.'; });
+      });
+      return;
+    }
+    var st = { fastOk: false, fastFailed: false, superOk: false, superSettled: false };
+    function superFailed() {
+      st.superSettled = true;
+      if (st.fastOk) {
+        status.textContent = status.textContent.replace(' · still searching the web and nearby…', '');
+      } else if (st.fastFailed) {
+        status.textContent = 'Search hit a problem — please try again.';
+      }
+    }
+    // Fast leg: platform results, fired at once — no geolocation wait.
+    fetchJson(API + '/turbo-search/search?limit=6&page=1&q=' + encodeURIComponent(q), null, 12000)
+      .then(function (data) {
+        if (seq !== searchSeq || st.superOk) return;
+        if (!data.ok) {
+          st.fastFailed = true;
+          if (st.superSettled) status.textContent = 'Search hit a problem — please try again.';
+          return;
+        }
+        st.fastOk = true;
+        lastQuery = q;
+        status.textContent = countLine(data) + (st.superSettled ? '' : ' · still searching the web and nearby…');
+        renderRecs(data.recommendations);
+        renderLocal(null, q);
+        renderResults(data.results);
+      })
+      .catch(function () {
+        st.fastFailed = true;
+        if (seq === searchSeq && st.superSettled && !st.superOk) status.textContent = 'Search hit a problem — please try again.';
+      });
+    // Full leg: the federated super search, in parallel. No retry —
+    // a retry would double the web leg's cost and the visitor's wait;
+    // the platform results above already cover the visitor.
     withCoords(q, function () {
       var url = API + '/turbo-search/search?sources=super&limit=6&page=' + page + '&q=' + encodeURIComponent(q);
       if (myCoords) url += '&lat=' + myCoords.lat + '&lng=' + myCoords.lng;
-      fetchJson(url, null, 25000)
+      fetchJson(url, null, 20000, 0)
         .then(function (data) {
-          if (!data.ok) { status.textContent = 'Search hit a problem — please try again.'; return; }
-          lastQuery = q;
-          status.textContent = data.count ? data.count + ' result' + (data.count === 1 ? '' : 's') : 'No matches — try different words, or call (844) 460-7038.';
-          renderRecs(data.recommendations);
-          renderLocal(data.local, q);
-          renderResults(data.results);
+          if (seq !== searchSeq) return;
+          if (!data.ok) { superFailed(); return; }
+          st.superOk = true;
+          st.superSettled = true;
+          renderFull(data, q);
         })
-        .catch(function () { status.textContent = 'Search hit a problem — please try again.'; });
+        .catch(function () { if (seq === searchSeq) superFailed(); });
     });
   }
   function doAsk(q) {
