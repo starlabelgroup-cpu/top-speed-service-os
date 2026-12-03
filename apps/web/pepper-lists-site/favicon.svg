@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 960 960">
+<defs>
+<linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#0E4A33"/><stop offset="1" stop-color="#061F14"/>
+</linearGradient>
+<linearGradient id="body" x1="0" y1="0" x2="0.5" y2="1">
+<stop offset="0" stop-color="#FF9A3D"/><stop offset="0.45" stop-color="#F4502A"/><stop offset="1" stop-color="#C01419"/>
+</linearGradient>
+<linearGradient id="stem" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#8FE388"/><stop offset="1" stop-color="#2F9E44"/>
+</linearGradient>
+<linearGradient id="tear" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#7DD7FC"/><stop offset="1" stop-color="#2FA8E0"/>
+</linearGradient>
+</defs>
+<rect x="30" y="30" width="900" height="900" rx="230" fill="url(#tile)"/>
+<rect x="30" y="30" width="900" height="900" rx="230" fill="none" stroke="#8FE388" stroke-width="12"/>
+<ellipse cx="480" cy="180" rx="330" ry="120" fill="#FFFFFF" opacity="0.05"/>
+<path d="M496 262 C508 188 562 138 642 122 C598 174 578 214 570 254 C544 272 510 274 496 262 Z" fill="url(#stem)"/>
+<path d="M402 306 C442 246 556 242 592 300 C556 328 440 332 402 306 Z" fill="url(#stem)"/>
+<path d="M486 292 C606 300 682 402 676 548 C670 692 596 806 470 862 C478 862 486 864 494 862 C380 838 296 716 290 566 C284 424 352 318 486 292 Z" fill="url(#B8121A)"/>
+<path d="M486 292 C600 300 672 404 664 546 C657 682 590 788 478 848 C392 800 322 700 314 580 C305 442 366 316 486 292 Z" fill="url(#body)"/>
+<path d="M368 372 C336 446 332 534 356 616" fill="none" stroke="#FFFFFF" stroke-width="30" stroke-linecap="round" opacity="0.35"/>
+<path d="M398 500 Q438 458 478 500" fill="none" stroke="#40100A" stroke-width="27" stroke-linecap="round"/>
+<path d="M512 500 Q552 458 592 500" fill="none" stroke="#40100A" stroke-width="27" stroke-linecap="round"/>
+<path d="M404 556 C414 650 458 696 494 696 C530 696 574 650 584 556 C532 580 456 580 404 556 Z" fill="#571208"/>
+<path d="M416 560 C462 580 526 580 572 560 L566 588 C524 604 462 604 422 588 Z" fill="#FFFFFF"/>
+<path d="M448 660 Q494 632 540 660 Q526 688 494 690 Q462 688 448 660 Z" fill="#FF8FA3"/>
+<path d="M322 398 C346 440 360 464 360 488 A38 38 0 1 1 284 488 C284 464 298 440 322 398 Z" fill="url(#tear)"/>
+<path d="M652 398 C676 440 690 464 690 488 A38 38 0 1 1 614 488 C614 464 628 440 652 398 Z" fill="url(#tear)"/>
+<circle cx="308" cy="482" r="9" fill="#FFFFFF" opacity="0.8"/>
+<circle cx="638" cy="482" r="9" fill="#FFFFFF" opacity="0.8"/>
+</svg>
