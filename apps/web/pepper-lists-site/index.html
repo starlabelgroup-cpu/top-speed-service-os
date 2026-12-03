@@ -1343,6 +1343,8 @@ input[type=file].plb-file{margin-top:5px;color:var(--muted);font-size:14px}
 .plt-state.na{color:#FF9D94;border:1px solid rgba(240,68,56,.5)}
 .plt-divchips{display:flex;flex-wrap:wrap;gap:9px}
 .plt-divchip{border:1px solid #22301f;background:var(--panel);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;color:var(--ink)}
+a.plt-divchip{text-decoration:none;display:inline-block;cursor:pointer}
+a.plt-divchip:hover{border-color:var(--red,#E5161A)}
 .plt-divchip i{font-style:normal;font-weight:800;font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-left:7px}
 .plt-divchip i.live{color:var(--lime)} .plt-divchip i.new{color:var(--amber)} .plt-divchip i.plan{color:var(--muted)}
 </style>
@@ -1646,7 +1648,7 @@ input[type=file].plb-file{margin-top:5px;color:var(--muted);font-size:14px}
   <div class="plt-chan">
     <div class="plt-chancard"><h3>Facebook Marketplace</h3><span class="plt-state live">Connected via Pepper</span><p>You confirm the listing and Pepper posts it from the Top Speed account — the real post URL is logged on your record, and the post can be taken down the same way.</p></div>
     <div class="plt-chancard"><h3>Facebook Commerce</h3><span class="plt-state setup">In setup</span><p>Full Meta catalog sync waits on Meta's app review — an owner step inside Meta Business Settings. Marketplace posting above already works today.</p></div>
-    <div class="plt-chancard"><h3>Google Shopping</h3><span class="plt-state setup">Feed ready</span><p>Your live listings already flow into a standard Google product feed, rebuilt from the live feed every hour. It appears in Google Shopping when the Merchant Center account is created and claims the feed — an owner signup. <a href="https://top-speed-service-os.vercel.app/api/v1/pepper-lists/feeds/google.xml">See the live feed</a></p></div>
+    <div class="plt-chancard"><h3>Google Shopping</h3><span class="plt-state live">Connected</span><p>Your live listings flow into a standard Google product feed, connected to the Top Speed Merchant Center account. Google fetches the feed daily, and approved products appear in Google Shopping and free listings — the first Pepper Lists product was approved on December 1. <a href="https://top-speed-service-os.vercel.app/api/v1/pepper-lists/feeds/google.xml">See the live feed</a></p></div>
     <div class="plt-chancard"><h3>eBay</h3><span class="plt-state owner">Needs your account</span><p>eBay's developer and seller approval comes first. The connector gets built the moment that approval lands.</p></div>
     <div class="plt-chancard"><h3>Amazon</h3><span class="plt-state owner">Needs your account</span><p>Amazon Selling Partner access needs a Professional seller account and Amazon's own approval process.</p></div>
     <div class="plt-chancard"><h3>TikTok Shop</h3><span class="plt-state owner">Needs your account</span><p>TikTok Shop seller registration and partner approval come first — then listings sync like the other channels.</p></div>
@@ -1657,20 +1659,20 @@ input[type=file].plb-file{margin-top:5px;color:var(--muted);font-size:14px}
   <h2>The Commerce OS <span class="lime">divisions</span></h2>
   <p class="sub">Fourteen divisions, one platform. <b style="color:var(--ink)">New</b> means launched with this upgrade; <b style="color:var(--ink)">Planned</b> is on the blueprint and labeled honestly until it's built.</p>
   <div class="plt-divchips">
-    <span class="plt-divchip">Pepperlists Shop<i class="live">Live</i></span>
-    <span class="plt-divchip">Pepperlists Local<i class="live">Live</i></span>
-    <span class="plt-divchip">Pepperlists Pro<i class="live">Live</i></span>
-    <span class="plt-divchip">Pepperlists Wholesale<i class="new">New</i></span>
-    <span class="plt-divchip">Pepperlists Stores<i class="live">Live</i></span>
-    <span class="plt-divchip">Pepperlists Express<i class="plan">Planned</i></span>
-    <span class="plt-divchip">Pepperlists Pay<i class="plan">Planned</i></span>
-    <span class="plt-divchip">Pepperlists Ads<i class="live">Live</i></span>
-    <span class="plt-divchip">Pepperlists Live<i class="plan">Planned</i></span>
-    <span class="plt-divchip">Pepperlists Deals<i class="live">Live</i></span>
-    <span class="plt-divchip">Pepperlists Auctions<i class="new">New</i></span>
-    <span class="plt-divchip">Pepperlists Services<i class="live">Live</i></span>
-    <span class="plt-divchip">Pepperlists AI<i class="live">Live</i></span>
-    <span class="plt-divchip">Pepperlists Commerce OS<i class="live">Live</i></span>
+    <a class="plt-divchip" href="/pepper-lists-site/shop/">Pepperlists Shop<i class="live">Live</i></a>
+    <a class="plt-divchip" href="/pepper-lists-site/local/">Pepperlists Local<i class="live">Live</i></a>
+    <a class="plt-divchip" href="/pepper-lists-site/pro/">Pepperlists Pro<i class="live">Live</i></a>
+    <a class="plt-divchip" href="/pepper-lists-site/wholesale/">Pepperlists Wholesale<i class="new">New</i></a>
+    <a class="plt-divchip" href="/pepper-lists-site/stores/">Pepperlists Stores<i class="live">Live</i></a>
+    <a class="plt-divchip" href="/pepper-lists-site/express/">Pepperlists Express<i class="plan">Planned</i></a>
+    <a class="plt-divchip" href="/pepper-lists-site/pay/">Pepperlists Pay<i class="plan">Planned</i></a>
+    <a class="plt-divchip" href="/pepper-lists-site/ads/">Pepperlists Ads<i class="live">Live</i></a>
+    <a class="plt-divchip" href="/pepper-lists-site/live/">Pepperlists Live<i class="plan">Planned</i></a>
+    <a class="plt-divchip" href="/pepper-lists-site/deals/">Pepperlists Deals<i class="live">Live</i></a>
+    <a class="plt-divchip" href="/pepper-lists-site/auctions/">Pepperlists Auctions<i class="new">New</i></a>
+    <a class="plt-divchip" href="/pepper-lists-site/services/">Pepperlists Services<i class="live">Live</i></a>
+    <a class="plt-divchip" href="/pepper-lists-site/ai/">Pepperlists AI<i class="live">Live</i></a>
+    <a class="plt-divchip" href="/pepper-lists-site/commerce-os/">Pepperlists Commerce OS<i class="live">Live</i></a>
   </div>
 </section>
 <section id="pepper-ai" style="padding-top:0">
