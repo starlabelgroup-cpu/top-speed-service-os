@@ -283,20 +283,6 @@ export const SYSTEM_MAP_AREAS = [
     related: ['book-os', 'crm'],
     keywords: ['pro booking', 'speedy pro booking', 'call booking', 'phone booking', 'staff booking form'],
   },
-  {
-    id: 'cococane-express',
-    name: 'CocoCane Express',
-    group: 'Bookings, Dispatch & Customers',
-    location: 'topspeedserviceos.com/cococane-express',
-    url: '/cococane-express',
-    purpose: 'The CocoCane staff console: coconut and sugarcane orders, locations and the stock board. Stock starts at zero and is entered by staff — nothing shows available until a real count is entered.',
-    access: 'All staff (DISPATCHER, COMPANY_ADMIN, COMPANY_OWNER, PLATFORM_ADMIN)',
-    accessLabel: 'STAFF ONLY',
-    accessRoles: ['DISPATCHER', 'COMPANY_ADMIN', 'COMPANY_OWNER', 'PLATFORM_ADMIN'],
-    actions: ['Work CocoCane orders', 'Enter and adjust stock counts', 'Manage locations and products'],
-    related: ['book-os'],
-    keywords: ['cococane', 'cococane express', 'coconut orders', 'sugarcane', 'stock board'],
-  },
 
   /* --------------------------- Accounts & Access --------------------------- */
   {
