@@ -161,6 +161,61 @@ for (const part of CATALOG_PARTS) {
   });
 }
 
+// ---- Pepper Lists: ALL products, services, businesses, information ------
+// Ramone directive 2026-12-03: every Pepper Lists catalog product, service,
+// business and information record joins the Turbo AI Search engine database
+// for all sections, so Turbo Search on every platform, app, website,
+// landing page and city page finds them. Source of truth stays
+// services/plCatalog.js; these docs are its search-corpus projection.
+// Catalog docs are labeled as catalog records in their body text — they
+// are product knowledge, never seller listings.
+import { CATALOG_PRODUCTS as PL_PRODUCTS, BUSINESSES as PL_BUSINESSES, SERVICES as PL_SERVICES, INFO as PL_INFO } from '../services/plCatalog.js';
+const PL_SITE = 'https://pepperlists.com/pepper-lists-site';
+for (const p of PL_PRODUCTS) {
+  add({
+    id: `pl-product:${p.slug}`,
+    type: 'product',
+    visibility: 'public',
+    title: p.title,
+    body: `${p.blurb} Pepper Lists catalog record (product knowledge for search and AI identification — not a seller listing). Typical price guide: ${p.priceGuide}. Find live listings and sellers on Pepper Lists.`,
+    url: `${PL_SITE}/shop`,
+    keywords: `${(p.keywords || []).join(' ')} pepper lists marketplace buy sell ${p.category}`,
+  });
+}
+for (const b of PL_BUSINESSES) {
+  add({
+    id: `pl-business:${b.slug}`,
+    type: 'business',
+    visibility: 'public',
+    title: b.name,
+    body: `${b.blurb}${b.city ? ` Based in ${b.city}.` : ''} Listed on Pepper Lists.`,
+    url: b.url || PL_SITE,
+    keywords: `${(b.keywords || []).join(' ')} pepper lists business ${b.city || ''}`,
+  });
+}
+for (const s of PL_SERVICES) {
+  add({
+    id: `pl-service:${s.slug}`,
+    type: 'service',
+    visibility: 'public',
+    title: s.name,
+    body: `${s.blurb} Offered by ${s.provider || 'Top Speed Appliance'} — book through Pepper Lists or Top Speed Appliance.`,
+    url: s.url || PL_SITE,
+    keywords: `${(s.keywords || []).join(' ')} pepper lists service book`,
+  });
+}
+for (const i of PL_INFO) {
+  add({
+    id: `pl-info:${i.slug}`,
+    type: 'page',
+    visibility: 'public',
+    title: i.name,
+    body: `${i.blurb} Pepper Lists platform information.`,
+    url: i.url || PL_SITE,
+    keywords: `${(i.keywords || []).join(' ')} pepper lists`,
+  });
+}
+
 export const TURBO_SEARCH_DOCS = docs;
 export const TURBO_SEARCH_DOC_BY_ID = new Map(docs.map((d) => [d.id, d]));
 export function turboDocText(doc) {
