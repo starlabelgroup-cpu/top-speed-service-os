@@ -311,12 +311,18 @@ router.get('/pepper-lists/feeds/google.xml', async (req, res) => {
     const facts = parseListingFacts(listing);
     if (!facts || !facts.title || !facts.priceCents) continue;
     const photos = await photoUrlsFor(listing);
+    /* Google requires a real product photo — a listing without one
+       cannot be approved in Merchant Center, so it stays on Pepper
+       Lists only until the seller adds photos (Ramone directive
+       2026-12-03: ALL listings to Google Shopping — every listing
+       that meets Google's own minimums flows automatically). */
+    if (!photos.length) continue;
     const cond = /^new/i.test(facts.condition || '') ? 'new' : 'used';
     items.push('<item>'
       + '<g:id>' + xmlEsc(listing.reference || listing.id) + '</g:id>'
       + '<g:title>' + xmlEsc(facts.title.slice(0, 150)) + '</g:title>'
       + '<g:description>' + xmlEsc((facts.description || facts.title).slice(0, 5000)) + '</g:description>'
-      + '<g:link>https://pepperlists.com/pepper-lists-site</g:link>'
+      + '<g:link>' + xmlEsc('https://pepperlists.com/listing/' + encodeURIComponent(listing.reference || listing.id)) + '</g:link>'
       + (photos[0] ? '<g:image_link>' + xmlEsc('https://top-speed-service-os.vercel.app' + photos[0]) + '</g:image_link>' : '')
       + '<g:price>' + (facts.priceCents / 100).toFixed(2) + ' USD</g:price>'
       + '<g:availability>in_stock</g:availability>'

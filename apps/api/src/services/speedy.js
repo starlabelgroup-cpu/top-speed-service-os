@@ -13,6 +13,12 @@ import { formatKnowledgeForPrompt, knowledgeStats, searchKnowledge } from '../kn
 import { createInvite, getReferralStatusForCode, resolveCode } from './referrals.js';
 import { buildOrderTrail } from './superapp.js';
 import { store } from '../data/store.js';
+import { createConnectionRecord } from '../db/connectionsRepo.js';
+import { upsertListingProfile } from '../db/listingTrustRepo.js';
+import { notifySubmission } from './notifications.js';
+import { sellerListingsFor } from './pepperSyndication.js';
+import { listPublicListings } from './pepperListings.js';
+import { searchLocal } from './plCatalog.js';
 
 /**
  * Speedy — the Top Speed Service OS Assistant Manager (AI customer assistant), powered by OpenAI.
@@ -205,6 +211,67 @@ const SPEEDY_TOOLS = [
   },
   {
     type: 'function',
+    name: 'pepper_lists_search',
+    description:
+      'Search Pepper Lists (pepperlists.com) for products, local businesses, services and information, optionally near a city or ZIP. Use when someone asks what is for sale, who offers a service, or what is available near them on Pepper Lists. Real seller listings come first; catalog entries are product knowledge, not a specific seller\u2019s item.',
+    strict: true,
+    parameters: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        query: { type: 'string', description: 'What they are looking for, in their words.' },
+        city: { type: ['string', 'null'], description: 'City to search near, if they named one, else null.' },
+        zip: { type: ['string', 'null'], description: 'ZIP code to search near, if they gave one, else null.' },
+      },
+      required: ['query', 'city', 'zip'],
+    },
+  },
+  {
+    type: 'function',
+    name: 'pepper_lists_draft_listing',
+    description:
+      'Draft a Pepper Lists listing with a seller from their description of the item. Returns the listing categories and conditions plus, when a catalog match exists, its typical-price guide — a SUGGESTION only: the seller always sets their own final price, and you never present the guide as their price. Present the draft, ask the seller to confirm or edit it and to name their price, and only then use pepper_lists_create_listing.',
+    strict: true,
+    parameters: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        itemDescription: { type: 'string', description: 'The item, in the seller\u2019s words.' },
+        condition: { type: ['string', 'null'], description: 'One of: New, Used - like new, Used - good, Used - fair — or null if the seller has not said.' },
+      },
+      required: ['itemDescription', 'condition'],
+    },
+  },
+  {
+    type: 'function',
+    name: 'pepper_lists_create_listing',
+    description:
+      'Create a REAL Pepper Lists listing in the signed-in seller\u2019s own account. Call ONLY after reading the exact listing back to the seller (title, category, condition, the seller\u2019s own price, description), asking "Should I post it?", and getting an explicit yes — set customerConfirmed to true only then. The price MUST be the seller\u2019s own number; never invent one. The seller must be signed in to Pepper Lists; if they are not, the tool says so and you direct them to sign in or create a free account at pepperlists.com first. Facebook Marketplace posting is handled by Pepper (the Muse agent) after the listing exists — never promise the seller a Facebook post time.',
+    strict: true,
+    parameters: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        title: { type: 'string', description: 'The listing title the seller approved.' },
+        category: { type: 'string', description: 'One of the Pepper Lists listing categories returned by pepper_lists_draft_listing.' },
+        condition: { type: 'string', description: 'One of: New, Used - like new, Used - good, Used - fair.' },
+        priceCents: { type: 'number', description: 'The seller\u2019s own price in cents (2500 = $25.00).' },
+        description: { type: ['string', 'null'], description: 'The approved description, or null.' },
+        customerConfirmed: { type: 'boolean', description: 'True only after the seller explicitly said yes to posting this exact listing.' },
+      },
+      required: ['title', 'category', 'condition', 'priceCents', 'description', 'customerConfirmed'],
+    },
+  },
+  {
+    type: 'function',
+    name: 'pepper_lists_my_listings',
+    description:
+      'List the signed-in seller\u2019s own Pepper Lists listings (title, price, condition, date listed). Use when a signed-in seller asks what they have listed. If they are not signed in, the tool says so — you can only look up the account they are signed in with.',
+    strict: true,
+    parameters: { type: 'object', additionalProperties: false, properties: {}, required: [] },
+  },
+  {
+    type: 'function',
     name: 'search_knowledge',
     description:
       'Search the Top Speed knowledge base — live site facts (pricing, coverage, offers), the platform glossary (what each app, door, and program is), and appliance industry guides (symptoms, maintenance, repair-vs-replace, brands). Use it when a question is not already answered by your instructions. Returns grounded entries: state Top Speed facts ONLY from returned entries, never from memory or invention.',
@@ -236,7 +303,7 @@ const SPEEDY_TOOLS = [
   },
 ];
 
-async function executeSpeedyTool(call) {
+async function executeSpeedyTool(call, ctx = {}) {
   let args = {};
   try { args = JSON.parse(call.arguments || '{}'); } catch { args = {}; }
   if (call.name === 'send_referral_invite') {
@@ -287,6 +354,102 @@ async function executeSpeedyTool(call) {
       // Self-referral, a disabled program, and validation failures come
       // back as plain tool results the model can explain to the customer.
       return { sent: false, error: error?.code || 'INVITE_FAILED', message: error?.message || 'The invite could not be sent.' };
+    }
+  }
+  if (call.name === 'pepper_lists_search') {
+    const query = String(args.query || '').trim();
+    if (!query) return { found: false, message: 'Ask what they are looking for first.' };
+    const local = searchLocal(query, { city: args.city || undefined, zip: args.zip || undefined, limit: 8 });
+    const q = query.toLowerCase();
+    const listings = listPublicListings()
+      .filter((l) => String(l.title || '').toLowerCase().includes(q) || String(l.category || '').toLowerCase().includes(q))
+      .slice(0, 5)
+      .map((l) => ({ reference: l.reference, title: l.title, price: l.priceCents != null ? `$${(l.priceCents / 100).toFixed(2)}` : null, condition: l.condition || null }));
+    return {
+      found: listings.length + local.results.length > 0,
+      location: local.location,
+      listings,
+      results: local.results.map((r) => ({ kind: r.kind, title: r.title, blurb: r.blurb, priceGuide: r.priceGuide || null, city: r.city || null, provider: r.provider || null })),
+      message: 'Answer from these results only. Listings are real items for sale. Catalog entries are product knowledge — call their price a "typical price guide", never a specific seller\u2019s price.',
+    };
+  }
+  if (call.name === 'pepper_lists_draft_listing') {
+    const desc = String(args.itemDescription || '').trim();
+    if (!desc) return { drafted: false, message: 'Ask the seller to describe the item first.' };
+    const match = searchLocal(desc, { type: 'catalog', limit: 1 }).results[0] || null;
+    return {
+      drafted: true,
+      catalogMatch: match ? { title: match.title, category: match.category, typicalPriceGuide: match.priceGuide, about: match.blurb } : null,
+      categories: LISTING_CATEGORIES,
+      conditions: LISTING_CONDITIONS,
+      sellerCondition: args.condition || null,
+      message: 'Build the draft with the seller: a clear title from their description, an honest description, one category from the list, and their condition. If a catalog match exists, you may offer its typical price guide as a suggestion only — the seller sets the final price. Read the finished draft back and ask if they want it posted.',
+    };
+  }
+  if (call.name === 'pepper_lists_my_listings') {
+    const user = ctx.userId ? store.users.get(ctx.userId) : null;
+    if (!user) {
+      return { signedIn: false, message: 'Tell the seller to sign in at pepperlists.com (or create a free account) and ask again — you can only look up the listings of the account they are signed in with.' };
+    }
+    const mine = sellerListingsFor(user).map(({ listing }) => ({
+      reference: listing.reference, title: listing.title,
+      price: listing.priceCents != null ? `$${(listing.priceCents / 100).toFixed(2)}` : null,
+      condition: listing.condition || null, listedOn: listing.createdAt || null,
+    }));
+    return {
+      signedIn: true, count: mine.length, listings: mine,
+      message: mine.length ? 'Report exactly these listings — no others.' : 'They have no listings yet. Offer to draft their first one with pepper_lists_draft_listing.',
+    };
+  }
+  if (call.name === 'pepper_lists_create_listing') {
+    // Consent is enforced HERE, in code (same pattern as
+    // send_referral_invite): no explicit seller yes, no listing.
+    if (args.customerConfirmed !== true) {
+      return {
+        created: false, confirmationRequired: true,
+        message: 'Do NOT create this listing yet. Read back the exact listing — title, category, condition, the seller\u2019s own price and description — then ask "Should I post it?" Call pepper_lists_create_listing again with customerConfirmed=true only after the seller explicitly says yes.',
+      };
+    }
+    const user = ctx.userId ? store.users.get(ctx.userId) : null;
+    if (!user) {
+      return { created: false, error: 'SIGN_IN_REQUIRED', message: 'Tell the seller to sign in at pepperlists.com first (accounts are free and complete on the spot), then ask you to post it again. Never ask for their password.' };
+    }
+    const title = String(args.title || '').trim();
+    const category = String(args.category || '').trim();
+    const condition = String(args.condition || '').trim();
+    const priceCents = Math.round(Number(args.priceCents || 0));
+    if (title.length < 3 || !LISTING_CATEGORIES.includes(category) || !LISTING_CONDITIONS.includes(condition) || !(priceCents >= 1)) {
+      return { created: false, error: 'LISTING_INCOMPLETE', message: 'The listing needs a title (3+ characters), a valid category, a valid condition, and the seller\u2019s own price. Collect what is missing from the seller — never invent a price.' };
+    }
+    const name = [user.firstName, user.lastName].filter(Boolean).join(' ').trim() || user.email || 'Pepper Lists seller';
+    const email = user.email || undefined;
+    const phone = String(user.phone || '').trim();
+    if (!phone) {
+      return { created: false, error: 'PHONE_REQUIRED', message: 'A contact phone is required on a listing and none is on this account. Ask the seller for the phone buyers should reach and have them add it in their Pepper Lists profile, or finish the listing in the Sell flow on pepperlists.com — do not post without it.' };
+    }
+    const description = String(args.description || '').trim();
+    const lines = [
+      `Listing title: ${title}`,
+      `Category: ${category}`,
+      `Condition: ${condition}`,
+      `Price: $${(priceCents / 100).toFixed(2)} (set by the seller)`,
+      ...(description ? [`Description: ${description}`] : []),
+      'Media attached: none',
+      'Confirmed by the seller in Speedy chat after review — post to Facebook Marketplace.',
+      `Submitted by signed-in Pepper Lists account ${email || ''}`.trim(),
+    ];
+    try {
+      const record = await createConnectionRecord({
+        name, phone, email, type: 'PEPPER_LISTS_SELL', source: 'pepper-lists', message: lines.join('\n'),
+      });
+      try { await upsertListingProfile(record.id, { sellerUserId: user.id }); } catch { /* profile is failure-tolerant, as in the Sell route */ }
+      try { notifySubmission({ kind: 'PEPPER_LISTS_SELL', reference: record.reference, submitter: { name, phone, email }, lines: lines.slice(0, 5), source: 'pepper-lists' }); } catch { /* notify is failure-tolerant */ }
+      return {
+        created: true, reference: record.reference,
+        message: 'The listing is created in the seller\u2019s own account and live on Pepper Lists. Tell them they can add photos any time from their seller dashboard (chat-created listings start without photos), and that Pepper (the Muse agent) handles Facebook Marketplace posting from here — never promise a Facebook post time you do not have.',
+      };
+    } catch (error) {
+      return { created: false, error: 'CREATE_FAILED', message: String(error?.message || error) };
     }
   }
   if (call.name === 'search_knowledge') {
@@ -486,7 +649,7 @@ function logChatTiming(path, rounds, startedAt) {
 /* --------------------------------- chat ---------------------------------- */
 
 /** history: prior turns [{ role: 'user'|'assistant', content }], oldest first. */
-export async function speedyChat({ message, history = [], language } = {}) {
+export async function speedyChat({ message, history = [], language, userId = null } = {}) {
   const startedAt = Date.now();
   // Governance layer 1: the deterministic pre-screen. A matched category
   // is answered by policy (and its action performed) without the model.
@@ -566,7 +729,7 @@ export async function speedyChat({ message, history = [], language } = {}) {
       outputs.push({
         type: 'function_call_output',
         call_id: call.call_id,
-        output: JSON.stringify(await executeSpeedyTool(call)),
+        output: JSON.stringify(await executeSpeedyTool(call, { userId })),
       });
     }
     body = await responsesRequest({

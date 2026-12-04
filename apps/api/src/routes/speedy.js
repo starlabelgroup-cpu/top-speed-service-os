@@ -128,7 +128,7 @@ router.post('/speedy/chat', optionalAuthenticate, async (req, res) => {
   let result = null;
   if (speedyStatus().configured) {
     try {
-      result = await speedyChat(parsed.data);
+      result = await speedyChat({ ...parsed.data, userId });
     } catch (error) {
       console.error(JSON.stringify({
         level: 'error',
