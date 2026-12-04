@@ -5,7 +5,7 @@
  * the bytes live in assets/pepperListsFavicons.js and are proxied
  * same-host: /pepper-lists-site/favicon.ico, favicon-192.png,
  * favicon-512.png, apple-touch-icon.png and the root /favicon.ico on
- * pepperlists.com all land here.
+ * pepperlists.com all land here. (Deployment re-trigger 2026-12-03.)
  */
 import { Router } from 'express';
 import {
