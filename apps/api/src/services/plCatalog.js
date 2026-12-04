@@ -1,3 +1,5 @@
+import { uploadedAsCatalogResults } from './aiOverlay.js';
+
 // ─── Super Pepper Lists — AI Product Catalog + Universal Search Database ───
 // Ramone directive 2026-12-03: a super advanced AI product catalog database
 // by categories with placeholder images, plus a super advanced search
@@ -423,6 +425,16 @@ export function searchLocal(rawQ, opts = {}) {
     if (loc && (rec.kind === 'business' || rec.kind === 'service') && boost === 0 && (rec.area || []).length) continue;
     scored.push({ rec, score: base + boost });
   }
+  // Uploaded catalog records (AI Search Manager upload connectors) join
+  // the same ranking — labeled source 'upload' in the result view below.
+  for (const rec of uploadedAsCatalogResults()) {
+    if (typeFilter && !typeFilter.has(rec.kind)) continue;
+    if (catFilter && String(rec.category || '').toLowerCase() !== catFilter) continue;
+    if (marketFilter && String(rec.market || '').toLowerCase() !== marketFilter) continue;
+    const base = queryTokens.length ? scoreRecord(rec, queryTokens, q.toLowerCase()) : 1;
+    if (queryTokens.length && base <= 0) continue;
+    scored.push({ rec, score: base + locationBoost(rec, loc) });
+  }
   scored.sort((a, b) => b.score - a.score);
   return {
     location: loc,
@@ -441,6 +453,7 @@ export function searchLocal(rawQ, opts = {}) {
       url: rec.url || null,
       verified: rec.verified || false,
       image: `/pepper-lists/catalog/img/${(SUBCATEGORIES.find((s) => s.slug === rec.category) || {}).image || 'default'}.png`,
+      source: rec.source || 'database',
       score,
     })),
   };

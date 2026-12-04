@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { speedyChat, speedyDiagnose, speedyExtractBooking, speedyExtractBulk, speedyStatus } from '../services/speedy.js';
+import { logAiActivity } from '../services/aiSearchActivity.js';
 import { governanceGate } from '../services/speedyPolicy.js';
 import { composeFallbackAnswer } from '../knowledge/index.js';
 import { normalizeCityName, resolveArea } from '../config/serviceAreas.js';
@@ -141,6 +142,7 @@ router.post('/speedy/chat', optionalAuthenticate, async (req, res) => {
   }
 
   if (result) {
+    logAiActivity({ engine: 'speedy', kind: 'chat', query: message, source: source || 'speedy-chat', provider: result.model || null });
     // Capture AFTER the reply is composed, bounded + error-swallowed:
     // a capture failure can never break or noticeably slow the chat.
     const session = await captureSafely(() =>

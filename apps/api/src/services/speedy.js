@@ -573,6 +573,18 @@ const ACTION_INTENT_PATTERNS = [
   /\bmy (job|booking|appointment|repair|technician)\b/i,
   // A quote or price for THEIR job (generic price questions are KB).
   /\bquote\b/i,
+  // Pepper Lists marketplace ACTIONS (2026-12-03): buying/searching the
+  // live marketplace, selling, drafting or posting a listing, and a
+  // seller asking about their own listings all need the Pepper Lists
+  // tools — without this, the fast path narrates "let me check" with no
+  // tools attached. Program-terms questions ("how does selling work",
+  // "what does it cost") stay knowledge: the terms are in the KB.
+  /\bpepper ?lists?\b[^.?!]{0,40}\b(sell|selling|list|listing|buy|for sale|search|find)\b/i,
+  /\b(sell|selling|list|post) (my|a|an|this|that)\b[^.?!]{0,30}\b(on pepper|pepper ?lists?|marketplace)\b/i,
+  /\bfor sale on pepper/i,
+  /\bmy listings?\b/i,
+  /\b(draft|create|post) (a |my )?listing\b/i,
+  /\bwhat('s| is| are) for sale\b/i,
   /\b(how much|what) (will|would|is) my\b/i,
   /\bmy\b[^.?!]{0,20}\b(cost|price)\b/i,
   // A human, a callback, or anything account-specific.

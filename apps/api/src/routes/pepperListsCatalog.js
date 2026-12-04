@@ -19,6 +19,7 @@ import { listPublicListings, listingPhotoUrl } from '../services/pepperListings.
 import { searchLocal, catalogBrowse, categoryTree, resolveLocation } from '../services/plCatalog.js';
 import * as PL_IMAGES from '../services/plCatalogImages.js';
 import { turboAsk, turboStatus } from '../services/turboSearch.js';
+import { logAiActivity } from '../services/aiSearchActivity.js';
 
 const router = Router();
 
@@ -139,6 +140,7 @@ router.get('/pepper-lists/search', async (req, res) => {
     }
   }
 
+  logAiActivity({ engine: 'turbo', kind: 'pl-search', query: q, source: 'pepper-lists', results: listings.length + local.results.length, location: loc?.city || null });
   res.json({
     query: q,
     location: loc,

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Search Database Manager — Top Speed Service OS</title>
+<link rel="icon" href="/favicon.ico">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<style>
+  :root{--bg:#060D1D;--panel:#0B1B33;--panel2:#0E2440;--line:#1D3A5F;--ink:#F5F7FB;--muted:#9DB4D0;--red:#E94E5C;--lime:#B7E33C;--gold:#F5B942}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:22px 18px 60px}
+  header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  header.top h1{font-size:24px;margin:0;letter-spacing:.01em}
+  header.top h1 span{color:var(--red)}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:18px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .tile b{display:block;font-size:22px;line-height:1.15}
+  .tile span{color:var(--muted);font-size:12.5px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+  .panel h2{margin:0 0 4px;font-size:18px}
+  .panel h2 i{font-style:normal;color:var(--red)}
+  .panel .note{color:var(--muted);font-size:13px;margin:0 0 12px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+  .chip{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:3px 10px;font-size:12.5px;color:var(--ink)}
+  .chip b{color:var(--lime)}
+  .chip.warn b{color:var(--gold)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+  input[type=text],select,textarea{background:#081426;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;font-size:14px}
+  textarea{width:100%;min-height:110px}
+  input[type=text]{flex:1;min-width:180px}
+  button{background:linear-gradient(180deg,#F4502A,#E5161A 55%,#C01419);color:#fff;border:none;border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+  button.alt{background:var(--panel2);border:1px solid var(--line);color:var(--ink)}
+  button.small{padding:5px 10px;font-size:12.5px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  .out{background:#081426;border:1px solid var(--line);border-radius:12px;padding:12px 14px;white-space:pre-wrap;word-break:break-word;font-size:14px;min-height:20px}
+  .muted{color:var(--muted)} .err{color:var(--red)}
+  a{color:var(--lime)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:820px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>AI Search <span>Database Manager</span></h1>
+    <span style="margin-left:auto"></span>
+    <button class="alt small" type="button" onclick="signOut()">Sign out</button>
+  </header>
+  <p class="sub">Turbo AI Powered Search + Super Speedy AI — one workstation console for every AI search in the Service OS. Data from every surface flows back here. Connected to the ApplianceMan dashboard.</p>
+
+  <div class="tiles" id="tiles"><div class="tile"><b>…</b><span>Loading the estate</span></div></div>
+
+  <section class="panel" id="turboPanel">
+    <h2>Turbo AI <i>Search Engine</i> — Database Manager</h2>
+    <p class="note">The corpus behind Turbo AI Powered Search on every platform, app, website, landing page and city page. Providers report their true status — an engine is only “connected” when it really answers.</p>
+    <div class="chips" id="providers"></div>
+    <div class="chips" id="byType"></div>
+    <h3 style="margin:14px 0 6px;font-size:15px">Browse the corpus</h3>
+    <div class="row">
+      <select id="corpusType"><option value="">All types</option></select>
+      <input type="text" id="corpusQ" placeholder="Filter by words in the record…">
+      <button type="button" onclick="loadCorpus()">Browse</button>
+    </div>
+    <div id="corpusOut"><p class="muted">Pick a type or press Browse.</p></div>
+    <h3 style="margin:16px 0 6px;font-size:15px">Test the engine</h3>
+    <div class="row">
+      <input type="text" id="testQ" placeholder="Try: sectional sofa · refrigerator repair 33301 · how much is the diagnostic">
+      <button type="button" onclick="testSearch()">Test search</button>
+      <button class="alt" type="button" onclick="testAsk()">Test AI answer</button>
+    </div>
+    <div class="out" id="testOut">Results will appear here.</div>
+  </section>
+
+  <section class="panel" id="speedyPanel">
+    <h2>Super Speedy <i>AI</i> — Database Manager</h2>
+    <p class="note">Speedy’s engine, knowledge base and task tools — including the Pepper Lists tools (search, draft, consent-gated posting, my listings). Facebook Marketplace, Commerce and the Seller App are Pepper’s (Muse agent) responsibility — Speedy reports channel states but never posts to Facebook.</p>
+    <div class="chips" id="speedyChips"></div>
+    <div class="row">
+      <input type="text" id="speedyQ" placeholder="Test Speedy: How do I sell on Pepper Lists? · What sofas are for sale on Pepper Lists?">
+      <button type="button" onclick="testSpeedy()">Test Speedy chat</button>
+    </div>
+    <div class="out" id="speedyOut">Speedy’s reply will appear here.</div>
+  </section>
+
+  <section class="panel" id="uploadPanel">
+    <h2>Upload <i>Connectors</i></h2>
+    <p class="note">Upload database information — products, services, businesses, places, people, things, parts and more. <b>Search corpus</b> uploads flow into Turbo AI Search on every surface; <b>Pepper Lists catalog</b> uploads flow into Pepper Lists search. Uploaded records keyword-rank until the embedding pass covers them. Format per record: title + body required; kind, category, url and keywords optional. Paste JSON (an array of records) or pick a CSV file with title,body headers.</p>
+    <div class="row">
+      <select id="upTarget"><option value="corpus">Search corpus (Turbo AI)</option><option value="catalog">Pepper Lists catalog</option></select>
+      <select id="upKind"></select>
+      <input type="file" id="upFile" accept=".csv,.json">
+      <button type="button" onclick="doUpload()">Upload records</button>
+    </div>
+    <textarea id="upText" placeholder='[{"title":"Example Product","body":"What it is, who it is for, key facts.","keywords":["example","product"]}]'></textarea>
+    <p class="muted" id="upMsg" role="status"></p>
+    <div id="uploadsOut"><p class="muted">Uploaded records will list here.</p></div>
+  </section>
+
+  <div class="grid2">
+    <section class="panel">
+      <h2>Pepper Lists <i>Catalog</i></h2>
+      <p class="note">The AI catalog + connector registry feeding Pepper Lists search.</p>
+      <div class="chips" id="plChips"></div>
+    </section>
+    <section class="panel">
+      <h2>Live <i>Activity</i></h2>
+      <p class="note">Every AI search and chat on this deployment flows back here — newest first. Live operations feed; it resets when the deployment restarts.</p>
+      <div class="row"><button class="alt small" type="button" onclick="loadActivity()">Refresh activity</button></div>
+      <div id="activityOut"><p class="muted">Loading…</p></div>
+    </section>
+  </div>
+</div>
+
+<script>
+var API = '/api/v1';
+function token(){ try { return localStorage.getItem('tsos_token') || ''; } catch(e){ return ''; } }
+function signOut(){ try { localStorage.removeItem('tsos_token'); } catch(e){} location.reload(); }
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function api(path, opts){
+  opts = opts || {}; opts.headers = Object.assign({'Content-Type':'application/json','Authorization':'Bearer ' + token()}, opts.headers || {});
+  return fetch(API + path, opts).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error || ('status ' + r.status)); return j; }); });
+}
+function tile(b, s){ return '<div class="tile"><b>' + esc(b) + '</b><span>' + esc(s) + '</span></div>'; }
+
+function loadStatus(){
+  api('/ai-search/status').then(function(j){
+    var t = j.turbo, s = j.speedy, a = j.activity, u = j.uploads, pl = j.pepperListsCatalog, c = j.connectors;
+    document.getElementById('tiles').innerHTML =
+      tile(t.documents, 'Turbo corpus documents') +
+      tile(t.embeddedDocuments + ' (' + t.embeddingCoverage + '%)', 'Embedded for AI ranking') +
+      tile(u.total, 'Uploaded records live') +
+      tile(s.configured ? 'On' : 'Off', 'Speedy AI — ' + (s.model || 'not configured')) +
+      tile(pl.catalogProducts + pl.businesses + pl.services + pl.info, 'Pepper Lists records') +
+      tile(a.total, 'Activity events (this deployment)');
+    document.getElementById('providers').innerHTML = (t.providers || []).map(function(p){
+      return '<span class="chip' + (p.status === 'CONNECTED' ? '' : ' warn') + '">' + esc(p.name || p.id) + ' · <b>' + esc(p.status) + '</b></span>';
+    }).join('');
+    document.getElementById('byType').innerHTML = Object.keys(t.byType || {}).map(function(k){
+      return '<span class="chip">' + esc(k) + ' · <b>' + esc(t.byType[k]) + '</b></span>';
+    }).join('');
+    var sel = document.getElementById('corpusType');
+    sel.innerHTML = '<option value="">All types</option>' + Object.keys(t.byType || {}).map(function(k){ return '<option value="' + esc(k) + '">' + esc(k) + '</option>'; }).join('');
+    document.getElementById('speedyChips').innerHTML =
+      '<span class="chip">Engine · <b>' + (s.configured ? 'CONNECTED' : 'NOT CONFIGURED') + '</b></span>' +
+      '<span class="chip">Model · <b>' + esc(s.model || '—') + '</b></span>' +
+      '<span class="chip">Knowledge sections · <b>' + esc(s.knowledgeSections) + '</b></span>' +
+      (s.tools || []).map(function(x){ return '<span class="chip">' + esc(x) + '</span>'; }).join('');
+    document.getElementById('plChips').innerHTML =
+      '<span class="chip">Products · <b>' + esc(pl.catalogProducts) + '</b></span>' +
+      '<span class="chip">Businesses · <b>' + esc(pl.businesses) + '</b></span>' +
+      '<span class="chip">Services · <b>' + esc(pl.services) + '</b></span>' +
+      '<span class="chip">Info · <b>' + esc(pl.info) + '</b></span>' +
+      '<span class="chip">Connectors · <b>' + esc(c.connected) + '/' + esc(c.total) + ' connected</b></span>';
+    var kinds = document.getElementById('upKind');
+    kinds.innerHTML = (u.kinds || []).map(function(k){ return '<option value="' + esc(k) + '">' + esc(k) + '</option>'; }).join('');
+  }).catch(function(e){
+    document.getElementById('tiles').innerHTML = '<div class="tile"><b class="err">Sign-in needed</b><span>' + esc(e.message) + ' — staff sign-in opens this console.</span></div>';
+  });
+}
+
+function loadCorpus(){
+  var type = document.getElementById('corpusType').value;
+  var q = document.getElementById('corpusQ').value.trim();
+  var path = '/ai-search/corpus?limit=50' + (type ? '&type=' + encodeURIComponent(type) : '') + (q ? '&q=' + encodeURIComponent(q) : '');
+  var out = document.getElementById('corpusOut');
+  out.innerHTML = '<p class="muted">Loading…</p>';
+  api(path).then(function(j){
+    if(!j.docs.length){ out.innerHTML = '<p class="muted">No records match.</p>'; return; }
+    var h = '<p class="muted">' + esc(j.total) + ' records</p><table><tr><th>Type</th><th>Title</th><th>Source</th><th>Record</th></tr>';
+    j.docs.forEach(function(d){
+      h += '<tr><td>' + esc(d.type) + '</td><td>' + esc(d.title) + '</td><td>' + esc(d.source) + '</td><td class="muted">' + esc(d.snippet) + '…</td></tr>';
+    });
+    out.innerHTML = h + '</table>';
+  }).catch(function(e){ out.innerHTML = '<p class="err">' + esc(e.message) + '</p>'; });
+}
+
+function testSearch(){
+  var q = document.getElementById('testQ').value.trim(); if(!q) return;
+  var out = document.getElementById('testOut'); out.textContent = 'Searching…';
+  api('/ai-search/test-search', {method:'POST', body: JSON.stringify({q:q, limit:8})}).then(function(j){
+    out.textContent = (j.results || []).map(function(r, i){ return (i+1) + '. [' + (r.type || '') + '] ' + (r.title || '') + (r.url ? ' — ' + r.url : ''); }).join('\n') || 'No results.';
+  }).catch(function(e){ out.textContent = 'Error: ' + e.message; });
+}
+function testAsk(){
+  var q = document.getElementById('testQ').value.trim(); if(!q) return;
+  var out = document.getElementById('testOut'); out.textContent = 'Asking the AI…';
+  api('/ai-search/test-ask', {method:'POST', body: JSON.stringify({q:q})}).then(function(j){
+    out.textContent = (j.answer || 'No answer returned.') + (j.provider ? '\n\n— answered by ' + j.provider : '');
+  }).catch(function(e){ out.textContent = 'Error: ' + e.message; });
+}
+function testSpeedy(){
+  var q = document.getElementById('speedyQ').value.trim(); if(!q) return;
+  var out = document.getElementById('speedyOut'); out.textContent = 'Speedy is thinking…';
+  api('/ai-search/test-speedy', {method:'POST', body: JSON.stringify({message:q})}).then(function(j){
+    out.textContent = j.reply || 'No reply.';
+  }).catch(function(e){ out.textContent = 'Error: ' + e.message; });
+}
+
+function parseCsv(text){
+  var lines = text.split(/\r?\n/).filter(function(l){ return l.trim(); });
+  if(lines.length < 2) return [];
+  var head = lines[0].split(',').map(function(h){ return h.trim().toLowerCase(); });
+  var ti = head.indexOf('title'), bi = head.indexOf('body');
+  if(ti < 0 || bi < 0) return [];
+  return lines.slice(1).map(function(l){
+    var cells = l.split(',');
+    return { title: (cells[ti] || '').trim(), body: (cells[bi] || '').trim() };
+  }).filter(function(r){ return r.title && r.body; });
+}
+function doUpload(){
+  var msg = document.getElementById('upMsg');
+  var target = document.getElementById('upTarget').value;
+  var kind = document.getElementById('upKind').value;
+  var file = document.getElementById('upFile').files[0];
+  function send(records){
+    if(!records.length){ msg.textContent = 'No records found — paste a JSON array or choose a CSV file.'; return; }
+    records = records.map(function(r){ r.target = target; if(!r.type) r.type = kind; return r; });
+    msg.textContent = 'Uploading ' + records.length + ' records…';
+    api('/ai-search/upload', {method:'POST', body: JSON.stringify({docs: records})}).then(function(j){
+      msg.textContent = 'Uploaded ' + j.added + ' records. Totals now: ' + j.uploads.total + ' uploaded (' + j.uploads.corpus + ' corpus, ' + j.uploads.catalog + ' catalog).';
+      loadUploads(); loadStatus();
+    }).catch(function(e){ msg.textContent = 'Upload failed: ' + e.message; });
+  }
+  if(file){
+    var reader = new FileReader();
+    reader.onload = function(){
+      var text = String(reader.result || '');
+      try { send(file.name.endsWith('.json') ? JSON.parse(text) : parseCsv(text)); }
+      catch(e){ msg.textContent = 'Could not parse that file: ' + e.message; }
+    };
+    reader.readAsText(file);
+  } else {
+    var text = document.getElementById('upText').value.trim();
+    try { send(text ? JSON.parse(text) : []); }
+    catch(e){ msg.textContent = 'JSON parse error: ' + e.message; }
+  }
+}
+function loadUploads(){
+  api('/ai-search/uploads').then(function(j){
+    var out = document.getElementById('uploadsOut');
+    if(!j.uploads.length){ out.innerHTML = '<p class="muted">No uploaded records yet.</p>'; return; }
+    var h = '<table><tr><th>Kind</th><th>Target</th><th>Title</th><th></th></tr>';
+    j.uploads.forEach(function(u){
+      h += '<tr><td>' + esc(u.type) + '</td><td>' + esc(u.target) + '</td><td>' + esc(u.title) + '</td><td><button class="alt small" type="button" onclick="delUpload(\'' + esc(u.id) + '\')">Remove</button></td></tr>';
+    });
+    out.innerHTML = h + '</table>';
+  }).catch(function(){});
+}
+function delUpload(id){
+  api('/ai-search/uploads/' + encodeURIComponent(id), {method:'DELETE'}).then(function(){ loadUploads(); loadStatus(); });
+}
+function loadActivity(){
+  var out = document.getElementById('activityOut');
+  api('/ai-search/activity?limit=30').then(function(j){
+    if(!j.events.length){ out.innerHTML = '<p class="muted">No activity yet on this deployment — run any search or chat and it lands here.</p>'; return; }
+    var h = '<table><tr><th>When</th><th>Engine</th><th>Kind</th><th>Query</th><th>Results</th></tr>';
+    j.events.forEach(function(e){
+      h += '<tr><td class="muted">' + esc(String(e.at || '').slice(11, 19)) + '</td><td>' + esc(e.engine) + '</td><td>' + esc(e.kind) + '</td><td>' + esc(e.query) + '</td><td>' + esc(e.results == null ? '—' : e.results) + '</td></tr>';
+    });
+    out.innerHTML = h + '</table>';
+  }).catch(function(e){ out.innerHTML = '<p class="err">' + esc(e.message) + '</p>'; });
+}
+
+loadStatus(); loadUploads(); loadActivity();
+</script>
+</body>
+</html>

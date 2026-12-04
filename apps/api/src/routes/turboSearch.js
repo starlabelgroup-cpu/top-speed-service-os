@@ -16,6 +16,7 @@
  */
 import { Router } from 'express';
 import { turboSearch, turboAsk, turboStatus } from '../services/turboSearch.js';
+import { logAiActivity } from '../services/aiSearchActivity.js';
 import { turboSuperSearch, turboSourceStatus } from '../services/turboSearchSources.js';
 import { authenticate, requireRole } from '../middleware/auth.js';
 import { ROLES } from '../config/security.js';
@@ -49,6 +50,7 @@ router.get('/turbo-search/search', async (req, res) => {
       return res.json({ ok: true, ...out });
     }
     const out = await turboSearch(q, { limit: req.query.limit, types: types.length ? types : undefined });
+    logAiActivity({ engine: 'turbo', kind: 'search', query: q, source: 'turbo-search', results: (out.results || []).length });
     res.json({ ok: true, ...out });
   } catch (err) {
     res.status(500).json({ ok: false, error: 'search failed' });
@@ -66,6 +68,7 @@ router.post('/turbo-search/ask', async (req, res) => {
       provider: req.body?.provider || undefined,
       model: req.body?.model || undefined,
     });
+    logAiActivity({ engine: 'turbo', kind: 'ask', query: question, source: 'turbo-ask', provider: out?.provider || null });
     res.json({ ok: true, ...out });
   } catch (err) {
     if (err.code === 'PROVIDER_NOT_CONNECTED') {

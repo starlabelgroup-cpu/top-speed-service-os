@@ -41,13 +41,25 @@ function tokenize(text) {
     .map((t) => (t.length > 3 && t.endsWith('s') && !t.endsWith('ss') ? t.slice(0, -1) : t));
 }
 const docTokens = new Map();
-for (const doc of TURBO_SEARCH_DOCS) {
-  docTokens.set(doc.id, {
+function tokensForDoc(doc) {
+  return {
     title: new Set(tokenize(doc.title)),
     keywords: new Set(tokenize(doc.keywords || '')),
     body: new Set(tokenize(doc.body)),
     sku: doc.type === 'part' ? doc.id.slice('part:'.length).toLowerCase() : null,
-  });
+  };
+}
+for (const doc of TURBO_SEARCH_DOCS) {
+  docTokens.set(doc.id, tokensForDoc(doc));
+}
+// Uploaded records (AI Search Manager upload connectors) join the pool
+// at query time with on-the-fly tokens; they keyword-rank until an
+// embedding pass covers them.
+import { uploadedAsCorpusDocs } from './aiOverlay.js';
+function tokensFor(doc) {
+  let t = docTokens.get(doc.id);
+  if (!t) { t = tokensForDoc(doc); docTokens.set(doc.id, t); }
+  return t;
 }
 function keywordScore(query, tokens, doc) {
   const raw = String(query || '').toLowerCase();
@@ -94,7 +106,7 @@ function snippet(doc, query) {
 export async function turboSearch(query, opts = {}) {
   const limit = Math.min(Math.max(parseInt(opts.limit, 10) || 8, 1), 25);
   const types = Array.isArray(opts.types) && opts.types.length ? new Set(opts.types) : null;
-  const pool = TURBO_SEARCH_DOCS.filter(
+  const pool = [...TURBO_SEARCH_DOCS, ...uploadedAsCorpusDocs()].filter(
     (d) => (opts.staff ? true : d.visibility === 'public') && (!types || types.has(d.type)),
   );
   let queryVec = 'embedding' in opts ? opts.embedding : null;
@@ -106,7 +118,7 @@ export async function turboSearch(query, opts = {}) {
       embeddingError = err.message;
     }
   }
-  const kw = pool.map((doc) => ({ doc, score: keywordScore(query, docTokens.get(doc.id), doc) }));
+  const kw = pool.map((doc) => ({ doc, score: keywordScore(query, tokensFor(doc), doc) }));
   const kwRanked = [...kw].sort((a, b) => b.score - a.score);
   const kwRank = new Map(kwRanked.map((entry, i) => [entry.doc.id, i + 1]));
 
