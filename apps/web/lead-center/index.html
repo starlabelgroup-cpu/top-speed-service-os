@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lead Center — Top Speed Service OS</title>
+<link rel="icon" href="/favicon.ico">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<style>
+  :root{--bg:#060D1D;--panel:#0B1B33;--panel2:#0E2440;--line:#1D3A5F;--ink:#F5F7FB;--muted:#9DB4D0;--red:#E94E5C;--lime:#B7E33C;--gold:#F5B942}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+  .wrap{max-width:1280px;margin:0 auto;padding:22px 18px 60px}
+  header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  header.top h1{font-size:24px;margin:0;letter-spacing:.01em}
+  header.top h1 span{color:var(--red)}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:18px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .tile b{display:block;font-size:22px;line-height:1.15}
+  .tile span{color:var(--muted);font-size:12.5px}
+  .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;align-items:start}
+  .col{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;min-height:120px}
+  .col h2{margin:0 0 2px;font-size:15.5px}
+  .col .cnt{color:var(--muted);font-size:12.5px;margin-bottom:8px}
+  .col .cnt b{color:var(--lime)}
+  .card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+  .card .nm{font-weight:800}
+  .card .meta{font-size:12.5px;color:var(--muted)}
+  .card .meta b{color:var(--ink);font-weight:600}
+  .card .val{color:var(--lime);font-weight:700;font-size:13px}
+  .card .spd{color:var(--gold);font-size:12.5px}
+  .moves{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+  button{background:linear-gradient(180deg,#F4502A,#E5161A 55%,#C01419);color:#fff;border:none;border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+  button.alt{background:var(--panel2);border:1px solid var(--line);color:var(--ink)}
+  button.small{padding:4px 9px;font-size:12px}
+  .err{background:#3A0E14;border:1px solid var(--red);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+  .empty{color:var(--muted);font-size:13px;padding:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Lead <span>Center</span></h1>
+    <button class="alt small" id="refreshBtn" type="button">Refresh</button>
+    <button class="alt small" id="signOutBtn" type="button">Sign out</button>
+  </header>
+  <p class="sub">Every lead on one board, in the six stages — the Speedy.io lead engine's home. Booked and Converted are earned from the booking itself, never set by hand. The dialer is disabled until the Twilio ISV steps and the TCPA legal review clear.</p>
+
+  <div id="errBox"></div>
+
+  <div class="tiles">
+    <div class="tile"><b id="tTotal">—</b><span>Leads on the board</span></div>
+    <div class="tile"><b id="tSpeed">—</b><span>Median speed-to-lead (measured leads)</span></div>
+    <div class="tile"><b id="tMeasured">—</b><span>Leads with a recorded first touch</span></div>
+    <div class="tile"><b>Disabled</b><span>Dialer — Twilio ISV + legal gates</span></div>
+  </div>
+
+  <div class="board" id="board"><p class="empty">Loading…</p></div>
+</div>
+
+<script>
+var API = 'https://top-speed-service-os.vercel.app/api/v1';
+function token(){ try { return localStorage.getItem('tsos_token') || ''; } catch(e){ return ''; } }
+function esc(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function api(path, opts){
+  opts = opts || {}; opts.headers = opts.headers || {};
+  var t = token(); if (t) opts.headers['Authorization'] = 'Bearer ' + t;
+  if (opts.body) opts.headers['Content-Type'] = 'application/json';
+  return fetch(API + path, opts).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error || ('status ' + r.status)); return j; }); });
+}
+function showErr(msg){ document.getElementById('errBox').innerHTML = '<div class="err">' + esc(msg) + '</div>'; }
+function money(cents){ return cents == null ? '' : '$' + (cents / 100).toLocaleString('en-US', { maximumFractionDigits: 0 }); }
+var MOVES = [
+  { id: 'QUALIFIED', label: 'Qualified' },
+  { id: 'CONFIRMED', label: 'Confirmed' },
+  { id: 'ESTIMATE_SENT', label: 'Estimate sent' },
+  { id: 'REVIEWING', label: 'Reviewing' },
+  { id: 'LOST', label: 'Lost' }
+];
+
+function cardHtml(lead){
+  var meta = [];
+  if (lead.typeLabel) meta.push(esc(lead.typeLabel));
+  if (lead.city) meta.push(esc(lead.city));
+  if (lead.service) meta.push(esc(lead.service));
+  var src = [];
+  if (lead.source) src.push(esc(lead.source));
+  if (lead.via) src.push('via ' + esc(lead.via));
+  var moves = MOVES.filter(function(m){ return m.id !== lead.leadStage; }).map(function(m){
+    return '<button type="button" class="alt small" data-move="' + m.id + '" data-id="' + esc(lead.id) + '">' + m.label + '</button>';
+  }).join('');
+  return '<div class="card"><div class="nm">' + esc(lead.name || 'Unnamed lead') + '</div>' +
+    (meta.length ? '<div class="meta">' + meta.join(' · ') + '</div>' : '') +
+    (src.length ? '<div class="meta">' + src.join(' · ') + '</div>' : '') +
+    (lead.bookingReference ? '<div class="meta">Booking <b>' + esc(lead.bookingReference) + '</b>' + (lead.bookingStatus ? ' · ' + esc(lead.bookingStatus) : '') + '</div>' : '') +
+    (lead.valueCents != null ? '<div class="val">' + esc(money(lead.valueCents)) + '</div>' : '') +
+    (lead.speedToLeadMinutes != null ? '<div class="spd">First touch in ' + lead.speedToLeadMinutes + ' min</div>' : '<div class="meta">First touch not recorded</div>') +
+    '<div class="moves">' + moves + '</div></div>';
+}
+
+function render(board){
+  document.getElementById('tTotal').textContent = board.totalLeads;
+  var s = board.speedToLead;
+  document.getElementById('tSpeed').textContent = s.medianMinutes == null ? 'Not recorded yet' : s.medianMinutes + ' min';
+  document.getElementById('tMeasured').textContent = s.measured + ' of ' + board.totalLeads;
+  var html = '';
+  board.columns.forEach(function(col){
+    html += '<div class="col"><h2>' + esc(col.label) + '</h2><div class="cnt"><b>' + col.count + '</b> lead' + (col.count === 1 ? '' : 's') +
+      (col.valueCents != null ? ' · ' + esc(money(col.valueCents)) + ' in play' : '') + '</div>' +
+      (col.leads.length ? col.leads.map(cardHtml).join('') : '<p class="empty">No leads in this stage.</p>') + '</div>';
+  });
+  document.getElementById('board').innerHTML = html;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-move]'), function(btn){
+    btn.addEventListener('click', function(){
+      btn.disabled = true;
+      api('/lead-center/' + encodeURIComponent(btn.getAttribute('data-id')) + '/stage', {
+        method: 'POST', body: JSON.stringify({ stage: btn.getAttribute('data-move') })
+      }).then(load).catch(function(e){ showErr('Stage move failed: ' + e.message); btn.disabled = false; });
+    });
+  });
+}
+
+function load(){
+  api('/lead-center/board').then(function(j){ render(j.data); }).catch(function(e){ showErr('Could not load the Lead Center: ' + e.message); });
+}
+document.getElementById('refreshBtn').addEventListener('click', load);
+document.getElementById('signOutBtn').addEventListener('click', function(){ try { localStorage.removeItem('tsos_token'); } catch(e){} location.reload(); });
+if (!token()) { showErr('You are signed out — the Lead Center loads after staff sign-in.'); } else { load(); }
+</script>
+</body>
+</html>

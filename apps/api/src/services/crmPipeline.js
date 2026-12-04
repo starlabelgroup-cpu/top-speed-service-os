@@ -39,12 +39,13 @@ import { invoiceMoney, latestEstimate } from './jobMoney.js';
  * invented, defaulted, or estimated for display.
  */
 
-export const PIPELINE_STAGES = ['NEW', 'CONTACTED', 'ESTIMATE', 'WON', 'LOST'];
+export const PIPELINE_STAGES = ['NEW', 'CONTACTED', 'ESTIMATE', 'REVIEWING', 'WON', 'LOST'];
 
 export const PIPELINE_STAGE_LABELS = {
   NEW: 'New',
   CONTACTED: 'Contacted',
   ESTIMATE: 'Estimate',
+  REVIEWING: 'Reviewing quote',
   WON: 'Won',
   LOST: 'Lost',
 };
