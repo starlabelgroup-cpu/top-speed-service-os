@@ -1,3 +1,4 @@
+// PT-314 Lead Center — deploy nudge 2026-12-04 (comment only).
 // ─── Lead Center (PT-314) + Speedy.io lead engine (adopted 2026-12-04) ────
 // Ramone's pipeline, in his words (full wave, 2026-12-03):
 //   Qualified → Service need confirmed → Estimate sent →
