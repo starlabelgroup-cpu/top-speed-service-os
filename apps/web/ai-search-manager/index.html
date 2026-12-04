@@ -117,7 +117,7 @@
 </div>
 
 <script>
-var API = '/api/v1';
+var API = 'https://top-speed-service-os.vercel.app/api/v1';
 function token(){ try { return localStorage.getItem('tsos_token') || ''; } catch(e){ return ''; } }
 function signOut(){ try { localStorage.removeItem('tsos_token'); } catch(e){} location.reload(); }
 function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
