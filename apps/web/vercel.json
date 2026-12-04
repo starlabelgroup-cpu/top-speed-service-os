@@ -1484,6 +1484,56 @@
         }
       ],
       "destination": "https://top-speed-service-os.vercel.app/api/v1/pepper-lists/catalog.csv"
+    },
+    {
+      "source": "/favicon.ico",
+      "has": [{ "type": "host", "value": "pepperlists.com" }],
+      "destination": "https://top-speed-service-os.vercel.app/api/v1/pepper-lists/favicon/favicon.ico"
+    },
+    {
+      "source": "/favicon.ico",
+      "has": [{ "type": "host", "value": "www.pepperlists.com" }],
+      "destination": "https://top-speed-service-os.vercel.app/api/v1/pepper-lists/favicon/favicon.ico"
+    },
+    {
+      "source": "/pepper-lists-site/favicon.ico",
+      "has": [{ "type": "host", "value": "pepperlists.com" }],
+      "destination": "https://top-speed-service-os.vercel.app/api/v1/pepper-lists/favicon/favicon.ico"
+    },
+    {
+      "source": "/pepper-lists-site/favicon.ico",
+      "has": [{ "type": "host", "value": "www.pepperlists.com" }],
+      "destination": "https://top-speed-service-os.vercel.app/api/v1/pepper-lists/favicon/favicon.ico"
+    },
+    {
+      "source": "/pepper-lists-site/favicon-192.png",
+      "has": [{ "type": "host", "value": "pepperlists.com" }],
+      "destination": "https://top-speed-service-os.vercel.app/api/v1/pepper-lists/favicon/favicon-192.png"
+    },
+    {
+      "source": "/pepper-lists-site/favicon-192.png",
+      "has": [{ "type": "host", "value": "www.pepperlists.com" }],
+      "destination": "https://top-speed-service-os.vercel.app/api/v1/pepper-lists/favicon/favicon-192.png"
+    },
+    {
+      "source": "/pepper-lists-site/favicon-512.png",
+      "has": [{ "type": "host", "value": "pepperlists.com" }],
+      "destination": "https://top-speed-service-os.vercel.app/api/v1/pepper-lists/favicon/favicon-512.png"
+    },
+    {
+      "source": "/pepper-lists-site/favicon-512.png",
+      "has": [{ "type": "host", "value": "www.pepperlists.com" }],
+      "destination": "https://top-speed-service-os.vercel.app/api/v1/pepper-lists/favicon/favicon-512.png"
+    },
+    {
+      "source": "/pepper-lists-site/apple-touch-icon.png",
+      "has": [{ "type": "host", "value": "pepperlists.com" }],
+      "destination": "https://top-speed-service-os.vercel.app/api/v1/pepper-lists/favicon/apple-touch-icon.png"
+    },
+    {
+      "source": "/pepper-lists-site/apple-touch-icon.png",
+      "has": [{ "type": "host", "value": "www.pepperlists.com" }],
+      "destination": "https://top-speed-service-os.vercel.app/api/v1/pepper-lists/favicon/apple-touch-icon.png"
     }
   ],
   "headers": [
