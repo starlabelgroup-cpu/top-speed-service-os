@@ -27,7 +27,7 @@ export const GBP_CONFIG = {
   verified: true,
   duplicatesRemoved: '2026-12-04 (5 unverified duplicates removed; 1 business, 100% verified)',
   bookingLink: 'https://topspeedserviceos.com/book?utm_source=google&utm_medium=gbp&utm_campaign=book-online',
-  reviewLink: null, // captured from the profile 2026-12-04; wired into PT-317 when set
+  reviewLink: 'https://g.page/r/CcII31xB8cIPEBE/review', // captured from the profile 2026-12-04; the PT-317 funnel routes post-job review asks here once Ramone approves the ask template (PT-313)
   publicNameStatus: 'PENDING — Google review of the name change to Top Speed Appliance (public still shows the prior name until Google clears it)',
   residual: 'Public Contact section still shows an "Appointments: housecallpro.com" provider entry — removable only inside Housecall Pro settings.',
   cadence: 'Flywheel Advertising: daily rotation, weekly post (Mondays), monthly refresh audit — drafts wait for Ramone approval',
