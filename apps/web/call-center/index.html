@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Call Center — Speedy Dialer — Top Speed Service OS</title>
+<link rel="icon" href="/favicon.ico">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<style>
+  :root{--bg:#060D1D;--panel:#0B1B33;--panel2:#0E2440;--line:#1D3A5F;--ink:#F5F7FB;--muted:#9DB4D0;--red:#E94E5C;--lime:#B7E33C;--gold:#F5B942}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+  .wrap{max-width:1100px;margin:0 auto;padding:22px 18px 60px}
+  header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  header.top h1{font-size:24px;margin:0}
+  header.top h1 span{color:var(--red)}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+  .panel h2{margin:0 0 8px;font-size:17px}
+  .badge{display:inline-block;border-radius:999px;padding:3px 12px;font-weight:800;font-size:13px;background:#3A0E14;border:1px solid var(--red);color:#FFB3BA}
+  .gate{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
+  .gate:first-of-type{border-top:none}
+  .dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:5px;background:var(--red)}
+  .dot.done{background:var(--lime)}
+  .gate .lbl{font-weight:600}
+  .gate .note{color:var(--muted);font-size:13px}
+  .lead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+  .lead .nm{font-weight:800}
+  .lead .meta{color:var(--muted);font-size:12.5px}
+  .lead .spd{color:var(--gold);font-size:12.5px;font-weight:700}
+  button{background:linear-gradient(180deg,#F4502A,#E5161A 55%,#C01419);color:#fff;border:none;border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+  button.alt{background:var(--panel2);border:1px solid var(--line);color:var(--ink)}
+  button.small{padding:4px 9px;font-size:12px}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .err{background:#3A0E14;border:1px solid var(--red);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+  .empty{color:var(--muted)}
+  a{color:var(--lime)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Call Center — <span>Speedy Dialer</span></h1>
+    <button class="alt small" id="refreshBtn" type="button">Refresh</button>
+    <button class="alt small" id="signOutBtn" type="button">Sign out</button>
+  </header>
+  <p class="sub">The Speedy.io dialer's home. The queue below is real — it is the live Lead Center board. Dialing itself stays off until the gates clear; nothing here pretends otherwise.</p>
+
+  <div id="errBox"></div>
+
+  <div class="panel">
+    <h2>Dialer status <span class="badge" id="telBadge">…</span></h2>
+    <p class="sub" id="providerNote" style="margin:0 0 6px"></p>
+    <div id="gates"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Dialer tracking — leads dialed instantly board</h2>
+    <p class="sub" style="margin:0 0 10px">Every lead, when it arrived, its attempt state and when the next attempt is due. Cadence: 1st attempt on arrival · 2nd attempt 2 hours later · 3rd attempt next day 11:00 AM ET. Log each call you make from your phone — when the dialer activates, it writes these same records itself.</p>
+    <div id="tracking"><p class="empty">Loading…</p></div>
+  </div>
+
+  <div class="panel">
+    <h2>Call queue — fastest first touch first</h2>
+    <p class="sub" style="margin:0 0 10px">Leads with no recorded first touch sit at the top — they are the ones going cold. Work them in the <a href="/lead-center">Lead Center</a>; every stage move there starts their clock-stop.</p>
+    <div id="queue"><p class="empty">Loading…</p></div>
+  </div>
+</div>
+
+<script>
+var API = 'https://top-speed-service-os.vercel.app/api/v1';
+function token(){ try { return localStorage.getItem('tsos_token') || ''; } catch(e){ return ''; } }
+function esc(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function api(path){
+  return fetch(API + path, { headers: { 'Authorization': 'Bearer ' + token() } })
+    .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error || ('status ' + r.status)); return j; }); });
+}
+function showErr(msg){ document.getElementById('errBox').innerHTML = '<div class="err">' + esc(msg) + '</div>'; }
+
+function renderStatus(d){
+  document.getElementById('telBadge').textContent = d.telephony === 'DISABLED' ? 'Dialer disabled' : d.telephony;
+  document.getElementById('providerNote').textContent = d.providerNote || '';
+  document.getElementById('gates').innerHTML = (d.gates || []).map(function(g){
+    return '<div class="gate"><span class="dot' + (g.done ? ' done' : '') + '"></span><div><div class="lbl">' + esc(g.label) + '</div></div></div>';
+  }).join('');
+}
+
+function renderQueue(board){
+  var leads = [];
+  (board.columns || []).forEach(function(col){ (col.leads || []).forEach(function(l){ leads.push(l); }); });
+  leads.sort(function(a, b){
+    var au = a.speedToLeadMinutes == null ? 0 : 1, bu = b.speedToLeadMinutes == null ? 0 : 1;
+    if (au !== bu) return au - bu;
+    return (a.speedToLeadMinutes || 0) - (b.speedToLeadMinutes || 0);
+  });
+  if (!leads.length) { document.getElementById('queue').innerHTML = '<p class="empty">No leads on the board yet.</p>'; return; }
+  document.getElementById('queue').innerHTML = leads.map(function(l){
+    return '<div class="lead"><span class="nm">' + esc(l.name || 'Unnamed lead') + '</span>' +
+      '<span class="meta">' + esc(l.leadStage || '') + (l.city ? ' · ' + esc(l.city) : '') + (l.service ? ' · ' + esc(l.service) : '') + '</span>' +
+      (l.speedToLeadMinutes != null ? '<span class="spd">touched in ' + l.speedToLeadMinutes + ' min</span>' : '<span class="spd">no touch yet</span>') +
+      '<button type="button" disabled title="Dialer activates after the Twilio ISV steps and the TCPA legal review">Call — dialer off</button></div>';
+  }).join('');
+}
+
+function fmtTime(iso){
+  if (!iso) return '—';
+  var d = new Date(iso);
+  return isNaN(d.getTime()) ? '—' : d.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+}
+var OUTCOMES = [
+  { id: 'NO_ANSWER', label: 'No answer' },
+  { id: 'LEFT_MESSAGE', label: 'Left message' },
+  { id: 'CONTACTED', label: 'Contacted' },
+  { id: 'WRONG_NUMBER', label: 'Wrong number' }
+];
+function renderTracking(board){
+  var rows = board.rows || [];
+  if (!rows.length) { document.getElementById('tracking').innerHTML = '<p class="empty">No leads to track yet.</p>'; return; }
+  document.getElementById('tracking').innerHTML = rows.map(function(r){
+    var stopped = r.status === 'CONTACTED' || r.status === 'WRONG_NUMBER' || r.status === 'COMPLETE';
+    var btns = stopped ? '' : '<span>' + OUTCOMES.map(function(o){
+      return '<button type="button" class="alt small" data-attempt="' + o.id + '" data-id="' + esc(r.id) + '">' + o.label + '</button>';
+    }).join(' ') + '</span>';
+    return '<div class="lead"><span class="nm">' + esc(r.name || 'Unnamed lead') + '</span>' +
+      '<span class="meta">Arrived ' + esc(fmtTime(r.arrivedAt)) + (r.source ? ' · ' + esc(r.source) : '') + (r.via ? ' via ' + esc(r.via) : '') + '</span>' +
+      '<span class="spd">' + esc(r.statusLabel) + '</span>' +
+      (r.nextAttemptAt && !stopped ? '<span class="meta">Next: ' + esc(fmtTime(r.nextAttemptAt)) + '</span>' : '') + btns + '</div>';
+  }).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-attempt]'), function(btn){
+    btn.addEventListener('click', function(){
+      btn.disabled = true;
+      fetch(API + '/call-center/' + encodeURIComponent(btn.getAttribute('data-id')) + '/attempt', {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json' },
+        body: JSON.stringify({ outcome: btn.getAttribute('data-attempt') })
+      }).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error || ('status ' + r.status)); load(); }); })
+        .catch(function(e){ showErr('Could not log the attempt: ' + e.message); btn.disabled = false; });
+    });
+  });
+}
+
+function load(){
+  api('/call-center/status').then(function(j){ renderStatus(j.data); }).catch(function(e){ showErr('Could not load dialer status: ' + e.message); });
+  api('/call-center/tracking').then(function(j){ renderTracking(j.data); }).catch(function(e){ document.getElementById('tracking').innerHTML = '<p class="empty">Tracking unavailable: ' + esc(e.message) + '</p>'; });
+  api('/lead-center/board').then(function(j){ renderQueue(j.data); }).catch(function(e){ document.getElementById('queue').innerHTML = '<p class="empty">Queue unavailable: ' + esc(e.message) + '</p>'; });
+}
+document.getElementById('refreshBtn').addEventListener('click', load);
+document.getElementById('signOutBtn').addEventListener('click', function(){ try { localStorage.removeItem('tsos_token'); } catch(e){} location.reload(); });
+if (!token()) { showErr('You are signed out — the Call Center loads after staff sign-in.'); } else { load(); }
+</script>
+</body>
+</html>
