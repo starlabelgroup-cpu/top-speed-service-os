@@ -1275,6 +1275,14 @@ input[type=file].plb-file{margin-top:5px;color:var(--muted);font-size:14px}
     <a class="btn alt" href="https://topspeedserviceos.com/book">Book a Repair</a>
     <button class="btn alt" type="button" onclick="if(window.TSOpenSpeedy){window.TSOpenSpeedy();}">Talk to Speedy</button>
   </div>
+  <section class="plt-turbo" id="pltTurboPanel" style="display:none" aria-label="Turbo AI Search results">
+    <div class="plt-turbo-head">
+      <span class="plt-divchip" style="cursor:default">TURBO AI SEARCH</span>
+      <span class="plt-mini" id="pltTurboLoc"></span>
+    </div>
+    <div id="pltTurboAnswer"></div>
+    <div id="pltTurboResults"><p class="plt-mini">Searching products, businesses, services and information…</p></div>
+  </section>
   <div class="plt-trend">
     <h2>Trending on Pepperlists</h2>
     <div class="plt-trendrow">
@@ -1584,6 +1592,20 @@ a.plt-divchip:hover{border-color:var(--red,#E5161A)}
 .plt-card:hover{border-color:rgba(183,227,60,.55)}
 .plt-card img{width:100%;height:150px;object-fit:cover;display:block;background:#0c130d}
 .plt-card .plt-nophoto{height:150px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13.5px;background:#0c130d;padding:0 14px;text-align:center}
+.plt-turbo{margin:26px auto 0;max-width:1060px;text-align:left}
+.plt-turbo-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.plt-turbo-answer{background:var(--panel);border:1px solid #2c4232;border-left:4px solid var(--red,#E5161A);border-radius:14px;padding:14px 16px;margin:0 0 16px;color:var(--ink)}
+.plt-turbo-answer b{color:#FF4D3D;letter-spacing:.06em;font-size:12px}
+.plt-turbo-answer p{margin:6px 0 0;line-height:1.55}
+.plt-turbo-group{margin:0 0 18px}
+.plt-turbo-group h3{margin:0 0 10px;font-size:15px;letter-spacing:.04em;color:var(--ink)}
+.plt-turbo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.plt-titem{display:flex;gap:12px;background:var(--panel);border:1px solid #2c4232;border-radius:14px;padding:10px 12px;text-decoration:none;color:var(--ink);align-items:flex-start}
+.plt-titem:hover{border-color:rgba(255,77,61,.6)}
+.plt-titem img{width:64px;height:64px;object-fit:cover;border-radius:10px;background:#0c130d;flex:none}
+.plt-titem b{display:block;font-size:14.5px;line-height:1.3}
+.plt-titem span{display:block;color:var(--muted);font-size:12.5px;line-height:1.45;margin-top:2px}
+.plt-titem i{display:block;font-style:normal;color:#8FE388;font-size:12px;margin-top:3px}
 .plt-cardbody{padding:13px 15px 15px}
 .plt-cardbody h3{font-size:16.5px;margin:0 0 4px;line-height:1.3}
 .plt-price{font-weight:800;color:var(--lime);font-size:16px}
@@ -3896,8 +3918,57 @@ function pltSetFilter(f){
 function pltHeroSearch(e){
   if(e) e.preventDefault();
   var q=(pltEl('pltHeroQ')||{}).value||'';
-  pltSetFilter({q:q.trim()});
+  q=q.trim();
+  pltSetFilter({q:q});
+  if(q) pltTurboSearch(q);
   return false;
+}
+/* Turbo AI Search (Ramone 2026-12-03): the hero search also runs the
+   universal engine — real listings stay in the feed below; this panel
+   adds the AI answer plus the categorized local index (businesses,
+   services, catalog products, information) with ZIP/city location. */
+function pltTurboSearch(q){
+  var panel=pltEl('pltTurboPanel'); if(!panel) return;
+  panel.style.display='block';
+  var res=pltEl('pltTurboResults'), ans=pltEl('pltTurboAnswer'), loc=pltEl('pltTurboLoc');
+  if(res) res.innerHTML='<p class="plt-mini">Searching products, businesses, services and information…</p>';
+  if(ans) ans.innerHTML=''; if(loc) loc.textContent='';
+  panel.scrollIntoView({behavior:'smooth',block:'start'});
+  plApi('/pepper-lists/search?q='+encodeURIComponent(q),{timeoutMs:25000}).then(function(j){
+    pltTurboRender(j);
+  }).catch(function(){
+    if(res) res.innerHTML='<p class="plt-mini">Turbo AI Search could not load just now — the listings below still match your search.</p>';
+  });
+}
+function pltTurboRender(j){
+  var loc=pltEl('pltTurboLoc'), ans=pltEl('pltTurboAnswer'), res=pltEl('pltTurboResults');
+  if(!res) return;
+  if(loc) loc.textContent=j.location?('Near '+(j.location.city||j.location.zip||'')+(j.location.approximate?' (area match)':'')):'';
+  var ah='';
+  if(j.online&&j.online.answer){
+    ah='<div class="plt-turbo-answer"><b>TURBO AI ANSWER'+(j.online.provider?' · '+pltEsc(String(j.online.provider).toUpperCase()):'')+'</b><p>'+pltEsc(j.online.answer)+'</p></div>';
+  } else if(j.online){
+    ah='<p class="plt-mini" style="margin:0 0 12px">The AI answer is warming up — local results are below.</p>';
+  }
+  if(ans) ans.innerHTML=ah;
+  var groups=[['business','Businesses'],['service','Services'],['catalog','Products — Pepper Lists Catalog'],['info','Information']];
+  var h='';
+  groups.forEach(function(g){
+    var items=(j.local||[]).filter(function(r){ return r.kind===g[0]; });
+    if(!items.length) return;
+    h+='<div class="plt-turbo-group"><h3>'+g[1]+'</h3><div class="plt-turbo-grid">';
+    items.forEach(function(r){
+      var href=r.url||'https://pepperlists.com/pepper-lists-site/shop';
+      var meta=r.kind==='catalog' ? ('Catalog · Typical '+pltEsc(r.priceGuide||'varies'))
+        : r.kind==='business' ? pltEsc([r.city,r.phone].filter(Boolean).join(' · '))
+        : r.kind==='service' ? pltEsc(r.provider||'')
+        : 'Pepper Lists';
+      h+='<a class="plt-titem" href="'+pltEsc(href)+'"><img src="'+pltEsc(PL_API+(r.image||'/pepper-lists/catalog/img/default.png'))+'" alt="" loading="lazy"><span><b>'+pltEsc(r.title)+'</b><span>'+pltEsc(r.blurb||'')+'</span><i>'+meta+'</i></span></a>';
+    });
+    h+='</div></div>';
+  });
+  if(!h) h='<p class="plt-mini">No local matches yet — try a product, a service, a business name, or add a city or ZIP.</p>';
+  res.innerHTML=h;
 }
 function pltAppSearch(){
   var h=pltEl('pltHeroQ'); if(!h) return;
