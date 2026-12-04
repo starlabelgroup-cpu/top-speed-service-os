@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integrations Hub — Top Speed Service OS</title>
+<link rel="icon" href="/favicon.ico">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<style>
+  :root{--bg:#060D1D;--panel:#0B1B33;--panel2:#0E2440;--line:#1D3A5F;--ink:#F5F7FB;--muted:#9DB4D0;--red:#E94E5C;--lime:#B7E33C;--gold:#F5B942}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+  .wrap{max-width:1100px;margin:0 auto;padding:22px 18px 60px}
+  header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  header.top h1{font-size:24px;margin:0}
+  header.top h1 span{color:var(--red)}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .card h2{margin:0 0 4px;font-size:17px}
+  .chip{display:inline-block;border-radius:999px;padding:2px 11px;font-weight:800;font-size:12.5px;margin-left:6px;vertical-align:middle}
+  .chip.ok{background:#0E2A12;border:1px solid var(--lime);color:var(--lime)}
+  .chip.no{background:#3A0E14;border:1px solid var(--red);color:#FFB3BA}
+  .mode{color:var(--muted);font-size:13px;margin:0 0 8px}
+  .detail{margin:0 0 8px}
+  .gate{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13.5px}
+  .gate b{color:var(--gold)}
+  button{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:5px 12px;font:inherit;font-weight:700;cursor:pointer;font-size:13px}
+  .err{background:#3A0E14;border:1px solid var(--red);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+  a{color:var(--lime)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Integrations <span>Hub</span></h1>
+    <button id="refreshBtn" type="button">Refresh</button>
+    <button id="signOutBtn" type="button">Sign out</button>
+  </header>
+  <p class="sub">Every external system the Service OS touches — its true state, and the exact gate on anything not connected. Nothing here is dressed up.</p>
+
+  <div id="errBox"></div>
+  <div class="grid" id="grid"><p class="sub">Loading…</p></div>
+</div>
+
+<script>
+var API = 'https://top-speed-service-os.vercel.app/api/v1';
+function token(){ try { return localStorage.getItem('tsos_token') || ''; } catch(e){ return ''; } }
+function esc(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function showErr(msg){ document.getElementById('errBox').innerHTML = '<div class="err">' + esc(msg) + '</div>'; }
+
+function cardHtml(i){
+  var ok = i.state === 'CONNECTED';
+  var gbp = '';
+  if (i.config) {
+    var c = i.config;
+    gbp = '<div class="gate"><b>Profile:</b> ' + esc(c.profileName) + ' — ' + esc(c.profileAddress) + '<br>' +
+      '<b>Booking link:</b> ' + esc(c.bookingLink) + '<br>' +
+      '<b>Review link:</b> ' + (c.reviewLink ? esc(c.reviewLink) : 'being captured from the profile') + '<br>' +
+      '<b>Public name:</b> ' + esc(c.publicNameStatus) + '<br>' +
+      '<b>Watch:</b> ' + esc(c.residual) + '</div>';
+  }
+  return '<div class="card"><h2>' + esc(i.name) + '<span class="chip ' + (ok ? 'ok' : 'no') + '">' + esc(i.state) + '</span></h2>' +
+    '<p class="mode">' + esc(i.mode) + '</p><p class="detail">' + esc(i.detail) + '</p>' +
+    (i.gate ? '<div class="gate"><b>Gate:</b> ' + esc(i.gate) + '</div>' : '') + gbp + '</div>';
+}
+
+function load(){
+  fetch(API + '/integrations/registry', { headers: { 'Authorization': 'Bearer ' + token() } })
+    .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error || ('status ' + r.status)); return j; }); })
+    .then(function(j){ document.getElementById('grid').innerHTML = (j.data || []).map(cardHtml).join(''); })
+    .catch(function(e){ showErr('Could not load the registry: ' + e.message); });
+}
+document.getElementById('refreshBtn').addEventListener('click', load);
+document.getElementById('signOutBtn').addEventListener('click', function(){ try { localStorage.removeItem('tsos_token'); } catch(e){} location.reload(); });
+if (!token()) { showErr('You are signed out — the Integrations Hub loads after staff sign-in.'); } else { load(); }
+</script>
+</body>
+</html>
