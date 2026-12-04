@@ -212,7 +212,7 @@ footer a{color:var(--lime)}
   </span>
   <span class="pltop-in" id="plTopIn" style="display:none">
     <span class="pltop-who">Signed in as <b id="plTopWho"></b></span>
-    <button type="button" class="btn small dark" onclick="plMenuToggle()">Menu</button>
+    <button type="button" class="btn small dark" data-plmenu-btn onclick="plMenuToggle()">Menu</button>
     <button type="button" class="btn small dark" onclick="plSignOut()">Sign out</button>
   </span>
 </div>
@@ -367,7 +367,7 @@ footer a{color:var(--lime)}
   </div>
 </section>
 <div id="plApp">
-<div class="plg-acct" id="plAcctBar" style="display:none"><span>Signed in as <b id="plWho"></b></span><span style="margin-left:auto;display:flex;gap:8px"><button type="button" id="plMenuBtn" onclick="plMenuToggle()" aria-haspopup="true" aria-expanded="false">Menu</button><button type="button" onclick="plSignOut()" style="margin-left:0">Sign out</button></span></div>
+<div class="plg-acct" id="plAcctBar" style="display:none"><span>Signed in as <b id="plWho"></b></span><span style="margin-left:auto;display:flex;gap:8px"><button type="button" id="plMenuBtn" data-plmenu-btn onclick="plMenuToggle()" aria-haspopup="true" aria-expanded="false">Menu</button><button type="button" onclick="plSignOut()" style="margin-left:0">Sign out</button></span></div>
 <!-- LAUNCH PACKAGE (2026-11-21): the app menu — every Pepper Lists
      option in one place, Facebook-app style. Every entry performs a
      real action: it opens the real section below or runs the real
@@ -2328,7 +2328,7 @@ function plMenuToggle(force){
   var m=document.getElementById('plMenu'); if(!m) return;
   var open=(typeof force==='boolean')?force:(m.style.display==='none');
   m.style.display=open?'':'none';
-  var b=document.getElementById('plMenuBtn'); if(b) b.setAttribute('aria-expanded',open?'true':'false');
+  var bs=document.querySelectorAll('[data-plmenu-btn]'); for(var i=0;i<bs.length;i++) bs[i].setAttribute('aria-expanded',open?'true':'false');
   if(open && plUser){
     var n=document.getElementById('plMenuName'); if(n) n.textContent=((plUser.firstName||'')+' '+(plUser.lastName||'')).trim()||'Your account';
     var e=document.getElementById('plMenuEmail'); if(e) e.textContent=plUser.email||'';
@@ -2348,7 +2348,11 @@ function plMenuStorefront(){
 document.addEventListener('click',function(ev){
   var m=document.getElementById('plMenu'); if(!m||m.style.display==='none') return;
   if(m.contains(ev.target)) return;
-  var b=document.getElementById('plMenuBtn'); if(b&&b.contains(ev.target)) return;
+  /* BOTH Menu triggers are exempt — the header button included. Before
+     this fix the outside-click closer only knew the account-bar button,
+     so the header Menu opened and closed again inside the same click
+     (Ramone report 2026-12-03: "Menu not working at top header"). */
+  if(ev.target&&ev.target.closest&&ev.target.closest('[data-plmenu-btn]')) return;
   plMenuToggle(false);
 });
 function plSignOut(){
