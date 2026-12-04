@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Speedy AI Calendar — Top Speed Service OS</title>
+<link rel="icon" href="/favicon.ico">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<style>
+  :root{--bg:#060D1D;--panel:#0B1B33;--panel2:#0E2440;--line:#1D3A5F;--ink:#F5F7FB;--muted:#9DB4D0;--red:#E94E5C;--lime:#B7E33C;--gold:#F5B942}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:22px 18px 60px}
+  header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  header.top h1{font-size:24px;margin:0;letter-spacing:.01em}
+  header.top h1 span{color:var(--red)}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:18px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .tile b{display:block;font-size:22px;line-height:1.15}
+  .tile span{color:var(--muted);font-size:12.5px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+  .panel h2{margin:0 0 4px;font-size:18px}
+  .panel h2 i{font-style:normal;color:var(--red)}
+  .panel .note{color:var(--muted);font-size:13px;margin:0 0 12px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+  input[type=date]{background:#081426;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;font-size:14px;color-scheme:dark}
+  button{background:linear-gradient(180deg,#F4502A,#E5161A 55%,#C01419);color:#fff;border:none;border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+  button.alt{background:var(--panel2);border:1px solid var(--line);color:var(--ink)}
+  button.small{padding:5px 10px;font-size:12.5px}
+  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+  .day{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;text-align:left;color:var(--ink);font:inherit}
+  .day.sel{border-color:var(--red)}
+  .day .dow{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .day .dnum{font-size:19px;font-weight:800;line-height:1.2}
+  .day .dj{font-size:12.5px;color:var(--muted)}
+  .day .dj b{color:var(--lime)}
+  .wins{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .win{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px}
+  .win.closed{opacity:.62}
+  .win h3{margin:0 0 2px;font-size:16px}
+  .win .st{font-size:12px;font-weight:800;letter-spacing:.05em}
+  .win .st.open{color:var(--lime)} .win .st.closed{color:var(--gold)}
+  .job{border-top:1px solid var(--line);padding:8px 0 2px;margin-top:8px}
+  .job .ref{font-weight:800;color:var(--ink);text-decoration:none}
+  .job .ref:hover{color:var(--red)}
+  .job .meta{font-size:13px;color:var(--muted)}
+  .job .meta b{color:var(--ink);font-weight:600}
+  .empty{color:var(--muted);font-size:13.5px;padding:8px 0 2px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  .err{background:#3A0E14;border:1px solid var(--red);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+  @media(max-width:760px){.week{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Super Speedy <span>AI Calendar</span></h1>
+    <button class="alt small" id="signOutBtn" type="button">Sign out</button>
+  </header>
+  <p class="sub">The scheduling brain of the Service OS — the five arrival windows with their real appointed jobs, live availability, and the queue waiting on a Setter. Every number on this page is computed from live booking records. Google Calendar sync arrives with PT-324 and is not connected yet.</p>
+
+  <div id="errBox"></div>
+
+  <div class="tiles">
+    <div class="tile"><b id="tJobs">—</b><span>Jobs on the selected day</span></div>
+    <div class="tile"><b id="tOpen">—</b><span>Windows still open</span></div>
+    <div class="tile"><b id="tAwait">—</b><span>Awaiting scheduling</span></div>
+    <div class="tile"><b id="tCap">—</b><span>Office capacity settings</span></div>
+  </div>
+
+  <div class="panel">
+    <h2>This <i>week</i></h2>
+    <p class="note">Seven days starting <span id="weekStartLabel">—</span>. Tap a day to open it below.</p>
+    <div class="week" id="weekStrip"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Day <i>view</i></h2>
+    <div class="row">
+      <button class="alt" id="prevDay" type="button">← Prev day</button>
+      <input type="date" id="datePick">
+      <button class="alt" id="todayBtn" type="button">Today</button>
+      <button class="alt" id="nextDay" type="button">Next day →</button>
+    </div>
+    <p class="note" id="dayNote">Loading…</p>
+    <div class="wins" id="winGrid"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Awaiting <i>scheduling</i></h2>
+    <p class="note">Bookings with no appointment set yet — the Service Setters' worklist, oldest first.</p>
+    <div id="awaitBox"><p class="empty">Loading…</p></div>
+  </div>
+</div>
+
+<script>
+var API = '/api/v1';
+function token(){ try { return localStorage.getItem('tsos_token') || ''; } catch(e){ return ''; } }
+function esc(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function api(path){
+  var opts = { headers: {} };
+  var t = token(); if (t) opts.headers['Authorization'] = 'Bearer ' + t;
+  return fetch(API + path, opts).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error || ('status ' + r.status)); return j; }); });
+}
+function showErr(msg){
+  document.getElementById('errBox').innerHTML = '<div class="err">' + esc(msg) + '</div>';
+}
+function nyToday(){
+  var parts = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  var m = {}; parts.forEach(function(p){ m[p.type] = p.value; });
+  return m.year + '-' + m.month + '-' + m.day;
+}
+function addDays(dateStr, n){
+  var d = new Date(dateStr + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+function dowLabel(dateStr){
+  return new Date(dateStr + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
+}
+var currentDate = nyToday();
+
+function jobHtml(j){
+  var meta = [];
+  if (j.customerName) meta.push('<b>' + esc(j.customerName) + '</b>');
+  if (j.city) meta.push(esc(j.city));
+  if (j.appliance) meta.push(esc(j.appliance));
+  var line2 = [];
+  if (j.status) line2.push(esc(j.status));
+  if (j.assignee) line2.push('Tech: ' + esc(j.assignee));
+  var ref = j.referenceCode ? '<a class="ref" href="/track?t=' + encodeURIComponent(j.referenceCode) + '" target="_blank" rel="noopener">' + esc(j.referenceCode) + '</a>' : '<span class="ref">No reference</span>';
+  return '<div class="job">' + ref + '<div class="meta">' + meta.join(' · ') + '</div>' +
+    (line2.length ? '<div class="meta">' + line2.join(' · ') + '</div>' : '') + '</div>';
+}
+
+function renderDay(day){
+  document.getElementById('tJobs').textContent = day.jobsToday;
+  document.getElementById('tOpen').textContent = day.openWindows + ' / ' + day.windows.length;
+  document.getElementById('tAwait').textContent = day.awaiting.length;
+  document.getElementById('tCap').textContent = day.capacityConfigured ? 'Set in Book OS' : 'Not set yet';
+  document.getElementById('dayNote').textContent = (day.isToday ? 'Today — ' : '') + day.date + '. A window reads FULL only when the office capacity settings say so; it never blocks a booking.';
+  var html = '';
+  day.windows.forEach(function(w){
+    var closed = w.state !== 'OPEN';
+    var stateTxt = closed ? ('CLOSED' + (w.reason ? ' · ' + w.reason : '')) : 'OPEN';
+    html += '<div class="win' + (closed ? ' closed' : '') + '"><h3>' + esc(w.label) + '</h3>' +
+      '<div class="st ' + (closed ? 'closed' : 'open') + '">' + esc(stateTxt) + ' · ' + w.jobs.length + ' job' + (w.jobs.length === 1 ? '' : 's') + '</div>' +
+      (w.jobs.length ? w.jobs.map(jobHtml).join('') : '<div class="empty">No jobs appointed in this window.</div>') + '</div>';
+  });
+  document.getElementById('winGrid').innerHTML = html;
+  var ab = document.getElementById('awaitBox');
+  if (!day.awaiting.length) {
+    ab.innerHTML = '<p class="empty">Nothing waiting — every active booking has an appointment set.</p>';
+  } else {
+    var rows = day.awaiting.map(function(j){
+      return '<tr><td>' + (j.referenceCode ? '<a class="ref" href="/track?t=' + encodeURIComponent(j.referenceCode) + '" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700;text-decoration:none">' + esc(j.referenceCode) + '</a>' : '—') + '</td>' +
+        '<td>' + esc(j.customerName || '—') + '</td><td>' + esc(j.city || '—') + '</td><td>' + esc(j.appliance || '—') + '</td>' +
+        '<td>' + esc(j.preferredDate || '—') + (j.preferredWindow ? ' · ' + esc(j.preferredWindow) : '') + '</td><td>' + esc(j.status || '—') + '</td></tr>';
+    }).join('');
+    ab.innerHTML = '<table><thead><tr><th>Reference</th><th>Customer</th><th>City</th><th>Appliance</th><th>Wants</th><th>Status</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  }
+}
+
+function renderWeek(week){
+  document.getElementById('weekStartLabel').textContent = week.start;
+  var html = '';
+  week.days.forEach(function(d){
+    html += '<button type="button" class="day' + (d.date === currentDate ? ' sel' : '') + '" data-date="' + esc(d.date) + '">' +
+      '<div class="dow">' + esc(dowLabel(d.date)) + (d.isToday ? ' · Today' : '') + '</div>' +
+      '<div class="dnum">' + esc(d.date.slice(5)) + '</div>' +
+      '<div class="dj"><b>' + d.jobsTotal + '</b> job' + (d.jobsTotal === 1 ? '' : 's') + '</div></button>';
+  });
+  document.getElementById('weekStrip').innerHTML = html;
+  Array.prototype.forEach.call(document.querySelectorAll('.day'), function(el){
+    el.addEventListener('click', function(){ loadDay(el.getAttribute('data-date')); });
+  });
+}
+
+function loadDay(date){
+  currentDate = date;
+  document.getElementById('datePick').value = date;
+  api('/ai-calendar/day?date=' + encodeURIComponent(date)).then(renderDay).catch(function(e){ showErr('Could not load the day view: ' + e.message); });
+  api('/ai-calendar/week?start=' + encodeURIComponent(date)).then(renderWeek).catch(function(){});
+}
+
+document.getElementById('prevDay').addEventListener('click', function(){ loadDay(addDays(currentDate, -1)); });
+document.getElementById('nextDay').addEventListener('click', function(){ loadDay(addDays(currentDate, 1)); });
+document.getElementById('todayBtn').addEventListener('click', function(){ loadDay(nyToday()); });
+document.getElementById('datePick').addEventListener('change', function(e){ if (e.target.value) loadDay(e.target.value); });
+document.getElementById('signOutBtn').addEventListener('click', function(){ try { localStorage.removeItem('tsos_token'); } catch(e){} location.reload(); });
+
+if (!token()) {
+  showErr('You are signed out — the calendar loads after staff sign-in.');
+} else {
+  loadDay(currentDate);
+}
+</script>
+</body>
+</html>
