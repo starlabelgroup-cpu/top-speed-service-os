@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Network OS Directory — Top Speed Service OS</title>
+<link rel="icon" href="/favicon.ico">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<style>
+  :root{--bg:#060D1D;--panel:#0B1B33;--panel2:#0E2440;--line:#1D3A5F;--ink:#F5F7FB;--muted:#9DB4D0;--red:#E94E5C;--lime:#B7E33C;--gold:#F5B942}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+  .wrap{max-width:1440px;margin:0 auto;padding:22px 18px 60px}
+  header.top h1{font-size:24px;margin:0}
+  header.top h1 span{color:var(--red)}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .tile b{display:block;font-size:20px;line-height:1.2}
+  .tile span{color:var(--muted);font-size:12.5px}
+  .found{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:22px}
+  .fcard{background:linear-gradient(180deg,#0E2440,#0B1B33);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .fcard h3{margin:0 0 4px;font-size:16px}
+  .cols{columns:3 340px;column-gap:10px}
+  .col{break-inside:avoid;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+  .col h3{margin:0 0 8px;font-size:15.5px;color:var(--ink)}
+  .os{padding:5px 0;border-top:1px solid rgba(29,58,95,.5)}
+  .os:first-of-type{border-top:none}
+  .os .nm{font-weight:700;font-size:14px}
+  .os a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--muted)}
+  .os .nt{color:var(--muted);font-size:12.5px}
+  .chip{display:inline-block;padding:0 7px;border-radius:999px;font-size:10.5px;font-weight:700;border:1px solid var(--line);vertical-align:2px;margin-left:6px}
+  .ok{color:var(--lime)} .warn{color:var(--gold)} .bad{color:var(--red)} .dim{color:var(--muted)}
+  .err{background:#3A0E14;border:1px solid var(--red);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+  .note{color:var(--muted);font-size:13px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><h1>Network <span>OS Directory</span></h1></header>
+  <p class="sub">Top Speed Appliance Network — every operating system in its blueprint column. One network, shared identity, connected records, modular operating systems.</p>
+  <div id="err"></div>
+  <div class="tiles" id="tiles"></div>
+  <h2 style="font-size:19px;margin:6px 0 8px">Foundational platforms</h2>
+  <div class="found" id="found"></div>
+  <h2 style="font-size:19px;margin:6px 0 8px">The organized columns</h2>
+  <div class="cols" id="cols"></div>
+  <p class="note" id="note"></p>
+</div>
+<script>
+var API = 'https://top-speed-service-os.vercel.app/api/v1';
+function token(){ try { return localStorage.getItem('tsos_token') || ''; } catch(e){ return ''; } }
+function esc(x){ return String(x == null ? '' : x).replace(/</g,'&lt;'); }
+function chip(st){ var c = st==='LIVE' ? 'ok' : (st==='PARTIAL' ? 'warn' : (st==='GATED' ? 'bad' : 'dim')); return '<span class="chip ' + c + '">' + esc(st) + '</span>'; }
+function api(path){ return fetch(API + path, { headers: { 'Authorization': 'Bearer ' + token() } }).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error || ('status ' + r.status)); return j.data; }); }); }
+function showErr(m){ document.getElementById('err').innerHTML = '<div class="err">' + esc(m) + '</div>'; }
+function osRow(o){ var nm = o.url ? '<a href="' + esc(o.url) + '">' + esc(o.name) + '</a>' : esc(o.name); return '<div class="os"><span class="nm">' + nm + '</span>' + chip(o.state) + (o.note ? '<div class="nt">' + esc(o.note) + '</div>' : '') + '</div>'; }
+function load(){ return api('/os-directory').then(function(d){
+  document.getElementById('tiles').innerHTML =
+    '<div class="tile"><b>' + d.totalSystems + '</b><span>systems in the directory</span></div>' +
+    '<div class="tile"><b>' + d.counts.LIVE + '</b><span>LIVE</span></div>' +
+    '<div class="tile"><b>' + d.counts.PARTIAL + '</b><span>PARTIAL</span></div>' +
+    '<div class="tile"><b>' + d.counts.GATED + '</b><span>GATED</span></div>' +
+    '<div class="tile"><b>' + d.counts.PLANNED + '</b><span>PLANNED</span></div>';
+  document.getElementById('found').innerHTML = d.foundations.map(function(f){ return '<div class="fcard"><h3>' + (f.url ? '<a style="color:var(--ink);text-decoration:none" href="' + esc(f.url) + '">' + esc(f.name) + '</a>' : esc(f.name)) + chip(f.state) + '</h3><div class="nt" style="color:var(--muted);font-size:13px">' + esc(f.note) + '</div></div>'; }).join('');
+  document.getElementById('cols').innerHTML = d.columns.map(function(c){ return '<div class="col"><h3>' + esc(c.title) + '</h3>' + c.items.map(osRow).join('') + '</div>'; }).join('');
+  document.getElementById('note').textContent = d.honestyRule;
+}); }
+if (!token()) { showErr('You are signed out — the OS Directory loads after staff sign-in.'); } else { load().catch(function(e){ showErr(e.message); }); }
+</script>
+</body>
+</html>
