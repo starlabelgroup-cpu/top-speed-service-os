@@ -175,7 +175,7 @@ export const SYSTEM_MAP_AREAS = [
     group: 'Command & Consoles',
     location: 'topspeedserviceos.com/recovery',
     url: '/recovery',
-    purpose: 'The customer recovery layer (PT-319, adopted from the Customer Recovery OS starter at Ramone’s direction 2026-12-04): historical customers scored for recovery from the live CRM connections and booking history — explainable score parts (repeat service, lifetime value, open estimate, verified contact), every candidate flagged for human review, identities never auto-merged. Consent, suppression (SHA-256 hashed) and the eligibility gate live here: unknown consent is ineligible and a high score never overrides contact restrictions. Outreach happens only on Ramone’s approval, per lead.',
+    purpose: 'The customer recovery layer (PT-319, adopted from the Customer Recovery OS starter at Ramone’s direction 2026-12-04): historical customers scored for recovery from the live CRM connections and booking history — explainable score parts (repeat service, lifetime value, open estimate, verified contact), every candidate flagged for human review, identities never auto-merged. Consent, suppression (SHA-256 hashed) and the eligibility gate live here: unknown consent is ineligible and a high score never overrides contact restrictions. The recovery connections panel wires the system to its sources and channels — Google Business Profile, Google Ads, Local Services Ads, lead providers, invoices, estimates, phone numbers, email, WhatsApp, Facebook and SMS — each with its true state and gate. Outreach happens only on Ramone’s approval, per lead.',
     access: 'Staff (workstation roles)',
     accessLabel: 'STAFF ONLY',
     accessRoles: ['COMPANY_ADMIN', 'COMPANY_OWNER', 'PLATFORM_ADMIN', 'DISPATCHER'],

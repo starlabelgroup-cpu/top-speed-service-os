@@ -55,6 +55,11 @@ function load(){ return api('/recovery/board').then(function(d){
     return '<div class="card"><h3>' + esc(c.name) + ' — score ' + c.score + '</h3><p class="meta">Completed jobs <b>' + c.signals.completedWorkOrders + '</b> · lifetime value <b>$' + esc(c.signals.lifetimeValue) + '</b><br>Parts: repeat ' + p.repeatService + ' · value ' + p.historicalValue + ' · open estimate ' + p.openEstimate + ' · verified contact ' + p.verifiedContact + '<br>Outreach: ' + (c.eligibility.eligible ? '<span class="chip ok">ELIGIBLE</span>' : '<span class="chip bad">NOT ELIGIBLE</span> ' + esc((c.eligibility.reasons || []).join('; '))) + '</p></div>';
   }).join('') + '</div>' : '<p class="meta">No recovery candidates yet — the board fills as booking history accrues.</p>';
   document.getElementById('note').textContent = d.rules;
+  return api('/recovery/connections').then(function(c){
+    var el = document.createElement('div');
+    el.innerHTML = '<h2 style="font-size:19px;margin:22px 0 8px">Recovery <span style="color:var(--red)">connections</span></h2><div class="grid">' + c.connections.map(function(x){ return '<div class="card"><h3>' + esc(x.name) + '</h3><p class="meta">' + chip(x.state) + ' · ' + esc(x.kind) + '<br>' + esc(x.feeds) + (x.gate ? '<br><b>Gate:</b> ' + esc(x.gate) : '') + '</p></div>'; }).join('') + '</div><p class="note">' + esc(c.rule) + '</p>';
+    document.querySelector('.wrap').appendChild(el);
+  });
 }); }
 if (!token()) { showErr('You are signed out — this console loads after staff sign-in.'); } else { load().catch(function(e){ showErr(e.message); }); }
 </script>

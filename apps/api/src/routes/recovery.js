@@ -7,9 +7,14 @@ import { authenticate, requireCompany, requireRole } from '../middleware/auth.js
 import { STAFF_ROLES } from '../config/security.js';
 import { store } from '../data/store.js';
 import { recoveryBoard, recordConsent, addSuppression, checkEligibility } from '../services/recovery.js';
+import { recoveryConnections } from '../services/recoveryConnections.js';
 
 const router = Router();
 const staffGate = [authenticate, requireCompany, requireRole(...STAFF_ROLES)];
+
+router.get('/recovery/connections', ...staffGate, (req, res) => {
+  res.json({ data: recoveryConnections() });
+});
 
 router.get('/recovery/board', ...staffGate, (req, res) => {
   res.json({ data: recoveryBoard() });

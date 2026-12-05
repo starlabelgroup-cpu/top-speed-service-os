@@ -105,6 +105,7 @@ export function recoveryBoard() {
     if (score <= 0 && completed === 0) continue;
     const eligibility = checkEligibility(connection, 'VOICE', connection.phone || connection.email || '');
     candidates.push({
+      source: connection.source || (connection.attribution && connection.attribution.source) || null,
       connectionId: connection.id,
       name: connection.name || connection.customerName || 'Customer',
       score, parts, signals: { completedWorkOrders: completed, lifetimeValue: valueDollars, stage },
@@ -113,10 +114,13 @@ export function recoveryBoard() {
     });
   }
   candidates.sort((a, b) => b.score - a.score);
+  const bySource = {};
+  for (const c of candidates) { const k = c.source || 'DIRECT'; bySource[k] = (bySource[k] || 0) + 1; }
   return {
     generatedAt: new Date().toISOString(),
     candidates: candidates.slice(0, 100),
     candidateCount: candidates.length,
+    bySource,
     consentRecords: consentEvents().length,
     suppressionRecords: suppressionEvents().length,
     rules: 'Scores are explainable and every candidate requires human review. Unknown consent is ineligible; a high score never overrides contact restrictions. Outreach happens only on Ramone\u2019s approval, per lead.',
