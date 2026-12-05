@@ -56,6 +56,14 @@ function load(){ return api('/ads-super-system/registry').then(function(d){
   h += '<div class="grid"><div class="card"><h3>How the system flows</h3><ol class="flow">' + d.flow.map(function(f){ return '<li>' + esc(f) + '</li>'; }).join('') + '</ol></div>';
   h += '<div class="card"><h3>Creating a brand account — the sequence</h3><ol class="flow">' + d.creationSequence.map(function(f){ return '<li>' + esc(f) + '</li>'; }).join('') + '</ol></div></div>';
   document.getElementById('main').innerHTML = h;
+  return api('/ads-super-system/connectors').then(function(c){
+    var el = document.createElement('div');
+    var m = '<h2 style="font-size:19px;margin:22px 0 4px">Upload <span style="color:var(--red)">connectors</span> — every brand</h2><p class="sub">How each brand’s data flows into the one system. CONNECTED only where the pipe really works today.</p><div class="grid">';
+    m += c.rows.map(function(r){ return '<div class="card"><h3>' + esc(r.brand) + ' — ' + r.connectedCount + '/' + r.connectors.length + ' live</h3><p class="meta">' + r.connectors.map(function(x){ var cls = x.state==='CONNECTED' ? 'ok' : (x.state==='ACCOUNT_EXISTS' ? 'warn' : 'bad'); return '<span class="chip ' + cls + '">' + esc(x.name) + ': ' + esc(x.state) + '</span>'; }).join(' ') + '</p></div>'; }).join('');
+    m += '</div><p class="note">' + esc(c.rule) + '</p>';
+    el.innerHTML = m;
+    document.querySelector('.wrap').appendChild(el);
+  });
 }); }
 if (!token()) { showErr('You are signed out — the Super System console loads after staff sign-in.'); } else { load().catch(function(e){ showErr(e.message); }); }
 </script>
