@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Communications — Top Speed Service OS</title>
+<link rel="icon" href="/favicon.ico">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<style>
+  :root{--bg:#060D1D;--panel:#0B1B33;--panel2:#0E2440;--line:#1D3A5F;--ink:#F5F7FB;--muted:#9DB4D0;--red:#E94E5C;--lime:#B7E33C;--gold:#F5B942}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+  .wrap{max-width:1280px;margin:0 auto;padding:22px 18px 60px}
+  header.top h1{font-size:24px;margin:0}
+  header.top h1 span{color:var(--red)}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:18px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .tile b{display:block;font-size:20px;line-height:1.2}
+  .tile span{color:var(--muted);font-size:12.5px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;align-items:start}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+  .card h3{margin:0 0 4px;font-size:15.5px}
+  .meta{color:var(--muted);font-size:13px}
+  .meta b{color:var(--ink)}
+  .chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}
+  .ok{color:var(--lime)} .bad{color:var(--red)} .warn{color:var(--gold)}
+  .err{background:#3A0E14;border:1px solid var(--red);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+  .note{color:var(--muted);font-size:13px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><h1>Communications <span>Center</span></h1></header>
+  <p class="sub">PT-313 — every customer message the platform can send: the templates in code, the channels, and the events that fire them. SMS stays off until the Twilio ISV steps and the TCPA review clear.</p>
+  <div id="err"></div>
+  <div class="tiles" id="tiles"></div>
+  <div id="main"></div>
+  <p class="note" id="note"></p>
+</div>
+<script>
+var API = 'https://top-speed-service-os.vercel.app/api/v1';
+function token(){ try { return localStorage.getItem('tsos_token') || ''; } catch(e){ return ''; } }
+function esc(x){ return String(x == null ? '' : x).replace(/</g,'&lt;'); }
+function chip(st){ var c = (st==='CONNECTED'||st==='LIVE'||st==='ENABLED'||st==='GRANTED') ? 'ok' : ((st==='NOT_CONNECTED'||st==='PAUSED') ? 'bad' : 'warn'); return '<span class="chip ' + c + '">' + esc(st) + '</span>'; }
+function api(path){ return fetch(API + path, { headers: { 'Authorization': 'Bearer ' + token() } }).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error || ('status ' + r.status)); return j.data; }); }); }
+function showErr(m){ document.getElementById('err').innerHTML = '<div class="err">' + esc(m) + '</div>'; }
+function load(){ return api('/communications/registry').then(function(d){
+  document.getElementById('tiles').innerHTML =
+    '<div class="tile"><b>' + d.templateCount + '</b><span>templates in code</span></div>' +
+    d.channels.map(function(c){ return '<div class="tile"><b>' + chip(c.state) + '</b><span>' + esc(c.channel) + '</span></div>'; }).join('');
+  var h = '<div class="grid"><div>';
+  h += '<div class="card"><h3>Automated events</h3>' + d.events.map(function(e){ return '<p class="meta"><b>' + esc(e.name) + '</b> ' + chip(e.state) + '<br>' + esc(e.note) + '</p>'; }).join('') + '</div></div><div>';
+  h += '<div class="card"><h3>Templates</h3>' + d.templates.map(function(t){ return '<p class="meta"><b>' + esc(t.key) + '</b> · ' + esc(t.channel) + '<br>' + esc(t.subject) + '</p>'; }).join('') + '</div>';
+  h += '</div></div>';
+  document.getElementById('main').innerHTML = h;
+  document.getElementById('note').textContent = d.approvalRule;
+}); }
+if (!token()) { showErr('You are signed out — this console loads after staff sign-in.'); } else { load().catch(function(e){ showErr(e.message); }); }
+</script>
+</body>
+</html>
