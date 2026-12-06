@@ -133,7 +133,7 @@ export async function shopSearch(query, limit = 5) {
 export async function turboSuperSearch(query, opts = {}) {
   const limit = Math.min(Math.max(parseInt(opts.limit, 10) || 10, 1), 25);
   const sources = [];
-  const platform = await turboSearch(query, { limit, staff: !!opts.staff, embedding: opts.embedding });
+  const platform = await turboSearch(query, { limit, staff: !!opts.staff, embedding: opts.embedding, audience: opts.audience });
   for (const r of platform.results) r.source = r.type === 'part' ? 'parts' : 'platform';
   sources.push({ id: 'platform', status: 'LIVE', returned: platform.results.filter((r) => r.source === 'platform').length });
   if (opts.staff) {

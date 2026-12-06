@@ -30,6 +30,10 @@
 (function () {
   'use strict';
   var API = 'https://top-speed-service-os.vercel.app/api/v1/promotions';
+  /* Audience scoping (P-61 / D-22): commercial hosts never render
+     residential-only offers. The feed filters server-side; this is the
+     client-side second layer. */
+  var AUD = /(^|\.)appliancepro\.(net|app)$/.test(location.hostname) ? 'commercial' : 'residential';
   var CLICK_BASE = 'https://top-speed-service-os.vercel.app/api/v1';
 
   var css = [
@@ -170,11 +174,13 @@
       pre.href = 'https://top-speed-service-os.vercel.app';
       document.head.appendChild(pre);
     } catch (e) { /* preconnect is an optimisation only */ }
-    fetch(API, { headers: { Accept: 'application/json' } })
+    fetch(API + '?audience=' + AUD, { headers: { Accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
         if (!j || !j.data) { removeShell(); return; }
-        var items = (j.data.promos || []).concat(j.data.ads || []);
+        var items = (j.data.promos || []).concat(j.data.ads || []).filter(function (it) {
+          return !it.audience || it.audience === 'all' || it.audience === AUD;
+        });
         populate(items);
       })
       .catch(function () { removeShell(); /* honest dark: no feed, no display */ });

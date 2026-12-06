@@ -37,6 +37,18 @@ router.get('/turbo-search/status', (req, res) => {
   res.json({ ok: true, ...turboStatus(), sources: turboSourceStatus() });
 });
 
+
+const COMMERCIAL_HOSTS = new Set(['appliancepro.net', 'www.appliancepro.net', 'appliancepro.app', 'www.appliancepro.app']);
+function audienceForRequest(req, explicit) {
+  const q = String(explicit || '').trim().toLowerCase();
+  if (q === 'commercial' || q === 'residential') return q;
+  const origin = String(req.headers.origin || req.headers.referer || '');
+  try {
+    if (COMMERCIAL_HOSTS.has(new URL(origin).hostname.toLowerCase())) return 'commercial';
+  } catch { /* default audience */ }
+  return undefined;
+}
+
 router.get('/turbo-search/search', async (req, res) => {
   const q = String(req.query.q || '').trim();
   if (!q) return res.status(400).json({ ok: false, error: 'q is required' });
@@ -46,10 +58,10 @@ router.get('/turbo-search/search', async (req, res) => {
     .filter(Boolean);
   try {
     if (String(req.query.sources || '') === 'super') {
-      const out = await turboSuperSearch(q, { limit: req.query.limit, lat: req.query.lat, lng: req.query.lng, page: req.query.page });
+      const out = await turboSuperSearch(q, { limit: req.query.limit, lat: req.query.lat, lng: req.query.lng, page: req.query.page, audience: audienceForRequest(req, req.query.audience) });
       return res.json({ ok: true, ...out });
     }
-    const out = await turboSearch(q, { limit: req.query.limit, types: types.length ? types : undefined });
+    const out = await turboSearch(q, { limit: req.query.limit, types: types.length ? types : undefined, audience: audienceForRequest(req, req.query.audience) });
     logAiActivity({ engine: 'turbo', kind: 'search', query: q, source: 'turbo-search', results: (out.results || []).length });
     res.json({ ok: true, ...out });
   } catch (err) {
@@ -62,6 +74,7 @@ router.post('/turbo-search/ask', async (req, res) => {
   if (!question) return res.status(400).json({ ok: false, error: 'question is required' });
   try {
     const out = await turboAsk(question, {
+      audience: audienceForRequest(req, req.body?.audience),
       // No provider chosen → the engine priority decides (Muse AI
       // main, OpenAI second, other AI last — Ramone directive
       // 2026-11-28). An explicit choice is honored exactly.

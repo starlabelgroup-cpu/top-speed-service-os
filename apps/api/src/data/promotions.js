@@ -21,11 +21,19 @@
  *  3. Residential diagnostic: $99, collected at booking, credited
  *     toward the approved repair, still due if the customer declines.
  *     RESIDENTIAL ONLY — never present this price as commercial.
+ *
+ * AUDIENCE SCOPING (P-61 / D-22, 2026-12-06): every promo carries an
+ * `audience` — 'residential', 'commercial', or 'all'. The /promotions
+ * feed filters by the requesting surface's audience (explicit query
+ * param, else inferred from the Origin host), and the web embed
+ * filters again client-side, so a residential-only offer can never
+ * render on a commercial surface such as appliancepro.net.
  */
 export const HOUSE_PROMOS = [
   {
     id: 'promo-referral',
     kind: 'promo',
+    audience: 'all',
     advertiserName: 'Top Speed Appliance',
     headline: 'Refer a friend — you both save $25',
     copy: 'Your friend gets $25 off their first repair, and you earn a $25 credit for every completed referral — $35 each at 5–9 referrals, $50 each at 10+, with a $100 bonus at 10 and $250 at 25. Credits are good for 12 months.',
@@ -36,6 +44,7 @@ export const HOUSE_PROMOS = [
   {
     id: 'promo-diagnostic',
     kind: 'promo',
+    audience: 'residential',
     advertiserName: 'Top Speed Appliance',
     headline: '$99 diagnostic — credited toward your repair',
     copy: 'For homes: the $99 diagnostic is credited toward your repair when you approve it. Flat $210 labor, parts separate, and every repair is backed by our 90-day parts & labor warranty.',
@@ -46,6 +55,7 @@ export const HOUSE_PROMOS = [
   {
     id: 'promo-turbo-search',
     kind: 'promo',
+    audience: 'all',
     advertiserName: 'Top Speed Appliance',
     headline: 'Turbo AI Powered Search — ask for anything',
     copy: 'Repairs, parts, services, how-tos and straight answers — one search across Top Speed and the web, in plain words. Free to use, no account needed. Try it right here on this site, or open the full search.',
@@ -56,6 +66,7 @@ export const HOUSE_PROMOS = [
   {
     id: 'promo-review-credit',
     kind: 'promo',
+    audience: 'all',
     advertiserName: 'Top Speed Appliance',
     headline: 'Get a $25 credit for your review',
     copy: 'Had a repair with us? Leave a review on the platform and earn a $25 credit toward your next service.',

@@ -1084,6 +1084,7 @@ function displayItem(campaign) {
     bannerId: campaign.bannerId || null,
     ...displayFields(campaign),
     offering: campaign.offering || null,
+    audience: campaign.audience || 'all',
     category: campaign.category || null,
     // Top Speed Ads click counting (2026-11-17): surfaces that render
     // the feed send clicks through this path — the endpoint counts
@@ -1132,14 +1133,28 @@ router.get('/ad-studio/display', (req, res) => {
  * impression counting); ad clicks still route through clickPath,
  * which counts the click and lands the visitor on the destination.
  */
+const COMMERCIAL_HOSTS = new Set(['appliancepro.net', 'www.appliancepro.net', 'appliancepro.app', 'www.appliancepro.app']);
+function audienceForRequest(req) {
+  const q = String(req.query.audience || '').trim().toLowerCase();
+  if (q === 'commercial' || q === 'residential') return q;
+  const origin = String(req.headers.origin || req.headers.referer || '');
+  try {
+    if (COMMERCIAL_HOSTS.has(new URL(origin).hostname.toLowerCase())) return 'commercial';
+  } catch { /* no usable origin — default audience */ }
+  return null;
+}
+const forAudience = (item, audience) => !audience || !item.audience || item.audience === 'all' || item.audience === audience;
+
 router.get('/promotions', (req, res) => {
+  const audience = audienceForRequest(req);
   const campaigns = store.adCampaigns
     .filter((c) => c.status === 'ACTIVE' && c.placement === 'BANNER')
     .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
   return res.json({
     data: {
-      promos: HOUSE_PROMOS,
-      ads: campaigns.map((c) => ({ kind: 'ad', ...displayItem(c) })),
+      audience,
+      promos: HOUSE_PROMOS.filter((p) => forAudience(p, audience)),
+      ads: campaigns.map((c) => ({ kind: 'ad', ...displayItem(c) })).filter((a) => forAudience(a, audience)),
     },
   });
 });

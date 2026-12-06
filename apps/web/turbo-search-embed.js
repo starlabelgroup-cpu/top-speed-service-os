@@ -15,6 +15,7 @@
   if (window.__turboSearchEmbed) return;
   window.__turboSearchEmbed = true;
   var API = 'https://top-speed-service-os.vercel.app/api/v1';
+    var AUD = /(^|\.)appliancepro\.(net|app)$/.test(location.hostname) ? 'commercial' : 'residential';
 
   var style = document.createElement('style');
   style.textContent = [
@@ -339,7 +340,7 @@
       // Pager taps re-run the federated leg alone, as before — the
       // nearby listings they page through live only in that response.
       withCoords(q, function () {
-        var url = API + '/turbo-search/search?sources=super&limit=6&page=' + page + '&q=' + encodeURIComponent(q);
+        var url = API + '/turbo-search/search?sources=super&limit=6&page=' + page + '&audience=' + AUD + '&q=' + encodeURIComponent(q);
         if (myCoords) url += '&lat=' + myCoords.lat + '&lng=' + myCoords.lng;
         fetchJson(url, null, 25000)
           .then(function (data) {
@@ -361,7 +362,7 @@
       }
     }
     // Fast leg: platform results, fired at once — no geolocation wait.
-    fetchJson(API + '/turbo-search/search?limit=6&page=1&q=' + encodeURIComponent(q), null, 12000)
+    fetchJson(API + '/turbo-search/search?limit=6&page=1&audience=' + AUD + '&q=' + encodeURIComponent(q), null, 12000)
       .then(function (data) {
         if (seq !== searchSeq || st.superOk) return;
         if (!data.ok) {
@@ -384,7 +385,7 @@
     // a retry would double the web leg's cost and the visitor's wait;
     // the platform results above already cover the visitor.
     withCoords(q, function () {
-      var url = API + '/turbo-search/search?sources=super&limit=6&page=' + page + '&q=' + encodeURIComponent(q);
+      var url = API + '/turbo-search/search?sources=super&limit=6&page=' + page + '&audience=' + AUD + '&q=' + encodeURIComponent(q);
       if (myCoords) url += '&lat=' + myCoords.lat + '&lng=' + myCoords.lng;
       fetchJson(url, null, 20000, 0)
         .then(function (data) {
@@ -403,7 +404,7 @@
     fetchJson(API + '/turbo-search/ask', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ question: q }),
+      body: JSON.stringify({ question: q, audience: AUD }),
     }, 45000)
       .then(function (data) {
         if (!data.ok) { status.textContent = data.error || 'Ask hit a problem — please try again.'; return; }

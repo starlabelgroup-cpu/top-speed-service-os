@@ -182,7 +182,7 @@ export async function turboSearch(query, opts = {}) {
     count: results.length,
     results,
   };
-  out.recommendations = speedyRecommendations(query, results);
+  out.recommendations = speedyRecommendations(query, results, opts.audience);
   return out;
 }
 
@@ -196,18 +196,30 @@ export async function turboSearch(query, opts = {}) {
  * touches it (owner rule in services/speedy.js, 2026-11-15). Every
  * fact stated is a locked platform fact.
  */
-export function speedyRecommendations(query, results) {
+export function speedyRecommendations(query, results, audience) {
   const recs = [];
   const q = String(query || '').toLowerCase();
   const topService = (results || []).find((r) => r.type === 'service');
   const topSymptom = (results || []).find((r) => r.type === 'symptom');
   if (topService) {
-    recs.push({
-      t: `Book ${topService.title}`,
-      d: 'The $99 diagnostic is credited toward the repair when you approve it.',
-      a: 'https://topspeedserviceos.com/book',
-      c: 'Book now',
-    });
+    // Audience scoping (P-61 / D-22): on commercial surfaces the booking
+    // card carries the commercial truth — written-quote pricing, never
+    // the residential $99 diagnostic.
+    if (audience === 'commercial') {
+      recs.push({
+        t: `Book ${topService.title}`,
+        d: 'Commercial work is priced by written quote — no residential diagnostic fee, ever.',
+        a: 'https://topspeedserviceos.com/commercial',
+        c: 'Commercial booking',
+      });
+    } else {
+      recs.push({
+        t: `Book ${topService.title}`,
+        d: 'The $99 diagnostic is credited toward the repair when you approve it.',
+        a: 'https://topspeedserviceos.com/book',
+        c: 'Book now',
+      });
+    }
   }
   if (/\b(property manager|property management|landlord|hoa|rental propert)/.test(q)) {
     recs.push({
@@ -278,7 +290,7 @@ export async function turboAsk(question, opts = {}) {
   // and the response says which engine and role actually answered.
   const pick = resolveAnswerProvider(opts.provider);
   const provider = pick.provider;
-  const found = await turboSearch(question, { limit: 5, staff: !!opts.staff });
+  const found = await turboSearch(question, { limit: 5, staff: !!opts.staff, audience: opts.audience });
   const sources = found.results;
   // Grounding gate: vector search alone always finds *something*
   // semantically near, even for questions the corpus does not cover
