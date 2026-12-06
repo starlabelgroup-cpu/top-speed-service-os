@@ -101,6 +101,19 @@ const ownerOnly = [
 const BUSINESS_LINES = ['TOP_SPEED', 'CLEANOUT_VENTS', 'COCOCANE', 'EXTERNAL'];
 const CAMPAIGN_STATUSES = ['DRAFT', 'PENDING_APPROVAL', 'ACTIVE', 'PAUSED', 'ENDED'];
 const PLACEMENTS = ['BANNER', 'NONE', 'STREAMING'];
+
+// Audience derivation + feed guard (P-63, 2026-12-06 — the D-22
+// residual): an ad whose own copy carries the residential $99
+// diagnostic IS a residential ad, whatever its record says. The
+// /promotions feed derives that audience at serving time and, for a
+// commercial audience, drops any item carrying the pattern — so a
+// mis-tagged or creative-borne price can never leak commercially.
+const RESIDENTIAL_PRICE_PATTERN = /\$99\s*diagnostic/i;
+const carriesResidentialPrice = (text) => RESIDENTIAL_PRICE_PATTERN.test(String(text || ''));
+function effectiveAudience(campaign, fields) {
+  if (campaign.audience) return campaign.audience;
+  return carriesResidentialPrice(`${fields?.headline || ''} ${fields?.copy || ''}`) ? 'residential' : 'all';
+}
 // Streaming Ads channel (2026-11-17): a STREAMING-placement campaign
 // carries Google-style creative for streaming TV providers. The
 // provider names are target labels only — no streaming provider ad
@@ -1079,12 +1092,13 @@ router.post('/ad-studio/campaigns/:id/end', ...staffOnly, (req, res) => transiti
  * fallback. Exact label match only — no scoring.
  */
 function displayItem(campaign) {
+  const fields = displayFields(campaign);
   return {
     id: campaign.id,
     bannerId: campaign.bannerId || null,
-    ...displayFields(campaign),
+    ...fields,
     offering: campaign.offering || null,
-    audience: campaign.audience || 'all',
+    audience: effectiveAudience(campaign, fields),
     category: campaign.category || null,
     // Top Speed Ads click counting (2026-11-17): surfaces that render
     // the feed send clicks through this path — the endpoint counts
@@ -1097,8 +1111,16 @@ function displayItem(campaign) {
 
 router.get('/ad-studio/display', (req, res) => {
   const category = String(req.query.category || '').trim().toUpperCase();
+  // Same audience scoping as /promotions (P-61 + P-63 guard): this feed
+  // renders on customer surfaces too, so a commercial surface never
+  // receives a residential-priced ad from here either.
+  const audience = audienceForRequest(req);
   const campaigns = store.adCampaigns
     .filter((c) => c.status === 'ACTIVE' && c.placement === 'BANNER')
+    .filter((c) => {
+      const item = displayItem(c);
+      return forAudience(item, audience) && (audience !== 'commercial' || !carriesResidentialPrice(`${item.headline || ''} ${item.copy || ''}`));
+    })
     .sort((a, b) => {
       if (category) {
         const am = (a.category || '') === category ? 0 : 1;
@@ -1153,8 +1175,8 @@ router.get('/promotions', (req, res) => {
   return res.json({
     data: {
       audience,
-      promos: HOUSE_PROMOS.filter((p) => forAudience(p, audience)),
-      ads: campaigns.map((c) => ({ kind: 'ad', ...displayItem(c) })).filter((a) => forAudience(a, audience)),
+      promos: HOUSE_PROMOS.filter((p) => forAudience(p, audience)).filter((p) => audience !== 'commercial' || !carriesResidentialPrice(`${p.headline || ''} ${p.copy || ''}`)),
+      ads: campaigns.map((c) => ({ kind: 'ad', ...displayItem(c) })).filter((a) => forAudience(a, audience)).filter((a) => audience !== 'commercial' || !carriesResidentialPrice(`${a.headline || ''} ${a.copy || ''}`)),
     },
   });
 });

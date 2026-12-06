@@ -94,7 +94,8 @@
   }
 
   function load() {
-    var url = API + '/ad-studio/display' + (category ? '?category=' + encodeURIComponent(category) : '');
+    var aud = script && script.dataset ? script.dataset.audience : '';
+    var url = API + '/ad-studio/display' + (category ? '?category=' + encodeURIComponent(category) : '') + (aud ? (category ? '&' : '?') + 'audience=' + encodeURIComponent(aud) : '');
     fetch(url)
       .then(function (r) { return r.json(); })
       .then(function (j) {
