@@ -547,7 +547,21 @@
 
   function popCount() { return snum('sg-popcount'); }
   function countPop() { sset('sg-popcount', String(popCount() + 1)); }
-  function silenced() { return !!sget('sg-quiet'); }
+  function silenced() {
+    if (sget('sg-quiet')) return true;
+    /* P-79 (2026-12-07): cross-host embeds start silenced at the source.
+       Satellite sites load this one flagship-served file; on any host other
+       than the flagship's own, the arrival and stall pops never auto-open
+       over the host page's hero. The Guide button and panel still open on
+       tap (the panel path never consults silenced()). Flagship-host
+       behaviour is unchanged. The satellites' inline sg-quiet presets
+       (P-78/P-70) stay in place and remain harmless. */
+    try {
+      var h = (location.hostname || '').toLowerCase();
+      if (h && h !== 'topspeedserviceos.com' && !/\.topspeedserviceos\.com$/.test(h)) return true;
+    } catch (e) {}
+    return false;
+  }
   function anythingOpen() { return popVisible || insightVisible || panelOpen || tourIdx >= 0; }
 
   function armFade(card, ms, onFade) {
