@@ -8,9 +8,13 @@
  *   platform — services, symptoms, 65 cities, FAQs, key pages (LIVE)
  *   parts    — the genuine OEM parts catalog (LIVE, staff only)
  *   shop     — Sales OS ACTIVE products at topspeedappliances.com (LIVE)
+ *   listings — Pepper Lists marketplace listings (LIVE since P-44,
+ *              2026-12-07: read from the platform's own listing records —
+ *              the same store the Pepper Lists site and feeds read; the
+ *              dedicated-database flip stays an owner move and was never
+ *              a read blocker, plDb() falls back to the main database)
  * Registered but NOT_CONNECTED, with the exact unblock named — never
  * faked, never silently empty:
- *   listings — Pepper Lists (its database flip is an owner move)
  *   videos   — Overdrive TV (catalog lives in that app, not the Service OS)
  *   web      — the open web (runs on Perplexity when its key lands)
  *
@@ -21,6 +25,7 @@
 import { turboSearch } from './turboSearch.js';
 import { providerStatus, webAnswer } from './turboSearchProviders.js';
 import { localListings, localIntent } from './localListings.js';
+import { listPublicListings, listingViewUrl } from './pepperListings.js';
 import { salesProductsRepo } from '../db/salesOsRepo.js';
 import { PRODUCT_CATEGORIES, SALES_CATEGORY_INFO } from './salesOs.js';
 
@@ -38,8 +43,8 @@ export function turboSourceStatus() {
     {
       id: 'listings',
       name: 'Pepper Lists marketplace listings',
-      status: 'NOT_CONNECTED',
-      note: 'Joins Super Search when the Pepper Lists database flip (PL_DATABASE_URL) lands — an owner move on file.',
+      status: 'LIVE',
+      note: 'Live via the platform\u2019s own listing records (P-44, 2026-12-07) — the same store the Pepper Lists site and merchant feeds read, no data copy. The dedicated Pepper Lists database flip (PL_DATABASE_URL) remains an owner move; it changes where the records live, not whether search can read them.',
     },
     {
       id: 'videos',
@@ -129,6 +134,40 @@ export async function shopSearch(query, limit = 5) {
   return [...productResults, ...categoryDocs];
 }
 
+// ---- Listings source (Pepper Lists marketplace listings, P-44) -----------------
+// Same records, no data copy: reads listPublicListings() — the exact
+// store the Pepper Lists site, Speedy PL tools and merchant feeds read.
+export function listingsSearch(query, limit = 5) {
+  const listings = listPublicListings();
+  const terms = String(query || '')
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter((t) => t.length >= 2);
+  const scored = [];
+  for (const listing of listings) {
+    const haystack = [listing.title, listing.description, listing.category, listing.condition]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase();
+    let score = 0;
+    for (const t of terms) if (haystack.includes(t)) score += 1;
+    if (score > 0) scored.push({ listing, score });
+  }
+  scored.sort((a, b) => b.score - a.score);
+  return scored.slice(0, limit).map(({ listing }) => {
+    const price = money(listing.priceCents);
+    return {
+      id: `listings:${listing.reference}`,
+      type: 'listing',
+      source: 'listings',
+      title: listing.title,
+      snippet: `${listing.title}${listing.condition ? ` — ${listing.condition}` : ''}${price ? `, ${price}` : ''} on Pepper Lists, Top Speed\u2019s marketplace.`,
+      url: listingViewUrl(listing.reference),
+      score: 0,
+    };
+  });
+}
+
 // ---- Super Search ---------------------------------------------------------------
 export async function turboSuperSearch(query, opts = {}) {
   const limit = Math.min(Math.max(parseInt(opts.limit, 10) || 10, 1), 25);
@@ -151,12 +190,23 @@ export async function turboSuperSearch(query, opts = {}) {
     if (s.status === 'NOT_CONNECTED') sources.push({ id: s.id, status: 'NOT_CONNECTED', returned: 0 });
   }
 
+  let listingsResults = [];
+  try {
+    listingsResults = listingsSearch(query, 5);
+    sources.push({ id: 'listings', status: 'LIVE', returned: listingsResults.length });
+  } catch (err) {
+    sources.push({ id: 'listings', status: 'ERROR', returned: 0, error: 'listings source unavailable for this query' });
+  }
+
   // Merge: platform ranking leads; matching shop products slot in right
   // after the first two platform results (real inventory beats prose
   // when a customer is clearly shopping).
   const merged = [...platform.results];
   shopResults.forEach((r, i) => {
     merged.splice(Math.min(2 + i * 2, merged.length), 0, r);
+  });
+  listingsResults.forEach((r, i) => {
+    merged.splice(Math.min(4 + i * 2, merged.length), 0, r);
   });
 
   let webCardCount = 0;
@@ -212,7 +262,7 @@ export async function turboSuperSearch(query, opts = {}) {
     super: true,
     sources,
     count: merged.length,
-    results: merged.slice(0, limit + shopResults.length + webCardCount),
+    results: merged.slice(0, limit + shopResults.length + listingsResults.length + webCardCount),
     recommendations: platform.recommendations || [],
     local,
   };
