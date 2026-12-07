@@ -3,10 +3,13 @@
      pepperlists.com hosts via the host-conditional rewrites in
      vercel.json; the flagship sitemap stays on topspeedserviceos.com.
      Expanded 2026-12-03: homepage at its canonical root URL plus all
-     14 Commerce OS division pages (each verified 200 live). -->
+     14 Commerce OS division pages (each verified 200 live).
+     Aligned 2026-12-07 (P-71 F-1): every URL now names the host+path
+     the redirect chain actually serves (www + /pepper-lists-site),
+     matching the pages' canonical tags. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.pepperlists.com/</loc></url>
-  <url><loc>https://www.pepperlists.com/how-it-works</loc></url>
+  <url><loc>https://www.pepperlists.com/pepper-lists-site</loc></url>
+  <url><loc>https://www.pepperlists.com/pepper-lists-site/how-it-works</loc></url>
   <url><loc>https://www.pepperlists.com/pepper-lists-site/shop</loc></url>
   <url><loc>https://www.pepperlists.com/pepper-lists-site/local</loc></url>
   <url><loc>https://www.pepperlists.com/pepper-lists-site/pro</loc></url>
@@ -22,6 +25,6 @@
   <url><loc>https://www.pepperlists.com/pepper-lists-site/ai</loc></url>
   <url><loc>https://www.pepperlists.com/pepper-lists-site/commerce-os</loc></url>
   <url><loc>https://www.pepperlists.com/listing/TS-QEDTX7</loc></url>
-  <url><loc>https://www.pepperlists.com/privacy</loc></url>
+  <url><loc>https://www.pepperlists.com/pepper-lists-site/privacy</loc></url>
   <url><loc>https://www.pepperlists.com/pepper-lists-site/data-deletion</loc></url>
 </urlset>
