@@ -4426,3 +4426,118 @@ model FieldNumberCounter {
 
   @@unique([prefix, territory])
 }
+
+// Ad Network campaigns (PT-371, 2026-12-07): the paid network-campaign
+// layer ported from the Codex starter's model into the Service OS. This
+// is the system of record for paid-campaign channel budgets, the ZIP
+// launch gate, owner-only approval, and conversion events reconciled
+// against real bookings. Publishing records workflow state only — no
+// ad account is contacted and no money is spent from here.
+enum AdNetworkStatus {
+  DRAFT
+  VALIDATION_FAILED
+  PENDING_APPROVAL
+  APPROVED
+  PUBLISHING
+  ACTIVE
+  PAUSED
+  COMPLETED
+  REJECTED
+}
+
+enum AdNetworkChannel {
+  GOOGLE_SEARCH
+  PUBLISHER_NETWORK
+  SATELLITE_WEBSITES
+  SOCIAL_VIDEO
+}
+
+enum AdNetworkApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum AdNetworkEventType {
+  AD_IMPRESSION
+  AD_CLICK
+  LANDING_PAGE_VIEW
+  BOOK_AI_STARTED
+  LEAD_CREATED
+  LEAD_QUALIFIED
+  BOOKING_REQUESTED
+  BOOKING_CONFIRMED
+  JOB_COMPLETED
+  REVENUE_RECORDED
+}
+
+model AdNetworkCampaign {
+  id                String          @id @default(uuid()) @db.Uuid
+  name              String
+  advertiser        String          @default("top_speed_appliance")
+  objective         String          @default("BOOKINGS")
+  status            AdNetworkStatus @default(DRAFT)
+  currency          String          @default("USD")
+  totalBudgetCents  Int
+  reserveCents      Int             @default(0)
+  durationDays      Int             @default(30)
+  serviceAreaSource String          @default("service_os")
+  serviceZipCodes   String[]        @default([])
+  landingPage       String          @default("/appliance-repair")
+  primaryEvent      String          @default("BOOKING_CONFIRMED")
+  createdById       String?         @db.Uuid
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  channelBudgets AdNetworkChannelBudget[]
+  approvals      AdNetworkApproval[]
+  events         AdNetworkConversionEvent[]
+
+  @@index([status, createdAt])
+}
+
+model AdNetworkChannelBudget {
+  id          String           @id @default(uuid()) @db.Uuid
+  campaignId  String           @db.Uuid
+  channel     AdNetworkChannel
+  budgetCents Int
+  enabled     Boolean          @default(true)
+
+  campaign AdNetworkCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+
+  @@unique([campaignId, channel])
+}
+
+model AdNetworkApproval {
+  id         String                  @id @default(uuid()) @db.Uuid
+  campaignId String                  @db.Uuid
+  status     AdNetworkApprovalStatus @default(PENDING)
+  approverId String?
+  note       String?
+  createdAt  DateTime                @default(now())
+  decidedAt  DateTime?
+
+  campaign AdNetworkCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+
+  @@index([campaignId, status])
+}
+
+model AdNetworkConversionEvent {
+  id              String             @id @default(uuid()) @db.Uuid
+  campaignId      String             @db.Uuid
+  eventType       AdNetworkEventType
+  eventKey        String             @unique
+  channel         String?
+  clickId         String?
+  leadId          String?
+  bookingId       String?
+  serviceJobId    String?
+  bookingReference String?
+  occurredAt      DateTime           @default(now())
+  consentGranted  Boolean            @default(false)
+  metadata        Json?
+
+  campaign AdNetworkCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+
+  @@index([campaignId, eventType, occurredAt])
+}

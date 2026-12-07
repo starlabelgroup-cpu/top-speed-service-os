@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ad Network — Top Speed Service OS</title>
+<link rel="icon" href="/favicon.ico">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<style>
+  :root{--bg:#060D1D;--panel:#0B1B33;--panel2:#0E2440;--line:#1D3A5F;--ink:#F5F7FB;--muted:#9DB4D0;--red:#E94E5C;--lime:#B7E33C;--gold:#F5B942}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+  .wrap{max-width:1280px;margin:0 auto;padding:22px 18px 60px}
+  header.top h1{font-size:24px;margin:0}
+  header.top h1 span{color:var(--red)}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:18px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .tile b{display:block;font-size:20px;line-height:1.2}
+  .tile span{color:var(--muted);font-size:12.5px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;align-items:start}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+  .card h3{margin:0 0 4px;font-size:15.5px}
+  .meta{color:var(--muted);font-size:13px}
+  .meta b{color:var(--ink)}
+  .chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}
+  .ok{color:var(--lime)} .bad{color:var(--red)} .warn{color:var(--gold)}
+  .err{background:#3A0E14;border:1px solid var(--red);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+  .note{color:var(--muted);font-size:13px;margin-top:14px}
+  .bar{height:8px;background:var(--panel2);border-radius:999px;overflow:hidden;margin:4px 0 8px}
+  .bar i{display:block;height:100%;background:var(--lime)}
+  .rowline{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
+  .rowline b{color:var(--ink)}
+  .verr{color:var(--gold);font-size:13px;margin:4px 0}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer}
+  button:hover{border-color:var(--lime)}
+  button:disabled{opacity:.5;cursor:default}
+  .funnel{font-size:13px;color:var(--muted)}
+  .funnel b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><h1>Ad Network <span>Console</span></h1></header>
+  <p class="sub">PT-371 — the paid network-campaign layer: channel budgets + reserve in cents, the ZIP launch gate, owner-only approval, and conversion events reconciled against real bookings.</p>
+  <div id="err"></div>
+  <div class="tiles" id="tiles"></div>
+  <div id="main"></div>
+  <p class="note">Publishing records workflow state only — no ad account is contacted and no money is spent. Channel activation, budgets and funding in the ad accounts are Ramone’s tap.</p>
+  <p class="note" id="note"></p>
+</div>
+<script>
+var API = 'https://top-speed-service-os.vercel.app/api/v1';
+function token(){ try { return localStorage.getItem('tsos_token') || ''; } catch(e){ return ''; } }
+function esc(x){ return String(x == null ? '' : x).replace(/</g,'&lt;'); }
+function money(cents){ return '$' + (Number(cents || 0) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function chip(st){ var c = (st==='APPROVED'||st==='ACTIVE') ? 'ok' : ((st==='VALIDATION_FAILED'||st==='REJECTED') ? 'bad' : 'warn'); return '<span class="chip ' + c + '">' + esc(st) + '</span>'; }
+function api(path, opts){ opts = opts || {}; opts.headers = { 'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json' }; return fetch(API + path, opts).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error || ('status ' + r.status)); return j.data; }); }); }
+function showErr(m){ document.getElementById('err').innerHTML = '<div class="err">' + esc(m) + '</div>'; }
+function act(id, action, body){
+  var path = '/ad-network/campaigns/' + encodeURIComponent(id) + '/' + action;
+  return api(path, { method: 'POST', body: JSON.stringify(body || {}) }).then(function(){ return load(); }).catch(function(e){ showErr(e.message); });
+}
+window.anAct = function(id, action, decision){
+  var body = decision ? { decision: decision } : {};
+  act(id, action, body);
+};
+function approvalState(c){
+  var list = c.approvals || [];
+  if (!list.length) return 'No approval submitted yet.';
+  var last = list[list.length - 1];
+  var s = 'Latest approval: ' + last.status;
+  if (last.approverId) s += ' by ' + last.approverId;
+  if (last.decidedAt) s += ' · ' + last.decidedAt;
+  if (last.note) s += ' — ' + last.note;
+  return s;
+}
+function campaignCard(c){
+  var total = Number(c.totalBudgetCents || 0);
+  var h = '<div class="card"><h3>' + esc(c.name) + ' ' + chip(c.status) + '</h3>';
+  h += '<p class="meta">Objective <b>' + esc(c.objective) + '</b> · ' + esc(c.durationDays) + ' days · landing <b>' + esc(c.landingPage) + '</b> · cap <b>' + money(total) + '</b> ' + esc(c.currency || 'USD') + '</p>';
+  (c.channelBudgets || []).forEach(function(b){
+    var pct = total > 0 ? Math.round(100 * Number(b.budgetCents || 0) / total) : 0;
+    h += '<div class="rowline"><span>' + esc(b.channel) + (b.enabled === false ? ' (disabled)' : '') + '</span><b>' + money(b.budgetCents) + ' · ' + pct + '% of cap</b></div><div class="bar"><i style="width:' + pct + '%"></i></div>';
+  });
+  var rpct = total > 0 ? Math.round(100 * Number(c.reserveCents || 0) / total) : 0;
+  h += '<div class="rowline"><span>Optimization reserve</span><b>' + money(c.reserveCents) + ' · ' + rpct + '% of cap</b></div>';
+  h += '<p class="meta">Service ZIP codes: <b>' + ((c.serviceZipCodes && c.serviceZipCodes.length) ? esc(c.serviceZipCodes.join(', ')) : 'none imported yet') + '</b></p>';
+  if (c.validation && !c.validation.valid) {
+    (c.validation.errors || []).forEach(function(e){ h += '<p class="verr">' + esc(e) + '</p>'; });
+  } else if (c.validation) {
+    h += '<p class="meta ok">Validation passed — budgets plus reserve equal the cap and ZIP codes are on file.</p>';
+  }
+  h += '<p class="meta">' + esc(approvalState(c)) + '</p>';
+  var ev = (c.performance && c.performance.events) || {};
+  var keys = Object.keys(ev);
+  h += '<p class="funnel">Event funnel (reported): ' + (keys.length ? keys.map(function(k){ return esc(k) + ' <b>' + esc(ev[k]) + '</b>'; }).join(' · ') : 'no events yet') + '<br>Verified bookings: <b>' + esc((c.performance && c.performance.verifiedBookings) || 0) + '</b></p>';
+  var id = esc(c.id);
+  h += '<div class="actions">' +
+    '<button onclick="anAct(\'' + id + '\',\'validate\')">Validate</button>' +
+    '<button onclick="anAct(\'' + id + '\',\'submit-approval\')">Submit for approval</button>' +
+    '<button onclick="anAct(\'' + id + '\',\'approve\',\'approve\')">Approve</button>' +
+    '<button onclick="anAct(\'' + id + '\',\'approve\',\'reject\')">Reject</button>' +
+    '<button onclick="anAct(\'' + id + '\',\'publish\')">Publish (records state only)</button>' +
+    '</div>';
+  h += '</div>';
+  return h;
+}
+function load(){ return api('/ad-network/console').then(function(d){
+  var campaigns = d.campaigns || [];
+  var pending = campaigns.filter(function(c){ return c.status === 'PENDING_APPROVAL'; }).length;
+  var blocked = campaigns.filter(function(c){ return c.status === 'VALIDATION_FAILED'; }).length;
+  document.getElementById('tiles').innerHTML =
+    '<div class="tile"><b>' + campaigns.length + '</b><span>ad network campaigns</span></div>' +
+    '<div class="tile"><b>' + pending + '</b><span>pending owner approval</span></div>' +
+    '<div class="tile"><b>' + blocked + '</b><span>validation blocked</span></div>';
+  document.getElementById('main').innerHTML = '<div class="grid"><div>' +
+    (campaigns.length ? campaigns.map(campaignCard).join('') : '<div class="card"><p class="meta">No campaigns yet.</p></div>') +
+    '</div></div>';
+  document.getElementById('note').textContent = (d.approvalRule || '') + ' ' + (d.spendRule || '');
+}); }
+if (!token()) { showErr('You are signed out — this console loads after staff sign-in.'); } else { load().catch(function(e){ showErr(e.message); }); }
+</script>
+</body>
+</html>
