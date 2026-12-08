@@ -4539,5 +4539,48 @@ function plNtUnsubscribe(){
   body .tps-rail .tps-btn,body .tps-rail .tps-track{width:30px!important}
 }
 </style>
+<style>
+/* D-29 PL PHONE FLOAT CLEARANCE (2026-12-08) — phone widths only.
+   P-84 slimmed the band to ~92px, but the device proof (11:35,
+   540px, at rest) still showed the pills covering the bottoms of
+   the first Shop/Book tiles and largely hiding the Discover /
+   Pepper AI tile row: the header + hero card + two tile rows stack
+   ends inside the band's ~92px zone on the first screen. Mechanism
+   change, same family as D-28: (1) from 480px up the four pills
+   collapse into ONE row (band top edge ~47px above the viewport
+   bottom, panels opening just above it at bottom:58), halving the
+   band the content must clear; (2) compress the stack above the
+   tiles at <=760px — account bar, hero padding, hero card padding,
+   badge, headline, subline, search and tile internals all step
+   down — so the hero + BOTH tile rows (Shop/Sell/Post/Book and
+   Discover/Pepper AI) end fully above the band at rest. Under
+   480px the P-84 two-row dock stays, with the same compression
+   helping. The 34px hero side gutter and the tucked page-slider
+   rail from P-84 are unchanged; desktop is untouched; every pill
+   keeps its own click behaviour; Guide stays closed on load. */
+@media (max-width:760px){
+  .pltop{padding-top:6px;padding-bottom:6px}
+  .hero{padding-top:14px}
+  .herocard{padding:22px 20px}
+  .plg-herobadge{margin-bottom:10px}
+  .herocard h1{font-size:28px;margin-bottom:10px}
+  .herocard p{font-size:16px;line-height:1.5}
+  .plt-hsearch{margin-top:16px}
+  .plt-tiles{margin-top:12px;gap:8px}
+  .plt-tile{padding:12px 6px 9px;gap:5px}
+  .plt-tile svg{width:22px;height:22px}
+  .plt-tile small{font-size:10.5px}
+}
+@media (min-width:480px) and (max-width:760px){
+  body .sg-btn{left:10px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;padding:8px 11px!important;font-size:12.5px!important}
+  body .tsp-btn{left:100px!important;right:auto!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;transform:none!important;padding:8px 11px!important;font-size:12.5px!important}
+  body .tsq-btn{right:136px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;padding:8px 11px!important;font-size:12.5px!important}
+  body .tsw-btn{right:10px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;padding:9px 13px!important;font-size:13px!important}
+  body .sg-card{bottom:calc(58px + env(safe-area-inset-bottom,0px))!important}
+  body .tsp-panel{bottom:calc(58px + env(safe-area-inset-bottom,0px))!important}
+  body .tsq-panel{bottom:calc(58px + env(safe-area-inset-bottom,0px))!important}
+  body #tsosAccountSwitcher{bottom:calc(58px + env(safe-area-inset-bottom,0px))!important}
+}
+</style>
 </body>
 </html>
