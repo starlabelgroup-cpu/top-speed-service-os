@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLY Network — FlyOS — Top Speed Service OS</title>
+<link rel="icon" href="/favicon.ico">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<style>
+  :root{--bg:#060D1D;--panel:#0B1B33;--panel2:#0E2440;--line:#1D3A5F;--ink:#F5F7FB;--muted:#9DB4D0;--red:#E94E5C;--lime:#B7E33C;--gold:#F5B942}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+  .wrap{max-width:1280px;margin:0 auto;padding:22px 18px 60px}
+  header.top h1{font-size:24px;margin:0}
+  header.top h1 span{color:var(--red)}
+  .sub{color:var(--muted);margin:0 0 18px}
+  h2.sec{font-size:18px;margin:26px 0 10px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:18px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .tile b{display:block;font-size:20px;line-height:1.2}
+  .tile span{color:var(--muted);font-size:12.5px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;align-items:start}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+  .card h3{margin:0 0 4px;font-size:15.5px}
+  .meta{color:var(--muted);font-size:13px}
+  .meta b{color:var(--ink)}
+  .chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}
+  .ok{color:var(--lime)} .bad{color:var(--red)} .warn{color:var(--gold)}
+  .err{background:#3A0E14;border:1px solid var(--red);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+  .note{color:var(--muted);font-size:13px;margin-top:14px}
+  .bar{height:8px;background:var(--panel2);border-radius:999px;overflow:hidden;margin:4px 0 8px}
+  .bar i{display:block;height:100%;background:var(--lime)}
+  .rowline{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
+  .rowline b{color:var(--ink)}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer}
+  button:hover{border-color:var(--lime)}
+  button:disabled{opacity:.5;cursor:default}
+  label{display:block;font-size:12.5px;color:var(--muted);margin:8px 0 3px}
+  input,select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13.5px;width:100%}
+  .formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+  .banner{background:#2A2008;border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin-bottom:12px;color:var(--gold);font-weight:600}
+  .sponsored{border:1px solid var(--gold);border-radius:14px;padding:14px;background:var(--panel2);cursor:pointer}
+  .sponsored .lab{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .sponsored h4{margin:4px 0;font-size:17px}
+  .simtag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--gold);color:var(--gold)}
+  .fam{margin-bottom:14px}
+  .fam h4{margin:0 0 6px;font-size:14px;color:var(--ink)}
+  .mods{display:flex;flex-wrap:wrap;gap:6px}
+  .mod{border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px;color:var(--muted)}
+  table.ledger{width:100%;border-collapse:collapse;font-size:13px}
+  table.ledger td,table.ledger th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;color:var(--muted)}
+  table.ledger td b,table.ledger th{color:var(--ink)}
+  .rc{font-size:13px;color:var(--muted);margin-bottom:10px}
+  .rc b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><h1>FLY Network — <span>FlyOS</span></h1></header>
+  <p class="sub">PT-375 — the owned-network serving layer of the Speed Flyers Network (P0: FlyStudio / FlyAds / FlyDrop / FlyWall / FlyPublisher / FlyTrack / FlyPay): create, owner-approve, reserve, serve, measure, reconcile. Demonstration only — every event is nonbillable and FlyPay is a ledger, not a payment rail.</p>
+  <div id="err"></div>
+  <div class="tiles" id="tiles"></div>
+  <div id="main"></div>
+
+  <h2 class="sec">Create campaign</h2>
+  <div class="card">
+    <div class="formgrid">
+      <div><label for="cf-title">Title</label><input id="cf-title" type="text" placeholder="Campaign title"></div>
+      <div><label for="cf-market">Market (city)</label><input id="cf-market" type="text" placeholder="Lauderhill"></div>
+      <div><label for="cf-target">Target impressions</label><input id="cf-target" type="number" min="1" step="1" placeholder="10000"></div>
+      <div><label for="cf-budget">Budget ($)</label><input id="cf-budget" type="number" min="0" step="0.01" placeholder="50.00"></div>
+      <div><label for="cf-cpm">CPM ($, optional)</label><input id="cf-cpm" type="number" min="0" step="0.01" placeholder="5.00"></div>
+      <div><label for="cf-days">Duration days (optional)</label><input id="cf-days" type="number" min="1" step="1" placeholder="7"></div>
+    </div>
+    <div class="actions"><button onclick="flyCreateCampaign()">Create draft campaign</button></div>
+    <p class="meta">New campaigns are born DRAFT. Approval is owner-only and enforced by the API.</p>
+  </div>
+
+  <h2 class="sec">Placements</h2>
+  <div id="placements"></div>
+  <div class="card">
+    <div class="formgrid">
+      <div><label for="pf-name">Placement name</label><input id="pf-name" type="text" placeholder="Placement name"></div>
+      <div><label for="pf-surface">Surface</label><input id="pf-surface" type="text" placeholder="flywall"></div>
+      <div><label for="pf-format">Format (optional)</label><input id="pf-format" type="text" placeholder="300x250"></div>
+    </div>
+    <div class="actions"><button onclick="flyCreatePlacement()">Create placement</button></div>
+    <p class="meta">Real placement activation is owner-only and nothing serves on public pages from this build.</p>
+  </div>
+
+  <h2 class="sec">FlyWall demo</h2>
+  <div class="card">
+    <div class="formgrid">
+      <div><label for="fw-market">Market</label><input id="fw-market" type="text" value="Lauderhill"></div>
+    </div>
+    <div class="actions"><button onclick="flyServeDemo()">Serve one delivery</button></div>
+    <div id="fw-out" style="margin-top:12px"></div>
+    <p class="meta">Demo placement key: <b>flywall-demo</b>. Serving here is demonstration only — the impression and click recorded are nonbillable.</p>
+  </div>
+
+  <h2 class="sec">Brand registry</h2>
+  <div class="card">
+    <label for="reg-search">Search the registry</label>
+    <input id="reg-search" type="text" placeholder="Filter module names…" oninput="flyRenderRegistry()">
+    <p class="meta" id="reg-note"></p>
+    <div id="registry" style="margin-top:10px"></div>
+  </div>
+
+  <h2 class="sec">Rate card</h2>
+  <div id="ratecard"></div>
+
+  <p class="note">Serving in this build is demonstration only — every event is nonbillable. FlyPay is a ledger, not a payment rail: no charges or payouts are possible here. Real placement activation is Ramone’s tap.</p>
+  <p class="note" id="note"></p>
+</div>
+<script>
+var API = 'https://top-speed-service-os.vercel.app/api/v1';
+function token(){ try { return localStorage.getItem('tsos_token') || ''; } catch(e){ return ''; } }
+function esc(x){ return String(x == null ? '' : x).replace(/</g,'&lt;'); }
+function money(cents){ return '$' + (Number(cents || 0) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function chip(st){ var c = (st==='APPROVED'||st==='ACTIVE') ? 'ok' : ((st==='REJECTED'||st==='FAILED') ? 'bad' : 'warn'); return '<span class="chip ' + c + '">' + esc(st) + '</span>'; }
+function api(path, opts){ opts = opts || {}; opts.headers = { 'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json' }; return fetch(API + path, opts).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error || ('status ' + r.status)); return j.data; }); }); }
+function pubApi(path, body){ return fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) }).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error || ('status ' + r.status)); return j.data; }); }); }
+function showErr(m){ document.getElementById('err').innerHTML = '<div class="err">' + esc(m) + '</div>'; }
+function dollars(id){ var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? null : Math.round(v * 100); }
+
+function ledgerSummary(t){
+  if (!t) return 'no ledger totals yet';
+  if (typeof t !== 'object') return esc(t);
+  var parts = [];
+  Object.keys(t).forEach(function(k){
+    var v = t[k];
+    parts.push(esc(k) + ' <b>' + (typeof v === 'number' ? money(v) : esc(v)) + '</b>');
+  });
+  return parts.length ? parts.join(' · ') : 'no ledger totals yet';
+}
+function campaignCard(c){
+  var target = Number(c.target || 0);
+  var delivered = Number(c.delivered || 0);
+  var pct = target > 0 ? Math.min(100, Math.round(100 * delivered / target)) : Math.round(100 * Number(c.progress || 0));
+  var h = '<div class="card"><h3>' + esc(c.title) + ' ' + chip(c.status) + '</h3>';
+  h += '<p class="meta">Ref <b>' + esc(c.flyRef) + '</b> · market <b>' + esc(c.market) + '</b> · budget <b>' + money(c.budgetCents) + '</b> · CPM <b>' + money(c.cpmCents) + '</b></p>';
+  h += '<div class="rowline"><span>Delivered</span><b>' + delivered.toLocaleString('en-US') + ' / ' + target.toLocaleString('en-US') + ' impressions</b></div>';
+  h += '<div class="bar"><i style="width:' + pct + '%"></i></div>';
+  h += '<p class="meta">Clicks: <b>' + esc(c.clicks || 0) + '</b></p>';
+  h += '<p class="meta">Ledger: ' + ledgerSummary(c.ledgerTotals || c.ledger) + '</p>';
+  var id = esc(c.id);
+  var st = c.status;
+  var btns = '';
+  if (st === 'DRAFT') btns += '<button onclick="flyAct(\'' + id + '\',\'submit\')">Submit</button>';
+  if (st === 'PENDING_APPROVAL' || st === 'SUBMITTED' || st === 'IN_REVIEW') { btns += '<button onclick="flyAct(\'' + id + '\',\'approve\')">Approve (owner)</button><button onclick="flyAct(\'' + id + '\',\'reject\')">Reject (owner)</button>'; }
+  if (st === 'APPROVED') btns += '<button onclick="flyAct(\'' + id + '\',\'activate\')">Activate</button>';
+  if (st === 'ACTIVE') btns += '<button onclick="flyAct(\'' + id + '\',\'pause\')">Pause</button>';
+  if (st === 'PAUSED') btns += '<button onclick="flyAct(\'' + id + '\',\'resume\')">Resume</button>';
+  if (st === 'ACTIVE' || st === 'PAUSED' || st === 'COMPLETED') btns += '<button onclick="flyAct(\'' + id + '\',\'reconcile\')">Reconcile</button>';
+  btns += '<button onclick="flyLedger(\'' + id + '\')">Ledger</button>';
+  h += '<div class="actions">' + btns + '</div>';
+  h += '<div id="ledger-' + id + '"></div>';
+  h += '</div>';
+  return h;
+}
+window.flyAct = function(id, action){
+  api('/fly/campaigns/' + encodeURIComponent(id) + '/' + action, { method: 'POST', body: JSON.stringify({}) }).then(function(){ return load(); }).catch(function(e){ showErr(e.message); });
+};
+window.flyLedger = function(id){
+  api('/fly/campaigns/' + encodeURIComponent(id) + '/ledger').then(function(d){
+    var entries = d.entries || [];
+    var h = '<p class="meta" style="margin-top:10px">Ledger totals: ' + ledgerSummary(d.totals) + '</p>';
+    if (entries.length) {
+      h += '<table class="ledger"><tr><th>Type</th><th>Amount</th><th>When</th><th>Note</th></tr>';
+      entries.forEach(function(e){
+        h += '<tr><td><b>' + esc(e.type || e.kind || '') + '</b></td><td>' + money(e.amountCents != null ? e.amountCents : e.amount) + '</td><td>' + esc(e.createdAt || e.at || '') + '</td><td>' + esc(e.note || e.memo || '') + '</td></tr>';
+      });
+      h += '</table>';
+    } else { h += '<p class="meta">No ledger entries yet.</p>'; }
+    document.getElementById('ledger-' + id).innerHTML = h;
+  }).catch(function(e){ showErr(e.message); });
+};
+window.flyCreateCampaign = function(){
+  var body = {
+    title: document.getElementById('cf-title').value.trim(),
+    market: document.getElementById('cf-market').value.trim(),
+    target: parseInt(document.getElementById('cf-target').value, 10) || 0,
+    budgetCents: dollars('cf-budget') || 0
+  };
+  var cpm = dollars('cf-cpm'); if (cpm != null) body.cpmCents = cpm;
+  var days = parseInt(document.getElementById('cf-days').value, 10); if (days > 0) body.durationDays = days;
+  api('/fly/campaigns', { method: 'POST', body: JSON.stringify(body) }).then(function(){ return load(); }).catch(function(e){ showErr(e.message); });
+};
+
+function placementCard(p){
+  var key = p.placementKey || p.key || '';
+  var h = '<div class="card"><h3>' + esc(p.name) + ' ' + chip(p.status) + '</h3>';
+  h += '<p class="meta">Surface <b>' + esc(p.surface) + '</b>' + (p.format ? ' · format <b>' + esc(p.format) + '</b>' : '') + (key ? ' · placement key <b>' + esc(key) + '</b>' : '') + '</p>';
+  var id = esc(p.id);
+  h += '<div class="actions">';
+  if (p.status !== 'ACTIVE') h += '<button onclick="flyPlacementAct(\'' + id + '\',\'activate\')">Activate (owner)</button>';
+  if (p.status === 'ACTIVE') h += '<button onclick="flyPlacementAct(\'' + id + '\',\'pause\')">Pause</button>';
+  h += '</div></div>';
+  return h;
+}
+window.flyPlacementAct = function(id, action){
+  api('/fly/placements/' + encodeURIComponent(id) + '/' + action, { method: 'POST', body: JSON.stringify({}) }).then(function(){ return load(); }).catch(function(e){ showErr(e.message); });
+};
+window.flyCreatePlacement = function(){
+  var body = { name: document.getElementById('pf-name').value.trim(), surface: document.getElementById('pf-surface').value.trim() };
+  var fmt = document.getElementById('pf-format').value.trim(); if (fmt) body.format = fmt;
+  api('/fly/placements', { method: 'POST', body: JSON.stringify(body) }).then(function(){ return load(); }).catch(function(e){ showErr(e.message); });
+};
+
+var fwCurrent = null;
+window.flyServeDemo = function(){
+  var market = document.getElementById('fw-market').value.trim() || 'Lauderhill';
+  var out = document.getElementById('fw-out');
+  out.innerHTML = '<p class="meta">Serving…</p>';
+  pubApi('/fly/serve', { placementKey: 'flywall-demo', market: market }).then(function(d){
+    if (!d || d.empty) { fwCurrent = null; out.innerHTML = '<p class="meta">No active campaign to serve for this market right now — the wall is empty.</p>'; return; }
+    fwCurrent = d;
+    var cr = d.creative || {};
+    var h = '<div class="sponsored" id="fw-card" title="Record click">';
+    h += '<div class="lab">' + esc(d.label || 'Sponsored') + '</div>';
+    h += '<h4>' + esc(cr.headline || d.title || '') + '</h4>';
+    h += '<p class="meta">Advertiser: <b>' + esc(cr.advertiser || '') + '</b> · ref <b>' + esc(d.flyRef || '') + '</b></p>';
+    if (d.simulation) h += '<span class="simtag">Simulation — nonbillable</span>';
+    h += '<p class="meta">Click the card to record a click.</p></div>';
+    out.innerHTML = h;
+    document.getElementById('fw-card').addEventListener('click', function(){
+      if (!fwCurrent) return;
+      pubApi('/fly/click', { campaignId: fwCurrent.campaignId, nonce: fwCurrent.nonce, token: fwCurrent.token }).then(function(){ showErr(''); document.getElementById('err').innerHTML = ''; load(); }).catch(function(e){ showErr(e.message); });
+    });
+    pubApi('/fly/impression', { campaignId: d.campaignId, nonce: d.nonce, token: d.token }).catch(function(e){ showErr(e.message); });
+  }).catch(function(e){ out.innerHTML = ''; showErr(e.message); });
+};
+
+var regData = null;
+window.flyRenderRegistry = function(){
+  if (!regData) return;
+  var q = (document.getElementById('reg-search').value || '').toLowerCase();
+  var h = '';
+  (regData.families || []).forEach(function(f){
+    var mods = (f.modules || []).filter(function(m){ return !q || String(m).toLowerCase().indexOf(q) >= 0; });
+    if (!mods.length) return;
+    h += '<div class="fam"><h4>' + esc(f.family) + '</h4><div class="mods">' + mods.map(function(m){ return '<span class="mod">' + esc(m) + '</span>'; }).join('') + '</div></div>';
+  });
+  document.getElementById('registry').innerHTML = h || '<p class="meta">No registry modules match.</p>';
+};
+function loadRegistry(){
+  api('/fly/registry').then(function(d){
+    regData = d;
+    document.getElementById('reg-note').textContent = (d.count != null ? d.count : '') + ' modules — registry — specification only. ' + (d.note || '');
+    flyRenderRegistry();
+  }).catch(function(e){ showErr(e.message); });
+}
+function renderRateCard(d){
+  var h = '<div class="banner">PROPOSED — hypothetical blueprint pricing, not selected, not in effect.</div>';
+  (d.tables || []).forEach(function(t){
+    h += '<div class="card rc"><b>' + esc(t.title || t.name || 'Rate table') + '</b>';
+    var rows = t.rows || t.items || t.entries || [];
+    rows.forEach(function(r){
+      if (Array.isArray(r)) { h += '<div class="rowline"><span>' + esc(r[0]) + '</span><b>' + esc(r.slice(1).join(' · ')) + '</b></div>'; }
+      else if (r && typeof r === 'object') {
+        var keys = Object.keys(r);
+        h += '<div class="rowline"><span>' + esc(r[keys[0]]) + '</span><b>' + keys.slice(1).map(function(k){ return esc(k) + ': ' + esc(r[k]); }).join(' · ') + '</b></div>';
+      } else { h += '<div class="rowline"><span>' + esc(r) + '</span></div>'; }
+    });
+    h += '</div>';
+  });
+  document.getElementById('ratecard').innerHTML = h;
+}
+function loadRateCard(){
+  api('/fly/rate-card').then(renderRateCard).catch(function(e){ showErr(e.message); });
+}
+
+function load(){ return api('/fly/console').then(function(d){
+  var campaigns = d.campaigns || [];
+  var placements = d.placements || [];
+  var active = campaigns.filter(function(c){ return c.status === 'ACTIVE'; }).length;
+  var delivered = campaigns.reduce(function(s, c){ return s + Number(c.delivered || 0); }, 0);
+  var cap = d.capacity || {};
+  document.getElementById('tiles').innerHTML =
+    '<div class="tile"><b>' + campaigns.length + '</b><span>FLY campaigns</span></div>' +
+    '<div class="tile"><b>' + active + '</b><span>active campaigns</span></div>' +
+    '<div class="tile"><b>' + Number(cap.used || 0).toLocaleString('en-US') + ' / ' + Number(cap.cap || 0).toLocaleString('en-US') + '</b><span>synthetic capacity reserved</span></div>' +
+    '<div class="tile"><b>' + delivered.toLocaleString('en-US') + '</b><span>impressions delivered (nonbillable)</span></div>' +
+    '<div class="tile"><b>' + esc(d.registryCount != null ? d.registryCount : 647) + '</b><span>registry modules (specification only)</span></div>';
+  document.getElementById('main').innerHTML = '<h2 class="sec">Campaigns</h2><div class="grid"><div>' +
+    (campaigns.length ? campaigns.map(campaignCard).join('') : '<div class="card"><p class="meta">No campaigns yet.</p></div>') +
+    '</div></div>';
+  document.getElementById('placements').innerHTML =
+    (placements.length ? placements.map(placementCard).join('') : '<div class="card"><p class="meta">No placements yet.</p></div>');
+  document.getElementById('note').textContent = d.notes || '';
+}); }
+if (!token()) { showErr('You are signed out — this console loads after staff sign-in.'); } else { load().catch(function(e){ showErr(e.message); }); loadRegistry(); loadRateCard(); }
+</script>
+</body>
+</html>
