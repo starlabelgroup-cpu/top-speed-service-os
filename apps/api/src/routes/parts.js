@@ -12,6 +12,7 @@ import { authenticate, requireCompany, requireRole } from '../middleware/auth.js
 import { STAFF_ROLES } from '../config/security.js';
 import { emitReport } from '../services/managementReports.js';
 import { distributorStatus } from '../data/distributors.js';
+import { plusSelectPriceBook } from '../services/plusSelect.js';
 
 /**
  * Parts Supply OS — suppliers, parts inventory, purchase orders and
@@ -520,6 +521,20 @@ router.get('/parts/distributors', ...staff, (req, res) => {
 
 router.get('/parts/summary', ...staff, (req, res) => {
   return res.json({ data: partsSummary() });
+});
+
+/* Plus Select published price book (PT-381): Parts Supply OS reads
+ * the ONE published book that Plus Select maintains — per-part
+ * chosen-source cost, sell price, and every distributor's published
+ * price/availability. SpeedStock Pro Parts and Appliance Plus Parts
+ * Supply read the same book; there is no second copy. Updates stage
+ * and publish in Plus Select (/plus-select), never here. */
+router.get('/parts/price-book', ...staff, async (req, res, next) => {
+  try {
+    return res.json({ data: await plusSelectPriceBook() });
+  } catch (error) {
+    return next(error);
+  }
 });
 
 export default router;

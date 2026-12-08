@@ -959,8 +959,8 @@ export const SYSTEM_MAP_AREAS = [
     access: 'Staff; customers browse the storefront',
     accessLabel: 'STAFF ONLY',
     accessRoles: ['DISPATCHER', 'COMPANY_ADMIN', 'COMPANY_OWNER', 'PLATFORM_ADMIN'],
-    actions: ['Open the featured partner storefront', 'Jump to the partner store, PLUS AI, or Pro shopping', 'Check supplier partners'],
-    related: ['appliance-plus'],
+    actions: ['Open the featured partner storefront', 'Jump to the partner store, PLUS AI, or Pro shopping', 'Check supplier partners', 'Open Plus Select to stage and publish distributor price and inventory updates'],
+    related: ['appliance-plus', 'plus-select'],
     keywords: ['parts', 'parts supply', 'parts supply os', 'order a part', 'order parts', 'suppliers', 'supplier partners'],
   },
   {
@@ -974,6 +974,20 @@ export const SYSTEM_MAP_AREAS = [
     actions: ['Shop the Store (?tab=store)', 'Ask PLUS AI about fitment (?tab=plus-ai)', 'Pro shopping for trade accounts (?tab=pro)', 'Service OS Connect links back to /parts, /book, /track (?tab=connect)'],
     related: ['parts'],
     keywords: ['appliance plus', 'appliance plus parts supply', 'plus ai', 'parts store', 'vendor partner', 'fitment', 'order parts fast'],
+  },
+  {
+    id: 'plus-select',
+    name: 'Plus Select — Parts Update Center',
+    group: 'Parts',
+    location: 'topspeedserviceos.com/plus-select',
+    url: '/plus-select',
+    purpose: 'The parts price-book and inventory update system (PT-381, built 2026-12-08 at Ramone\u2019s direction; Plus Select is the update system\u2019s own name, not a distributor). Distributor price and stock updates for Marcone, Encompass, Parts Town, Sears PartsDirect and the partner distributor Appliance Plus Parts Supply arrive the way they really arrive — a price-list file import or structured manual entry — because distributor access is manual: no distributor has a live API sync and none is labelled as having one (Marcone publishes no self-serve API and a rejected saved login is never retried; Encompass needs its business application; Parts Town API keys go only to approved partners; Sears PartsDirect has no public parts API). Each run is staged with a computed diff (price changes old to new, stock/availability changes, new parts, discontinued), validated (unknown SKUs, zero or negative prices, duplicates flagged; error rows never publish), reviewed, and published only on owner-level approval with the approver taken from the session; every published run can be rolled back to the exact prior values, and the full history is kept. Publishing updates the per-distributor price/availability records; the chosen source\u2019s cost flows to the part\u2019s book cost, the sell price is never changed by the system (a cost that meets the sell price is flagged SELL_PRICE_AFFECTED), and distributor availability never overwrites Top Speed\u2019s own shelf stock. One published book serves all three platforms — Parts Supply OS reads it live, and SpeedStock Pro Parts (the house division over the same catalog) and the Appliance Plus Parts Supply partner storefront are registered consumers with their publish state tracked here.',
+    access: 'Staff (workstation roles); approve/publish and rollback are owner-only',
+    accessLabel: 'STAFF ONLY',
+    accessRoles: ['DISPATCHER', 'COMPANY_ADMIN', 'COMPANY_OWNER', 'PLATFORM_ADMIN'],
+    actions: ['See the distributor registry with honest connection states', 'Stage a price-list file import or a manual entry and read its computed diff', 'Review validation errors and sell-price flags before anything publishes', 'Approve and publish a staged run (owner only)', 'Roll a published run back to the prior values (owner only)', 'Read the published price book and the combined inventory view', 'Set a part\u2019s chosen source distributor', 'See the per-platform publish state for Parts Supply OS, SpeedStock Pro and Appliance Plus Parts Supply'],
+    related: ['parts', 'appliance-plus'],
+    keywords: ['plus select', 'parts updates', 'price book', 'price list import', 'distributor prices', 'inventory updates', 'marcone', 'encompass', 'parts town', 'sears partsdirect', 'update center', 'rollback', 'chosen source'],
   },
 
   /* --------------------------- Network & Referrals --------------------------- */

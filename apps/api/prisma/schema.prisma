@@ -1752,6 +1752,8 @@ model Part {
   usages   PartUsage[]
   vanStock VanStock[]
 
+  distributorPrices PartDistributorPrice[]
+
   @@index([supplierId])
 }
 
@@ -1824,6 +1826,125 @@ model VanStock {
 
   @@unique([providerId, partId])
   @@index([providerId])
+}
+
+// Plus Select (PT-381, 2026-12-08): the parts price-book & inventory
+// update system. Distributor price/stock updates arrive by price-list
+// file or manual entry (distributor access is manual — no live API
+// sync exists for any distributor), are staged as PartUpdateRuns with
+// computed diff lines, and publish only on owner-level approval.
+// PartDistributorPrice is the current published per-distributor
+// figure; a line's appliedPrior JSON snapshot is what rollback
+// replays. PartPlatformPublish tracks the publish state of the one
+// book for its three consumers (Parts Supply OS, SpeedStock Pro
+// Parts, Appliance Plus Parts Supply).
+model PartDistributorPrice {
+  id                    String   @id @default(uuid()) @db.Uuid
+  partId                String   @db.Uuid
+  // Registry key from src/data/plusSelect.js (marcone, encompass,
+  // parts_town, sears_partsdirect, appliance_plus).
+  distributorKey        String
+  // The distributor's own SKU for this part, when it differs.
+  distributorPartNumber String?
+  // The distributor's price. Null = no price published yet.
+  costCents             Int?
+  // Distributor availability: UNKNOWN | IN_STOCK | LOW_STOCK |
+  // OUT_OF_STOCK | DISCONTINUED. Never Top Speed shelf stock.
+  stockState            String   @default("UNKNOWN")
+  stockQty              Int?
+  // The chosen source's cost is the one that flows to
+  // Part.unitCostCents. At most one chosen row per part (enforced in
+  // the service).
+  isChosenSource        Boolean  @default(false)
+  updatedByRunId        String?  @db.Uuid
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  part Part @relation(fields: [partId], references: [id], onDelete: Cascade)
+
+  @@unique([partId, distributorKey])
+  @@index([distributorKey])
+}
+
+model PartUpdateRun {
+  id              String    @id @default(uuid()) @db.Uuid
+  runRef          String    @unique
+  distributorKey  String
+  // FILE_IMPORT | MANUAL_ENTRY
+  sourceType      String    @default("FILE_IMPORT")
+  sourceLabel     String?
+  // STAGED | PUBLISHED | REJECTED | ROLLED_BACK
+  status          String    @default("STAGED")
+  rowCount        Int       @default(0)
+  validCount      Int       @default(0)
+  errorCount      Int       @default(0)
+  changeCount     Int       @default(0)
+  stagedById      String?   @db.Uuid
+  stagedByEmail   String?
+  approvedById    String?   @db.Uuid
+  approvedByEmail String?
+  approvedAt      DateTime?
+  publishedAt     DateTime?
+  rolledBackById    String?   @db.Uuid
+  rolledBackByEmail String?
+  rolledBackAt      DateTime?
+  notes           String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  lines PartUpdateLine[]
+
+  @@index([status, createdAt])
+  @@index([distributorKey])
+}
+
+model PartUpdateLine {
+  id                    String   @id @default(uuid()) @db.Uuid
+  runId                 String   @db.Uuid
+  sku                   String
+  // Null until publish for NEW_PART lines (the part is created then).
+  partId                String?  @db.Uuid
+  distributorPartNumber String?
+  // PRICE_CHANGE | STOCK_CHANGE | PRICE_AND_STOCK_CHANGE | NEW_PART |
+  // DISCONTINUED | UNCHANGED | ERROR
+  kind                  String
+  // JSON array of flag codes: validation errors (ZERO_OR_NEGATIVE_
+  // PRICE, UNKNOWN_SKU, DUPLICATE_IN_FILE, ...) and review flags
+  // (FIRST_PRICE, BECOMES_CHOSEN_SOURCE, COST_FLOWS_TO_BOOK,
+  // SELL_PRICE_AFFECTED, DISCONTINUED_CHOSEN_SOURCE).
+  flags                 String   @default("[]")
+  oldCostCents          Int?
+  newCostCents          Int?
+  oldStockState         String?
+  newStockState         String?
+  oldStockQty           Int?
+  newStockQty           Int?
+  newPartName           String?
+  newPartBrand          String?
+  newPartCategory       String?
+  // JSON snapshot written at publish time: the prior distributor row,
+  // the prior Part.unitCostCents, and whether this run created the
+  // part. Rollback replays exactly this.
+  appliedPrior          String?
+  createdAt             DateTime @default(now())
+
+  run PartUpdateRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@index([runId])
+}
+
+model PartPlatformPublish {
+  id              String    @id @default(uuid()) @db.Uuid
+  // parts_supply_os | speedstock_pro | appliance_plus_parts_supply
+  platformKey     String    @unique
+  bookVersion     Int       @default(0)
+  lastRunId       String?   @db.Uuid
+  lastRunRef      String?
+  lastPublishedAt DateTime?
+  // PUBLISH | ROLLBACK
+  lastAction      String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
 }
 
 // QuickBooks finance integration (2026-11-11), BUILT DARK: the deployed

@@ -119,6 +119,13 @@ footer strong{color:#fff}
       <button data-tab="tech">Tech Orders</button>
     </div>
 
+    <section class="panel" id="plusSelectPanel">
+      <h2>Plus Select — published price book</h2>
+      <p class="note">Distributor price and inventory updates are staged, diffed and published in <strong>Plus Select</strong> (owner-approved; distributor access is manual — no live sync). This console reads the same published book. <span id="psBookMeta">Loading the published book…</span></p>
+      <p><a class="btn blue" href="/plus-select" style="text-decoration:none;">Open Plus Select — Parts Update Center</a></p>
+      <div id="psBookTable"></div>
+    </section>
+
     <section class="panel" id="tab-inventory">
       <h2>Inventory</h2>
       <p class="note">Every part on the shelf, its cost and its reorder point. Rows in red are at or below the reorder point.</p>
@@ -322,8 +329,24 @@ function loadAll(){
     apiFetch('/parts/purchase-orders').then(function(j){ pos=j.data||[]; renderPOs(); }),
     apiFetch('/parts/usage').then(function(j){ usages=j.data||[]; renderUsage(); }),
     apiFetch('/parts/reorder-list').then(function(j){ renderReorder(j.data||[]); }).catch(function(){ var el=document.getElementById('reorderTable'); if(el) el.innerHTML='<div class="empty">The reorder list could not be loaded.</div>'; }),
-    apiFetch('/parts/tech-orders').then(function(j){ renderTechOrders(j.data||[]); }).catch(function(){ var el=document.getElementById('techOrdersTable'); if(el) el.innerHTML='<div class="empty">Tech orders could not be loaded.</div>'; })
+    apiFetch('/parts/tech-orders').then(function(j){ renderTechOrders(j.data||[]); }).catch(function(){ var el=document.getElementById('techOrdersTable'); if(el) el.innerHTML='<div class="empty">Tech orders could not be loaded.</div>'; }),
+    apiFetch('/parts/price-book').then(function(j){ renderPriceBook(j.data); }).catch(function(){ var el=document.getElementById('psBookMeta'); if(el) el.textContent='The published price book could not be loaded.'; })
   ]).catch(function(e){ toast('Load failed: '+e.message); });
+}
+
+function renderPriceBook(book){
+  var meta=document.getElementById('psBookMeta');
+  var table=document.getElementById('psBookTable');
+  if(!book||!meta||!table) return;
+  meta.textContent='Book version '+(book.bookVersion||0)+' · '+(book.pricedParts||0)+' parts carry a published distributor price.';
+  var priced=(book.parts||[]).filter(function(p){ return (p.distributors||[]).length>0; }).slice(0,25);
+  if(!priced.length){ table.innerHTML='<div class="empty">No distributor prices published yet — stage a run in Plus Select.</div>'; return; }
+  var html='<table><thead><tr><th>SKU</th><th>Part</th><th>Chosen source</th><th>Book cost</th><th>Sell price</th><th>Distributors</th></tr></thead><tbody>';
+  priced.forEach(function(p){
+    var dists=(p.distributors||[]).map(function(d){ return esc(d.distributorKey)+': '+money(d.costCents)+' · '+esc(d.stockState); }).join('<br>');
+    html+='<tr><td>'+esc(p.sku)+'</td><td>'+esc(p.name)+'</td><td>'+(p.chosenSource?esc(p.chosenSource.distributorKey):'—')+'</td><td>'+money(p.bookCostCents)+'</td><td>'+money(p.sellPriceCents)+'</td><td>'+dists+'</td></tr>';
+  });
+  table.innerHTML=html+'</tbody></table>';
 }
 
 function renderSummary(d){

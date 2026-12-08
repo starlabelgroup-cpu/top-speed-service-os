@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plus Select — Parts Update Center — Top Speed Service OS</title>
+<link rel="icon" href="/favicon.ico">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<style>
+  :root{--bg:#060D1D;--panel:#0B1B33;--panel2:#0E2440;--line:#1D3A5F;--ink:#F5F7FB;--muted:#9DB4D0;--red:#E94E5C;--lime:#B7E33C;--gold:#F5B942;--sky:#7DD3FC;--orange:#F08A3C;--gray:#8A99AD}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+  .wrap{max-width:1280px;margin:0 auto;padding:22px 18px 60px}
+  header.top h1{font-size:24px;margin:0}
+  header.top h1 span{color:var(--red)}
+  .sub{color:var(--muted);margin:0 0 18px}
+  h2.sec{font-size:18px;margin:26px 0 10px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:18px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .tile b{display:block;font-size:20px;line-height:1.2}
+  .tile span{color:var(--muted);font-size:12.5px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;align-items:start}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+  .card h3{margin:0 0 4px;font-size:15.5px}
+  .meta{color:var(--muted);font-size:13px}
+  .meta b{color:var(--ink)}
+  .chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}
+  .ok{color:var(--lime)} .bad{color:var(--red)} .warn{color:var(--gold)}
+  .err{background:#3A0E14;border:1px solid var(--red);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+  .note{color:var(--muted);font-size:13px;margin-top:14px}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer}
+  button:hover{border-color:var(--lime)}
+  button:disabled{opacity:.5;cursor:default}
+  label{display:block;font-size:12.5px;color:var(--muted);margin:8px 0 3px}
+  input,select,textarea{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13.5px;width:100%}
+  textarea{font:12.5px/1.5 ui-monospace,Menlo,monospace;min-height:110px}
+  .formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+  .banner{background:#2A2008;border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin-bottom:12px;color:var(--gold);font-weight:600}
+  table.ledger{width:100%;border-collapse:collapse;font-size:13px}
+  table.ledger td,table.ledger th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;color:var(--muted);vertical-align:top}
+  table.ledger td b,table.ledger th{color:var(--ink)}
+  .flag{display:inline-block;padding:0 6px;border-radius:999px;font-size:11px;border:1px solid var(--line);margin:0 2px 2px 0}
+  .flag.err{color:var(--red);border-color:var(--red)}
+  .flag.warn{color:var(--gold)}
+  .scrollx{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><h1>Plus Select — <span>Parts Update Center</span></h1></header>
+  <p class="sub">PT-381 — the parts price-book &amp; inventory update system for Parts Supply OS, SpeedStock Pro Parts and Appliance Plus Parts Supply: distributor updates are staged with a computed diff, validated, reviewed, and published only on owner-level approval. Every published run can be rolled back.</p>
+  <div class="banner">MANUAL UPDATES ONLY — distributor access is manual. No distributor has a live API sync and none is labelled as having one: updates arrive as a price-list file or manual entry, and publishing is approval-gated by construction.</div>
+  <div id="err"></div>
+  <div class="tiles" id="tiles"></div>
+
+  <h2 class="sec">Distributor registry</h2>
+  <div class="grid" id="distributors"></div>
+
+  <h2 class="sec">Stage an update run</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Price-list file import (CSV)</h3>
+      <div class="formgrid">
+        <div><label for="imp-dist">Distributor</label><select id="imp-dist"></select></div>
+        <div><label for="imp-label">Source label (file name / note)</label><input id="imp-label" type="text" placeholder="marcone-dec-2026-pricelist.csv"></div>
+      </div>
+      <label for="imp-csv">CSV — header: <span class="meta" id="imp-header"></span></label>
+      <textarea id="imp-csv" placeholder="sku,cost,stock_state,stock_qty,distributor_part_number,name,brand,category,discontinued"></textarea>
+      <div class="actions"><button onclick="psStageCsv()">Stage run &amp; compute diff</button></div>
+      <p class="meta">Cost is in dollars. Zero or negative prices, unknown SKUs without name+category, and duplicate SKUs are validation errors — error rows never publish. Distributor stock is distributor availability, never Top Speed shelf stock.</p>
+    </div>
+    <div class="card">
+      <h3>Manual entry (single part)</h3>
+      <div class="formgrid">
+        <div><label for="man-dist">Distributor</label><select id="man-dist"></select></div>
+        <div><label for="man-sku">SKU (OEM part number)</label><input id="man-sku" type="text" placeholder="EDR1RXD1"></div>
+        <div><label for="man-cost">Cost ($)</label><input id="man-cost" type="number" min="0" step="0.01" placeholder="42.50"></div>
+        <div><label for="man-state">Stock state</label><select id="man-state"><option value="">— no change —</option><option>IN_STOCK</option><option>LOW_STOCK</option><option>OUT_OF_STOCK</option><option>DISCONTINUED</option><option>UNKNOWN</option></select></div>
+        <div><label for="man-qty">Distributor qty</label><input id="man-qty" type="number" min="0" step="1"></div>
+        <div><label for="man-dpn">Distributor part #</label><input id="man-dpn" type="text"></div>
+        <div><label for="man-name">Name (new parts only)</label><input id="man-name" type="text"></div>
+        <div><label for="man-brand">Brand (new parts only)</label><input id="man-brand" type="text"></div>
+        <div><label for="man-cat">Category (new parts only)</label><input id="man-cat" type="text"></div>
+      </div>
+      <div class="actions"><button onclick="psStageManual()">Stage manual entry</button><button onclick="psLoad(true)">Refresh</button></div>
+      <p class="meta">Staging never changes the book. A staged run publishes only when an owner approves it below.</p>
+    </div>
+  </div>
+
+  <h2 class="sec">Update runs — staged diffs, approvals, history</h2>
+  <div id="runs"></div>
+  <div class="card" id="diff-card" style="display:none">
+    <h3 id="diff-title">Run diff</h3>
+    <div class="scrollx"><table class="ledger" id="diff-table"></table></div>
+  </div>
+
+  <h2 class="sec">Published price book</h2>
+  <div class="card">
+    <p class="meta" id="book-meta"></p>
+    <div class="scrollx"><table class="ledger" id="book-table"></table></div>
+  </div>
+
+  <h2 class="sec">Inventory — shelf stock + distributor availability</h2>
+  <div class="card">
+    <div class="scrollx"><table class="ledger" id="inv-table"></table></div>
+  </div>
+
+  <h2 class="sec">Platform publish state</h2>
+  <div class="grid" id="platforms"></div>
+  <p class="note" id="foot-note"></p>
+</div>
+
+<script>
+var API = 'https://top-speed-service-os.vercel.app/api/v1';
+function token(){ try { return localStorage.getItem('tsos_token') || ''; } catch(e){ return ''; } }
+function esc(x){ return String(x == null ? '' : x).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function money(c){ return c == null ? '—' : '$' + (c / 100).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+function api(path, opts){ opts = opts || {}; opts.headers = { 'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json' }; return fetch(API + path, opts).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error || ('status ' + r.status)); return j.data; }); }); }
+function showErr(m){ document.getElementById('err').innerHTML = m ? '<div class="err">' + esc(m) + '</div>' : ''; }
+
+var CONSOLE_DATA = null;
+var BOOK = null;
+var ERROR_FLAGS = ['MISSING_SKU','ZERO_OR_NEGATIVE_PRICE','INVALID_STOCK_STATE','INVALID_STOCK_QTY','UNKNOWN_SKU','DUPLICATE_IN_FILE'];
+
+function flagChips(flags){
+  return (flags || []).map(function(f){
+    var cls = ERROR_FLAGS.indexOf(f) >= 0 ? 'flag err' : 'flag warn';
+    return '<span class="' + cls + '">' + esc(f) + '</span>';
+  }).join('');
+}
+
+function statusChip(s){
+  if (s === 'PUBLISHED') return '<span class="chip ok">PUBLISHED</span>';
+  if (s === 'STAGED') return '<span class="chip warn">STAGED</span>';
+  if (s === 'ROLLED_BACK') return '<span class="chip">ROLLED BACK</span>';
+  if (s === 'REJECTED') return '<span class="chip bad">REJECTED</span>';
+  return '<span class="chip">' + esc(s) + '</span>';
+}
+
+function psRenderAll(){
+  if (!CONSOLE_DATA) return;
+  var s = CONSOLE_DATA.summary || {};
+  var tiles = '';
+  tiles += '<div class="tile"><b>' + esc(s.distributors || 0) + '</b><span>distributors — all MANUAL / NOT_CONNECTED</span></div>';
+  tiles += '<div class="tile"><b>' + esc(s.catalogParts || 0) + '</b><span>catalog parts</span></div>';
+  tiles += '<div class="tile"><b>' + esc(s.pricedParts || 0) + '</b><span>parts with a published distributor price</span></div>';
+  tiles += '<div class="tile"><b>' + esc(s.stagedRuns || 0) + '</b><span>staged runs awaiting approval</span></div>';
+  tiles += '<div class="tile"><b>v' + esc(s.bookVersion || 0) + '</b><span>published price book version</span></div>';
+  document.getElementById('tiles').innerHTML = tiles;
+
+  document.getElementById('distributors').innerHTML = (CONSOLE_DATA.distributors || []).map(function(d){
+    return '<div class="card"><h3>' + esc(d.name) + '</h3>'
+      + '<p class="meta"><span class="chip warn">' + esc(d.connectionState) + '</span> <span class="chip bad">' + esc(d.integrationState) + '</span> <span class="chip">' + esc(d.kind) + '</span></p>'
+      + '<p class="meta">' + esc(d.reason) + '</p>'
+      + '<p class="meta">Updates: <b>' + esc(d.updateRoute) + '</b></p>'
+      + '<p class="meta">Next step: ' + esc(d.nextStep) + '</p></div>';
+  }).join('');
+
+  var distOptions = (CONSOLE_DATA.distributors || []).map(function(d){
+    return '<option value="' + esc(d.key) + '">' + esc(d.name) + '</option>';
+  }).join('');
+  document.getElementById('imp-dist').innerHTML = distOptions;
+  document.getElementById('man-dist').innerHTML = distOptions;
+  document.getElementById('imp-header').textContent = (CONSOLE_DATA.importFormat || {}).csvHeader || '';
+
+  document.getElementById('runs').innerHTML = (CONSOLE_DATA.recentRuns || []).map(function(r){
+    var actions = '<button onclick="psShowRun(\'' + esc(r.id) + '\')">View diff</button>';
+    if (r.status === 'STAGED'){
+      actions += ' <button onclick="psPublish(\'' + esc(r.id) + '\')">Approve &amp; publish (owner)</button>'
+        + ' <button onclick="psReject(\'' + esc(r.id) + '\')">Reject (owner)</button>';
+    }
+    if (r.status === 'PUBLISHED'){
+      actions += ' <button onclick="psRollback(\'' + esc(r.id) + '\')">Roll back (owner)</button>';
+    }
+    return '<div class="card"><h3>' + esc(r.runRef) + ' — ' + esc(r.distributorKey) + ' ' + statusChip(r.status) + '</h3>'
+      + '<p class="meta">' + esc(r.sourceType) + (r.sourceLabel ? ' · ' + esc(r.sourceLabel) : '')
+      + ' · rows <b>' + esc(r.rowCount) + '</b> · changes <b>' + esc(r.changeCount) + '</b> · errors <b>' + esc(r.errorCount) + '</b>'
+      + '<br>Staged by ' + esc(r.stagedByEmail || '—') + ' · ' + esc(r.createdAt || '')
+      + (r.approvedByEmail ? '<br>Approved by ' + esc(r.approvedByEmail) + ' · ' + esc(r.publishedAt || '') : '')
+      + (r.rolledBackByEmail ? '<br>Rolled back by ' + esc(r.rolledBackByEmail) + ' · ' + esc(r.rolledBackAt || '') : '')
+      + '</p><div class="actions">' + actions + '</div></div>';
+  }).join('') || '<div class="card"><p class="meta">No update runs yet. Stage the first one above.</p></div>';
+
+  document.getElementById('platforms').innerHTML = (CONSOLE_DATA.platforms || []).map(function(p){
+    var pub = p.publish || {};
+    return '<div class="card"><h3>' + esc(p.name) + '</h3>'
+      + '<p class="meta">' + esc(p.surface) + '</p>'
+      + '<p class="meta">' + esc(p.surfaceState) + '</p>'
+      + '<p class="meta">Book <b>v' + esc(pub.bookVersion || 0) + '</b>'
+      + (pub.lastRunRef ? ' · last run <b>' + esc(pub.lastRunRef) + '</b> (' + esc(pub.lastAction || '') + ')' : ' · nothing published yet')
+      + (pub.lastPublishedAt ? '<br>' + esc(pub.lastPublishedAt) : '') + '</p></div>';
+  }).join('');
+  document.getElementById('foot-note').textContent = CONSOLE_DATA.note || '';
+}
+
+function psRenderBook(){
+  if (!BOOK) return;
+  document.getElementById('book-meta').innerHTML = 'Book <b>v' + esc(BOOK.bookVersion || 0) + '</b> · ' + esc((BOOK.parts || []).length) + ' parts · ' + esc(BOOK.pricedParts || 0) + ' with published distributor prices · generated ' + esc(BOOK.generatedAt || '');
+  var priced = (BOOK.parts || []).filter(function(p){ return (p.distributors || []).length > 0; });
+  var rows = priced.map(function(p){
+    var dists = (p.distributors || []).map(function(d){
+      return esc(d.distributorKey) + ': ' + money(d.costCents) + ' · ' + esc(d.stockState) + (d.isChosenSource ? ' ★ chosen' : '');
+    }).join('<br>');
+    var options = (p.distributors || []).filter(function(d){ return d.costCents != null; }).map(function(d){
+      return '<option value="' + esc(d.distributorKey) + '">' + esc(d.distributorKey) + '</option>';
+    }).join('');
+    var chosenControl = options
+      ? '<select id="ch-' + esc(p.partId) + '">' + options + '</select> <button onclick="psSetChosen(\'' + esc(p.partId) + '\')">Set chosen</button>'
+      : '<span class="meta">—</span>';
+    return '<tr><td><b>' + esc(p.sku) + '</b><br>' + esc(p.name) + '</td>'
+      + '<td>' + (p.chosenSource ? esc(p.chosenSource.distributorKey) + ' · ' + money(p.chosenSource.costCents) : '—') + '</td>'
+      + '<td>' + money(p.bookCostCents) + '</td><td>' + money(p.sellPriceCents) + '</td>'
+      + '<td>' + dists + '</td><td>' + chosenControl + '</td></tr>';
+  }).join('');
+  document.getElementById('book-table').innerHTML = '<tr><th>Part</th><th>Chosen source</th><th>Book cost</th><th>Sell price (owner-set)</th><th>Distributor prices</th><th>Chosen source</th></tr>'
+    + (rows || '<tr><td colspan="6">No published distributor prices yet — stage and publish a run above.</td></tr>');
+}
+
+function psRenderInventory(inv){
+  var rows = (inv.parts || []).filter(function(p){ return p.lowStock || (p.distributorAvailability || []).length > 0; }).map(function(p){
+    var avail = (p.distributorAvailability || []).map(function(a){
+      return esc(a.distributorKey) + ': ' + esc(a.stockState) + (a.stockQty != null ? ' (' + esc(a.stockQty) + ')' : '');
+    }).join('<br>') || '—';
+    return '<tr><td><b>' + esc(p.sku) + '</b><br>' + esc(p.name) + '</td>'
+      + '<td>' + esc(p.shelfStockOnHand) + (p.lowStock ? ' <span class="chip warn">LOW</span>' : '') + '</td>'
+      + '<td>' + esc(p.reorderPoint) + '</td><td>' + avail + '</td></tr>';
+  }).join('');
+  document.getElementById('inv-table').innerHTML = '<tr><th>Part</th><th>Shelf stock (ours)</th><th>Reorder at</th><th>Distributor availability</th></tr>'
+    + (rows || '<tr><td colspan="4">No low-stock parts and no distributor availability published yet.</td></tr>');
+}
+
+function psLoad(manual){
+  return Promise.all([
+    api('/plus-select/console'),
+    api('/plus-select/price-book'),
+    api('/plus-select/inventory')
+  ]).then(function(res){
+    CONSOLE_DATA = res[0]; BOOK = res[1];
+    showErr('');
+    psRenderAll();
+    psRenderBook();
+    psRenderInventory(res[2]);
+  }).catch(function(e){
+    showErr('Plus Select could not load: ' + e.message + (manual ? '' : ' — sign in with a staff account to use this console.'));
+  });
+}
+
+function psStageCsv(){
+  var csv = document.getElementById('imp-csv').value;
+  if (!csv.trim()){ showErr('Paste the price-list CSV first.'); return; }
+  api('/plus-select/runs', { method: 'POST', body: JSON.stringify({
+    distributorKey: document.getElementById('imp-dist').value,
+    sourceType: 'FILE_IMPORT',
+    sourceLabel: document.getElementById('imp-label').value || null,
+    csv: csv
+  })}).then(function(run){
+    showErr('');
+    document.getElementById('imp-csv').value = '';
+    return psLoad(true).then(function(){ psShowRun(run.id); });
+  }).catch(function(e){ showErr('Staging failed: ' + e.message); });
+}
+
+function psStageManual(){
+  var row = {
+    sku: document.getElementById('man-sku').value,
+    distributorKey: undefined
+  };
+  var cost = document.getElementById('man-cost').value;
+  if (cost !== '') row.costDollars = Number(cost);
+  var state = document.getElementById('man-state').value;
+  if (state) row.stockState = state;
+  var qty = document.getElementById('man-qty').value;
+  if (qty !== '') row.stockQty = Number(qty);
+  var dpn = document.getElementById('man-dpn').value; if (dpn) row.distributorPartNumber = dpn;
+  var nm = document.getElementById('man-name').value; if (nm) row.name = nm;
+  var br = document.getElementById('man-brand').value; if (br) row.brand = br;
+  var ct = document.getElementById('man-cat').value; if (ct) row.category = ct;
+  delete row.distributorKey;
+  api('/plus-select/runs', { method: 'POST', body: JSON.stringify({
+    distributorKey: document.getElementById('man-dist').value,
+    sourceType: 'MANUAL_ENTRY',
+    sourceLabel: 'Manual entry — ' + (row.sku || ''),
+    rows: [row]
+  })}).then(function(run){
+    showErr('');
+    return psLoad(true).then(function(){ psShowRun(run.id); });
+  }).catch(function(e){ showErr('Staging failed: ' + e.message); });
+}
+
+function psShowRun(id){
+  return api('/plus-select/runs/' + id).then(function(run){
+    document.getElementById('diff-card').style.display = '';
+    document.getElementById('diff-title').textContent = 'Run ' + run.runRef + ' — ' + run.distributorKey + ' (' + run.status + ')';
+    var rows = (run.lines || []).map(function(l){
+      return '<tr><td><b>' + esc(l.sku) + '</b>' + (l.newPartName ? '<br>' + esc(l.newPartName) : '') + '</td>'
+        + '<td>' + esc(l.kind) + '<br>' + flagChips(l.flags) + '</td>'
+        + '<td>' + money(l.oldCostCents) + ' → ' + money(l.newCostCents) + '</td>'
+        + '<td>' + esc(l.oldStockState || '—') + ' → ' + esc(l.newStockState || '—') + '</td>'
+        + '<td>' + esc(l.oldStockQty == null ? '—' : l.oldStockQty) + ' → ' + esc(l.newStockQty == null ? '—' : l.newStockQty) + '</td></tr>';
+    }).join('');
+    document.getElementById('diff-table').innerHTML = '<tr><th>SKU</th><th>Kind / flags</th><th>Cost</th><th>Stock state</th><th>Distributor qty</th></tr>' + rows;
+    document.getElementById('diff-card').scrollIntoView({behavior: 'smooth', block: 'start'});
+  }).catch(function(e){ showErr('Could not load the run: ' + e.message); });
+}
+
+function psPublish(id){
+  api('/plus-select/runs/' + id + '/publish', { method: 'POST', body: '{}' })
+    .then(function(){ showErr(''); return psLoad(true); })
+    .catch(function(e){ showErr('Publish failed: ' + e.message + ' — publishing is owner-level.'); });
+}
+function psReject(id){
+  api('/plus-select/runs/' + id + '/reject', { method: 'POST', body: '{}' })
+    .then(function(){ showErr(''); return psLoad(true); })
+    .catch(function(e){ showErr('Reject failed: ' + e.message); });
+}
+function psRollback(id){
+  api('/plus-select/runs/' + id + '/rollback', { method: 'POST', body: '{}' })
+    .then(function(){ showErr(''); return psLoad(true); })
+    .catch(function(e){ showErr('Rollback failed: ' + e.message + ' — rollback is owner-level.'); });
+}
+function psSetChosen(partId){
+  var sel = document.getElementById('ch-' + partId);
+  if (!sel) return;
+  api('/plus-select/parts/' + partId + '/chosen-source', { method: 'POST', body: JSON.stringify({ distributorKey: sel.value }) })
+    .then(function(){ showErr(''); return psLoad(true); })
+    .catch(function(e){ showErr('Chosen source failed: ' + e.message); });
+}
+
+psLoad(false);
+</script>
+</body>
+</html>
