@@ -4528,13 +4528,13 @@ function plNtUnsubscribe(){
   .hero{padding:22px 34px 8px}
   .herocard{padding:30px 22px}
   body .tsp-btn{left:10px!important;right:auto!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;transform:none!important;padding:9px 14px!important;font-size:13px!important}
-  body .sg-btn{left:10px!important;bottom:calc(54px + env(safe-area-inset-bottom,0px))!important;padding:9px 14px!important;font-size:13px!important}
+  body .sg-btn{left:10px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;padding:9px 14px!important;font-size:13px!important}
   body .tsw-btn{right:10px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;padding:10px 16px!important;font-size:13.5px!important}
-  body .tsq-btn{right:10px!important;bottom:calc(54px + env(safe-area-inset-bottom,0px))!important;padding:9px 14px!important;font-size:13px!important}
-  body .sg-card{left:10px!important;bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}
-  body .tsp-panel{left:10px!important;bottom:calc(100px + env(safe-area-inset-bottom,0px))!important;transform:none!important}
-  body .tsq-panel{right:10px!important;bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}
-  body #tsosAccountSwitcher{left:10px!important;bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}
+  body .tsq-btn{right:10px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;padding:9px 14px!important;font-size:13px!important}
+  body .sg-card{left:10px!important;bottom:calc(58px + env(safe-area-inset-bottom,0px))!important}
+  body .tsp-panel{left:10px!important;bottom:calc(58px + env(safe-area-inset-bottom,0px))!important;transform:none!important}
+  body .tsq-panel{right:10px!important;bottom:calc(58px + env(safe-area-inset-bottom,0px))!important}
+  body #tsosAccountSwitcher{left:10px!important;bottom:calc(58px + env(safe-area-inset-bottom,0px))!important}
   body .tps-rail{right:0!important;width:30px!important}
   body .tps-rail .tps-btn,body .tps-rail .tps-track{width:30px!important}
 }
@@ -4580,6 +4580,28 @@ function plNtUnsubscribe(){
   body .tsp-panel{bottom:calc(58px + env(safe-area-inset-bottom,0px))!important}
   body .tsq-panel{bottom:calc(58px + env(safe-area-inset-bottom,0px))!important}
   body #tsosAccountSwitcher{bottom:calc(58px + env(safe-area-inset-bottom,0px))!important}
+}
+@media (max-width:479px){
+  /* D-29 ROUND 2 (2026-12-08): the 11:52 device proof STILL showed
+     two rows — because its CSS viewport is under 480px (540 device
+     px at DPR > 1), so the 480–760 one-row block above never matched
+     and the P-84 two-row positions (Guide/Turbo at bottom:54 over
+     Offers/Speedy at bottom:10) governed. Round 2: the P-84 block
+     now carries the ONE-ROW baseline at every width ≤760px (all
+     four pills at bottom:10; panels + account chip at bottom:58),
+     the 480–760 block keeps the roomier offsets, and this tier
+     shrinks the row to fit ~340–479px — icons and the Offers dot
+     hidden, 10.5px labels, tighter offsets. The Create account
+     button is untouched: it lives in flow in the top bar (.pltop),
+     far above the band. Desktop untouched. */
+  body .sg-btn{left:6px!important;padding:7px 8px!important;font-size:10.5px!important;gap:5px!important}
+  body .sg-btn svg{display:none!important}
+  body .tsp-btn{left:54px!important;padding:7px 8px!important;font-size:10.5px!important;gap:5px!important}
+  body .tsp-btn .tsp-dot{display:none!important}
+  body .tsq-btn{right:92px!important;padding:7px 8px!important;font-size:10.5px!important;gap:5px!important}
+  body .tsq-btn svg{display:none!important}
+  body .tsw-btn{right:6px!important;padding:7px 9px!important;font-size:10.5px!important;gap:5px!important}
+  body .tsw-btn svg{display:none!important}
 }
 </style>
 </body>
