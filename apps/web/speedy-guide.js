@@ -553,14 +553,17 @@
        Satellite sites load this one flagship-served file; on any host other
        than the flagship's own, the arrival and stall pops never auto-open
        over the host page's hero. The Guide button and panel still open on
-       tap (the panel path never consults silenced()). Flagship-host
-       behaviour is unchanged. The satellites' inline sg-quiet presets
-       (P-78/P-70) stay in place and remain harmless. */
-    try {
-      var h = (location.hostname || '').toLowerCase();
-      if (h && h !== 'topspeedserviceos.com' && !/\.topspeedserviceos\.com$/.test(h)) return true;
-    } catch (e) {}
-    return false;
+       tap (the panel path never consults silenced()). The satellites'
+       inline sg-quiet presets (P-78/P-70) stay in place and remain
+       harmless.
+       P-87 / PT-227 D-23 (2026-12-08, on Ramone's explicit approval for
+       the flagship surface): the same stay-closed restraint now covers
+       the flagship host itself — the last surface where the arrival pop
+       still auto-opened over the hero. The pops therefore never auto-open
+       on any host; the Guide is tap-only everywhere. Satellite behaviour
+       is unchanged (they already returned true here), and the button,
+       panel, tour and chat paths never consult silenced(). */
+    return true;
   }
   function anythingOpen() { return popVisible || insightVisible || panelOpen || tourIdx >= 0; }
 
