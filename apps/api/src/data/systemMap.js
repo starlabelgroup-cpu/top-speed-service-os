@@ -167,7 +167,7 @@ export const SYSTEM_MAP_AREAS = [
     accessRoles: ['COMPANY_ADMIN', 'COMPANY_OWNER', 'PLATFORM_ADMIN', 'MARKETING_MANAGER', 'AD_SPECIALIST'],
     actions: ['See every Ad Network campaign with its channel budgets, reserve and validation state', 'Validate a campaign and submit it for approval', 'Approve or reject a pending campaign (owner only)', 'Publish an approved campaign (records state only)', 'See the conversion event funnel with verified bookings'],
     related: ['campaigns', 'ads-super-system'],
-    keywords: ['ad network', 'paid campaigns', 'channel budgets', 'reserve', 'zip gate', 'conversion events', 'publisher network'],
+    keywords: ['ad network', 'ads', 'paid campaigns', 'channel budgets', 'reserve', 'zip gate', 'conversion events', 'publisher network'],
   },
   {
     id: 'fly-network',
@@ -1509,6 +1509,7 @@ export function systemMapPayload() {
         purpose: area.purpose,
         access: area.access,
         actions: area.actions || [],
+        keywords: area.keywords || [],
         related: area.related || [],
       })),
     })).filter((group) => group.areas.length),
@@ -1517,6 +1518,7 @@ export function systemMapPayload() {
       return {
         id: howto.id,
         title: howto.title,
+        keywords: howto.keywords || [],
         steps: howto.steps,
         note: howto.note || null,
         areaId: howto.areaId,
