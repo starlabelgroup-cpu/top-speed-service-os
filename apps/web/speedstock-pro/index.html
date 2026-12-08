@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpeedStock Pro Parts — House Division Console — Top Speed Service OS</title>
+<link rel="icon" href="/favicon.ico">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<style>
+  :root{--bg:#060D1D;--panel:#0B1B33;--panel2:#0E2440;--line:#1D3A5F;--ink:#F5F7FB;--muted:#9DB4D0;--red:#E94E5C;--lime:#B7E33C;--gold:#F5B942;--sky:#7DD3FC;--orange:#F08A3C;--gray:#8A99AD}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+  .wrap{max-width:1280px;margin:0 auto;padding:22px 18px 60px}
+  header.top h1{font-size:24px;margin:0}
+  header.top h1 span{color:var(--red)}
+  .sub{color:var(--muted);margin:0 0 18px}
+  h2.sec{font-size:18px;margin:26px 0 10px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:18px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .tile b{display:block;font-size:20px;line-height:1.2}
+  .tile span{color:var(--muted);font-size:12.5px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;align-items:start}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+  .card h3{margin:0 0 4px;font-size:15.5px}
+  .meta{color:var(--muted);font-size:13px}
+  .meta b{color:var(--ink)}
+  .chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}
+  .ok{color:var(--lime)} .bad{color:var(--red)} .warn{color:var(--gold)}
+  .err{background:#3A0E14;border:1px solid var(--red);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+  .note{color:var(--muted);font-size:13px;margin-top:14px}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  button,.btnlink{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+  button:hover,.btnlink:hover{border-color:var(--lime)}
+  label{display:block;font-size:12.5px;color:var(--muted);margin:8px 0 3px}
+  input{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13.5px;width:100%}
+  .banner{background:#2A2008;border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin-bottom:12px;color:var(--gold);font-weight:600}
+  table.ledger{width:100%;border-collapse:collapse;font-size:13px}
+  table.ledger td,table.ledger th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;color:var(--muted);vertical-align:top}
+  table.ledger td b,table.ledger th{color:var(--ink)}
+  .scrollx{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><h1>SpeedStock Pro Parts — <span>House Division Console</span></h1></header>
+  <p class="sub">PT-382 — the standalone console for SpeedStock Pro Parts, the house parts division of Parts Supply OS (PT-381 flag F1, approved by Ramone 2026-12-08). The division brands the same 186-part genuine OEM catalog; this console is its own surface over the one published price book.</p>
+  <div class="banner">READ-ONLY CONSUMER — SpeedStock Pro holds no prices or stock of its own. Every cost and availability figure below is the Plus Select published book; updates are staged and published only in Plus Select. Distributor stock is distributor availability — never Top Speed shelf stock.</div>
+  <div id="err"></div>
+  <div class="tiles" id="tiles"></div>
+
+  <h2 class="sec">Division publish state</h2>
+  <div class="grid">
+    <div class="card" id="publish-card"></div>
+    <div class="card">
+      <h3>Prices are governed by Plus Select</h3>
+      <p class="meta">Staging a distributor update, approving and publishing a run, rolling a run back, and switching a part's chosen source all happen in the Plus Select Parts Update Center — never here, so the one published book can never fork.</p>
+      <div class="actions"><a class="btnlink" href="/plus-select">Open Plus Select</a> <a class="btnlink" href="/parts">Open Parts Supply OS</a> <button onclick="ssLoad(true)">Refresh</button></div>
+    </div>
+  </div>
+
+  <h2 class="sec">Low availability — needs a sourcing decision</h2>
+  <div class="card">
+    <p class="meta">Parts whose best published distributor availability is low, out of stock, or discontinued — or whose chosen source sits in one of those states even when another distributor could still supply the part.</p>
+    <div class="scrollx"><table class="ledger" id="low-table"></table></div>
+  </div>
+
+  <h2 class="sec">Division catalog — the published book</h2>
+  <div class="card">
+    <p class="meta" id="book-meta"></p>
+    <label for="cat-search">Filter the catalog (SKU, name, brand, category)</label>
+    <input id="cat-search" type="text" placeholder="e.g. EDR1RXD1, filter, Whirlpool, Refrigerator" oninput="ssRenderCatalog()">
+    <div class="scrollx" style="margin-top:10px"><table class="ledger" id="cat-table"></table></div>
+  </div>
+  <p class="note" id="foot-note"></p>
+</div>
+
+<script>
+var API = 'https://top-speed-service-os.vercel.app/api/v1';
+function token(){ try { return localStorage.getItem('tsos_token') || ''; } catch(e){ return ''; } }
+function esc(x){ return String(x == null ? '' : x).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function money(c){ return c == null ? '—' : '$' + (c / 100).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+function api(path, opts){ opts = opts || {}; opts.headers = { 'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json' }; return fetch(API + path, opts).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error || ('status ' + r.status)); return j.data; }); }); }
+function showErr(m){ document.getElementById('err').innerHTML = m ? '<div class="err">' + esc(m) + '</div>' : ''; }
+
+var CONSOLE_DATA = null;
+var CATALOG = null;
+
+function availChip(state){
+  if (state === 'IN_STOCK') return '<span class="chip ok">IN STOCK</span>';
+  if (state === 'LOW_STOCK') return '<span class="chip warn">LOW STOCK</span>';
+  if (state === 'OUT_OF_STOCK') return '<span class="chip bad">OUT OF STOCK</span>';
+  if (state === 'DISCONTINUED') return '<span class="chip bad">DISCONTINUED</span>';
+  if (state === 'NONE') return '<span class="chip">NOT PUBLISHED</span>';
+  return '<span class="chip">' + esc(state || 'UNKNOWN') + '</span>';
+}
+
+function distLines(p){
+  return (p.distributors || []).map(function(d){
+    return esc(d.distributorKey) + ': ' + money(d.costCents) + ' · ' + esc(d.stockState) + (d.stockQty != null ? ' (' + esc(d.stockQty) + ')' : '') + (d.isChosenSource ? ' ★ chosen' : '');
+  }).join('<br>') || '—';
+}
+
+function ssRenderAll(){
+  if (!CONSOLE_DATA) return;
+  var s = CONSOLE_DATA.summary || {};
+  var tiles = '';
+  tiles += '<div class="tile"><b>' + esc(s.catalogParts || 0) + '</b><span>catalog parts (shared OEM catalog)</span></div>';
+  tiles += '<div class="tile"><b>' + esc(s.pricedParts || 0) + '</b><span>parts with a published distributor price</span></div>';
+  tiles += '<div class="tile"><b>' + esc(s.lowAvailabilityParts || 0) + '</b><span>parts at low availability</span></div>';
+  tiles += '<div class="tile"><b>' + esc(s.outOfStockParts || 0) + '</b><span>parts out of stock at every distributor</span></div>';
+  tiles += '<div class="tile"><b>v' + esc(s.bookVersion || 0) + '</b><span>published price book version for this division</span></div>';
+  document.getElementById('tiles').innerHTML = tiles;
+
+  var pub = CONSOLE_DATA.publish || {};
+  var div = CONSOLE_DATA.division || {};
+  document.getElementById('publish-card').innerHTML = '<h3>' + esc(div.name || 'SpeedStock Pro Parts') + '</h3>'
+    + '<p class="meta">Kind: <b>' + esc(div.kind || 'HOUSE_DIVISION') + '</b> · Parent: <b>' + esc(div.parent || 'Parts Supply OS') + '</b></p>'
+    + '<p class="meta">Book <b>v' + esc(pub.bookVersion || 0) + '</b>'
+    + (pub.lastRunRef ? ' · last run <b>' + esc(pub.lastRunRef) + '</b> (' + esc(pub.lastAction || '') + ')' : ' · nothing published yet — the book is empty at v0, which is a true state, not an error')
+    + (pub.lastPublishedAt ? '<br>Last published ' + esc(pub.lastPublishedAt) : '') + '</p>'
+    + '<p class="meta">Governed by: <b>' + esc(div.governedBy || 'Plus Select') + '</b></p>';
+  document.getElementById('foot-note').textContent = CONSOLE_DATA.note || '';
+}
+
+function ssRenderLow(){
+  if (!CATALOG) return;
+  var rows = (CATALOG.lowAvailability || []).map(function(p){
+    return '<tr><td><b>' + esc(p.sku) + '</b><br>' + esc(p.name) + '</td>'
+      + '<td>' + availChip(p.availability ? p.availability.state : 'NONE')
+      + (p.availability && p.availability.chosenState ? '<br>chosen source: ' + esc(p.availability.chosenState) : '') + '</td>'
+      + '<td>' + (p.chosenSource ? esc(p.chosenSource.distributorKey) + ' · ' + money(p.chosenSource.costCents) : '—') + '</td>'
+      + '<td>' + distLines(p) + '</td></tr>';
+  }).join('');
+  document.getElementById('low-table').innerHTML = '<tr><th>Part</th><th>Availability</th><th>Chosen source</th><th>Distributor availability</th></tr>'
+    + (rows || '<tr><td colspan="4">No low-availability parts in the published book right now.</td></tr>');
+}
+
+function ssRenderCatalog(){
+  if (!CATALOG) return;
+  document.getElementById('book-meta').innerHTML = 'Book <b>v' + esc(CATALOG.bookVersion || 0) + '</b> · ' + esc((CATALOG.parts || []).length) + ' parts · generated ' + esc(CATALOG.generatedAt || '')
+    + ((CATALOG.bookVersion || 0) === 0 ? ' · <span class="warn">No Plus Select run has published yet — costs and availability appear here as soon as the first run is approved and published in Plus Select.</span>' : '');
+  var q = (document.getElementById('cat-search').value || '').toLowerCase();
+  var rows = (CATALOG.parts || []).filter(function(p){
+    if (!q) return true;
+    return (p.sku + ' ' + p.name + ' ' + (p.brand || '') + ' ' + p.category).toLowerCase().indexOf(q) >= 0;
+  }).map(function(p){
+    return '<tr><td><b>' + esc(p.sku) + '</b><br>' + esc(p.name) + '<br><span class="meta">' + esc(p.brand || '') + ' · ' + esc(p.category) + '</span></td>'
+      + '<td>' + (p.chosenSource ? esc(p.chosenSource.distributorKey) + ' · ' + money(p.chosenSource.costCents) : '—') + '</td>'
+      + '<td>' + money(p.bookCostCents) + '</td><td>' + money(p.sellPriceCents) + '</td>'
+      + '<td>' + availChip(p.availability ? p.availability.state : 'NONE') + '</td>'
+      + '<td>' + distLines(p) + '</td>'
+      + '<td>' + esc(p.shelfStockOnHand == null ? '—' : p.shelfStockOnHand) + (p.shelfLowStock ? ' <span class="chip warn">LOW</span>' : '') + '</td></tr>';
+  }).join('');
+  document.getElementById('cat-table').innerHTML = '<tr><th>Part</th><th>Chosen source</th><th>Book cost</th><th>Sell price (owner-set)</th><th>Availability (best)</th><th>Distributor prices / availability</th><th>Shelf stock (ours, read-only)</th></tr>'
+    + (rows || '<tr><td colspan="7">No parts match the filter.</td></tr>');
+}
+
+function ssLoad(manual){
+  return Promise.all([
+    api('/speedstock-pro/console'),
+    api('/speedstock-pro/catalog')
+  ]).then(function(res){
+    CONSOLE_DATA = res[0]; CATALOG = res[1];
+    showErr('');
+    ssRenderAll();
+    ssRenderLow();
+    ssRenderCatalog();
+  }).catch(function(e){
+    showErr('SpeedStock Pro could not load: ' + e.message + (manual ? '' : ' — sign in with a staff account to use this console.'));
+  });
+}
+
+ssLoad(false);
+</script>
+</body>
+</html>

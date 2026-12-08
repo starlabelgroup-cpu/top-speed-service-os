@@ -150,10 +150,11 @@ export function plusSelectDistributor(key) {
  *  - parts_supply_os: the Service OS surface itself — reads the book
  *    live through GET /parts/price-book.
  *  - speedstock_pro: SpeedStock Pro Parts, the HOUSE parts division
- *    over the same 186-part catalog (data/distributors.js). It is a
- *    division/brand record — it has no standalone surface of its own
- *    today, so its publish state is recorded here and its surfaces
- *    (Parts OS, app Plug card) read the same Part records.
+ *    over the same 186-part catalog (data/distributors.js). Since
+ *    PT-382 (2026-12-08, Ramone approved PT-381 flag F1) it has its
+ *    own standalone console at /speedstock-pro — a read-only
+ *    consumer surface over this same published book; it holds no
+ *    prices of its own and has no price-editing path.
  *  - appliance_plus_parts_supply: the partner's own storefront
  *    (applianceplus.vercel.app). Plus Select records the publish
  *    state of the shared book; pushing figures into the partner's
@@ -169,8 +170,8 @@ export const PLUS_SELECT_PLATFORMS = [
   {
     key: 'speedstock_pro',
     name: 'SpeedStock Pro Parts (house division)',
-    surface: 'Division over the Parts Supply OS catalog — no standalone surface yet',
-    surfaceState: 'REGISTERED CONSUMER — publish state tracked in Plus Select; no separate surface to sync to today',
+    surface: 'topspeedserviceos.com/speedstock-pro',
+    surfaceState: 'LIVE — the division console reads the published book through the Service OS (PT-382); read-only consumer, no separate book',
   },
   {
     key: 'appliance_plus_parts_supply',
