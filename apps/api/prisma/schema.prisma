@@ -1947,6 +1947,29 @@ model PartPlatformPublish {
   updatedAt       DateTime  @updatedAt
 }
 
+// Plus Select partner sync (PT-381 flag F2, 2026-12-08): every
+// recorded consumption of the key-gated partner feed
+// (GET /api/v1/plus-select/partner-feed) by the Appliance Plus
+// Parts Supply storefront door. The Plus Select console calls the
+// partner connection CONNECTED only when a row exists whose
+// consumer is the storefront's own label — the state is earned
+// from these records, never asserted in code.
+model PartPartnerSync {
+  id          String   @id @default(uuid()) @db.Uuid
+  // appliance_plus_parts_supply
+  platformKey String
+  // The PartPlatformPublish book version this sync was served.
+  bookVersion Int      @default(0)
+  itemCount   Int      @default(0)
+  // The caller's x-plus-select-consumer label (the storefront's
+  // build-time sync sends 'applianceplus-storefront').
+  consumer    String?
+  userAgent   String?
+  createdAt   DateTime @default(now())
+
+  @@index([platformKey, createdAt])
+}
+
 // QuickBooks finance integration (2026-11-11), BUILT DARK: the deployed
 // API holds no Intuit credentials and cannot call QuickBooks itself.
 // Pepper's QuickBooks connector syncs real company data through the

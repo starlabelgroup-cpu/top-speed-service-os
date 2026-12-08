@@ -133,7 +133,7 @@ export const PLUS_SELECT_DISTRIBUTORS = [
     reason:
       'Partner distributor vendor registered in Parts Supply OS (2026-11-14) with its own platform (applianceplus.vercel.app). Price and stock updates are supplied by the partner as files or manual entry; no live sync exists. This is Appliance Plus Parts Supply the distributor — not Appliance Plus Air, LLC, which is a separate company.',
     updateRoute: 'Partner-supplied file import or manual entry in Plus Select',
-    nextStep: 'Partner supplies price/stock files on their cadence; Plus Select stages and publishes them on approval',
+    nextStep: 'Partner supplies price/stock files on their cadence; Plus Select stages and publishes them on approval. (Outbound: the partner storefront reads the published book through the Plus Select partner feed — see the platform card below.)',
   },
 ];
 
@@ -156,9 +156,14 @@ export function plusSelectDistributor(key) {
  *    consumer surface over this same published book; it holds no
  *    prices of its own and has no price-editing path.
  *  - appliance_plus_parts_supply: the partner's own storefront
- *    (applianceplus.vercel.app). Plus Select records the publish
- *    state of the shared book; pushing figures into the partner's
- *    storefront is NOT_CONNECTED (partner-side), never faked here.
+ *    (applianceplus.vercel.app). Since the F2 build (2026-12-08)
+ *    the storefront syncs the published book through the key-gated
+ *    Plus Select partner feed (services/plusSelectPartnerFeed.js):
+ *    its build-time sync pulls the partner-facing figures, and
+ *    every authenticated read records a PartPartnerSync. The
+ *    connection state shown in the console is DERIVED from those
+ *    records (CONNECTED only on the storefront's own sync) — it is
+ *    never asserted here, and this static text claims no state.
  */
 export const PLUS_SELECT_PLATFORMS = [
   {
@@ -177,7 +182,7 @@ export const PLUS_SELECT_PLATFORMS = [
     key: 'appliance_plus_parts_supply',
     name: 'Appliance Plus Parts Supply (partner storefront)',
     surface: 'applianceplus.vercel.app — the partner\u2019s own platform',
-    surfaceState: 'REGISTERED CONSUMER — publish state tracked in Plus Select; storefront sync is partner-side and NOT_CONNECTED',
+    surfaceState: 'REGISTERED CONSUMER — the storefront syncs the published book through the key-gated Plus Select partner feed; the live connection state is computed from recorded syncs and shown on this card',
   },
 ];
 

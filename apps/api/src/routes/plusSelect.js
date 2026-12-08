@@ -5,11 +5,19 @@
 // approval; published runs roll back to the exact prior values.
 // Per-route gate arrays ONLY — this router mounts at the shared
 // /api/v1 prefix, so an unscoped router.use auth would wall every
-// router mounted after it (house rule). Every route is staff-gated;
-// approve/publish, reject and rollback are owner-level because
-// prices are the owner's policy domain — the system stages, humans
-// publish. There is NO public endpoint and NO distributor sync:
-// distributor access is manual (see data/plusSelect.js).
+// router mounted after it (house rule). Every console route is
+// staff-gated; approve/publish, reject and rollback are owner-level
+// because prices are the owner's policy domain — the system stages,
+// humans publish. There is NO public endpoint and NO distributor
+// sync: distributor access is manual (see data/plusSelect.js).
+//
+// The ONE machine door is the partner feed at the bottom of this
+// file (PT-381 flag F2): the Appliance Plus Parts Supply storefront
+// reads the published book through a dedicated partner key (the
+// adsOsSummary service-key idiom) — never a staff session, never
+// unauthenticated, and it carries no distributor costs. Every
+// successful read records the sync the console's CONNECTED state
+// derives from (services/plusSelectPartnerFeed.js).
 import { Router } from 'express';
 import { z } from 'zod';
 import { authenticate, requireCompany, requireRole } from '../middleware/auth.js';
@@ -27,6 +35,13 @@ import {
   stagePlusSelectRun,
 } from '../services/plusSelect.js';
 import { PLUS_SELECT_DISTRIBUTORS, PLUS_SELECT_IMPORT_FORMAT } from '../data/plusSelect.js';
+import {
+  PARTNER_CONSUMER_HEADER,
+  PARTNER_KEY_HEADER,
+  consumePartnerFeed,
+  partnerFeedConfigured,
+  partnerKeyMatches,
+} from '../services/plusSelectPartnerFeed.js';
 
 const router = Router();
 const staffGate = [authenticate, requireCompany, requireRole(...STAFF_ROLES)];
@@ -180,6 +195,39 @@ router.get('/plus-select/inventory', ...staffGate, async (req, res, next) => {
 });
 
 const chosenSchema = z.object({ distributorKey: z.string().trim().min(1).max(60) });
+
+// ─── Partner feed (F2) ──────────────────────────────────────────────
+// The Appliance Plus Parts Supply storefront's door to the
+// published book. NOT staff-gated — its credential is the dedicated
+// partner key in the x-plus-select-partner-key header, checked in
+// constant time against the PLUS_SELECT_PARTNER_KEY environment
+// variable. The answer shapes mirror the Ads OS service door: 503
+// while the key is unset in the environment ("not configured"),
+// 401 when the presented key is absent or wrong — one refusal, no
+// oracle. A successful read records the sync (book version +
+// consumer label) the console's CONNECTED state derives from.
+
+router.get('/plus-select/partner-feed', async (req, res, next) => {
+  try {
+    const presented = req.get(PARTNER_KEY_HEADER);
+    if (!partnerFeedConfigured()) {
+      return res.status(503).json({
+        error: 'Plus Select partner feed is not configured (the partner key environment variable is not set)',
+        code: 'PARTNER_FEED_NOT_CONFIGURED',
+      });
+    }
+    if (!partnerKeyMatches(presented)) {
+      return res.status(401).json({ error: 'Invalid partner key', code: 'PARTNER_FEED_UNAUTHORIZED' });
+    }
+    const { feed, sync } = await consumePartnerFeed({
+      consumer: req.get(PARTNER_CONSUMER_HEADER),
+      userAgent: req.get('user-agent'),
+    });
+    return res.json({ data: { ...feed, sync: { id: sync.id, recordedAt: sync.createdAt } } });
+  } catch (error) {
+    return handleServiceError(error, res, next);
+  }
+});
 
 router.post('/plus-select/parts/:partId/chosen-source', ...staffGate, async (req, res, next) => {
   try {

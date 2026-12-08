@@ -34,6 +34,7 @@ import {
   plusSelectDistributor,
 } from '../data/plusSelect.js';
 import { emitReport } from './managementReports.js';
+import { PARTNER_PLATFORM_KEY, partnerConnection } from './plusSelectPartnerFeed.js';
 
 function fail(status, code, message, extra) {
   const err = new Error(message);
@@ -489,7 +490,7 @@ export async function setPlusSelectChosenSource(partId, distributorKey, actor = 
 async function platformsWithState() {
   const stored = await plusSelectRepo.listPlatforms();
   const byKey = new Map(stored.map((p) => [p.platformKey, p]));
-  return PLUS_SELECT_PLATFORMS.map((platform) => ({
+  const platforms = PLUS_SELECT_PLATFORMS.map((platform) => ({
     ...platform,
     publish: byKey.get(platform.key) || {
       platformKey: platform.key,
@@ -500,6 +501,11 @@ async function platformsWithState() {
       lastAction: null,
     },
   }));
+  // F2: the Appliance Plus card also carries the live partner-feed
+  // connection state, derived from recorded syncs — never asserted.
+  const partner = platforms.find((p) => p.key === PARTNER_PLATFORM_KEY);
+  if (partner) partner.connection = await partnerConnection();
+  return platforms;
 }
 
 export async function plusSelectPriceBook() {

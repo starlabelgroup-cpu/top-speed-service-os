@@ -18,6 +18,9 @@ import { DATABASE_ENABLED, db } from './client.js';
  *    here, never overwritten.
  *  - PartPlatformPublish: per-platform publish state for the three
  *    consumers of the one published book (book version, last run).
+ *  - PartPartnerSync (F2, 2026-12-08): every recorded consumption
+ *    of the partner feed by the Appliance Plus storefront door —
+ *    the evidence the console's CONNECTED state derives from.
  *
  * flags / appliedPrior are stored as JSON strings in both modes so
  * the shapes are identical with or without Postgres.
@@ -128,6 +131,19 @@ function platformFromDb(row) {
     lastAction: row.lastAction ?? null,
     createdAt: iso(row.createdAt),
     updatedAt: iso(row.updatedAt),
+  };
+}
+
+function syncFromDb(row) {
+  if (!row) return null;
+  return {
+    id: row.id,
+    platformKey: row.platformKey,
+    bookVersion: row.bookVersion ?? 0,
+    itemCount: row.itemCount ?? 0,
+    consumer: row.consumer ?? null,
+    userAgent: row.userAgent ?? null,
+    createdAt: iso(row.createdAt),
   };
 }
 
@@ -270,6 +286,29 @@ const prismaRepo = {
     });
     return platformFromDb(row);
   },
+  async recordPartnerSync({ platformKey, bookVersion, itemCount, consumer, userAgent }) {
+    const row = await db().partPartnerSync.create({
+      data: {
+        platformKey,
+        bookVersion: bookVersion ?? 0,
+        itemCount: itemCount ?? 0,
+        consumer: consumer ?? null,
+        userAgent: userAgent ?? null,
+      },
+    });
+    return syncFromDb(row);
+  },
+  async listPartnerSyncs(platformKey, limit = 10) {
+    const rows = await db().partPartnerSync.findMany({
+      where: { platformKey },
+      orderBy: { createdAt: 'desc' },
+      take: Math.max(1, Math.min(200, limit)),
+    });
+    return rows.map(syncFromDb);
+  },
+  async countPartnerSyncs(platformKey) {
+    return db().partPartnerSync.count({ where: { platformKey } });
+  },
 };
 
 function lineToDb(runId, line) {
@@ -299,6 +338,7 @@ const memory = {
   runs: [],
   lines: [],
   platforms: [],
+  partnerSyncs: [],
 };
 
 const memoryRepo = {
@@ -475,6 +515,29 @@ const memoryRepo = {
     };
     memory.platforms.push(row);
     return { ...row };
+  },
+  async recordPartnerSync({ platformKey, bookVersion, itemCount, consumer, userAgent }) {
+    const row = {
+      id: createId(),
+      platformKey,
+      bookVersion: bookVersion ?? 0,
+      itemCount: itemCount ?? 0,
+      consumer: consumer ?? null,
+      userAgent: userAgent ?? null,
+      createdAt: new Date().toISOString(),
+    };
+    memory.partnerSyncs.push(row);
+    return { ...row };
+  },
+  async listPartnerSyncs(platformKey, limit = 10) {
+    return memory.partnerSyncs
+      .filter((s) => s.platformKey === platformKey)
+      .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
+      .slice(0, Math.max(1, Math.min(200, limit)))
+      .map((s) => ({ ...s }));
+  },
+  async countPartnerSyncs(platformKey) {
+    return memory.partnerSyncs.filter((s) => s.platformKey === platformKey).length;
   },
 };
 

@@ -184,12 +184,27 @@ function psRenderAll(){
 
   document.getElementById('platforms').innerHTML = (CONSOLE_DATA.platforms || []).map(function(p){
     var pub = p.publish || {};
+    var conn = '';
+    if (p.connection){
+      var c = p.connection;
+      var chip = c.state === 'CONNECTED' ? '<span class="chip ok">CONNECTED</span>' : '<span class="chip bad">NOT_CONNECTED</span>';
+      conn = '<p class="meta">Storefront sync ' + chip + (c.configured ? '' : ' · <span class="chip warn">KEY NOT CONFIGURED</span>') + '</p>'
+        + '<p class="meta">' + esc(c.reason) + '</p>';
+      if (c.lastSync){
+        conn += '<p class="meta">Last storefront sync: book <b>v' + esc(c.lastSync.bookVersion) + '</b> · ' + esc(c.lastSync.itemCount) + ' parts · ' + esc(c.lastSync.createdAt) + '</p>';
+      }
+      if ((c.recentSyncs || []).length){
+        conn += '<p class="meta">Sync history:<br>' + c.recentSyncs.map(function(sx){
+          return esc(sx.createdAt) + ' · book v' + esc(sx.bookVersion) + ' · ' + esc(sx.itemCount) + ' parts · ' + esc(sx.consumer || '—');
+        }).join('<br>') + '</p>';
+      }
+    }
     return '<div class="card"><h3>' + esc(p.name) + '</h3>'
       + '<p class="meta">' + esc(p.surface) + '</p>'
       + '<p class="meta">' + esc(p.surfaceState) + '</p>'
       + '<p class="meta">Book <b>v' + esc(pub.bookVersion || 0) + '</b>'
       + (pub.lastRunRef ? ' · last run <b>' + esc(pub.lastRunRef) + '</b> (' + esc(pub.lastAction || '') + ')' : ' · nothing published yet')
-      + (pub.lastPublishedAt ? '<br>' + esc(pub.lastPublishedAt) : '') + '</p></div>';
+      + (pub.lastPublishedAt ? '<br>' + esc(pub.lastPublishedAt) : '') + '</p>' + conn + '</div>';
   }).join('');
   document.getElementById('foot-note').textContent = CONSOLE_DATA.note || '';
 }
