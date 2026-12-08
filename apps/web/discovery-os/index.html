@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discovery OS — Top Speed 360 — Top Speed Service OS</title>
+<link rel="icon" href="/favicon.ico">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<style>
+  :root{--bg:#060D1D;--panel:#0B1B33;--panel2:#0E2440;--line:#1D3A5F;--ink:#F5F7FB;--muted:#9DB4D0;--red:#E94E5C;--lime:#B7E33C;--gold:#F5B942;--sky:#7DD3FC;--orange:#F08A3C;--purple:#B48CF2;--gray:#8A99AD}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+  .wrap{max-width:1280px;margin:0 auto;padding:22px 18px 60px}
+  header.top h1{font-size:24px;margin:0}
+  header.top h1 span{color:var(--red)}
+  .sub{color:var(--muted);margin:0 0 18px}
+  h2.sec{font-size:18px;margin:26px 0 10px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:18px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .tile b{display:block;font-size:20px;line-height:1.2}
+  .tile span{color:var(--muted);font-size:12.5px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;align-items:start}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+  .card h3{margin:0 0 4px;font-size:15.5px}
+  .meta{color:var(--muted);font-size:13px}
+  .meta b{color:var(--ink)}
+  .chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}
+  .ok{color:var(--lime)} .bad{color:var(--red)} .warn{color:var(--gold)}
+  .st-live{color:var(--lime)} .st-mapped{color:var(--sky)} .st-specification{color:var(--gray)}
+  .err{background:#3A0E14;border:1px solid var(--red);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+  .note{color:var(--muted);font-size:13px;margin-top:14px}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer}
+  button:hover{border-color:var(--lime)}
+  button:disabled{opacity:.5;cursor:default}
+  label{display:block;font-size:12.5px;color:var(--muted);margin:8px 0 3px}
+  input,select,textarea{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13.5px;width:100%}
+  input[type=checkbox]{width:auto}
+  .formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+  .banner{background:#2A2008;border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin-bottom:12px;color:var(--gold);font-weight:600}
+  .mods{display:flex;flex-wrap:wrap;gap:6px}
+  .mod{border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px;color:var(--muted)}
+  .modtile{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .modtile h4{margin:0 0 2px;font-size:14px}
+  .modgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-top:10px}
+  .rc{font-size:13px;color:var(--muted);margin-bottom:10px}
+  .rc b{color:var(--ink)}
+  pre.hist{white-space:pre-wrap;font:12.5px/1.6 ui-monospace,Menlo,monospace;color:var(--muted);margin:8px 0 0;max-height:300px;overflow:auto}
+  .statusline{font-size:14px;margin-top:10px}
+  a{color:var(--sky)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><h1>Discovery OS — <span>Top Speed 360</span></h1></header>
+  <p class="sub">PT-384 — the Top Speed 360 Codex 1 package’s implemented core, ported into the Service OS: the searchable service catalog, the consent-gated demo request, the 36-module navigator, and the unit-economics calculator. Everything beyond the MVP core is Master Manual 2 specification and is labeled as such below.</p>
+  <div class="banner">DEMO REQUESTS ONLY — a discovery request confirms no appointment, creates no booking, and retains no contact. The real booking front door is unchanged. Staff only: nothing on this page is public.</div>
+  <div id="err"></div>
+  <div class="tiles" id="tiles"></div>
+
+  <h2 class="sec">Service catalog — Turbo Search (MVP)</h2>
+  <div class="card">
+    <div class="formgrid">
+      <div><label for="dc-q">Search the catalog</label><input id="dc-q" type="text" placeholder="Refrigerator, washer, dryer…" onkeydown="if(event.key==='Enter')discoverySearch()"></div>
+    </div>
+    <div class="actions"><button onclick="discoverySearch()">Search</button></div>
+    <p class="meta" id="dc-note"></p>
+    <div class="modgrid" id="dc-results"></div>
+  </div>
+
+  <h2 class="sec">Ignition service request (demo)</h2>
+  <div class="grid"><div>
+    <div class="card">
+      <h3>Submit a demo request</h3>
+      <div class="formgrid">
+        <div><label for="dr-service">Service</label><select id="dr-service"></select></div>
+        <div><label for="dr-zip">ZIP</label><input id="dr-zip" type="text" inputmode="numeric" placeholder="33319"></div>
+        <div><label for="dr-contact">Demo contact (fictional — never retained)</label><input id="dr-contact" type="text" placeholder="demo user"></div>
+      </div>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="dr-consent"> I authorize this demo request</label>
+      <div class="actions"><button onclick="discoverySubmit()">Submit request</button><button onclick="discoveryLoad(true)">Refresh</button></div>
+      <p class="statusline" id="dr-status" role="status"></p>
+      <p class="meta">The qualification rule is the package’s, field for field: a catalog service, a 5-digit ZIP, a contact of at least 5 characters, and consent. The contact is checked and discarded — it is never stored. A qualified request is recorded as PENDING_REVIEW for staff; no appointment is confirmed and no Book OS job is created.</p>
+    </div>
+  </div><div>
+    <div class="card">
+      <h3>Recent demo requests</h3>
+      <pre class="hist" id="dr-recent">—</pre>
+    </div>
+  </div></div>
+
+  <h2 class="sec">Module navigator — Enterprise AppHub</h2>
+  <div class="card">
+    <div class="formgrid">
+      <div><label for="mn-filter">Find platform</label><input id="mn-filter" type="text" placeholder="Find platform" oninput="discoveryRenderModules()"></div>
+    </div>
+    <p class="meta" id="mn-note"></p>
+    <p class="meta" id="mn-count" role="status"></p>
+    <div class="modgrid" id="mn-grid"></div>
+  </div>
+
+  <h2 class="sec">Unit economics calculator</h2>
+  <div class="card">
+    <div class="banner">ILLUSTRATIVE — the manual’s worked example is prefilled. These are the package’s illustrative figures, not Top Speed pricing or results; the locked price book governs real pricing. The calculator runs on whatever inputs are entered.</div>
+    <div class="formgrid">
+      <div><label for="ec-jobs">Jobs</label><input id="ec-jobs" type="number" min="0" step="1"></div>
+      <div><label for="ec-revenue">Revenue / job $</label><input id="ec-revenue" type="number" min="0" step="0.01"></div>
+      <div><label for="ec-labor">Labor / job $</label><input id="ec-labor" type="number" min="0" step="0.01"></div>
+      <div><label for="ec-parts">Parts / job $</label><input id="ec-parts" type="number" min="0" step="0.01"></div>
+      <div><label for="ec-other">Other / job $</label><input id="ec-other" type="number" min="0" step="0.01"></div>
+      <div><label for="ec-cac">CAC / job $</label><input id="ec-cac" type="number" min="0" step="0.01"></div>
+      <div><label for="ec-fixed">Fixed costs $</label><input id="ec-fixed" type="number" min="0" step="0.01"></div>
+    </div>
+    <div class="actions"><button onclick="discoveryEconomics()">Calculate</button></div>
+    <p class="statusline" id="ec-result" role="status"></p>
+    <p class="meta">Formula (the package’s): jobs × (revenue − labor − parts − other − CAC) − fixed. The manual’s example — 100 jobs at those figures — returns 3500, matching the package’s own unit test.</p>
+  </div>
+
+  <h2 class="sec">Master Manual 2 — the 13 ranges</h2>
+  <div class="card"><div id="rg-list"></div></div>
+
+  <h2 class="sec">Service Commerce Network codes (specification)</h2>
+  <div class="card">
+    <p class="rc" id="sc-note"></p>
+    <div class="mods" id="sc-codes"></div>
+  </div>
+
+  <h2 class="sec">Matching spec — NOT ADOPTED</h2>
+  <div class="card" id="ms-card"></div>
+
+  <h2 class="sec">ServiceSphere membership prices — PROPOSED</h2>
+  <div id="pricing"></div>
+
+  <p class="note" id="foot-note"></p>
+</div>
+
+<script>
+var API = 'https://top-speed-service-os.vercel.app/api/v1';
+function token(){ try { return localStorage.getItem('tsos_token') || ''; } catch(e){ return ''; } }
+function esc(x){ return String(x == null ? '' : x).replace(/</g,'&lt;'); }
+function api(path, opts){ opts = opts || {}; opts.headers = { 'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json' }; return fetch(API + path, opts).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error || ('status ' + r.status)); return j.data; }); }); }
+function showErr(m){ document.getElementById('err').innerHTML = m ? '<div class="err">' + esc(m) + '</div>' : ''; }
+function money(n){ return '$' + Number(n).toLocaleString(undefined, { maximumFractionDigits: 2 }); }
+
+var CONSOLE_DATA = null;
+
+function statusChip(m){
+  if (m.status === 'live') return '<span class="chip st-live">LIVE</span>';
+  if (m.status === 'mapped') return '<span class="chip st-mapped">MAPPED</span>';
+  return '<span class="chip st-specification">SPECIFICATION</span>';
+}
+
+function discoveryRenderTiles(){
+  var s = CONSOLE_DATA.summary || {};
+  var tiles = '';
+  tiles += '<div class="tile"><b>' + esc(s.catalogServices || 0) + '</b><span>catalog services (SVC-1…SVC-12)</span></div>';
+  tiles += '<div class="tile"><b>' + esc(s.modules || 0) + '</b><span>registry modules — ' + esc(s.modulesLive || 0) + ' live · ' + esc(s.modulesMapped || 0) + ' mapped · ' + esc(s.modulesSpecification || 0) + ' specification</span></div>';
+  tiles += '<div class="tile"><b>' + esc(s.demoRequests || 0) + '</b><span>demo requests recorded (pending review)</span></div>';
+  tiles += '<div class="tile"><b>' + esc(s.confirmedAppointments || 0) + '</b><span>confirmed appointments — demo requests confirm none</span></div>';
+  document.getElementById('tiles').innerHTML = tiles;
+}
+
+function discoveryRenderCatalog(results){
+  document.getElementById('dc-note').textContent = CONSOLE_DATA.catalogNote || '';
+  document.getElementById('dc-results').innerHTML = (results || []).map(function(s){
+    return '<div class="modtile"><h4>' + esc(s.name) + '</h4><p class="meta"><b>' + esc(s.id) + '</b> · ' + esc(s.description) + '<br>Availability: <b>' + esc(s.availability) + '</b>' + (s.score != null ? ' · match score ' + esc(s.score) : '') + '</p></div>';
+  }).join('') || '<p class="meta">No catalog service matches.</p>';
+}
+
+function discoverySearch(){
+  var q = document.getElementById('dc-q').value || '';
+  api('/discovery/catalog?q=' + encodeURIComponent(q)).then(function(results){
+    showErr('');
+    discoveryRenderCatalog(results);
+  }).catch(function(e){ showErr(e.message); });
+}
+
+function discoveryRenderRecent(){
+  var rows = (CONSOLE_DATA.recentRequests || []).map(function(r){
+    var when = r.createdAt ? new Date(r.createdAt).toLocaleString() : '—';
+    return when + ' | ' + r.requestRef + ' | ' + r.serviceName + ' (' + r.serviceId + ') | ZIP ' + r.zip + ' | ' + r.status + ' | consent ' + (r.consent ? 'recorded' : '—');
+  });
+  document.getElementById('dr-recent').textContent = rows.length ? rows.join('\n') : 'No demo requests yet';
+}
+
+function discoverySubmit(){
+  var body = {
+    serviceId: document.getElementById('dr-service').value,
+    zip: document.getElementById('dr-zip').value,
+    contact: document.getElementById('dr-contact').value,
+    consent: document.getElementById('dr-consent').checked
+  };
+  var status = document.getElementById('dr-status');
+  api('/discovery/requests', { method: 'POST', body: JSON.stringify(body) }).then(function(r){
+    status.innerHTML = '<span class="ok">' + esc(r.message) + '</span> Recorded as <b>' + esc(r.requestRef) + '</b> · ' + esc(r.status) + '.';
+    document.getElementById('dr-contact').value = '';
+    discoveryLoad(false);
+  }).catch(function(e){
+    status.innerHTML = '<span class="bad">' + esc(e.message) + '</span> — check the service, ZIP, contact and consent fields.';
+  });
+}
+
+function discoveryRenderModules(){
+  var q = (document.getElementById('mn-filter').value || '').toLowerCase();
+  var mods = (CONSOLE_DATA.modules || []).filter(function(m){ return !q || m.name.toLowerCase().indexOf(q) !== -1; });
+  document.getElementById('mn-note').textContent = CONSOLE_DATA.modulesNote || '';
+  document.getElementById('mn-count').textContent = mods.length + ' of ' + (CONSOLE_DATA.modules || []).length + ' modules';
+  document.getElementById('mn-grid').innerHTML = mods.map(function(m){
+    var open = m.url ? ' · <a href="' + esc(m.url) + '">Open</a>' : '';
+    return '<div class="modtile"><h4>' + esc(m.name) + ' ' + statusChip(m) + '</h4><p class="meta">' + esc(m.note) + open + '</p></div>';
+  }).join('') || '<p class="meta">No module matches.</p>';
+}
+
+function discoveryEconomics(){
+  function num(id){ var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? 0 : v; }
+  var body = { jobs: num('ec-jobs'), revenue: num('ec-revenue'), labor: num('ec-labor'), parts: num('ec-parts'), other: num('ec-other'), cac: num('ec-cac'), fixed: num('ec-fixed') };
+  api('/discovery/economics', { method: 'POST', body: JSON.stringify(body) }).then(function(d){
+    document.getElementById('ec-result').innerHTML = 'Operating result: <b>' + money(d.result) + '</b> · contribution per job <b>' + money(d.perJobContribution) + '</b> over ' + esc(d.inputs.jobs) + ' jobs.';
+  }).catch(function(e){ showErr(e.message); });
+}
+
+function discoveryRenderStatic(){
+  document.getElementById('rg-list').innerHTML = (CONSOLE_DATA.ranges || []).map(function(r){
+    return '<p class="rc"><b>§§' + esc(r.range) + ' — ' + esc(r.title) + '.</b> ' + esc(r.summary) + '</p>';
+  }).join('');
+  document.getElementById('sc-note').textContent = CONSOLE_DATA.serviceCodesNote || '';
+  document.getElementById('sc-codes').innerHTML = (CONSOLE_DATA.serviceCodes || []).map(function(c){
+    return '<span class="mod"><b>' + esc(c.code) + '</b> · ' + esc(c.label) + '</span>';
+  }).join('');
+  var ms = CONSOLE_DATA.matchingSpec || {};
+  var w = ms.weights || {};
+  document.getElementById('ms-card').innerHTML =
+    '<div class="banner">NOT ADOPTED — specification only. Ramone’s standing rule: dispatch scores only sort and never block.</div>'
+    + '<p class="rc">' + esc(ms.note || '') + '</p>'
+    + '<div class="mods">'
+    + '<span class="mod">Distance · ' + esc(w.distance) + '</span>'
+    + '<span class="mod">Specialization · ' + esc(w.specialization) + '</span>'
+    + '<span class="mod">Availability · ' + esc(w.availability) + '</span>'
+    + '<span class="mod">Quality · ' + esc(w.quality) + '</span>'
+    + '<span class="mod">Price · ' + esc(w.price) + '</span>'
+    + '</div>';
+  var mp = CONSOLE_DATA.membershipPrices || {};
+  document.getElementById('pricing').innerHTML =
+    '<div class="banner">PROPOSED — hypothetical manual pricing, not selected, not in effect. No membership is sold or billed.</div>'
+    + '<div class="card"><p class="rc">' + esc(mp.note || '') + '</p><div class="mods">'
+    + (mp.tiers || []).map(function(t){ return '<span class="mod"><b>' + esc(t.name) + '</b> · ' + money(t.monthly) + (t.plus ? '+' : '') + ' / mo</span>'; }).join('')
+    + '</div></div>';
+  document.getElementById('foot-note').textContent = CONSOLE_DATA.note || '';
+}
+
+function discoveryRenderAll(){
+  if (!CONSOLE_DATA) return;
+  discoveryRenderTiles();
+  discoveryRenderCatalog(CONSOLE_DATA.catalog);
+  var sel = document.getElementById('dr-service');
+  sel.innerHTML = (CONSOLE_DATA.catalog || []).map(function(s){
+    return '<option value="' + esc(s.id) + '">' + esc(s.name) + ' (' + esc(s.id) + ')</option>';
+  }).join('');
+  discoveryRenderRecent();
+  discoveryRenderModules();
+  discoveryRenderStatic();
+  var ex = CONSOLE_DATA.economicsExample || {};
+  document.getElementById('ec-jobs').value = ex.jobs != null ? ex.jobs : '';
+  document.getElementById('ec-revenue').value = ex.revenuePerJob != null ? ex.revenuePerJob : '';
+  document.getElementById('ec-labor').value = ex.laborPerJob != null ? ex.laborPerJob : '';
+  document.getElementById('ec-parts').value = ex.partsPerJob != null ? ex.partsPerJob : '';
+  document.getElementById('ec-other').value = ex.otherPerJob != null ? ex.otherPerJob : '';
+  document.getElementById('ec-cac').value = ex.cacPerJob != null ? ex.cacPerJob : '';
+  document.getElementById('ec-fixed').value = ex.fixedCosts != null ? ex.fixedCosts : '';
+}
+
+function discoveryLoad(manual){
+  api('/discovery/console').then(function(data){
+    CONSOLE_DATA = data;
+    showErr('');
+    discoveryRenderAll();
+  }).catch(function(e){ showErr(e.message); });
+}
+
+discoveryLoad(false);
+</script>
+</body>
+</html>

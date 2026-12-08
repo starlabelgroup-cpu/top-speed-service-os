@@ -4964,3 +4964,27 @@ model SensorReading {
   @@unique([deviceId, sequence])
   @@index([deviceId, recordedAt])
 }
+
+model DiscoveryRequest {
+  id          String   @id @default(uuid()) @db.Uuid
+  requestRef  String   @unique
+  // Catalog id from the Codex 1 MVP catalog (SVC-1…SVC-12) and its
+  // display name, copied at intake so the record survives any later
+  // catalog edit.
+  serviceId   String
+  serviceName String
+  zip         String
+  // The qualification rule requires consent exactly true before a
+  // request is recorded; the boolean is the consent evidence. The
+  // demo contact itself is NEVER stored — the prototype validates
+  // it and discards it, and this model has no contact column.
+  consent     Boolean  @default(false)
+  // Always PENDING_REVIEW in this build: a discovery demo request
+  // confirms no appointment and creates no booking (PT-384 flag F4).
+  status      String   @default("PENDING_REVIEW")
+  createdById String?  @db.Uuid
+  createdAt   DateTime @default(now())
+
+  @@index([status, createdAt])
+  @@index([serviceId, createdAt])
+}
