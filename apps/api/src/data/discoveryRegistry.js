@@ -65,7 +65,7 @@ export const DISCOVERY_MODULES = [
   { name: 'Appliance Master AI', status: 'specification', areaId: null, url: null, note: 'Nearest live surface: Top Speed Intelligence (/intelligence), whose assistants carry honest engine states.' },
   { name: 'Speedy AI', status: 'live', areaId: 'speedy', url: '/speedy', note: 'The customer-facing AI on every customer surface.' },
   { name: 'Ignition Booking', status: 'mapped', areaId: 'book', url: '/book', note: 'Mapped onto the existing booking front door — no second booking door (PT-380 flag F5).' },
-  { name: 'Ignition Sensor', status: 'live', areaId: 'sensor-network', url: '/sensor', note: 'Sensor Live (PT-380) — simulated telemetry only.' },
+  { name: 'Top Speed Ignition — Predict', status: 'live', areaId: 'sensor-network', url: '/sensor', note: 'Ignition Predict 11.0 console (PT-380; package name Sensor Live; rebranded to the manual’s flagship identity 2026-12-08) — simulated telemetry only.' },
   { name: 'Book OS', status: 'live', areaId: 'book-os', url: '/book-os', note: 'Service Book Pro.' },
   { name: 'Service OS', status: 'live', areaId: null, url: '/os-hub', note: 'The platform itself — every console in the System Map runs on it.' },
   { name: 'Field Pro', status: 'live', areaId: 'tech', url: '/tech', note: 'The technician mobile app (Tech App surface).' },
