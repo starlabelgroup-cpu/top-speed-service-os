@@ -11,6 +11,12 @@ import {
 import { adCreativeImage } from '../assets/adCreativeImages.js';
 import { selectCreative, variantForFormat } from '../services/adLibrarySelect.js';
 import { findClaimViolations } from '../services/claimCheck.js';
+import {
+  audienceForRequest,
+  carriesResidentialPrice,
+  effectiveAudience,
+  forAudience,
+} from './adStudio.js';
 import { PEPPER_VISUAL_API_BASE, PEPPER_VISUAL_SIZES } from '../services/pepperVisualUrl.js';
 
 /**
@@ -29,7 +35,11 @@ import { PEPPER_VISUAL_API_BASE, PEPPER_VISUAL_SIZES } from '../services/pepperV
  *   GET /ads-os/slot          the next creative for a surface slot
  *                             (service/city matched, fair rotation,
  *                             impression counted on serve — the
- *                             display feed's counting discipline)
+ *                             display feed's counting discipline;
+ *                             audience-scoped with the shared P-63
+ *                             guard since P-91, 2026-12-08 — a
+ *                             commercial request never receives a
+ *                             residential-priced creative)
  *   GET /ads-os/slot/click/:key  click counting + redirect to the
  *                             creative's own destination, UTM-tagged
  *   GET /ads-os/img/:file     the embedded photo bytes
@@ -75,6 +85,36 @@ function serveable(creative) {
   if (!creative || creative.status !== 'ACTIVE') return false;
   if ((creative.claimStatus || 'CLEAN') !== 'CLEAN') return false;
   return findClaimViolations(copyFields(creative)).length === 0;
+}
+
+/**
+ * Audience scoping (P-91, 2026-12-08): the same P-61/P-63 guard the
+ * /promotions and /ad-studio/display feeds carry, applied to the
+ * slot stream with the SAME shared helpers (imported from
+ * routes/adStudio.js — one implementation, identical behaviour).
+ * A creative's effective audience is its own audience field when
+ * the record carries one; otherwise it derives from the creative's
+ * full served copy (title + headline as the headline field,
+ * subline + CTA as the copy field), so a creative carrying the
+ * residential $99 diagnostic IS a residential creative. For a
+ * commercial request the feed drops any creative that is not
+ * audience-compatible AND, belt-and-braces exactly as the campaign
+ * feeds do, any creative whose copy carries the pattern at all.
+ * Residential and undeclared requests see the pool unchanged.
+ */
+function creativeCopyText(creative) {
+  return copyFields(creative).map(([, value]) => value || '').join(' ');
+}
+
+function inAudienceScope(creative, audience) {
+  const view = {
+    audience: effectiveAudience(creative, {
+      headline: `${creative.title || ''} ${creative.headline || ''}`,
+      copy: `${creative.subline || ''} ${creative.ctaText || ''}`,
+    }),
+  };
+  return forAudience(view, audience)
+    && (audience !== 'commercial' || !carriesResidentialPrice(creativeCopyText(creative)));
 }
 
 function imageFor(creative, format) {
@@ -155,7 +195,13 @@ router.get('/ads-os/slot', (req, res) => {
   const city = String(req.query.city || '').slice(0, 60);
   const platform = String(req.query.platform || '').slice(0, 60);
   const format = String(req.query.format || '').slice(0, 20);
-  const pool = (store.adCreatives || []).filter(serveable);
+  // Audience scoping (P-91): derived exactly as on /promotions and
+  // /ad-studio/display — an explicit ?audience= wins, commercial
+  // hosts are recognised by Origin/Referer, anything else is
+  // undeclared and unscoped.
+  const audience = audienceForRequest(req);
+  const pool = (store.adCreatives || []).filter(serveable)
+    .filter((creative) => inAudienceScope(creative, audience));
   const creative = selectCreative(pool, { service, city, format });
   res.set('Cache-Control', 'no-store');
   if (!creative) return res.json({ data: null });

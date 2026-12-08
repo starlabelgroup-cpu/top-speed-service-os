@@ -108,9 +108,13 @@ const PLACEMENTS = ['BANNER', 'NONE', 'STREAMING'];
 // /promotions feed derives that audience at serving time and, for a
 // commercial audience, drops any item carrying the pattern — so a
 // mis-tagged or creative-borne price can never leak commercially.
-const RESIDENTIAL_PRICE_PATTERN = /\$99\s*diagnostic/i;
-const carriesResidentialPrice = (text) => RESIDENTIAL_PRICE_PATTERN.test(String(text || ''));
-function effectiveAudience(campaign, fields) {
+// These helpers are the ONE shared implementation of that guard:
+// /promotions and /ad-studio/display use them here, and the Ads
+// Library slot stream (routes/adLibrary.js) imports them (P-91,
+// 2026-12-08) so every public ad feed scopes audiences identically.
+export const RESIDENTIAL_PRICE_PATTERN = /\$99\s*diagnostic/i;
+export const carriesResidentialPrice = (text) => RESIDENTIAL_PRICE_PATTERN.test(String(text || ''));
+export function effectiveAudience(campaign, fields) {
   if (campaign.audience) return campaign.audience;
   return carriesResidentialPrice(`${fields?.headline || ''} ${fields?.copy || ''}`) ? 'residential' : 'all';
 }
@@ -1156,7 +1160,7 @@ router.get('/ad-studio/display', (req, res) => {
  * which counts the click and lands the visitor on the destination.
  */
 const COMMERCIAL_HOSTS = new Set(['appliancepro.net', 'www.appliancepro.net', 'appliancepro.app', 'www.appliancepro.app']);
-function audienceForRequest(req) {
+export function audienceForRequest(req) {
   const q = String(req.query.audience || '').trim().toLowerCase();
   if (q === 'commercial' || q === 'residential') return q;
   const origin = String(req.headers.origin || req.headers.referer || '');
@@ -1165,7 +1169,7 @@ function audienceForRequest(req) {
   } catch { /* no usable origin — default audience */ }
   return null;
 }
-const forAudience = (item, audience) => !audience || !item.audience || item.audience === 'all' || item.audience === audience;
+export const forAudience = (item, audience) => !audience || !item.audience || item.audience === 'all' || item.audience === audience;
 
 router.get('/promotions', (req, res) => {
   const audience = audienceForRequest(req);
