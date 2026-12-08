@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ignition Sensor — Sensor Live — Top Speed Service OS</title>
+<link rel="icon" href="/favicon.ico">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<style>
+  :root{--bg:#060D1D;--panel:#0B1B33;--panel2:#0E2440;--line:#1D3A5F;--ink:#F5F7FB;--muted:#9DB4D0;--red:#E94E5C;--lime:#B7E33C;--gold:#F5B942;--sky:#7DD3FC;--orange:#F08A3C;--purple:#B48CF2;--gray:#8A99AD}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+  .wrap{max-width:1280px;margin:0 auto;padding:22px 18px 60px}
+  header.top h1{font-size:24px;margin:0}
+  header.top h1 span{color:var(--red)}
+  .sub{color:var(--muted);margin:0 0 18px}
+  h2.sec{font-size:18px;margin:26px 0 10px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:18px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .tile b{display:block;font-size:20px;line-height:1.2}
+  .tile span{color:var(--muted);font-size:12.5px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;align-items:start}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+  .card h3{margin:0 0 4px;font-size:15.5px}
+  .meta{color:var(--muted);font-size:13px}
+  .meta b{color:var(--ink)}
+  .chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}
+  .ok{color:var(--lime)} .bad{color:var(--red)} .warn{color:var(--gold)}
+  .st-gray{color:var(--gray)} .st-green{color:var(--lime)} .st-blue{color:var(--sky)} .st-yellow{color:var(--gold)} .st-orange{color:var(--orange)} .st-red{color:var(--red)} .st-purple{color:var(--purple)}
+  .err{background:#3A0E14;border:1px solid var(--red);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+  .note{color:var(--muted);font-size:13px;margin-top:14px}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer}
+  button:hover{border-color:var(--lime)}
+  button:disabled{opacity:.5;cursor:default}
+  label{display:block;font-size:12.5px;color:var(--muted);margin:8px 0 3px}
+  input,select,textarea{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13.5px;width:100%}
+  .formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+  .banner{background:#2A2008;border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin-bottom:12px;color:var(--gold);font-weight:600}
+  .statebig{font-size:22px;font-weight:800;margin:2px 0}
+  pre.hist{white-space:pre-wrap;font:12.5px/1.6 ui-monospace,Menlo,monospace;color:var(--muted);margin:8px 0 0;max-height:300px;overflow:auto}
+  .fam{margin-bottom:14px}
+  .fam h4{margin:0 0 6px;font-size:14px;color:var(--ink)}
+  .mods{display:flex;flex-wrap:wrap;gap:6px}
+  .mod{border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px;color:var(--muted)}
+  table.ledger{width:100%;border-collapse:collapse;font-size:13px}
+  table.ledger td,table.ledger th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;color:var(--muted)}
+  table.ledger td b,table.ledger th{color:var(--ink)}
+  .rc{font-size:13px;color:var(--muted);margin-bottom:10px}
+  .rc b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><h1>Ignition Sensor — <span>Sensor Live</span></h1></header>
+  <p class="sub">PT-380 — the Top Speed 360 Super Pack’s implemented core, ported into the Service OS: a sensor device registry, simulated telemetry intake, and the prototype’s demonstration assessment rule. The Super Pack registry (153 named systems) is specification state, browsable below.</p>
+  <div class="banner">SIMULATED TELEMETRY ONLY — no real device is paired or connected. Readings here are staff-entered demonstrations. The assessment is a demo rule: not a diagnosis, not food-safety guidance, and not a failure prediction.</div>
+  <div id="err"></div>
+  <div class="tiles" id="tiles"></div>
+
+  <h2 class="sec">Sensor Live</h2>
+  <div class="grid"><div>
+    <div class="card">
+      <label for="sv-device">Device</label>
+      <select id="sv-device" onchange="sensorRenderLive()"></select>
+      <p class="statebig" id="sv-state">—</p>
+      <p class="meta" id="sv-reason"></p>
+      <p class="meta" id="sv-device-meta"></p>
+    </div>
+    <div class="card">
+      <h3>Telemetry intake (simulated)</h3>
+      <div class="formgrid">
+        <div><label for="sv-temp">Temperature °F</label><input id="sv-temp" type="number" min="-40" max="150" step="0.1" value="38"></div>
+        <div><label for="sv-seq">Sequence (optional, dedupes)</label><input id="sv-seq" type="number" min="0" step="1" placeholder="1042"></div>
+      </div>
+      <div class="actions"><button onclick="sensorRecord()">Record sample</button><button onclick="sensorLoad(true)">Refresh</button></div>
+      <p class="meta">Bounds are the prototype’s: a finite reading between −40 and 150 °F. A repeated device + sequence is a duplicate and is not stored twice.</p>
+    </div>
+  </div><div>
+    <div class="card">
+      <h3>Readings history</h3>
+      <pre class="hist" id="sv-history">—</pre>
+    </div>
+    <div class="card">
+      <h3>Register a simulated device</h3>
+      <div class="formgrid">
+        <div><label for="sd-key">Device key</label><input id="sd-key" type="text" placeholder="demo-freezer"></div>
+        <div><label for="sd-name">Name</label><input id="sd-name" type="text" placeholder="Demo Freezer (simulated)"></div>
+        <div><label for="sd-kind">Sensor family</label><select id="sd-kind"></select></div>
+        <div><label for="sd-equip">Equipment label (optional)</label><input id="sd-equip" type="text" placeholder="TS-APP-000002"></div>
+      </div>
+      <div class="actions"><button onclick="sensorRegister()">Register device</button></div>
+      <p class="meta">Every device in this build is simulated. Real pairing and device authentication are future work behind Ramone’s approval.</p>
+    </div>
+  </div></div>
+
+  <h2 class="sec">Sensor systems registry</h2>
+  <div class="card">
+    <p class="rc" id="sr-note"></p>
+    <div id="sr-consoles"></div>
+    <h3 style="margin-top:16px">Sensor families (specification §6)</h3>
+    <div id="sr-types"></div>
+    <h3 style="margin-top:16px">Alert color scale (specification §7)</h3>
+    <div id="sr-scale"></div>
+  </div>
+
+  <h2 class="sec">Super Pack registry — Navigator X browser</h2>
+  <div class="card">
+    <div class="formgrid">
+      <div><label for="reg-q">Universal search</label><input id="reg-q" type="text" placeholder="Search platforms, sensors, databases…" oninput="sensorRenderRegistry()"></div>
+      <div><label for="reg-group">Workspace</label><select id="reg-group" onchange="sensorRenderRegistry()"><option>All</option></select></div>
+      <div><label for="reg-fav">Favorites</label><select id="reg-fav" onchange="sensorRenderRegistry()"><option value="">All entries</option><option value="1">Favorites only</option></select></div>
+    </div>
+    <p class="meta" id="reg-note"></p>
+    <p class="meta" id="reg-count" role="status"></p>
+    <div id="registry" style="margin-top:10px"></div>
+  </div>
+
+  <h2 class="sec">Proposed sensor pricing</h2>
+  <div id="pricing"></div>
+  <p class="note" id="foot-note"></p>
+</div>
+
+<script>
+var API = 'https://top-speed-service-os.vercel.app/api/v1';
+function token(){ try { return localStorage.getItem('tsos_token') || ''; } catch(e){ return ''; } }
+function esc(x){ return String(x == null ? '' : x).replace(/</g,'&lt;'); }
+function api(path, opts){ opts = opts || {}; opts.headers = { 'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json' }; return fetch(API + path, opts).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error || ('status ' + r.status)); return j.data; }); }); }
+function showErr(m){ document.getElementById('err').innerHTML = m ? '<div class="err">' + esc(m) + '</div>' : ''; }
+
+var CONSOLE_DATA = null;
+var REGISTRY = [];
+var FAVORITES = [];
+try { FAVORITES = JSON.parse(localStorage.getItem('ts-favorites') || '[]'); } catch(e){ FAVORITES = []; }
+
+function stateChip(a){
+  if (!a) return '<span class="chip">—</span>';
+  return '<span class="chip st-' + esc(a.color || 'gray') + '">' + esc(a.state) + '</span>';
+}
+
+function selectedDeviceKey(){
+  var sel = document.getElementById('sv-device');
+  return sel && sel.value ? sel.value : null;
+}
+
+function deviceBlock(key){
+  if (!CONSOLE_DATA) return null;
+  for (var i = 0; i < CONSOLE_DATA.devices.length; i++){
+    if (CONSOLE_DATA.devices[i].device.deviceKey === key) return CONSOLE_DATA.devices[i];
+  }
+  return CONSOLE_DATA.devices[0] || null;
+}
+
+function sensorRenderLive(){
+  var block = deviceBlock(selectedDeviceKey());
+  var stateEl = document.getElementById('sv-state');
+  var reasonEl = document.getElementById('sv-reason');
+  var metaEl = document.getElementById('sv-device-meta');
+  var histEl = document.getElementById('sv-history');
+  if (!block){
+    stateEl.textContent = 'No devices';
+    reasonEl.textContent = 'Register a simulated device to begin.';
+    metaEl.textContent = '';
+    histEl.textContent = '—';
+    return;
+  }
+  var d = block.device, a = block.assessment;
+  stateEl.innerHTML = stateChip(a) + ' <span style="font-size:14px;color:var(--muted)">' + esc(d.name) + '</span>';
+  reasonEl.textContent = a ? a.reason : '';
+  metaEl.innerHTML = 'Ref <b>' + esc(d.sensorRef) + '</b> · key <b>' + esc(d.deviceKey) + '</b> · family <b>' + esc(d.kind) + '</b>'
+    + (d.equipmentRef ? ' · equipment <b>' + esc(d.equipmentRef) + '</b>' : '')
+    + ' · <b>simulated</b>';
+  var lines = (block.readings || []).map(function(r){
+    var when = r.recordedAt ? new Date(r.recordedAt).toLocaleString() : '—';
+    var extra = '';
+    if (r.sequence != null) extra += ' · seq ' + r.sequence;
+    if (r.batteryPct != null) extra += ' · battery ' + r.batteryPct + '%';
+    if (r.doorOpen != null) extra += ' · door ' + (r.doorOpen ? 'open' : 'closed');
+    if (r.leakDetected != null) extra += ' · leak ' + (r.leakDetected ? 'detected' : 'none');
+    return when + ' | ' + r.valueF + ' °F | ' + esc(r.quality || 'unverified') + extra;
+  });
+  histEl.textContent = lines.length ? lines.join('\n') : 'No readings yet';
+}
+
+function sensorRenderAll(){
+  if (!CONSOLE_DATA) return;
+  var s = CONSOLE_DATA.summary || {};
+  var first = CONSOLE_DATA.devices[0];
+  var tiles = '';
+  tiles += '<div class="tile"><b>' + esc(s.devices || 0) + '</b><span>registered devices (all simulated)</span></div>';
+  tiles += '<div class="tile"><b>' + esc(s.readings || 0) + '</b><span>stored readings</span></div>';
+  tiles += '<div class="tile"><b>' + (first ? esc(first.assessment.state) : '—') + '</b><span>demo device assessment</span></div>';
+  tiles += '<div class="tile"><b>' + esc(s.superpackRegistryCount || 0) + '</b><span>Super Pack registry entries (specification)</span></div>';
+  document.getElementById('tiles').innerHTML = tiles;
+
+  var sel = document.getElementById('sv-device');
+  var keep = sel.value;
+  sel.innerHTML = CONSOLE_DATA.devices.map(function(b){
+    return '<option value="' + esc(b.device.deviceKey) + '">' + esc(b.device.name) + ' (' + esc(b.device.deviceKey) + ')</option>';
+  }).join('');
+  if (keep && deviceBlock(keep)) sel.value = keep;
+  sensorRenderLive();
+
+  var reg = CONSOLE_DATA.sensorRegistry || {};
+  document.getElementById('sr-note').textContent = reg.note || '';
+  document.getElementById('sr-consoles').innerHTML = (reg.consoles || []).map(function(c){
+    var link = c.route ? ' · <a href="' + esc(c.route) + '" style="color:var(--sky)">open</a>' : '';
+    return '<p class="rc"><b>' + esc(c.name) + '</b> ' + (c.status === 'LIVE' ? '<span class="chip ok">LIVE</span>' : '<span class="chip">SPECIFICATION</span>') + ' — ' + esc(c.note) + link + '</p>';
+  }).join('');
+  document.getElementById('sr-types').innerHTML = '<div class="mods">' + (reg.types || []).map(function(t){
+    return '<span class="mod" title="' + esc(t.watches) + '">' + esc(t.name) + '</span>';
+  }).join('') + '</div>';
+  document.getElementById('sr-scale').innerHTML = (reg.alertScale || []).map(function(x){
+    return '<p class="rc"><span class="chip st-' + esc(x.color) + '">' + esc(x.state) + '</span> ' + esc(x.meaning) + (x.inDemoRule ? '' : ' · <span class="meta">not produced by the demo rule</span>') + '</p>';
+  }).join('');
+
+  var kindSel = document.getElementById('sd-kind');
+  if (!kindSel.options.length){
+    kindSel.innerHTML = (reg.types || []).map(function(t){
+      return '<option value="' + esc(t.code) + '">' + esc(t.name) + '</option>';
+    }).join('');
+  }
+
+  var p = reg.proposedPricing || {};
+  var html = '<div class="banner">PROPOSED — Super Pack §10 targets, recorded as specification. Used in no computation; no plan or device is sold or billed here.</div>';
+  html += '<div class="grid"><div class="card"><h3>Subscriptions (proposed)</h3><table class="ledger"><tr><th>Plan</th><th>Monthly</th><th>Covers</th></tr>';
+  (p.subscriptions || []).forEach(function(r){ html += '<tr><td><b>' + esc(r.name) + '</b></td><td>' + esc(r.monthly) + '</td><td>' + esc(r.covers) + '</td></tr>'; });
+  html += '</table></div><div class="card"><h3>Hardware targets (proposed)</h3><table class="ledger"><tr><th>Device</th><th>Target</th></tr>';
+  (p.hardware || []).forEach(function(r){ html += '<tr><td><b>' + esc(r.name) + '</b></td><td>' + esc(r.target) + '</td></tr>'; });
+  html += '</table></div></div>';
+  document.getElementById('pricing').innerHTML = html;
+  document.getElementById('foot-note').textContent = CONSOLE_DATA.note || '';
+}
+
+function sensorLoad(manual){
+  return api('/sensor/console').then(function(data){
+    CONSOLE_DATA = data;
+    showErr('');
+    sensorRenderAll();
+  }).catch(function(e){
+    if (manual) showErr(e.message || 'Load failed');
+  });
+}
+
+function sensorRecord(){
+  var key = selectedDeviceKey();
+  if (!key){ showErr('No device selected'); return; }
+  var temp = parseFloat(document.getElementById('sv-temp').value);
+  var seqRaw = document.getElementById('sv-seq').value;
+  var body = { deviceKey: key, fahrenheit: temp };
+  if (seqRaw !== '') body.sequence = parseInt(seqRaw, 10);
+  api('/sensor/readings', { method: 'POST', body: JSON.stringify(body) }).then(function(res){
+    showErr(res && res.duplicate ? 'Duplicate — that device + sequence is already stored; nothing was stored twice.' : '');
+    document.getElementById('sv-seq').value = '';
+    sensorLoad(false);
+  }).catch(function(e){ showErr(e.message || 'Reading rejected'); });
+}
+
+function sensorRegister(){
+  var body = {
+    deviceKey: document.getElementById('sd-key').value.trim(),
+    name: document.getElementById('sd-name').value.trim(),
+    kind: document.getElementById('sd-kind').value || 'TEMP',
+    equipmentRef: document.getElementById('sd-equip').value.trim() || null
+  };
+  api('/sensor/devices', { method: 'POST', body: JSON.stringify(body) }).then(function(){
+    showErr('');
+    document.getElementById('sd-key').value = '';
+    document.getElementById('sd-name').value = '';
+    document.getElementById('sd-equip').value = '';
+    sensorLoad(false);
+  }).catch(function(e){ showErr(e.message || 'Registration failed'); });
+}
+
+function sensorToggleFav(id){
+  if (FAVORITES.indexOf(id) >= 0) FAVORITES = FAVORITES.filter(function(x){ return x !== id; });
+  else FAVORITES = FAVORITES.concat([id]);
+  try { localStorage.setItem('ts-favorites', JSON.stringify(FAVORITES)); } catch(e){}
+  sensorRenderRegistry();
+}
+
+function sensorRenderRegistry(){
+  var q = (document.getElementById('reg-q').value || '').toLowerCase().trim().split(/\s+/).filter(Boolean);
+  var group = document.getElementById('reg-group').value;
+  var favOnly = document.getElementById('reg-fav').value === '1';
+  var found = REGISTRY.filter(function(r){
+    if (group !== 'All' && r.group !== group) return false;
+    if (favOnly && FAVORITES.indexOf(r.id) < 0) return false;
+    var hay = (r.name + ' ' + r.group + ' ' + r.status).toLowerCase();
+    return q.every(function(w){ return hay.indexOf(w) >= 0; });
+  });
+  document.getElementById('reg-count').textContent = found.length + ' resources';
+  document.getElementById('registry').innerHTML = found.map(function(r){
+    var pinned = FAVORITES.indexOf(r.id) >= 0;
+    var statusChip = r.status === 'LIVE_DEMO' ? '<span class="chip ok">LIVE DEMO</span>' : '<span class="chip">SPECIFICATION</span>';
+    var open = r.route ? ' · <a href="' + esc(r.route) + '" style="color:var(--sky)">Open console</a>' : '';
+    return '<div class="card"><h3>' + esc(r.name) + '</h3><p class="meta">' + esc(r.group) + ' · ' + statusChip + open + '</p>'
+      + '<div class="actions"><button onclick="sensorToggleFav(\'' + esc(r.id) + '\')">' + (pinned ? 'Unpin' : 'Pin') + '</button></div></div>';
+  }).join('') || '<p class="meta">No entries match.</p>';
+}
+
+function sensorLoadRegistry(){
+  return api('/sensor/registry').then(function(data){
+    REGISTRY = data.entries || [];
+    document.getElementById('reg-note').textContent = data.note || '';
+    var sel = document.getElementById('reg-group');
+    (data.groups || []).forEach(function(g){
+      var o = document.createElement('option');
+      o.textContent = g;
+      sel.appendChild(o);
+    });
+    sensorRenderRegistry();
+  }).catch(function(){ document.getElementById('reg-count').textContent = 'Registry unavailable'; });
+}
+
+sensorLoad(false);
+sensorLoadRegistry();
+setInterval(function(){ sensorLoad(false); }, 15000);
+</script>
+</body>
+</html>

@@ -4761,3 +4761,62 @@ model FlyRecord {
 
   @@index([kind, createdAt])
 }
+
+// Ignition Sensor (PT-380, 2026-12-08): the Top Speed 360 Super Pack
+// prototype's implemented core, ported into the Service OS — a device
+// registry and a telemetry readings store. Telemetry is simulated /
+// staff-entered only in this build: no real device is paired, there is
+// no device-authentication model yet, and ingestion is staff-gated.
+// The assessment rule lives in services/sensor.js (ported from the
+// prototype's evaluate); it is a demonstration rule, not a diagnosis.
+model SensorDevice {
+  id           String   @id @default(uuid()) @db.Uuid
+  sensorRef    String   @unique
+  // Stable device key used by the telemetry API (the prototype's
+  // 'demo-fridge'; the spec §8 example device is TS-SEN-000001).
+  deviceKey    String   @unique
+  name         String
+  // Sensor family code from the spec §6 families (TEMP, LEAK, …),
+  // stored as a string so the specification list can grow without a
+  // migration per family.
+  kind         String   @default("TEMP")
+  // Free-text equipment label the device watches (the spec §8 example
+  // equipment is TS-APP-000001). Not a foreign key: the digital
+  // passport system is specification only in this build.
+  equipmentRef String?
+  // True for every device in this build — telemetry is simulated.
+  simulated    Boolean  @default(true)
+  createdById  String?  @db.Uuid
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  readings SensorReading[]
+
+  @@index([kind, createdAt])
+}
+
+model SensorReading {
+  id            String       @id @default(uuid()) @db.Uuid
+  deviceId      String       @db.Uuid
+  // Device-side sequence number when the sender provides one; a
+  // second reading with the same device + sequence is a duplicate
+  // and is not stored twice (spec §6: reject duplicate data).
+  sequence      Int?
+  // Temperature in degrees Fahrenheit (the prototype's reading; the
+  // bounds −40..150 are enforced in the service).
+  valueF        Float
+  doorOpen      Boolean?
+  leakDetected  Boolean?
+  batteryPct    Int?
+  // Telemetry quality label — the spec §8 example reading is
+  // 'unverified'; nothing in this build verifies device data.
+  quality       String       @default("unverified")
+  // When the reading was taken (device-supplied or server time).
+  recordedAt    DateTime
+  createdAt     DateTime     @default(now())
+
+  device SensorDevice @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+
+  @@unique([deviceId, sequence])
+  @@index([deviceId, recordedAt])
+}
