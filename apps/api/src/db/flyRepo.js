@@ -110,6 +110,70 @@ function ledgerFromDb(row) {
   };
 }
 
+// ─── FLY Global (PT-376) mappers ────────────────────────────────────
+
+function signalFromDb(row) {
+  if (!row) return null;
+  return {
+    id: row.id,
+    flyRef: row.flyRef,
+    title: row.title,
+    category: row.category,
+    channelId: row.channelId ?? null,
+    market: row.market,
+    zone: row.zone,
+    detail: row.detail ?? null,
+    status: row.status,
+    expiresAt: iso(row.expiresAt),
+    createdById: row.createdById ?? null,
+    createdAt: iso(row.createdAt),
+    updatedAt: iso(row.updatedAt),
+  };
+}
+
+function consentFromDb(row) {
+  if (!row) return null;
+  return {
+    id: row.id,
+    contact: row.contact,
+    channel: row.channel,
+    allowed: row.allowed,
+    purpose: row.purpose ?? null,
+    source: row.source ?? null,
+    createdById: row.createdById ?? null,
+    createdAt: iso(row.createdAt),
+  };
+}
+
+function messageFromDb(row) {
+  if (!row) return null;
+  return {
+    id: row.id,
+    contact: row.contact,
+    channel: row.channel,
+    body: row.body,
+    status: row.status,
+    consentRecordId: row.consentRecordId ?? null,
+    createdById: row.createdById ?? null,
+    createdAt: iso(row.createdAt),
+  };
+}
+
+function recordFromDb(row) {
+  if (!row) return null;
+  return {
+    id: row.id,
+    flyRef: row.flyRef,
+    kind: row.kind,
+    name: row.name,
+    detail: row.detail ?? null,
+    market: row.market ?? null,
+    createdById: row.createdById ?? null,
+    createdAt: iso(row.createdAt),
+    updatedAt: iso(row.updatedAt),
+  };
+}
+
 const CAMPAIGN_EDITABLE = [
   'title', 'market', 'target', 'budgetCents', 'cpmCents', 'durationDays',
   'creative', 'notes', 'status', 'delivered', 'clicks',
@@ -251,6 +315,97 @@ const prismaRepo = {
     });
     return rows.map(ledgerFromDb);
   },
+  // ─── FLY Global (PT-376) ───
+  async createSignal(data) {
+    const row = await db().flySignal.create({
+      data: {
+        flyRef: makeRef('SIG-'),
+        title: data.title,
+        category: data.category,
+        channelId: data.channelId ?? null,
+        market: data.market,
+        zone: data.zone ?? 'city',
+        detail: data.detail ?? null,
+        status: 'RECORDED',
+        expiresAt: data.expiresAt ? new Date(data.expiresAt) : null,
+        createdById: data.createdById ?? null,
+      },
+    });
+    return signalFromDb(row);
+  },
+  async listSignals({ market, channelId } = {}) {
+    const where = {};
+    if (market) where.market = market;
+    if (channelId != null) where.channelId = channelId;
+    const rows = await db().flySignal.findMany({ where, orderBy: { createdAt: 'desc' }, take: 200 });
+    return rows.map(signalFromDb);
+  },
+  async createConsentRecord(data) {
+    const row = await db().flyConsentRecord.create({
+      data: {
+        contact: data.contact,
+        channel: data.channel,
+        allowed: data.allowed === true,
+        purpose: data.purpose ?? null,
+        source: data.source ?? null,
+        createdById: data.createdById ?? null,
+      },
+    });
+    return consentFromDb(row);
+  },
+  async listConsentRecords({ contact, channel } = {}) {
+    const where = {};
+    if (contact) where.contact = contact;
+    if (channel) where.channel = channel;
+    const rows = await db().flyConsentRecord.findMany({ where, orderBy: { createdAt: 'desc' }, take: 200 });
+    return rows.map(consentFromDb);
+  },
+  async latestConsent(contact, channel) {
+    const row = await db().flyConsentRecord.findFirst({
+      where: { contact, channel },
+      orderBy: { createdAt: 'desc' },
+    });
+    return consentFromDb(row);
+  },
+  async createMessage(data) {
+    const row = await db().flyMessage.create({
+      data: {
+        contact: data.contact,
+        channel: data.channel,
+        body: data.body,
+        status: 'SIMULATED',
+        consentRecordId: data.consentRecordId ?? null,
+        createdById: data.createdById ?? null,
+      },
+    });
+    return messageFromDb(row);
+  },
+  async listMessages({ contact, channel } = {}) {
+    const where = {};
+    if (contact) where.contact = contact;
+    if (channel) where.channel = channel;
+    const rows = await db().flyMessage.findMany({ where, orderBy: { createdAt: 'desc' }, take: 200 });
+    return rows.map(messageFromDb);
+  },
+  async createRecord(data) {
+    const row = await db().flyRecord.create({
+      data: {
+        flyRef: makeRef('REC-'),
+        kind: data.kind,
+        name: data.name,
+        detail: data.detail ?? null,
+        market: data.market ?? null,
+        createdById: data.createdById ?? null,
+      },
+    });
+    return recordFromDb(row);
+  },
+  async listRecords({ kind } = {}) {
+    const where = {};
+    if (kind) where.kind = kind;
+    const rows = await db().flyRecord.findMany({ where, orderBy: { createdAt: 'desc' }, take: 200 });
+    return rows.map(recordFromDb);
+  },
 };
 
 // ─── In-memory mode ───────────────────────────────────────────────
@@ -260,6 +415,10 @@ const memoryPlacements = [];
 const memoryServeRequests = [];
 const memoryEvents = [];
 const memoryLedger = [];
+const memorySignals = [];
+const memoryConsent = [];
+const memoryMessages = [];
+const memoryRecords = [];
 
 const memoryRepo = {
   async createCampaign(data) {
@@ -370,6 +529,100 @@ const memoryRepo = {
   },
   async listLedger(campaignId) {
     return memoryLedger.filter((e) => e.campaignId === campaignId).map((e) => ({ ...e }));
+  },
+  // ─── FLY Global (PT-376) ───
+  async createSignal(data) {
+    const now = new Date().toISOString();
+    const row = {
+      id: createId(),
+      flyRef: makeRef('SIG-'),
+      title: data.title,
+      category: data.category,
+      channelId: data.channelId ?? null,
+      market: data.market,
+      zone: data.zone ?? 'city',
+      detail: data.detail ?? null,
+      status: 'RECORDED',
+      expiresAt: data.expiresAt ?? null,
+      createdById: data.createdById ?? null,
+      createdAt: now,
+      updatedAt: now,
+    };
+    memorySignals.push(row);
+    return { ...row };
+  },
+  async listSignals({ market, channelId } = {}) {
+    return memorySignals
+      .filter((s) => (!market || s.market === market) && (channelId == null || s.channelId === channelId))
+      .slice(-200).reverse().map((s) => ({ ...s }));
+  },
+  async createConsentRecord(data) {
+    const row = {
+      id: createId(),
+      contact: data.contact,
+      channel: data.channel,
+      allowed: data.allowed === true,
+      purpose: data.purpose ?? null,
+      source: data.source ?? null,
+      createdById: data.createdById ?? null,
+      createdAt: new Date().toISOString(),
+    };
+    memoryConsent.push(row);
+    return { ...row };
+  },
+  async listConsentRecords({ contact, channel } = {}) {
+    return memoryConsent
+      .filter((r) => (!contact || r.contact === contact) && (!channel || r.channel === channel))
+      .slice(-200).reverse().map((r) => ({ ...r }));
+  },
+  async latestConsent(contact, channel) {
+    // Latest record governs (the Global starter's ORDER BY id DESC
+    // LIMIT 1): scan the append-only log backwards.
+    for (let i = memoryConsent.length - 1; i >= 0; i -= 1) {
+      const row = memoryConsent[i];
+      if (row.contact === contact && row.channel === channel) return { ...row };
+    }
+    return null;
+  },
+  async createMessage(data) {
+    const row = {
+      id: createId(),
+      contact: data.contact,
+      channel: data.channel,
+      body: data.body,
+      status: 'SIMULATED',
+      consentRecordId: data.consentRecordId ?? null,
+      createdById: data.createdById ?? null,
+      createdAt: new Date().toISOString(),
+    };
+    memoryMessages.push(row);
+    return { ...row };
+  },
+  async listMessages({ contact, channel } = {}) {
+    return memoryMessages
+      .filter((m) => (!contact || m.contact === contact) && (!channel || m.channel === channel))
+      .slice(-200).reverse().map((m) => ({ ...m }));
+  },
+  async createRecord(data) {
+    const now = new Date().toISOString();
+    const row = {
+      id: createId(),
+      flyRef: makeRef('REC-'),
+      kind: data.kind,
+      name: data.name,
+      detail: data.detail ?? null,
+      market: data.market ?? null,
+      createdById: data.createdById ?? null,
+      createdAt: now,
+      updatedAt: now,
+    };
+    memoryRecords.push(row);
+    return { ...row };
+  },
+  async listRecords({ kind } = {}) {
+    return memoryRecords
+      .filter((r) => !kind || r.kind === kind)
+      .slice(-200).reverse().map((r) => ({ ...r }));
   },
 };
 

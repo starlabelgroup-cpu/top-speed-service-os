@@ -4667,3 +4667,97 @@ model FlyLedgerEntry {
 
   @@index([campaignId, type, createdAt])
 }
+
+// FLY Global / TeleFly (PT-376, 2026-12-08): the Fly Global sequel
+// package's sandbox layer, extending the PT-375 module — FlySignal
+// records on the FlyFrequency channel map, TeleFly consent evidence
+// (latest record for a contact+channel governs), consent-gated
+// SIMULATED messages (never sent; no provider is connected), and
+// generic FLY network records (leads / publishers / bookings as
+// network-side records only — Lead Center, placements and Book OS stay
+// the systems of record). The budget guard the Global starter adds to
+// serving lives in services/fly.js, not in this schema.
+enum FlySignalStatus {
+  RECORDED
+}
+
+enum FlyRecordKind {
+  LEAD
+  PUBLISHER
+  BOOKING
+}
+
+enum FlyMessageStatus {
+  SIMULATED
+}
+
+model FlySignal {
+  id          String          @id @default(uuid()) @db.Uuid
+  flyRef      String          @unique
+  title       String
+  // FlyFrequency label (e.g. 'appliance'); channelId is the virtual
+  // FlyFrequency channel id (111 = appliance) when one applies.
+  category    String
+  channelId   Int?
+  market      String
+  // FlyZone level: neighborhood / city / metro / county / regional /
+  // state / national / global.
+  zone        String          @default("city")
+  detail      String?
+  status      FlySignalStatus @default(RECORDED)
+  expiresAt   DateTime?
+  createdById String?         @db.Uuid
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@index([market, channelId])
+  @@index([createdAt])
+}
+
+model FlyConsentRecord {
+  id          String   @id @default(uuid()) @db.Uuid
+  contact     String
+  channel     String
+  allowed     Boolean
+  // service | promotional (blueprint §13: distinguish the two).
+  purpose     String?
+  source      String?
+  createdById String?  @db.Uuid
+  createdAt   DateTime @default(now())
+
+  messages FlyMessage[]
+
+  @@index([contact, channel, createdAt])
+}
+
+model FlyMessage {
+  id              String          @id @default(uuid()) @db.Uuid
+  contact         String
+  channel         String
+  body            String
+  // Always SIMULATED in this build: the record is created only when
+  // the latest consent for the contact+channel allows it, and nothing
+  // is ever sent — no messaging provider is connected.
+  status          FlyMessageStatus @default(SIMULATED)
+  consentRecordId String?         @db.Uuid
+  createdById     String?         @db.Uuid
+  createdAt       DateTime        @default(now())
+
+  consentRecord FlyConsentRecord? @relation(fields: [consentRecordId], references: [id], onDelete: SetNull)
+
+  @@index([contact, channel, createdAt])
+}
+
+model FlyRecord {
+  id          String        @id @default(uuid()) @db.Uuid
+  flyRef      String        @unique
+  kind        FlyRecordKind
+  name        String
+  detail      String?
+  market      String?
+  createdById String?       @db.Uuid
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([kind, createdAt])
+}

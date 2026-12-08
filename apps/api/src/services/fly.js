@@ -23,6 +23,7 @@ import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { flyRepo } from '../db/flyRepo.js';
 import { ALL_NAMES, COLLISIONS, FAMILIES, FLY_REGISTRY_NOTE, INTERNAL_PARTNERS } from '../data/flyRegistry.js';
 import { FLY_RATE_CARD, FLY_RATE_CARD_STATUS } from '../data/flyRateCard.js';
+import { flyGlobalSummary } from './flyGlobal.js';
 
 export const FLY_SYNTHETIC_CAPACITY = 100000;
 export const FLY_TOKEN_TTL_SECONDS = 300;
@@ -323,10 +324,24 @@ export async function pauseFlyPlacement(id) {
 // ─── Serve + measure (public, placement-keyed) ──────────────────────
 
 /**
- * Serve: among ACTIVE campaigns in the market with delivered < target,
- * pick the lowest delivered/target ratio, tie-break by campaign id (the
- * starter's ORDER BY). Unknown, DRAFT or PAUSED placement keys, and
- * markets with no eligible campaign, return { empty: true }.
+ * Budget guard (PT-376, ported from the Fly Global starter's serve()):
+ * the next impression is affordable only while
+ * (delivered + 1) × cpmCents ≤ budgetCents × 1000 — the starter's exact
+ * exhaustion test (its test_budget: a 1¢ budget at 1000¢ CPM serves
+ * once, then refuses). A campaign that fails the guard stops serving
+ * even if delivered < target; the guard never touches the ledger —
+ * reconciliation still settles what was actually delivered.
+ */
+export function budgetAllowsNextImpression(campaign) {
+  return (campaign.delivered + 1) * campaign.cpmCents <= campaign.budgetCents * 1000;
+}
+
+/**
+ * Serve: among ACTIVE campaigns in the market with delivered < target
+ * that still pass the budget guard, pick the lowest delivered/target
+ * ratio, tie-break by campaign id (the starter's ORDER BY). Unknown,
+ * DRAFT or PAUSED placement keys, and markets with no eligible
+ * campaign, return { empty: true }.
  */
 export async function serveFly({ placementKey, market } = {}) {
   const placement = typeof placementKey === 'string' ? await flyRepo.getPlacementByKey(placementKey) : null;
@@ -334,7 +349,7 @@ export async function serveFly({ placementKey, market } = {}) {
     return { empty: true };
   }
   const campaigns = (await flyRepo.listCampaigns())
-    .filter((c) => c.status === 'ACTIVE' && c.market === market && c.delivered < c.target)
+    .filter((c) => c.status === 'ACTIVE' && c.market === market && c.delivered < c.target && budgetAllowsNextImpression(c))
     .sort((a, b) => {
       const ratioDiff = (a.delivered / a.target) - (b.delivered / b.target);
       if (ratioDiff !== 0) return ratioDiff;
@@ -382,6 +397,12 @@ export async function recordFlyImpression(input = {}) {
   const campaign = await flyRepo.getCampaign(input.campaignId);
   if (!campaign || campaign.status !== 'ACTIVE' || campaign.delivered >= campaign.target) {
     throw fail(400, 'CAMPAIGN_UNAVAILABLE', 'Campaign unavailable');
+  }
+  if (!budgetAllowsNextImpression(campaign)) {
+    // The Global starter's serve-time exhaustion, enforced again at
+    // record time so a token issued just before exhaustion cannot
+    // push delivery past the campaign budget.
+    throw fail(400, 'BUDGET_EXHAUSTED', 'Campaign budget exhausted');
   }
   const { duplicate } = await flyRepo.createEvent({
     nonce: input.nonce,
@@ -500,11 +521,13 @@ export async function flyConsole() {
   }
   const placements = await flyRepo.listPlacements();
   const used = await capacityUsed();
+  const global = await flyGlobalSummary();
   return {
     generatedAt: new Date().toISOString(),
     campaigns: summaries,
     placements,
     capacity: { used, cap: FLY_SYNTHETIC_CAPACITY },
+    global,
     registryCount: ALL_NAMES.length,
     rateCardStatus: FLY_RATE_CARD_STATUS,
     approvalRule: 'Campaigns are created and submitted by staff; approval and rejection are owner-only (COMPANY_OWNER / PLATFORM_ADMIN) and the decider is taken from the signed-in session, never the request body. Activation of real placements is owner-only.',
