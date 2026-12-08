@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book AI — Separate Ecosystem Status — Top Speed Service OS</title>
+<link rel="icon" href="/favicon.ico">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<style>
+  :root{--bg:#060D1D;--panel:#0B1B33;--panel2:#0E2440;--line:#1D3A5F;--ink:#F5F7FB;--muted:#9DB4D0;--red:#E94E5C;--lime:#B7E33C;--gold:#F5B942;--sky:#7DD3FC;--orange:#F08A3C;--gray:#8A99AD}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+  .wrap{max-width:1280px;margin:0 auto;padding:22px 18px 60px}
+  header.top h1{font-size:24px;margin:0}
+  header.top h1 span{color:var(--red)}
+  .sub{color:var(--muted);margin:0 0 18px}
+  h2.sec{font-size:18px;margin:26px 0 10px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:18px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .tile b{display:block;font-size:20px;line-height:1.2}
+  .tile span{color:var(--muted);font-size:12.5px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;align-items:start}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+  .card h3{margin:0 0 4px;font-size:15.5px}
+  .meta{color:var(--muted);font-size:13px}
+  .meta b{color:var(--ink)}
+  .chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}
+  .ok{color:var(--lime)} .bad{color:var(--red)} .warn{color:var(--gold)}
+  .note{color:var(--muted);font-size:13px;margin-top:14px}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .btnlink{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+  .btnlink:hover{border-color:var(--lime)}
+  .banner{background:#2A2008;border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin-bottom:12px;color:var(--gold);font-weight:600}
+  table.ledger{width:100%;border-collapse:collapse;font-size:13px}
+  table.ledger td,table.ledger th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;color:var(--muted);vertical-align:top}
+  table.ledger td b,table.ledger th{color:var(--ink)}
+  .scrollx{overflow-x:auto}
+  ol.steps{margin:6px 0 0;padding-left:20px;color:var(--muted);font-size:13.5px}
+  ol.steps li{margin-bottom:6px}
+  ol.steps b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><h1>Book AI — <span>Separate Ecosystem Status</span></h1></header>
+  <p class="sub">PT-356 — Book AI is a standalone booking product with its own tree, its own database and its own brand surface. It is deliberately NOT part of the Top Speed Service OS System Map; this page is its staff status record inside the workstation, and the only door the consoles keep for it.</p>
+  <div class="banner">NO PUBLIC LINK YET — Book AI has no public deployment. Stage 1 and Stage 2 are proven; Stage 3 is blocked on two owner steps (the Neon claim expires Dec 10, 2026, ~11:24 AM ET). Nothing on this page launches or deploys it.</div>
+
+  <div class="tiles">
+    <div class="tile"><b>Standalone</b><span>separate ecosystem — own tree, own Postgres, own releases</span></div>
+    <div class="tile"><b>Stage 2 of 3</b><span>real Service OS connection proven 2026-12-07</span></div>
+    <div class="tile"><b>TS-K98GZ9</b><span>the Stage 2 proof booking, verified on the public tracker</span></div>
+    <div class="tile"><b>Dec 10, 2026</b><span>Neon claim deadline — ~11:24 AM ET, owner step</span></div>
+  </div>
+
+  <h2 class="sec">What Book AI is</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>A booking product on its own stack</h3>
+      <p class="meta">Book AI takes customer conversations and turns them into bookings. It runs as its own product (Next.js + Prisma on its own Postgres database, tree <b>~/workspace/book-ai/book-ai</b>) with its own customers, conversations and messages — <b>no shared tables with the Service OS</b> and no seat in the System Map, by Ramone's standing rule for separate ecosystems.</p>
+    </div>
+    <div class="card">
+      <h3>One governed connection into Top Speed</h3>
+      <p class="meta">Book AI's only bridge is its Top Speed adapter: it posts the standard guest-booking contract to the Service OS as the ecosystem identity <b>BOOK_AI_SERVICE</b> (a dedicated role and service user, book-ai-service@bookai.local), attributed <b>via=book-ai · utm_source=book-ai · utm_medium=book_ai_service</b>, with the idempotency key carried in utm_content. Bookings it creates are real Service OS jobs; everything else stays in Book AI's own database.</p>
+      <div class="actions"><a class="btnlink" href="/track?t=TS-K98GZ9">View the proof booking — TS-K98GZ9</a></div>
+    </div>
+  </div>
+
+  <h2 class="sec">Stage state</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Stage 1 — Local product <span class="chip ok">DONE</span></h3>
+      <p class="meta">Complete and locally verified 2026-12-05: the BOOK_AI_SERVICE role and live service user, the top-speed-appliance organization, conversations persisted in Book AI's own database, and an idempotent REQUESTED-booking proof against the local stack.</p>
+    </div>
+    <div class="card">
+      <h3>Stage 2 — Real Service OS connection <span class="chip ok">DONE</span></h3>
+      <p class="meta">Complete and proven 2026-12-07: the real adapter (TOPSPEED_ADAPTER_MODE=real) posted a booking that landed as real Service OS job <b>TS-K98GZ9</b> — marked TEST ONLY, do not dispatch — and an idempotent re-post returned the same reference. Conversations save against the live flow.</p>
+    </div>
+    <div class="card">
+      <h3>Stage 3 — Production home <span class="chip warn">BLOCKED — OWNER STEPS</span></h3>
+      <p class="meta">Book AI's production database and code home are provisioned but unclaimed, and the schema apply to Neon was interrupted, so how much schema landed there is <b>unverified</b>. Two moves only Ramone can make unblock it — see Owner steps below. Once both land, Pepper pushes the code, wires Vercel, and live-verifies the deployment.</p>
+    </div>
+  </div>
+
+  <h2 class="sec">Connections</h2>
+  <div class="card">
+    <p class="meta">Every connection Book AI has or needs, in the Integrations Hub truthfulness style: the state is what is proven, and a gated state names the exact step that unblocks it.</p>
+    <div class="scrollx"><table class="ledger">
+      <tr><th>Connection</th><th>State</th><th>What it does</th><th>Gate / unblocking step</th></tr>
+      <tr>
+        <td><b>Top Speed Service OS adapter</b></td>
+        <td><span class="chip ok">CONNECTED</span></td>
+        <td>Posts Book AI's confirmed bookings into the Service OS as BOOK_AI_SERVICE (via=book-ai attribution, idempotent). Real adapter, not the mock.</td>
+        <td>Proven live 2026-12-07 — proof booking TS-K98GZ9, verified on the public tracker; re-post returned the same reference.</td>
+      </tr>
+      <tr>
+        <td><b>Book AI database — local cluster</b></td>
+        <td><span class="chip ok">CONNECTED (LOCAL)</span></td>
+        <td>Book AI's own Postgres cluster (port 5436, database bookai) holding its organizations, customers, conversations and bookings.</td>
+        <td>Local only — it is the development home the Stage 1 and Stage 2 proofs ran against; it is not the production database.</td>
+      </tr>
+      <tr>
+        <td><b>Neon production database</b></td>
+        <td><span class="chip warn">UNCLAIMED</span></td>
+        <td>The claimable Neon project (odd-bird-18355525, aws-us-east-2) provisioned as Book AI's production database.</td>
+        <td><b>Ramone claims the project before it expires Dec 10, 2026, 16:24 UTC (~11:24 AM ET).</b> Claiming rotates the DATABASE_URL; the interrupted schema apply must then be re-checked before anything relies on it.</td>
+      </tr>
+      <tr>
+        <td><b>GitHub repository</b></td>
+        <td><span class="chip bad">NOT CREATED</span></td>
+        <td>Where Book AI's code will live for deployment — an empty private repo named <b>book-ai</b> under starlabelgroup-cpu.</td>
+        <td><b>Ramone creates the empty private repo and adds it to the Muse GitHub App's repository selection.</b> The App cannot create repos (403), so this step cannot be done for him.</td>
+      </tr>
+      <tr>
+        <td><b>Vercel deployment</b></td>
+        <td><span class="chip bad">NOT DEPLOYED</span></td>
+        <td>Book AI's public home — the deployment that gives it a live link.</td>
+        <td>Follows the two steps above: repo created + Neon claimed, then Pepper pushes, wires the Vercel project, and live-verifies. No public link exists until then — none is shown anywhere.</td>
+      </tr>
+      <tr>
+        <td><b>AI provider (conversation models)</b></td>
+        <td><span class="chip bad">NOT CONFIGURED</span></td>
+        <td>Book AI's env contract carries an AI provider slot (AI_PROVIDER / AI_API_KEY / AI_MODEL), currently set to the mock placeholder — no model provider is wired in the code.</td>
+        <td>A provider and key are chosen and configured before any live AI conversation runs; until then the slot stays honestly labelled mock.</td>
+      </tr>
+      <tr>
+        <td><b>Telephony &amp; SMS channels</b></td>
+        <td><span class="chip bad">NOT CONFIGURED</span></td>
+        <td>Voice/messaging channel slots in the env contract (TELEPHONY_PROVIDER / SMS_PROVIDER), both on mock placeholders; no provider code exists in the tree.</td>
+        <td>A real provider is configured before live channels are enabled — nothing sends or calls from Book AI today.</td>
+      </tr>
+    </table></div>
+  </div>
+
+  <h2 class="sec">Owner steps — the only two moves Stage 3 waits on</h2>
+  <div class="card">
+    <ol class="steps">
+      <li><b>Claim the Neon project</b> odd-bird-18355525 <b>before Dec 10, 2026, ~11:24 AM ET</b> — after that the unclaimed project expires. Pepper can mint a fresh claim link on request (the code lasts 15 minutes).</li>
+      <li><b>Create the empty private repo</b> named <b>book-ai</b> under starlabelgroup-cpu, and add it to the Muse GitHub App installation's repository selection.</li>
+    </ol>
+    <p class="meta">Everything after those two steps is Pepper's: push the tree, apply and verify the schema, wire Vercel, and send Ramone the live link — verified, never assumed.</p>
+  </div>
+
+  <p class="note">Book AI stays out of the Top Speed System Map and the Navigator directory by design (separate ecosystem, PT-356). This status page, the OS Hub card and the ApplianceMan entries are its only workstation doors.</p>
+</div>
+</body>
+</html>

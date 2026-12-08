@@ -125,7 +125,7 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
   <div id="staffZone" style="display:none">
     <div class="console" id="searchPanel">
       <h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3" stroke="#E8322E"/></svg>Search the system map</h3>
-      <p class="small mut">Every console and procedure in one search — ranked as you type, straight from the live system map (94 areas · 10 procedures). Press <b>/</b> anywhere on this page to jump here; arrow keys move through the results, Enter opens, Esc clears.</p>
+      <p class="small mut">Every console and procedure in one search — ranked as you type, straight from the live system map (<span id="searchMapCounts">94 areas · 10 procedures</span>). Press <b>/</b> anywhere on this page to jump here; arrow keys move through the results, Enter opens, Esc clears.</p>
       <div class="navsearch">
         <input id="mapSearch" type="text" placeholder="Search consoles and procedures — try “ads”, “fly”, “email manager”, “verify code”…" autocomplete="off" aria-label="Search the system map">
         <div class="scount" id="mapSearchCount" aria-live="polite"></div>
@@ -597,6 +597,8 @@ function boot(){
       if (!res || res.status !== 200 || !res.j || !res.j.data) return;
       MAPDATA = res.j.data;
       document.getElementById('dirSummary').textContent = MAPDATA.counts.areas + ' areas · ' + MAPDATA.counts.howtos + ' procedures — one map for the Navigator, this directory, and Academy modules 30–38.';
+      var smc = document.getElementById('searchMapCounts');
+      if (smc) smc.textContent = MAPDATA.counts.areas + ' areas · ' + MAPDATA.counts.howtos + ' procedures';
       renderDirectory('');
       renderHowtos();
       buildSearchIndex();
