@@ -3,6 +3,7 @@ import { GOOD_MATCH_SCORE, formatKnowledgeForPrompt, searchKnowledge } from '../
 import { balanceOf, foldJobState } from './dispatchOps.js';
 import { PEPPER_AUTHORITY_LIMITS, PEPPER_IDENTITY } from './pepperConsole.js';
 import { speedyStatus } from './speedy.js';
+import { museChat, providerStatus as museProviderStatus } from './museBrain.js';
 
 /**
  * Ask Pepper for providers (2026-11-20, recommendations D13).
@@ -312,20 +313,48 @@ export async function providerPepperChat({ message, history = [], provider = nul
   // 3) Knowledge — AI when configured, grounded fallback when not.
   const matches = searchKnowledge(message, 4);
   const config = openAiConfig();
+  const boardJobs = ownJobBriefs(provider)
+    .filter((j) => OPEN_ASSIGNMENT_STATUSES.includes(j.assignmentStatus))
+    .slice(0, 8);
+  const systemPrompt = providerSystemPrompt({
+    knowledgeText: matches.length ? formatKnowledgeForPrompt(matches) : '',
+    boardText: boardJobs.length ? boardJobs.map(formatJobLine).join('\n') : '',
+  });
+  const input = [
+    ...history.slice(-10).map((turn) => ({ role: turn.role, content: String(turn.content) })),
+    { role: 'user', content: message },
+  ];
+  // Muse Brain preference (Slice 3, 2026-12-08): this step's model
+  // call is a plain text completion (no tools, no structured
+  // format), so a CONNECTED Muse provider answers first — same
+  // system prompt, same input, same temperature and token cap as
+  // the OpenAI call below. When Muse is NOT_CONNECTED museChat is
+  // never called (no key, no network call, behaviour unchanged);
+  // on a null/empty reply or any Muse error, control falls through
+  // to the existing OpenAI call, then the grounded fallback,
+  // untouched.
+  try {
+    if (museProviderStatus().status === 'CONNECTED') {
+      const museReply = await museChat(
+        [{ role: 'system', content: systemPrompt }, ...input],
+        { temperature: 0.3, maxTokens: 600 },
+      );
+      if (museReply && museReply.trim()) {
+        return { reply: museReply.trim(), answeredBy: 'ai', model: museProviderStatus().model };
+      }
+    }
+  } catch (error) {
+    console.error(JSON.stringify({
+      level: 'error',
+      message: 'provider pepper muse provider failed — OpenAI / knowledge fallback engaged',
+      error: String(error?.message || error),
+    }));
+  }
   if (config.configured) {
     try {
-      const boardJobs = ownJobBriefs(provider)
-        .filter((j) => OPEN_ASSIGNMENT_STATUSES.includes(j.assignmentStatus))
-        .slice(0, 8);
       const body = await responsesRequest({
-        instructions: providerSystemPrompt({
-          knowledgeText: matches.length ? formatKnowledgeForPrompt(matches) : '',
-          boardText: boardJobs.length ? boardJobs.map(formatJobLine).join('\n') : '',
-        }),
-        input: [
-          ...history.slice(-10).map((turn) => ({ role: turn.role, content: String(turn.content) })),
-          { role: 'user', content: message },
-        ],
+        instructions: systemPrompt,
+        input,
         temperature: 0.3,
         max_output_tokens: 600,
       });

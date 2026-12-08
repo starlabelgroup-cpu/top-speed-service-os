@@ -7,6 +7,7 @@ import {
   requestRefundApproval,
 } from './speedyPolicy.js';
 import { speedyKnowledgeSections } from './speedyKnowledge.js';
+import { museChat, providerStatus as museProviderStatus } from './museBrain.js';
 import { PUBLISHED_CITY_NAMES } from '../config/serviceAreas.js';
 import { augmentSpanishQuery, resolveChatLanguage, SPANISH_SYSTEM_DIRECTIVE } from './speedyLanguage.js';
 import { formatKnowledgeForPrompt, knowledgeStats, searchKnowledge } from '../knowledge/index.js';
@@ -703,6 +704,29 @@ export async function speedyChat({ message, history = [], language, userId = nul
   // and token caps as the full loop. An empty or failed fast reply
   // falls through to the full loop rather than failing the customer.
   if (!hasActionIntent(message, history)) {
+    // Muse Brain preference (Slice 3, 2026-12-08): on this plain
+    // chat-completion path only, a CONNECTED Muse provider answers
+    // first — same instructions, same conversation input, same
+    // temperature and token cap as the OpenAI fast path below. When
+    // Muse is NOT_CONNECTED museChat is never called (no key, no
+    // network call, behaviour unchanged); on a null/empty reply or
+    // any Muse error, control falls through to the existing OpenAI
+    // fast path untouched. The tool loop below is never routed here.
+    try {
+      if (museProviderStatus().status === 'CONNECTED') {
+        const museReply = await museChat(
+          [{ role: 'system', content: instructions }, ...input],
+          { temperature: 0.4, maxTokens: 500 },
+        );
+        if (museReply && museReply.trim()) {
+          logChatTiming('fast', 0, startedAt);
+          return { reply: museReply.trim(), model: museProviderStatus().model };
+        }
+      }
+    } catch {
+      // Fall through to the existing OpenAI fast path; its handling
+      // (and the full tool loop behind it) is unchanged.
+    }
     try {
       const fastBody = await responsesRequest({
         instructions,
