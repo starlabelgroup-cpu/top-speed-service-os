@@ -4604,5 +4604,31 @@ function plNtUnsubscribe(){
   body .tsw-btn svg{display:none!important}
 }
 </style>
+<style>
+/* D-29 ROUND 3 (2026-12-08) — phone widths only.
+   The one-row band now passes, but the 12:39 device proof showed
+   one residual the earlier rounds missed: there is a SECOND,
+   large "Create account" button in the hero itself (the first
+   button of .plt-ctarow, below the tile rows — not only the
+   top-bar .pltop button), and the band's pills overlap its
+   bottom edge (Offers lower-left, Turbo Search lower-right)
+   because the at-rest stack ends ~one line too low. Lift =
+   ~32px of stack compression above the ctarow inside this same
+   <=760 tier: hero top padding 14px -> 8px, hero card vertical
+   padding 22px -> 18px, search top margin 16px -> 12px, tiles
+   top margin 12px -> 10px, tile vertical padding 12/9px ->
+   10/8px, ctarow top margin 20px -> 14px. The button itself,
+   the top-bar button, the band and the desktop layout are all
+   untouched; every pill keeps its own click behaviour; Guide
+   stays closed on load. */
+@media (max-width:760px){
+  .hero{padding-top:8px}
+  .herocard{padding-top:18px;padding-bottom:18px}
+  .plt-hsearch{margin-top:12px}
+  .plt-tiles{margin-top:10px}
+  .plt-tile{padding-top:10px;padding-bottom:8px}
+  .plt-ctarow{margin-top:14px}
+}
+</style>
 </body>
 </html>
