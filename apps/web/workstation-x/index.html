@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Workstation X — Top Speed Service OS</title>
+<meta name="description" content="Workstation X — the Top Speed Service OS executive desktop: every application, console and command in one launcher, with the universal system search. Staff only.">
+<link rel="icon" href="/favicon.ico">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="/google-tag.js"></script>
+<style>
+  :root{--bg:#060D1D;--panel:#0B1B33;--panel2:#0E2440;--line:#1D3A5F;--ink:#F5F7FB;--muted:#9DB4D0;--red:#E94E5C;--red2:#D10817;--sky:#38BDF8;--gold:#F5B942;--rad:18px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1060px;margin:0 auto;padding:26px 18px 60px}
+  .eyebrow{display:flex;align-items:center;gap:10px;color:var(--red);font-size:12px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
+  .eyebrow svg{width:19px;height:19px;flex:none}
+  h1{font-family:"Space Grotesk",Inter,sans-serif;font-size:clamp(34px,7vw,52px);font-weight:700;letter-spacing:.01em;margin-top:8px;line-height:1.04}
+  .sub{color:var(--muted);font-size:15.5px;margin-top:6px}
+  .sub b{color:var(--ink);font-weight:600}
+  .searchbox{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px}
+  .searchbox label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+  .searchrow{display:flex;align-items:center;gap:11px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:0 14px}
+  .searchrow:focus-within{outline:2px solid var(--sky);outline-offset:1px;border-color:var(--sky)}
+  .searchrow svg{width:20px;height:20px;color:var(--sky);flex:none}
+  .searchrow input{flex:1;min-width:0;background:none;border:0;color:var(--ink);font:16px Inter,system-ui,sans-serif;padding:15px 0}
+  .searchrow input:focus{outline:none}
+  .searchrow input::placeholder{color:#7E96B8}
+  kbd{flex:none;font:600 12px Inter,system-ui,sans-serif;color:var(--muted);border:1px solid var(--line);border-bottom-width:2px;border-radius:7px;padding:3px 8px;background:var(--panel)}
+  .scount{font-size:12.5px;color:var(--muted);margin-top:10px;min-height:16px}
+  .sgroup{font-family:"Space Grotesk",Inter,sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:16px 0 2px}
+  .sres{display:flex;gap:12px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px}
+  .sres.active{border-color:var(--sky);background:rgba(56,189,248,.1)}
+  .sres .smain{flex:1;min-width:0}
+  .sres h4{font-size:15.5px;line-height:1.3}
+  .sres .sgrp{font-size:11px;color:#B9CFF2;margin-top:1px}
+  .sres p{color:var(--muted);font-size:12.5px;line-height:1.5;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .sres .open{flex:none;margin-top:2px}
+  .btn{background:linear-gradient(135deg,var(--red2),var(--red));color:#fff;border:0;border-radius:9px;padding:7px 13px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:Inter;display:inline-block}
+  .sempty{background:var(--panel2);border:1px dashed var(--line);border-radius:12px;padding:14px;color:var(--muted);font-size:13.5px;line-height:1.6;margin-top:12px}
+  h2.sec{font-family:"Space Grotesk",Inter,sans-serif;font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:30px 0 4px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:16px 10px;margin-top:14px}
+  .tile{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:4px 2px}
+  .tic{width:64px;height:64px;border-radius:19px;background:var(--panel2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--c,#9DB4D0)}
+  .tic svg{width:29px;height:29px}
+  .tile:hover .tic,.tile:focus-visible .tic{border-color:var(--c,#9DB4D0)}
+  .tlabel{font-size:13.5px;font-weight:600;line-height:1.25}
+  .tsub{font-size:11px;color:var(--muted);line-height:1.3;margin-top:-5px}
+  .spec{font-size:9px;font-weight:800;letter-spacing:.08em;color:var(--gold);border:1px solid rgba(245,185,66,.55);padding:2px 7px;border-radius:999px;text-transform:uppercase;margin-top:-4px}
+  .note{color:var(--muted);font-size:13px;line-height:1.65;margin-top:26px;border-top:1px solid var(--line);padding-top:16px}
+  .note b{color:var(--ink)}
+  footer{color:var(--muted);font-size:12.5px;margin-top:22px;line-height:1.7}
+  footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
+</style>
+<link rel="stylesheet" href="/fonts.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3v18" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M6.5 4.2c2.8-1.5 4.6 1.3 7.4 0 1.1-.5 2.1-.5 3.1 0v6.1c-1-.5-2-.5-3.1 0-2.8 1.3-4.6-1.5-7.4 0z"/></svg>Top Speed Workstation</div>
+  <h1>WORKSTATION X</h1>
+  <p class="sub"><b>Top Speed Service OS</b> — Executive Desktop Environment. Every application and console in one launcher.</p>
+
+  <div class="searchbox">
+    <label for="wxSearch">Universal system search · Ctrl + K</label>
+    <div class="searchrow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+      <input id="wxSearch" type="text" placeholder="Search applications, files and commands" autocomplete="off" aria-label="Search applications, files and commands">
+      <kbd>Ctrl + K</kbd>
+    </div>
+    <div class="scount" id="wxCount" aria-live="polite"></div>
+    <div id="wxResults"></div>
+  </div>
+
+  <h2 class="sec">Applications</h2>
+  <div class="tiles" id="wxTiles">
+    <a class="tile" href="/navigator"><span class="tic" style="--c:#38BDF8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span><span class="tlabel">Navigator</span></a>
+    <a class="tile" href="/applianceman"><span class="tic" style="--c:#B48CF2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg></span><span class="tlabel">ApplianceMan</span></a>
+    <a class="tile" href="/"><span class="tic" style="--c:#E94E5C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="13.5" rx="2"/><path d="M8.5 20.5h7M12 17v3.5"/></svg></span><span class="tlabel">Service OS</span></a>
+    <a class="tile" href="/book-os"><span class="tic" style="--c:#38BDF8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M8 2.8v4M16 2.8v4M3 9.8h18"/></svg></span><span class="tlabel">Book OS</span></a>
+    <a class="tile" href="/service-setters-dispatch"><span class="tic" style="--c:#22C55E"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M21 14h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2z"/><path d="M3 14v-3a9 9 0 0 1 18 0v3"/></svg></span><span class="tlabel">Setters</span></a>
+    <a class="tile" href="/dispatch-dashboard"><span class="tic" style="--c:#F5B942"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.4 5.4a9.4 9.4 0 0 0 0 13.2M18.6 5.4a9.4 9.4 0 0 1 0 13.2"/></svg></span><span class="tlabel">Dispatchers</span></a>
+    <a class="tile" href="https://top-speed-field-pro.vercel.app" target="_blank" rel="noopener"><span class="tic" style="--c:#E94E5C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span class="tlabel">Field Pro</span></a>
+    <a class="tile" href="/tech-network"><span class="tic" style="--c:#38BDF8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.8"/><circle cx="6" cy="12" r="2.8"/><circle cx="18" cy="19" r="2.8"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><span class="tlabel">Network Pro</span></a>
+    <a class="tile" href="/sensor"><span class="tic" style="--c:#E94E5C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><span class="tlabel">Ignition</span></a>
+    <a class="tile" href="/crm"><span class="tic" style="--c:#38BDF8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="tlabel">CRM</span></a>
+    <a class="tile" href="/speedstock-pro"><span class="tic" style="--c:#F5B942"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5"/><path d="M12 22V12"/></svg></span><span class="tlabel">SpeedStock</span></a>
+    <a class="tile" href="/navigator"><span class="tic" style="--c:#22C55E"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg></span><span class="tlabel">Ignition Pay</span><span class="spec">Specification</span></a>
+    <a class="tile" href="/flywheel"><span class="tic" style="--c:#B48CF2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span><span class="tlabel">Flywheel AI</span></a>
+    <a class="tile" href="/speed-local"><span class="tic" style="--c:#38BDF8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="tlabel">Speed Local</span></a>
+    <a class="tile" href="/media"><span class="tic" style="--c:#E94E5C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4"/></svg></span><span class="tlabel">Media OS</span></a>
+    <a class="tile" href="https://overdrive-tv.vercel.app" target="_blank" rel="noopener"><span class="tic" style="--c:#E94E5C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="m17 2-5 5-5-5"/></svg></span><span class="tlabel">Overdrive TV</span></a>
+    <a class="tile" href="/academy"><span class="tic" style="--c:#38BDF8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/><path d="M22 10v6"/></svg></span><span class="tlabel">Academy</span></a>
+    <a class="tile" href="/book-os"><span class="tic" style="--c:#38BDF8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6.5 9 6.5 9-6.5"/></svg></span><span class="tlabel">Email</span><span class="tsub">Email Manager · in Book OS</span></a>
+    <a class="tile" href="/enterprise"><span class="tic" style="--c:#F5B942"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 21v-4h6v4"/><path d="M8 7h2M8 11h2M14 7h2M14 11h2"/></svg></span><span class="tlabel">Enterprise</span></a>
+    <a class="tile" href="/navigator"><span class="tic" style="--c:#38BDF8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.8 2.9 4.2 6.1 4.2 9.5s-1.4 6.6-4.2 9.5c-2.8-2.9-4.2-6.1-4.2-9.5S9.2 5.4 12 2.5z"/></svg></span><span class="tlabel">Global</span><span class="spec">Specification</span></a>
+    <a class="tile" href="/navigator"><span class="tic" style="--c:#B48CF2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span><span class="tlabel">Universal</span><span class="spec">Specification</span></a>
+    <a class="tile" href="/navigator"><span class="tic" style="--c:#22C55E"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><span class="tlabel">Developer</span><span class="spec">Specification</span></a>
+    <a class="tile" href="/navigator"><span class="tic" style="--c:#F5B942"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.4"/><circle cx="19" cy="21" r="1.4"/><path d="M1.5 2h3.2l2.5 12.4a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L21.5 6H5.5"/></svg></span><span class="tlabel">Gateway</span><span class="spec">Specification</span></a>
+    <a class="tile" href="/navigator"><span class="tic" style="--c:#8A99AD"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span class="tlabel">Settings</span><span class="spec">Specification</span></a>
+    <a class="tile" href="/sales-os"><span class="tic" style="--c:#22C55E"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5 5.6 3h12.8L20 7.5"/><path d="M4.5 7.5v12a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-12"/><path d="M4 7.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M9.5 20.5v-6h5v6"/></svg></span><span class="tlabel">Commerce</span></a>
+    <a class="tile" href="/finance"><span class="tic" style="--c:#22C55E"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></svg></span><span class="tlabel">Finance</span></a>
+    <a class="tile" href="/navigator"><span class="tic" style="--c:#38BDF8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M16 13H8M16 17H8"/></svg></span><span class="tlabel">Documents</span><span class="spec">Specification</span></a>
+    <a class="tile" href="/speedy"><span class="tic" style="--c:#F5B942"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 13.8 8.7l5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8z"/><path d="M19 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span><span class="tlabel">Speedy AI</span></a>
+    <a class="tile" href="/pepper"><span class="tic" style="--c:#E94E5C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11.5" rx="2.5"/><path d="M12 8V4.5"/><circle cx="12" cy="3.2" r="1.1"/><circle cx="9.2" cy="13.5" r=".4" fill="currentColor"/><circle cx="14.8" cy="13.5" r=".4" fill="currentColor"/><path d="M9.5 16.8h5"/></svg></span><span class="tlabel">Pepper AI</span></a>
+    <a class="tile" href="/navigator"><span class="tic" style="--c:#B48CF2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.8 2.9 4.2 6.1 4.2 9.5s-1.4 6.6-4.2 9.5c-2.8-2.9-4.2-6.1-4.2-9.5S9.2 5.4 12 2.5z"/></svg></span><span class="tlabel">Global OS</span><span class="spec">Specification</span></a>
+  </div>
+
+  <p class="note">Tiles open the <b>live consoles</b> of the Service OS. A tile badged <b>SPECIFICATION</b> is a system the manual names that does not have a live console yet — it opens its entry in the System Map (System Navigator X) instead of a console that doesn't exist. No dead links, no fake consoles. The universal search above answers from the same live system map as the Navigator — the manual (§14) specifies the same universal search across Desktop, Mobile, Tablet, Web Portal, ApplianceMan, Workstation, Field Pro, Network Pro, Academy, Ignition, Voice and Developer; in this build it is wired on the web surfaces (Workstation X and System Navigator X).</p>
+
+  <footer>
+    <a href="/navigator">System Navigator X</a><a href="/applianceman">ApplianceMan X</a><a href="/os-hub">OS Hub</a><a href="/">Platform Home</a>
+    <div>Top Speed Appliance LLC · Workstation X — the executive desktop of the Service OS · Staff only</div>
+  </footer>
+</div>
+
+<script>
+var API = 'https://top-speed-service-os.vercel.app/api/v1';
+function esc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function tok(){ try { return localStorage.getItem('tsos_token') || ''; } catch(e){ return ''; } }
+function isExternal(url){ return /^https?:\/\//i.test(url || ''); }
+function doorUrl(url){ try { if (window.TSOSVault && window.TSOSVault.handoffUrl) return window.TSOSVault.handoffUrl(url); } catch(e){} return url; }
+
+/* Universal search — the ranking core between the WXSEARCH markers
+   is the Navigator's pure core, copied verbatim (PT-379): the same
+   shipped ranking the Navigator drill tests. */
+/* WXSEARCH-BEGIN */
+function navNorm(s){
+  return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+}
+function navTokens(s){ var n = navNorm(s); return n ? n.split(' ') : []; }
+function navEditDist(a, b){
+  if (a === b) return 0;
+  var la = a.length, lb = b.length;
+  if (Math.abs(la - lb) > 2) return 3;
+  var d = [], i, j, cost;
+  for (i = 0; i <= la; i++){ d[i] = [i]; }
+  for (j = 0; j <= lb; j++) d[0][j] = j;
+  for (i = 1; i <= la; i++){
+    for (j = 1; j <= lb; j++){
+      cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1)){
+        d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      }
+    }
+  }
+  return d[la][lb];
+}
+function navTokenScore(qt, nameToks, kwToks, bodyToks){
+  var best = 0, i, t;
+  for (i = 0; i < nameToks.length; i++){ t = nameToks[i];
+    if (t === qt) best = Math.max(best, 40);
+    else if (qt.length >= 2 && t.indexOf(qt) === 0) best = Math.max(best, 26);
+    else if (qt.length >= 4 && navEditDist(qt, t) <= (qt.length >= 7 ? 2 : 1)) best = Math.max(best, 18);
+  }
+  for (i = 0; i < kwToks.length; i++){ t = kwToks[i];
+    if (t === qt) best = Math.max(best, 30);
+    else if (qt.length >= 2 && t.indexOf(qt) === 0) best = Math.max(best, 20);
+    else if (qt.length >= 4 && navEditDist(qt, t) <= (qt.length >= 7 ? 2 : 1)) best = Math.max(best, 13);
+  }
+  if (best) return best;
+  for (i = 0; i < bodyToks.length; i++){ t = bodyToks[i];
+    if (t === qt) return 10;
+    if (qt.length >= 3 && t.indexOf(qt) === 0) return 6;
+  }
+  return 0;
+}
+function navScoreEntry(qNorm, qToks, e){
+  if (!qToks.length) return 0;
+  var score = 0, i;
+  if (e.nameNorm === qNorm) score += 120;
+  else if (e.nameNorm.indexOf(qNorm) === 0) score += 70;
+  else if (e.nameNorm.indexOf(qNorm) !== -1) score += 55;
+  for (i = 0; i < e.kwPhrases.length; i++){
+    if (e.kwPhrases[i] === qNorm) { score += 65; break; }
+  }
+  var allHit = true;
+  for (i = 0; i < qToks.length; i++){
+    var s = navTokenScore(qToks[i], e.nameToks, e.kwToks, e.bodyToks);
+    if (!s) allHit = false;
+    score += s;
+  }
+  if (allHit && qToks.length > 1) score += 25;
+  return score;
+}
+function navSearch(index, query, limitPerGroup){
+  var qNorm = navNorm(query);
+  var qToks = navTokens(query);
+  var scored = [];
+  for (var i = 0; i < index.length; i++){
+    var s = navScoreEntry(qNorm, qToks, index[i]);
+    if (s > 0) scored.push({ e: index[i], s: s });
+  }
+  scored.sort(function(a, b){
+    if (b.s !== a.s) return b.s - a.s;
+    var as = a.e.nameNorm.indexOf(qNorm) === 0 ? 0 : 1;
+    var bs = b.e.nameNorm.indexOf(qNorm) === 0 ? 0 : 1;
+    if (as !== bs) return as - bs;
+    if (a.e.name.length !== b.e.name.length) return a.e.name.length - b.e.name.length;
+    return a.e.name < b.e.name ? -1 : 1;
+  });
+  return {
+    consoles: scored.filter(function(x){ return x.e.kind === 'area'; }).slice(0, limitPerGroup),
+    procedures: scored.filter(function(x){ return x.e.kind === 'howto'; }).slice(0, limitPerGroup),
+    total: scored.length
+  };
+}
+function navClosest(index, query, n){
+  var qToks = navTokens(query);
+  function quality(qt, toks){
+    var best = 0;
+    for (var k = 0; k < toks.length; k++){
+      var t = toks[k];
+      if (qt.length >= 3 && t.length >= 3 && (t.indexOf(qt) !== -1 || qt.indexOf(t) !== -1)) best = Math.max(best, 4);
+      else if (qt.length >= 3 && t.length >= 3){
+        var d = navEditDist(qt, t);
+        if (d <= 2) best = Math.max(best, 4 - d);
+      }
+    }
+    return best;
+  }
+  var scored = [];
+  for (var i = 0; i < index.length; i++){
+    var e = index[i], s = 0;
+    for (var j = 0; j < qToks.length; j++){
+      s += quality(qToks[j], e.nameToks) * 2 + quality(qToks[j], e.kwToks);
+    }
+    if (s > 0) scored.push({ e: e, s: s });
+  }
+  scored.sort(function(a, b){ return b.s - a.s || (a.e.name < b.e.name ? -1 : 1); });
+  return scored.slice(0, n);
+}
+/* WXSEARCH-END */
+
+var MAPDATA = null;
+var SEARCH_INDEX = [];
+function buildSearchIndex(){
+  SEARCH_INDEX = [];
+  if (!MAPDATA) return;
+  MAPDATA.groups.forEach(function(g){
+    g.areas.forEach(function(a){
+      SEARCH_INDEX.push({
+        kind: 'area', name: a.name, group: g.name,
+        purpose: a.purpose, url: a.url,
+        nameNorm: navNorm(a.name),
+        nameToks: navTokens(a.name),
+        kwPhrases: (a.keywords || []).map(navNorm),
+        kwToks: navTokens((a.keywords || []).join(' ')),
+        bodyToks: navTokens(a.purpose + ' ' + (a.actions || []).join(' ') + ' ' + a.location + ' ' + a.access)
+      });
+    });
+  });
+  MAPDATA.howtos.forEach(function(h){
+    SEARCH_INDEX.push({
+      kind: 'howto', name: h.title, group: 'Procedure',
+      purpose: (h.steps && h.steps[0]) ? h.steps[0] : '',
+      url: h.url, areaName: h.areaName,
+      nameNorm: navNorm(h.title),
+      nameToks: navTokens(h.title),
+      kwPhrases: (h.keywords || []).map(navNorm),
+      kwToks: navTokens((h.keywords || []).join(' ') + ' ' + (h.areaName || '')),
+      bodyToks: navTokens((h.steps || []).join(' ') + ' ' + (h.note || ''))
+    });
+  });
+}
+var searchActive = -1;
+function searchResultRow(x){
+  var e = x.e;
+  var grp = e.kind === 'area' ? e.group : 'Procedure — done in ' + (e.areaName || 'the console');
+  return '<div class="sres"><div class="smain"><h4>' + esc(e.name) + '</h4>' +
+    '<div class="sgrp">' + esc(grp) + '</div><p>' + esc(e.purpose) + '</p></div>' +
+    '<div class="open"><a class="btn" data-slink href="' + esc(doorUrl(e.url)) + '"' + (isExternal(e.url) ? ' target="_blank" rel="noopener"' : '') + '>Open</a></div></div>';
+}
+function wireSearchRows(){
+  Array.prototype.forEach.call(document.querySelectorAll('#wxResults .sres'), function(row, i){
+    row.addEventListener('mouseenter', function(){ setSearchActive(i); });
+  });
+}
+function setSearchActive(i){
+  var rows = document.querySelectorAll('#wxResults .sres');
+  if (!rows.length) return;
+  searchActive = ((i % rows.length) + rows.length) % rows.length;
+  Array.prototype.forEach.call(rows, function(r, j){ r.className = 'sres' + (j === searchActive ? ' active' : ''); });
+  rows[searchActive].scrollIntoView({ block: 'nearest' });
+}
+function runWxSearch(){
+  var input = document.getElementById('wxSearch');
+  var zone = document.getElementById('wxResults');
+  var count = document.getElementById('wxCount');
+  var q = input.value.trim();
+  searchActive = -1;
+  if (!q){ zone.innerHTML = ''; count.textContent = ''; return; }
+  if (!SEARCH_INDEX.length){ zone.innerHTML = ''; count.textContent = tok() ? 'The system map is still loading…' : 'Sign in with your staff account to search the system map.'; return; }
+  var res = navSearch(SEARCH_INDEX, q, 8);
+  if (!res.total){
+    var close = navClosest(SEARCH_INDEX, q, 5);
+    count.textContent = 'No matches for “' + q + '”.';
+    zone.innerHTML = '<div class="sempty">Nothing in the map matches that exactly.' +
+      (close.length ? ' Closest areas:' : ' Try a console name or a keyword like “ads”, “parts” or “verify”.') + '</div>' +
+      (close.length ? close.map(searchResultRow).join('') : '');
+    wireSearchRows();
+    return;
+  }
+  count.textContent = res.total + (res.total === 1 ? ' result' : ' results') + ' for “' + q + '”';
+  var html = '';
+  if (res.consoles.length) html += '<div class="sgroup">Consoles</div>' + res.consoles.map(searchResultRow).join('');
+  if (res.procedures.length) html += '<div class="sgroup">Procedures</div>' + res.procedures.map(searchResultRow).join('');
+  zone.innerHTML = html;
+  wireSearchRows();
+}
+function loadMap(){
+  if (!tok()) return;
+  fetch(API + '/navigator/map', { headers: { 'Authorization': 'Bearer ' + tok(), 'Content-Type': 'application/json' } })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(j){
+      if (!j || !j.data) return;
+      MAPDATA = j.data;
+      buildSearchIndex();
+      var input = document.getElementById('wxSearch');
+      if (input.value.trim()) runWxSearch();
+    })
+    .catch(function(){});
+}
+var wxInput = document.getElementById('wxSearch');
+wxInput.addEventListener('input', runWxSearch);
+wxInput.addEventListener('keydown', function(ev){
+  var rows = document.querySelectorAll('#wxResults .sres');
+  if (ev.key === 'ArrowDown'){ ev.preventDefault(); if (rows.length) setSearchActive(searchActive + 1); }
+  else if (ev.key === 'ArrowUp'){ ev.preventDefault(); if (rows.length) setSearchActive(searchActive - 1); }
+  else if (ev.key === 'Enter'){
+    if (searchActive >= 0 && rows[searchActive]){
+      ev.preventDefault();
+      var link = rows[searchActive].querySelector('[data-slink]');
+      if (link) link.click();
+    }
+  }
+  else if (ev.key === 'Escape'){ ev.preventDefault(); ev.target.value = ''; runWxSearch(); }
+});
+document.addEventListener('keydown', function(ev){
+  if ((ev.ctrlKey || ev.metaKey) && (ev.key === 'k' || ev.key === 'K')){
+    ev.preventDefault();
+    wxInput.focus();
+    wxInput.select();
+  }
+});
+loadMap();
+</script>
+<script src="/shared/session-vault.js" defer></script><script src="/shared/account-switcher.js" defer></script>
+<script src="/shared/access-badge.js" defer></script>
+<script src="/shared/pepper-chat.js" defer></script>
+<script src="/shared/page-slider.js" defer></script>
+</body>
+</html>

@@ -3,8 +3,8 @@
 <head><script src="/shared/front-door.js" data-mode="gate"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>System Navigator — Back-Office Guide | Top Speed Service OS</title>
-<meta name="description" content="The System Navigator: the staff-only guide to the Top Speed Service OS — where everything lives, how everything is done, with a link to every console.">
+<title>System Navigator X — Top Speed Intelligence OS | Top Speed Service OS</title>
+<meta name="description" content="System Navigator X — powered by Top Speed Hypersearch X, the search engine behind your entire business: the staff-only guide to the Top Speed Service OS — where everything lives, how everything is done, with a link to every console.">
 <link rel="icon" href="/favicon.ico">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="/google-tag.js"></script>
@@ -28,6 +28,31 @@ main{max-width:1060px;margin:0 auto;padding:18px 16px 8px}
 .hero h1{font-family:"Rajdhani";font-size:clamp(28px,6vw,44px);line-height:1.05;font-weight:700;margin-top:8px}
 .hero h1 span{color:var(--red)}
 .hero p{color:var(--mut);font-size:15px;margin-top:10px;max-width:720px;line-height:1.6}
+.hero .leadline{color:var(--txt);font-family:"Rajdhani";font-size:clamp(19px,3.4vw,26px);font-weight:600;margin-top:12px;letter-spacing:.01em}
+.hero .verbs{margin-top:14px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#B9CFF2}
+.hero .verbs b{color:var(--red);font-weight:700}
+.hero .powered{margin-top:8px;font-size:12.5px;color:var(--mut);letter-spacing:.04em}
+.hero .hyperline{margin-top:14px;display:inline-block;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--txt)}
+.hero .hyperline b{color:var(--red)}
+.hero h1 .fxi{width:.92em;height:.92em;vertical-align:-.08em;margin-right:10px}
+.catchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.catchip{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:Inter}
+.catchip:hover{border-color:var(--blue)}
+.catchip.on{border-color:var(--blue);background:rgba(18,128,255,.16)}
+.archrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media(max-width:560px){.archrow{grid-template-columns:1fr}}
+.archcard{display:block;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.archcard:hover{border-color:var(--blue)}
+.archcard b{font-family:"Rajdhani";font-size:16px;display:block}
+.archcard span{color:var(--mut);font-size:12.5px}
+.archgate{background:rgba(18,128,255,.1);border:1px solid rgba(18,128,255,.45);border-radius:12px;padding:13px 15px;text-align:center}
+.archgate b{font-family:"Rajdhani";font-size:16px;display:block}
+.archgate span{color:var(--mut);font-size:12.5px}
+.archarrow{text-align:center;color:var(--blue);font-size:17px;line-height:1;padding:7px 0}
+.archfams{display:flex;flex-wrap:wrap;gap:8px}
+.archfam{display:inline-flex;align-items:center;gap:7px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:600}
+.archfam:hover{border-color:var(--blue)}
+.archfam .spec{font-size:9.5px;font-weight:800;letter-spacing:.07em;color:var(--yel);border:1px solid rgba(234,179,8,.5);border-radius:999px;padding:2px 6px;text-transform:uppercase}
 h2.sec{font-family:"Rajdhani";font-size:20px;margin:28px 0 6px;display:flex;align-items:center;gap:9px}
 .sub{color:var(--mut);font-size:13.5px;line-height:1.55;max-width:780px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:14px}
@@ -115,9 +140,13 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
 
 <main>
   <div class="hero">
-    <div class="kicker">Top Speed Service OS — Back Office</div>
-    <h1>System <span>Navigator</span></h1>
-    <p>Your guide to the whole platform: ask where anything lives and get the exact console with a link, or ask how anything is done and get the steps as they work in the live system. The directory below is the same system map the Navigator answers from — and the same map the Academy course “System Navigator: Know Your Platform” (modules 30–38) is generated from, so the guide and the course never drift apart.</p>
+    <div class="kicker">Top Speed Hypersearch X · Top Speed Intelligence OS</div>
+    <h1><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="12" r="5.6" stroke-dasharray="2.5 3.4" opacity=".65"/><path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3z" fill="#E8322E" stroke="#E8322E"/><circle cx="12" cy="12" r="1.15" fill="#fff" stroke="none"/><path d="M12 1.4v2.4M12 20.2v2.4M1.4 12h2.4M20.2 12h2.4" stroke="#1280FF"/></svg>System <span>Navigator X</span></h1>
+    <p class="leadline">Search everything. Control your workspace.</p>
+    <p>Search everything. Navigate anywhere. Your guide to the whole platform: ask where anything lives and get the exact console with a link, or ask how anything is done and get the steps as they work in the live system. The directory below is the same system map the Navigator answers from — and the same map the Academy course “System Navigator: Know Your Platform” (modules 30–38) is generated from, so the guide and the course never drift apart.</p>
+    <div class="verbs">Search <b>·</b> Discover <b>·</b> Navigate <b>·</b> Operate</div>
+    <div class="powered">Powered by ApplianceMan &amp; Top Speed Service OS</div>
+    <div><span class="hyperline"><b>Top Speed Hypersearch X</b> — the search engine behind your entire business.</span></div>
   </div>
 
   <div id="gateZone"></div>
@@ -130,11 +159,20 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
         <input id="mapSearch" type="text" placeholder="Search consoles and procedures — try “ads”, “fly”, “email manager”, “verify code”…" autocomplete="off" aria-label="Search the system map">
         <div class="scount" id="mapSearchCount" aria-live="polite"></div>
       </div>
+      <div class="catchips" id="catChips" role="group" aria-label="Filter the directory and search by category">
+        <button class="catchip on" type="button" data-cat="All">All</button>
+        <button class="catchip" type="button" data-cat="Booking">Booking</button>
+        <button class="catchip" type="button" data-cat="Intelligence">Intelligence</button>
+        <button class="catchip" type="button" data-cat="Dispatch">Dispatch</button>
+        <button class="catchip" type="button" data-cat="Marketing">Marketing</button>
+        <button class="catchip" type="button" data-cat="Finance">Finance</button>
+        <button class="catchip" type="button" data-cat="Developer">Developer</button>
+      </div>
       <div id="mapResults"></div>
     </div>
 
     <div class="console" id="navPanel">
-      <h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" stroke="#E8322E"/></svg>Ask the Navigator</h3>
+      <h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" stroke="#E8322E"/></svg>Ask Navigator AI</h3>
       <p class="small mut">“Where is the Email Manager?” · “How do I issue a Speedy Verify code?” · “Where do I approve ads?” — every answer names the console and carries its link.</p>
       <div class="modebar" id="navMode"><span class="dot"></span><span>Loading the Navigator…</span></div>
       <div class="chips" id="navStarters"></div>
@@ -147,6 +185,34 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
     </div>
 
     <div class="govnote"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9-4-1.3-7-4.4-7-9V6z"/><path d="M12 8v4" stroke="#E8322E"/><circle cx="12" cy="15.4" r=".4" fill="#E8322E"/></svg><div><strong>Guide only, by design.</strong> The Navigator explains and links — it never runs operations. Dispatch, approvals, refunds, account and code issuance are done by people in the consoles; the Navigator gives you the exact steps and walks you to the right one.</div></div>
+
+    <div class="console" id="archPanel">
+      <h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3" stroke="#E8322E"/><path d="M11 7.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" fill="#E8322E" stroke="none"/></svg>Hypersearch X — the universal search architecture</h3>
+      <p class="small mut">The manual's drawing (§23/§25): two doors feed one gateway, the gateway reaches every OS family, and all of it answers from one registry — the same system map this page searches. Families with a live console open it; families still in specification say so and open the Network OS Directory, where their registry state is recorded.</p>
+      <div class="archrow">
+        <a class="archcard" href="/applianceman"><b>ApplianceMan X</b><span>Knowledge &amp; intelligence</span></a>
+        <a class="archcard" href="/workstation-x"><b>Workstation X</b><span>Applications &amp; operations</span></a>
+      </div>
+      <div class="archarrow" aria-hidden="true">↓</div>
+      <div class="archgate"><b>Universal AI Gateway</b><span>Speedy · Pepper · Navigator · Appliance Master</span></div>
+      <div class="archarrow" aria-hidden="true">↓</div>
+      <div class="archfams">
+        <a class="archfam" href="/">Service OS</a>
+        <a class="archfam" href="/book-os">Book OS</a>
+        <a class="archfam" href="/sensor">Ignition OS</a>
+        <a class="archfam" href="/sales-os">Commerce OS</a>
+        <a class="archfam" href="/media">Media OS</a>
+        <a class="archfam" href="/finance">Finance OS</a>
+        <a class="archfam" href="/marketing-os">Marketing OS</a>
+        <a class="archfam" href="/os-directory">Developer OS <span class="spec">Specification</span></a>
+        <a class="archfam" href="/enterprise">Enterprise OS</a>
+        <a class="archfam" href="/os-directory">Global OS <span class="spec">Specification</span></a>
+        <a class="archfam" href="/os-directory">Universal OS <span class="spec">Specification</span></a>
+        <a class="archfam" href="/intelligence">Intelligence OS</a>
+      </div>
+      <div class="archarrow" aria-hidden="true">↓</div>
+      <div class="archgate"><b>System Registry &amp; Knowledge Graph</b><span>Shared authoritative platform information — the system map in the directory below</span></div>
+    </div>
 
     <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20v13.5H6.7A2.7 2.7 0 0 0 4 20.2z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20" stroke="#E8322E"/></svg>The system directory</h2>
     <p class="sub" id="dirSummary"><span class="spin"></span> Loading the system map…</p>
@@ -209,7 +275,7 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
     <a href="/navigator">Workstation — Team Consoles</a></p>
   </div>
 </div>
-  <div style="margin-top:8px">Top Speed Appliance LLC · System Navigator — the back-office guide to the Service OS · Staff only</div>
+  <div style="margin-top:8px">Top Speed Appliance LLC · System Navigator X — Top Speed Intelligence OS · Powered by ApplianceMan &amp; Top Speed Service OS · Staff only</div>
 </footer>
 
 <script src="/layer2.js" defer></script>
@@ -342,6 +408,7 @@ function renderDirectory(filter){
   var f = String(filter || '').trim().toLowerCase();
   var html = MAPDATA.groups.map(function(g){
     var cards = g.areas.filter(function(a){
+      if (!catMatch(navCategory(a.name, g.name, (a.keywords || []).join(' ')))) return false;
       if (!f) return true;
       var hay = (a.name + ' ' + a.location + ' ' + a.purpose + ' ' + a.access + ' ' + (a.actions || []).join(' ')).toLowerCase();
       return hay.indexOf(f) !== -1;
@@ -483,6 +550,33 @@ function navClosest(index, query, n){
 }
 /* NAVSEARCH-END */
 
+/* ── Navigator X category chips ───────────────────────────────
+   The manual's directory categories (Booking, Intelligence,
+   Dispatch, Marketing, Finance, Developer) as a presentation
+   filter over the live map: a deterministic classifier reads each
+   area's name, group and keywords. Filtering only — the ranking
+   core above is untouched. */
+var activeCat = 'All';
+function navCategory(name, group, extra){
+  /* Specific rules read the name + keywords only: the group string
+     itself contains words like "dispatch" (Bookings, Dispatch &
+     Customers) that would poison every area in the group. The group
+     is used purely as the fallback below. */
+  var t = (String(name || '') + ' ' + String(extra || '')).toLowerCase();
+  if (/dispatch|setter|track my tech|capacity|exception queue|recovery queues/.test(t)) return 'Dispatch';
+  if (/\bbook|booking|calendar/.test(t)) return 'Booking';
+  if (/developer|integrations|interconnect|github|vercel/.test(t)) return 'Developer';
+  if (/finance|payments|billing|quickbooks|sales os|invoice/.test(t)) return 'Finance';
+  if (/marketing|advertis|ad studio|ad network|\bads\b|facebook|\bseo\b|flywheel|\bmedia\b|campaign|publish|fly network|speed local|local os|social/.test(t)) return 'Marketing';
+  if (/intelligence|applianceman|navigator|pepper|speedy|analytics|insights|oversight|\bchat|discovery|turbo|ai search/.test(t)) return 'Intelligence';
+  if (group === 'Money') return 'Finance';
+  if (group === 'Marketing, Media & Ads') return 'Marketing';
+  if (group === 'Bookings, Dispatch & Customers') return 'Booking';
+  if (group === 'Command & Consoles') return 'Intelligence';
+  return 'All';
+}
+function catMatch(cat){ return activeCat === 'All' || cat === activeCat; }
+
 var SEARCH_INDEX = [];
 function buildSearchIndex(){
   SEARCH_INDEX = [];
@@ -491,6 +585,7 @@ function buildSearchIndex(){
     g.areas.forEach(function(a){
       SEARCH_INDEX.push({
         kind: 'area', name: a.name, group: g.name,
+        cat: navCategory(a.name, g.name, (a.keywords || []).join(' ')),
         purpose: a.purpose, url: a.url,
         nameNorm: navNorm(a.name),
         nameToks: navTokens(a.name),
@@ -503,6 +598,7 @@ function buildSearchIndex(){
   MAPDATA.howtos.forEach(function(h){
     SEARCH_INDEX.push({
       kind: 'howto', name: h.title, group: 'Procedure',
+      cat: navCategory(h.title, '', (h.keywords || []).join(' ') + ' ' + (h.areaName || '')),
       purpose: (h.steps && h.steps[0]) ? h.steps[0] : '',
       url: h.url, areaName: h.areaName,
       nameNorm: navNorm(h.title),
@@ -516,7 +612,7 @@ function buildSearchIndex(){
 var searchActive = -1;
 function searchResultRow(x){
   var e = x.e;
-  var grp = e.kind === 'area' ? e.group : 'Procedure — done in ' + (e.areaName || 'the console');
+  var grp = e.kind === 'area' ? e.group + (e.cat && e.cat !== 'All' ? ' · ' + e.cat : '') : 'Procedure — done in ' + (e.areaName || 'the console');
   return '<div class="sres"><div class="smain"><h4>' + esc(e.name) + '</h4>' +
     '<div class="sgrp">' + esc(grp) + '</div><p>' + esc(e.purpose) + '</p></div>' +
     '<div class="open"><a class="btn sm" data-slink href="' + esc(doorUrl(e.url)) + '"' + (isExternal(e.url) ? ' target="_blank" rel="noopener"' : '') + '>Open</a></div></div>';
@@ -542,16 +638,24 @@ function runMapSearch(){
   if (!q){ zone.innerHTML = ''; count.textContent = ''; return; }
   if (!SEARCH_INDEX.length){ zone.innerHTML = ''; count.textContent = 'The system map is still loading…'; return; }
   var res = navSearch(SEARCH_INDEX, q, 8);
+  if (activeCat !== 'All'){
+    res = {
+      consoles: res.consoles.filter(function(x){ return catMatch(x.e.cat); }),
+      procedures: res.procedures.filter(function(x){ return catMatch(x.e.cat); }),
+      total: res.total
+    };
+    res.total = res.consoles.length + res.procedures.length;
+  }
   if (!res.total){
-    var close = navClosest(SEARCH_INDEX, q, 5);
-    count.textContent = 'No matches for “' + q + '”.';
+    var close = navClosest(SEARCH_INDEX, q, 5).filter(function(x){ return catMatch(x.e.cat); });
+    count.textContent = 'No matches for “' + q + '”' + (activeCat !== 'All' ? ' in ' + activeCat : '') + '.';
     zone.innerHTML = '<div class="sempty">Nothing in the map matches that exactly.' +
       (close.length ? ' Closest areas:' : ' Try a console name or a keyword like “ads”, “parts” or “verify”.') + '</div>' +
       (close.length ? close.map(searchResultRow).join('') : '');
     wireSearchRows();
     return;
   }
-  count.textContent = res.total + (res.total === 1 ? ' result' : ' results') + ' for “' + q + '”';
+  count.textContent = res.total + (res.total === 1 ? ' result' : ' results') + ' for “' + q + '”' + (activeCat !== 'All' ? ' in ' + activeCat : '');
   var html = '';
   if (res.consoles.length) html += '<div class="sgroup">Consoles</div>' + res.consoles.map(searchResultRow).join('');
   if (res.procedures.length) html += '<div class="sgroup">Procedures</div>' + res.procedures.map(searchResultRow).join('');
@@ -585,7 +689,7 @@ function boot(){
       });
       if (!welcomed){
         welcomed = true;
-        addBubble('Navigator', 'Hi — I\'m the System Navigator. Ask me where anything lives or how anything is done, and I\'ll answer from the system map with the link. The full directory is below.', false, [{ name: 'Training Academy — System Navigator course', url: '/academy' }]);
+        addBubble('Navigator', 'Hi — I\'m the System Navigator X. Ask me where anything lives or how anything is done, and I\'ll answer from the system map with the link. The full directory is below.', false, [{ name: 'Training Academy — System Navigator course', url: '/academy' }]);
       }
       return authFetch('/navigator/map');
     })
@@ -615,6 +719,14 @@ document.getElementById('chatForm').addEventListener('submit', function(ev){
   askNav(text);
 });
 document.getElementById('dirSearch').addEventListener('input', function(ev){ renderDirectory(ev.target.value); });
+Array.prototype.forEach.call(document.querySelectorAll('#catChips .catchip'), function(ch){
+  ch.addEventListener('click', function(){
+    activeCat = ch.getAttribute('data-cat') || 'All';
+    Array.prototype.forEach.call(document.querySelectorAll('#catChips .catchip'), function(c){ c.className = 'catchip' + (c === ch ? ' on' : ''); });
+    renderDirectory(document.getElementById('dirSearch').value);
+    runMapSearch();
+  });
+});
 document.getElementById('mapSearch').addEventListener('input', runMapSearch);
 document.getElementById('mapSearch').addEventListener('keydown', function(ev){
   var rows = document.querySelectorAll('#mapResults .sres');
