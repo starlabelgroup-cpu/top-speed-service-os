@@ -15,6 +15,8 @@
  * provider. Perplexity additionally offers web-grounded answers.
  */
 
+import { museChat, providerStatus as museProviderStatus } from './museBrain.js';
+
 const keyFrom = (...names) => {
   for (const name of names) {
     const value = process.env[name];
@@ -23,7 +25,20 @@ const keyFrom = (...names) => {
   return null;
 };
 
+// Muse (Meta Muse) state comes from the shared Muse Brain module
+// (Slice 1) — never duplicated here. CONNECTED only when MODEL_API_KEY
+// is present in the server environment.
+const museConnected = () => museProviderStatus().status === 'CONNECTED';
+const providerConnected = (p) => (p.id === 'muse' ? museConnected() : !!keyFrom(...p.keyNames));
+
 export const TURBO_PROVIDERS = [
+  {
+    id: 'muse',
+    name: 'Meta Muse',
+    keyNames: ['MODEL_API_KEY'],
+    capabilities: ['chat'],
+    note: 'PRIMARY answer engine when connected (Ramone directive 2026-12-08: Muse Agent business AI for everything, Slice 2). Runs through the shared Muse Brain provider (services/museBrain.js); CONNECTED only when MODEL_API_KEY is present in the server environment — until then Turbo Search falls through to the existing chain exactly as before.',
+  },
   {
     id: 'openai',
     name: 'OpenAI',
@@ -59,7 +74,7 @@ export function providerStatus() {
     id: p.id,
     name: p.name,
     role: providerRole(p.id),
-    status: keyFrom(...p.keyNames) ? 'CONNECTED' : 'NOT_CONNECTED',
+    status: providerConnected(p) ? 'CONNECTED' : 'NOT_CONNECTED',
     capabilities: p.capabilities,
     note: p.note,
   }));
@@ -68,16 +83,20 @@ export function providerStatus() {
 /**
  * Answer-engine priority (Ramone directive 2026-11-28: "Should run
  * muse ai main — then open ai second — then Claude and other ai
- * last"). Muse AI (Anthropic Claude) is the main engine, OpenAI is
- * second, and the remaining AI platforms follow. When no provider is
- * explicitly chosen, Ask walks this list and the first CONNECTED
- * engine answers — and the response names the engine and its role, so
- * a stand-in answer is never passed off as the main engine's work.
+ * last"; updated 2026-12-08, Slice 2 of the Muse Agent business AI
+ * program: Meta Muse is the PRIMARY answer provider when connected).
+ * Muse (Meta Muse, via services/museBrain.js) walks first, then
+ * Anthropic Claude, then OpenAI, then the remaining AI platforms.
+ * When Muse is NOT_CONNECTED the walk falls through to anthropic
+ * exactly as it did before Slice 2. When no provider is explicitly
+ * chosen, Ask walks this list and the first CONNECTED engine answers
+ * — and the response names the engine and its role, so a stand-in
+ * answer is never passed off as the main engine's work.
  * Embeddings are NOT part of this priority: the corpus vectors live in
  * OpenAI's embedding space, so retrieval always embeds with OpenAI.
  */
-export const ANSWER_PRIORITY = ['anthropic', 'openai', 'google', 'perplexity'];
-const PROVIDER_ROLES = { anthropic: 'main', openai: 'second', google: 'additional', perplexity: 'additional' };
+export const ANSWER_PRIORITY = ['muse', 'anthropic', 'openai', 'google', 'perplexity'];
+const PROVIDER_ROLES = { muse: 'main', anthropic: 'main', openai: 'second', google: 'additional', perplexity: 'additional' };
 export function providerRole(id) {
   return PROVIDER_ROLES[id] || 'additional';
 }
@@ -85,9 +104,13 @@ export function resolveAnswerProvider(requested) {
   if (requested) return { provider: requested, explicit: true, role: providerRole(requested) };
   for (const id of ANSWER_PRIORITY) {
     const p = TURBO_PROVIDERS.find((x) => x.id === id);
-    if (p && keyFrom(...p.keyNames)) return { provider: id, explicit: false, role: providerRole(id) };
+    if (p && providerConnected(p)) return { provider: id, explicit: false, role: providerRole(id) };
   }
-  return { provider: ANSWER_PRIORITY[0], explicit: false, role: providerRole(ANSWER_PRIORITY[0]) };
+  // No engine connected at all: keep the pre-Muse fallback
+  // (anthropic) so the not-connected error contract is exactly what
+  // it was before Slice 2. When Muse IS connected it is picked in
+  // the loop above, so this fallback never shadows it.
+  return { provider: 'anthropic', explicit: false, role: providerRole('anthropic') };
 }
 
 /**
@@ -101,6 +124,7 @@ export function resolveAnswerProvider(requested) {
  * NOT_CONNECTED and choosing one fails honestly.
  */
 export const TURBO_MODEL_CATALOG = {
+  muse: { defaultModel: 'muse-wonder-1.0', models: ['muse-wonder-1.0'] },
   openai: {
     defaultModel: 'gpt-4o-mini',
     models: [
@@ -119,17 +143,19 @@ export const TURBO_MODEL_CATALOG = {
 };
 
 export function modelCatalog() {
-  // Emitted in answer-priority order (main engine first) so every
-  // surface's model picker lists Muse AI at the top.
+  // Emitted in answer-priority order (primary engine first) so every
+  // surface's model picker lists Muse at the top when it is in the
+  // priority list. Muse's model is resolved by museBrain (MUSE_MODEL
+  // env, then 'muse-wonder-1.0'), not by the static catalog.
   return ANSWER_PRIORITY.map((id) => TURBO_PROVIDERS.find((p) => p.id === id))
     .filter(Boolean)
     .map((p) => ({
       provider: p.id,
       name: p.name,
       role: providerRole(p.id),
-      status: keyFrom(...p.keyNames) ? 'CONNECTED' : 'NOT_CONNECTED',
-      defaultModel: TURBO_MODEL_CATALOG[p.id]?.defaultModel || null,
-      models: TURBO_MODEL_CATALOG[p.id]?.models || [],
+      status: providerConnected(p) ? 'CONNECTED' : 'NOT_CONNECTED',
+      defaultModel: p.id === 'muse' ? museProviderStatus().model : TURBO_MODEL_CATALOG[p.id]?.defaultModel || null,
+      models: p.id === 'muse' ? [museProviderStatus().model] : TURBO_MODEL_CATALOG[p.id]?.models || [],
     }));
 }
 
@@ -223,7 +249,35 @@ export async function embedQuery(text) {
 
 /** Run a chat completion on the chosen provider + model. Throws PROVIDER_NOT_CONNECTED when its key is absent, MODEL_UNKNOWN for a model outside the catalog. */
 export async function chatAnswer(providerId, { system, user, maxTokens = 600, model: requestedModel }) {
-  const provider = TURBO_PROVIDERS.find((p) => p.id === providerId) || TURBO_PROVIDERS[0];
+  // Unknown provider ids keep the pre-Slice-2 fallback (OpenAI, the
+  // registry's original first entry) — NOT the new first entry.
+  const provider = TURBO_PROVIDERS.find((p) => p.id === providerId) || TURBO_PROVIDERS.find((p) => p.id === 'openai');
+  if (provider.id === 'muse') {
+    // Delegate the actual call to the shared Muse Brain provider —
+    // no duplicated HTTP code. museChat returns null WITHOUT any
+    // network call when MODEL_API_KEY is absent; convert that to the
+    // same typed not-connected error every other provider raises, so
+    // an explicit muse choice fails honestly and the automatic chain
+    // (which only picks muse when CONNECTED) is unaffected. API
+    // failures throw typed errors from museChat, so callers fall
+    // through. Model resolution (MUSE_MODEL env / muse-wonder-1.0
+    // default) is museBrain's, so the static catalog check below is
+    // deliberately skipped for muse.
+    const text = await museChat(
+      [
+        { role: 'system', content: system },
+        { role: 'user', content: user },
+      ],
+      { model: requestedModel, maxTokens },
+    );
+    if (text === null) {
+      const err = new Error(`${provider.name} is not connected (no API key in the server environment).`);
+      err.code = 'PROVIDER_NOT_CONNECTED';
+      err.provider = provider.id;
+      throw err;
+    }
+    return text;
+  }
   const key = requireKey(provider);
   const model = resolveModel(provider, requestedModel);
   if (provider.id === 'openai') {
