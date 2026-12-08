@@ -4541,3 +4541,129 @@ model AdNetworkConversionEvent {
 
   @@index([campaignId, eventType, occurredAt])
 }
+
+// FLY Network (PT-375, 2026-12-08): the owned-network serving layer
+// ported from the FLY starter into the Service OS — placements,
+// capacity reservations, HMAC-signed serve tokens, nonce-deduped
+// delivery events and an integer-cent ledger. Every delivery event is
+// billable=false (demo/nonbillable serving); FlyPay is ledger-only with
+// no payment rails, and the publisher/network split columns stay null
+// until Ramone sets the split.
+enum FlyStatus {
+  DRAFT
+  PENDING_APPROVAL
+  APPROVED
+  ACTIVE
+  PAUSED
+  COMPLETED
+  REJECTED
+}
+
+enum FlyPlacementStatus {
+  DEMO
+  DRAFT
+  ACTIVE
+  PAUSED
+}
+
+enum FlyEventType {
+  IMPRESSION
+  CLICK
+}
+
+enum FlyLedgerType {
+  RESERVE
+  DELIVERY_ACCRUAL
+  REFUND_CREDIT
+}
+
+model FlyCampaign {
+  id                      String    @id @default(uuid()) @db.Uuid
+  flyRef                  String    @unique
+  title                   String
+  market                  String
+  target                  Int
+  budgetCents             Int
+  cpmCents                Int       @default(500)
+  durationDays            Int       @default(7)
+  creative                Json?
+  notes                   String?
+  status                  FlyStatus @default(DRAFT)
+  delivered               Int       @default(0)
+  clicks                  Int       @default(0)
+  lastReconciledDelivered Int       @default(0)
+  createdById             String?   @db.Uuid
+  decidedById             String?   @db.Uuid
+  decidedAt               DateTime?
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @updatedAt
+
+  serveRequests FlyServeRequest[]
+  events        FlyDeliveryEvent[]
+  ledgerEntries FlyLedgerEntry[]
+
+  @@index([status, market])
+}
+
+model FlyPlacement {
+  id           String             @id @default(uuid()) @db.Uuid
+  flyRef       String             @unique
+  name         String
+  surface      String
+  format       String             @default("card")
+  placementKey String             @unique
+  status       FlyPlacementStatus @default(DRAFT)
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+
+  serveRequests FlyServeRequest[]
+  events        FlyDeliveryEvent[]
+}
+
+model FlyServeRequest {
+  nonce       String @id
+  campaignId  String @db.Uuid
+  placementId String @db.Uuid
+  // Epoch SECONDS (Int), matching the starter's requests table — the
+  // 300-second token window is computed against this value.
+  createdAt   Int
+
+  campaign  FlyCampaign  @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  placement FlyPlacement @relation(fields: [placementId], references: [id], onDelete: Cascade)
+
+  @@index([campaignId])
+}
+
+model FlyDeliveryEvent {
+  id          String       @id @default(uuid()) @db.Uuid
+  nonce       String
+  campaignId  String       @db.Uuid
+  placementId String       @db.Uuid
+  type        FlyEventType
+  billable    Boolean      @default(false)
+  createdAt   DateTime     @default(now())
+
+  campaign  FlyCampaign  @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  placement FlyPlacement @relation(fields: [placementId], references: [id], onDelete: Cascade)
+
+  // Dedupe is per nonce + type: one nonce carries at most one
+  // IMPRESSION and at most one CLICK.
+  @@unique([nonce, type])
+  @@index([campaignId, type, createdAt])
+}
+
+model FlyLedgerEntry {
+  id                  String        @id @default(uuid()) @db.Uuid
+  campaignId          String        @db.Uuid
+  type                FlyLedgerType
+  amountCents         Int
+  deliveredCount      Int           @default(0)
+  publisherShareCents Int?
+  networkShareCents   Int?
+  note                String?
+  createdAt           DateTime      @default(now())
+
+  campaign FlyCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+
+  @@index([campaignId, type, createdAt])
+}
