@@ -44,13 +44,13 @@
 <div class="wrap">
   <header class="top"><h1>Book AI — <span>Separate Ecosystem Status</span></h1></header>
   <p class="sub">PT-356 — Book AI is a standalone booking product with its own tree, its own database and its own brand surface. It is deliberately NOT part of the Top Speed Service OS System Map; this page is its staff status record inside the workstation, and the only door the consoles keep for it.</p>
-  <div class="banner">NO PUBLIC LINK YET — Book AI has no public deployment. Stage 1 and Stage 2 are proven; Stage 3 is blocked on two owner steps (the Neon claim expires Dec 10, 2026, ~11:24 AM ET). Nothing on this page launches or deploys it.</div>
+  <div class="banner">NO PUBLIC LINK YET — Book AI has no public deployment. Stage 1 and Stage 2 are proven; both Stage 3 owner steps landed Dec 8, 2026 (Neon claimed, repo created) and the code is pushed. What remains is one short browser session: the claimed database's connection string is readable only inside Ramone's Neon account, and the Vercel project wiring needs his team-access approval. Nothing on this page launches or deploys it.</div>
 
   <div class="tiles">
     <div class="tile"><b>Standalone</b><span>separate ecosystem — own tree, own Postgres, own releases</span></div>
-    <div class="tile"><b>Stage 2 of 3</b><span>real Service OS connection proven 2026-12-07</span></div>
+    <div class="tile"><b>Stage 3 — in flight</b><span>owner steps done Dec 8, 2026 — code pushed to GitHub</span></div>
     <div class="tile"><b>TS-K98GZ9</b><span>the Stage 2 proof booking, verified on the public tracker</span></div>
-    <div class="tile"><b>Dec 10, 2026</b><span>Neon claim deadline — ~11:24 AM ET, owner step</span></div>
+    <div class="tile"><b>Claimed Dec 8</b><span>Neon project claimed into the Top Speed org, ahead of the Dec 10 deadline</span></div>
   </div>
 
   <h2 class="sec">What Book AI is</h2>
@@ -77,8 +77,8 @@
       <p class="meta">Complete and proven 2026-12-07: the real adapter (TOPSPEED_ADAPTER_MODE=real) posted a booking that landed as real Service OS job <b>TS-K98GZ9</b> — marked TEST ONLY, do not dispatch — and an idempotent re-post returned the same reference. Conversations save against the live flow.</p>
     </div>
     <div class="card">
-      <h3>Stage 3 — Production home <span class="chip warn">BLOCKED — OWNER STEPS</span></h3>
-      <p class="meta">Book AI's production database and code home are provisioned but unclaimed, and the schema apply to Neon was interrupted, so how much schema landed there is <b>unverified</b>. Two moves only Ramone can make unblock it — see Owner steps below. Once both land, Pepper pushes the code, wires Vercel, and live-verifies the deployment.</p>
+      <h3>Stage 3 — Production home <span class="chip warn">IN FLIGHT — BROWSER STEPS LEFT</span></h3>
+      <p class="meta">Both owner steps landed Dec 8, 2026: the Neon project was <b>claimed</b> into the Top Speed org and the private <b>book-ai</b> repo was created and added to the Muse GitHub App's selection; the full code tree is <b>pushed</b> (commit 0287a837, read back verified). Two things remain, both inside Ramone's own account sessions: the claimed database's rotated connection string is readable only in his Neon console (the schema check/apply waits on it — the interrupted Dec 7 apply is still <b>unverified</b>), and the Vercel project needs his team-access approval. Then Pepper deploys and runs the live proof.</p>
     </div>
   </div>
 
@@ -101,21 +101,21 @@
       </tr>
       <tr>
         <td><b>Neon production database</b></td>
-        <td><span class="chip warn">UNCLAIMED</span></td>
-        <td>The claimable Neon project (odd-bird-18355525, aws-us-east-2) provisioned as Book AI's production database.</td>
-        <td><b>Ramone claims the project before it expires Dec 10, 2026, 16:24 UTC (~11:24 AM ET).</b> Claiming rotates the DATABASE_URL; the interrupted schema apply must then be re-checked before anything relies on it.</td>
+        <td><span class="chip ok">CLAIMED</span></td>
+        <td>The Neon project (odd-bird-18355525, aws-us-east-2) provisioned as Book AI's production database, claimed into the Top Speed org (org-divine-hill-70084562) on Dec 8, 2026.</td>
+        <td>Claimed ahead of the Dec 10, 2026 deadline. Claiming rotated the DATABASE_URL — the new value is visible only inside Ramone's Neon account, so it must be placed into the deployment env from his console session (or a Neon API key created) before the schema check/apply runs. Schema state on Neon is still <b>unverified</b> until then.</td>
       </tr>
       <tr>
         <td><b>GitHub repository</b></td>
-        <td><span class="chip bad">NOT CREATED</span></td>
-        <td>Where Book AI's code will live for deployment — an empty private repo named <b>book-ai</b> under starlabelgroup-cpu.</td>
-        <td><b>Ramone creates the empty private repo and adds it to the Muse GitHub App's repository selection.</b> The App cannot create repos (403), so this step cannot be done for him.</td>
+        <td><span class="chip ok">CONNECTED</span></td>
+        <td>Book AI's code home — the private repo <b>book-ai</b> under starlabelgroup-cpu.</td>
+        <td>Created empty and private on Dec 8, 2026 and added to the Muse GitHub App's repository selection (46 repos, verified). The full tree was pushed the same day — commit 0287a837, read back verified.</td>
       </tr>
       <tr>
         <td><b>Vercel deployment</b></td>
-        <td><span class="chip bad">NOT DEPLOYED</span></td>
+        <td><span class="chip warn">NOT DEPLOYED — ACCESS STEP</span></td>
         <td>Book AI's public home — the deployment that gives it a live link.</td>
-        <td>Follows the two steps above: repo created + Neon claimed, then Pepper pushes, wires the Vercel project, and live-verifies. No public link exists until then — none is shown anywhere.</td>
+        <td>The code is pushed and ready. The Vercel connector's team access needs Ramone's approval (the approval tool is not available to Pepper), or the project is created in his Vercel dashboard session; then the env is set (DATABASE_URL from the claimed Neon project, adapter mode real) and production deploys. No public link exists until then — none is shown anywhere.</td>
       </tr>
       <tr>
         <td><b>AI provider (conversation models)</b></td>
@@ -132,13 +132,14 @@
     </table></div>
   </div>
 
-  <h2 class="sec">Owner steps — the only two moves Stage 3 waits on</h2>
+  <h2 class="sec">Stage 3 — what remains</h2>
   <div class="card">
     <ol class="steps">
-      <li><b>Claim the Neon project</b> odd-bird-18355525 <b>before Dec 10, 2026, ~11:24 AM ET</b> — after that the unclaimed project expires. Pepper can mint a fresh claim link on request (the code lasts 15 minutes).</li>
-      <li><b>Create the empty private repo</b> named <b>book-ai</b> under starlabelgroup-cpu, and add it to the Muse GitHub App installation's repository selection.</li>
+      <li><b>Done Dec 8, 2026:</b> Neon project odd-bird-18355525 claimed into the Top Speed org; empty private <b>book-ai</b> repo created and added to the Muse GitHub App's selection; the full code tree pushed (commit 0287a837).</li>
+      <li><b>One browser session in Ramone's accounts:</b> in the Neon console, place the claimed project's connection string into the deployment env (it exists nowhere Pepper can read), and approve the Vercel connector's team access — or create the Vercel project from the book-ai repo in the same session.</li>
+      <li><b>Then Pepper finishes:</b> verify/apply the Neon schema, deploy production, and run the live conversation-to-booking proof — the live link is sent only after it verifies.</li>
     </ol>
-    <p class="meta">Everything after those two steps is Pepper's: push the tree, apply and verify the schema, wire Vercel, and send Ramone the live link — verified, never assumed.</p>
+    <p class="meta">The connection string's value is never written into chat, files, or this page — it moves console-to-env only.</p>
   </div>
 
   <p class="note">Book AI stays out of the Top Speed System Map and the Navigator directory by design (separate ecosystem, PT-356). This status page, the OS Hub card and the ApplianceMan entries are its only workstation doors.</p>
