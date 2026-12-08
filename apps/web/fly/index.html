@@ -37,7 +37,8 @@
   button:hover{border-color:var(--lime)}
   button:disabled{opacity:.5;cursor:default}
   label{display:block;font-size:12.5px;color:var(--muted);margin:8px 0 3px}
-  input,select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13.5px;width:100%}
+  input,select,textarea{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13.5px;width:100%}
+  textarea{min-height:56px;resize:vertical}
   .formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
   .banner{background:#2A2008;border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin-bottom:12px;color:var(--gold);font-weight:600}
   .sponsored{border:1px solid var(--gold);border-radius:14px;padding:14px;background:var(--panel2);cursor:pointer}
@@ -59,6 +60,7 @@
 <div class="wrap">
   <header class="top"><h1>FLY Network — <span>FlyOS</span></h1></header>
   <p class="sub">PT-375 — the owned-network serving layer of the Speed Flyers Network (P0: FlyStudio / FlyAds / FlyDrop / FlyWall / FlyPublisher / FlyTrack / FlyPay): create, owner-approve, reserve, serve, measure, reconcile. Demonstration only — every event is nonbillable and FlyPay is a ledger, not a payment rail.</p>
+  <p class="sub">PT-376 — FLY Global / TeleFly extension: FlySignal records on the FlyFrequency channel map, TeleFly consent evidence with consent-gated simulated messages (sandbox only — nothing sends), FLY network records, and a budget guard on serving. The Global registry and rate card are specification data; the rate card is PROPOSED and used in no computation.</p>
   <div id="err"></div>
   <div class="tiles" id="tiles"></div>
   <div id="main"></div>
@@ -110,8 +112,81 @@
   <h2 class="sec">Rate card</h2>
   <div id="ratecard"></div>
 
+  <h2 class="sec">TeleFly sandbox — consent &amp; simulated messages</h2>
+  <div class="banner">SIMULATED ONLY — no messaging provider is connected and nothing can be sent from this console. Messages are recorded only when the latest consent for that contact + channel allows it; without recorded permission the API refuses (fail closed).</div>
+  <div class="tiles" id="gt-tiles"></div>
+  <div class="grid"><div>
+    <div class="card">
+      <h3>Record consent</h3>
+      <div class="formgrid">
+        <div><label for="gc-contact">Contact (fictional ID)</label><input id="gc-contact" type="text" placeholder="customer-001"></div>
+        <div><label for="gc-channel">Channel</label><select id="gc-channel"></select></div>
+        <div><label for="gc-allowed">Decision</label><select id="gc-allowed"><option value="true">Opt in (allowed)</option><option value="false">Opt out (not allowed)</option></select></div>
+        <div><label for="gc-purpose">Purpose (optional)</label><select id="gc-purpose"><option value="">—</option><option value="service">service</option><option value="promotional">promotional</option></select></div>
+        <div><label for="gc-source">Source (optional)</label><input id="gc-source" type="text" placeholder="web form"></div>
+      </div>
+      <div class="actions"><button onclick="flyRecordConsent()">Record consent</button></div>
+      <p class="meta">Consent is an append-only evidence log — an opt-out is a new record, and the latest record for a contact + channel governs.</p>
+    </div>
+    <div class="card">
+      <h3>Simulate a message</h3>
+      <div class="formgrid">
+        <div><label for="gm-contact">Contact (fictional ID)</label><input id="gm-contact" type="text" placeholder="customer-001"></div>
+        <div><label for="gm-channel">Channel</label><select id="gm-channel"></select></div>
+      </div>
+      <label for="gm-body">Message body</label><textarea id="gm-body" placeholder="Test message (simulated — never sent)"></textarea>
+      <div class="actions"><button onclick="flySimulateMessage()">Simulate message</button></div>
+      <p class="meta">Simulation fails closed: no recorded permission, no record. Real sending stays behind the Twilio ISV + TCPA/DNC/consent legal-review gates.</p>
+    </div>
+  </div><div>
+    <div class="card"><h3>Consent records (latest first)</h3><div id="gt-consent"></div></div>
+    <div class="card"><h3>Simulated messages</h3><div id="gt-messages"></div></div>
+  </div></div>
+
+  <h2 class="sec">FlySignal — commercial signal network</h2>
+  <div class="card">
+    <div class="formgrid">
+      <div><label for="gs-title">Signal title</label><input id="gs-title" type="text" placeholder="Signal title"></div>
+      <div><label for="gs-channel">FlyFrequency channel</label><select id="gs-channel"></select></div>
+      <div><label for="gs-market">Market (city)</label><input id="gs-market" type="text" placeholder="Lauderhill"></div>
+      <div><label for="gs-zone">Zone</label><select id="gs-zone"></select></div>
+    </div>
+    <label for="gs-detail">Detail (optional)</label><textarea id="gs-detail" placeholder="Signal detail"></textarea>
+    <div class="actions"><button onclick="flyCreateSignal()">Record signal</button></div>
+    <p class="meta">Signals are staff-side records on the FlyFrequency map. Public signal publishing (FlyTransmitter) is not built — it is Ramone’s call.</p>
+  </div>
+  <div id="gt-signals"></div>
+
+  <h2 class="sec">FLY network records</h2>
+  <div class="card">
+    <div class="formgrid">
+      <div><label for="gr-kind">Kind</label><select id="gr-kind"><option value="LEAD">Lead</option><option value="PUBLISHER">Publisher</option><option value="BOOKING">Booking</option></select></div>
+      <div><label for="gr-name">Name</label><input id="gr-name" type="text" placeholder="Record name"></div>
+      <div><label for="gr-market">Market (optional)</label><input id="gr-market" type="text" placeholder="Lauderhill"></div>
+    </div>
+    <label for="gr-detail">Detail (optional)</label><textarea id="gr-detail" placeholder="Record detail"></textarea>
+    <div class="actions"><button onclick="flyCreateRecord()">Save record</button></div>
+    <p class="meta">Network-side records only — Lead Center stays the system of record for leads, FlyPlacement for publishers, and Book OS for bookings. A record here activates, books or sends nothing.</p>
+  </div>
+  <div id="gt-records"></div>
+
+  <h2 class="sec">FlyFrequency channel map</h2>
+  <div class="card"><div id="gt-frequency"></div></div>
+
+  <h2 class="sec">FLY Global registry (TeleFly)</h2>
+  <div class="card">
+    <label for="greg-search">Search the Global registry</label>
+    <input id="greg-search" type="text" placeholder="Filter module names…" oninput="flyRenderGlobalRegistry()">
+    <p class="meta" id="greg-note"></p>
+    <div id="gregistry" style="margin-top:10px"></div>
+  </div>
+
+  <h2 class="sec">FLY Global rate card</h2>
+  <div id="gratecard"></div>
+
   <p class="note">Serving in this build is demonstration only — every event is nonbillable. FlyPay is a ledger, not a payment rail: no charges or payouts are possible here. Real placement activation is Ramone’s tap.</p>
   <p class="note" id="note"></p>
+  <p class="note" id="gnote"></p>
 </div>
 <script>
 var API = 'https://top-speed-service-os.vercel.app/api/v1';
@@ -290,7 +365,130 @@ function load(){ return api('/fly/console').then(function(d){
     (placements.length ? placements.map(placementCard).join('') : '<div class="card"><p class="meta">No placements yet.</p></div>');
   document.getElementById('note').textContent = d.notes || '';
 }); }
-if (!token()) { showErr('You are signed out — this console loads after staff sign-in.'); } else { load().catch(function(e){ showErr(e.message); }); loadRegistry(); loadRateCard(); }
+var gregData = null;
+var gFreq = null;
+function fillSelect(id, values, labels){
+  var el = document.getElementById(id);
+  el.innerHTML = values.map(function(v, i){ return '<option value="' + esc(v) + '">' + esc(labels ? labels[i] : v) + '</option>'; }).join('');
+}
+function consentRow(r){
+  return '<div class="rowline"><span>' + esc(r.contact) + ' · ' + esc(r.channel) + (r.purpose ? ' · ' + esc(r.purpose) : '') + '</span><b>' + (r.allowed ? 'OPTED IN' : 'OPTED OUT') + '</b></div>';
+}
+function messageRow(m){
+  return '<div class="rowline"><span>' + esc(m.contact) + ' · ' + esc(m.channel) + ' — ' + esc(m.body) + '</span><b>' + esc(m.status) + '</b></div>';
+}
+function signalCard(s){
+  var h = '<div class="card"><h3>' + esc(s.title) + ' ' + chip(s.status) + '</h3>';
+  h += '<p class="meta">Ref <b>' + esc(s.flyRef) + '</b> · category <b>' + esc(s.category) + '</b>' + (s.channelId != null ? ' · FlyFrequency <b>' + esc(s.channelId) + '</b>' : '') + ' · market <b>' + esc(s.market) + '</b> · zone <b>' + esc(s.zone) + '</b></p>';
+  if (s.detail) h += '<p class="meta">' + esc(s.detail) + '</p>';
+  return h + '</div>';
+}
+function recordCard(r){
+  var h = '<div class="card"><h3>' + esc(r.name) + ' ' + chip(r.kind) + '</h3>';
+  h += '<p class="meta">Ref <b>' + esc(r.flyRef) + '</b>' + (r.market ? ' · market <b>' + esc(r.market) + '</b>' : '') + '</p>';
+  if (r.detail) h += '<p class="meta">' + esc(r.detail) + '</p>';
+  return h + '</div>';
+}
+window.flyRecordConsent = function(){
+  var body = {
+    contact: document.getElementById('gc-contact').value.trim(),
+    channel: document.getElementById('gc-channel').value,
+    allowed: document.getElementById('gc-allowed').value === 'true'
+  };
+  var purpose = document.getElementById('gc-purpose').value; if (purpose) body.purpose = purpose;
+  var source = document.getElementById('gc-source').value.trim(); if (source) body.source = source;
+  api('/fly/consent', { method: 'POST', body: JSON.stringify(body) }).then(function(){ return loadGlobal(); }).catch(function(e){ showErr(e.message); });
+};
+window.flySimulateMessage = function(){
+  var body = {
+    contact: document.getElementById('gm-contact').value.trim(),
+    channel: document.getElementById('gm-channel').value,
+    body: document.getElementById('gm-body').value
+  };
+  api('/fly/messages', { method: 'POST', body: JSON.stringify(body) }).then(function(){ return loadGlobal(); }).catch(function(e){ showErr(e.message); });
+};
+window.flyCreateSignal = function(){
+  var body = {
+    title: document.getElementById('gs-title').value.trim(),
+    market: document.getElementById('gs-market').value.trim(),
+    zone: document.getElementById('gs-zone').value
+  };
+  var ch = document.getElementById('gs-channel').value;
+  if (ch) {
+    var parts = ch.split('|');
+    body.channelId = parseInt(parts[0], 10);
+    body.category = parts[1];
+  } else { body.category = 'general'; }
+  var detail = document.getElementById('gs-detail').value.trim(); if (detail) body.detail = detail;
+  api('/fly/signals', { method: 'POST', body: JSON.stringify(body) }).then(function(){ return loadGlobal(); }).catch(function(e){ showErr(e.message); });
+};
+window.flyCreateRecord = function(){
+  var body = {
+    kind: document.getElementById('gr-kind').value,
+    name: document.getElementById('gr-name').value.trim()
+  };
+  var market = document.getElementById('gr-market').value.trim(); if (market) body.market = market;
+  var detail = document.getElementById('gr-detail').value.trim(); if (detail) body.detail = detail;
+  api('/fly/records', { method: 'POST', body: JSON.stringify(body) }).then(function(){ return loadGlobal(); }).catch(function(e){ showErr(e.message); });
+};
+window.flyRenderGlobalRegistry = function(){
+  if (!gregData) return;
+  var q = (document.getElementById('greg-search').value || '').toLowerCase();
+  var h = '';
+  (gregData.families || []).forEach(function(f){
+    var mods = (f.modules || []).filter(function(m){ return !q || String(m).toLowerCase().indexOf(q) >= 0; });
+    if (!mods.length) return;
+    h += '<div class="fam"><h4>' + esc(f.family) + '</h4><div class="mods">' + mods.map(function(m){ return '<span class="mod">' + esc(m) + '</span>'; }).join('') + '</div></div>';
+  });
+  document.getElementById('gregistry').innerHTML = h || '<p class="meta">No registry modules match.</p>';
+};
+function loadGlobalRegistry(){
+  api('/fly/global-registry').then(function(d){
+    gregData = d;
+    document.getElementById('greg-note').textContent = (d.count != null ? d.count : '') + ' Global modules — registry — specification only. ' + (d.note || '');
+    flyRenderGlobalRegistry();
+  }).catch(function(e){ showErr(e.message); });
+}
+function renderGlobalRateCard(d){
+  var h = '<div class="banner">PROPOSED — hypothetical blueprint pricing, not selected, not in effect.</div>';
+  (d.tables || []).forEach(function(t){
+    h += '<div class="card rc"><b>' + esc(t.title || 'Rate table') + '</b>';
+    (t.rows || []).forEach(function(r){
+      if (Array.isArray(r)) { h += '<div class="rowline"><span>' + esc(r[0]) + '</span><b>' + esc(r.slice(1).join(' · ')) + '</b></div>'; }
+      else { h += '<div class="rowline"><span>' + esc(r) + '</span></div>'; }
+    });
+    h += '</div>';
+  });
+  document.getElementById('gratecard').innerHTML = h;
+}
+function loadGlobal(){
+  return api('/fly/global-overview').then(function(d){
+    var s = d.summary || {};
+    document.getElementById('gt-tiles').innerHTML =
+      '<div class="tile"><b>' + esc(s.signals != null ? s.signals : 0) + '</b><span>FlySignal records</span></div>' +
+      '<div class="tile"><b>' + esc(s.consentRecords != null ? s.consentRecords : 0) + '</b><span>consent records (evidence)</span></div>' +
+      '<div class="tile"><b>' + esc(s.simulatedMessages != null ? s.simulatedMessages : 0) + '</b><span>simulated messages (never sent)</span></div>' +
+      '<div class="tile"><b>' + esc(s.records != null ? s.records : 0) + '</b><span>network records</span></div>' +
+      '<div class="tile"><b>' + esc(s.globalRegistryCount != null ? s.globalRegistryCount : 0) + '</b><span>Global registry modules (specification only)</span></div>';
+    document.getElementById('gt-consent').innerHTML = (d.consent || []).length ? d.consent.map(consentRow).join('') : '<p class="meta">No consent records yet.</p>';
+    document.getElementById('gt-messages').innerHTML = (d.messages || []).length ? d.messages.map(messageRow).join('') : '<p class="meta">No simulated messages yet.</p>';
+    document.getElementById('gt-signals').innerHTML = (d.signals || []).length ? d.signals.map(signalCard).join('') : '<div class="card"><p class="meta">No signals yet.</p></div>';
+    document.getElementById('gt-records').innerHTML = (d.records || []).length ? d.records.map(recordCard).join('') : '<div class="card"><p class="meta">No network records yet.</p></div>';
+    var freq = d.frequency || {};
+    gFreq = freq;
+    var channels = freq.channels || [];
+    document.getElementById('gt-frequency').innerHTML =
+      '<div class="mods">' + channels.map(function(c){ return '<span class="mod">' + esc(c.id) + ' · ' + esc(c.label) + '</span>'; }).join('') + '</div>' +
+      '<p class="meta" style="margin-top:8px">Virtual channel IDs (blueprint §09) — labels for signal routing, not broadcast frequencies. Zones: ' + esc((freq.zones || []).join(' → ')) + '.</p>';
+    fillSelect('gs-channel', channels.map(function(c){ return c.id + '|' + c.label; }), channels.map(function(c){ return c.id + ' — ' + c.label; }));
+    fillSelect('gs-zone', freq.zones || ['city']);
+    var tch = freq.teleFlyChannels || [];
+    fillSelect('gc-channel', tch);
+    fillSelect('gm-channel', tch);
+    document.getElementById('gnote').textContent = (d.teleFlyNote || '') + ' ' + (d.recordsNote || '');
+  });
+}
+if (!token()) { showErr('You are signed out — this console loads after staff sign-in.'); } else { load().catch(function(e){ showErr(e.message); }); loadRegistry(); loadRateCard(); loadGlobal().catch(function(e){ showErr(e.message); }); loadGlobalRegistry(); api('/fly/global-rate-card').then(renderGlobalRateCard).catch(function(e){ showErr(e.message); }); }
 </script>
 </body>
 </html>
