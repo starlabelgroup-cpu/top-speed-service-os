@@ -4496,5 +4496,48 @@ function plNtUnsubscribe(){
 </script>
 <script src="/shared/page-slider.js" defer></script>
 <script src="https://topspeedserviceos.com/turbo-search-embed.js" defer></script><script src="/promos-embed.js" defer></script>
+<style>
+/* P-84 PL PHONE FLOAT CLEARANCE (2026-12-08) — phone widths only.
+   The shared embeds (speedy-guide / promos / turbo-search /
+   speedy-widget / page-slider) are flagship-served and stay
+   untouched; this PL-local sheet repositions THEIR fixed elements
+   on this page at <=760px, Florida-style: move the fixed elements,
+   never pad the content out of their band.
+   Diagnosis at 540px: the left stack (Offers bottom:16 + Guide
+   docked above it) and the right stack (Speedy chat bottom:14 +
+   Turbo bottom:88) together formed a ~134px fixed band across the
+   bottom of the first screen, sitting on the Shop/Sell/Post/Book
+   tile row directly below the hero; and the page-slider rail
+   (fixed right:6px, width:32px, vertically centred) crossed the
+   hero card's right edge, the card ending only 24px from the
+   viewport edge. Fix: (1) compress the four pills into two compact
+   rows inside a ~92px bottom band (Offers/Speedy at bottom:10,
+   Guide/Turbo at bottom:54, tighter padding), with their panels
+   opening just above the band at bottom:100 and the signed-in
+   account chip stacked above the Guide at bottom:100; (2) widen
+   the hero's side gutter to 34px and tuck the rail into it
+   (width:30px at right:0), so the rail's left edge clears the
+   hero card and tile row right edges at every scroll position;
+   (3) tighten the hero's vertical padding at phone widths so the
+   hero + first tile row end higher, clear of the pill band.
+   !important is required: the embeds' dock coordinators set
+   inline bottom styles on the Guide / Speedy / Turbo pills.
+   Guide stays closed on load (sg-quiet untouched); every pill
+   keeps its own click behaviour; no copy or colour changes. */
+@media (max-width:760px){
+  .hero{padding:22px 34px 8px}
+  .herocard{padding:30px 22px}
+  body .tsp-btn{left:10px!important;right:auto!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;transform:none!important;padding:9px 14px!important;font-size:13px!important}
+  body .sg-btn{left:10px!important;bottom:calc(54px + env(safe-area-inset-bottom,0px))!important;padding:9px 14px!important;font-size:13px!important}
+  body .tsw-btn{right:10px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;padding:10px 16px!important;font-size:13.5px!important}
+  body .tsq-btn{right:10px!important;bottom:calc(54px + env(safe-area-inset-bottom,0px))!important;padding:9px 14px!important;font-size:13px!important}
+  body .sg-card{left:10px!important;bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}
+  body .tsp-panel{left:10px!important;bottom:calc(100px + env(safe-area-inset-bottom,0px))!important;transform:none!important}
+  body .tsq-panel{right:10px!important;bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}
+  body #tsosAccountSwitcher{left:10px!important;bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}
+  body .tps-rail{right:0!important;width:30px!important}
+  body .tps-rail .tps-btn,body .tps-rail .tps-track{width:30px!important}
+}
+</style>
 </body>
 </html>
