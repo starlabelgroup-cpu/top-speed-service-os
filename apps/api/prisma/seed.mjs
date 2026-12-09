@@ -911,6 +911,112 @@ for (const territory of GEOSEARCH_TERRITORIES) {
   console.log(`GeoSearch: territory ${territory.slug} seeded (inactive, unverified coverage).`);
 }
 
+// ─── GeoSearch activation (operationalization; Ramone directive
+// 2026-12-09 01:40 EST: "make live what's not live yet") ───
+// Ramone directed activation of all 12 locked territories. The
+// city set is verified — every slug sits in the canonical 65-city
+// registry (~/workspace/seo-tree/cities.json, checked 2026-12-09).
+// ZIP lists and GeoJSON boundaries stay UNSET: no verified source
+// for them exists yet, so ZIP and GPS search honestly return no
+// coverage while city-name search works. One-time transition,
+// guarded by a GeoMetric marker row — a territory staff later
+// deactivate is never re-activated by a re-deploy.
+{
+  const activationMarker = await prisma.geoMetric.findFirst({
+    where: { module: 'GeoSearch', metric: 'territories_activated_2026_12_09' },
+  });
+  if (!activationMarker) {
+    const activated = await prisma.geoTerritory.updateMany({
+      where: { slug: { in: GEOSEARCH_TERRITORIES.map((t) => t.slug) } },
+      data: { active: true },
+    });
+    await prisma.geoMetric.create({
+      data: { module: 'GeoSearch', metric: 'territories_activated_2026_12_09', value: activated.count },
+    });
+    console.log(`GeoSearch: ${activated.count} territories activated (Ramone directive 2026-12-09; city search live, ZIP/GPS unset — no verified data).`);
+  }
+}
+
+// ─── FLY pilot activation (operationalization; Ramone directive
+// 2026-12-09 01:40 EST) ───
+// The PT-375 pilot campaign and the DEMO FlyWall placement are
+// seeded by services/fly.js seedFlyDemo() on the first staff
+// console load — a session that does not exist yet, so production
+// may hold neither record. This block is the deploy-path
+// equivalent: find-or-create both records with the same shapes
+// seedFlyDemo writes, then walk the pilot through the system's
+// own lifecycle in data, exactly as services/fly.js performs it
+// (submit → owner decide stamps decidedAt → activation writes the
+// RESERVE ledger entry; ledger-only, no payment rails). One-time:
+// the transition runs only while the campaign is an undecided
+// DRAFT, so a campaign staff later pause, reject or complete is
+// never re-activated by a re-deploy. Serving stays non-billable
+// with the Sponsored label and the creative carries no price; the
+// proposed "$25 off" line stays in the notes, unapproved and
+// unserved, exactly as PT-375 recorded it.
+{
+  const FLY_PILOT_TITLE = 'GET TOP SPEED — Top Speed Appliance';
+  const flyRef = (prefix) => `${prefix}${Math.random().toString(36).slice(2, 8).toUpperCase().padEnd(6, '0')}`;
+  let flyPlacement = await prisma.flyPlacement.findUnique({ where: { placementKey: 'flywall-demo' } });
+  if (!flyPlacement) {
+    flyPlacement = await prisma.flyPlacement.create({
+      data: {
+        flyRef: flyRef('PLC-'),
+        name: 'FlyWall — console demo',
+        surface: 'FlyOS console preview',
+        format: 'card',
+        placementKey: 'flywall-demo',
+        status: 'DEMO',
+      },
+    });
+    console.log('FLY: DEMO FlyWall placement created (flywall-demo).');
+  }
+  let flyPilot = await prisma.flyCampaign.findFirst({ where: { title: FLY_PILOT_TITLE } });
+  if (!flyPilot && (await prisma.flyCampaign.count()) === 0) {
+    flyPilot = await prisma.flyCampaign.create({
+      data: {
+        flyRef: flyRef('CMP-'),
+        title: FLY_PILOT_TITLE,
+        market: 'Lauderhill',
+        target: 10000,
+        budgetCents: 5000,
+        cpmCents: 500,
+        durationDays: 7,
+        creative: {
+          headline: 'GET TOP SPEED',
+          advertiser: 'Top Speed Appliance',
+          sizes: ['728x90', '300x250', '1080x1350', '1080x1920'],
+          landing: '/book',
+        },
+        notes: 'Blueprint §05 pilot draft. PROPOSED creative line, NOT approved, do not serve: "$25 off eligible repair" (blueprint marks it subject to approval). No actual campaign launched.',
+        status: 'DRAFT',
+      },
+    });
+    console.log('FLY: pilot campaign created (DRAFT).');
+  }
+  if (flyPilot && flyPilot.status === 'DRAFT' && !flyPilot.decidedAt) {
+    await prisma.flyCampaign.update({
+      where: { id: flyPilot.id },
+      data: { status: 'ACTIVE', decidedAt: new Date() },
+    });
+    const reserve = await prisma.flyLedgerEntry.findFirst({
+      where: { campaignId: flyPilot.id, type: 'RESERVE' },
+    });
+    if (!reserve) {
+      await prisma.flyLedgerEntry.create({
+        data: {
+          campaignId: flyPilot.id,
+          type: 'RESERVE',
+          amountCents: flyPilot.budgetCents,
+          deliveredCount: flyPilot.delivered,
+          note: `Budget reserved at activation for ${flyPilot.flyRef}. Ledger-only — no payment rails. Activated via deploy seed under Ramone's 2026-12-09 operationalization directive (owner decision recorded here because no staff session exists).`,
+        },
+      });
+    }
+    console.log('FLY: pilot campaign ACTIVE (non-billable owned-network serving, Sponsored label).');
+  }
+}
+
 // ─── Publishing OS first content (P-93; Ramone approval 2026-12-08
 // 23:28 EST, explicit option tap) ───
 // PT-399 shipped the Publishing OS with zero production content by
@@ -1104,6 +1210,69 @@ let p93Created = 0;
       });
       p93Created += 1;
       console.log(`Publishing OS (P-93): draft item created — ${item.title}.`);
+    }
+  }
+}
+
+// ─── Publishing OS operationalization (Ramone directive
+// 2026-12-09 01:40 EST: "make live what's not live yet") ───
+// Takes the three P-93 first-party items through the system's own
+// pipeline in data — submit → admin review (approve) → permission
+// request → permit — the same transitions services/publishing.js
+// performs (the feed then serves approved × permitted ×
+// in-window items on the channel). The deploy seed is the
+// production write path (no staff session exists). At the single
+// approval transition the starter window is re-opened (release
+// now, expiry +30 days) so the published state is durable rather
+// than dying with the drafts' original 7-day window. One-time
+// discipline: once a 'review' event exists for an item this block
+// never re-approves it, and once a 'permit' event exists it never
+// re-permits — an item staff later edit (the system returns it to
+// draft and resets its permissions) or a permit a channel owner
+// later denies stays exactly as staff left it.
+{
+  const pubNow = new Date();
+  const pubExpiry = new Date(pubNow.getTime() + 30 * 24 * 60 * 60 * 1000);
+  for (const itemId of P93_IDS.items) {
+    let item = await prisma.publishingItem.findUnique({ where: { id: itemId } });
+    if (!item) continue;
+    const priorReview = await prisma.publishingEvent.findFirst({ where: { itemId, action: 'review' } });
+    if (!priorReview && item.state === 'draft') {
+      item = await prisma.publishingItem.update({ where: { id: itemId }, data: { state: 'submitted' } });
+      await prisma.publishingEvent.create({ data: { action: 'submit', itemId } });
+      console.log(`Publishing OS: item submitted — ${item.title}.`);
+    }
+    if (!priorReview && item.state === 'submitted') {
+      item = await prisma.publishingItem.update({
+        where: { id: itemId },
+        data: {
+          state: 'approved',
+          reviewNote: "Approved under Ramone's 2026-12-09 operationalization directive — first-party Top Speed content from the P-93 pack he approved 2026-12-08.",
+          releaseAt: pubNow,
+          expiryAt: pubExpiry,
+        },
+      });
+      await prisma.publishingEvent.create({ data: { action: 'review', itemId } });
+      console.log(`Publishing OS: item approved — ${item.title}.`);
+    }
+    if (item.state === 'approved') {
+      let permission = await prisma.publishingPermission.findUnique({
+        where: { itemId_channelId: { itemId, channelId: P93_IDS.channel } },
+      });
+      if (!permission) {
+        permission = await prisma.publishingPermission.create({
+          data: { itemId, channelId: P93_IDS.channel, approved: false },
+        });
+        await prisma.publishingEvent.create({ data: { action: 'request', itemId, channelId: P93_IDS.channel } });
+      }
+      const priorPermit = await prisma.publishingEvent.findFirst({
+        where: { itemId, channelId: P93_IDS.channel, action: 'permit' },
+      });
+      if (!permission.approved && !priorPermit) {
+        await prisma.publishingPermission.update({ where: { id: permission.id }, data: { approved: true } });
+        await prisma.publishingEvent.create({ data: { action: 'permit', itemId, channelId: P93_IDS.channel } });
+        console.log(`Publishing OS: channel permission granted — ${item.title}.`);
+      }
     }
   }
 }
