@@ -511,7 +511,7 @@ router.get('/everywhere/partners/:id/statement', ...staffGate, async (req, res, 
   }
 });
 
-// ─── Ad Share: credits on the PROPOSED schedule (staff) ────────────
+// ─── Ad Share: credits on the ADOPTED schedule (staff) ─────────────
 
 router.post('/everywhere/credits/award-scheduled', ...staffGate, async (req, res, next) => {
   try {

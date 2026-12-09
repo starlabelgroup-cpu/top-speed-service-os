@@ -240,9 +240,9 @@ export async function reviewPartner(id, input, actorId) {
   });
   await everywhereRepo.createAudit({ actorId, action: `partner_${status.toLowerCase()}`, targetType: 'partner', targetId: id });
   // Automatic credit award (PT-398): approving a partner who was
-  // referred by another partner fires the proposed schedule's
+  // referred by another partner fires the adopted schedule's
   // approved-publisher-referral award to the referrer — once, by
-  // ledger reference. The schedule is PROPOSED, not adopted.
+  // ledger reference. The schedule is ADOPTED (Ramone, 2026-12-08).
   if (status === 'APPROVED' && partner.status !== 'APPROVED' && partner.referredByPartnerId) {
     await autoAwardCredits(partner.referredByPartnerId, 'approved_publisher_referral', `auto:pub-ref:${id}`, actorId)
       .catch(() => null);
@@ -374,18 +374,19 @@ export async function pointsBalance(partnerId) {
   };
 }
 
-// ─── Credits: the PROPOSED award schedule on the same ledger ──────
-// Codex 54 §5 (PT-397/398). The mechanics are live; the NUMBERS are
-// the package's proposal — Ramone approved the rate card only, so
-// every award carries scheduleStatus PROPOSED and nothing here
-// presents the amounts as adopted. Credits are nontransferable
-// promotional units — never cash, never crypto, never a payout.
+// ─── Credits: the ADOPTED award schedule on the same ledger ───────
+// Codex 54 §5 (PT-397/398). The mechanics are live and the NUMBERS
+// are adopted policy — Ramone adopted the package schedule as
+// final on 2026-12-08 (separate from that day's rate-card
+// approval), so every award carries scheduleStatus ADOPTED.
+// Credits are nontransferable promotional units — never cash,
+// never crypto, never a payout.
 
 function creditScheduleEvent(eventId) {
   return EVERYWHERE_CREDITS.awards.find((a) => a.event === eventId) || null;
 }
 
-// The one automatic-award path: looks the event up in the proposed
+// The one automatic-award path: looks the event up in the adopted
 // schedule and credits through the idempotent ledger. Returns null
 // when the event is unknown or the reference was already credited.
 export async function autoAwardCredits(partnerId, eventId, reference, actorId) {
@@ -395,7 +396,7 @@ export async function autoAwardCredits(partnerId, eventId, reference, actorId) {
     partnerId,
     points: schedule.credits,
     reference,
-    reason: `Ad Share credit (${schedule.label}) — schedule PROPOSED, not adopted`,
+    reason: `Ad Share credit (${schedule.label}) — schedule ADOPTED (Ramone, 2026-12-08)`,
     awardedById: actorId ?? null,
   });
   if (!entry) return null;
@@ -420,7 +421,7 @@ export async function awardScheduledCredits(input, actorId) {
     partnerId: partner.id,
     points: schedule.credits,
     reference,
-    reason: optionalClean(input?.reason, 500) || `Ad Share credit (${schedule.label}) — schedule PROPOSED, not adopted`,
+    reason: optionalClean(input?.reason, 500) || `Ad Share credit (${schedule.label}) — schedule ADOPTED (Ramone, 2026-12-08)`,
     awardedById: actorId ?? null,
   });
   const balance = await everywhereRepo.pointsBalance(partner.id);
@@ -429,7 +430,7 @@ export async function awardScheduledCredits(input, actorId) {
   return { awarded: true, duplicate: false, entry, balance, scheduleStatus: EVERYWHERE_CREDITS.status, event: schedule };
 }
 
-// Redemption (proposed rate): 125 credits per 1,000 impressions.
+// Redemption (adopted rate): 125 credits per 1,000 impressions.
 // A negative ledger entry with its own unique reference — a repeat
 // redemption with the same reference credits nothing twice, and
 // the balance can never go below zero by this path.
@@ -454,7 +455,7 @@ export async function redeemCredits(input, actorId) {
     partnerId: partner.id,
     points: -cost,
     reference,
-    reason: `Ad Share redemption: ${impressions} impressions at the proposed rate — schedule PROPOSED, not adopted`,
+    reason: `Ad Share redemption: ${impressions} impressions at the adopted rate — schedule ADOPTED (Ramone, 2026-12-08)`,
     awardedById: actorId ?? null,
   });
   if (!entry) {
@@ -934,7 +935,7 @@ export async function serveEmbedForPartner(sourceCode, viewerKey = null) {
       // owner, idempotent by the delivery token.
       await everywhereRepo.createPointsEntry({
         partnerId: exchange.owner.id, points: -1, reference: `serve:${token}`,
-        reason: 'Ad Share Exchange serve debit (starter rule) — credits PROPOSED, not adopted',
+        reason: 'Ad Share Exchange serve debit (starter rule) — credits on the ADOPTED schedule (Ramone, 2026-12-08)',
         awardedById: null,
       }).catch(() => null);
     }
@@ -1337,7 +1338,7 @@ export async function transitionReferral(id, input, actorId) {
   }
   const updated = await everywhereRepo.updateReferral(id, fields);
   await everywhereRepo.createAudit({ actorId, action: `referral_${state}`, targetType: 'referral', targetId: id });
-  // Automatic awards on the verified chain steps (PROPOSED
+  // Automatic awards on the verified chain steps (ADOPTED
   // schedule): qualified fires the qualified-referral award;
   // completed fires the completed-booking award. Idempotent by
   // ledger reference — a replayed transition credits nothing twice.
@@ -1403,7 +1404,7 @@ export async function partnerStatement(partnerId) {
     credits: {
       balance: await everywhereRepo.pointsBalance(partner.id),
       scheduleStatus: EVERYWHERE_CREDITS.status,
-      note: 'Credits are nontransferable promotional units — never cash. The award schedule is PROPOSED, not adopted.',
+      note: 'Credits are nontransferable promotional units — never cash. The award schedule is ADOPTED (Ramone, 2026-12-08).',
     },
     referrals: { total: referrals.length, byState, recent: referrals.slice(0, 25) },
     settlements,

@@ -124,20 +124,22 @@ export const EVERYWHERE_MEMBERSHIP_TIERS = [
   { name: 'White Label', price: null, unit: '', note: 'Custom — priced per agreement on the approved card’s white-label basis ($199+).', rateCardItem: 'White label' },
 ];
 
-// ─── Ad Share credits schedule — PROPOSED, NOT ADOPTED ─────────────
-// Codex 54 §5. Ramone's 2026-12-08 approval covered the rate card
-// ONLY — this award schedule was labelled PROPOSED in the package
-// and is carried here as a configurable record under that flag.
-// The mechanics run on the existing idempotent points ledger
-// (award by unique reference; a repeated award credits once), and
-// every console surface that shows these numbers shows the
-// PROPOSED flag with them. Credits are nontransferable promotional
-// units — never cash, never crypto, no payout (the starter's gate).
+// ─── Ad Share credits schedule — ADOPTED (Ramone, 2026-12-08) ──────
+// Codex 54 §5. This award schedule was labelled PROPOSED in the
+// package and was NOT part of Ramone's 2026-12-08 rate-card
+// approval; Ramone adopted it as final the same evening
+// (2026-12-08 22:37 EST, explicit option tap). The numbers below
+// are adopted policy, unchanged from the package. The mechanics
+// run on the existing idempotent points ledger (award by unique
+// reference; a repeated award credits once), and every console
+// surface that shows these numbers shows the ADOPTED flag with
+// them. Credits are nontransferable promotional units — never
+// cash, never crypto, no payout (the starter's gate).
 export const EVERYWHERE_CREDITS = {
-  status: 'PROPOSED',
-  adopted: false,
-  decidedBy: null,
-  note: 'PROPOSED schedule from the Ad Share package — NOT adopted. Ramone’s 2026-12-08 approval covered the advertising rate card only. These numbers take effect as policy only on Ramone’s word; until then they are a configurable proposal record, and the mechanics below merely make the ledger able to carry them.',
+  status: 'ADOPTED',
+  adopted: true,
+  decidedBy: 'Ramone',
+  note: 'ADOPTED schedule from the Ad Share package — Ramone adopted these numbers as final on 2026-12-08 (explicit option tap, 22:37 EST), a separate decision from that day’s advertising rate-card approval. The amounts are policy; the mechanics on the idempotent ledger carry them unchanged.',
   unit: 'Nontransferable promotional credits. Not cash, not crypto, no redemption for money — the network’s payout gate stands.',
   awards: [
     { event: 'standard_impressions_1000', label: '1,000 standard impressions', credits: 100 },
@@ -150,7 +152,7 @@ export const EVERYWHERE_CREDITS = {
   ],
   redemption: {
     creditsPer1000Impressions: 125,
-    note: 'PROPOSED: 125 credits redeem 1,000 impressions (the package’s worked example: 1,000 earned credits redeem 8,000 impressions). Premium inventory costs more. Redemption writes a negative ledger entry under its own unique reference — idempotent like an award.',
+    note: 'ADOPTED: 125 credits redeem 1,000 impressions (the package’s worked example: 1,000 earned credits redeem 8,000 impressions). Premium inventory costs more. Redemption writes a negative ledger entry under its own unique reference — idempotent like an award.',
   },
   guardrails: 'Credits are awarded by staff action against verified events only — the serving rails never self-award, and self-clicking or fabricated traffic earns nothing (the package’s own rule).',
 };
@@ -545,9 +547,9 @@ export const EVERYWHERE_VERIFICATION_STATES = ['unverified', 'pending', 'verifie
 
 // ─── Referral chain (Codex 54 §10) ─────────────────────────────────
 // source → interaction → booking → completion → compensation.
-// qualified is the staff-verified step that fires the proposed
+// qualified is the staff-verified step that fires the adopted
 // schedule's qualified-referral award; completed fires the
-// completed-booking award (both PROPOSED schedule — see
+// completed-booking award (both on the ADOPTED schedule — see
 // EVERYWHERE_CREDITS).
 export const EVERYWHERE_REFERRAL_STATES = ['referred', 'qualified', 'interacted', 'booked', 'completed', 'compensated', 'cancelled'];
 export const EVERYWHERE_REFERRAL_TRANSITIONS = {

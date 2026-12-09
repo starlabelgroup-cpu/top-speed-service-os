@@ -57,7 +57,7 @@
 <div class="wrap">
   <header class="top"><h1>Top Speed <span>Everywhere</span></h1></header>
   <p class="sub">PT-395 / PT-396 / PT-397 / PT-398 — the owned advertising network: partners under approval, moderated records, an idempotent points ledger, and the Pulse placements (PulseTalk · PulseSearch · PulseReserve · PulseMap · PulseStreet). Its two-part advertising model is <b>Ad Share</b> (named by Ramone, 2026-12-08), reconciled with his authoritative Codex 54 package: <b>Ad Share In</b> (Part 1 — partners advertising on Top Speed platforms), <b>Ad Share Out</b> (Part 2 — Top Speed advertising on partner platforms and setups, through the embed kit), and the <b>Ad Share Exchange</b> connecting them. Google Ads and Meta are registered as DRAFT channel records only.</p>
-  <div class="banner">NO SPEND FROM HERE — nothing on this page enables, funds or publishes to any ad account. Nothing publishes without staff approval, and every customer-facing placement is labelled Sponsored. The rate card below is the network’s APPROVED advertiser pricing (Ramone, 2026-12-08); repair pricing stays the locked book ($99 diagnostic credited / $210 labor) and the package’s repair-side examples stay illustrative. The <b>credits award schedule is PROPOSED</b> (Codex 54) — it was not in the rate-card approval and is flagged everywhere it appears, awaiting Ramone’s adoption decision.</div>
+  <div class="banner">NO SPEND FROM HERE — nothing on this page enables, funds or publishes to any ad account. Nothing publishes without staff approval, and every customer-facing placement is labelled Sponsored. The rate card below is the network’s APPROVED advertiser pricing (Ramone, 2026-12-08); repair pricing stays the locked book ($99 diagnostic credited / $210 labor) and the package’s repair-side examples stay illustrative. The <b>credits award schedule is ADOPTED</b> (Codex 54) — Ramone adopted it as final on 2026-12-08, a separate decision from the rate-card approval, and it is flagged ADOPTED everywhere it appears.</div>
   <div id="err"></div>
   <div class="tiles" id="tiles"></div>
 
@@ -179,7 +179,7 @@
       <label for="cp-body">Body (shown)</label>
       <textarea id="cp-body" rows="3" placeholder="Top Speed Appliance — same-week appliance repair. $99 diagnostic, credited toward your repair."></textarea>
       <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="cp-demo"> Demo / test campaign (labelled as such everywhere)</label>
-      <label style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="cp-premium"> Premium inventory (served impressions batch at the proposed schedule’s premium rate)</label>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="cp-premium"> Premium inventory (served impressions batch at the adopted schedule’s premium rate)</label>
       <div class="actions"><button onclick="campaignCreate()">Create campaign (starts DRAFT)</button></div>
       <p class="statusline" id="cp-status"></p>
       <p class="meta">Lifecycle: draft → approved → placed → live → ended. A campaign serves through a partner’s embed only while it is <b>live</b> and that partner’s placement is <b>live</b>.</p>
@@ -249,9 +249,9 @@
     </div>
   </div>
 
-  <h2 class="sec">Credits — the PROPOSED award schedule</h2>
+  <h2 class="sec">Credits — the ADOPTED award schedule</h2>
   <div class="card">
-    <p class="meta"><span class="chip warn">PROPOSED — NOT ADOPTED</span> <span id="credits-note"></span></p>
+    <p class="meta"><span class="chip ok">ADOPTED — Ramone, 2026-12-08</span> <span id="credits-note"></span></p>
     <div class="mods" id="credits-schedule"></div>
     <p class="note" id="credits-redemption"></p>
     <div class="grid" style="margin-top:10px">
@@ -289,7 +289,7 @@
       </div>
       <div class="actions"><button onclick="referralCreate()">Create referral (REF-#####)</button></div>
       <p class="statusline" id="rf-status"></p>
-      <p class="meta">Chain: referred → qualified → interacted → booked → completed → compensated. Qualified fires the proposed schedule’s qualified-referral award; completed fires the completed-booking award. A booking reference converts once — duplicates are refused (conversion deduplication).</p>
+      <p class="meta">Chain: referred → qualified → interacted → booked → completed → compensated. Qualified fires the adopted schedule’s qualified-referral award; completed fires the completed-booking award. A booking reference converts once — duplicates are refused (conversion deduplication).</p>
     </div>
     <div class="card">
       <h3>Close a settlement</h3>
@@ -648,13 +648,13 @@ function renderAdShareSpec(){
     return '<div class="modtile" style="margin-bottom:8px"><h4>' + esc(a.model) + ' <span class="chip">' + esc(a.state.toUpperCase()) + '</span></h4>' +
       '<p class="meta"><b>' + from + '</b> → <b>' + to + '</b><br>' + esc(a.terms) + acts + '</p></div>';
   }).join('') : '<p class="meta">No agreements yet</p>';
-  // Credits — PROPOSED schedule
+  // Credits — ADOPTED schedule
   var cr = as.credits || {};
   document.getElementById('credits-note').textContent = cr.note || '';
   document.getElementById('credits-schedule').innerHTML = (cr.awards || []).map(function(a){
     return '<span class="mod">' + esc(a.label) + ' — ' + esc(a.credits) + ' credits</span>';
   }).join('');
-  document.getElementById('credits-redemption').textContent = cr.redemption ? ('Redemption (proposed): ' + cr.redemption.creditsPer1000Impressions + ' credits per 1,000 impressions. ' + (cr.redemption.note || '')) : '';
+  document.getElementById('credits-redemption').textContent = cr.redemption ? ('Redemption (adopted): ' + cr.redemption.creditsPer1000Impressions + ' credits per 1,000 impressions. ' + (cr.redemption.note || '')) : '';
   document.getElementById('settlement-note').textContent = as.settlementNote || '';
   // Referrals + settlements
   var rfs = as.referrals || [];
@@ -710,7 +710,7 @@ function fillAdShareSelects(){
   var models = as.businessModels || [];
   fillSelect('ag-model', models.map(function(m){ return m.id; }), models.map(function(m){ return m.name + ' — ' + m.note; }));
   var creditEvents = (as.credits || {}).awards || [];
-  fillSelect('cr-event', creditEvents.map(function(a){ return a.event; }), creditEvents.map(function(a){ return a.label + ' — ' + a.credits + ' credits (PROPOSED)'; }));
+  fillSelect('cr-event', creditEvents.map(function(a){ return a.event; }), creditEvents.map(function(a){ return a.label + ' — ' + a.credits + ' credits (ADOPTED)'; }));
   var vmethods = as.verificationMethods || [];
   fillSelect('vf-method', vmethods.map(function(m){ return m.id; }), vmethods.map(function(m){ return m.name; }));
   var surfaces = as.surfaceTypes || [];
@@ -830,7 +830,7 @@ function creditAward(){
   var st = document.getElementById('cr-status');
   api('/everywhere/credits/award-scheduled', { method: 'POST', body: JSON.stringify(body) }).then(function(r){
     if (r.duplicate) st.innerHTML = '<span class="warn">Duplicate reference — already credited once.</span> Balance: <b>' + esc(r.balance) + '</b>';
-    else st.innerHTML = '<span class="ok">Awarded</span> (schedule PROPOSED). New balance: <b>' + esc(r.balance) + '</b>';
+    else st.innerHTML = '<span class="ok">Awarded</span> (schedule ADOPTED). New balance: <b>' + esc(r.balance) + '</b>';
     loadConsole();
   }).catch(function(e){ st.innerHTML = '<span class="bad">' + esc(e.message) + '</span>'; });
 }
@@ -843,7 +843,7 @@ function creditRedeem(){
   var st = document.getElementById('rd-status');
   api('/everywhere/credits/redeem', { method: 'POST', body: JSON.stringify(body) }).then(function(r){
     if (r.duplicate) st.innerHTML = '<span class="warn">Duplicate reference — already redeemed once.</span> Balance: <b>' + esc(r.balance) + '</b>';
-    else st.innerHTML = '<span class="ok">Redeemed</span> · cost ' + esc(r.cost) + ' credits (proposed rate). New balance: <b>' + esc(r.balance) + '</b>';
+    else st.innerHTML = '<span class="ok">Redeemed</span> · cost ' + esc(r.cost) + ' credits (adopted rate). New balance: <b>' + esc(r.balance) + '</b>';
     loadConsole();
   }).catch(function(e){ st.innerHTML = '<span class="bad">' + esc(e.message) + '</span>'; });
 }
