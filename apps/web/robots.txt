@@ -4,6 +4,32 @@
 User-agent: *
 Allow: /
 
+# API / app endpoints — not pages. Crawlers were discovering these on the web
+# host and logging them as 404 pages (GSC, Dec 2026). Customer pages stay open:
+# /book, /track, /speedy, /connect, /locations are NOT covered by these rules.
+Disallow: /speedy/chat
+Disallow: /speedy/book
+Disallow: /speedy/availability
+Disallow: /speedy/diagnose
+Disallow: /speedy/extract-booking
+Disallow: /speedy/send-receipt
+Disallow: /finance/overview
+Disallow: /provider/
+Disallow: /auth/
+Disallow: /speedy-verify/
+Disallow: /payments/
+Disallow: /referrals/
+Disallow: /parts/
+Disallow: /marketing/
+Disallow: /marketing-os/
+Disallow: /bookos/
+Disallow: /ai-note
+Disallow: /video/requests
+Disallow: /notifications/
+Disallow: /tracking/
+Disallow: /connections
+Disallow: /connect/appliances
+
 # AI search & answer engines — explicitly welcome on public content
 User-agent: OAI-SearchBot
 Allow: /
