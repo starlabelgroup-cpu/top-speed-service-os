@@ -877,6 +877,203 @@ for (const property of INTELLIGENCE_PROPERTIES) {
   console.log(`Intelligence HQ: property ${property.id} registered (${property.name}, ${property.origin}).`);
 }
 
+// ─── Publishing OS first content (P-93; Ramone approval 2026-12-08
+// 23:28 EST, explicit option tap) ───
+// PT-399 shipped the Publishing OS with zero production content by
+// design (every channel feed serves []). This pack lands the first
+// real records and STOPS AT DRAFT:
+//   - one first-party Everywhere partner for Top Speed itself,
+//     created APPROVED (this deploy seed is the production write
+//     path for the pack — no staff session exists) and flagged
+//     honestly: isDemo true, so the record is labelled wherever it
+//     surfaces, and its review note states plainly that it is a
+//     first-party Top Speed record, NOT a recruited partner;
+//   - one Publishing channel owned by that partner;
+//   - three syndication items in DRAFT, each with its v1
+//     PublishingItemVersion snapshot in the exact shape
+//     services/publishing.js writes. Nothing here submits,
+//     reviews, permits or publishes an item — the state never
+//     leaves 'draft', so every public feed keeps serving [].
+// Item copy is sourced solely from already-approved public
+// material: the Dec 6 Washer & Dryer Repair spotlight and the
+// Dec 5 Refrigerator Repair post (both published on the Google
+// Business Profile with Ramone's approval; the copy below is
+// verbatim from the approved packs) and a summary of the ADOPTED
+// Ad Share rate card (advertising-service prices, labelled as
+// such — not repair pricing). No new claims, prices or ratings.
+// Create-only by fixed id, the Phase 2 discipline: re-deploys
+// never duplicate or rewrite these records, so console edits
+// made later are safe.
+const P93_IDS = {
+  partner: '40000000-0000-4000-8000-000000000001',
+  channel: '40000000-0000-4000-8000-000000000002',
+  items: [
+    '40000000-0000-4000-8000-000000000003',
+    '40000000-0000-4000-8000-000000000004',
+    '40000000-0000-4000-8000-000000000005',
+  ],
+  versions: [
+    '40000000-0000-4000-8000-000000000006',
+    '40000000-0000-4000-8000-000000000007',
+    '40000000-0000-4000-8000-000000000008',
+  ],
+  channelEvent: '40000000-0000-4000-8000-000000000009',
+  itemEvents: [
+    '40000000-0000-4000-8000-000000000010',
+    '40000000-0000-4000-8000-000000000011',
+    '40000000-0000-4000-8000-000000000012',
+  ],
+  audits: [
+    '40000000-0000-4000-8000-000000000013',
+    '40000000-0000-4000-8000-000000000014',
+  ],
+};
+let p93Created = 0;
+{
+  let p93Partner = await prisma.everywherePartner.findUnique({ where: { id: P93_IDS.partner } });
+  if (!p93Partner) {
+    // Partner code: the service's ADS-<vertical>-##### sequence
+    // (services/everywhere.js nextPartnerCode), computed the same
+    // way here so the seed can never collide with a staff-created
+    // partner. Vertical PUB (a publisher — it owns the channel);
+    // the program defaults from the vertical, as in the service.
+    let partnerCode = null;
+    const pubCount = await prisma.everywherePartner.count({ where: { vertical: 'PUB' } });
+    for (let attempt = 0; attempt < 5 && !partnerCode; attempt += 1) {
+      const candidate = `ADS-PUB-${String(pubCount + 1 + attempt).padStart(5, '0')}`;
+      const taken = await prisma.everywherePartner.findUnique({ where: { partnerCode: candidate } });
+      if (!taken) partnerCode = candidate;
+    }
+    // Source code (the PulseStreet identity): a fixed first-party
+    // code in the repo's format, claimed only if no other partner
+    // holds it.
+    let sourceCode = null;
+    for (const candidate of ['pub-topspeed', 'pub-topspeed1', 'pub-topspeed2']) {
+      const taken = await prisma.everywherePartner.findUnique({ where: { sourceCode: candidate } });
+      if (!taken) { sourceCode = candidate; break; }
+    }
+    if (!partnerCode || !sourceCode) {
+      console.warn('Publishing OS (P-93): could not allocate a partner code / source code — skipping the first-content seed.');
+    } else {
+      p93Partner = await prisma.everywherePartner.create({
+        data: {
+          id: P93_IDS.partner,
+          name: 'Top Speed Appliance — first-party',
+          type: 'PUBLISHER',
+          contactEmail: 'service@topspeedappliance.net',
+          city: 'Coconut Creek',
+          status: 'APPROVED',
+          sourceCode,
+          partnerCode,
+          vertical: 'PUB',
+          program: 'Publisher Connect',
+          excludedCategories: { categories: [], partnerIds: [] },
+          destinationPath: '/book',
+          isDemo: true,
+          reviewNote: 'First-party Top Speed record — created by the P-93 seed (Ramone approval 2026-12-08) so the Publishing OS has its first channel. This is Top Speed itself, NOT a recruited partner.',
+        },
+      });
+      await prisma.everywhereAudit.create({
+        data: { id: P93_IDS.audits[0], action: 'partner_created', targetType: 'partner', targetId: p93Partner.id },
+      });
+      await prisma.everywhereAudit.create({
+        data: { id: P93_IDS.audits[1], action: 'partner_approved', targetType: 'partner', targetId: p93Partner.id },
+      });
+      p93Created += 1;
+      console.log(`Publishing OS (P-93): first-party partner created (${partnerCode}, ${sourceCode}).`);
+    }
+  }
+  if (p93Partner) {
+    let p93Channel = await prisma.publishingChannel.findUnique({ where: { id: P93_IDS.channel } });
+    if (!p93Channel) {
+      p93Channel = await prisma.publishingChannel.create({
+        data: {
+          id: P93_IDS.channel,
+          ownerPartnerId: p93Partner.id,
+          name: 'Top Speed — Spotlights & Ad Share',
+          category: 'top-speed',
+          blockedCategories: [],
+          active: true,
+        },
+      });
+      await prisma.publishingEvent.create({
+        data: { id: P93_IDS.channelEvent, action: 'channel', channelId: p93Channel.id },
+      });
+      p93Created += 1;
+      console.log('Publishing OS (P-93): first channel created.');
+    }
+    // The starter's default window (services/publishing.js):
+    // release now, expiry +7 days. Drafts never serve regardless;
+    // the window only matters if Ramone later moves an item
+    // forward, and his console flow owns that step.
+    const p93Now = new Date();
+    const p93Expiry = new Date(p93Now.getTime() + 7 * 24 * 60 * 60 * 1000);
+    const p93Items = [
+      {
+        title: 'Washer & Dryer Repair',
+        category: 'washer-dryer-repair',
+        sponsored: false,
+        body: "Washer not spinning, leaking, or leaving clothes soaking — or a dryer that runs but won't heat? Top Speed Appliance repairs washers and dryers across Broward, Palm Beach & Miami-Dade — diagnosis first, with a written quote before any work. Book online in about a minute — Mon–Fri, 8am–7pm.",
+      },
+      {
+        title: 'Refrigerator Repair',
+        category: 'refrigerator-repair',
+        sponsored: false,
+        body: "Refrigerator not cooling, running constantly, or leaking? Don't let a fridge problem turn into spoiled food. Top Speed Appliance repairs refrigerators across Broward, Palm Beach & Miami-Dade — diagnosis first, with a written quote before any work. Book online in about a minute — Mon–Fri, 8am–7pm.",
+      },
+      {
+        title: 'Ad Share — adopted advertising rate card',
+        category: 'ad-share',
+        sponsored: true,
+        body: "Ad Share is the Top Speed Everywhere advertising network. The prices below are the ADOPTED rate card for advertising services sold to businesses — they are advertising-service prices, not repair prices, and the repair price book is unchanged. Monthly: Listing $19/mo · Sponsored profile $49/mo · City wall $49/mo · Geographic $99/mo · Video $149/mo · Multichannel $299/mo · Regional $999+/mo · White label $199+/mo. Outcomes: qualified leads $5–40 · confirmed bookings $10–50 · transactions 3–10%. Ad Share credits (adopted schedule): 100 credits per 1,000 standard impressions · 200 per 1,000 premium impressions · 50 per qualified referral · 250 per completed booking · 500 per approved publisher referral · 2 per verified video completion · 5 per qualified interaction. Redemption: 125 credits per 1,000 impressions. Credits are nontransferable promotional units, never cash.",
+      },
+    ];
+    for (let i = 0; i < p93Items.length; i += 1) {
+      const spec = p93Items[i];
+      const existing = await prisma.publishingItem.findUnique({ where: { id: P93_IDS.items[i] } });
+      if (existing) continue;
+      const item = await prisma.publishingItem.create({
+        data: {
+          id: P93_IDS.items[i],
+          ownerPartnerId: p93Partner.id,
+          title: spec.title,
+          body: spec.body,
+          category: spec.category,
+          sponsored: spec.sponsored,
+          state: 'draft',
+          releaseAt: p93Now,
+          expiryAt: p93Expiry,
+          version: 1,
+        },
+      });
+      await prisma.publishingItemVersion.create({
+        data: {
+          id: P93_IDS.versions[i],
+          itemId: item.id,
+          version: 1,
+          snapshot: {
+            id: item.id,
+            ownerPartnerId: item.ownerPartnerId,
+            title: item.title,
+            body: item.body,
+            category: item.category,
+            sponsored: item.sponsored,
+            state: item.state,
+            releaseAt: item.releaseAt.toISOString(),
+            expiryAt: item.expiryAt.toISOString(),
+            version: item.version,
+          },
+        },
+      });
+      await prisma.publishingEvent.create({
+        data: { id: P93_IDS.itemEvents[i], action: 'create', itemId: item.id },
+      });
+      p93Created += 1;
+      console.log(`Publishing OS (P-93): draft item created — ${item.title}.`);
+    }
+  }
+}
+
 const companyCount = await prisma.company.count();
 const providerCount = await prisma.provider.count();
 const marketingCityCount = await prisma.marketingCity.count();
