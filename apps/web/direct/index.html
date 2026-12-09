@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top Speed Direct — Top Speed Service OS</title>
+<link rel="icon" href="/favicon.ico">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<style>
+  :root{--bg:#060D1D;--panel:#0B1B33;--panel2:#0E2440;--line:#1D3A5F;--ink:#F5F7FB;--muted:#9DB4D0;--red:#E94E5C;--lime:#B7E33C;--gold:#F5B942}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+  .wrap{max-width:1280px;margin:0 auto;padding:22px 18px 60px}
+  header.top h1{font-size:24px;margin:0}
+  header.top h1 span{color:var(--red)}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:18px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .tile b{display:block;font-size:20px;line-height:1.2}
+  .tile span{color:var(--muted);font-size:12.5px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;align-items:start}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+  .card h3{margin:0 0 4px;font-size:15.5px}
+  .card h2{font-size:18px;margin:0 0 8px}
+  .meta{color:var(--muted);font-size:13px}
+  .meta b{color:var(--ink)}
+  .chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}
+  .ok{color:var(--lime)} .bad{color:var(--red)} .warn{color:var(--gold)}
+  .err{background:#3A0E14;border:1px solid var(--red);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+  .note{color:var(--muted);font-size:13px;margin-top:14px}
+  label{display:block;font-size:12.5px;color:var(--muted);margin:8px 0 3px}
+  input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:8px 10px;font:14px Inter,system-ui,sans-serif}
+  textarea{min-height:64px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .check{display:flex;gap:8px;align-items:center;margin-top:8px}
+  .check input{width:auto}
+  button{background:var(--red);color:#fff;border:0;border-radius:9px;padding:8px 14px;font-weight:700;cursor:pointer;margin-top:10px}
+  button.ghost{background:var(--panel2);border:1px solid var(--line);color:var(--ink)}
+  button.small{padding:4px 10px;margin-top:0;font-size:12.5px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  td,th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .scroll{overflow-x:auto}
+  ul.gates{margin:6px 0;padding-left:18px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><h1>Top Speed <span>Direct</span></h1></header>
+  <p class="sub">PT-400 — consent-first direct marketing (email / SMS), <b>simulation only</b>. Contacts carry channel-specific consent with recorded evidence; campaigns move create → approve → queue → simulate. No real message is ever sent from here — both providers read NOT_CONNECTED for Direct until Ramone separately authorises live sending. Sits beside the <a href="/communications" style="color:var(--lime)">Communications Center</a> and the <a href="/campaigns" style="color:var(--lime)">Campaigns Console</a>, which keep their own surfaces.</p>
+  <div id="err"></div>
+  <div class="tiles" id="tiles"></div>
+  <div id="main"></div>
+  <p class="note" id="note"></p>
+</div>
+<script>
+var API = 'https://top-speed-service-os.vercel.app/api/v1';
+function token(){ try { return localStorage.getItem('tsos_token') || ''; } catch(e){ return ''; } }
+function esc(x){ return String(x == null ? '' : x).replace(/</g,'&lt;'); }
+function api(path, opts){ opts = opts || {}; opts.headers = { 'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json' }; return fetch(API + path, opts).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error || ('status ' + r.status)); return j.data; }); }); }
+function post(path, body){ return api(path, { method: 'POST', body: JSON.stringify(body || {}) }); }
+function showErr(m){ document.getElementById('err').innerHTML = m ? '<div class="err">' + esc(m) + '</div>' : ''; }
+function chip(st){ var c = (st==='simulated'||st==='approved') ? 'ok' : (st==='suppressed' ? 'bad' : 'warn'); return '<span class="chip ' + c + '">' + esc(st) + '</span>'; }
+function yn(v){ return v ? '<span class="chip ok">YES</span>' : '<span class="chip">no</span>'; }
+
+function contactRow(c){
+  return '<tr><td><b>' + esc(c.name) + '</b><br><span class="meta">' + esc(c.city || '') + '</span></td>' +
+    '<td>' + esc(c.email || '—') + '</td><td>' + esc(c.sms || '—') + '</td>' +
+    '<td>' + yn(c.emailConsent) + '</td><td>' + yn(c.smsConsent) + '</td>' +
+    '<td>' + (c.suppressed ? '<span class="chip bad">SUPPRESSED</span>' : '<span class="chip ok">active</span>') + '</td>' +
+    '<td class="meta">' + esc(c.evidence || '—') + '</td>' +
+    '<td>' + (c.suppressed ? '' : '<button class="small ghost" data-suppress="' + esc(c.id) + '">Suppress</button>') + '</td></tr>';
+}
+function campaignRow(c){
+  var actions = '';
+  if (c.status === 'draft') actions = '<button class="small" data-act="approve" data-id="' + esc(c.id) + '">Approve</button>';
+  if (c.status === 'approved') actions = '<button class="small" data-act="queue" data-id="' + esc(c.id) + '">Queue</button>';
+  if (c.status === 'queued') actions = '<button class="small" data-act="simulate" data-id="' + esc(c.id) + '">Simulate</button>';
+  return '<tr><td><b>' + esc(c.name) + '</b><br><span class="meta">' + esc(c.subject || '') + '</span></td>' +
+    '<td>' + esc(c.channel) + '</td><td>' + esc(c.city || 'all') + '</td><td>' + chip(c.status) + '</td><td>' + actions + '</td></tr>';
+}
+
+function load(){ return api('/direct/console').then(function(d){
+  var s = d.summary;
+  document.getElementById('tiles').innerHTML =
+    '<div class="tile"><b>' + s.contacts + '</b><span>contacts</span></div>' +
+    '<div class="tile"><b>' + s.consentedEmail + ' / ' + s.consentedSms + '</b><span>consented email / SMS</span></div>' +
+    '<div class="tile"><b>' + s.campaigns + '</b><span>campaigns</span></div>' +
+    '<div class="tile"><b>' + (s.messagesByStatus.queued || 0) + ' / ' + (s.messagesByStatus.simulated || 0) + ' / ' + (s.messagesByStatus.suppressed || 0) + '</b><span>messages queued / simulated / suppressed</span></div>' +
+    '<div class="tile"><b>' + s.suppressions + '</b><span>suppressions (hashed)</span></div>' +
+    '<div class="tile"><b>SIMULATION</b><span>delivery mode — nothing sends</span></div>';
+
+  var providers = d.registry.providers.map(function(p){ return '<p class="meta">' + esc(p.channel) + ' · ' + esc(p.provider) + ' ' + '<span class="chip bad">' + esc(p.state) + '</span></p>'; }).join('');
+  var gates = d.registry.goLiveGates.map(function(g){ return '<li>' + esc(g) + '</li>'; }).join('');
+  var fl = d.registry.frequencyLimits;
+  var contacts = d.contacts.length ? '<div class="scroll"><table><tr><th>Contact</th><th>Email</th><th>SMS</th><th>Email consent</th><th>SMS consent</th><th>State</th><th>Evidence</th><th></th></tr>' + d.contacts.map(contactRow).join('') + '</table></div>' : '<p class="meta">No contacts yet.</p>';
+  var campaigns = d.campaigns.length ? '<div class="scroll"><table><tr><th>Campaign</th><th>Channel</th><th>City</th><th>Status</th><th></th></tr>' + d.campaigns.map(campaignRow).join('') + '</table></div>' : '<p class="meta">No campaigns yet.</p>';
+  var suppressions = d.suppressions.length ? d.suppressions.map(function(x){ return '<p class="meta">' + esc(x.channel || 'all') + ' · ' + esc(String(x.valueHash).slice(0, 16)) + '… · ' + esc(x.reason || '') + '</p>'; }).join('') : '<p class="meta">No suppression rows yet.</p>';
+  var records = '<p class="meta">Partners <b>' + s.partners + '</b> · Appliances <b>' + s.appliances + '</b> · Publications <b>' + s.publications + '</b> · Bookings <b>' + s.bookings + '</b> · Events <b>' + s.events + '</b> · Audit rows <b>' + s.audit + '</b></p>' +
+    d.partners.map(function(p){ return '<p class="meta"><b>' + esc(p.name) + '</b> · ' + esc(p.category || '') + (p.restrictions ? ' · restrictions stored (not enforced): ' + esc(p.restrictions) : '') + '</p>'; }).join('');
+
+  document.getElementById('main').innerHTML =
+    '<div class="grid">' +
+    '<div class="card"><h2>Contacts</h2>' + contacts +
+      '<h3 style="margin-top:14px">New contact</h3>' +
+      '<label>Name</label><input id="ct-name">' +
+      '<div class="row"><div><label>Email</label><input id="ct-email"></div><div><label>SMS (E.164)</label><input id="ct-sms"></div></div>' +
+      '<label>City</label><input id="ct-city">' +
+      '<div class="check"><input type="checkbox" id="ct-ec"><span>Email consent</span></div>' +
+      '<div class="check"><input type="checkbox" id="ct-sc"><span>SMS consent</span></div>' +
+      '<label>Consent evidence (required when either consent is claimed)</label><input id="ct-ev">' +
+      '<button id="ct-add">Add contact</button></div>' +
+    '<div class="card"><h2>Campaigns</h2>' + campaigns +
+      '<h3 style="margin-top:14px">New campaign</h3>' +
+      '<label>Name</label><input id="cp-name">' +
+      '<div class="row"><div><label>Channel</label><select id="cp-ch"><option value="email">email</option><option value="sms">sms</option></select></div><div><label>City (blank = all)</label><input id="cp-city"></div></div>' +
+      '<label>Subject (email)</label><input id="cp-subj">' +
+      '<label>Content</label><textarea id="cp-body"></textarea>' +
+      '<button id="cp-add">Create campaign (draft)</button>' +
+      '<p class="note">Rolling caps: at most ' + fl.email.maxCampaigns + ' email campaigns per ' + fl.email.windowDays + ' days · ' + fl.sms.maxCampaigns + ' SMS campaigns per ' + fl.sms.windowDays + ' days (all messages promotional).</p></div>' +
+    '</div>' +
+    '<div class="grid">' +
+    '<div class="card"><h2>Delivery state &amp; go-live gates</h2>' + providers +
+      '<p class="meta">Live sending stays off until every gate below is satisfied <b>and</b> Ramone separately authorises it:</p><ul class="gates">' + gates + '</ul></div>' +
+    '<div class="card"><h2>Suppressions (hash only)</h2>' + suppressions +
+      '<h2 style="margin-top:16px">Records</h2>' + records +
+      '<label>New partner name</label><input id="pt-name"><label>Category</label><input id="pt-cat"><label>Restrictions (stored, not enforced)</label><input id="pt-res"><button id="pt-add" class="ghost">Add partner</button></div>' +
+    '</div>';
+  document.getElementById('note').textContent = d.registry.note + ' ' + d.registry.eligibility;
+
+  document.getElementById('ct-add').onclick = function(){ showErr(''); post('/direct/contacts', { name: document.getElementById('ct-name').value, email: document.getElementById('ct-email').value, sms: document.getElementById('ct-sms').value, city: document.getElementById('ct-city').value, emailConsent: document.getElementById('ct-ec').checked, smsConsent: document.getElementById('ct-sc').checked, evidence: document.getElementById('ct-ev').value }).then(load).catch(function(e){ showErr(e.message); }); };
+  document.getElementById('cp-add').onclick = function(){ showErr(''); post('/direct/campaigns', { name: document.getElementById('cp-name').value, channel: document.getElementById('cp-ch').value, city: document.getElementById('cp-city').value, subject: document.getElementById('cp-subj').value, content: document.getElementById('cp-body').value }).then(load).catch(function(e){ showErr(e.message); }); };
+  document.getElementById('pt-add').onclick = function(){ showErr(''); post('/direct/partners', { name: document.getElementById('pt-name').value, category: document.getElementById('pt-cat').value, restrictions: document.getElementById('pt-res').value }).then(load).catch(function(e){ showErr(e.message); }); };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-suppress]'), function(b){ b.onclick = function(){ showErr(''); post('/direct/contacts/' + b.getAttribute('data-suppress') + '/suppress', { reason: 'Console suppression' }).then(load).catch(function(e){ showErr(e.message); }); }; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-act]'), function(b){ b.onclick = function(){ showErr(''); post('/direct/campaigns/' + b.getAttribute('data-id') + '/' + b.getAttribute('data-act'), {}).then(load).catch(function(e){ showErr(e.message); }); }; });
+}); }
+if (!token()) { showErr('You are signed out — this console loads after staff sign-in.'); } else { load().catch(function(e){ showErr(e.message); }); }
+</script>
+</body>
+</html>

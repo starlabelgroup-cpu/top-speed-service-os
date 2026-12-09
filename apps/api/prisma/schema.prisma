@@ -5500,3 +5500,157 @@ model IntelligenceCustomer {
 
   events IntelligenceEvent[]
 }
+
+// ─── Top Speed Direct (PT-400, Codex 57) ─────────────────────────
+// Consent-first direct-marketing foundation, SIMULATION ONLY. The
+// contact is an internal staff CRM record: channel-specific consent
+// (email and SMS separate) plus the consent evidence, kept visible
+// to staff. Suppressions written for outbound lists live in
+// DirectSuppression as SHA-256 hashes only (the PT-319 pattern).
+
+model DirectContact {
+  id           String   @id @default(uuid()) @db.Uuid
+  name         String
+  // Unique when present (the starter's UNIQUE on both columns).
+  email        String?  @unique
+  sms          String?  @unique
+  city         String?
+  emailConsent Boolean  @default(false)
+  smsConsent   Boolean  @default(false)
+  suppressed   Boolean  @default(false)
+  // Manually entered consent evidence (the starter's rule: any
+  // claimed consent without evidence is refused at creation, and
+  // queue eligibility re-checks it). Not independently verified —
+  // the package README's stated limitation.
+  evidence     String?
+  createdById  String?  @db.Uuid
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  messages   DirectMessage[]
+  appliances DirectAppliance[]
+  bookings   DirectBooking[]
+
+  @@index([city, suppressed])
+}
+
+model DirectCampaign {
+  id          String    @id @default(uuid()) @db.Uuid
+  name        String
+  // email | sms (registry-checked in the service).
+  channel     String
+  subject     String?
+  content     String
+  city        String?
+  // draft | approved | queued | simulated (the starter's lifecycle;
+  // there is no live-send state — simulation is terminal).
+  status      String    @default("draft")
+  queuedAt    DateTime?
+  createdById String?   @db.Uuid
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  messages DirectMessage[]
+
+  @@index([channel, status, queuedAt])
+}
+
+model DirectMessage {
+  id         String   @id @default(uuid()) @db.Uuid
+  campaignId String   @db.Uuid
+  contactId  String   @db.Uuid
+  channel    String
+  // queued | simulated | suppressed.
+  status     String   @default("queued")
+  result     String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  campaign DirectCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  contact  DirectContact  @relation(fields: [contactId], references: [id], onDelete: Cascade)
+
+  @@unique([campaignId, contactId])
+  @@index([contactId, channel, status, createdAt])
+  @@index([campaignId, status])
+}
+
+model DirectPartner {
+  id           String   @id @default(uuid()) @db.Uuid
+  name         String
+  category     String?
+  // Stored, not enforced (the package README's stated limitation).
+  restrictions String?
+  createdById  String?  @db.Uuid
+  createdAt    DateTime @default(now())
+}
+
+model DirectAppliance {
+  id        String   @id @default(uuid()) @db.Uuid
+  contactId String   @db.Uuid
+  type      String
+  brand     String?
+  model     String?
+  createdAt DateTime @default(now())
+
+  contact DirectContact @relation(fields: [contactId], references: [id], onDelete: Cascade)
+
+  @@index([contactId, createdAt])
+}
+
+model DirectPublication {
+  id        String   @id @default(uuid()) @db.Uuid
+  title     String
+  content   String
+  status    String   @default("draft")
+  createdAt DateTime @default(now())
+}
+
+model DirectBooking {
+  id           String   @id @default(uuid()) @db.Uuid
+  contactId    String   @db.Uuid
+  service      String
+  status       String   @default("requested")
+  revenueCents Int      @default(0)
+  createdAt    DateTime @default(now())
+
+  contact DirectContact @relation(fields: [contactId], references: [id], onDelete: Cascade)
+
+  @@index([contactId, createdAt])
+}
+
+model DirectEvent {
+  id        String   @id @default(uuid()) @db.Uuid
+  type      String
+  contactId String?  @db.Uuid
+  payload   Json     @default("{}")
+  createdAt DateTime @default(now())
+
+  @@index([type, createdAt])
+}
+
+// Outbound-list suppressions: HASH ONLY. valueHash is the SHA-256
+// of the trimmed, lowercased destination (email or phone) — the
+// raw destination never lands in this table (PT-319 pattern).
+model DirectSuppression {
+  id          String   @id @default(uuid()) @db.Uuid
+  // email | sms | null (channel of the suppressed destination).
+  channel     String?
+  valueHash   String
+  reason      String?
+  contactId   String?  @db.Uuid
+  createdById String?  @db.Uuid
+  createdAt   DateTime @default(now())
+
+  @@index([valueHash])
+  @@index([channel, createdAt])
+}
+
+model DirectAudit {
+  id        String   @id @default(uuid()) @db.Uuid
+  actorId   String?  @db.Uuid
+  action    String
+  detail    Json     @default("{}")
+  createdAt DateTime @default(now())
+
+  @@index([action, createdAt])
+}
