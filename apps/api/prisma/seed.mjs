@@ -17,6 +17,7 @@ import { buildPhase2DraftPages } from '../src/data/phase2DraftPages.js';
 import { GOOGLE_ACCOUNT_SEEDS } from '../src/data/googleAccounts.js';
 import { MEDIA_CONTENT_SEEDS } from '../src/data/mediaOsSeed.js';
 import { NETWORK_PARTNER_COMPANIES, NETWORK_PARTNER_PROVIDERS } from '../src/data/networkPartners.js';
+import { GEOSEARCH_TERRITORY_DATA } from '../src/data/geosearchTerritoryData.js';
 import { PARTNER_VENDOR_SUPPLIERS } from '../src/data/partsPartners.js';
 import {
   LAUNCH_BATCH_KEY,
@@ -934,6 +935,41 @@ for (const territory of GEOSEARCH_TERRITORIES) {
       data: { module: 'GeoSearch', metric: 'territories_activated_2026_12_09', value: activated.count },
     });
     console.log(`GeoSearch: ${activated.count} territories activated (Ramone directive 2026-12-09; city search live, ZIP/GPS unset — no verified data).`);
+  }
+}
+
+// ─── GeoSearch ZIP lists + boundaries (PT-411 addendum; Ramone
+// approval 2026-12-09 01:51 EST: "Approve Geo search zip codes",
+// clearing gate ⑧ of the operationalization report) ───
+// Data: U.S. Census Bureau TIGER/Line 2024 — Florida Places
+// (tl_2024_12_place, city boundaries keyed by Census GEOID) and
+// ZCTA5 (tl_2024_us_zcta520). A ZIP belongs to a territory when
+// its ZCTA polygon shares a real areal overlap (> 1 m² in NAD83 /
+// UTM 17N) with the city's Place polygon; boundary touches do not
+// count. The computed lists + polygons live in
+// src/data/geosearchTerritoryData.js (method + provenance in its
+// header). One-time transition, guarded by a GeoMetric marker —
+// ZIP/boundary edits staff make later are never overwritten by a
+// re-deploy.
+{
+  const zipBoundaryMarker = await prisma.geoMetric.findFirst({
+    where: { module: 'GeoSearch', metric: 'territories_zip_boundary_2026_12_09' },
+  });
+  if (!zipBoundaryMarker) {
+    let loaded = 0;
+    let zipTotal = 0;
+    for (const [slug, data] of Object.entries(GEOSEARCH_TERRITORY_DATA)) {
+      await prisma.geoTerritory.update({
+        where: { slug },
+        data: { zips: data.zips, boundary: data.boundary },
+      });
+      loaded += 1;
+      zipTotal += data.zips.length;
+    }
+    await prisma.geoMetric.create({
+      data: { module: 'GeoSearch', metric: 'territories_zip_boundary_2026_12_09', value: loaded },
+    });
+    console.log(`GeoSearch: ZIP lists + Census boundaries loaded for ${loaded} territories (${zipTotal} ZIP assignments; U.S. Census TIGER/Line 2024).`);
   }
 }
 
