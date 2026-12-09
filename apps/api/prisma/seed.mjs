@@ -843,6 +843,26 @@ const osBaseline = await openUpdateCycle(BASELINE_CYCLE_KEY, {
 });
 console.log(`OS Updates: registry seeded — ${osRegistry.divisions} divisions, ${osRegistry.platforms} platforms, ${osRegistry.packs} tech packs, ${osRegistry.installed} installed rows; baseline cycle ${BASELINE_CYCLE_KEY} ${osBaseline.alreadyOpen ? 'already open' : `opened with ${osBaseline.created} tasks`}.`);
 
+// ─── Intelligence HQ: the flagship property (PT-401 follow-through;
+// Ramone approval 2026-12-08 22:50 EST) ───
+// The first registered Intelligence HQ property is the flagship site
+// itself, under the package's own example ID. The deploy seed is the
+// production write path (no staff session exists at build time) and
+// the registration is an upsert by id, so re-deploys never duplicate
+// it. The origin is the EXACT origin the flagship's pages present
+// (scheme + host, no path): public consent/event posts presenting
+// any other origin are refused at ingestion.
+await prisma.intelligenceProperty.upsert({
+  where: { id: 'TS-WEB-001' },
+  update: {},
+  create: {
+    id: 'TS-WEB-001',
+    name: 'Top Speed Service OS — Flagship',
+    origin: 'https://topspeedserviceos.com',
+  },
+});
+console.log('Intelligence HQ: property TS-WEB-001 registered (Top Speed Service OS — Flagship, https://topspeedserviceos.com).');
+
 const companyCount = await prisma.company.count();
 const providerCount = await prisma.provider.count();
 const marketingCityCount = await prisma.marketingCity.count();
