@@ -365,6 +365,93 @@
   <p class="note" id="adgrid-note"></p>
   <div class="mods" id="adgrid"></div>
 
+  <h2 class="sec">Publishing OS — Ad Share syndication (Codex 55)</h2>
+  <p class="note" id="pub-note">Loading…</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Channels</h3>
+      <p class="meta">Owned by an APPROVED partner. A channel carries a blocked-category policy: items in a blocked category never serve on it, even when approved and permitted.</p>
+      <div class="formgrid">
+        <div><label for="pub-ch-partner">Owner partner (APPROVED)</label><select id="pub-ch-partner"></select></div>
+        <div><label for="pub-ch-name">Name</label><input id="pub-ch-name" type="text" placeholder="Laundry Life"></div>
+        <div><label for="pub-ch-cat">Category</label><input id="pub-ch-cat" type="text" placeholder="laundry"></div>
+        <div><label for="pub-ch-blocked">Blocked categories (comma-separated)</label><input id="pub-ch-blocked" type="text" placeholder="washer-repair, washer-sales"></div>
+      </div>
+      <div class="actions"><button onclick="pubCreateChannel()">Create channel</button></div>
+      <p class="statusline" id="pub-ch-status"></p>
+      <div id="pub-ch-list">Loading…</div>
+    </div>
+    <div class="card">
+      <h3>Items</h3>
+      <p class="meta">Draft → submitted → approved (admin review only) / withdrawn, inside a release–expiry window (default 7 days). Every edit bumps the version, snapshots the row, returns the item to draft and resets its channel permissions.</p>
+      <div class="formgrid">
+        <div><label for="pub-it-partner">Owner partner (APPROVED)</label><select id="pub-it-partner"></select></div>
+        <div><label for="pub-it-title">Title</label><input id="pub-it-title" type="text" placeholder="Washer repair offer"></div>
+        <div><label for="pub-it-cat">Category</label><input id="pub-it-cat" type="text" placeholder="washer-repair"></div>
+        <div><label for="pub-it-release">Release (ISO, optional)</label><input id="pub-it-release" type="text" placeholder="2026-12-09T08:00:00.000Z"></div>
+        <div><label for="pub-it-expiry">Expiry (ISO, optional)</label><input id="pub-it-expiry" type="text" placeholder="2026-12-16T08:00:00.000Z"></div>
+      </div>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="pub-it-sponsored"> Sponsored item (labelled in every feed payload)</label>
+      <label for="pub-it-body" style="display:block;margin-top:10px">Body</label>
+      <textarea id="pub-it-body" rows="3" placeholder="Item body — Top Speed offer copy stays price-book only ($99 diagnostic credited toward your repair)."></textarea>
+      <div class="actions"><button onclick="pubCreateItem()">Create item</button></div>
+      <p class="statusline" id="pub-it-status"></p>
+      <div id="pub-it-list">Loading…</div>
+      <h3 style="margin-top:14px">Edit item</h3>
+      <div class="formgrid">
+        <div><label for="pub-ed-item">Item</label><select id="pub-ed-item"></select></div>
+        <div><label for="pub-ed-title">New title</label><input id="pub-ed-title" type="text"></div>
+      </div>
+      <label for="pub-ed-body" style="display:block;margin-top:10px">New body</label>
+      <textarea id="pub-ed-body" rows="3"></textarea>
+      <div class="actions"><button onclick="pubEditItem()">Save edit (bumps version, resets permissions)</button></div>
+      <p class="statusline" id="pub-ed-status"></p>
+    </div>
+  </div>
+  <div class="grid" style="margin-top:10px">
+    <div class="card">
+      <h3>Permissions</h3>
+      <p class="meta">An item serves on a channel only when the channel owner permits it. The item owner requests; the channel owner permits or denies. A re-request never resets an existing decision — only an item edit does.</p>
+      <div class="formgrid">
+        <div><label for="pub-pm-item">Item</label><select id="pub-pm-item"></select></div>
+        <div><label for="pub-pm-channel">Channel</label><select id="pub-pm-channel"></select></div>
+      </div>
+      <div class="actions"><button onclick="pubRequest()">Request channel</button> <button onclick="pubPermit(true)">Permit (as channel owner)</button> <button onclick="pubPermit(false)">Deny</button></div>
+      <p class="statusline" id="pub-pm-status"></p>
+      <div id="pub-pm-list">Loading…</div>
+    </div>
+    <div class="card">
+      <h3>Channel feed preview</h3>
+      <p class="meta" id="pub-feed-note"></p>
+      <div class="formgrid">
+        <div><label for="pub-fd-channel">Channel</label><select id="pub-fd-channel"></select></div>
+      </div>
+      <div class="actions"><button onclick="pubFeedPreview()">Preview public feed</button></div>
+      <div id="pub-feed" style="margin-top:8px">Pick a channel to preview what the owned surfaces would serve.</div>
+    </div>
+  </div>
+  <div class="grid" style="margin-top:10px">
+    <div class="card">
+      <h3>Balance ledger — records only</h3>
+      <p class="meta">Per-channel rows in cents; net = benefits − loss − costs. Records only — no payments are made from here.</p>
+      <div class="formgrid">
+        <div><label for="pub-bl-channel">Channel</label><select id="pub-bl-channel"></select></div>
+        <div><label for="pub-bl-benefits">Benefits (cents)</label><input id="pub-bl-benefits" type="number" min="0" value="0"></div>
+        <div><label for="pub-bl-loss">Loss (cents)</label><input id="pub-bl-loss" type="number" min="0" value="0"></div>
+        <div><label for="pub-bl-costs">Costs (cents)</label><input id="pub-bl-costs" type="number" min="0" value="0"></div>
+        <div><label for="pub-bl-note">Note (optional)</label><input id="pub-bl-note" type="text"></div>
+      </div>
+      <div class="actions"><button onclick="pubRecordBalance()">Record balance row</button></div>
+      <p class="statusline" id="pub-bl-status"></p>
+      <pre class="hist" id="pub-bl-list">Loading…</pre>
+    </div>
+    <div class="card">
+      <h3>Publishing events</h3>
+      <p class="meta">Every publishing action is logged (actor, action, item / channel, time).</p>
+      <pre class="hist" id="pub-ev-list">Loading…</pre>
+    </div>
+  </div>
+
   <p class="note" id="foot-note"></p>
 </div>
 <script>
@@ -959,6 +1046,213 @@ function simRun(){
 
 document.getElementById('rc-fstate').addEventListener('change', renderRecords);
 loadConsole();
+
+// ─── Publishing OS (PT-399) ───────────────────────────────────────
+var PUB = null;
+var PUBPARTNERS = [];
+
+function pubPartners(){
+  return PUBPARTNERS;
+}
+function pubFillSelect(id, rows, labelFn){
+  var el = document.getElementById(id);
+  if (!el) return;
+  var keep = el.value;
+  el.innerHTML = rows.map(function(r){ return '<option value="' + esc(r.id) + '">' + esc(labelFn(r)) + '</option>'; }).join('');
+  if (keep) el.value = keep;
+}
+function pubPartnerLabel(p){ return p.name + ' (' + p.status + ')'; }
+function pubChannelLabel(c){ return c.name + ' · ' + c.category + (c.active ? '' : ' · INACTIVE'); }
+function pubItemLabel(i){ return i.title + ' [' + i.state + ' v' + i.version + ']'; }
+function pubSplitList(v){
+  return v.split(',').map(function(x){ return x.trim(); }).filter(Boolean);
+}
+
+function loadPublishing(){
+  api('/publishing/console').then(function(d){
+    PUB = d;
+    return api('/everywhere/partners');
+  }).then(function(partners){
+    PUBPARTNERS = partners || [];
+    renderPublishing();
+  }).catch(function(e){ showErr(e.message); });
+}
+
+function renderPublishing(){
+  if (!PUB) return;
+  var reg = PUB.registry || {};
+  document.getElementById('pub-note').textContent = reg.note || '';
+  document.getElementById('pub-feed-note').textContent = reg.feedNote || '';
+  var partners = pubPartners();
+  var approved = partners.filter(function(p){ return p.status === 'APPROVED'; });
+  pubFillSelect('pub-ch-partner', approved, pubPartnerLabel);
+  pubFillSelect('pub-it-partner', approved, pubPartnerLabel);
+  pubFillSelect('pub-pm-item', PUB.items || [], pubItemLabel);
+  pubFillSelect('pub-ed-item', PUB.items || [], pubItemLabel);
+  pubFillSelect('pub-pm-channel', PUB.channels || [], pubChannelLabel);
+  pubFillSelect('pub-fd-channel', PUB.channels || [], pubChannelLabel);
+  pubFillSelect('pub-bl-channel', PUB.channels || [], pubChannelLabel);
+  var partnerName = {};
+  partners.forEach(function(p){ partnerName[p.id] = p.name; });
+  var chRows = (PUB.channels || []).map(function(c){
+    var acts = ' <button onclick="pubToggleChannel(\'' + c.id + '\',' + (c.active ? 'false' : 'true') + ')">' + (c.active ? 'Deactivate' : 'Activate') + '</button>';
+    acts += ' <button onclick="pubEditPolicy(\'' + c.id + '\')">Edit blocked list</button>';
+    var blocked = (c.blockedCategories || []).join(', ') || 'none';
+    return esc(c.name) + ' | ' + esc(c.category) + ' | owner ' + esc(partnerName[c.ownerPartnerId] || c.ownerPartnerId) + ' | ' + (c.active ? 'active' : 'INACTIVE') + ' | blocked: ' + esc(blocked) + acts;
+  });
+  document.getElementById('pub-ch-list').innerHTML = chRows.length ? chRows.map(function(r){ return '<div class="mod">' + r + '</div>'; }).join('') : '<p class="meta">No channels yet</p>';
+  var itRows = (PUB.items || []).map(function(i){
+    var acts = '';
+    if (i.state === 'draft' || i.state === 'withdrawn') acts += ' <button onclick="pubItemState(\'' + i.id + '\',\'submit\')">Submit</button>';
+    if (i.state === 'submitted') acts += ' <button onclick="pubItemState(\'' + i.id + '\',\'review\')">Approve (review)</button>';
+    if (i.state !== 'withdrawn') acts += ' <button onclick="pubItemState(\'' + i.id + '\',\'withdraw\')">Withdraw</button>';
+    acts += ' <button onclick="pubFillEdit(\'' + i.id + '\')">Edit…</button>';
+    return (i.sponsored ? '[SPONSORED] ' : '') + esc(i.title) + ' | ' + esc(i.state) + ' v' + esc(i.version) + ' | ' + esc(i.category) + ' | owner ' + esc(partnerName[i.ownerPartnerId] || i.ownerPartnerId) + ' | ' + esc(String(i.releaseAt || '').slice(0, 10)) + ' → ' + esc(String(i.expiryAt || '').slice(0, 10)) + acts;
+  });
+  document.getElementById('pub-it-list').innerHTML = itRows.length ? itRows.map(function(r){ return '<div class="mod">' + r + '</div>'; }).join('') : '<p class="meta">No items yet</p>';
+  var channelName = {};
+  (PUB.channels || []).forEach(function(c){ channelName[c.id] = c.name; });
+  var itemTitle = {};
+  (PUB.items || []).forEach(function(i){ itemTitle[i.id] = i.title; });
+  var pmRows = (PUB.permissions || []).map(function(p){
+    return 'item "' + esc(itemTitle[p.itemId] || p.itemId) + '" → channel "' + esc(channelName[p.channelId] || p.channelId) + '" — ' + (p.approved ? 'PERMITTED' : 'requested (not permitted)');
+  });
+  document.getElementById('pub-pm-list').innerHTML = pmRows.length ? pmRows.map(function(r){ return '<div class="mod">' + r + '</div>'; }).join('') : '<p class="meta">No permission requests yet</p>';
+  var blRows = (PUB.balances || []).map(function(b){
+    return esc(channelName[b.channelId] || b.channelId) + ' | benefits ' + esc(b.benefits) + ' − loss ' + esc(b.loss) + ' − costs ' + esc(b.costs) + ' = net ' + esc(b.netCents) + ' cents' + (b.note ? ' | ' + esc(b.note) : '');
+  });
+  document.getElementById('pub-bl-list').textContent = blRows.length ? blRows.join('\n') : 'No balance rows yet';
+  var evRows = (PUB.events || []).map(function(e){
+    return String(e.createdAt || '').replace('T', ' ').slice(0, 19) + ' | ' + e.action + (e.itemId ? ' | item ' + String(e.itemId).slice(0, 8) : '') + (e.channelId ? ' | channel ' + String(e.channelId).slice(0, 8) : '');
+  });
+  document.getElementById('pub-ev-list').textContent = evRows.length ? evRows.join('\n') : 'No publishing events yet';
+}
+
+function pubCreateChannel(){
+  var st = document.getElementById('pub-ch-status');
+  var body = {
+    partnerId: document.getElementById('pub-ch-partner').value,
+    name: document.getElementById('pub-ch-name').value,
+    category: document.getElementById('pub-ch-cat').value,
+    blocked: pubSplitList(document.getElementById('pub-ch-blocked').value)
+  };
+  api('/publishing/channels', { method: 'POST', body: JSON.stringify(body) }).then(function(){
+    st.textContent = 'Channel created.'; loadPublishing();
+  }).catch(function(e){ st.textContent = e.message; });
+}
+
+function pubToggleChannel(id, active){
+  var on = (active === true || active === 'true');
+  api('/publishing/channels/' + id + '/update', { method: 'POST', body: JSON.stringify({ active: on }) }).then(function(){ loadPublishing(); }).catch(function(e){ showErr(e.message); });
+}
+
+function pubEditPolicy(id){
+  var c = (PUB.channels || []).filter(function(x){ return x.id === id; })[0];
+  if (!c) return;
+  document.getElementById('pub-ch-blocked').value = (c.blockedCategories || []).join(', ');
+  document.getElementById('pub-ch-status').textContent = 'Blocked list for "' + c.name + '" loaded above — edit it, then save with the policy button here:';
+  var st = document.getElementById('pub-ch-status');
+  var btn = document.createElement('button');
+  btn.textContent = 'Save policy for ' + c.name;
+  btn.onclick = function(){
+    api('/publishing/channels/' + id + '/policy', { method: 'POST', body: JSON.stringify({ blocked: pubSplitList(document.getElementById('pub-ch-blocked').value) }) }).then(function(){ st.textContent = 'Policy saved.'; loadPublishing(); }).catch(function(e){ st.textContent = e.message; });
+  };
+  st.appendChild(document.createTextNode(' '));
+  st.appendChild(btn);
+}
+
+function pubCreateItem(){
+  var st = document.getElementById('pub-it-status');
+  var body = {
+    partnerId: document.getElementById('pub-it-partner').value,
+    title: document.getElementById('pub-it-title').value,
+    category: document.getElementById('pub-it-cat').value,
+    body: document.getElementById('pub-it-body').value,
+    sponsored: document.getElementById('pub-it-sponsored').checked
+  };
+  var rel = document.getElementById('pub-it-release').value.trim();
+  var exp = document.getElementById('pub-it-expiry').value.trim();
+  if (rel) body.releaseAt = rel;
+  if (exp) body.expiryAt = exp;
+  api('/publishing/items', { method: 'POST', body: JSON.stringify(body) }).then(function(){
+    st.textContent = 'Item created as draft v1.'; loadPublishing();
+  }).catch(function(e){ st.textContent = e.message; });
+}
+
+function pubItemState(id, op){
+  api('/publishing/items/' + id + '/' + op, { method: 'POST', body: '{}' }).then(function(){ loadPublishing(); }).catch(function(e){ showErr(e.message); });
+}
+
+function pubFillEdit(id){
+  var i = (PUB.items || []).filter(function(x){ return x.id === id; })[0];
+  if (!i) return;
+  document.getElementById('pub-ed-item').value = id;
+  document.getElementById('pub-ed-title').value = i.title;
+  document.getElementById('pub-ed-body').value = i.body;
+  document.getElementById('pub-ed-status').textContent = 'Editing "' + i.title + '" — saving bumps it to v' + (i.version + 1) + ', returns it to draft and resets its channel permissions.';
+}
+
+function pubEditItem(){
+  var st = document.getElementById('pub-ed-status');
+  var id = document.getElementById('pub-ed-item').value;
+  var body = {
+    title: document.getElementById('pub-ed-title').value,
+    body: document.getElementById('pub-ed-body').value
+  };
+  api('/publishing/items/' + id + '/edit', { method: 'POST', body: JSON.stringify(body) }).then(function(){
+    st.textContent = 'Edit saved.'; loadPublishing();
+  }).catch(function(e){ st.textContent = e.message; });
+}
+
+function pubRequest(){
+  var st = document.getElementById('pub-pm-status');
+  var itemId = document.getElementById('pub-pm-item').value;
+  var channelId = document.getElementById('pub-pm-channel').value;
+  api('/publishing/items/' + itemId + '/request', { method: 'POST', body: JSON.stringify({ channelId: channelId }) }).then(function(){
+    st.textContent = 'Requested — the channel owner must still permit it.'; loadPublishing();
+  }).catch(function(e){ st.textContent = e.message; });
+}
+
+function pubPermit(approved){
+  var st = document.getElementById('pub-pm-status');
+  var itemId = document.getElementById('pub-pm-item').value;
+  var channelId = document.getElementById('pub-pm-channel').value;
+  api('/publishing/channels/' + channelId + '/permit', { method: 'POST', body: JSON.stringify({ itemId: itemId, approved: approved }) }).then(function(){
+    st.textContent = approved ? 'Permitted.' : 'Denied.'; loadPublishing();
+  }).catch(function(e){ st.textContent = e.message; });
+}
+
+function pubFeedPreview(){
+  var channelId = document.getElementById('pub-fd-channel').value;
+  var box = document.getElementById('pub-feed');
+  if (!channelId) { box.textContent = 'Create a channel first.'; return; }
+  fetch(API + '/publishing/feed?channel=' + encodeURIComponent(channelId)).then(function(r){ return r.json(); }).then(function(j){
+    var rows = j.data || [];
+    if (!rows.length) { box.textContent = 'The public feed serves nothing for this channel right now — an item must be approved, permitted, in-window and not blocked.'; return; }
+    box.replaceChildren();
+    rows.forEach(function(x){
+      var a = document.createElement('article');
+      a.textContent = (x.sponsored ? 'Sponsored — ' : '') + x.title + ' — ' + x.body;
+      box.appendChild(a);
+    });
+  }).catch(function(e){ box.textContent = e.message; });
+}
+
+function pubRecordBalance(){
+  var st = document.getElementById('pub-bl-status');
+  var body = {
+    channelId: document.getElementById('pub-bl-channel').value,
+    benefits: Number(document.getElementById('pub-bl-benefits').value),
+    loss: Number(document.getElementById('pub-bl-loss').value),
+    costs: Number(document.getElementById('pub-bl-costs').value),
+    note: document.getElementById('pub-bl-note').value || undefined
+  };
+  api('/publishing/balance', { method: 'POST', body: JSON.stringify(body) }).then(function(r){
+    st.textContent = 'Recorded — net ' + r.netCents + ' cents.'; loadPublishing();
+  }).catch(function(e){ st.textContent = e.message; });
+}
+
+loadPublishing();
 </script>
 </body>
 </html>

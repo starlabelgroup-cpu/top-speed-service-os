@@ -5052,6 +5052,10 @@ model EverywherePartner {
   agreementsProposed    EverywhereAgreement[] @relation("AgreementProposer")
   agreementsCounterparty EverywhereAgreement[] @relation("AgreementCounterparty")
 
+  publishingChannels PublishingChannel[]
+  publishingItems    PublishingItem[]
+  publishingBalances PublishingBalanceEntry[]
+
   @@index([status, createdAt])
   @@index([type, status])
 }
@@ -5305,4 +5309,124 @@ model EverywhereSettlement {
   updatedAt    DateTime  @updatedAt
 
   @@index([partnerId, state])
+}
+
+// ─── Ad Share Publishing OS (PT-399, 2026-12-08) ───────────────────
+// The Codex 55 syndication layer, ported from publishing.py (read
+// as reference, never run): channels owned by APPROVED partners,
+// items under admin review inside a release–expiry window, a
+// per-channel permission before anything serves, an event log for
+// every action, and a per-channel balance ledger (records only —
+// no payments). The channel feed is served from this platform; no
+// live external syndication exists in this build.
+
+model PublishingChannel {
+  id                String   @id @default(uuid()) @db.Uuid
+  ownerPartnerId    String   @db.Uuid
+  name              String
+  category          String
+  // The channel's blocked-category policy list (stored case-folded;
+  // the feed compares case-folded, the starter's rule).
+  blockedCategories Json     @default("[]")
+  active            Boolean  @default(true)
+  createdById       String?  @db.Uuid
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  owner       EverywherePartner      @relation(fields: [ownerPartnerId], references: [id], onDelete: Cascade)
+  permissions PublishingPermission[]
+  balances    PublishingBalanceEntry[]
+
+  @@index([ownerPartnerId, createdAt])
+}
+
+model PublishingItem {
+  id             String   @id @default(uuid()) @db.Uuid
+  ownerPartnerId String   @db.Uuid
+  title          String
+  body           String
+  category       String
+  sponsored      Boolean  @default(false)
+  // draft | submitted | approved | withdrawn (the starter's states;
+  // approval lands only through admin review of a submitted item).
+  state          String   @default("draft")
+  releaseAt      DateTime
+  expiryAt       DateTime
+  // Every edit bumps the version, snapshots the new row and resets
+  // the item's channel permissions (the starter's rule).
+  version        Int      @default(1)
+  createdById    String?  @db.Uuid
+  reviewedById   String?  @db.Uuid
+  reviewNote     String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  owner       EverywherePartner       @relation(fields: [ownerPartnerId], references: [id], onDelete: Cascade)
+  versions    PublishingItemVersion[]
+  permissions PublishingPermission[]
+
+  @@index([ownerPartnerId, createdAt])
+  @@index([state, releaseAt])
+}
+
+model PublishingItemVersion {
+  id        String   @id @default(uuid()) @db.Uuid
+  itemId    String   @db.Uuid
+  version   Int
+  snapshot  Json
+  createdAt DateTime @default(now())
+
+  item PublishingItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@unique([itemId, version])
+  @@index([itemId, version])
+}
+
+model PublishingPermission {
+  id        String   @id @default(uuid()) @db.Uuid
+  itemId    String   @db.Uuid
+  channelId String   @db.Uuid
+  // Created false by the item owner's request; only the channel
+  // owner's permit sets it true; an item EDIT resets it to false.
+  approved  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  item    PublishingItem    @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  channel PublishingChannel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+
+  @@unique([itemId, channelId])
+  @@index([channelId, approved])
+}
+
+model PublishingEvent {
+  id        String   @id @default(uuid()) @db.Uuid
+  actorId   String?  @db.Uuid
+  action    String
+  itemId    String?  @db.Uuid
+  channelId String?  @db.Uuid
+  createdAt DateTime @default(now())
+
+  @@index([itemId, createdAt])
+  @@index([channelId, createdAt])
+}
+
+model PublishingBalanceEntry {
+  id             String   @id @default(uuid()) @db.Uuid
+  ownerPartnerId String   @db.Uuid
+  channelId      String   @db.Uuid
+  // Cents, non-negative (service-checked); the net
+  // (benefits − loss − costs) is derived, never stored.
+  benefits       Int
+  loss           Int
+  costs          Int
+  note           String?
+  createdById    String?  @db.Uuid
+  createdAt      DateTime @default(now())
+
+  owner   EverywherePartner @relation(fields: [ownerPartnerId], references: [id], onDelete: Cascade)
+  channel PublishingChannel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+
+  @@index([channelId, createdAt])
+  @@index([ownerPartnerId, createdAt])
 }
