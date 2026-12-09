@@ -877,6 +877,40 @@ for (const property of INTELLIGENCE_PROPERTIES) {
   console.log(`Intelligence HQ: property ${property.id} registered (${property.name}, ${property.origin}).`);
 }
 
+// ─── GeoSearch territories (PT-408; Ramone directive 2026-12-09
+// 01:22 EST: "Open ZIP file and read file. Build all") ───
+// The Codex 62 package seeds its 12 territories INACTIVE with no
+// ZIPs and no boundaries (its own activation rule: verify coverage
+// before activating). The deploy seed is the production write path,
+// so the territories land the same way here: upsert by slug,
+// create-only — a re-deploy never resets a territory staff have
+// since configured. The city set is the LOCKED original-12 matcher
+// list; the package's schema.sql carried Coconut Creek and
+// Deerfield Beach instead of North Lauderdale and Davie (flagged in
+// the PT-408 report, not silently adopted).
+const GEOSEARCH_TERRITORIES = [
+  { city: 'Lauderhill', slug: 'lauderhill' },
+  { city: 'Lauderdale Lakes', slug: 'lauderdale-lakes' },
+  { city: 'Fort Lauderdale', slug: 'fort-lauderdale' },
+  { city: 'Plantation', slug: 'plantation' },
+  { city: 'Sunrise', slug: 'sunrise' },
+  { city: 'Tamarac', slug: 'tamarac' },
+  { city: 'North Lauderdale', slug: 'north-lauderdale' },
+  { city: 'Davie', slug: 'davie' },
+  { city: 'Coral Springs', slug: 'coral-springs' },
+  { city: 'Pompano Beach', slug: 'pompano-beach' },
+  { city: 'Oakland Park', slug: 'oakland-park' },
+  { city: 'Margate', slug: 'margate' },
+];
+for (const territory of GEOSEARCH_TERRITORIES) {
+  await prisma.geoTerritory.upsert({
+    where: { slug: territory.slug },
+    update: {},
+    create: { ...territory, zips: [], active: false, boundary: null },
+  });
+  console.log(`GeoSearch: territory ${territory.slug} seeded (inactive, unverified coverage).`);
+}
+
 // ─── Publishing OS first content (P-93; Ramone approval 2026-12-08
 // 23:28 EST, explicit option tap) ───
 // PT-399 shipped the Publishing OS with zero production content by

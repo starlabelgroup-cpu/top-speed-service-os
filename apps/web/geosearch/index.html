@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top Speed GeoSearch — Top Speed Service OS</title>
+<link rel="icon" href="/favicon.ico">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<style>
+  :root{--bg:#060D1D;--panel:#0B1B33;--panel2:#0E2440;--line:#1D3A5F;--ink:#F5F7FB;--muted:#9DB4D0;--red:#E94E5C;--lime:#B7E33C;--gold:#F5B942}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+  .wrap{max-width:1280px;margin:0 auto;padding:22px 18px 60px}
+  header.top h1{font-size:24px;margin:0}
+  header.top h1 span{color:var(--red)}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:18px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .tile b{display:block;font-size:20px;line-height:1.2}
+  .tile span{color:var(--muted);font-size:12.5px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;align-items:start}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+  .card h3{margin:0 0 4px;font-size:15.5px}
+  .card h2{font-size:18px;margin:0 0 8px}
+  .meta{color:var(--muted);font-size:13px}
+  .meta b{color:var(--ink)}
+  .chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}
+  .ok{color:var(--lime)} .bad{color:var(--red)} .warn{color:var(--gold)}
+  .err{background:#3A0E14;border:1px solid var(--red);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+  .note{color:var(--muted);font-size:13px;margin-top:14px}
+  label{display:block;font-size:12.5px;color:var(--muted);margin:8px 0 3px}
+  input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:8px 10px;font:14px Inter,system-ui,sans-serif}
+  textarea{min-height:64px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .check{display:flex;gap:8px;align-items:center;margin-top:8px}
+  .check input{width:auto}
+  button{background:var(--red);color:#fff;border:0;border-radius:9px;padding:8px 14px;font-weight:700;cursor:pointer;margin-top:10px}
+  button.ghost{background:var(--panel2);border:1px solid var(--line);color:var(--ink)}
+  button.small{padding:4px 10px;margin-top:0;font-size:12.5px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  td,th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .scroll{overflow-x:auto}
+  ul.gates{margin:6px 0;padding-left:18px;color:var(--muted);font-size:13px}
+  .areabtn{display:block;width:100%;text-align:left;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><h1>Top Speed <span>GeoSearch</span></h1></header>
+  <p class="sub">PT-408 — the 12-module location platform (Codex 62). Find appliance repair near you: search runs over <b>verified, active</b> service territories only. All 12 territories start inactive until coverage, ZIP codes and boundaries are verified — activation is Ramone’s call per territory. A GeoSearch request is a record in GeoSearch only; confirmed bookings are made through the <a href="/book" style="color:var(--lime)">Service OS booking intake</a>.</p>
+  <div id="err"></div>
+
+  <div class="card">
+    <h2>Find appliance repair near you</h2>
+    <div class="row">
+      <div><label>City or ZIP</label><input id="gs-location" placeholder="Lauderhill or 33313"></div>
+      <div><label>Appliance</label><select id="gs-service"></select></div>
+    </div>
+    <button id="gs-search">Search coverage</button>
+    <button id="gs-gps" class="ghost">Use my location</button>
+    <div id="gs-results"></div>
+    <div id="gs-bookwrap" hidden>
+      <label>Phone or email</label><input id="gs-contact" maxlength="200">
+      <button id="gs-book">Request service</button>
+    </div>
+    <p class="meta" id="gs-status" aria-live="polite"></p>
+  </div>
+
+  <div id="staff" hidden>
+    <div class="tiles" id="tiles"></div>
+    <div id="main"></div>
+  </div>
+  <p class="note" id="note"></p>
+</div>
+<script>
+var API = 'https://top-speed-service-os.vercel.app/api/v1';
+function token(){ try { return localStorage.getItem('tsos_token') || ''; } catch(e){ return ''; } }
+function esc(x){ return String(x == null ? '' : x).replace(/</g,'&lt;'); }
+function api(path, opts){ opts = opts || {}; opts.headers = { 'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json' }; return fetch(API + path, opts).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error || ('status ' + r.status)); return j.data !== undefined ? j.data : j; }); }); }
+function post(path, body){ return api(path, { method: 'POST', body: JSON.stringify(body || {}) }); }
+function put(path, body){ return api(path, { method: 'PUT', body: JSON.stringify(body || {}) }); }
+function showErr(m){ document.getElementById('err').innerHTML = m ? '<div class="err">' + esc(m) + '</div>' : ''; }
+function chip(st){ var c = (st==='LIVE') ? 'ok' : (st==='NOT_CONNECTED' ? 'bad' : 'warn'); return '<span class="chip ' + c + '">' + esc(st) + '</span>'; }
+
+var SERVICES = ['refrigerator','washer','dryer','oven','dishwasher','freezer','commercial'];
+var sel = document.getElementById('gs-service');
+sel.innerHTML = SERVICES.map(function(s){ return '<option value="' + s + '">' + s + '</option>'; }).join('');
+
+var selectedTerritory = null;
+function runSearch(payload){
+  var status = document.getElementById('gs-status');
+  var results = document.getElementById('gs-results');
+  document.getElementById('gs-bookwrap').hidden = true;
+  results.innerHTML = ''; status.textContent = 'Searching…';
+  payload.service = sel.value;
+  post('/geosearch/search', payload).then(function(r){
+    status.textContent = r.territories.length ? 'Select a service area.' : 'No verified coverage found.';
+    results.innerHTML = r.territories.map(function(t){
+      return '<button class="areabtn ghost" data-territory="' + esc(t.id) + '">' + esc(t.city) + ' — request service</button>';
+    }).join('');
+    Array.prototype.forEach.call(results.querySelectorAll('[data-territory]'), function(b){
+      b.addEventListener('click', function(){ selectedTerritory = b.getAttribute('data-territory'); document.getElementById('gs-bookwrap').hidden = false; });
+    });
+  }).catch(function(e){ status.textContent = e.message; });
+}
+document.getElementById('gs-search').addEventListener('click', function(){
+  var v = document.getElementById('gs-location').value.trim();
+  runSearch(/^\d{5}$/.test(v) ? { zip: v } : { city: v });
+});
+document.getElementById('gs-gps').addEventListener('click', function(){
+  var status = document.getElementById('gs-status');
+  if (!navigator.geolocation) { status.textContent = 'Enter city or ZIP.'; return; }
+  navigator.geolocation.getCurrentPosition(function(p){
+    runSearch({ lat: p.coords.latitude, lon: p.coords.longitude });
+  }, function(){ status.textContent = 'Location unavailable. Enter city or ZIP.'; }, { timeout: 10000 });
+});
+document.getElementById('gs-book').addEventListener('click', function(){
+  var status = document.getElementById('gs-status');
+  post('/geosearch/bookings', { territoryId: selectedTerritory, service: sel.value, contact: document.getElementById('gs-contact').value }).then(function(r){
+    status.textContent = 'Request received: ' + r.id;
+    document.getElementById('gs-bookwrap').hidden = true;
+    if (!document.getElementById('staff').hidden) loadStaff();
+  }).catch(function(e){ status.textContent = e.message; });
+});
+
+function territoryRow(t){
+  return '<tr><td><b>' + esc(t.city) + '</b><br><span class="meta">' + esc(t.slug) + '</span></td>' +
+    '<td>' + (t.active ? '<span class="chip ok">ACTIVE</span>' : '<span class="chip">inactive</span>') + '</td>' +
+    '<td class="meta">' + (t.zips.length ? esc(t.zips.join(', ')) : 'none set') + '</td>' +
+    '<td class="meta">' + (t.boundary ? esc(t.boundary.type) : 'none set') + '</td></tr>';
+}
+function techRow(t){
+  return '<tr><td><b>' + esc(t.name) + '</b><br><span class="meta">' + esc(t.skills.join(', ')) + '</span></td>' +
+    '<td>' + (t.available ? '<span class="chip ok">available</span>' : '<span class="chip">off</span>') + '</td>' +
+    '<td class="meta">' + (t.lat == null ? 'no position' : esc(t.lat) + ', ' + esc(t.lon)) + '</td>' +
+    '<td class="meta">' + esc(t.positionUpdatedAt || '—') + '</td></tr>';
+}
+function bookingRow(b){
+  return '<tr><td class="meta">' + esc(String(b.id).slice(0, 8)) + '…</td><td>' + esc(b.service) + '</td>' +
+    '<td>' + esc(b.status) + '</td><td class="meta">' + esc(b.contact) + '</td>' +
+    '<td>' + (b.status === 'requested' ? '<button class="small" data-dispatch="' + esc(b.id) + '">Dispatch…</button>' : '<span class="meta">assigned</span>') + '</td></tr>';
+}
+
+function loadStaff(){
+  return api('/geosearch/console').then(function(d){
+    document.getElementById('staff').hidden = false;
+    var s = d.summary;
+    document.getElementById('tiles').innerHTML =
+      '<div class="tile"><b>' + s.territoriesActive + ' / ' + s.territoriesTotal + '</b><span>territories active / total</span></div>' +
+      '<div class="tile"><b>' + s.searchEvents + '</b><span>GeoPulse search events</span></div>' +
+      '<div class="tile"><b>' + s.techniciansAvailable + ' / ' + s.technicians + '</b><span>technicians available / total</span></div>' +
+      '<div class="tile"><b>' + s.bookings + '</b><span>GeoSearch requests (not Book OS jobs)</span></div>';
+    var modules = d.modules.map(function(m){ return '<tr><td><b>' + esc(m.key) + '</b></td><td>' + chip(m.state) + '</td><td class="meta">' + esc(m.note) + '</td></tr>'; }).join('');
+    var territories = d.territories.length ? '<div class="scroll"><table><tr><th>Territory</th><th>State</th><th>ZIPs</th><th>Boundary</th></tr>' + d.territories.map(territoryRow).join('') + '</table></div>' : '<p class="meta">No territories.</p>';
+    var techs = d.technicians.length ? '<div class="scroll"><table><tr><th>Technician</th><th>State</th><th>Position (staff only)</th><th>Updated</th></tr>' + d.technicians.map(techRow).join('') + '</table></div>' : '<p class="meta">No technicians yet.</p>';
+    var bookings = d.bookings.length ? '<div class="scroll"><table><tr><th>Request</th><th>Service</th><th>Status</th><th>Contact</th><th></th></tr>' + d.bookings.map(bookingRow).join('') + '</table></div>' : '<p class="meta">No requests yet.</p>';
+    var events = d.events.length ? d.events.map(function(e){ return '<p class="meta">' + esc(e.kind) + ' · territory ' + esc(String(e.territoryId).slice(0, 8)) + '… · <b>' + e.count + '</b></p>'; }).join('') : '<p class="meta">No events yet.</p>';
+    var metrics = d.metrics.length ? d.metrics.slice(0, 20).map(function(m){ return '<p class="meta">' + esc(m.module) + ' · ' + esc(m.metric) + ' · <b>' + esc(m.value) + '</b> · ' + esc(m.observedAt) + '</p>'; }).join('') : '<p class="meta">No metrics yet — GeoRank / GeoAds / GeoExpand ingest manually only.</p>';
+    var providers = d.registry.providers.map(function(p){ return '<p class="meta">' + esc(p.name) + ' <span class="chip bad">' + esc(p.state) + '</span></p>'; }).join('');
+    var gates = d.registry.goLiveGates.map(function(g){ return '<li>' + esc(g) + '</li>'; }).join('');
+    var terrOpts = d.territories.map(function(t){ return '<option value="' + esc(t.id) + '">' + esc(t.city) + '</option>'; }).join('');
+    var techOpts = d.technicians.map(function(t){ return '<option value="' + esc(t.id) + '">' + esc(t.name) + '</option>'; }).join('');
+    var modOpts = d.modules.map(function(m){ return '<option value="' + esc(m.key) + '">' + esc(m.key) + '</option>'; }).join('');
+
+    document.getElementById('main').innerHTML =
+      '<div class="grid">' +
+      '<div class="card"><h2>Modules</h2><div class="scroll"><table><tr><th>Module</th><th>State</th><th>What it honestly is</th></tr>' + modules + '</table></div>' +
+        '<h3 style="margin-top:14px">Providers</h3>' + providers + '</div>' +
+      '<div class="card"><h2>Territories</h2>' + territories +
+        '<h3 style="margin-top:14px">Update territory (verify coverage first)</h3>' +
+        '<label>Territory</label><select id="tu-id">' + terrOpts + '</select>' +
+        '<label>ZIP codes (comma separated, 5-digit)</label><input id="tu-zips">' +
+        '<label>Boundary (GeoJSON Polygon / MultiPolygon, optional)</label><textarea id="tu-boundary"></textarea>' +
+        '<div class="check"><input type="checkbox" id="tu-active"><span>Active</span></div>' +
+        '<button id="tu-save">Save territory</button></div>' +
+      '<div class="card"><h2>Technicians — GeoTrack</h2>' + techs +
+        '<h3 style="margin-top:14px">New technician</h3>' +
+        '<label>Name</label><input id="tc-name">' +
+        '<label>Skills (comma separated service keys)</label><input id="tc-skills" placeholder="refrigerator, washer">' +
+        '<button id="tc-add">Add technician</button>' +
+        '<h3 style="margin-top:14px">Location update</h3>' +
+        '<label>Technician</label><select id="tl-id">' + techOpts + '</select>' +
+        '<div class="row"><div><label>Latitude</label><input id="tl-lat"></div><div><label>Longitude</label><input id="tl-lon"></div></div>' +
+        '<div class="check"><input type="checkbox" id="tl-avail"><span>Available</span></div>' +
+        '<button id="tl-save">Save location</button></div>' +
+      '<div class="card"><h2>GeoMatch</h2>' +
+        '<div class="row"><div><label>Latitude</label><input id="gm-lat"></div><div><label>Longitude</label><input id="gm-lon"></div></div>' +
+        '<label>Service</label><select id="gm-service">' + SERVICES.map(function(x){ return '<option value="' + x + '">' + x + '</option>'; }).join('') + '</select>' +
+        '<button id="gm-run">Run match</button><div id="gm-out"></div>' +
+        '<p class="note">Straight-line distance in meters — never an ETA. Scores sort only; matching never blocks a request.</p></div>' +
+      '<div class="card"><h2>Requests + GeoDispatch</h2>' + bookings +
+        '<div class="row"><div><label>Dispatch to technician</label><select id="dp-tech">' + techOpts + '</select></div></div>' +
+        '<p class="note">Pick “Dispatch…” on a requested row, choose the technician here, then confirm below.</p>' +
+        '<button id="dp-go" class="ghost">Confirm dispatch for selected request</button><p class="meta" id="dp-out"></p></div>' +
+      '<div class="card"><h2>GeoPulse</h2>' + events +
+        '<h3 style="margin-top:14px">Manual metric (GeoRank / GeoAds / GeoExpand)</h3>' +
+        '<label>Module</label><select id="mt-module">' + modOpts + '</select>' +
+        '<label>Territory (optional)</label><select id="mt-terr"><option value="">— none —</option>' + terrOpts + '</select>' +
+        '<div class="row"><div><label>Metric</label><input id="mt-metric"></div><div><label>Value</label><input id="mt-value"></div></div>' +
+        '<button id="mt-add">Ingest metric</button>' + metrics + '</div>' +
+      '<div class="card"><h2>Go-live gates (recorded, not skipped)</h2><ul class="gates">' + gates + '</ul></div>' +
+      '</div>';
+    document.getElementById('note').textContent = d.registry.note;
+
+    document.getElementById('tu-save').addEventListener('click', function(){
+      var zips = document.getElementById('tu-zips').value.split(',').map(function(z){ return z.trim(); }).filter(Boolean);
+      var btxt = document.getElementById('tu-boundary').value.trim();
+      var boundary = null;
+      if (btxt) { try { boundary = JSON.parse(btxt); } catch(e){ showErr('Boundary is not valid JSON'); return; } }
+      put('/geosearch/admin/territories/' + document.getElementById('tu-id').value, { active: document.getElementById('tu-active').checked, zips: zips, boundary: boundary })
+        .then(function(){ showErr(''); loadStaff(); }).catch(function(e){ showErr(e.message); });
+    });
+    document.getElementById('tc-add').addEventListener('click', function(){
+      var skills = document.getElementById('tc-skills').value.split(',').map(function(x){ return x.trim(); }).filter(Boolean);
+      post('/geosearch/admin/technicians', { name: document.getElementById('tc-name').value, skills: skills })
+        .then(function(){ showErr(''); loadStaff(); }).catch(function(e){ showErr(e.message); });
+    });
+    document.getElementById('tl-save').addEventListener('click', function(){
+      put('/geosearch/admin/technicians/' + document.getElementById('tl-id').value + '/location', { lat: parseFloat(document.getElementById('tl-lat').value), lon: parseFloat(document.getElementById('tl-lon').value), available: document.getElementById('tl-avail').checked })
+        .then(function(){ showErr(''); loadStaff(); }).catch(function(e){ showErr(e.message); });
+    });
+    document.getElementById('gm-run').addEventListener('click', function(){
+      post('/geosearch/admin/match', { lat: parseFloat(document.getElementById('gm-lat').value), lon: parseFloat(document.getElementById('gm-lon').value), service: document.getElementById('gm-service').value })
+        .then(function(rows){
+          document.getElementById('gm-out').innerHTML = rows.length ? rows.map(function(r){ return '<p class="meta"><b>' + esc(r.name) + '</b> · ' + esc(Math.round(r.meters)) + ' m</p>'; }).join('') : '<p class="meta">No available, fresh, skill-matching technicians.</p>';
+        }).catch(function(e){ showErr(e.message); });
+    });
+    var dispatchTarget = null;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-dispatch]'), function(b){
+      b.addEventListener('click', function(){ dispatchTarget = b.getAttribute('data-dispatch'); document.getElementById('dp-out').textContent = 'Selected request ' + dispatchTarget.slice(0, 8) + '…'; });
+    });
+    document.getElementById('dp-go').addEventListener('click', function(){
+      if (!dispatchTarget) { document.getElementById('dp-out').textContent = 'Select a request first.'; return; }
+      post('/geosearch/admin/dispatch', { bookingId: dispatchTarget, technicianId: document.getElementById('dp-tech').value })
+        .then(function(){ showErr(''); loadStaff(); }).catch(function(e){ showErr(e.message); });
+    });
+    document.getElementById('mt-add').addEventListener('click', function(){
+      var terr = document.getElementById('mt-terr').value;
+      post('/geosearch/admin/metrics', { module: document.getElementById('mt-module').value, territoryId: terr ? terr : null, metric: document.getElementById('mt-metric').value, value: parseFloat(document.getElementById('mt-value').value) })
+        .then(function(){ showErr(''); loadStaff(); }).catch(function(e){ showErr(e.message); });
+    });
+  }).catch(function(e){ /* signed out or not staff: the public face stays */ });
+}
+if (token()) loadStaff();
+</script>
+</body>
+</html>

@@ -5654,3 +5654,94 @@ model DirectAudit {
 
   @@index([action, createdAt])
 }
+
+// ─── Top Speed GeoSearch (PT-408, Codex 62) ───
+// The 12-module location platform. Territories start INACTIVE with
+// no ZIPs and no boundary (the package's activation rule: verify
+// coverage before activating). The package's PostGIS geometry is a
+// stored GeoJSON boundary (Json) with point-in-polygon evaluated in
+// the service — same coverage semantics, no PostGIS dependency.
+// Technician coordinates are staff-only by construction: no public
+// shape in the service includes them. A GeoBooking is a request
+// record in these tables ONLY — never a Book OS job.
+
+model GeoTerritory {
+  id        String   @id @default(uuid()) @db.Uuid
+  city      String   @unique
+  slug      String   @unique
+  zips      String[] @default([])
+  active    Boolean  @default(false)
+  // GeoJSON Polygon or MultiPolygon, or null (no boundary set).
+  boundary  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  bookings GeoBooking[]
+  events   GeoEvent[]
+  metrics  GeoMetric[]
+
+  @@index([active, city])
+}
+
+model GeoTechnician {
+  id                String    @id @default(uuid()) @db.Uuid
+  name              String
+  skills            String[]
+  available         Boolean   @default(false)
+  // Staff-only position (the package's geography Point, split into
+  // floats). Never exposed on any public route.
+  lat               Float?
+  lon               Float?
+  positionUpdatedAt DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  bookings GeoBooking[]
+
+  @@index([available])
+}
+
+model GeoBooking {
+  id           String   @id @default(uuid()) @db.Uuid
+  territoryId  String   @db.Uuid
+  service      String
+  contact      String
+  // requested | assigned (the package's lifecycle).
+  status       String   @default("requested")
+  technicianId String?  @db.Uuid
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  territory  GeoTerritory   @relation(fields: [territoryId], references: [id], onDelete: Cascade)
+  technician GeoTechnician? @relation(fields: [technicianId], references: [id], onDelete: SetNull)
+
+  @@index([territoryId, createdAt])
+  @@index([status, createdAt])
+}
+
+model GeoEvent {
+  id          String   @id @default(uuid()) @db.Uuid
+  territoryId String   @db.Uuid
+  // 'search' today (GeoPulse); the package's events table kind.
+  kind        String
+  createdAt   DateTime @default(now())
+
+  territory GeoTerritory @relation(fields: [territoryId], references: [id], onDelete: Cascade)
+
+  @@index([territoryId, kind, createdAt])
+}
+
+model GeoMetric {
+  id          String    @id @default(uuid()) @db.Uuid
+  // One of the 12 registry module keys (service-checked).
+  module      String
+  territoryId String?   @db.Uuid
+  metric      String
+  value       Float
+  observedAt  DateTime  @default(now())
+
+  territory GeoTerritory? @relation(fields: [territoryId], references: [id], onDelete: SetNull)
+
+  @@index([module, observedAt])
+  @@index([territoryId, observedAt])
+}
