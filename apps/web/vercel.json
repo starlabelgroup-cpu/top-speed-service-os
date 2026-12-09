@@ -1290,6 +1290,41 @@
       "permanent": true
     },
     {
+      "source": "/property-management/",
+      "destination": "/property-managers",
+      "permanent": true
+    },
+    {
+      "source": "/property/",
+      "destination": "/property-managers",
+      "permanent": true
+    },
+    {
+      "source": "/location/",
+      "destination": "/locations",
+      "permanent": true
+    },
+    {
+      "source": "/bookings/",
+      "destination": "/book",
+      "permanent": true
+    },
+    {
+      "source": "/status/",
+      "destination": "/track",
+      "permanent": true
+    },
+    {
+      "source": "/job-status/",
+      "destination": "/track",
+      "permanent": true
+    },
+    {
+      "source": "/reschedule/",
+      "destination": "/track",
+      "permanent": true
+    },
+    {
       "source": "/",
       "has": [
         {
