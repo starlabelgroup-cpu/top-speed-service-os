@@ -182,6 +182,9 @@ for (const satelliteOrigin of [
   'https://www.fixmyappliancefl.com',
   'https://browardappliancepros.com',
   'https://www.browardappliancepros.com',
+  'https://broward-appliance-services.vercel.app',
+  'https://browardapplianceservice.com',
+  'https://www.browardapplianceservice.com',
   'https://topspeedappliances.com',
   'https://www.topspeedappliances.com',
   // Ads Library streaming surfaces (2026-11-24): the Total Home
