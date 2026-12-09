@@ -38,6 +38,10 @@
   input[type=checkbox]{width:auto}
   .formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
   .banner{background:#2A2008;border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin-bottom:12px;color:var(--gold);font-weight:600}
+  h2.part{font-size:20px;margin:34px 0 4px;padding:10px 14px;background:var(--panel2);border:1px solid var(--red);border-radius:14px}
+  h2.part span{color:var(--red)}
+  .partnote{color:var(--muted);margin:0 0 14px;font-size:13.5px}
+  textarea.snippet{font:12px/1.5 ui-monospace,Menlo,monospace;color:var(--sky)}
   .mods{display:flex;flex-wrap:wrap;gap:6px}
   .mod{border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px;color:var(--muted)}
   .modtile{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
@@ -52,10 +56,19 @@
 <body>
 <div class="wrap">
   <header class="top"><h1>Top Speed <span>Everywhere</span></h1></header>
-  <p class="sub">PT-395 — the owned advertising network: partners under approval, moderated records, an idempotent points ledger, and the Pulse placements (PulseTalk · PulseSearch · PulseReserve · PulseMap · PulseStreet). Google Ads and Meta are registered as DRAFT channel records only.</p>
+  <p class="sub">PT-395 / PT-396 — the owned advertising network: partners under approval, moderated records, an idempotent points ledger, and the Pulse placements (PulseTalk · PulseSearch · PulseReserve · PulseMap · PulseStreet). Its two-part advertising model is <b>Ad Share</b> (named by Ramone, 2026-12-08): Part 1 — partners advertising on Top Speed platforms; Part 2 — Top Speed advertising on partner platforms and setups, through the embed kit. Google Ads and Meta are registered as DRAFT channel records only.</p>
   <div class="banner">NO SPEND FROM HERE — nothing on this page enables, funds or publishes to any ad account. Nothing publishes without staff approval, and every customer-facing placement is labelled Sponsored. The rate card below is the network’s APPROVED advertiser pricing (Ramone, 2026-12-08); repair pricing stays the locked book ($99 diagnostic credited / $210 labor) and the package’s repair-side examples stay illustrative.</div>
   <div id="err"></div>
   <div class="tiles" id="tiles"></div>
+
+  <h2 class="part">Ad <span>Share</span> — the two-part model</h2>
+  <div class="grid">
+    <div class="card"><h3 id="adshare-p1-title">Part 1 — Partners advertising on Top Speed platforms</h3><p class="meta" id="adshare-p1-note"></p></div>
+    <div class="card"><h3 id="adshare-p2-title">Part 2 — Top Speed advertising on partner platforms</h3><p class="meta" id="adshare-p2-note"></p></div>
+  </div>
+
+  <h2 class="part">Ad Share · <span>Part 1</span> — Partners advertising on Top Speed platforms</h2>
+  <p class="partnote">Inbound: partners onboard below, submit records and placements, pass staff moderation, and publish to the owned Pulse surfaces. Every placement carries its rate-card record from the approved card (further down this part). Nothing bills from here.</p>
 
   <h2 class="sec">Partners — advertisers, publishers, ambassadors</h2>
   <div class="grid">
@@ -101,6 +114,7 @@
         <div><label for="rc-city">City</label><input id="rc-city" type="text" placeholder="Lauderhill"></div>
         <div><label for="rc-category">Category</label><input id="rc-category" type="text" placeholder="appliance repair"></div>
         <div><label for="rc-title">Title</label><input id="rc-title" type="text" placeholder="Offer or placement title"></div>
+        <div><label for="rc-rate">Rate-card record (Ad Share Part 1)</label><select id="rc-rate"><option value="">No rate-card item</option></select></div>
       </div>
       <label for="rc-data">Data (JSON) — placements carry <code>{"format":"pulse_talk","keywords":["refrigerator"],"text":"…","url":"/book"}</code>; consent kinds carry <code>{"consent":true}</code></label>
       <textarea id="rc-data" rows="3">{}</textarea>
@@ -126,9 +140,6 @@
     <pre class="hist" id="reserve-days"></pre>
   </div>
 
-  <h2 class="sec">Distribution channels — records only</h2>
-  <div class="modgrid" id="channels"></div>
-
   <h2 class="sec">Rate card — approved advertiser / publisher pricing</h2>
   <div class="card">
     <p class="meta" id="rate-scope"></p>
@@ -136,6 +147,75 @@
     <div class="mods" id="rate-outcomes" style="margin-top:10px"></div>
     <p class="note" id="rate-note"></p>
   </div>
+
+  <h2 class="part">Ad Share · <span>Part 2</span> — Top Speed advertising on partner platforms</h2>
+  <p class="partnote">Outbound / reciprocal: Top Speed campaigns run on partner surfaces and setups — their websites, apps, screens, portals and receipts. Partners place the embed themselves; this system only serves approved live campaigns and tracks the results back. Campaign copy is booking-first and price-book only ($99 diagnostic credited / $210 labor) — the package’s illustrative prices are refused in copy. An embed with no approved live campaign for that partner serves an honest empty state, never filler.</p>
+
+  <h2 class="sec">Outbound campaigns</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>New campaign</h3>
+      <div class="formgrid">
+        <div><label for="cp-title">Title (internal)</label><input id="cp-title" type="text" placeholder="e.g. Winter repair offer"></div>
+        <div><label for="cp-headline">Headline (shown)</label><input id="cp-headline" type="text" placeholder="Fridge not cooling?"></div>
+        <div><label for="cp-city">City</label><input id="cp-city" type="text" placeholder="Lauderhill"></div>
+        <div><label for="cp-category">Category</label><input id="cp-category" type="text" placeholder="appliance repair"></div>
+        <div><label for="cp-cta">CTA text</label><input id="cp-cta" type="text" value="Book service"></div>
+        <div><label for="cp-path">CTA destination</label><input id="cp-path" type="text" value="/book"></div>
+      </div>
+      <label for="cp-body">Body (shown)</label>
+      <textarea id="cp-body" rows="3" placeholder="Top Speed Appliance — same-week appliance repair. $99 diagnostic, credited toward your repair."></textarea>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="cp-demo"> Demo / test campaign (labelled as such everywhere)</label>
+      <div class="actions"><button onclick="campaignCreate()">Create campaign (starts DRAFT)</button></div>
+      <p class="statusline" id="cp-status"></p>
+      <p class="meta">Lifecycle: draft → approved → placed → live → ended. A campaign serves through a partner’s embed only while it is <b>live</b> and that partner’s placement is <b>live</b>.</p>
+    </div>
+    <div class="card">
+      <h3>Campaigns</h3>
+      <div id="cp-list">Loading…</div>
+    </div>
+  </div>
+
+  <h2 class="sec">Partner placements</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>New placement</h3>
+      <div class="formgrid">
+        <div><label for="pl-campaign">Campaign</label><select id="pl-campaign"></select></div>
+        <div><label for="pl-partner">Partner</label><select id="pl-partner"></select></div>
+        <div><label for="pl-surface">Surface type</label><select id="pl-surface"></select></div>
+        <div><label for="pl-dest">Partner surface URL (optional)</label><input id="pl-dest" type="text" placeholder="https://partner.example/page"></div>
+      </div>
+      <div class="actions"><button onclick="placementCreate()">Create placement (starts DRAFT)</button></div>
+      <p class="statusline" id="pl-status"></p>
+      <p class="meta">Lifecycle: draft → placed (the partner has put the embed / QR on their surface) → live → ended. Screen, receipt and portal placements are records — their QR resolves through the tracked go-route.</p>
+    </div>
+    <div class="card">
+      <h3>Placements</h3>
+      <div id="pl-list">Loading…</div>
+    </div>
+  </div>
+
+  <h2 class="sec">Embed kit — per partner</h2>
+  <div class="card">
+    <div class="formgrid">
+      <div><label for="ek-partner">Partner</label><select id="ek-partner"></select></div>
+    </div>
+    <div class="actions"><button onclick="embedKitLoad()">Load embed kit</button></div>
+    <div id="ek-out" style="margin-top:10px"></div>
+  </div>
+
+  <h2 class="sec">Per-partner results</h2>
+  <div class="card">
+    <div class="formgrid">
+      <div><label for="rs-partner">Partner</label><select id="rs-partner"></select></div>
+    </div>
+    <div class="actions"><button onclick="resultsLoad()">Load results</button></div>
+    <pre class="hist" id="rs-out">Pick a partner to see their tracked Ad Share results.</pre>
+  </div>
+
+  <h2 class="sec">Distribution channels — records only</h2>
+  <div class="modgrid" id="channels"></div>
 
   <h2 class="sec">Campaign simulator</h2>
   <div class="card">
@@ -192,6 +272,9 @@ function renderTiles(){
   tiles += '<div class="tile"><b>' + esc(s.records || 0) + '</b><span>records — ' + esc(rs.published || 0) + ' published · ' + esc(rs.submitted || 0) + ' submitted</span></div>';
   tiles += '<div class="tile"><b>' + esc(s.publishedPlacements || 0) + '</b><span>published Pulse placements</span></div>';
   tiles += '<div class="tile"><b>' + esc(s.pulseReserveActive ? 'ON' : 'OFF') + '</b><span>PulseReserve — real windows only, while a placement is published</span></div>';
+  var cb = s.campaignsByState || {};
+  tiles += '<div class="tile"><b>' + esc(s.campaigns || 0) + '</b><span>Ad Share campaigns — ' + esc(cb.live || 0) + ' live · ' + esc(cb.draft || 0) + ' draft</span></div>';
+  tiles += '<div class="tile"><b>' + esc(s.partnerPlacements || 0) + '</b><span>Ad Share partner placements</span></div>';
   tiles += '<div class="tile"><b>' + esc(s.events || 0) + '</b><span>source events recorded</span></div>';
   document.getElementById('tiles').innerHTML = tiles;
 }
@@ -215,7 +298,8 @@ function renderRecords(){
     if (r.state === 'approved' || r.state === 'submitted') acts += ' <button onclick="recordReview(\'' + r.id + '\',\'published\')">Publish</button>';
     if (r.state !== 'cancelled' && r.state !== 'closed') acts += ' <button onclick="recordCancel(\'' + r.id + '\')">Cancel</button>';
     var fmt = r.data && r.data.format ? ' · format ' + r.data.format : '';
-    return r.kind + ' | ' + r.state + ' | ' + r.title + ' | ' + r.city + ' · ' + r.category + fmt + acts;
+    var rate = r.data && r.data.rateCardItem ? ' · rate card: ' + r.data.rateCardItem + (r.data.rateCardPrice ? ' (' + r.data.rateCardPrice + ')' : '') : '';
+    return r.kind + ' | ' + r.state + ' | ' + r.title + ' | ' + r.city + ' · ' + r.category + fmt + rate + acts;
   });
   document.getElementById('rc-list').textContent = rows.length ? rows.join('\n') : 'No records in this view';
 }
@@ -282,6 +366,122 @@ function renderEvents(){
   }).catch(function(){ document.getElementById('ev-list').textContent = 'Event summary unavailable.'; });
 }
 
+var CAMPAIGN_NEXT = { draft: ['approved', 'cancelled'], approved: ['placed', 'live', 'cancelled'], placed: ['live', 'ended', 'cancelled'], live: ['ended', 'cancelled'], ended: [], cancelled: [] };
+var PLACEMENT_NEXT = { draft: ['placed', 'cancelled'], placed: ['live', 'ended', 'cancelled'], live: ['ended', 'cancelled'], ended: [], cancelled: [] };
+
+function renderAdShare(){
+  var as = DATA.adShare || {};
+  if (as.part1) { document.getElementById('adshare-p1-title').textContent = as.part1.title; document.getElementById('adshare-p1-note').textContent = as.part1.note; }
+  if (as.part2) { document.getElementById('adshare-p2-title').textContent = as.part2.title; document.getElementById('adshare-p2-note').textContent = as.part2.note; }
+  var camps = as.campaigns || [];
+  document.getElementById('cp-list').innerHTML = camps.length ? camps.map(function(c){
+    var acts = (CAMPAIGN_NEXT[c.state] || []).map(function(st){
+      return ' <button onclick="campaignState(\'' + c.id + '\',\'' + st + '\')">' + esc(st) + '</button>';
+    }).join('');
+    return '<div class="modtile" style="margin-bottom:8px"><h4>' + (c.isDemo ? '[DEMO] ' : '') + esc(c.title) + ' <span class="chip">' + esc(c.state.toUpperCase()) + '</span></h4>' +
+      '<p class="meta"><b>' + esc(c.headline) + '</b><br>' + esc(c.bodyText) + '<br>' + esc(c.city) + ' · ' + esc(c.category) + ' · CTA “' + esc(c.ctaText) + '” → ' + esc(c.ctaPath) + acts + '</p></div>';
+  }).join('') : '<p class="meta">No campaigns yet</p>';
+  var pls = as.placements || [];
+  document.getElementById('pl-list').innerHTML = pls.length ? pls.map(function(p){
+    var acts = (PLACEMENT_NEXT[p.state] || []).map(function(st){
+      return ' <button onclick="placementState(\'' + p.id + '\',\'' + st + '\')">' + esc(st) + '</button>';
+    }).join('');
+    var camp = p.campaign ? esc(p.campaign.title) + ' (' + esc(p.campaign.state) + ')' : '—';
+    var part = p.partner ? esc(p.partner.name) + ' (' + esc(p.partner.status) + ')' : '—';
+    return '<div class="modtile" style="margin-bottom:8px"><h4>' + esc(p.surfaceType) + ' <span class="chip">' + esc(p.state.toUpperCase()) + '</span></h4>' +
+      '<p class="meta">Campaign: <b>' + camp + '</b><br>Partner: <b>' + part + '</b>' + (p.destinationUrl ? '<br>Surface: ' + esc(p.destinationUrl) : '') + acts + '</p></div>';
+  }).join('') : '<p class="meta">No placements yet</p>';
+}
+
+function fillAdShareSelects(){
+  var as = DATA.adShare || {};
+  var camps = as.campaigns || [];
+  fillSelect('pl-campaign', camps.map(function(c){ return c.id; }), camps.map(function(c){ return c.title + ' (' + c.state + ')'; }));
+  fillSelect('pl-partner', partnerOptions(), partnerLabels());
+  fillSelect('ek-partner', partnerOptions(), partnerLabels());
+  fillSelect('rs-partner', partnerOptions(), partnerLabels());
+  var surfaces = as.surfaceTypes || [];
+  fillSelect('pl-surface', surfaces.map(function(s){ return s.id; }), surfaces.map(function(s){ return s.name; }));
+  var rc = DATA.rateCard || {};
+  var rateEl = document.getElementById('rc-rate');
+  var opts = ['<option value="">No rate-card item</option>'];
+  (rc.monthly || []).forEach(function(t){ opts.push('<option value="' + esc(t.item + '|$' + t.price + t.unit) + '">' + esc(t.item + ' — $' + t.price + t.unit) + '</option>'); });
+  (rc.outcomes || []).forEach(function(o){ opts.push('<option value="' + esc(o.item + '|' + o.range) + '">' + esc(o.item + ' — ' + o.range) + '</option>'); });
+  rateEl.innerHTML = opts.join('');
+}
+
+function campaignCreate(){
+  var body = {
+    title: document.getElementById('cp-title').value,
+    headline: document.getElementById('cp-headline').value,
+    bodyText: document.getElementById('cp-body').value,
+    ctaText: document.getElementById('cp-cta').value || undefined,
+    ctaPath: document.getElementById('cp-path').value || undefined,
+    city: document.getElementById('cp-city').value,
+    category: document.getElementById('cp-category').value,
+    isDemo: document.getElementById('cp-demo').checked
+  };
+  var st = document.getElementById('cp-status');
+  api('/everywhere/campaigns', { method: 'POST', body: JSON.stringify(body) }).then(function(c){
+    st.innerHTML = '<span class="ok">Created</span> <b>' + esc(c.title) + '</b> · ' + esc(c.state);
+    loadConsole();
+  }).catch(function(e){ st.innerHTML = '<span class="bad">' + esc(e.message) + '</span>'; });
+}
+
+function campaignState(id, state){
+  api('/everywhere/campaigns/' + id + '/state', { method: 'POST', body: JSON.stringify({ state: state }) }).then(function(){ loadConsole(); }).catch(function(e){ showErr(e.message); });
+}
+
+function placementCreate(){
+  var body = {
+    campaignId: document.getElementById('pl-campaign').value,
+    partnerId: document.getElementById('pl-partner').value,
+    surfaceType: document.getElementById('pl-surface').value,
+    destinationUrl: document.getElementById('pl-dest').value || null
+  };
+  var st = document.getElementById('pl-status');
+  api('/everywhere/placements', { method: 'POST', body: JSON.stringify(body) }).then(function(p){
+    st.innerHTML = '<span class="ok">Created</span> placement · ' + esc(p.state);
+    loadConsole();
+  }).catch(function(e){ st.innerHTML = '<span class="bad">' + esc(e.message) + '</span>'; });
+}
+
+function placementState(id, state){
+  api('/everywhere/placements/' + id + '/state', { method: 'POST', body: JSON.stringify({ state: state }) }).then(function(){ loadConsole(); }).catch(function(e){ showErr(e.message); });
+}
+
+function embedKitLoad(){
+  var id = document.getElementById('ek-partner').value;
+  var out = document.getElementById('ek-out');
+  if (!id) { out.innerHTML = '<p class="meta">No partners yet — create one in Part 1 first.</p>'; return; }
+  api('/everywhere/partners/' + id + '/embed-kit').then(function(k){
+    var serving = k.servingNow ? '<span class="ok">Serving now:</span> <b>' + esc(k.servingNow.campaignTitle) + '</b>' : '<span class="warn">Nothing live for this partner yet — the embed shows its honest empty state.</span>';
+    out.innerHTML =
+      '<p class="meta">Partner <b>' + esc(k.partner.name) + '</b> · ' + esc(k.partner.status) + ' · source code <code>' + esc(k.partner.sourceCode) + '</code>' + (k.partner.isDemo ? ' · [DEMO]' : '') + '<br>' + serving + '</p>' +
+      '<label>Embed URL (also the hosted landing destination)</label><input type="text" readonly value="' + esc(k.embedUrl) + '">' +
+      '<label>Copy-ready snippet — the partner pastes this into their own site or app</label><textarea class="snippet" rows="3" readonly>' + esc(k.snippet) + '</textarea>' +
+      '<label>QR / share destination (screens, receipts, portals) — resolves through the tracked go-route</label><input type="text" readonly value="' + esc(k.qrUrl) + '">' +
+      '<p class="note">' + esc(k.note) + '</p>' +
+      '<div class="actions"><a href="' + esc(k.embedUrl) + '" target="_blank" rel="noopener"><button type="button">Preview the embed</button></a></div>';
+  }).catch(function(e){ out.innerHTML = '<p class="statusline"><span class="bad">' + esc(e.message) + '</span></p>'; });
+}
+
+function resultsLoad(){
+  var id = document.getElementById('rs-partner').value;
+  var out = document.getElementById('rs-out');
+  if (!id) { out.textContent = 'No partners yet.'; return; }
+  api('/everywhere/partners/' + id + '/results').then(function(r){
+    var lines = [];
+    lines.push(r.partner.name + ' · ' + r.partner.status + ' · code ' + r.partner.sourceCode);
+    var t = r.totals || {};
+    lines.push('Totals — served ' + (t.served || 0) + ' · click ' + (t.click || 0) + ' · visit ' + (t.visit || 0));
+    (r.campaigns || []).forEach(function(c){ lines.push('Campaign “' + c.title + '” (' + (c.state || '—') + ') — served ' + c.served + ' · clicks ' + c.click); });
+    (r.placements || []).forEach(function(p){ lines.push('Placement ' + p.surfaceType + ' · ' + p.state + (p.destinationUrl ? ' · ' + p.destinationUrl : '')); });
+    lines.push(r.note);
+    out.textContent = lines.join('\n');
+  }).catch(function(e){ out.textContent = 'Results unavailable: ' + e.message; });
+}
+
 function loadConsole(){
   api('/everywhere/console').then(function(d){
     DATA = d;
@@ -299,6 +499,8 @@ function loadConsole(){
     renderRateCard();
     renderRegistry();
     renderEvents();
+    renderAdShare();
+    fillAdShareSelects();
   }).catch(function(e){ showErr(e.message); });
 }
 
@@ -341,6 +543,12 @@ function recordCreate(){
   var data = {};
   try { data = JSON.parse(document.getElementById('rc-data').value || '{}'); }
   catch(e){ document.getElementById('rc-status').innerHTML = '<span class="bad">Data is not valid JSON</span>'; return; }
+  var rateSel = document.getElementById('rc-rate');
+  if (rateSel && rateSel.value) {
+    var parts = rateSel.value.split('|');
+    data.rateCardItem = parts[0];
+    if (parts[1]) data.rateCardPrice = parts[1];
+  }
   var body = {
     partnerId: document.getElementById('rc-partner').value,
     kind: document.getElementById('rc-kind').value,

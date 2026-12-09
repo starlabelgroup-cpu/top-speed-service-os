@@ -5028,8 +5028,9 @@ model EverywherePartner {
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 
-  records EverywhereRecord[]
-  points  EverywherePointsEntry[]
+  records    EverywhereRecord[]
+  points     EverywherePointsEntry[]
+  placements EverywherePartnerPlacement[]
 
   @@index([status, createdAt])
   @@index([type, status])
@@ -5098,4 +5099,61 @@ model EverywhereAudit {
   createdAt  DateTime @default(now())
 
   @@index([targetType, targetId])
+}
+
+// ─── Ad Share Part 2 (PT-396, 2026-12-08) ──────────────────────────
+// Outbound campaigns: Top Speed's own offers, destined for partner
+// surfaces. Copy is price-book only (service-checked). Lifecycle:
+// draft → approved → placed → live → ended (cancelled from any
+// non-final state). A campaign serves through a partner's embed
+// only while the campaign is `live` AND that partner's placement
+// is `live` AND the partner is APPROVED.
+model EverywhereCampaign {
+  id           String   @id @default(uuid()) @db.Uuid
+  title        String
+  headline     String
+  bodyText     String
+  ctaText      String   @default("Book service")
+  // Where the embed's call to action lands — a path on the flagship
+  // site (default /book) or an https URL on it.
+  ctaPath      String   @default("/book")
+  city         String
+  category     String
+  state        String   @default("draft")
+  isDemo       Boolean  @default(false)
+  createdById  String?  @db.Uuid
+  reviewedById String?  @db.Uuid
+  reviewNote   String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  placements EverywherePartnerPlacement[]
+
+  @@index([state, createdAt])
+}
+
+// One partner's placement of one Ad Share campaign on one of the
+// partner's own surfaces (web embed, screen, receipt, portal).
+// States: draft → placed → live → ended (cancelled likewise). The
+// partner places the embed themselves — this record is the state
+// and the tracking identity, never an action on their property.
+model EverywherePartnerPlacement {
+  id             String   @id @default(uuid()) @db.Uuid
+  campaignId     String   @db.Uuid
+  partnerId      String   @db.Uuid
+  // web | screen | receipt | portal (registry-checked).
+  surfaceType    String   @default("web")
+  // Where the partner's surface lives (their page / screen / portal
+  // URL), recorded for the embed kit and the QR destination.
+  destinationUrl String?
+  state          String   @default("draft")
+  createdById    String?  @db.Uuid
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  campaign EverywhereCampaign  @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  partner  EverywherePartner @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+
+  @@index([partnerId, state])
+  @@index([campaignId, state])
 }

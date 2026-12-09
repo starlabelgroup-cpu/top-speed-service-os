@@ -33,21 +33,41 @@
 //    against it in this build;
 //  - channels are records: nothing here enables, funds or spends in
 //    any ad account (Slice 3).
+// PT-396 (2026-12-08) organises the network into the two-part model
+// Ramone named Ad Share: Part 1 is the PT-395 inbound network above;
+// Part 2 (below) is outbound — Top Speed campaigns on partner
+// surfaces through the embed kit. Part 2 rules:
+//  - a campaign serves through a partner's embed ONLY while the
+//    campaign is live AND that partner's placement is live AND the
+//    partner is APPROVED; every other state serves an honest empty
+//    state — never filler;
+//  - campaign copy is booking-first and price-book only: the
+//    package's illustrative figures are refused in copy;
+//  - partners place the embed themselves — nothing here publishes
+//    onto a partner's property; the system serves and tracks only;
+//  - embed clicks land in the same attribution contract as
+//    PulseStreet (?source= plus the standard utm set).
 
 import { everywhereRepo } from '../db/everywhereRepo.js';
 import { adNetworkRepo } from '../db/adNetworkRepo.js';
 import { getWindowAvailability, newYorkNow } from './availability.js';
 import { APPOINTMENT_WINDOWS } from './bookos.js';
 import {
+  EVERYWHERE_AD_SHARE,
   EVERYWHERE_ADGRID,
   EVERYWHERE_ADGRID_NOTE,
   EVERYWHERE_BUSINESS_KINDS,
+  EVERYWHERE_CAMPAIGN_FORBIDDEN_PRICE_PATTERNS,
+  EVERYWHERE_CAMPAIGN_STATES,
+  EVERYWHERE_CAMPAIGN_TRANSITIONS,
   EVERYWHERE_CHANNELS,
   EVERYWHERE_CONSENT_KINDS,
   EVERYWHERE_EVENT_KINDS,
   EVERYWHERE_KINDS,
   EVERYWHERE_MODULES,
   EVERYWHERE_NOTE,
+  EVERYWHERE_PARTNER_PLACEMENT_STATES,
+  EVERYWHERE_PARTNER_PLACEMENT_TRANSITIONS,
   EVERYWHERE_PARTNER_STATES,
   EVERYWHERE_PARTNER_TYPES,
   EVERYWHERE_PLACEMENT_FORMATS,
@@ -60,6 +80,7 @@ import {
   EVERYWHERE_SIMULATOR_RANGES,
   EVERYWHERE_SPONSORED_KINDS,
   EVERYWHERE_STATES,
+  EVERYWHERE_SURFACE_TYPES,
 } from '../data/everywhereRegistry.js';
 
 function fail(status, code, message, extra) {
@@ -448,6 +469,236 @@ export async function recordStreetClick(sourceCode) {
   await everywhereRepo.createEvent({ kind: 'click', sourceCode: partner.sourceCode, recordId: null }).catch(() => {});
 }
 
+// ─── Ad Share Part 2: outbound campaigns + partner placements ──────
+
+function assertCampaignCopy(...texts) {
+  const joined = texts.filter((t) => typeof t === 'string').join('\n');
+  for (const pattern of EVERYWHERE_CAMPAIGN_FORBIDDEN_PRICE_PATTERNS) {
+    if (pattern.test(joined)) {
+      throw fail(400, 'ILLUSTRATIVE_PRICE_IN_COPY', 'Campaign copy may not carry the package’s illustrative prices ($89 / $79 / $95). Top Speed offer copy is the locked price book only: $99 diagnostic credited toward the repair / $210 flat labor.');
+    }
+  }
+}
+
+export async function createCampaign(input, actorId) {
+  const title = clean(input?.title, 'title');
+  const headline = clean(input?.headline, 'headline');
+  const bodyText = clean(input?.bodyText, 'bodyText', 1000);
+  const ctaText = input?.ctaText == null ? 'Book service' : clean(input.ctaText, 'ctaText', 60);
+  assertCampaignCopy(title, headline, bodyText, ctaText);
+  const ctaPath = input?.ctaPath == null ? '/book' : clean(input.ctaPath, 'ctaPath', 500);
+  if (!ctaPath.startsWith('/') && !/^https:\/\//i.test(ctaPath)) {
+    throw fail(400, 'INVALID_DESTINATION', 'Campaign destination must be a site path or an https URL');
+  }
+  const campaign = await everywhereRepo.createCampaign({
+    title,
+    headline,
+    bodyText,
+    ctaText,
+    ctaPath,
+    city: clean(input?.city, 'city'),
+    category: clean(input?.category, 'category'),
+    isDemo: input?.isDemo === true,
+    createdById: actorId ?? null,
+  });
+  await everywhereRepo.createAudit({ actorId, action: 'campaign_created', targetType: 'campaign', targetId: campaign.id });
+  return campaign;
+}
+
+export async function listCampaigns(filters = {}) {
+  const state = typeof filters.state === 'string' && filters.state ? filters.state : null;
+  if (state && !EVERYWHERE_CAMPAIGN_STATES.includes(state)) {
+    throw fail(400, 'INVALID_STATE', 'State must be one of: ' + EVERYWHERE_CAMPAIGN_STATES.join(', '));
+  }
+  return everywhereRepo.listCampaigns({ state });
+}
+
+export async function transitionCampaign(id, input, actorId) {
+  const state = typeof input?.state === 'string' ? input.state.trim().toLowerCase() : '';
+  if (!EVERYWHERE_CAMPAIGN_STATES.includes(state)) {
+    throw fail(400, 'INVALID_STATE', 'State must be one of: ' + EVERYWHERE_CAMPAIGN_STATES.join(', '));
+  }
+  const campaign = await everywhereRepo.getCampaign(id);
+  if (!campaign) throw fail(404, 'CAMPAIGN_NOT_FOUND', 'Campaign not found');
+  const allowed = EVERYWHERE_CAMPAIGN_TRANSITIONS[campaign.state] || [];
+  if (!allowed.includes(state)) {
+    throw fail(400, 'INVALID_TRANSITION', `Campaign in state ${campaign.state} cannot move to ${state}`);
+  }
+  const updated = await everywhereRepo.updateCampaign(id, {
+    state,
+    reviewedById: actorId ?? null,
+    reviewNote: optionalClean(input?.note, 1000),
+  });
+  await everywhereRepo.createAudit({ actorId, action: `campaign_${state}`, targetType: 'campaign', targetId: id });
+  return updated;
+}
+
+export async function createPlacement(input, actorId) {
+  const campaign = await everywhereRepo.getCampaign(String(input?.campaignId || ''));
+  if (!campaign) throw fail(404, 'CAMPAIGN_NOT_FOUND', 'Campaign not found');
+  const partner = await everywhereRepo.getPartner(String(input?.partnerId || ''));
+  if (!partner) throw fail(404, 'PARTNER_NOT_FOUND', 'Partner not found');
+  const surfaceType = typeof input?.surfaceType === 'string' ? input.surfaceType.trim().toLowerCase() : 'web';
+  if (!EVERYWHERE_SURFACE_TYPES.some((s) => s.id === surfaceType)) {
+    throw fail(400, 'INVALID_SURFACE_TYPE', 'Surface type must be one of: ' + EVERYWHERE_SURFACE_TYPES.map((s) => s.id).join(', '));
+  }
+  const destinationUrl = optionalClean(input?.destinationUrl, 500);
+  if (destinationUrl && !/^https:\/\//i.test(destinationUrl)) {
+    throw fail(400, 'INVALID_DESTINATION', 'Placement destination must be an https URL');
+  }
+  const placement = await everywhereRepo.createPlacement({
+    campaignId: campaign.id,
+    partnerId: partner.id,
+    surfaceType,
+    destinationUrl,
+    createdById: actorId ?? null,
+  });
+  await everywhereRepo.createAudit({ actorId, action: 'placement_created', targetType: 'placement', targetId: placement.id });
+  return placement;
+}
+
+export async function listPlacements(filters = {}) {
+  return everywhereRepo.listPlacements({
+    partnerId: typeof filters.partnerId === 'string' && filters.partnerId ? filters.partnerId : null,
+    campaignId: typeof filters.campaignId === 'string' && filters.campaignId ? filters.campaignId : null,
+    state: typeof filters.state === 'string' && filters.state ? filters.state : null,
+  });
+}
+
+export async function transitionPlacement(id, input, actorId) {
+  const state = typeof input?.state === 'string' ? input.state.trim().toLowerCase() : '';
+  if (!EVERYWHERE_PARTNER_PLACEMENT_STATES.includes(state)) {
+    throw fail(400, 'INVALID_STATE', 'State must be one of: ' + EVERYWHERE_PARTNER_PLACEMENT_STATES.join(', '));
+  }
+  const placement = await everywhereRepo.getPlacement(id);
+  if (!placement) throw fail(404, 'PLACEMENT_NOT_FOUND', 'Placement not found');
+  const allowed = EVERYWHERE_PARTNER_PLACEMENT_TRANSITIONS[placement.state] || [];
+  if (!allowed.includes(state)) {
+    throw fail(400, 'INVALID_TRANSITION', `Placement in state ${placement.state} cannot move to ${state}`);
+  }
+  const updated = await everywhereRepo.updatePlacement(id, { state });
+  await everywhereRepo.createAudit({ actorId, action: `placement_${state}`, targetType: 'placement', targetId: id });
+  return updated;
+}
+
+export async function partnerBySourceCode(sourceCode) {
+  return everywhereRepo.getPartnerBySourceCode(String(sourceCode || ''));
+}
+
+// The one serving rule for the embed kit: the partner is APPROVED,
+// a placement for this partner is `live`, and its campaign is
+// `live`. Anything else serves nothing. When several qualify, the
+// most recently created live placement wins (deterministic).
+export async function embedCampaignForPartner(sourceCode) {
+  const partner = await everywhereRepo.getPartnerBySourceCode(String(sourceCode || ''));
+  if (!partner || partner.status !== 'APPROVED') return null;
+  const placements = await everywhereRepo.listPlacements({ partnerId: partner.id, state: 'live', limit: 50 });
+  for (const placement of placements) {
+    const campaign = await everywhereRepo.getCampaign(placement.campaignId);
+    if (campaign && campaign.state === 'live') {
+      return { partner, placement, campaign };
+    }
+  }
+  return null;
+}
+
+// The embed click target: the campaign's destination carrying
+// ?source= plus the standard utm set — the existing attribution
+// contract, exactly as PulseStreet builds it. Null when the embed
+// is not serving for this partner (unknown code, unapproved
+// partner, or no live placement/campaign pair).
+export async function embedClickTarget(sourceCode) {
+  const serving = await embedCampaignForPartner(sourceCode);
+  if (!serving) return null;
+  const { partner, campaign } = serving;
+  const base = /^https:\/\//i.test(campaign.ctaPath)
+    ? campaign.ctaPath
+    : `https://topspeedserviceos.com${campaign.ctaPath.startsWith('/') ? campaign.ctaPath : `/${campaign.ctaPath}`}`;
+  const url = new URL(base);
+  url.searchParams.set('source', partner.sourceCode);
+  url.searchParams.set('utm_source', 'everywhere');
+  url.searchParams.set('utm_medium', 'ad_share_embed');
+  url.searchParams.set('utm_campaign', slugify(campaign.title));
+  url.searchParams.set('utm_content', partner.sourceCode);
+  return { ...serving, target: url.toString() };
+}
+
+export async function recordEmbedServed(sourceCode) {
+  const serving = await embedCampaignForPartner(sourceCode);
+  if (!serving) return;
+  await everywhereRepo.createEvent({ kind: 'served', sourceCode: serving.partner.sourceCode, recordId: serving.campaign.id }).catch(() => {});
+}
+
+export async function recordEmbedClick(sourceCode) {
+  const serving = await embedCampaignForPartner(sourceCode);
+  if (!serving) return;
+  await everywhereRepo.createEvent({ kind: 'click', sourceCode: serving.partner.sourceCode, recordId: serving.campaign.id }).catch(() => {});
+}
+
+const EMBED_API_BASE = 'https://top-speed-service-os.vercel.app/api/v1';
+
+// The partner embed kit: everything a partner needs to place Ad
+// Share on their own property — the embed URL, a copy-ready iframe
+// snippet, the tracked QR / share destination (the PulseStreet
+// go-route), and the hosted landing destination (the embed URL
+// itself, which renders as a page). Pepper never places any of
+// this on the partner's property; the partner pastes it.
+export async function partnerEmbedKit(partnerId) {
+  const partner = await everywhereRepo.getPartner(String(partnerId || ''));
+  if (!partner) throw fail(404, 'PARTNER_NOT_FOUND', 'Partner not found');
+  const embedUrl = `${EMBED_API_BASE}/everywhere/embed/${partner.sourceCode}`;
+  const qrUrl = `https://topspeedserviceos.com/api/v1/everywhere/go/${partner.sourceCode}`;
+  const placements = await everywhereRepo.listPlacements({ partnerId: partner.id, limit: 100 });
+  const enriched = [];
+  for (const placement of placements) {
+    const campaign = await everywhereRepo.getCampaign(placement.campaignId);
+    enriched.push({ ...placement, campaign: campaign ? { id: campaign.id, title: campaign.title, state: campaign.state } : null });
+  }
+  const serving = await embedCampaignForPartner(partner.sourceCode);
+  return {
+    partner: { id: partner.id, name: partner.name, type: partner.type, status: partner.status, sourceCode: partner.sourceCode, isDemo: partner.isDemo },
+    embedUrl,
+    snippet: `<iframe src="${embedUrl}" title="Top Speed Appliance — Ad Share" width="340" height="220" style="border:0;border-radius:12px;max-width:100%" loading="lazy"></iframe>`,
+    qrUrl,
+    note: 'Partners place the embed themselves — nothing is published onto a partner’s property from here. The embed serves only an approved live Ad Share campaign for this partner; with none live it shows an honest empty state. The QR destination resolves through the tracked go-route and lands in the booking attribution contract.',
+    servingNow: serving ? { campaignId: serving.campaign.id, campaignTitle: serving.campaign.title, placementId: serving.placement.id } : null,
+    placements: enriched,
+  };
+}
+
+// Per-partner Ad Share results: the partner's tracked events
+// (visit / click / served) in total and per campaign, plus their
+// placements. Bookings themselves land in the booking system under
+// the standard attribution columns — this view is the network's
+// own event record, and says so.
+export async function partnerResults(partnerId) {
+  const partner = await everywhereRepo.getPartner(String(partnerId || ''));
+  if (!partner) throw fail(404, 'PARTNER_NOT_FOUND', 'Partner not found');
+  const events = await everywhereRepo.listEventsBySource(partner.sourceCode, 500);
+  const totals = {};
+  const byCampaign = {};
+  for (const e of events) {
+    totals[e.kind] = (totals[e.kind] || 0) + 1;
+    if (e.recordId) {
+      byCampaign[e.recordId] = byCampaign[e.recordId] || { served: 0, click: 0, visit: 0 };
+      if (byCampaign[e.recordId][e.kind] != null) byCampaign[e.recordId][e.kind] += 1;
+    }
+  }
+  const campaigns = [];
+  for (const [campaignId, counts] of Object.entries(byCampaign)) {
+    const campaign = await everywhereRepo.getCampaign(campaignId);
+    campaigns.push({ campaignId, title: campaign ? campaign.title : null, state: campaign ? campaign.state : null, ...counts });
+  }
+  const placements = await everywhereRepo.listPlacements({ partnerId: partner.id, limit: 100 });
+  return {
+    partner: { id: partner.id, name: partner.name, status: partner.status, sourceCode: partner.sourceCode },
+    totals,
+    campaigns,
+    placements,
+    note: 'Event counts recorded by the Everywhere network for this partner’s source code. Bookings land in the booking system under the standard attribution (source + utm) carried by the go-route and the embed click.',
+  };
+}
+
 // ─── Campaign simulator (Part I §7 formulas) ───────────────────────
 
 export function campaignSimulator(input) {
@@ -507,6 +758,22 @@ export async function everywhereConsole() {
   const partnersByStatus = {};
   for (const p of partners) partnersByStatus[p.status] = (partnersByStatus[p.status] || 0) + 1;
   const publishedPlacements = records.filter((r) => r.kind === 'placement' && r.state === 'published');
+  const campaigns = await everywhereRepo.listCampaigns({ limit: 100 });
+  const campaignsByState = {};
+  for (const c of campaigns) campaignsByState[c.state] = (campaignsByState[c.state] || 0) + 1;
+  const partnerPlacements = await everywhereRepo.listPlacements({ limit: 200 });
+  const placementsByState = {};
+  for (const p of partnerPlacements) placementsByState[p.state] = (placementsByState[p.state] || 0) + 1;
+  const enrichedPlacements = [];
+  for (const placement of partnerPlacements.slice(0, 50)) {
+    const campaign = campaigns.find((c) => c.id === placement.campaignId) || (await everywhereRepo.getCampaign(placement.campaignId));
+    const partner = partners.find((p) => p.id === placement.partnerId);
+    enrichedPlacements.push({
+      ...placement,
+      campaign: campaign ? { id: campaign.id, title: campaign.title, state: campaign.state } : null,
+      partner: partner ? { id: partner.id, name: partner.name, status: partner.status, sourceCode: partner.sourceCode } : null,
+    });
+  }
   return {
     note: EVERYWHERE_NOTE,
     summary: {
@@ -517,9 +784,21 @@ export async function everywhereConsole() {
       publishedPlacements: publishedPlacements.length,
       pulseReserveActive: publishedPlacements.some((r) => r.data?.format === 'pulse_reserve'),
       events: await everywhereRepo.countEvents(),
+      campaigns: campaigns.length,
+      campaignsByState,
+      partnerPlacements: partnerPlacements.length,
+      placementsByState,
     },
     partners,
     recentRecords: records.slice(0, 25),
+    adShare: {
+      ...EVERYWHERE_AD_SHARE,
+      campaignStates: EVERYWHERE_CAMPAIGN_STATES,
+      placementStates: EVERYWHERE_PARTNER_PLACEMENT_STATES,
+      surfaceTypes: EVERYWHERE_SURFACE_TYPES,
+      campaigns,
+      placements: enrichedPlacements,
+    },
     placementFormats: EVERYWHERE_PLACEMENT_FORMATS,
     kinds: EVERYWHERE_KINDS,
     publicKinds: EVERYWHERE_PUBLIC_KINDS,

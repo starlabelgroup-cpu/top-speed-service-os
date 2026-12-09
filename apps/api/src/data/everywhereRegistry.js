@@ -11,7 +11,72 @@
 // and no package figure is used in any computation or customer copy.
 
 export const EVERYWHERE_NOTE =
-  'Top Speed Everywhere (PT-395): the owned advertising network layer. Nothing publishes without staff approval, no channel spends from here, and every customer-facing placement is labeled Sponsored. The network rate card below is Ramone-approved advertiser/publisher pricing for advertising services; the package’s repair-side examples and performance figures stay illustrative, and the locked repair price book governs every repair price.';
+  'Top Speed Everywhere (PT-395): the owned advertising network layer. Nothing publishes without staff approval, no channel spends from here, and every customer-facing placement is labeled Sponsored. The network rate card below is Ramone-approved advertiser/publisher pricing for advertising services; the package’s repair-side examples and performance figures stay illustrative, and the locked repair price book governs every repair price. Its two-part advertising model is named Ad Share (Ramone, 2026-12-08): Part 1 — partners advertising on Top Speed platforms; Part 2 — Top Speed advertising on partner platforms and setups, served through the partner embed kit and tracked back into the Service OS (PT-396).';
+
+// ─── Ad Share — the two-part model (PT-396) ────────────────────────
+// Named by Ramone 2026-12-08 21:56 EST (final name, by option tap;
+// it supersedes the "Shared Advertising" wording used minutes
+// earlier). Part 1 is the PT-395 inbound network organised under
+// this name; Part 2 is the outbound build: Top Speed campaigns on
+// partner surfaces via the embed kit (the package's FlyCast
+// pattern). Display naming only — no route, model or behaviour in
+// Part 1 changed when the name landed.
+export const EVERYWHERE_AD_SHARE = {
+  name: 'Ad Share',
+  namedBy: 'Ramone',
+  namedAt: '2026-12-08',
+  part1: {
+    title: 'Part 1 — Partners advertising on Top Speed platforms',
+    note: 'Inbound: external businesses and publishers onboard as partners, submit placements, pass staff moderation, and publish to the owned Pulse surfaces (PulseTalk, PulseSearch, PulseReserve, PulseMap, FlyWall via FLY). Each placement carries its rate-card record from the approved card. Nothing bills from here.',
+  },
+  part2: {
+    title: 'Part 2 — Top Speed advertising on partner platforms',
+    note: 'Outbound / reciprocal: Top Speed campaigns run on partner surfaces and setups — their websites, apps, screens, portals and receipts — through the partner embed kit. Partners place the embed themselves; this system only serves approved live campaigns and tracks the results back. Campaign copy is booking-first and price-book only. An embed with no approved live campaign for that partner serves an honest empty state, never filler.',
+  },
+};
+
+// Ad Share campaign lifecycle (Part 2): draft → approved (staff) →
+// placed → live → ended; cancelled is reachable from any non-final
+// state. The embed serves a campaign only in `live`.
+export const EVERYWHERE_CAMPAIGN_STATES = ['draft', 'approved', 'placed', 'live', 'ended', 'cancelled'];
+export const EVERYWHERE_CAMPAIGN_TRANSITIONS = {
+  draft: ['approved', 'cancelled'],
+  approved: ['placed', 'live', 'cancelled'],
+  placed: ['live', 'ended', 'cancelled'],
+  live: ['ended', 'cancelled'],
+  ended: [],
+  cancelled: [],
+};
+
+// Per-partner placement lifecycle (Part 2): a placement is created
+// in draft, the partner places the embed (placed), staff confirm it
+// live, and it ends. The embed serves only `live` placements of
+// `live` campaigns for APPROVED partners.
+export const EVERYWHERE_PARTNER_PLACEMENT_STATES = ['draft', 'placed', 'live', 'ended', 'cancelled'];
+export const EVERYWHERE_PARTNER_PLACEMENT_TRANSITIONS = {
+  draft: ['placed', 'cancelled'],
+  placed: ['live', 'ended', 'cancelled'],
+  live: ['ended', 'cancelled'],
+  ended: [],
+  cancelled: [],
+};
+
+// Partner surface types for Part 2 placements. web is served by the
+// embed kit directly; screen / receipt / portal placements are
+// records whose QR / link resolves through the tracked go-route.
+export const EVERYWHERE_SURFACE_TYPES = [
+  { id: 'web', name: 'Web embed', note: 'The partner pastes the embed kit snippet (iframe) into their own site or app. The embed serves only approved live campaigns for that partner.' },
+  { id: 'screen', name: 'Screen', note: 'An in-store or lobby screen setup. Recorded with its destination; the QR resolves through the tracked go-route.' },
+  { id: 'receipt', name: 'Receipt', note: 'A printed receipt or invoice setup. The QR resolves through the tracked go-route into the booking attribution contract.' },
+  { id: 'portal', name: 'Portal', note: 'A resident / tenant / guest portal setup. The link or embed resolves through the same tracked routes.' },
+];
+
+// Campaign copy guard (Part 2): Top Speed offer copy is the locked
+// repair price book only. The package's illustrative figures — the
+// $89 service-fee example and the $79/$95 PulseDemand provider
+// examples — are refused in campaign copy, exactly as they are
+// refused everywhere else on the network.
+export const EVERYWHERE_CAMPAIGN_FORBIDDEN_PRICE_PATTERNS = [/\$\s?89\b/, /\$\s?79\b/, /\$\s?95\b/];
 
 // ─── Rate card — APPROVED by Ramone 2026-12-08 21:30 EST ──────────
 // The package's revenue tiers, adopted as the network's
@@ -193,6 +258,8 @@ export const EVERYWHERE_MODULES = [
   { name: 'Top Speed Ads', status: 'live', url: '/ads-super-system', note: 'Advertiser management — the Ads Super System brand records.' },
   { name: 'Ad Network', status: 'live', url: '/ad-network', note: 'Paid network campaigns with channel budgets and owner approval (PT-371). Campaigns stay DRAFT until Ramone enables them.' },
   { name: 'Everywhere Network', status: 'live', url: '/everywhere', note: 'This console — partners, moderated records, points, Pulse placements, channels.' },
+  { name: 'Ad Share', status: 'live', url: '/everywhere', note: 'The two-part model (named by Ramone, 2026-12-08): Part 1 — partners advertising on Top Speed platforms; Part 2 — Top Speed advertising on partner platforms and setups through the embed kit.' },
+  { name: 'FlyCast (Ad Share embed kit)', status: 'live', url: '/everywhere', note: 'The package’s third-party widget pattern, built as the Ad Share Part 2 embed kit: a per-partner embed that serves only approved live Top Speed campaigns and tracks every action through the existing attribution contract. Partners place it themselves; nothing is published onto a partner’s property from here.' },
   { name: 'IntentPulse', status: 'partial', url: '/everywhere', note: 'Intent-driven placements live as the Pulse formats here; the package’s reverse-advertising demand exchange is specification beyond the demand/proposal records.' },
   { name: 'Flywheel AI', status: 'mapped', url: '/fly', note: 'Observe → recommend → distribute approved content: the FLY console and flywheel surfaces carry this today.' },
   { name: 'AdStudio', status: 'live', url: '/ad-studio', note: 'Creative studio — live in the Service OS.' },

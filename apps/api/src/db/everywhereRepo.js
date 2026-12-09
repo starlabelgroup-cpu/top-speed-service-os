@@ -96,6 +96,42 @@ function eventFromDb(row) {
   };
 }
 
+function campaignFromDb(row) {
+  if (!row) return null;
+  return {
+    id: row.id,
+    title: row.title,
+    headline: row.headline,
+    bodyText: row.bodyText,
+    ctaText: row.ctaText,
+    ctaPath: row.ctaPath,
+    city: row.city,
+    category: row.category,
+    state: row.state,
+    isDemo: row.isDemo === true,
+    createdById: row.createdById ?? null,
+    reviewedById: row.reviewedById ?? null,
+    reviewNote: row.reviewNote ?? null,
+    createdAt: iso(row.createdAt),
+    updatedAt: iso(row.updatedAt),
+  };
+}
+
+function placementFromDb(row) {
+  if (!row) return null;
+  return {
+    id: row.id,
+    campaignId: row.campaignId,
+    partnerId: row.partnerId,
+    surfaceType: row.surfaceType,
+    destinationUrl: row.destinationUrl ?? null,
+    state: row.state,
+    createdById: row.createdById ?? null,
+    createdAt: iso(row.createdAt),
+    updatedAt: iso(row.updatedAt),
+  };
+}
+
 // ─── Prisma mode ──────────────────────────────────────────────────
 
 const prismaRepo = {
@@ -235,6 +271,79 @@ const prismaRepo = {
       },
     });
   },
+  // ─── Ad Share Part 2: outbound campaigns + partner placements ───
+  async createCampaign(data) {
+    const row = await db().everywhereCampaign.create({
+      data: {
+        title: data.title,
+        headline: data.headline,
+        bodyText: data.bodyText,
+        ctaText: data.ctaText || 'Book service',
+        ctaPath: data.ctaPath || '/book',
+        city: data.city,
+        category: data.category,
+        state: 'draft',
+        isDemo: data.isDemo === true,
+        createdById: data.createdById ?? null,
+      },
+    });
+    return campaignFromDb(row);
+  },
+  async getCampaign(id) {
+    return campaignFromDb(await db().everywhereCampaign.findUnique({ where: { id } }));
+  },
+  async listCampaigns({ state = null, limit = 100 } = {}) {
+    const rows = await db().everywhereCampaign.findMany({
+      where: state ? { state } : {},
+      orderBy: { createdAt: 'desc' },
+      take: Math.max(1, Math.min(200, limit)),
+    });
+    return rows.map(campaignFromDb);
+  },
+  async updateCampaign(id, fields) {
+    const row = await db().everywhereCampaign.update({ where: { id }, data: fields });
+    return campaignFromDb(row);
+  },
+  async createPlacement(data) {
+    const row = await db().everywherePartnerPlacement.create({
+      data: {
+        campaignId: data.campaignId,
+        partnerId: data.partnerId,
+        surfaceType: data.surfaceType || 'web',
+        destinationUrl: data.destinationUrl ?? null,
+        state: 'draft',
+        createdById: data.createdById ?? null,
+      },
+    });
+    return placementFromDb(row);
+  },
+  async getPlacement(id) {
+    return placementFromDb(await db().everywherePartnerPlacement.findUnique({ where: { id } }));
+  },
+  async listPlacements({ partnerId = null, campaignId = null, state = null, limit = 100 } = {}) {
+    const where = {};
+    if (partnerId) where.partnerId = partnerId;
+    if (campaignId) where.campaignId = campaignId;
+    if (state) where.state = state;
+    const rows = await db().everywherePartnerPlacement.findMany({
+      where,
+      orderBy: { createdAt: 'desc' },
+      take: Math.max(1, Math.min(200, limit)),
+    });
+    return rows.map(placementFromDb);
+  },
+  async updatePlacement(id, fields) {
+    const row = await db().everywherePartnerPlacement.update({ where: { id }, data: fields });
+    return placementFromDb(row);
+  },
+  async listEventsBySource(sourceCode, limit = 200) {
+    const rows = await db().everywhereEvent.findMany({
+      where: { sourceCode },
+      orderBy: { createdAt: 'desc' },
+      take: Math.max(1, Math.min(500, limit)),
+    });
+    return rows.map(eventFromDb);
+  },
 };
 
 // ─── In-memory mode ─────────────────────────────────────────────────
@@ -245,6 +354,8 @@ const memory = {
   points: [],
   events: [],
   audit: [],
+  campaigns: [],
+  placements: [],
 };
 
 const memoryRepo = {
@@ -387,6 +498,89 @@ const memoryRepo = {
       targetId: String(data.targetId),
       createdAt: new Date().toISOString(),
     });
+  },
+  // ─── Ad Share Part 2: outbound campaigns + partner placements ───
+  async createCampaign(data) {
+    const now = new Date().toISOString();
+    const campaign = {
+      id: createId(),
+      title: data.title,
+      headline: data.headline,
+      bodyText: data.bodyText,
+      ctaText: data.ctaText || 'Book service',
+      ctaPath: data.ctaPath || '/book',
+      city: data.city,
+      category: data.category,
+      state: 'draft',
+      isDemo: data.isDemo === true,
+      createdById: data.createdById ?? null,
+      reviewedById: null,
+      reviewNote: null,
+      createdAt: now,
+      updatedAt: now,
+    };
+    memory.campaigns.push(campaign);
+    return { ...campaign };
+  },
+  async getCampaign(id) {
+    const c = memory.campaigns.find((x) => x.id === id);
+    return c ? { ...c } : null;
+  },
+  async listCampaigns({ state = null, limit = 100 } = {}) {
+    return memory.campaigns
+      .filter((c) => !state || c.state === state)
+      .slice()
+      .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))
+      .slice(0, Math.max(1, Math.min(200, limit)))
+      .map((c) => ({ ...c }));
+  },
+  async updateCampaign(id, fields) {
+    const c = memory.campaigns.find((x) => x.id === id);
+    if (!c) return null;
+    Object.assign(c, fields, { updatedAt: new Date().toISOString() });
+    return { ...c };
+  },
+  async createPlacement(data) {
+    const now = new Date().toISOString();
+    const placement = {
+      id: createId(),
+      campaignId: data.campaignId,
+      partnerId: data.partnerId,
+      surfaceType: data.surfaceType || 'web',
+      destinationUrl: data.destinationUrl ?? null,
+      state: 'draft',
+      createdById: data.createdById ?? null,
+      createdAt: now,
+      updatedAt: now,
+    };
+    memory.placements.push(placement);
+    return { ...placement };
+  },
+  async getPlacement(id) {
+    const p = memory.placements.find((x) => x.id === id);
+    return p ? { ...p } : null;
+  },
+  async listPlacements({ partnerId = null, campaignId = null, state = null, limit = 100 } = {}) {
+    return memory.placements
+      .filter((p) => (!partnerId || p.partnerId === partnerId) && (!campaignId || p.campaignId === campaignId) && (!state || p.state === state))
+      .slice()
+      .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))
+      .slice(0, Math.max(1, Math.min(200, limit)))
+      .map((p) => ({ ...p }));
+  },
+  async updatePlacement(id, fields) {
+    const p = memory.placements.find((x) => x.id === id);
+    if (!p) return null;
+    Object.assign(p, fields, { updatedAt: new Date().toISOString() });
+    return { ...p };
+  },
+  async listEventsBySource(sourceCode, limit = 200) {
+    return memory.events
+      .filter((e) => e.sourceCode === sourceCode)
+      .slice()
+      .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))
+      .slice(0, Math.max(1, Math.min(500, limit)))
+      .map((e) => ({ ...e }));
   },
 };
 
