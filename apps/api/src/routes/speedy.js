@@ -18,6 +18,7 @@ import { optionalAuthenticate } from '../middleware/auth.js';
 import { intakeRateLimit } from '../middleware/intakeShield.js';
 import { honeypotTripped } from '../services/intakeShield.js';
 import { getWindowAvailability, newYorkNow } from '../services/availability.js';
+import { pulseTalkOptions } from '../services/everywhere.js';
 import { isValidDateString } from '../services/bookos.js';
 import {
   captureBookingConversion,
@@ -110,6 +111,21 @@ router.get('/speedy/availability', async (req, res) => {
   return res.json({ data: availability });
 });
 
+// PulseTalk (PT-395): labelled sponsored options from the Everywhere
+// network, appended to a chat reply only when a PUBLISHED placement
+// matches the customer's message. Best-effort by construction — a
+// placement lookup failure or no match leaves the reply exactly as
+// it was; Speedy's answer itself is never altered by a placement.
+async function withPulseTalk(data, message) {
+  try {
+    const sponsored = await pulseTalkOptions(message);
+    if (Array.isArray(sponsored) && sponsored.length) return { ...data, sponsored };
+  } catch {
+    // Sponsored options must never break or delay the chat contract.
+  }
+  return data;
+}
+
 router.post('/speedy/chat', optionalAuthenticate, async (req, res) => {
   const parsed = chatSchema.safeParse(req.body);
   if (!parsed.success) {
@@ -149,7 +165,10 @@ router.post('/speedy/chat', optionalAuthenticate, async (req, res) => {
       captureChatExchange({ sessionId, source, userId, userMessage: message, assistantReply: result.reply, answeredBy: 'ai' }),
     );
     return res.json({
-      data: { ...result, answeredBy: 'ai', sessionId: session?.id || normalizeChatSessionId(sessionId) || undefined },
+      data: await withPulseTalk(
+        { ...result, answeredBy: 'ai', sessionId: session?.id || normalizeChatSessionId(sessionId) || undefined },
+        message,
+      ),
     });
   }
 
@@ -158,12 +177,15 @@ router.post('/speedy/chat', optionalAuthenticate, async (req, res) => {
     captureChatExchange({ sessionId, source, userId, userMessage: message, assistantReply: fallback.reply, answeredBy: 'knowledge-fallback' }),
   );
   return res.json({
-    data: {
-      reply: fallback.reply,
-      model: null,
-      answeredBy: 'knowledge-fallback',
-      sessionId: session?.id || normalizeChatSessionId(sessionId) || undefined,
-    },
+    data: await withPulseTalk(
+      {
+        reply: fallback.reply,
+        model: null,
+        answeredBy: 'knowledge-fallback',
+        sessionId: session?.id || normalizeChatSessionId(sessionId) || undefined,
+      },
+      message,
+    ),
   });
 });
 

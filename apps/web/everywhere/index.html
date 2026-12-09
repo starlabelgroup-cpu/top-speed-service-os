@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top Speed Everywhere — Top Speed Service OS</title>
+<link rel="icon" href="/favicon.ico">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<style>
+  :root{--bg:#060D1D;--panel:#0B1B33;--panel2:#0E2440;--line:#1D3A5F;--ink:#F5F7FB;--muted:#9DB4D0;--red:#E94E5C;--lime:#B7E33C;--gold:#F5B942;--sky:#7DD3FC;--orange:#F08A3C;--purple:#B48CF2;--gray:#8A99AD}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+  .wrap{max-width:1280px;margin:0 auto;padding:22px 18px 60px}
+  header.top h1{font-size:24px;margin:0}
+  header.top h1 span{color:var(--red)}
+  .sub{color:var(--muted);margin:0 0 18px}
+  h2.sec{font-size:18px;margin:26px 0 10px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:18px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .tile b{display:block;font-size:20px;line-height:1.2}
+  .tile span{color:var(--muted);font-size:12.5px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;align-items:start}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+  .card h3{margin:0 0 4px;font-size:15.5px}
+  .meta{color:var(--muted);font-size:13px}
+  .meta b{color:var(--ink)}
+  .chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}
+  .ok{color:var(--lime)} .bad{color:var(--red)} .warn{color:var(--gold)}
+  .st-live{color:var(--lime)} .st-mapped{color:var(--sky)} .st-specification{color:var(--gray)} .st-partial{color:var(--gold)} .st-reference{color:var(--purple)}
+  .err{background:#3A0E14;border:1px solid var(--red);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+  .note{color:var(--muted);font-size:13px;margin-top:14px}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer}
+  button:hover{border-color:var(--lime)}
+  button:disabled{opacity:.5;cursor:default}
+  label{display:block;font-size:12.5px;color:var(--muted);margin:8px 0 3px}
+  input,select,textarea{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13.5px;width:100%}
+  input[type=checkbox]{width:auto}
+  .formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+  .banner{background:#2A2008;border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin-bottom:12px;color:var(--gold);font-weight:600}
+  .mods{display:flex;flex-wrap:wrap;gap:6px}
+  .mod{border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px;color:var(--muted)}
+  .modtile{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .modtile h4{margin:0 0 2px;font-size:14px}
+  .modgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-top:10px}
+  pre.hist{white-space:pre-wrap;font:12.5px/1.6 ui-monospace,Menlo,monospace;color:var(--muted);margin:8px 0 0;max-height:300px;overflow:auto}
+  .statusline{font-size:14px;margin-top:10px}
+  a{color:var(--sky)}
+  code{font:12.5px ui-monospace,Menlo,monospace;color:var(--sky)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><h1>Top Speed <span>Everywhere</span></h1></header>
+  <p class="sub">PT-395 — the owned advertising network: partners under approval, moderated records, an idempotent points ledger, and the Pulse placements (PulseTalk · PulseSearch · PulseReserve · PulseMap · PulseStreet). Google Ads and Meta are registered as DRAFT channel records only.</p>
+  <div class="banner">NO SPEND FROM HERE — nothing on this page enables, funds or publishes to any ad account. Nothing publishes without staff approval, every customer-facing placement is labelled Sponsored, and the locked price book governs every real price (the package’s figures are illustrative specification).</div>
+  <div id="err"></div>
+  <div class="tiles" id="tiles"></div>
+
+  <h2 class="sec">Partners — advertisers, publishers, ambassadors</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>New partner</h3>
+      <div class="formgrid">
+        <div><label for="pt-name">Name</label><input id="pt-name" type="text" placeholder="Business or person"></div>
+        <div><label for="pt-type">Type</label><select id="pt-type"></select></div>
+        <div><label for="pt-city">City</label><input id="pt-city" type="text" placeholder="Lauderhill"></div>
+        <div><label for="pt-email">Contact email (optional)</label><input id="pt-email" type="text" placeholder="name@example.com"></div>
+        <div><label for="pt-dest">Link destination</label><input id="pt-dest" type="text" value="/book"></div>
+      </div>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="pt-demo"> Demo / test partner (labelled as such everywhere)</label>
+      <div class="actions"><button onclick="partnerCreate()">Create partner (starts PENDING)</button></div>
+      <p class="statusline" id="pt-status"></p>
+    </div>
+    <div class="card">
+      <h3>Award points</h3>
+      <p class="meta">Admin-awarded, 1–500 per award. The <b>reference</b> is the idempotency key: awarding the same reference twice credits once.</p>
+      <div class="formgrid">
+        <div><label for="pw-partner">Partner</label><select id="pw-partner"></select></div>
+        <div><label for="pw-points">Points</label><input id="pw-points" type="number" min="1" max="500" value="100"></div>
+        <div><label for="pw-ref">Reference (unique)</label><input id="pw-ref" type="text" placeholder="e.g. referral-2026-001"></div>
+        <div><label for="pw-reason">Reason (optional)</label><input id="pw-reason" type="text" placeholder="Verified referral"></div>
+      </div>
+      <div class="actions"><button onclick="pointsAward()">Award points</button></div>
+      <p class="statusline" id="pw-status"></p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Partner register</h3>
+    <p class="meta">Business record kinds are accepted only for APPROVED partners. A partner’s PulseStreet link is <code>https://topspeedserviceos.com/api/v1/everywhere/go/&lt;source code&gt;</code> — print it as the QR destination; it resolves only while the partner is APPROVED.</p>
+    <pre class="hist" id="pt-list">Loading…</pre>
+  </div>
+
+  <h2 class="sec">Records — moderated publication</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>New record</h3>
+      <div class="formgrid">
+        <div><label for="rc-partner">Partner (owner)</label><select id="rc-partner"></select></div>
+        <div><label for="rc-kind">Kind</label><select id="rc-kind"></select></div>
+        <div><label for="rc-city">City</label><input id="rc-city" type="text" placeholder="Lauderhill"></div>
+        <div><label for="rc-category">Category</label><input id="rc-category" type="text" placeholder="appliance repair"></div>
+        <div><label for="rc-title">Title</label><input id="rc-title" type="text" placeholder="Offer or placement title"></div>
+      </div>
+      <label for="rc-data">Data (JSON) — placements carry <code>{"format":"pulse_talk","keywords":["refrigerator"],"text":"…","url":"/book"}</code>; consent kinds carry <code>{"consent":true}</code></label>
+      <textarea id="rc-data" rows="3">{}</textarea>
+      <div class="actions"><button onclick="recordCreate()">Create record (starts SUBMITTED)</button></div>
+      <p class="statusline" id="rc-status"></p>
+      <p class="meta">Publication is a separate moderated step: the public kinds (campaign, content, merchant, offer, screen, product, service, newsletter, playlist, utility) publish to discovery, and placements publish to the owned Pulse surfaces only. Everything else stays inside the workspace. The payout kind is refused — payouts are not enabled.</p>
+    </div>
+    <div class="card">
+      <h3>Recent records</h3>
+      <div class="formgrid">
+        <div><label for="rc-fstate">Filter by state</label><select id="rc-fstate"><option value="">All states</option></select></div>
+      </div>
+      <div class="actions"><button onclick="loadConsole()">Refresh</button></div>
+      <pre class="hist" id="rc-list">Loading…</pre>
+    </div>
+  </div>
+
+  <h2 class="sec">Pulse placements</h2>
+  <div class="modgrid" id="pulse-formats"></div>
+  <div class="card" style="margin-top:10px">
+    <h3>PulseReserve preview (public feed)</h3>
+    <p class="meta" id="reserve-label">Loading…</p>
+    <pre class="hist" id="reserve-days"></pre>
+  </div>
+
+  <h2 class="sec">Distribution channels — records only</h2>
+  <div class="modgrid" id="channels"></div>
+
+  <h2 class="sec">Campaign simulator</h2>
+  <div class="card">
+    <p class="meta" id="sim-note"></p>
+    <div class="formgrid">
+      <div><label for="sim-budget">Budget ($)</label><input id="sim-budget" type="number" min="0" value="50"></div>
+      <div><label for="sim-cpm">CPM ($)</label><input id="sim-cpm" type="number" min="0" step="0.1" value="5"></div>
+      <div><label for="sim-ctr">CTR (%)</label><input id="sim-ctr" type="number" min="0" max="100" step="0.1" value="2"></div>
+      <div><label for="sim-conv">Lead conversion (%)</label><input id="sim-conv" type="number" min="0" max="100" step="0.1" value="5"></div>
+    </div>
+    <div class="actions"><button onclick="simRun()">Run simulator</button></div>
+    <p class="statusline" id="sim-result"></p>
+  </div>
+
+  <h2 class="sec">Source events</h2>
+  <div class="card">
+    <p class="meta">Visit / click / served counts by source code (counts only — no personal data is kept).</p>
+    <pre class="hist" id="ev-list">Loading…</pre>
+  </div>
+
+  <h2 class="sec">Advertising OS modules &amp; AdGrid — specification registry</h2>
+  <div class="modgrid" id="modules"></div>
+  <p class="note" id="adgrid-note"></p>
+  <div class="mods" id="adgrid"></div>
+
+  <p class="note" id="foot-note"></p>
+</div>
+<script>
+var API = 'https://top-speed-service-os.vercel.app/api/v1';
+function token(){ try { return localStorage.getItem('tsos_token') || ''; } catch(e){ return ''; } }
+function esc(x){ return String(x == null ? '' : x).replace(/</g,'&lt;'); }
+function api(path, opts){ opts = opts || {}; opts.headers = { 'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json' }; return fetch(API + path, opts).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error || ('status ' + r.status)); return j.data; }); }); }
+function showErr(m){ document.getElementById('err').innerHTML = m ? '<div class="err">' + esc(m) + '</div>' : ''; }
+
+var DATA = null;
+
+function fillSelect(id, values, labels){
+  var el = document.getElementById(id);
+  el.innerHTML = values.map(function(v, i){ return '<option value="' + esc(v) + '">' + esc(labels ? labels[i] : v) + '</option>'; }).join('');
+}
+function partnerOptions(){
+  return (DATA.partners || []).map(function(p){ return p.id; });
+}
+function partnerLabels(){
+  return (DATA.partners || []).map(function(p){ return p.name + ' (' + p.status + ')'; });
+}
+
+function renderTiles(){
+  var s = DATA.summary || {};
+  var by = s.partnersByStatus || {};
+  var rs = s.recordsByState || {};
+  var tiles = '';
+  tiles += '<div class="tile"><b>' + esc(s.partners || 0) + '</b><span>partners — ' + esc(by.APPROVED || 0) + ' approved · ' + esc(by.PENDING || 0) + ' pending</span></div>';
+  tiles += '<div class="tile"><b>' + esc(s.records || 0) + '</b><span>records — ' + esc(rs.published || 0) + ' published · ' + esc(rs.submitted || 0) + ' submitted</span></div>';
+  tiles += '<div class="tile"><b>' + esc(s.publishedPlacements || 0) + '</b><span>published Pulse placements</span></div>';
+  tiles += '<div class="tile"><b>' + esc(s.pulseReserveActive ? 'ON' : 'OFF') + '</b><span>PulseReserve — real windows only, while a placement is published</span></div>';
+  tiles += '<div class="tile"><b>' + esc(s.events || 0) + '</b><span>source events recorded</span></div>';
+  document.getElementById('tiles').innerHTML = tiles;
+}
+
+function renderPartners(){
+  var rows = (DATA.partners || []).map(function(p){
+    var acts = '';
+    if (p.status !== 'APPROVED') acts += ' <button onclick="partnerReview(\'' + p.id + '\',\'APPROVED\')">Approve</button>';
+    if (p.status !== 'REJECTED') acts += ' <button onclick="partnerReview(\'' + p.id + '\',\'REJECTED\')">Reject</button>';
+    if (p.status === 'APPROVED') acts += ' <button onclick="partnerReview(\'' + p.id + '\',\'SUSPENDED\')">Suspend</button>';
+    return (p.isDemo ? '[DEMO] ' : '') + p.name + ' | ' + p.type + ' | ' + p.status + ' | code ' + p.sourceCode + ' | → ' + p.destinationPath + ' | points ' + p.pointsBalance + acts;
+  });
+  document.getElementById('pt-list').textContent = rows.length ? rows.join('\n') : 'No partners yet';
+}
+
+function renderRecords(){
+  var fstate = document.getElementById('rc-fstate').value;
+  var rows = (DATA.recentRecords || []).filter(function(r){ return !fstate || r.state === fstate; }).map(function(r){
+    var acts = '';
+    if (r.state === 'submitted') acts += ' <button onclick="recordReview(\'' + r.id + '\',\'approved\')">Approve</button>';
+    if (r.state === 'approved' || r.state === 'submitted') acts += ' <button onclick="recordReview(\'' + r.id + '\',\'published\')">Publish</button>';
+    if (r.state !== 'cancelled' && r.state !== 'closed') acts += ' <button onclick="recordCancel(\'' + r.id + '\')">Cancel</button>';
+    var fmt = r.data && r.data.format ? ' · format ' + r.data.format : '';
+    return r.kind + ' | ' + r.state + ' | ' + r.title + ' | ' + r.city + ' · ' + r.category + fmt + acts;
+  });
+  document.getElementById('rc-list').textContent = rows.length ? rows.join('\n') : 'No records in this view';
+}
+
+function stateChip(st){
+  if (st === 'live') return '<span class="chip st-live">LIVE</span>';
+  if (st === 'mapped') return '<span class="chip st-mapped">MAPPED</span>';
+  if (st === 'partial') return '<span class="chip st-partial">PARTIAL</span>';
+  if (st === 'reference') return '<span class="chip st-reference">REFERENCE</span>';
+  return '<span class="chip st-specification">SPECIFICATION</span>';
+}
+
+function renderPulse(){
+  document.getElementById('pulse-formats').innerHTML = (DATA.placementFormats || []).map(function(f){
+    return '<div class="modtile"><h4>' + esc(f.name) + ' ' + stateChip(f.state) + '</h4><p class="meta"><b>' + esc(f.surface) + '</b> — ' + esc(f.note) + '</p></div>';
+  }).join('');
+  fetch(API + '/everywhere/reserve').then(function(r){ return r.json(); }).then(function(j){
+    var d = j.data || {};
+    document.getElementById('reserve-label').textContent = d.label || '';
+    var lines = (d.days || []).map(function(day){
+      return day.date + ': ' + (day.windows.length ? day.windows.map(function(w){ return w.label; }).join(', ') : 'no open windows');
+    });
+    document.getElementById('reserve-days').textContent = d.active ? (lines.join('\n') || 'No days') : 'PulseReserve is not published — the feed shows nothing.';
+  }).catch(function(){ document.getElementById('reserve-label').textContent = 'Reserve feed unreachable.'; });
+}
+
+function renderChannels(){
+  document.getElementById('channels').innerHTML = (DATA.channels || []).map(function(c){
+    var chip = c.status === 'LIVE' ? '<span class="chip st-live">LIVE</span>' : '<span class="chip warn">DRAFT — records only, no spend</span>';
+    var counts = c.adNetworkCampaigns ? '<br>Ad Network campaigns on record: <b>' + esc(c.adNetworkCampaigns.campaigns) + '</b>' : '';
+    return '<div class="modtile"><h4>' + esc(c.name) + ' ' + chip + '</h4><p class="meta">' + esc(c.kind) + ' · ' + esc(c.linkedSystem) + '<br>' + esc(c.note) + counts + '</p></div>';
+  }).join('');
+}
+
+function renderRegistry(){
+  document.getElementById('modules').innerHTML = (DATA.modules || []).map(function(m){
+    var link = m.url ? ' · <a href="' + esc(m.url) + '">open</a>' : '';
+    return '<div class="modtile"><h4>' + esc(m.name) + ' ' + stateChip(m.status) + '</h4><p class="meta">' + esc(m.note) + link + '</p></div>';
+  }).join('');
+  document.getElementById('adgrid-note').textContent = DATA.adGridNote || '';
+  document.getElementById('adgrid').innerHTML = (DATA.adGrid || []).map(function(g){
+    return '<span class="mod">' + esc(g.tier) + ' — ' + esc(g.scope) + ' (' + esc(g.state) + ')</span>';
+  }).join('');
+  document.getElementById('sim-note').textContent = DATA.simulatorNote || '';
+  document.getElementById('foot-note').textContent = DATA.note || '';
+}
+
+function renderEvents(){
+  api('/everywhere/events/summary').then(function(d){
+    var rows = (d.events || []).map(function(e){ return e.kind + ' | source ' + e.source + ' | ' + e.total; });
+    document.getElementById('ev-list').textContent = rows.length ? rows.join('\n') : 'No events yet';
+  }).catch(function(){ document.getElementById('ev-list').textContent = 'Event summary unavailable.'; });
+}
+
+function loadConsole(){
+  api('/everywhere/console').then(function(d){
+    DATA = d;
+    showErr('');
+    renderTiles();
+    fillSelect('pt-type', DATA.partnerTypes || []);
+    fillSelect('rc-kind', DATA.kinds || []);
+    fillSelect('rc-fstate', [''].concat(DATA.states || []), ['All states'].concat(DATA.states || []));
+    fillSelect('pw-partner', partnerOptions(), partnerLabels());
+    fillSelect('rc-partner', partnerOptions(), partnerLabels());
+    renderPartners();
+    renderRecords();
+    renderPulse();
+    renderChannels();
+    renderRegistry();
+    renderEvents();
+  }).catch(function(e){ showErr(e.message); });
+}
+
+function partnerCreate(){
+  var body = {
+    name: document.getElementById('pt-name').value,
+    type: document.getElementById('pt-type').value,
+    city: document.getElementById('pt-city').value || null,
+    contactEmail: document.getElementById('pt-email').value || null,
+    destinationPath: document.getElementById('pt-dest').value || '/book',
+    isDemo: document.getElementById('pt-demo').checked
+  };
+  var st = document.getElementById('pt-status');
+  api('/everywhere/partners', { method: 'POST', body: JSON.stringify(body) }).then(function(p){
+    st.innerHTML = '<span class="ok">Created</span> <b>' + esc(p.name) + '</b> · ' + esc(p.status) + ' · source code <code>' + esc(p.sourceCode) + '</code>';
+    loadConsole();
+  }).catch(function(e){ st.innerHTML = '<span class="bad">' + esc(e.message) + '</span>'; });
+}
+
+function partnerReview(id, status){
+  api('/everywhere/partners/' + id + '/review', { method: 'POST', body: JSON.stringify({ status: status }) }).then(function(){ loadConsole(); }).catch(function(e){ showErr(e.message); });
+}
+
+function pointsAward(){
+  var body = {
+    partnerId: document.getElementById('pw-partner').value,
+    points: Number(document.getElementById('pw-points').value),
+    reference: document.getElementById('pw-ref').value,
+    reason: document.getElementById('pw-reason').value || undefined
+  };
+  var st = document.getElementById('pw-status');
+  api('/everywhere/points/award', { method: 'POST', body: JSON.stringify(body) }).then(function(r){
+    if (r.duplicate) st.innerHTML = '<span class="warn">Duplicate reference — already credited once.</span> Balance: <b>' + esc(r.balance) + '</b>';
+    else st.innerHTML = '<span class="ok">Awarded.</span> New balance: <b>' + esc(r.balance) + '</b>';
+    loadConsole();
+  }).catch(function(e){ st.innerHTML = '<span class="bad">' + esc(e.message) + '</span>'; });
+}
+
+function recordCreate(){
+  var data = {};
+  try { data = JSON.parse(document.getElementById('rc-data').value || '{}'); }
+  catch(e){ document.getElementById('rc-status').innerHTML = '<span class="bad">Data is not valid JSON</span>'; return; }
+  var body = {
+    partnerId: document.getElementById('rc-partner').value,
+    kind: document.getElementById('rc-kind').value,
+    city: document.getElementById('rc-city').value,
+    category: document.getElementById('rc-category').value,
+    title: document.getElementById('rc-title').value,
+    data: data
+  };
+  var st = document.getElementById('rc-status');
+  api('/everywhere/records', { method: 'POST', body: JSON.stringify(body) }).then(function(r){
+    st.innerHTML = '<span class="ok">Created</span> <b>' + esc(r.title) + '</b> · ' + esc(r.state);
+    loadConsole();
+  }).catch(function(e){ st.innerHTML = '<span class="bad">' + esc(e.message) + '</span>'; });
+}
+
+function recordReview(id, state){
+  api('/everywhere/records/' + id + '/review', { method: 'POST', body: JSON.stringify({ state: state }) }).then(function(){ loadConsole(); }).catch(function(e){ showErr(e.message); });
+}
+function recordCancel(id){
+  api('/everywhere/records/' + id + '/cancel', { method: 'POST', body: '{}' }).then(function(){ loadConsole(); }).catch(function(e){ showErr(e.message); });
+}
+
+function simRun(){
+  var body = {
+    budget: Number(document.getElementById('sim-budget').value),
+    cpm: Number(document.getElementById('sim-cpm').value),
+    ctrPct: Number(document.getElementById('sim-ctr').value),
+    conversionPct: Number(document.getElementById('sim-conv').value)
+  };
+  var st = document.getElementById('sim-result');
+  api('/everywhere/simulator', { method: 'POST', body: JSON.stringify(body) }).then(function(r){
+    st.innerHTML = 'On those assumptions: <b>' + esc(r.impressions.toLocaleString()) + '</b> impressions · <b>' + esc(r.clicks.toLocaleString()) + '</b> clicks · <b>' + esc(r.leads.toLocaleString()) + '</b> leads · CPL <b>' + (r.cpl == null ? '—' : '$' + esc(r.cpl)) + '</b><br><span class="meta">' + esc(r.note) + '</span>';
+  }).catch(function(e){ st.innerHTML = '<span class="bad">' + esc(e.message) + '</span>'; });
+}
+
+document.getElementById('rc-fstate').addEventListener('change', renderRecords);
+loadConsole();
+</script>
+</body>
+</html>

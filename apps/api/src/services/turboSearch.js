@@ -56,6 +56,7 @@ for (const doc of TURBO_SEARCH_DOCS) {
 // at query time with on-the-fly tokens; they keyword-rank until an
 // embedding pass covers them.
 import { uploadedAsCorpusDocs } from './aiOverlay.js';
+import { pulseSearchResults } from './everywhere.js';
 function tokensFor(doc) {
   let t = docTokens.get(doc.id);
   if (!t) { t = tokensForDoc(doc); docTokens.set(doc.id, t); }
@@ -183,6 +184,16 @@ export async function turboSearch(query, opts = {}) {
     results,
   };
   out.recommendations = speedyRecommendations(query, results, opts.audience);
+  // PulseSearch (PT-395): sponsored placements from the Everywhere
+  // network ride BESIDE the organic results in their own array, each
+  // labelled Sponsored. The organic results and their ranking above
+  // are never adjusted by a placement; a placement lookup failure
+  // degrades to an empty sponsored array, never a failed search.
+  try {
+    out.sponsored = await pulseSearchResults(query);
+  } catch {
+    out.sponsored = [];
+  }
   return out;
 }
 

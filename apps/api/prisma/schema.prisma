@@ -4988,3 +4988,112 @@ model DiscoveryRequest {
   @@index([status, createdAt])
   @@index([serviceId, createdAt])
 }
+
+// ─── Top Speed Everywhere (PT-395, 2026-12-08) ─────────────────────
+// The Codex 52 starter's proven workspace concepts ported into the
+// Service OS (the Python tree was read as reference, never run):
+// partner accounts with a staff approval flow, owned records under
+// moderated publication, and an admin-awarded points ledger whose
+// unique reference makes a double award a no-op. Every price in the
+// package is illustrative — no model here carries a price, a fee or
+// a payout, and the payout record kind is refused at the service
+// layer exactly as the starter refuses it.
+
+model EverywherePartner {
+  id              String   @id @default(uuid()) @db.Uuid
+  name            String
+  // ADVERTISER | PUBLISHER | AMBASSADOR | MERCHANT (registry-checked
+  // in the service; kept a string so the vocabulary can grow without
+  // a migration, the DiscoveryRequest precedent).
+  type            String   @default("ADVERTISER")
+  contactEmail    String?
+  city            String?
+  // PENDING | APPROVED | REJECTED | SUSPENDED — a partner's records
+  // of business kinds are accepted only while APPROVED (the
+  // starter's business-approval gate).
+  status          String   @default("PENDING")
+  // The PulseStreet source code (QR / share links): unique, assigned
+  // at creation, carried as ?source= plus the standard utm set into
+  // the existing booking attribution contract.
+  sourceCode      String   @unique
+  // Where the partner's links land — a path on the flagship site.
+  destinationPath String   @default("/book")
+  // Demo/test partners are labelled as such everywhere they surface.
+  isDemo          Boolean  @default(false)
+  createdById     String?  @db.Uuid
+  reviewedById    String?  @db.Uuid
+  reviewNote      String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  records EverywhereRecord[]
+  points  EverywherePointsEntry[]
+
+  @@index([status, createdAt])
+  @@index([type, status])
+}
+
+model EverywhereRecord {
+  id          String   @id @default(uuid()) @db.Uuid
+  // The starter's kind vocabulary (registry-checked in the service).
+  kind        String
+  partnerId   String   @db.Uuid
+  city        String
+  category    String
+  title       String
+  data        Json     @default("{}")
+  // draft | submitted | approved | published | closed | cancelled
+  // (the starter's state set). Created in submitted; publication is
+  // a moderated step and only public kinds may publish.
+  state       String   @default("submitted")
+  createdById String?  @db.Uuid
+  reviewedById String? @db.Uuid
+  reviewNote  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  partner EverywherePartner @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+
+  @@index([kind, state])
+  @@index([partnerId, createdAt])
+  @@index([state, createdAt])
+}
+
+model EverywherePointsEntry {
+  id          String   @id @default(uuid()) @db.Uuid
+  partnerId   String   @db.Uuid
+  points      Int
+  // Idempotency key: the starter's ledger reference is UNIQUE, so a
+  // repeated award with the same reference credits nothing twice.
+  reference   String   @unique
+  reason      String?
+  awardedById String?  @db.Uuid
+  createdAt   DateTime @default(now())
+
+  partner EverywherePartner @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+
+  @@index([partnerId, createdAt])
+}
+
+model EverywhereEvent {
+  id         String   @id @default(uuid()) @db.Uuid
+  // visit | click | served (the starter's event kinds).
+  kind       String
+  sourceCode String
+  recordId   String?  @db.Uuid
+  createdAt  DateTime @default(now())
+
+  @@index([sourceCode, kind])
+  @@index([kind, createdAt])
+}
+
+model EverywhereAudit {
+  id         String   @id @default(uuid()) @db.Uuid
+  actorId    String?  @db.Uuid
+  action     String
+  targetType String
+  targetId   String
+  createdAt  DateTime @default(now())
+
+  @@index([targetType, targetId])
+}
