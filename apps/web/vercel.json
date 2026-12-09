@@ -1348,6 +1348,126 @@
   ],
   "rewrites": [
     {
+          "source": "/llms.txt",
+          "has": [
+                {
+                      "type": "host",
+                      "value": "pepperlists.com"
+                }
+          ],
+          "destination": "/pepper-lists-site/llms.txt"
+    },
+    {
+          "source": "/llms-full.txt",
+          "has": [
+                {
+                      "type": "host",
+                      "value": "pepperlists.com"
+                }
+          ],
+          "destination": "/pepper-lists-site/llms-full.txt"
+    },
+    {
+          "source": "/llms.txt",
+          "has": [
+                {
+                      "type": "host",
+                      "value": "www.pepperlists.com"
+                }
+          ],
+          "destination": "/pepper-lists-site/llms.txt"
+    },
+    {
+          "source": "/llms-full.txt",
+          "has": [
+                {
+                      "type": "host",
+                      "value": "www.pepperlists.com"
+                }
+          ],
+          "destination": "/pepper-lists-site/llms-full.txt"
+    },
+    {
+          "source": "/llms.txt",
+          "has": [
+                {
+                      "type": "host",
+                      "value": "appliancepro.net"
+                }
+          ],
+          "destination": "/appliance-pro-site/llms.txt"
+    },
+    {
+          "source": "/llms-full.txt",
+          "has": [
+                {
+                      "type": "host",
+                      "value": "appliancepro.net"
+                }
+          ],
+          "destination": "/appliance-pro-site/llms-full.txt"
+    },
+    {
+          "source": "/llms.txt",
+          "has": [
+                {
+                      "type": "host",
+                      "value": "www.appliancepro.net"
+                }
+          ],
+          "destination": "/appliance-pro-site/llms.txt"
+    },
+    {
+          "source": "/llms-full.txt",
+          "has": [
+                {
+                      "type": "host",
+                      "value": "www.appliancepro.net"
+                }
+          ],
+          "destination": "/appliance-pro-site/llms-full.txt"
+    },
+    {
+          "source": "/llms.txt",
+          "has": [
+                {
+                      "type": "host",
+                      "value": "topspeedapplianceservice.com"
+                }
+          ],
+          "destination": "/network-site/llms.txt"
+    },
+    {
+          "source": "/llms-full.txt",
+          "has": [
+                {
+                      "type": "host",
+                      "value": "topspeedapplianceservice.com"
+                }
+          ],
+          "destination": "/network-site/llms-full.txt"
+    },
+    {
+          "source": "/llms.txt",
+          "has": [
+                {
+                      "type": "host",
+                      "value": "www.topspeedapplianceservice.com"
+                }
+          ],
+          "destination": "/network-site/llms.txt"
+    },
+    {
+          "source": "/llms-full.txt",
+          "has": [
+                {
+                      "type": "host",
+                      "value": "www.topspeedapplianceservice.com"
+                }
+          ],
+          "destination": "/network-site/llms-full.txt"
+    },
+    {
       "source": "/advertiser/:slug",
       "destination": "/advertiser-profile"
     },
