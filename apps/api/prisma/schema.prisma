@@ -4994,10 +4994,12 @@ model DiscoveryRequest {
 // Service OS (the Python tree was read as reference, never run):
 // partner accounts with a staff approval flow, owned records under
 // moderated publication, and an admin-awarded points ledger whose
-// unique reference makes a double award a no-op. Every price in the
-// package is illustrative — no model here carries a price, a fee or
-// a payout, and the payout record kind is refused at the service
-// layer exactly as the starter refuses it.
+// unique reference makes a double award a no-op. No model here
+// carries a price or a payout: the approved Everywhere rate card
+// (advertiser/publisher pricing, Ramone 2026-12-08) lives in the
+// registry data, the package's repair-side examples stay
+// illustrative, and the payout record kind is refused at the
+// service layer exactly as the starter refuses it.
 
 model EverywherePartner {
   id              String   @id @default(uuid()) @db.Uuid

@@ -53,7 +53,7 @@
 <div class="wrap">
   <header class="top"><h1>Top Speed <span>Everywhere</span></h1></header>
   <p class="sub">PT-395 — the owned advertising network: partners under approval, moderated records, an idempotent points ledger, and the Pulse placements (PulseTalk · PulseSearch · PulseReserve · PulseMap · PulseStreet). Google Ads and Meta are registered as DRAFT channel records only.</p>
-  <div class="banner">NO SPEND FROM HERE — nothing on this page enables, funds or publishes to any ad account. Nothing publishes without staff approval, every customer-facing placement is labelled Sponsored, and the locked price book governs every real price (the package’s figures are illustrative specification).</div>
+  <div class="banner">NO SPEND FROM HERE — nothing on this page enables, funds or publishes to any ad account. Nothing publishes without staff approval, and every customer-facing placement is labelled Sponsored. The rate card below is the network’s APPROVED advertiser pricing (Ramone, 2026-12-08); repair pricing stays the locked book ($99 diagnostic credited / $210 labor) and the package’s repair-side examples stay illustrative.</div>
   <div id="err"></div>
   <div class="tiles" id="tiles"></div>
 
@@ -128,6 +128,14 @@
 
   <h2 class="sec">Distribution channels — records only</h2>
   <div class="modgrid" id="channels"></div>
+
+  <h2 class="sec">Rate card — approved advertiser / publisher pricing</h2>
+  <div class="card">
+    <p class="meta" id="rate-scope"></p>
+    <div class="modgrid" id="rate-monthly"></div>
+    <div class="mods" id="rate-outcomes" style="margin-top:10px"></div>
+    <p class="note" id="rate-note"></p>
+  </div>
 
   <h2 class="sec">Campaign simulator</h2>
   <div class="card">
@@ -242,6 +250,18 @@ function renderChannels(){
   }).join('');
 }
 
+function renderRateCard(){
+  var rc = DATA.rateCard || {};
+  document.getElementById('rate-scope').innerHTML = '<span class="chip ok">APPROVED — Ramone, ' + esc(rc.approvedAt || '') + '</span> ' + esc(rc.scope || '');
+  document.getElementById('rate-monthly').innerHTML = (rc.monthly || []).map(function(t){
+    return '<div class="modtile"><h4>' + esc(t.item) + '</h4><p class="meta"><b>$' + esc(t.price) + '</b>' + esc(t.unit) + '</p></div>';
+  }).join('');
+  document.getElementById('rate-outcomes').innerHTML = (rc.outcomes || []).map(function(o){
+    return '<span class="mod">' + esc(o.item) + ' — ' + esc(o.range) + '</span>';
+  }).join('');
+  document.getElementById('rate-note').textContent = (rc.notAdopted || '') + ' ' + (rc.billing || '');
+}
+
 function renderRegistry(){
   document.getElementById('modules').innerHTML = (DATA.modules || []).map(function(m){
     var link = m.url ? ' · <a href="' + esc(m.url) + '">open</a>' : '';
@@ -276,6 +296,7 @@ function loadConsole(){
     renderRecords();
     renderPulse();
     renderChannels();
+    renderRateCard();
     renderRegistry();
     renderEvents();
   }).catch(function(e){ showErr(e.message); });

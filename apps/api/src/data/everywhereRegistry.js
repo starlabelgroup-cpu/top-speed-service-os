@@ -11,7 +11,41 @@
 // and no package figure is used in any computation or customer copy.
 
 export const EVERYWHERE_NOTE =
-  'Top Speed Everywhere (PT-395): the owned advertising network layer. Nothing publishes without staff approval, no channel spends from here, and every customer-facing placement is labeled Sponsored. Package prices, fees and performance figures are illustrative specification only — the locked price book governs.';
+  'Top Speed Everywhere (PT-395): the owned advertising network layer. Nothing publishes without staff approval, no channel spends from here, and every customer-facing placement is labeled Sponsored. The network rate card below is Ramone-approved advertiser/publisher pricing for advertising services; the package’s repair-side examples and performance figures stay illustrative, and the locked repair price book governs every repair price.';
+
+// ─── Rate card — APPROVED by Ramone 2026-12-08 21:30 EST ──────────
+// The package's revenue tiers, adopted as the network's
+// advertiser/publisher prices (advertising services sold to
+// businesses — NOT repair prices). The repair price book is
+// unchanged and separate: $99 diagnostic credited / $210 labor;
+// property managers $45 / $185. The package's $89 service-fee
+// example and its $79/$95 PulseDemand provider examples were NOT
+// adopted and remain illustrative. No billing is wired in this
+// build: the card is carried as the network's approved prices, and
+// nothing charges, invoices or collects against it from here.
+export const EVERYWHERE_RATE_CARD = {
+  status: 'APPROVED',
+  approvedBy: 'Ramone',
+  approvedAt: '2026-12-08',
+  scope: 'Advertising services sold to businesses (advertisers and publishers). Not repair pricing — the repair price book is unchanged.',
+  monthly: [
+    { item: 'Listing', price: 19, unit: '/mo' },
+    { item: 'Sponsored profile', price: 49, unit: '/mo' },
+    { item: 'City wall', price: 49, unit: '/mo' },
+    { item: 'Geographic', price: 99, unit: '/mo' },
+    { item: 'Video', price: 149, unit: '/mo' },
+    { item: 'Multichannel', price: 299, unit: '/mo' },
+    { item: 'Regional', price: 999, unit: '+/mo' },
+    { item: 'White label', price: 199, unit: '+/mo' },
+  ],
+  outcomes: [
+    { item: 'Qualified lead', range: '$5–40' },
+    { item: 'Confirmed booking', range: '$10–50' },
+    { item: 'Transactions', range: '3–10%' },
+  ],
+  notAdopted: 'The package’s $89 service-fee example and $79/$95 PulseDemand provider examples are illustrative only and were NOT adopted. Repair pricing stays the locked book: $99 diagnostic credited toward the repair / $210 flat labor; property managers $45 call + $185 labor.',
+  billing: 'No billing, invoicing or collection is wired in this build — the card is the approved price list for the network’s advertising services.',
+};
 
 // ─── Record vocabulary — ported field-for-field from network.py ────
 // KINDS, PUBLIC and BUSINESS are the starter's own sets, unchanged.

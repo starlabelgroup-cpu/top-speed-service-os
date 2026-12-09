@@ -25,8 +25,12 @@
 //    windows only, never invented slots;
 //  - PulseRoute is not built: general-area only, never exact
 //    locations (the package's own rule);
-//  - no price, fee or performance figure from the package is used
-//    anywhere — the locked price book governs (PT-395 guardrail);
+//  - the package's repair-side examples ($89 fee, $79/$95 offers)
+//    and performance figures are never used — the locked repair
+//    price book governs repairs; the network RATE CARD is separate
+//    Ramone-approved advertiser/publisher pricing for advertising
+//    services (2026-12-08), carried as data only — nothing bills
+//    against it in this build;
 //  - channels are records: nothing here enables, funds or spends in
 //    any ad account (Slice 3).
 
@@ -50,6 +54,7 @@ import {
   EVERYWHERE_POINTS_MAX_PER_AWARD,
   EVERYWHERE_PUBLIC_KINDS,
   EVERYWHERE_PUBLISHABLE_KINDS,
+  EVERYWHERE_RATE_CARD,
   EVERYWHERE_SIMULATOR_DEFAULTS,
   EVERYWHERE_SIMULATOR_NOTE,
   EVERYWHERE_SIMULATOR_RANGES,
@@ -522,6 +527,7 @@ export async function everywhereConsole() {
     states: EVERYWHERE_STATES,
     partnerTypes: EVERYWHERE_PARTNER_TYPES,
     channels: (await everywhereChannels()).channels,
+    rateCard: EVERYWHERE_RATE_CARD,
     modules: EVERYWHERE_MODULES,
     adGrid: EVERYWHERE_ADGRID,
     adGridNote: EVERYWHERE_ADGRID_NOTE,
