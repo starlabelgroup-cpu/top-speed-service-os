@@ -5430,3 +5430,73 @@ model PublishingBalanceEntry {
   @@index([channelId, createdAt])
   @@index([ownerPartnerId, createdAt])
 }
+
+// ─── Top Speed Intelligence 360 / Intelligence HQ (PT-401, Codex 56) ───
+// First-party, consent-first event collection. A property is a
+// registered site/app (client-supplied id + exact origin). An event
+// id is the deduplication key (the starter's INSERT OR IGNORE).
+// Consent is per (property, session); withdrawal deletes only the
+// session's anonymous events (customerId null). Financial events
+// are server-only and carry integer cents.
+
+model IntelligenceProperty {
+  id          String   @id
+  name        String
+  // The exact origin (scheme + host + port) public posts must
+  // present; anything else is refused at ingestion.
+  origin      String
+  createdById String?  @db.Uuid
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  events  IntelligenceEvent[]
+  consent IntelligenceConsent[]
+
+  @@index([origin])
+}
+
+model IntelligenceEvent {
+  // Client-supplied stable event id — the deduplication key.
+  id          String   @id
+  propertyId  String
+  session     String
+  type        String
+  city        String?
+  appliance   String?
+  channel     String?
+  // Integer cents; non-zero only on server-sent payment events.
+  amountCents Int      @default(0)
+  customerId  String?  @db.Uuid
+  createdAt   DateTime @default(now())
+
+  property IntelligenceProperty   @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  customer IntelligenceCustomer?  @relation(fields: [customerId], references: [id], onDelete: SetNull)
+
+  @@index([propertyId, createdAt])
+  @@index([propertyId, session])
+  @@index([customerId, createdAt])
+  @@index([type, createdAt])
+}
+
+model IntelligenceConsent {
+  id         String   @id @default(uuid()) @db.Uuid
+  propertyId String
+  session    String
+  allowed    Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  property IntelligenceProperty @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@unique([propertyId, session])
+}
+
+model IntelligenceCustomer {
+  id          String   @id @default(uuid()) @db.Uuid
+  // A label only — never contact details (the starter's rule).
+  label       String
+  createdById String?  @db.Uuid
+  createdAt   DateTime @default(now())
+
+  events IntelligenceEvent[]
+}

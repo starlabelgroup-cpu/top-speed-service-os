@@ -27,6 +27,15 @@
   .ok{color:var(--lime)} .bad{color:var(--red)} .warn{color:var(--gold)}
   .err{background:#3A0E14;border:1px solid var(--red);border-radius:12px;padding:12px 14px;margin-bottom:16px}
   .note{color:var(--muted);font-size:13px;margin-top:14px}
+  h2.sec{font-size:19px;margin:26px 0 4px}
+  h2.sec span{color:var(--red)}
+  input,select{background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:7px 10px;font:14px Inter,system-ui,sans-serif}
+  button{background:var(--red);border:0;border-radius:9px;color:#fff;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+  .kv{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed var(--line)}
+  .kv:last-child{border-bottom:0}
+  .mono{font:12.5px ui-monospace,Menlo,monospace;word-break:break-all}
+  pre{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-x:auto;font:12.5px/1.5 ui-monospace,Menlo,monospace;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -37,6 +46,44 @@
   <div class="tiles" id="tiles"></div>
   <div id="main"></div>
   <p class="note" id="note"></p>
+
+  <h2 class="sec">Intelligence <span>HQ</span> — Top Speed Intelligence 360</h2>
+  <p class="sub">PT-401 — the live data layer: first-party, consent-first event collection (Codex 56). Browsers track only after affirmative analytics consent; withdrawing consent deletes the session's anonymous events. Financial events are server-only.</p>
+  <div id="hqErr"></div>
+  <div class="row">
+    <label class="meta" for="hqDays">Period</label>
+    <select id="hqDays"><option value="1">Last 24 hours</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option></select>
+    <button id="hqReload" type="button">Reload</button>
+  </div>
+  <div class="tiles" id="hqTiles"></div>
+  <div class="grid">
+    <div>
+      <div class="card"><h3>Events by type</h3><div id="hqTypes"></div></div>
+      <div class="card"><h3>By property</h3><div id="hqProps"></div></div>
+      <div class="card"><h3>By city</h3><div id="hqCities"></div></div>
+      <div class="card"><h3>By channel</h3><div id="hqChannels"></div></div>
+      <div class="card"><h3>Booking errors (24h, by property)</h3><div id="hqAlerts"></div></div>
+    </div>
+    <div>
+      <div class="card"><h3>Register a property</h3>
+        <div class="row"><input id="pId" placeholder="Property ID (e.g. TS-WEB-001)" size="22"><input id="pName" placeholder="Name" size="18"><input id="pOrigin" placeholder="Exact origin (https://…)" size="26"><button id="pAdd" type="button">Register</button></div>
+        <div id="hqProperties"></div>
+      </div>
+      <div class="card"><h3>Recent events</h3>
+        <div class="row"><input id="evQ" placeholder="Search type, city, channel, property…" size="30"><button id="evGo" type="button">Search</button></div>
+        <div id="hqEvents"></div>
+      </div>
+      <div class="card"><h3>Customers &amp; journeys</h3>
+        <div class="row"><input id="cLabel" placeholder="Customer label (never contact details)" size="30"><button id="cAdd" type="button">Create record</button></div>
+        <div id="hqCustomers"></div>
+        <div class="row"><input id="jId" placeholder="Customer ID for journey" size="34"><button id="jGo" type="button">Load journey</button></div>
+        <div id="hqJourney"></div>
+      </div>
+      <div class="card"><h3>Browser SDK</h3><pre id="hqSdk"></pre><p class="meta">Sessions are in-memory per page. Never send raw search terms, contact details or sensitive form fields.</p></div>
+      <div class="card"><h3>Honesty rules</h3><div id="hqHonesty"></div></div>
+      <div class="card"><h3>Roadmap backlog — specification only</h3><div id="hqBacklog"></div></div>
+    </div>
+  </div>
 </div>
 <script>
 var API = 'https://top-speed-service-os.vercel.app/api/v1';
@@ -54,7 +101,55 @@ function load(){ return api('/intelligence/status').then(function(d){
   document.getElementById('main').innerHTML = '<div class="grid">' + d.assistants.map(function(a){ return '<div class="card"><h3>' + esc(a.name) + '</h3><p class="meta">' + chip(a.state) + ' · ' + esc(a.engine) + ' · ' + esc(a.audience) + '<br>' + esc(a.note) + '</p></div>'; }).join('') + '</div>';
   document.getElementById('note').textContent = d.honestyRule;
 }); }
-if (!token()) { showErr('You are signed out — this console loads after staff sign-in.'); } else { load().catch(function(e){ showErr(e.message); }); }
+function apiPost(path, body){ return fetch(API + path, { method: 'POST', headers: { 'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) }).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error || ('status ' + r.status)); return j.data; }); }); }
+function hqErr(m){ document.getElementById('hqErr').innerHTML = m ? '<div class="err">' + esc(m) + '</div>' : ''; }
+function kvRows(rows, keyName){ if (!rows || !rows.length) return '<p class="meta">Nothing recorded in this period.</p>'; return rows.map(function(r){ return '<div class="kv"><span>' + esc(r[keyName]) + '</span><b>' + esc(r.n) + '</b></div>'; }).join(''); }
+function money(cents){ return '$' + (Number(cents || 0) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function renderOverview(d){
+  var rev = d.revenue || {};
+  document.getElementById('hqTiles').innerHTML =
+    '<div class="tile"><b>' + esc(d.rows.reduce(function(s, r){ return s + r.n; }, 0)) + '</b><span>events (' + esc(d.days) + 'd) — events, not leads</span></div>' +
+    '<div class="tile"><b>' + esc(d.sessions) + '</b><span>distinct sessions</span></div>' +
+    '<div class="tile"><b>' + esc(money(rev.paymentsCents)) + '</b><span>recorded payments</span></div>' +
+    '<div class="tile"><b>' + esc(money(rev.refundsCents)) + '</b><span>recorded refunds</span></div>' +
+    '<div class="tile"><b>' + esc(money(rev.recordedNetCents)) + '</b><span>recorded net (not accounting revenue)</span></div>' +
+    '<div class="tile"><b>' + esc(d.bookingErrors) + '</b><span>booking errors (' + esc(d.days) + 'd)</span></div>';
+  document.getElementById('hqTypes').innerHTML = d.rows.length ? d.rows.map(function(r){ return '<div class="kv"><span>' + esc(r.type) + '</span><span><b>' + esc(r.n) + '</b>' + (r.amount ? ' · ' + esc(money(r.amount)) : '') + '</span></div>'; }).join('') : '<p class="meta">No events recorded yet. Collection starts when a registered property’s SDK reports with consent.</p>';
+  document.getElementById('hqProps').innerHTML = kvRows(d.properties, 'property');
+  document.getElementById('hqCities').innerHTML = kvRows(d.cities, 'city');
+  document.getElementById('hqChannels').innerHTML = kvRows(d.channels, 'channel');
+}
+function loadHqOverview(){ var days = document.getElementById('hqDays').value; return api('/intelligence-hq/overview?days=' + encodeURIComponent(days)).then(renderOverview); }
+function loadHqEvents(){ var q = document.getElementById('evQ').value; return api('/intelligence-hq/events' + (q ? '?q=' + encodeURIComponent(q) : '')).then(function(rows){
+  document.getElementById('hqEvents').innerHTML = rows.length ? rows.map(function(e){ return '<div class="kv"><span>' + esc(e.type) + ' · ' + esc(e.property) + (e.city ? ' · ' + esc(e.city) : '') + (e.channel ? ' · ' + esc(e.channel) : '') + '</span><span class="meta">' + esc(e.ts) + '</span></div>'; }).join('') : '<p class="meta">No events match.</p>';
+}); }
+function loadHq(){ return api('/intelligence-hq/console').then(function(d){
+  renderOverview(d.overview);
+  document.getElementById('hqAlerts').innerHTML = kvRows(d.bookingErrorAlerts24h, 'property');
+  document.getElementById('hqProperties').innerHTML = d.properties.length ? d.properties.map(function(p){ return '<div class="kv"><span><b>' + esc(p.id) + '</b> · ' + esc(p.name) + '</span><span class="mono">' + esc(p.origin) + '</span></div>'; }).join('') : '<p class="meta">No properties registered yet.</p>';
+  document.getElementById('hqCustomers').innerHTML = d.customers.length ? d.customers.map(function(c){ return '<div class="kv"><span>' + esc(c.label) + '</span><span class="mono">' + esc(c.id) + '</span></div>'; }).join('') : '<p class="meta">No customer records yet.</p>';
+  document.getElementById('hqSdk').textContent = d.sdk.integration + '\nSDK file: ' + d.sdk.url;
+  document.getElementById('hqHonesty').innerHTML = d.honestyRules.map(function(r){ return '<p class="meta">' + esc(r) + '</p>'; }).join('');
+  document.getElementById('hqBacklog').innerHTML = d.roadmapBacklog.map(function(g){ return '<div class="kv"><span>' + esc(g.group) + '. ' + esc(g.name) + '</span>' + chip(g.status) + '</div>'; }).join('');
+  return loadHqEvents();
+}); }
+document.getElementById('hqReload').addEventListener('click', function(){ loadHqOverview().catch(function(e){ hqErr(e.message); }); });
+document.getElementById('evGo').addEventListener('click', function(){ loadHqEvents().catch(function(e){ hqErr(e.message); }); });
+document.getElementById('pAdd').addEventListener('click', function(){
+  apiPost('/intelligence-hq/properties', { id: document.getElementById('pId').value, name: document.getElementById('pName').value, origin: document.getElementById('pOrigin').value })
+    .then(function(){ hqErr(''); return loadHq(); }).catch(function(e){ hqErr(e.message); });
+});
+document.getElementById('cAdd').addEventListener('click', function(){
+  apiPost('/intelligence-hq/customers', { label: document.getElementById('cLabel').value })
+    .then(function(){ hqErr(''); return loadHq(); }).catch(function(e){ hqErr(e.message); });
+});
+document.getElementById('jGo').addEventListener('click', function(){
+  var id = document.getElementById('jId').value;
+  api('/intelligence-hq/journey?customer=' + encodeURIComponent(id)).then(function(rows){
+    document.getElementById('hqJourney').innerHTML = rows.length ? rows.map(function(e){ return '<div class="kv"><span>' + esc(e.type) + ' · ' + esc(e.property) + '</span><span class="meta">' + esc(e.ts) + '</span></div>'; }).join('') : '<p class="meta">No events attached to that customer record.</p>';
+  }).catch(function(e){ hqErr(e.message); });
+});
+if (!token()) { showErr('You are signed out — this console loads after staff sign-in.'); } else { load().catch(function(e){ showErr(e.message); }); loadHq().catch(function(e){ hqErr(e.message); }); }
 </script>
 </body>
 </html>
