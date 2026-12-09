@@ -223,6 +223,14 @@ for (const satelliteOrigin of [
   'https://appliancereferral.com',
   'https://www.appliancereferral.com',
   'https://appliancereferral-site.vercel.app',
+  // Top Speed Appliance .net (2026-12-08): the .net SPA's pages call
+  // this API from their own origin (booking since launch, and the
+  // Intelligence HQ SDK module import since the fleet wiring) — the
+  // one fleet origin this list was missing; every other fleet origin
+  // (flagship, Total Home, Repairs, Cleanout Vents, Shop, Pepper
+  // Lists) is already carried above.
+  'https://topspeedappliance.net',
+  'https://www.topspeedappliance.net',
 ]) {
   if (!corsOrigin.includes(satelliteOrigin)) corsOrigin.push(satelliteOrigin);
 }

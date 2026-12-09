@@ -843,25 +843,39 @@ const osBaseline = await openUpdateCycle(BASELINE_CYCLE_KEY, {
 });
 console.log(`OS Updates: registry seeded — ${osRegistry.divisions} divisions, ${osRegistry.platforms} platforms, ${osRegistry.packs} tech packs, ${osRegistry.installed} installed rows; baseline cycle ${BASELINE_CYCLE_KEY} ${osBaseline.alreadyOpen ? 'already open' : `opened with ${osBaseline.created} tasks`}.`);
 
-// ─── Intelligence HQ: the flagship property (PT-401 follow-through;
-// Ramone approval 2026-12-08 22:50 EST) ───
+// ─── Intelligence HQ: the fleet properties (PT-401 follow-through;
+// Ramone approvals 2026-12-08 22:50 EST flagship + 22:59 EST fleet) ───
 // The first registered Intelligence HQ property is the flagship site
-// itself, under the package's own example ID. The deploy seed is the
-// production write path (no staff session exists at build time) and
-// the registration is an upsert by id, so re-deploys never duplicate
-// it. The origin is the EXACT origin the flagship's pages present
-// (scheme + host, no path): public consent/event posts presenting
-// any other origin are refused at ingestion.
-await prisma.intelligenceProperty.upsert({
-  where: { id: 'TS-WEB-001' },
-  update: {},
-  create: {
-    id: 'TS-WEB-001',
-    name: 'Top Speed Service OS — Flagship',
-    origin: 'https://topspeedserviceos.com',
-  },
-});
-console.log('Intelligence HQ: property TS-WEB-001 registered (Top Speed Service OS — Flagship, https://topspeedserviceos.com).');
+// itself, under the package's own example ID; the 22:59 approval
+// extends the same registration to every owned site. The deploy seed
+// is the production write path (no staff session exists at build
+// time) and each registration is an upsert by id, so re-deploys
+// never duplicate one. Each origin is the EXACT origin that site's
+// pages present (scheme + host, no path), determined from live
+// evidence: apex↔www redirects and canonical links — Total Home,
+// the .net, Cleanout Vents and Pepper Lists serve on www (their
+// apexes redirect there); Repairs serves on the apex (its www
+// redirects in); the Shop serves both but canonicalises to the apex,
+// so the apex is registered and www shop visitors are not tracked
+// until the shop canonicalises them. Public consent/event posts
+// presenting any other origin are refused at ingestion.
+const INTELLIGENCE_PROPERTIES = [
+  { id: 'TS-WEB-001', name: 'Top Speed Service OS — Flagship', origin: 'https://topspeedserviceos.com' },
+  { id: 'TS-WEB-002', name: 'Total Home Appliance Repair', origin: 'https://www.totalhomeappliance.com' },
+  { id: 'TS-WEB-003', name: 'Top Speed Repairs', origin: 'https://topspeedrepairs.com' },
+  { id: 'TS-WEB-004', name: 'Top Speed Appliance (.net)', origin: 'https://www.topspeedappliance.net' },
+  { id: 'TS-WEB-005', name: 'Cleanout Vents', origin: 'https://www.cleanoutvents.com' },
+  { id: 'TS-WEB-006', name: 'Top Speed Appliances — Shop', origin: 'https://topspeedappliances.com' },
+  { id: 'TS-WEB-007', name: 'Pepper Lists', origin: 'https://www.pepperlists.com' },
+];
+for (const property of INTELLIGENCE_PROPERTIES) {
+  await prisma.intelligenceProperty.upsert({
+    where: { id: property.id },
+    update: {},
+    create: property,
+  });
+  console.log(`Intelligence HQ: property ${property.id} registered (${property.name}, ${property.origin}).`);
+}
 
 const companyCount = await prisma.company.count();
 const providerCount = await prisma.provider.count();

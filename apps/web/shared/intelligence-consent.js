@@ -29,9 +29,17 @@
   if (window.TSOSIntelligenceConsent) return;
 
   var ENDPOINT = 'https://top-speed-service-os.vercel.app/api/v1';
-  var PROPERTY = 'TS-WEB-001';
-  var CHOICE_KEY = 'tsos_intelligence_consent';
-  var SESSION_KEY = 'tsos_intelligence_session';
+  /* Property parameterisation (fleet wiring, Ramone approval
+     2026-12-08 22:59 EST): a satellite page may set
+     window.TSOS_IQ_PROPERTY before this file loads to run the same
+     consent contract under its own Intelligence HQ property. The
+     flagship sets nothing and keeps TS-WEB-001 with its original
+     storage keys, so existing visitors' choices are untouched;
+     other properties derive their own keys from the property id. */
+  var PROPERTY = window.TSOS_IQ_PROPERTY || 'TS-WEB-001';
+  var KEY_SLUG = PROPERTY.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+  var CHOICE_KEY = PROPERTY === 'TS-WEB-001' ? 'tsos_intelligence_consent' : 'tsiq_' + KEY_SLUG + '_consent';
+  var SESSION_KEY = PROPERTY === 'TS-WEB-001' ? 'tsos_intelligence_session' : 'tsiq_' + KEY_SLUG + '_session';
 
   var APPLIANCES = {
     'refrigerator-repair': 'refrigerator',
@@ -39,7 +47,24 @@
     'dryer-repair': 'dryer',
     'dishwasher-repair': 'dishwasher',
     'oven-stove-repair': 'oven',
+    'oven-range-repair': 'oven',
   };
+  /* Service-directory slugs whose NEXT segment is a city slug
+     (the .net registry routes: /appliance-repair/<city>/ …). */
+  var CITY_SERVICES = {
+    'appliance-repair': 1,
+    'home-appliance-repair': 1,
+    'commercial-appliance-repair': 1,
+    'appliance-installation': 1,
+    'appliance-delivery': 1,
+    'dryer-vent-cleaning': 1,
+  };
+
+  function titleCaseSlug(slug) {
+    return String(slug || '').split('-').map(function (w) {
+      return w ? w.charAt(0).toUpperCase() + w.slice(1) : w;
+    }).join(' ');
+  }
 
   var sdkPromise = null;
   var barEl = null;
@@ -76,11 +101,16 @@
     var fields = {};
     var parts = String(window.location.pathname || '').split('/').filter(function (s) { return s.length > 0; });
     if (parts.length > 0 && APPLIANCES[parts[0]]) fields.appliance = APPLIANCES[parts[0]];
+    /* /services/<service>/ shape (topspeedrepairs.com). */
+    if (parts.length > 1 && parts[0] === 'services' && APPLIANCES[parts[1]]) fields.appliance = APPLIANCES[parts[1]];
     if (parts.length > 1 && parts[0] === 'locations') {
-      var city = parts[1].split('-').map(function (w) {
-        return w ? w.charAt(0).toUpperCase() + w.slice(1) : w;
-      }).join(' ');
+      var city = titleCaseSlug(parts[1]);
       if (city) fields.city = city;
+    }
+    /* /<service>/<city>/ shape (topspeedappliance.net registry). */
+    if (!fields.city && parts.length > 1 && CITY_SERVICES[parts[0]]) {
+      var registryCity = titleCaseSlug(parts[1]);
+      if (registryCity) fields.city = registryCity;
     }
     var ref = String(document.referrer || '');
     if (!ref) fields.channel = 'direct';
