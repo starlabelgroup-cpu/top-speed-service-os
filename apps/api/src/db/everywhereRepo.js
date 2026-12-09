@@ -43,11 +43,103 @@ function partnerFromDb(row) {
     city: row.city ?? null,
     status: row.status,
     sourceCode: row.sourceCode,
+    partnerCode: row.partnerCode ?? null,
+    vertical: row.vertical ?? null,
+    program: row.program ?? null,
+    referredByPartnerId: row.referredByPartnerId ?? null,
+    excludedCategories: row.excludedCategories && typeof row.excludedCategories === 'object' ? row.excludedCategories : [],
     destinationPath: row.destinationPath,
     isDemo: row.isDemo === true,
     createdById: row.createdById ?? null,
     reviewedById: row.reviewedById ?? null,
     reviewNote: row.reviewNote ?? null,
+    createdAt: iso(row.createdAt),
+    updatedAt: iso(row.updatedAt),
+  };
+}
+
+function agreementFromDb(row) {
+  if (!row) return null;
+  return {
+    id: row.id,
+    proposerPartnerId: row.proposerPartnerId,
+    counterpartyPartnerId: row.counterpartyPartnerId,
+    model: row.model,
+    terms: row.terms,
+    state: row.state,
+    createdById: row.createdById ?? null,
+    reviewedById: row.reviewedById ?? null,
+    reviewNote: row.reviewNote ?? null,
+    createdAt: iso(row.createdAt),
+    updatedAt: iso(row.updatedAt),
+  };
+}
+
+function verificationFromDb(row) {
+  if (!row) return null;
+  return {
+    id: row.id,
+    partnerId: row.partnerId,
+    method: row.method,
+    domain: row.domain,
+    token: row.token,
+    state: row.state,
+    checkNote: row.checkNote ?? null,
+    checkedAt: iso(row.checkedAt),
+    createdById: row.createdById ?? null,
+    createdAt: iso(row.createdAt),
+    updatedAt: iso(row.updatedAt),
+  };
+}
+
+function deliveryFromDb(row) {
+  if (!row) return null;
+  return {
+    id: row.id,
+    token: row.token,
+    kind: row.kind,
+    campaignId: row.campaignId ?? null,
+    recordId: row.recordId ?? null,
+    placementId: row.placementId ?? null,
+    hostPartnerId: row.hostPartnerId,
+    viewerKey: row.viewerKey ?? null,
+    viewed: row.viewed === true,
+    clicked: row.clicked === true,
+    createdAt: iso(row.createdAt),
+  };
+}
+
+function referralFromDb(row) {
+  if (!row) return null;
+  return {
+    id: row.id,
+    reference: row.reference,
+    sourcePartnerId: row.sourcePartnerId,
+    customerLabel: row.customerLabel ?? null,
+    state: row.state,
+    bookingRef: row.bookingRef ?? null,
+    compensationAmount: row.compensationAmount ?? null,
+    compensationNote: row.compensationNote ?? null,
+    settlementId: row.settlementId ?? null,
+    createdById: row.createdById ?? null,
+    createdAt: iso(row.createdAt),
+    updatedAt: iso(row.updatedAt),
+  };
+}
+
+function settlementFromDb(row) {
+  if (!row) return null;
+  return {
+    id: row.id,
+    partnerId: row.partnerId,
+    periodLabel: row.periodLabel,
+    referralCount: row.referralCount,
+    compensationTotal: row.compensationTotal,
+    creditsBalance: row.creditsBalance,
+    state: row.state,
+    payoutRail: row.payoutRail,
+    paidAt: iso(row.paidAt),
+    createdById: row.createdById ?? null,
     createdAt: iso(row.createdAt),
     updatedAt: iso(row.updatedAt),
   };
@@ -109,6 +201,7 @@ function campaignFromDb(row) {
     category: row.category,
     state: row.state,
     isDemo: row.isDemo === true,
+    premium: row.premium === true,
     createdById: row.createdById ?? null,
     reviewedById: row.reviewedById ?? null,
     reviewNote: row.reviewNote ?? null,
@@ -144,6 +237,11 @@ const prismaRepo = {
         city: data.city ?? null,
         status: 'PENDING',
         sourceCode: makeSourceCode(data.type),
+        partnerCode: data.partnerCode ?? null,
+        vertical: data.vertical ?? null,
+        program: data.program ?? null,
+        referredByPartnerId: data.referredByPartnerId ?? null,
+        excludedCategories: data.excludedCategories ?? [],
         destinationPath: data.destinationPath || '/book',
         isDemo: data.isDemo === true,
         createdById: data.createdById ?? null,
@@ -156,6 +254,12 @@ const prismaRepo = {
   },
   async getPartnerBySourceCode(sourceCode) {
     return partnerFromDb(await db().everywherePartner.findUnique({ where: { sourceCode } }));
+  },
+  async getPartnerByCode(partnerCode) {
+    return partnerFromDb(await db().everywherePartner.findUnique({ where: { partnerCode } }));
+  },
+  async countPartnersByVertical(vertical) {
+    return db().everywherePartner.count({ where: { vertical } });
   },
   async listPartners(limit = 100) {
     const rows = await db().everywherePartner.findMany({
@@ -226,6 +330,9 @@ const prismaRepo = {
       throw error;
     }
   },
+  async getPointsByReference(reference) {
+    return pointsFromDb(await db().everywherePointsEntry.findUnique({ where: { reference } }));
+  },
   async pointsBalance(partnerId) {
     const agg = await db().everywherePointsEntry.aggregate({
       where: { partnerId },
@@ -261,6 +368,11 @@ const prismaRepo = {
   async countEvents() {
     return db().everywhereEvent.count();
   },
+  async countEventsBySourceKind(sourceCode, kind, recordId = null) {
+    const where = { sourceCode, kind };
+    if (recordId) where.recordId = recordId;
+    return db().everywhereEvent.count({ where });
+  },
   async createAudit(data) {
     await db().everywhereAudit.create({
       data: {
@@ -284,6 +396,7 @@ const prismaRepo = {
         category: data.category,
         state: 'draft',
         isDemo: data.isDemo === true,
+        premium: data.premium === true,
         createdById: data.createdById ?? null,
       },
     });
@@ -344,6 +457,162 @@ const prismaRepo = {
     });
     return rows.map(eventFromDb);
   },
+  // ─── Ad Share Exchange / verification / delivery / chain ────────
+  async createAgreement(data) {
+    const row = await db().everywhereAgreement.create({
+      data: {
+        proposerPartnerId: data.proposerPartnerId,
+        counterpartyPartnerId: data.counterpartyPartnerId,
+        model: data.model,
+        terms: data.terms,
+        state: 'proposed',
+        createdById: data.createdById ?? null,
+      },
+    });
+    return agreementFromDb(row);
+  },
+  async getAgreement(id) {
+    return agreementFromDb(await db().everywhereAgreement.findUnique({ where: { id } }));
+  },
+  async listAgreements({ partnerId = null, state = null, limit = 100 } = {}) {
+    const where = {};
+    if (state) where.state = state;
+    if (partnerId) where.OR = [{ proposerPartnerId: partnerId }, { counterpartyPartnerId: partnerId }];
+    const rows = await db().everywhereAgreement.findMany({
+      where,
+      orderBy: { createdAt: 'desc' },
+      take: Math.max(1, Math.min(200, limit)),
+    });
+    return rows.map(agreementFromDb);
+  },
+  async updateAgreement(id, fields) {
+    const row = await db().everywhereAgreement.update({ where: { id }, data: fields });
+    return agreementFromDb(row);
+  },
+  async createVerification(data) {
+    const row = await db().everywhereVerification.create({
+      data: {
+        partnerId: data.partnerId,
+        method: data.method,
+        domain: data.domain,
+        token: data.token,
+        state: 'unverified',
+        createdById: data.createdById ?? null,
+      },
+    });
+    return verificationFromDb(row);
+  },
+  async getVerification(id) {
+    return verificationFromDb(await db().everywhereVerification.findUnique({ where: { id } }));
+  },
+  async listVerifications({ partnerId = null, limit = 100 } = {}) {
+    const rows = await db().everywhereVerification.findMany({
+      where: partnerId ? { partnerId } : {},
+      orderBy: { createdAt: 'desc' },
+      take: Math.max(1, Math.min(200, limit)),
+    });
+    return rows.map(verificationFromDb);
+  },
+  async updateVerification(id, fields) {
+    const row = await db().everywhereVerification.update({ where: { id }, data: fields });
+    return verificationFromDb(row);
+  },
+  async createDelivery(data) {
+    const row = await db().everywhereDelivery.create({
+      data: {
+        token: data.token,
+        kind: data.kind,
+        campaignId: data.campaignId ?? null,
+        recordId: data.recordId ?? null,
+        placementId: data.placementId ?? null,
+        hostPartnerId: data.hostPartnerId,
+        viewerKey: data.viewerKey ?? null,
+      },
+    });
+    return deliveryFromDb(row);
+  },
+  async getDeliveryByToken(token) {
+    return deliveryFromDb(await db().everywhereDelivery.findUnique({ where: { token } }));
+  },
+  async updateDelivery(id, fields) {
+    const row = await db().everywhereDelivery.update({ where: { id }, data: fields });
+    return deliveryFromDb(row);
+  },
+  async countDeliveriesForViewer(campaignId, viewerKey, sinceIso) {
+    return db().everywhereDelivery.count({
+      where: { campaignId, viewerKey, createdAt: { gte: new Date(sinceIso) } },
+    });
+  },
+  async createReferral(data) {
+    const row = await db().everywhereReferral.create({
+      data: {
+        reference: data.reference,
+        sourcePartnerId: data.sourcePartnerId,
+        customerLabel: data.customerLabel ?? null,
+        state: 'referred',
+        createdById: data.createdById ?? null,
+      },
+    });
+    return referralFromDb(row);
+  },
+  async getReferral(id) {
+    return referralFromDb(await db().everywhereReferral.findUnique({ where: { id } }));
+  },
+  async getReferralByReference(reference) {
+    return referralFromDb(await db().everywhereReferral.findUnique({ where: { reference } }));
+  },
+  async getReferralByBookingRef(bookingRef) {
+    return referralFromDb(await db().everywhereReferral.findUnique({ where: { bookingRef } }));
+  },
+  async countReferrals() {
+    return db().everywhereReferral.count();
+  },
+  async listReferrals({ partnerId = null, state = null, settlementId = null, limit = 100 } = {}) {
+    const where = {};
+    if (partnerId) where.sourcePartnerId = partnerId;
+    if (state) where.state = state;
+    if (settlementId) where.settlementId = settlementId;
+    const rows = await db().everywhereReferral.findMany({
+      where,
+      orderBy: { createdAt: 'desc' },
+      take: Math.max(1, Math.min(200, limit)),
+    });
+    return rows.map(referralFromDb);
+  },
+  async updateReferral(id, fields) {
+    const row = await db().everywhereReferral.update({ where: { id }, data: fields });
+    return referralFromDb(row);
+  },
+  async createSettlement(data) {
+    const row = await db().everywhereSettlement.create({
+      data: {
+        partnerId: data.partnerId,
+        periodLabel: data.periodLabel,
+        referralCount: data.referralCount ?? 0,
+        compensationTotal: data.compensationTotal ?? 0,
+        creditsBalance: data.creditsBalance ?? 0,
+        state: 'open',
+        payoutRail: 'NOT_CONNECTED',
+        createdById: data.createdById ?? null,
+      },
+    });
+    return settlementFromDb(row);
+  },
+  async getSettlement(id) {
+    return settlementFromDb(await db().everywhereSettlement.findUnique({ where: { id } }));
+  },
+  async listSettlements({ partnerId = null, limit = 100 } = {}) {
+    const rows = await db().everywhereSettlement.findMany({
+      where: partnerId ? { partnerId } : {},
+      orderBy: { createdAt: 'desc' },
+      take: Math.max(1, Math.min(200, limit)),
+    });
+    return rows.map(settlementFromDb);
+  },
+  async updateSettlement(id, fields) {
+    const row = await db().everywhereSettlement.update({ where: { id }, data: fields });
+    return settlementFromDb(row);
+  },
 };
 
 // ─── In-memory mode ─────────────────────────────────────────────────
@@ -356,6 +625,11 @@ const memory = {
   audit: [],
   campaigns: [],
   placements: [],
+  agreements: [],
+  verifications: [],
+  deliveries: [],
+  referrals: [],
+  settlements: [],
 };
 
 const memoryRepo = {
@@ -369,6 +643,11 @@ const memoryRepo = {
       city: data.city ?? null,
       status: 'PENDING',
       sourceCode: makeSourceCode(data.type),
+      partnerCode: data.partnerCode ?? null,
+      vertical: data.vertical ?? null,
+      program: data.program ?? null,
+      referredByPartnerId: data.referredByPartnerId ?? null,
+      excludedCategories: data.excludedCategories ?? [],
       destinationPath: data.destinationPath || '/book',
       isDemo: data.isDemo === true,
       createdById: data.createdById ?? null,
@@ -387,6 +666,13 @@ const memoryRepo = {
   async getPartnerBySourceCode(sourceCode) {
     const p = memory.partners.find((x) => x.sourceCode === sourceCode);
     return p ? { ...p } : null;
+  },
+  async getPartnerByCode(partnerCode) {
+    const p = memory.partners.find((x) => x.partnerCode === partnerCode);
+    return p ? { ...p } : null;
+  },
+  async countPartnersByVertical(vertical) {
+    return memory.partners.filter((x) => x.vertical === vertical).length;
   },
   async listPartners(limit = 100) {
     return memory.partners
@@ -453,6 +739,10 @@ const memoryRepo = {
     memory.points.push(entry);
     return { ...entry };
   },
+  async getPointsByReference(reference) {
+    const entry = memory.points.find((p) => p.reference === reference);
+    return entry ? { ...entry } : null;
+  },
   async pointsBalance(partnerId) {
     return memory.points.filter((p) => p.partnerId === partnerId).reduce((sum, p) => sum + p.points, 0);
   },
@@ -489,6 +779,11 @@ const memoryRepo = {
   async countEvents() {
     return memory.events.length;
   },
+  async countEventsBySourceKind(sourceCode, kind, recordId = null) {
+    return memory.events.filter(
+      (e) => e.sourceCode === sourceCode && e.kind === kind && (!recordId || String(e.recordId || '') === String(recordId)),
+    ).length;
+  },
   async createAudit(data) {
     memory.audit.push({
       id: createId(),
@@ -513,6 +808,7 @@ const memoryRepo = {
       category: data.category,
       state: 'draft',
       isDemo: data.isDemo === true,
+      premium: data.premium === true,
       createdById: data.createdById ?? null,
       reviewedById: null,
       reviewNote: null,
@@ -581,6 +877,199 @@ const memoryRepo = {
       .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))
       .slice(0, Math.max(1, Math.min(500, limit)))
       .map((e) => ({ ...e }));
+  },
+  // ─── Ad Share Exchange / verification / delivery / chain ────────
+  async createAgreement(data) {
+    const now = new Date().toISOString();
+    const agreement = {
+      id: createId(),
+      proposerPartnerId: data.proposerPartnerId,
+      counterpartyPartnerId: data.counterpartyPartnerId,
+      model: data.model,
+      terms: data.terms,
+      state: 'proposed',
+      createdById: data.createdById ?? null,
+      reviewedById: null,
+      reviewNote: null,
+      createdAt: now,
+      updatedAt: now,
+    };
+    memory.agreements.push(agreement);
+    return { ...agreement };
+  },
+  async getAgreement(id) {
+    const a = memory.agreements.find((x) => x.id === id);
+    return a ? { ...a } : null;
+  },
+  async listAgreements({ partnerId = null, state = null, limit = 100 } = {}) {
+    return memory.agreements
+      .filter((a) => (!state || a.state === state)
+        && (!partnerId || a.proposerPartnerId === partnerId || a.counterpartyPartnerId === partnerId))
+      .slice()
+      .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))
+      .slice(0, Math.max(1, Math.min(200, limit)))
+      .map((a) => ({ ...a }));
+  },
+  async updateAgreement(id, fields) {
+    const a = memory.agreements.find((x) => x.id === id);
+    if (!a) return null;
+    Object.assign(a, fields, { updatedAt: new Date().toISOString() });
+    return { ...a };
+  },
+  async createVerification(data) {
+    const now = new Date().toISOString();
+    const verification = {
+      id: createId(),
+      partnerId: data.partnerId,
+      method: data.method,
+      domain: data.domain,
+      token: data.token,
+      state: 'unverified',
+      checkNote: null,
+      checkedAt: null,
+      createdById: data.createdById ?? null,
+      createdAt: now,
+      updatedAt: now,
+    };
+    memory.verifications.push(verification);
+    return { ...verification };
+  },
+  async getVerification(id) {
+    const v = memory.verifications.find((x) => x.id === id);
+    return v ? { ...v } : null;
+  },
+  async listVerifications({ partnerId = null, limit = 100 } = {}) {
+    return memory.verifications
+      .filter((v) => !partnerId || v.partnerId === partnerId)
+      .slice()
+      .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))
+      .slice(0, Math.max(1, Math.min(200, limit)))
+      .map((v) => ({ ...v }));
+  },
+  async updateVerification(id, fields) {
+    const v = memory.verifications.find((x) => x.id === id);
+    if (!v) return null;
+    Object.assign(v, fields, { updatedAt: new Date().toISOString() });
+    return { ...v };
+  },
+  async createDelivery(data) {
+    const delivery = {
+      id: createId(),
+      token: data.token,
+      kind: data.kind,
+      campaignId: data.campaignId ?? null,
+      recordId: data.recordId ?? null,
+      placementId: data.placementId ?? null,
+      hostPartnerId: data.hostPartnerId,
+      viewerKey: data.viewerKey ?? null,
+      viewed: false,
+      clicked: false,
+      createdAt: new Date().toISOString(),
+    };
+    memory.deliveries.push(delivery);
+    return { ...delivery };
+  },
+  async getDeliveryByToken(token) {
+    const d = memory.deliveries.find((x) => x.token === token);
+    return d ? { ...d } : null;
+  },
+  async updateDelivery(id, fields) {
+    const d = memory.deliveries.find((x) => x.id === id);
+    if (!d) return null;
+    Object.assign(d, fields);
+    return { ...d };
+  },
+  async countDeliveriesForViewer(campaignId, viewerKey, sinceIso) {
+    return memory.deliveries.filter(
+      (d) => d.campaignId === campaignId && d.viewerKey === viewerKey && d.createdAt >= sinceIso,
+    ).length;
+  },
+  async createReferral(data) {
+    const now = new Date().toISOString();
+    const referral = {
+      id: createId(),
+      reference: data.reference,
+      sourcePartnerId: data.sourcePartnerId,
+      customerLabel: data.customerLabel ?? null,
+      state: 'referred',
+      bookingRef: null,
+      compensationAmount: null,
+      compensationNote: null,
+      settlementId: null,
+      createdById: data.createdById ?? null,
+      createdAt: now,
+      updatedAt: now,
+    };
+    memory.referrals.push(referral);
+    return { ...referral };
+  },
+  async getReferral(id) {
+    const r = memory.referrals.find((x) => x.id === id);
+    return r ? { ...r } : null;
+  },
+  async getReferralByReference(reference) {
+    const r = memory.referrals.find((x) => x.reference === reference);
+    return r ? { ...r } : null;
+  },
+  async getReferralByBookingRef(bookingRef) {
+    const r = memory.referrals.find((x) => x.bookingRef === bookingRef);
+    return r ? { ...r } : null;
+  },
+  async countReferrals() {
+    return memory.referrals.length;
+  },
+  async listReferrals({ partnerId = null, state = null, settlementId = null, limit = 100 } = {}) {
+    return memory.referrals
+      .filter((r) => (!partnerId || r.sourcePartnerId === partnerId)
+        && (!state || r.state === state)
+        && (!settlementId || r.settlementId === settlementId))
+      .slice()
+      .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))
+      .slice(0, Math.max(1, Math.min(200, limit)))
+      .map((r) => ({ ...r }));
+  },
+  async updateReferral(id, fields) {
+    const r = memory.referrals.find((x) => x.id === id);
+    if (!r) return null;
+    Object.assign(r, fields, { updatedAt: new Date().toISOString() });
+    return { ...r };
+  },
+  async createSettlement(data) {
+    const now = new Date().toISOString();
+    const settlement = {
+      id: createId(),
+      partnerId: data.partnerId,
+      periodLabel: data.periodLabel,
+      referralCount: data.referralCount ?? 0,
+      compensationTotal: data.compensationTotal ?? 0,
+      creditsBalance: data.creditsBalance ?? 0,
+      state: 'open',
+      payoutRail: 'NOT_CONNECTED',
+      paidAt: null,
+      createdById: data.createdById ?? null,
+      createdAt: now,
+      updatedAt: now,
+    };
+    memory.settlements.push(settlement);
+    return { ...settlement };
+  },
+  async getSettlement(id) {
+    const s = memory.settlements.find((x) => x.id === id);
+    return s ? { ...s } : null;
+  },
+  async listSettlements({ partnerId = null, limit = 100 } = {}) {
+    return memory.settlements
+      .filter((s) => !partnerId || s.partnerId === partnerId)
+      .slice()
+      .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))
+      .slice(0, Math.max(1, Math.min(200, limit)))
+      .map((s) => ({ ...s }));
+  },
+  async updateSettlement(id, fields) {
+    const s = memory.settlements.find((x) => x.id === id);
+    if (!s) return null;
+    Object.assign(s, fields, { updatedAt: new Date().toISOString() });
+    return { ...s };
   },
 };
 

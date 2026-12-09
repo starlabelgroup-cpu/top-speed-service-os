@@ -5018,6 +5018,23 @@ model EverywherePartner {
   // at creation, carried as ?source= plus the standard utm set into
   // the existing booking attribution contract.
   sourceCode      String   @unique
+  // Ad Share partner ID (PT-397, Codex 54): ADS-<vertical>-#####,
+  // assigned at creation from the partner's vertical. Unique;
+  // nullable because PT-395 partners predate the scheme (they are
+  // assigned on first edit, never silently renumbered).
+  partnerCode     String?  @unique
+  // APL | LND | HIM | PRT | PMG | SVC | PUB (registry-checked).
+  vertical        String?
+  // One of the spec's Connect industry programs (registry-checked).
+  program         String?
+  // The partner who referred this partner (plain id; the approval
+  // of a referred partner fires the proposed schedule's approved
+  // publisher referral award to the referrer — PT-398).
+  referredByPartnerId String? @db.Uuid
+  // Competitor exclusion (§17 trust): { categories: [], partnerIds: [] }
+  // honoured by Exchange delivery — a host never serves an excluded
+  // category or an excluded partner's campaign.
+  excludedCategories Json @default("[]")
   // Where the partner's links land — a path on the flagship site.
   destinationPath String   @default("/book")
   // Demo/test partners are labelled as such everywhere they surface.
@@ -5031,6 +5048,9 @@ model EverywherePartner {
   records    EverywhereRecord[]
   points     EverywherePointsEntry[]
   placements EverywherePartnerPlacement[]
+
+  agreementsProposed    EverywhereAgreement[] @relation("AgreementProposer")
+  agreementsCounterparty EverywhereAgreement[] @relation("AgreementCounterparty")
 
   @@index([status, createdAt])
   @@index([type, status])
@@ -5121,6 +5141,9 @@ model EverywhereCampaign {
   category     String
   state        String   @default("draft")
   isDemo       Boolean  @default(false)
+  // Premium inventory: served impressions batch at the proposed
+  // schedule's premium rate (PT-398).
+  premium      Boolean  @default(false)
   createdById  String?  @db.Uuid
   reviewedById String?  @db.Uuid
   reviewNote   String?
@@ -5156,4 +5179,130 @@ model EverywherePartnerPlacement {
 
   @@index([partnerId, state])
   @@index([campaignId, state])
+}
+
+// ─── Ad Share Exchange + trust + referral chain (PT-397/398) ───────
+// Exchange agreements (Codex 54 §3, starter adshare.py): proposed
+// by one APPROVED partner to another; the counterparty accepts;
+// only then may staff activate (the starter refuses activation
+// before acceptance). An agreement serves nothing by itself —
+// delivery runs through the moderated rails plus these records.
+model EverywhereAgreement {
+  id                  String   @id @default(uuid()) @db.Uuid
+  proposerPartnerId   String   @db.Uuid
+  counterpartyPartnerId String @db.Uuid
+  // swap | pay | earn | credit | affiliate | leads | booking |
+  // commerce | hybrid | sponsor | exclusive | subscription
+  // (registry-checked business-model vocabulary).
+  model               String
+  terms               String
+  // proposed | accepted | active | declined | ended | cancelled
+  state               String   @default("proposed")
+  createdById         String?  @db.Uuid
+  reviewedById        String?  @db.Uuid
+  reviewNote          String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  proposer     EverywherePartner @relation("AgreementProposer", fields: [proposerPartnerId], references: [id], onDelete: Cascade)
+  counterparty EverywherePartner @relation("AgreementCounterparty", fields: [counterpartyPartnerId], references: [id], onDelete: Cascade)
+
+  @@index([proposerPartnerId, state])
+  @@index([counterpartyPartnerId, state])
+}
+
+// Partner verification (§17 trust): a DNS TXT or file token check
+// the system actually performs. States move only on a real check
+// result — unverified → pending → verified / failed. Nothing here
+// is ever marked verified by assertion.
+model EverywhereVerification {
+  id          String    @id @default(uuid()) @db.Uuid
+  partnerId   String    @db.Uuid
+  // dns_txt | file (registry-checked).
+  method      String
+  domain      String
+  token       String
+  // unverified | pending | verified | failed
+  state       String    @default("unverified")
+  checkNote   String?
+  checkedAt   DateTime?
+  createdById String?   @db.Uuid
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([partnerId, state])
+}
+
+// Signed impression deliveries (§17 trust): every embed serve
+// issues one delivery carrying an HMAC-signed token (1-hour
+// window, the starter's rule). viewed / clicked are deduplicated
+// flags — a token can be viewed once and clicked once. The viewer
+// key is a hash (never a raw identifier) and drives the
+// per-viewer frequency cap.
+model EverywhereDelivery {
+  id          String   @id @default(uuid()) @db.Uuid
+  token       String   @unique
+  // house (Top Speed campaign) | exchange (partner campaign record)
+  kind        String
+  campaignId  String?  @db.Uuid
+  recordId    String?  @db.Uuid
+  placementId String?  @db.Uuid
+  hostPartnerId String @db.Uuid
+  viewerKey   String?
+  viewed      Boolean  @default(false)
+  clicked     Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@index([hostPartnerId, createdAt])
+  @@index([campaignId, viewerKey, createdAt])
+}
+
+// The referral chain (§10 tracking): source → interaction →
+// booking → completion → compensation, as records. reference is
+// the spec's REF-##### and is unique; bookingRef (the Service OS
+// job reference) is unique when present — conversion
+// deduplication. Compensation amounts are PROPOSED records from
+// the package schedule, never adopted rates.
+model EverywhereReferral {
+  id               String   @id @default(uuid()) @db.Uuid
+  reference        String   @unique
+  sourcePartnerId  String   @db.Uuid
+  // An opaque staff-entered customer / job label — no personal
+  // data beyond what the operator types as the reference label.
+  customerLabel    String?
+  // referred | qualified | interacted | booked | completed |
+  // compensated | cancelled (registry-checked).
+  state            String   @default("referred")
+  bookingRef       String?  @unique
+  compensationAmount Int?
+  compensationNote String?
+  settlementId     String?  @db.Uuid
+  createdById      String?  @db.Uuid
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([sourcePartnerId, state])
+  @@index([settlementId])
+}
+
+// Settlements: a partner's compensated referrals closed into one
+// statement record. Cash payouts are NOT executed — Stripe is not
+// connected (Ramone's step) — so a closed settlement is a PAYABLE
+// record, honestly labelled unpaid, with payoutRail NOT_CONNECTED.
+model EverywhereSettlement {
+  id           String    @id @default(uuid()) @db.Uuid
+  partnerId    String    @db.Uuid
+  periodLabel  String
+  referralCount Int      @default(0)
+  compensationTotal Int  @default(0)
+  creditsBalance Int     @default(0)
+  // open | closed_payable
+  state        String    @default("open")
+  payoutRail   String    @default("NOT_CONNECTED")
+  paidAt       DateTime?
+  createdById  String?   @db.Uuid
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([partnerId, state])
 }

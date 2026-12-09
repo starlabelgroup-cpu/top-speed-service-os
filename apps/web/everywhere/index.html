@@ -56,18 +56,24 @@
 <body>
 <div class="wrap">
   <header class="top"><h1>Top Speed <span>Everywhere</span></h1></header>
-  <p class="sub">PT-395 / PT-396 — the owned advertising network: partners under approval, moderated records, an idempotent points ledger, and the Pulse placements (PulseTalk · PulseSearch · PulseReserve · PulseMap · PulseStreet). Its two-part advertising model is <b>Ad Share</b> (named by Ramone, 2026-12-08): Part 1 — partners advertising on Top Speed platforms; Part 2 — Top Speed advertising on partner platforms and setups, through the embed kit. Google Ads and Meta are registered as DRAFT channel records only.</p>
-  <div class="banner">NO SPEND FROM HERE — nothing on this page enables, funds or publishes to any ad account. Nothing publishes without staff approval, and every customer-facing placement is labelled Sponsored. The rate card below is the network’s APPROVED advertiser pricing (Ramone, 2026-12-08); repair pricing stays the locked book ($99 diagnostic credited / $210 labor) and the package’s repair-side examples stay illustrative.</div>
+  <p class="sub">PT-395 / PT-396 / PT-397 / PT-398 — the owned advertising network: partners under approval, moderated records, an idempotent points ledger, and the Pulse placements (PulseTalk · PulseSearch · PulseReserve · PulseMap · PulseStreet). Its two-part advertising model is <b>Ad Share</b> (named by Ramone, 2026-12-08), reconciled with his authoritative Codex 54 package: <b>Ad Share In</b> (Part 1 — partners advertising on Top Speed platforms), <b>Ad Share Out</b> (Part 2 — Top Speed advertising on partner platforms and setups, through the embed kit), and the <b>Ad Share Exchange</b> connecting them. Google Ads and Meta are registered as DRAFT channel records only.</p>
+  <div class="banner">NO SPEND FROM HERE — nothing on this page enables, funds or publishes to any ad account. Nothing publishes without staff approval, and every customer-facing placement is labelled Sponsored. The rate card below is the network’s APPROVED advertiser pricing (Ramone, 2026-12-08); repair pricing stays the locked book ($99 diagnostic credited / $210 labor) and the package’s repair-side examples stay illustrative. The <b>credits award schedule is PROPOSED</b> (Codex 54) — it was not in the rate-card approval and is flagged everywhere it appears, awaiting Ramone’s adoption decision.</div>
   <div id="err"></div>
   <div class="tiles" id="tiles"></div>
 
   <h2 class="part">Ad <span>Share</span> — the two-part model</h2>
+  <p class="partnote" id="adshare-tagline"></p>
   <div class="grid">
     <div class="card"><h3 id="adshare-p1-title">Part 1 — Partners advertising on Top Speed platforms</h3><p class="meta" id="adshare-p1-note"></p></div>
     <div class="card"><h3 id="adshare-p2-title">Part 2 — Top Speed advertising on partner platforms</h3><p class="meta" id="adshare-p2-note"></p></div>
   </div>
+  <div class="grid" style="margin-top:10px">
+    <div class="card"><h3>Ad Share In — the owned surfaces</h3><p class="meta" id="adshare-in-note"></p><div class="mods" id="adshare-in"></div></div>
+    <div class="card"><h3>Ad Share Out — the partner setups</h3><p class="meta" id="adshare-out-note"></p><div class="mods" id="adshare-out"></div></div>
+  </div>
+  <div class="card" style="margin-top:10px"><h3 id="adshare-ex-title">Ad Share Exchange</h3><p class="meta" id="adshare-ex-note"></p></div>
 
-  <h2 class="part">Ad Share · <span>Part 1</span> — Partners advertising on Top Speed platforms</h2>
+  <h2 class="part">Ad Share · <span>Part 1 · Ad Share In</span> — Partners advertising on Top Speed platforms</h2>
   <p class="partnote">Inbound: partners onboard below, submit records and placements, pass staff moderation, and publish to the owned Pulse surfaces. Every placement carries its rate-card record from the approved card (further down this part). Nothing bills from here.</p>
 
   <h2 class="sec">Partners — advertisers, publishers, ambassadors</h2>
@@ -80,6 +86,10 @@
         <div><label for="pt-city">City</label><input id="pt-city" type="text" placeholder="Lauderhill"></div>
         <div><label for="pt-email">Contact email (optional)</label><input id="pt-email" type="text" placeholder="name@example.com"></div>
         <div><label for="pt-dest">Link destination</label><input id="pt-dest" type="text" value="/book"></div>
+        <div><label for="pt-vertical">Vertical (partner ID scheme)</label><select id="pt-vertical"></select></div>
+        <div><label for="pt-program">Industry program</label><select id="pt-program"></select></div>
+        <div><label for="pt-referrer">Referred by (optional)</label><select id="pt-referrer"></select></div>
+        <div><label for="pt-exclude">Competitor exclusions — categories (comma-separated, optional)</label><input id="pt-exclude" type="text" placeholder="e.g. appliance repair, parts"></div>
       </div>
       <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="pt-demo"> Demo / test partner (labelled as such everywhere)</label>
       <div class="actions"><button onclick="partnerCreate()">Create partner (starts PENDING)</button></div>
@@ -146,9 +156,12 @@
     <div class="modgrid" id="rate-monthly"></div>
     <div class="mods" id="rate-outcomes" style="margin-top:10px"></div>
     <p class="note" id="rate-note"></p>
+    <h3 style="margin-top:14px">Membership tiers — mapped onto this approved card (Codex 54 §8)</h3>
+    <p class="meta">The package’s tier names and prices, each mapped to the approved rate-card item it corresponds to. Tier prices are approved as prices; no billing is wired.</p>
+    <div class="mods" id="rate-tiers"></div>
   </div>
 
-  <h2 class="part">Ad Share · <span>Part 2</span> — Top Speed advertising on partner platforms</h2>
+  <h2 class="part">Ad Share · <span>Part 2 · Ad Share Out</span> — Top Speed advertising on partner platforms</h2>
   <p class="partnote">Outbound / reciprocal: Top Speed campaigns run on partner surfaces and setups — their websites, apps, screens, portals and receipts. Partners place the embed themselves; this system only serves approved live campaigns and tracks the results back. Campaign copy is booking-first and price-book only ($99 diagnostic credited / $210 labor) — the package’s illustrative prices are refused in copy. An embed with no approved live campaign for that partner serves an honest empty state, never filler.</p>
 
   <h2 class="sec">Outbound campaigns</h2>
@@ -166,6 +179,7 @@
       <label for="cp-body">Body (shown)</label>
       <textarea id="cp-body" rows="3" placeholder="Top Speed Appliance — same-week appliance repair. $99 diagnostic, credited toward your repair."></textarea>
       <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="cp-demo"> Demo / test campaign (labelled as such everywhere)</label>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="cp-premium"> Premium inventory (served impressions batch at the proposed schedule’s premium rate)</label>
       <div class="actions"><button onclick="campaignCreate()">Create campaign (starts DRAFT)</button></div>
       <p class="statusline" id="cp-status"></p>
       <p class="meta">Lifecycle: draft → approved → placed → live → ended. A campaign serves through a partner’s embed only while it is <b>live</b> and that partner’s placement is <b>live</b>.</p>
@@ -212,6 +226,116 @@
     </div>
     <div class="actions"><button onclick="resultsLoad()">Load results</button></div>
     <pre class="hist" id="rs-out">Pick a partner to see their tracked Ad Share results.</pre>
+  </div>
+
+  <h2 class="part">Ad Share <span>Exchange</span> — partner-to-partner, connected</h2>
+  <p class="partnote">Reciprocal agreements between partners: one APPROVED partner proposes (with a business model), the counterparty accepts, and staff activate — activation before acceptance is refused (the starter’s rule). Under an ACTIVE agreement, a host partner’s embed can serve the other partner’s published campaign (Exchange delivery), honouring the host’s competitor exclusions and debiting the campaign owner 1 credit per serve (the starter’s rule). An agreement by itself serves nothing.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>New agreement</h3>
+      <div class="formgrid">
+        <div><label for="ag-a">Proposing partner</label><select id="ag-a"></select></div>
+        <div><label for="ag-b">Counterparty partner</label><select id="ag-b"></select></div>
+        <div><label for="ag-model">Business model</label><select id="ag-model"></select></div>
+      </div>
+      <label for="ag-terms">Terms</label>
+      <textarea id="ag-terms" rows="2" placeholder="What each side gives and gets — exposure, placement, credit terms"></textarea>
+      <div class="actions"><button onclick="agreementCreate()">Propose agreement</button></div>
+      <p class="statusline" id="ag-status"></p>
+    </div>
+    <div class="card">
+      <h3>Agreements</h3>
+      <div id="ag-list">Loading…</div>
+    </div>
+  </div>
+
+  <h2 class="sec">Credits — the PROPOSED award schedule</h2>
+  <div class="card">
+    <p class="meta"><span class="chip warn">PROPOSED — NOT ADOPTED</span> <span id="credits-note"></span></p>
+    <div class="mods" id="credits-schedule"></div>
+    <p class="note" id="credits-redemption"></p>
+    <div class="grid" style="margin-top:10px">
+      <div>
+        <h3>Award by verified event</h3>
+        <div class="formgrid">
+          <div><label for="cr-partner">Partner</label><select id="cr-partner"></select></div>
+          <div><label for="cr-event">Schedule event</label><select id="cr-event"></select></div>
+          <div><label for="cr-ref">Reference (unique)</label><input id="cr-ref" type="text" placeholder="e.g. video-verify-2026-001"></div>
+        </div>
+        <div class="actions"><button onclick="creditAward()">Award scheduled credits</button></div>
+        <p class="statusline" id="cr-status"></p>
+        <p class="meta">Impression batches, qualified referrals, completed bookings and approved publisher referrals also award AUTOMATICALLY at their verified steps. Manual awards here cover the events staff verify by hand (video completion, qualified interaction).</p>
+      </div>
+      <div>
+        <h3>Redeem credits for impressions</h3>
+        <div class="formgrid">
+          <div><label for="rd-partner">Partner</label><select id="rd-partner"></select></div>
+          <div><label for="rd-impressions">Impressions (multiple of 1,000)</label><input id="rd-impressions" type="number" min="1000" step="1000" value="1000"></div>
+          <div><label for="rd-ref">Reference (unique)</label><input id="rd-ref" type="text" placeholder="e.g. redeem-2026-001"></div>
+        </div>
+        <div class="actions"><button onclick="creditRedeem()">Redeem</button></div>
+        <p class="statusline" id="rd-status"></p>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="sec">Referral chain &amp; settlements</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>New referral</h3>
+      <div class="formgrid">
+        <div><label for="rf-partner">Source partner</label><select id="rf-partner"></select></div>
+        <div><label for="rf-label">Customer / job label (optional)</label><input id="rf-label" type="text" placeholder="Opaque label only"></div>
+      </div>
+      <div class="actions"><button onclick="referralCreate()">Create referral (REF-#####)</button></div>
+      <p class="statusline" id="rf-status"></p>
+      <p class="meta">Chain: referred → qualified → interacted → booked → completed → compensated. Qualified fires the proposed schedule’s qualified-referral award; completed fires the completed-booking award. A booking reference converts once — duplicates are refused (conversion deduplication).</p>
+    </div>
+    <div class="card">
+      <h3>Close a settlement</h3>
+      <div class="formgrid">
+        <div><label for="st-partner">Partner</label><select id="st-partner"></select></div>
+        <div><label for="st-period">Period label</label><input id="st-period" type="text" placeholder="e.g. December 2026"></div>
+      </div>
+      <div class="actions"><button onclick="settlementClose()">Close settlement (payable record)</button></div>
+      <p class="statusline" id="st-status"></p>
+      <p class="meta" id="settlement-note"></p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:10px">
+    <h3>Referrals</h3>
+    <div id="rf-list">Loading…</div>
+    <h3 style="margin-top:14px">Settlements</h3>
+    <div id="st-list">Loading…</div>
+    <h3 style="margin-top:14px">Partner statement</h3>
+    <div class="formgrid">
+      <div><label for="sm-partner">Partner</label><select id="sm-partner"></select></div>
+    </div>
+    <div class="actions"><button onclick="statementLoad()">Load statement</button></div>
+    <pre class="hist" id="sm-out">Pick a partner to see their full Ad Share statement — credits, referrals, settlements, events.</pre>
+  </div>
+
+  <h2 class="sec">Verification, trust &amp; Connect</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Partner domain verification</h3>
+      <p class="meta">A real check the system performs — DNS TXT or an HTTPS file. States move only on a check result; nothing is verified by assertion.</p>
+      <div class="formgrid">
+        <div><label for="vf-partner">Partner</label><select id="vf-partner"></select></div>
+        <div><label for="vf-method">Method</label><select id="vf-method"></select></div>
+        <div><label for="vf-domain">Domain</label><input id="vf-domain" type="text" placeholder="partner.example.com"></div>
+      </div>
+      <div class="actions"><button onclick="verificationCreate()">Start verification</button></div>
+      <p class="statusline" id="vf-status"></p>
+      <div id="vf-list" style="margin-top:8px">Loading…</div>
+    </div>
+    <div class="card">
+      <h3>Trust rails</h3>
+      <p class="meta" id="trust-cap"></p>
+      <p class="meta" id="trust-token"></p>
+      <h3 style="margin-top:12px">Connect methods (Codex 54 §6)</h3>
+      <div id="connect-methods"></div>
+    </div>
   </div>
 
   <h2 class="sec">Distribution channels — records only</h2>
@@ -275,6 +399,8 @@ function renderTiles(){
   var cb = s.campaignsByState || {};
   tiles += '<div class="tile"><b>' + esc(s.campaigns || 0) + '</b><span>Ad Share campaigns — ' + esc(cb.live || 0) + ' live · ' + esc(cb.draft || 0) + ' draft</span></div>';
   tiles += '<div class="tile"><b>' + esc(s.partnerPlacements || 0) + '</b><span>Ad Share partner placements</span></div>';
+  tiles += '<div class="tile"><b>' + esc(s.agreements || 0) + '</b><span>Exchange agreements</span></div>';
+  tiles += '<div class="tile"><b>' + esc(s.referrals || 0) + '</b><span>referrals in the chain · ' + esc(s.settlements || 0) + ' settlements</span></div>';
   tiles += '<div class="tile"><b>' + esc(s.events || 0) + '</b><span>source events recorded</span></div>';
   document.getElementById('tiles').innerHTML = tiles;
 }
@@ -285,7 +411,9 @@ function renderPartners(){
     if (p.status !== 'APPROVED') acts += ' <button onclick="partnerReview(\'' + p.id + '\',\'APPROVED\')">Approve</button>';
     if (p.status !== 'REJECTED') acts += ' <button onclick="partnerReview(\'' + p.id + '\',\'REJECTED\')">Reject</button>';
     if (p.status === 'APPROVED') acts += ' <button onclick="partnerReview(\'' + p.id + '\',\'SUSPENDED\')">Suspend</button>';
-    return (p.isDemo ? '[DEMO] ' : '') + p.name + ' | ' + p.type + ' | ' + p.status + ' | code ' + p.sourceCode + ' | → ' + p.destinationPath + ' | points ' + p.pointsBalance + acts;
+    var idLine = p.partnerCode ? ' | ' + p.partnerCode : '';
+    var prog = p.program ? ' | ' + p.program : '';
+    return (p.isDemo ? '[DEMO] ' : '') + p.name + ' | ' + p.type + ' | ' + p.status + ' | code ' + p.sourceCode + idLine + prog + ' | → ' + p.destinationPath + ' | credits ' + p.pointsBalance + acts;
   });
   document.getElementById('pt-list').textContent = rows.length ? rows.join('\n') : 'No partners yet';
 }
@@ -344,6 +472,11 @@ function renderRateCard(){
     return '<span class="mod">' + esc(o.item) + ' — ' + esc(o.range) + '</span>';
   }).join('');
   document.getElementById('rate-note').textContent = (rc.notAdopted || '') + ' ' + (rc.billing || '');
+  var tiers = (DATA.adShare || {}).membershipTiers || [];
+  document.getElementById('rate-tiers').innerHTML = tiers.map(function(t){
+    var price = t.price == null ? 'custom' : (t.price === 0 ? '$0' : '$' + esc(t.price) + (String(t.unit || '').includes('+') ? '+' : '') + '/mo');
+    return '<span class="mod">' + esc(t.name) + ' — ' + price + ' → card: ' + esc(t.rateCardItem || '—') + '</span>';
+  }).join('');
 }
 
 function renderRegistry(){
@@ -388,9 +521,84 @@ function renderAdShare(){
     }).join('');
     var camp = p.campaign ? esc(p.campaign.title) + ' (' + esc(p.campaign.state) + ')' : '—';
     var part = p.partner ? esc(p.partner.name) + ' (' + esc(p.partner.status) + ')' : '—';
-    return '<div class="modtile" style="margin-bottom:8px"><h4>' + esc(p.surfaceType) + ' <span class="chip">' + esc(p.state.toUpperCase()) + '</span></h4>' +
-      '<p class="meta">Campaign: <b>' + camp + '</b><br>Partner: <b>' + part + '</b>' + (p.destinationUrl ? '<br>Surface: ' + esc(p.destinationUrl) : '') + acts + '</p></div>';
+    var plc = 'PLC-' + String(p.id || '').replace(/-/g, '').slice(0, 5).toUpperCase();
+    return '<div class="modtile" style="margin-bottom:8px"><h4>' + esc(p.surfaceType) + ' <span class="chip">' + esc(p.state.toUpperCase()) + '</span> <span class="meta">' + plc + '</span></h4>' +
+      '<p class="meta">Campaign: <b>' + camp + '</b><br>Partner: <b>' + part + '</b>' + (p.destinationUrl ? '<br>Surface: ' + esc(p.destinationUrl) : '') + acts + ' <button onclick="placementQr(\'' + p.id + '\')">QR</button></p><span id="qr-pl-' + p.id + '"></span></div>';
   }).join('') : '<p class="meta">No placements yet</p>';
+  renderAdShareSpec();
+}
+
+var AGREEMENT_NEXT = { proposed: ['accepted', 'declined', 'cancelled'], accepted: ['active', 'ended', 'cancelled'], active: ['ended', 'cancelled'], declined: [], ended: [], cancelled: [] };
+var REFERRAL_NEXT = { referred: ['qualified', 'interacted', 'cancelled'], qualified: ['interacted', 'booked', 'cancelled'], interacted: ['booked', 'cancelled'], booked: ['completed', 'cancelled'], completed: ['compensated'], compensated: [], cancelled: [] };
+
+function renderAdShareSpec(){
+  var as = DATA.adShare || {};
+  document.getElementById('adshare-tagline').textContent = as.tagline || '';
+  if (as.in) {
+    document.getElementById('adshare-in-note').textContent = as.in.note || '';
+    document.getElementById('adshare-in').innerHTML = (as.in.surfaces || []).map(function(s){
+      return '<span class="mod">' + esc(s.name) + ' — ' + esc(s.status) + '</span>';
+    }).join('');
+  }
+  if (as.out) {
+    document.getElementById('adshare-out-note').textContent = as.out.note || '';
+    document.getElementById('adshare-out').innerHTML = (as.out.setups || []).map(function(s){
+      return '<span class="mod">' + esc(s.name) + ' — ' + esc(s.status) + '</span>';
+    }).join('');
+  }
+  if (as.exchange) {
+    document.getElementById('adshare-ex-title').textContent = as.exchange.name || 'Ad Share Exchange';
+    document.getElementById('adshare-ex-note').textContent = as.exchange.note || '';
+  }
+  // Exchange agreements
+  var ags = as.agreements || [];
+  document.getElementById('ag-list').innerHTML = ags.length ? ags.map(function(a){
+    var acts = (AGREEMENT_NEXT[a.state] || []).map(function(st){
+      return ' <button onclick="agreementState(\'' + a.id + '\',\'' + st + '\')">' + esc(st) + '</button>';
+    }).join('');
+    var from = a.proposer ? esc(a.proposer.name) : '—';
+    var to = a.counterparty ? esc(a.counterparty.name) : '—';
+    return '<div class="modtile" style="margin-bottom:8px"><h4>' + esc(a.model) + ' <span class="chip">' + esc(a.state.toUpperCase()) + '</span></h4>' +
+      '<p class="meta"><b>' + from + '</b> → <b>' + to + '</b><br>' + esc(a.terms) + acts + '</p></div>';
+  }).join('') : '<p class="meta">No agreements yet</p>';
+  // Credits — PROPOSED schedule
+  var cr = as.credits || {};
+  document.getElementById('credits-note').textContent = cr.note || '';
+  document.getElementById('credits-schedule').innerHTML = (cr.awards || []).map(function(a){
+    return '<span class="mod">' + esc(a.label) + ' — ' + esc(a.credits) + ' credits</span>';
+  }).join('');
+  document.getElementById('credits-redemption').textContent = cr.redemption ? ('Redemption (proposed): ' + cr.redemption.creditsPer1000Impressions + ' credits per 1,000 impressions. ' + (cr.redemption.note || '')) : '';
+  document.getElementById('settlement-note').textContent = as.settlementNote || '';
+  // Referrals + settlements
+  var rfs = as.referrals || [];
+  document.getElementById('rf-list').innerHTML = rfs.length ? rfs.map(function(r){
+    var acts = (REFERRAL_NEXT[r.state] || []).filter(function(st){ return st !== 'compensated'; }).map(function(st){
+      return ' <button onclick="referralState(\'' + r.id + '\',\'' + st + '\')">' + esc(st) + '</button>';
+    }).join('');
+    var src = (DATA.partners || []).filter(function(p){ return p.id === r.sourcePartnerId; })[0];
+    return '<div class="modtile" style="margin-bottom:8px"><h4>' + esc(r.reference) + ' <span class="chip">' + esc(r.state.toUpperCase()) + '</span></h4>' +
+      '<p class="meta">Source: <b>' + esc(src ? src.name : r.sourcePartnerId) + '</b>' + (r.customerLabel ? ' · ' + esc(r.customerLabel) : '') + (r.bookingRef ? ' · booking ' + esc(r.bookingRef) : '') + (r.compensationAmount != null ? ' · compensation $' + esc(r.compensationAmount) + ' (PROPOSED)' : '') + acts + '</p></div>';
+  }).join('') : '<p class="meta">No referrals yet</p>';
+  var sts = as.settlements || [];
+  document.getElementById('st-list').innerHTML = sts.length ? sts.map(function(s){
+    var who = (DATA.partners || []).filter(function(p){ return p.id === s.partnerId; })[0];
+    return '<div class="modtile" style="margin-bottom:8px"><h4>' + esc(s.periodLabel) + ' <span class="chip">' + esc(s.state.toUpperCase()) + '</span></h4>' +
+      '<p class="meta">Partner: <b>' + esc(who ? who.name : s.partnerId) + '</b> · ' + esc(s.referralCount) + ' referrals · compensation $' + esc(s.compensationTotal) + ' (PROPOSED records) · credits balance ' + esc(s.creditsBalance) + ' · rail ' + esc(s.payoutRail) + ' — <b>UNPAID</b>, no payout executes from here</p></div>';
+  }).join('') : '<p class="meta">No settlements yet</p>';
+  // Verifications
+  var vfs = as.verifications || [];
+  document.getElementById('vf-list').innerHTML = vfs.length ? vfs.map(function(v){
+    var who = (DATA.partners || []).filter(function(p){ return p.id === v.partnerId; })[0];
+    return '<div class="modtile" style="margin-bottom:8px"><h4>' + esc(v.domain) + ' <span class="chip">' + esc(v.state.toUpperCase()) + '</span></h4>' +
+      '<p class="meta">' + esc(v.method) + ' · partner <b>' + esc(who ? who.name : v.partnerId) + '</b><br>Token: <code>' + esc(v.token) + '</code>' + (v.checkNote ? '<br>Last check: ' + esc(v.checkNote) : '') + ' <button onclick="verificationCheck(\'' + v.id + '\')">Run check</button></p></div>';
+  }).join('') : '<p class="meta">No verifications yet</p>';
+  // Trust + connect
+  var cap = as.frequencyCap || {};
+  document.getElementById('trust-cap').textContent = cap.note || '';
+  document.getElementById('trust-token').textContent = as.tokenNote || '';
+  document.getElementById('connect-methods').innerHTML = (as.connectMethods || []).map(function(m){
+    return '<p class="meta"><b>' + esc(m.name) + '</b> — ' + esc(m.status) + '<br>' + esc(m.note) + '</p>';
+  }).join('');
 }
 
 function fillAdShareSelects(){
@@ -400,6 +608,24 @@ function fillAdShareSelects(){
   fillSelect('pl-partner', partnerOptions(), partnerLabels());
   fillSelect('ek-partner', partnerOptions(), partnerLabels());
   fillSelect('rs-partner', partnerOptions(), partnerLabels());
+  fillSelect('ag-a', partnerOptions(), partnerLabels());
+  fillSelect('ag-b', partnerOptions(), partnerLabels());
+  fillSelect('cr-partner', partnerOptions(), partnerLabels());
+  fillSelect('rd-partner', partnerOptions(), partnerLabels());
+  fillSelect('vf-partner', partnerOptions(), partnerLabels());
+  fillSelect('rf-partner', partnerOptions(), partnerLabels());
+  fillSelect('st-partner', partnerOptions(), partnerLabels());
+  fillSelect('sm-partner', partnerOptions(), partnerLabels());
+  fillSelect('pt-referrer', [''].concat(partnerOptions()), ['No referrer'].concat(partnerLabels()));
+  var verticals = as.verticals || [];
+  fillSelect('pt-vertical', verticals.map(function(v){ return v.id; }), verticals.map(function(v){ return v.id + ' — ' + v.name; }));
+  fillSelect('pt-program', as.programs || []);
+  var models = as.businessModels || [];
+  fillSelect('ag-model', models.map(function(m){ return m.id; }), models.map(function(m){ return m.name + ' — ' + m.note; }));
+  var creditEvents = (as.credits || {}).awards || [];
+  fillSelect('cr-event', creditEvents.map(function(a){ return a.event; }), creditEvents.map(function(a){ return a.label + ' — ' + a.credits + ' credits (PROPOSED)'; }));
+  var vmethods = as.verificationMethods || [];
+  fillSelect('vf-method', vmethods.map(function(m){ return m.id; }), vmethods.map(function(m){ return m.name; }));
   var surfaces = as.surfaceTypes || [];
   fillSelect('pl-surface', surfaces.map(function(s){ return s.id; }), surfaces.map(function(s){ return s.name; }));
   var rc = DATA.rateCard || {};
@@ -419,7 +645,8 @@ function campaignCreate(){
     ctaPath: document.getElementById('cp-path').value || undefined,
     city: document.getElementById('cp-city').value,
     category: document.getElementById('cp-category').value,
-    isDemo: document.getElementById('cp-demo').checked
+    isDemo: document.getElementById('cp-demo').checked,
+    premium: document.getElementById('cp-premium').checked
   };
   var st = document.getElementById('cp-status');
   api('/everywhere/campaigns', { method: 'POST', body: JSON.stringify(body) }).then(function(c){
@@ -457,13 +684,154 @@ function embedKitLoad(){
   api('/everywhere/partners/' + id + '/embed-kit').then(function(k){
     var serving = k.servingNow ? '<span class="ok">Serving now:</span> <b>' + esc(k.servingNow.campaignTitle) + '</b>' : '<span class="warn">Nothing live for this partner yet — the embed shows its honest empty state.</span>';
     out.innerHTML =
-      '<p class="meta">Partner <b>' + esc(k.partner.name) + '</b> · ' + esc(k.partner.status) + ' · source code <code>' + esc(k.partner.sourceCode) + '</code>' + (k.partner.isDemo ? ' · [DEMO]' : '') + '<br>' + serving + '</p>' +
+      '<p class="meta">Partner <b>' + esc(k.partner.name) + '</b> · ' + esc(k.partner.status) + ' · source code <code>' + esc(k.partner.sourceCode) + '</code>' + (k.partner.partnerCode ? ' · partner ID <code>' + esc(k.partner.partnerCode) + '</code>' : '') + (k.partner.isDemo ? ' · [DEMO]' : '') + '<br>' + serving + '</p>' +
       '<label>Embed URL (also the hosted landing destination)</label><input type="text" readonly value="' + esc(k.embedUrl) + '">' +
-      '<label>Copy-ready snippet — the partner pastes this into their own site or app</label><textarea class="snippet" rows="3" readonly>' + esc(k.snippet) + '</textarea>' +
+      '<label>Copy-ready iframe snippet — the partner pastes this into their own site or app</label><textarea class="snippet" rows="3" readonly>' + esc(k.snippet) + '</textarea>' +
+      '<label>Connect widget snippet (Codex 54 §6) — one script tag, served from the platform domain</label><textarea class="snippet" rows="2" readonly>' + esc(k.widgetSnippet || '') + '</textarea>' +
       '<label>QR / share destination (screens, receipts, portals) — resolves through the tracked go-route</label><input type="text" readonly value="' + esc(k.qrUrl) + '">' +
+      '<div style="margin-top:8px"><span id="ek-qr"></span></div>' +
       '<p class="note">' + esc(k.note) + '</p>' +
-      '<div class="actions"><a href="' + esc(k.embedUrl) + '" target="_blank" rel="noopener"><button type="button">Preview the embed</button></a></div>';
+      '<div class="actions"><a href="' + esc(k.embedUrl) + '" target="_blank" rel="noopener"><button type="button">Preview the embed</button></a> <button type="button" onclick="qrDownload(\'' + esc(k.partner.sourceCode) + '\')">Download QR (SVG)</button></div>';
+    qrInto('ek-qr', '/everywhere/qr/' + encodeURIComponent(k.partner.sourceCode));
   }).catch(function(e){ out.innerHTML = '<p class="statusline"><span class="bad">' + esc(e.message) + '</span></p>'; });
+}
+
+// QR SVGs are staff-gated, so they are fetched with the session
+// token and inlined — never hot-linked without auth.
+function qrInto(elId, path){
+  fetch(API + path, { headers: { 'Authorization': 'Bearer ' + token() } }).then(function(r){ return r.text(); }).then(function(svg){
+    var el = document.getElementById(elId);
+    if (el) el.innerHTML = svg.replace('<svg ', '<svg width="120" height="120" ');
+  }).catch(function(){});
+}
+function qrDownload(code){
+  fetch(API + '/everywhere/qr/' + encodeURIComponent(code) + '?download=1', { headers: { 'Authorization': 'Bearer ' + token() } }).then(function(r){ return r.blob(); }).then(function(b){
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(b);
+    a.download = 'adshare-qr-' + code + '.svg';
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  }).catch(function(e){ showErr(e.message); });
+}
+function placementQr(id){
+  qrInto('qr-pl-' + id, '/everywhere/qr/placement/' + encodeURIComponent(id));
+}
+
+function agreementCreate(){
+  var body = {
+    proposerPartnerId: document.getElementById('ag-a').value,
+    counterpartyPartnerId: document.getElementById('ag-b').value,
+    model: document.getElementById('ag-model').value,
+    terms: document.getElementById('ag-terms').value
+  };
+  var st = document.getElementById('ag-status');
+  api('/everywhere/agreements', { method: 'POST', body: JSON.stringify(body) }).then(function(a){
+    st.innerHTML = '<span class="ok">Proposed</span> · ' + esc(a.model) + ' · ' + esc(a.state) + ' — the counterparty accepts before staff can activate.';
+    loadConsole();
+  }).catch(function(e){ st.innerHTML = '<span class="bad">' + esc(e.message) + '</span>'; });
+}
+function agreementState(id, state){
+  api('/everywhere/agreements/' + id + '/state', { method: 'POST', body: JSON.stringify({ state: state }) }).then(function(){ loadConsole(); }).catch(function(e){ showErr(e.message); });
+}
+
+function creditAward(){
+  var body = {
+    partnerId: document.getElementById('cr-partner').value,
+    event: document.getElementById('cr-event').value,
+    reference: document.getElementById('cr-ref').value
+  };
+  var st = document.getElementById('cr-status');
+  api('/everywhere/credits/award-scheduled', { method: 'POST', body: JSON.stringify(body) }).then(function(r){
+    if (r.duplicate) st.innerHTML = '<span class="warn">Duplicate reference — already credited once.</span> Balance: <b>' + esc(r.balance) + '</b>';
+    else st.innerHTML = '<span class="ok">Awarded</span> (schedule PROPOSED). New balance: <b>' + esc(r.balance) + '</b>';
+    loadConsole();
+  }).catch(function(e){ st.innerHTML = '<span class="bad">' + esc(e.message) + '</span>'; });
+}
+function creditRedeem(){
+  var body = {
+    partnerId: document.getElementById('rd-partner').value,
+    impressions: Number(document.getElementById('rd-impressions').value),
+    reference: document.getElementById('rd-ref').value
+  };
+  var st = document.getElementById('rd-status');
+  api('/everywhere/credits/redeem', { method: 'POST', body: JSON.stringify(body) }).then(function(r){
+    if (r.duplicate) st.innerHTML = '<span class="warn">Duplicate reference — already redeemed once.</span> Balance: <b>' + esc(r.balance) + '</b>';
+    else st.innerHTML = '<span class="ok">Redeemed</span> · cost ' + esc(r.cost) + ' credits (proposed rate). New balance: <b>' + esc(r.balance) + '</b>';
+    loadConsole();
+  }).catch(function(e){ st.innerHTML = '<span class="bad">' + esc(e.message) + '</span>'; });
+}
+
+function verificationCreate(){
+  var body = {
+    partnerId: document.getElementById('vf-partner').value,
+    method: document.getElementById('vf-method').value,
+    domain: document.getElementById('vf-domain').value
+  };
+  var st = document.getElementById('vf-status');
+  api('/everywhere/verifications', { method: 'POST', body: JSON.stringify(body) }).then(function(v){
+    st.innerHTML = '<span class="ok">Started</span> · ' + esc(v.state) + '<br><span class="meta">' + esc(v.instructions || '') + '</span>';
+    loadConsole();
+  }).catch(function(e){ st.innerHTML = '<span class="bad">' + esc(e.message) + '</span>'; });
+}
+function verificationCheck(id){
+  api('/everywhere/verifications/' + id + '/check', { method: 'POST', body: '{}' }).then(function(v){
+    showErr('');
+    alert('Verification ' + v.state + (v.checkNote ? ' — ' + v.checkNote : ''));
+    loadConsole();
+  }).catch(function(e){ showErr(e.message); });
+}
+
+function referralCreate(){
+  var body = {
+    sourcePartnerId: document.getElementById('rf-partner').value,
+    customerLabel: document.getElementById('rf-label').value || null
+  };
+  var st = document.getElementById('rf-status');
+  api('/everywhere/referrals', { method: 'POST', body: JSON.stringify(body) }).then(function(r){
+    st.innerHTML = '<span class="ok">Created</span> <b>' + esc(r.reference) + '</b> · ' + esc(r.state);
+    loadConsole();
+  }).catch(function(e){ st.innerHTML = '<span class="bad">' + esc(e.message) + '</span>'; });
+}
+function referralState(id, state){
+  var body = { state: state };
+  if (state === 'booked') {
+    var ref = prompt('Booking reference (the Service OS job reference — converts once):');
+    if (!ref) return;
+    body.bookingRef = ref;
+  }
+  if (state === 'completed') {
+    var amt = prompt('Compensation amount in whole dollars (PROPOSED record — package range, not an adopted rate; blank for none):');
+    if (amt) body.compensationAmount = Number(amt);
+  }
+  api('/everywhere/referrals/' + id + '/state', { method: 'POST', body: JSON.stringify(body) }).then(function(){ loadConsole(); }).catch(function(e){ showErr(e.message); });
+}
+function settlementClose(){
+  var body = {
+    partnerId: document.getElementById('st-partner').value,
+    periodLabel: document.getElementById('st-period').value
+  };
+  var st = document.getElementById('st-status');
+  api('/everywhere/settlements/close', { method: 'POST', body: JSON.stringify(body) }).then(function(s){
+    st.innerHTML = '<span class="ok">Closed as PAYABLE</span> · ' + esc(s.referralCount) + ' referrals · compensation $' + esc(s.compensationTotal) + ' (PROPOSED) · rail ' + esc(s.payoutRail) + ' — unpaid, no payout executed.';
+    loadConsole();
+  }).catch(function(e){ st.innerHTML = '<span class="bad">' + esc(e.message) + '</span>'; });
+}
+function statementLoad(){
+  var id = document.getElementById('sm-partner').value;
+  var out = document.getElementById('sm-out');
+  if (!id) { out.textContent = 'No partners yet.'; return; }
+  api('/everywhere/partners/' + id + '/statement').then(function(s){
+    var lines = [];
+    lines.push(s.partner.name + ' · ' + s.partner.status + ' · ' + (s.partner.partnerCode || 'no partner ID yet') + ' · code ' + s.partner.sourceCode);
+    lines.push('Credits balance: ' + s.credits.balance + ' (schedule ' + s.credits.scheduleStatus + ' — nontransferable promotional units, never cash)');
+    var bs = s.referrals.byState || {};
+    lines.push('Referrals: ' + s.referrals.total + ' — ' + Object.keys(bs).map(function(k){ return k + ' ' + bs[k]; }).join(' · '));
+    (s.settlements || []).forEach(function(x){ lines.push('Settlement “' + x.periodLabel + '” · ' + x.state + ' · $' + x.compensationTotal + ' · rail ' + x.payoutRail + ' (UNPAID)'); });
+    var ev = s.events || {};
+    lines.push('Events — served ' + (ev.served || 0) + ' · click ' + (ev.click || 0) + ' · visit ' + (ev.visit || 0));
+    lines.push(s.settlementNote);
+    out.textContent = lines.join('\n');
+  }).catch(function(e){ out.textContent = 'Statement unavailable: ' + e.message; });
 }
 
 function resultsLoad(){
@@ -505,17 +873,22 @@ function loadConsole(){
 }
 
 function partnerCreate(){
+  var excl = document.getElementById('pt-exclude').value.split(',').map(function(s){ return s.trim(); }).filter(Boolean);
   var body = {
     name: document.getElementById('pt-name').value,
     type: document.getElementById('pt-type').value,
     city: document.getElementById('pt-city').value || null,
     contactEmail: document.getElementById('pt-email').value || null,
     destinationPath: document.getElementById('pt-dest').value || '/book',
-    isDemo: document.getElementById('pt-demo').checked
+    isDemo: document.getElementById('pt-demo').checked,
+    vertical: document.getElementById('pt-vertical').value || undefined,
+    program: document.getElementById('pt-program').value || undefined,
+    referredByPartnerId: document.getElementById('pt-referrer').value || null,
+    excludedCategories: excl.length ? { categories: excl } : undefined
   };
   var st = document.getElementById('pt-status');
   api('/everywhere/partners', { method: 'POST', body: JSON.stringify(body) }).then(function(p){
-    st.innerHTML = '<span class="ok">Created</span> <b>' + esc(p.name) + '</b> · ' + esc(p.status) + ' · source code <code>' + esc(p.sourceCode) + '</code>';
+    st.innerHTML = '<span class="ok">Created</span> <b>' + esc(p.name) + '</b> · ' + esc(p.status) + ' · source code <code>' + esc(p.sourceCode) + '</code>' + (p.partnerCode ? ' · partner ID <code>' + esc(p.partnerCode) + '</code>' : '');
     loadConsole();
   }).catch(function(e){ st.innerHTML = '<span class="bad">' + esc(e.message) + '</span>'; });
 }

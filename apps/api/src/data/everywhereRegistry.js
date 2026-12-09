@@ -25,14 +25,215 @@ export const EVERYWHERE_AD_SHARE = {
   name: 'Ad Share',
   namedBy: 'Ramone',
   namedAt: '2026-12-08',
+  tagline: 'Your audience. Our audience. Shared exposure.',
+  // Reconciled with the authoritative Codex 54 Ad Share spec
+  // (PT-397, 2026-12-08): Part 1 is Ad Share In, Part 2 is
+  // Ad Share Out, and the Exchange connects them.
   part1: {
-    title: 'Part 1 — Partners advertising on Top Speed platforms',
+    title: 'Part 1 · Ad Share In — Partners advertising on Top Speed platforms',
     note: 'Inbound: external businesses and publishers onboard as partners, submit placements, pass staff moderation, and publish to the owned Pulse surfaces (PulseTalk, PulseSearch, PulseReserve, PulseMap, FlyWall via FLY). Each placement carries its rate-card record from the approved card. Nothing bills from here.',
   },
   part2: {
-    title: 'Part 2 — Top Speed advertising on partner platforms',
+    title: 'Part 2 · Ad Share Out — Top Speed advertising on partner platforms',
     note: 'Outbound / reciprocal: Top Speed campaigns run on partner surfaces and setups — their websites, apps, screens, portals and receipts — through the partner embed kit. Partners place the embed themselves; this system only serves approved live campaigns and tracks the results back. Campaign copy is booking-first and price-book only. An embed with no approved live campaign for that partner serves an honest empty state, never filler.',
   },
+  in: {
+    name: 'Ad Share In',
+    note: 'The spec’s 18 owned surfaces where partners advertise. Statuses are honest: live means the surface exists and carries placements today; mapped means a live surface elsewhere in the OS carries it; specification means named in the spec only.',
+    surfaces: [
+      { name: 'Top Speed Appliance', status: 'live', note: 'The flagship site and its Pulse placements.' },
+      { name: 'Top Speed 360', status: 'mapped', note: 'Carried by the Ignition / 360 registry surfaces.' },
+      { name: 'Appliance Connect', status: 'live', note: 'Customer app — placements by reference; the app itself is unchanged.' },
+      { name: 'Appliance Connect Pro', status: 'live', note: 'Commercial app — by reference.' },
+      { name: 'Speed Local', status: 'live', note: 'Geographic discovery surface (/speed-local).' },
+      { name: 'Turbo Search', status: 'live', note: 'PulseSearch sponsored array — labelled, organic untouched.' },
+      { name: 'FlyWall', status: 'live', note: 'City walls ride the FLY layer (PT-375/376).' },
+      { name: 'FlyStream', status: 'live', note: 'Streams ride the FLY layer.' },
+      { name: 'Engaged Overdrive TV', status: 'mapped', note: 'Video publishing surface in Media OS.' },
+      { name: 'Gaming OS', status: 'specification', note: 'Named in the spec; not built.' },
+      { name: 'Publishing', status: 'specification', note: 'Top Speed Publishing — named in the spec; not built as an ad surface.' },
+      { name: 'Speedy AI', status: 'live', note: 'PulseTalk labelled sponsored recommendations in Speedy chat.' },
+      { name: 'Service OS', status: 'live', note: 'Supplier placements inside the workstation network (staff surfaces only).' },
+      { name: 'Speed Rewards', status: 'partial', note: 'The points / credits ledger lives here; rewards redemption is the proposed credits schedule.' },
+      { name: 'ScreenNet', status: 'specification', note: 'Signage network — named in the spec; partner screens are Ad Share Out records today.' },
+      { name: 'Speed Daily', status: 'specification', note: 'Newsletter — named in the spec; not built.' },
+      { name: 'Speed Marketplace', status: 'mapped', note: 'Carried by Pepper Lists and the shop surfaces.' },
+      { name: 'Tech Pro', status: 'mapped', note: 'Carried by the Pro Tech management system.' },
+    ],
+  },
+  out: {
+    name: 'Ad Share Out',
+    note: 'The spec’s partner setups where Top Speed advertises. The repair widget (the embed kit) and the tracked QR / link routes are live; the rest are placement records of the matching surface type until a partner actually runs one.',
+    setups: [
+      { name: 'Repair widget', status: 'live', note: 'The Ad Share embed kit (FlyCast pattern).' },
+      { name: 'Property management maintenance portal', status: 'live', note: 'Portal placements.' },
+      { name: 'Restaurant receipts', status: 'live', note: 'Receipt placements — QR through the tracked go-route.' },
+      { name: 'Technician referral links', status: 'live', note: 'PulseStreet source links.' },
+      { name: 'Blog sponsored ads', status: 'record', note: 'Web embed placements.' },
+      { name: 'Mobile app cards', status: 'record', note: 'Web embed placements in partner apps.' },
+      { name: 'Hotel directory', status: 'record', note: 'Portal placements.' },
+      { name: 'E-commerce support widget', status: 'record', note: 'Web embed placements.' },
+      { name: 'Real estate maintenance tools', status: 'record', note: 'Portal placements.' },
+      { name: 'Community directory', status: 'record', note: 'Portal / web placements.' },
+      { name: 'Laundromat assistance', status: 'record', note: 'Screen / receipt placements under Laundry Connect.' },
+      { name: 'Streaming video', status: 'mapped', note: 'Rides FlyStream / Overdrive TV.' },
+      { name: 'Newspaper service ads', status: 'specification', note: 'Named in the spec; print placement is a physical record only.' },
+      { name: 'Checkout offers', status: 'specification', note: 'Named in the spec; no checkout integration is built.' },
+      { name: 'Software embedded apps', status: 'record', note: 'Web embed placements.' },
+    ],
+  },
+  exchange: {
+    name: 'Ad Share Exchange',
+    note: 'The connective layer: partner-to-partner placements under reciprocal agreements. A partner proposes an agreement (with a business model from the vocabulary below), the counterparty accepts, and staff activate it — the starter’s proposal + acceptance flow. Top Speed manages distribution, measurement, credits and settlement records. An agreement that is not accepted can never activate, and an agreement by itself serves nothing — serving still runs through the moderated placement rails.',
+  },
+};
+
+// ─── Ad Share business models (Codex 54 §4) ────────────────────────
+// The agreement model vocabulary, carried as the spec names them.
+export const EVERYWHERE_BUSINESS_MODELS = [
+  { id: 'swap', name: 'Swap', note: 'Reciprocal exposure — no direct payment.' },
+  { id: 'pay', name: 'Pay', note: 'Paid exposure.' },
+  { id: 'earn', name: 'Earn', note: 'Publisher revenue.' },
+  { id: 'credit', name: 'Credit', note: 'Verified exposure credits.' },
+  { id: 'affiliate', name: 'Affiliate', note: 'Referrals.' },
+  { id: 'leads', name: 'Leads', note: 'Qualified leads.' },
+  { id: 'booking', name: 'Booking', note: 'Completed jobs.' },
+  { id: 'commerce', name: 'Commerce', note: 'Sales.' },
+  { id: 'hybrid', name: 'Hybrid', note: 'Paid and reciprocal.' },
+  { id: 'sponsor', name: 'Sponsor', note: 'Content and apps.' },
+  { id: 'exclusive', name: 'Exclusive', note: 'Approved exclusivity.' },
+  { id: 'subscription', name: 'Subscription', note: 'Membership.' },
+];
+
+// ─── Ad Share membership tiers (Codex 54 §8) ───────────────────────
+// The tier names and prices map onto Ramone's APPROVED rate card
+// (2026-12-08): Connect $19 is the card's Listing tier, Local $49
+// its Sponsored profile / City wall tier, Business $99 its
+// Geographic tier, Pro $199 its White label entry, Publisher $299
+// its Multichannel tier, Enterprise $999+ its Regional tier. Free
+// is the card's zero entry (a basic profile with reciprocal
+// placements). Carried as approved prices; no billing is wired.
+export const EVERYWHERE_MEMBERSHIP_TIERS = [
+  { name: 'Free', price: 0, unit: '/mo', note: 'Basic profile and reciprocal placements.', rateCardItem: null },
+  { name: 'Connect', price: 19, unit: '/mo', note: 'Widgets and analytics.', rateCardItem: 'Listing' },
+  { name: 'Local', price: 49, unit: '/mo', note: 'City ads.', rateCardItem: 'Sponsored profile' },
+  { name: 'Business', price: 99, unit: '/mo', note: 'Multiple formats.', rateCardItem: 'Geographic' },
+  { name: 'Pro', price: 199, unit: '/mo', note: 'Targeting and integrations.', rateCardItem: 'White label' },
+  { name: 'Publisher', price: 299, unit: '/mo', note: 'Publisher management.', rateCardItem: 'Multichannel' },
+  { name: 'Enterprise', price: 999, unit: '+/mo', note: 'Custom.', rateCardItem: 'Regional' },
+  { name: 'White Label', price: null, unit: '', note: 'Custom — priced per agreement on the approved card’s white-label basis ($199+).', rateCardItem: 'White label' },
+];
+
+// ─── Ad Share credits schedule — PROPOSED, NOT ADOPTED ─────────────
+// Codex 54 §5. Ramone's 2026-12-08 approval covered the rate card
+// ONLY — this award schedule was labelled PROPOSED in the package
+// and is carried here as a configurable record under that flag.
+// The mechanics run on the existing idempotent points ledger
+// (award by unique reference; a repeated award credits once), and
+// every console surface that shows these numbers shows the
+// PROPOSED flag with them. Credits are nontransferable promotional
+// units — never cash, never crypto, no payout (the starter's gate).
+export const EVERYWHERE_CREDITS = {
+  status: 'PROPOSED',
+  adopted: false,
+  decidedBy: null,
+  note: 'PROPOSED schedule from the Ad Share package — NOT adopted. Ramone’s 2026-12-08 approval covered the advertising rate card only. These numbers take effect as policy only on Ramone’s word; until then they are a configurable proposal record, and the mechanics below merely make the ledger able to carry them.',
+  unit: 'Nontransferable promotional credits. Not cash, not crypto, no redemption for money — the network’s payout gate stands.',
+  awards: [
+    { event: 'standard_impressions_1000', label: '1,000 standard impressions', credits: 100 },
+    { event: 'premium_impressions_1000', label: '1,000 premium impressions', credits: 200 },
+    { event: 'qualified_referral', label: 'Qualified referral', credits: 50 },
+    { event: 'completed_booking', label: 'Completed booking', credits: 250 },
+    { event: 'approved_publisher_referral', label: 'Approved publisher referral', credits: 500 },
+    { event: 'verified_video_completion', label: 'Verified video completion', credits: 2 },
+    { event: 'qualified_interaction', label: 'Qualified interaction', credits: 5 },
+  ],
+  redemption: {
+    creditsPer1000Impressions: 125,
+    note: 'PROPOSED: 125 credits redeem 1,000 impressions (the package’s worked example: 1,000 earned credits redeem 8,000 impressions). Premium inventory costs more. Redemption writes a negative ledger entry under its own unique reference — idempotent like an award.',
+  },
+  guardrails: 'Credits are awarded by staff action against verified events only — the serving rails never self-award, and self-clicking or fabricated traffic earns nothing (the package’s own rule).',
+};
+
+// ─── Partner identity: verticals, programs, ID scheme (Codex 54) ──
+// Partner IDs read ADS-<vertical>-##### (the spec’s tracking §10).
+// The vertical also names the partner’s industry program family —
+// the spec’s 14 Connect programs share this account infrastructure.
+export const EVERYWHERE_PARTNER_VERTICALS = [
+  { id: 'APL', name: 'Appliance', program: 'Appliance Connect Partners' },
+  { id: 'LND', name: 'Laundry', program: 'Laundry Connect' },
+  { id: 'HIM', name: 'Home improvement', program: 'Home Connect' },
+  { id: 'PRT', name: 'Parts', program: 'Parts Connect' },
+  { id: 'PMG', name: 'Property management', program: 'Property Connect' },
+  { id: 'SVC', name: 'Services', program: 'Contractor Connect' },
+  { id: 'PUB', name: 'Publisher', program: 'Publisher Connect' },
+];
+export const EVERYWHERE_PARTNER_PROGRAMS = [
+  'Appliance Connect Partners', 'Laundry Connect', 'Home Connect', 'Parts Connect', 'Property Connect',
+  'Contractor Connect', 'Retail Connect', 'Commercial Connect', 'Supply Connect', 'Publisher Connect',
+  'Manufacturer Connect', 'Community Connect', 'Delivery Connect', 'Media Connect',
+];
+
+// Inventory ID prefixes (Codex 54 §9): PUB- publisher, PLT-
+// platform, PLC- placement. Carried where they fit the existing
+// models: a partner’s display inventory code is its partner code
+// family (ADS-…), placements carry PLC- codes in the console, and
+// the owned platforms are the PLT- family in the registry record.
+export const EVERYWHERE_INVENTORY_IDS = {
+  publisherPrefix: 'PUB-',
+  platformPrefix: 'PLT-',
+  placementPrefix: 'PLC-',
+  note: 'ID families from the spec’s inventory section. Partner codes use the ADS-<vertical>-##### scheme; partner placements are numbered in the PLC- family per partner; the example inventory in the spec (PUB-10001, PLT-20001, PLC-30001) is an example record, not live inventory.',
+};
+
+// ─── Exchange agreements (Codex 54 §3 + the starter) ───────────────
+// Proposal + acceptance, per adshare.py: an agreement is proposed
+// by one approved partner to another, the counterparty accepts,
+// and only then may staff activate it (the starter refuses
+// activation before acceptance).
+export const EVERYWHERE_AGREEMENT_STATES = ['proposed', 'accepted', 'active', 'declined', 'ended', 'cancelled'];
+export const EVERYWHERE_AGREEMENT_TRANSITIONS = {
+  proposed: ['accepted', 'declined', 'cancelled'],
+  accepted: ['active', 'ended', 'cancelled'],
+  active: ['ended', 'cancelled'],
+  declined: [],
+  ended: [],
+  cancelled: [],
+};
+
+// ─── Spec records carried as proposals / plans (Codex 54) ──────────
+// The spec's own honesty lines govern these: compensation figures
+// are PROPOSALS, not adopted rates; the pilot and the Founding
+// Partners 100 are PLANS — no partner has been contacted or
+// enrolled; growth and reach figures are simulations.
+export const EVERYWHERE_SPEC_RECORDS = {
+  compensationProposals: {
+    status: 'PROPOSED',
+    note: 'Compensation proposals from the package (§8) — NOT adopted rates. Any real compensation is negotiated per agreement, with margins, law and terms reviewed; legal review before use (the package’s own line).',
+    items: [
+      { item: 'Completed residential repair', range: '$10–25' },
+      { item: 'Installation', range: '$10–30' },
+      { item: 'Commercial account', range: '$50–150' },
+      { item: 'Appliance purchase', range: 'flat fee / percentage' },
+      { item: 'Parts', range: 'percentage' },
+      { item: 'Publisher recruitment', range: '$10–50' },
+    ],
+  },
+  pilotPlan: {
+    status: 'PLAN',
+    note: 'The five-business pilot (one appliance store, one laundromat, one independent hardware store, one distributor, one property manager — 30 days, unique landing page, QR, reciprocal ad, referral agreement) and the Founding Partners 100 allocation are PLANS recorded from the package. No partner has been contacted or enrolled, and no outreach is made from this system.',
+    foundingPartners100: { applianceRetailers: 10, propertyManagers: 15, laundromats: 15, homeServices: 15, localRetailers: 15, restaurants: 10, websites: 10, creators: 5, communityOrganizations: 5, startArea: 'Inverrary / Lauderhill' },
+  },
+  growthNote: 'All growth, reach and inventory figures in the package (including the partner-count inventory table and the simulated command-center numbers) are simulations and examples — never actual reach, never Top Speed results.',
+  remainingSpecification: [
+    'Automatic credit awards on verified impressions (awards here are staff action against verified events)',
+    'Signed impression tokens, verified human impressions and frequency caps',
+    'The Flywheel AI distribution ranking engine (validation → rank → serve → track → settlement) beyond the moderated rails built here',
+    'Cash settlement and publisher earnings payouts (payouts are not enabled anywhere in this network)',
+    'The Connect integration family beyond widget/QR/link (SDK, API keys, plugins, feeds, NFC, SMS)',
+    'Domain and business verification, fraud-event records and dispute resolution workflows',
+    'The five-business pilot and Founding Partners 100 recruitment (plans only — no outreach)',
+  ],
 };
 
 // Ad Share campaign lifecycle (Part 2): draft → approved (staff) →
@@ -268,7 +469,7 @@ export const EVERYWHERE_MODULES = [
   { name: 'Speed Local', status: 'live', url: '/speed-local', note: 'Geographic discovery surface.' },
   { name: 'Media OS', status: 'live', url: '/media-os', note: 'Multimedia publishing surface.' },
   { name: 'AdGrid', status: 'specification', url: null, note: 'Geography tiers below — sell only actual coverage. The live footprint is the Broward-first service area; no tier beyond it is sold or claimed.' },
-  { name: 'AdExchange', status: 'specification', url: null, note: 'A live exchange is not built; the Ad Network records campaigns and the FLY layer serves the owned network.' },
+  { name: 'AdExchange', status: 'partial', url: '/everywhere', note: 'Ad Share Exchange is live as records + delivery: reciprocal agreements (proposal + acceptance + staff activation), partner-to-partner serving through the embed under an active agreement with the starter’s 1-credit serve debit, and settlement records. Cash settlement is NOT executed — settlements close as payable records on the NOT_CONNECTED rail.' },
   { name: 'Audience OS', status: 'specification', url: null, note: 'Acquisition/engagement system as specified; ambassador source tracking in this build is its first working piece.' },
   { name: 'Publisher OS', status: 'partial', url: '/everywhere', note: 'Publisher accounts and approval live here as Everywhere partners; payouts are NOT enabled (the starter’s own gate).' },
   { name: 'AdMetrics', status: 'partial', url: '/everywhere', note: 'Source event counts (visit / click / served) are recorded here; verified conversion counting stays with the Ad Network’s consent-gated events.' },
@@ -303,3 +504,60 @@ export const EVERYWHERE_SIMULATOR_RANGES = {
   conversionPct: { min: 0, max: 100 },
 };
 export const EVERYWHERE_SIMULATOR_NOTE = 'Simulator over operator-entered assumptions (the package’s formulas). These are not results, forecasts or Top Speed performance figures, and no figure here sets a price — the locked price book governs.';
+
+// ─── Connect methods (Codex 54 §6) — PT-398 ────────────────────────
+// The spec's integration family, with honest states. The widget is
+// served from the real platform domain — the package's
+// cdn.adshare.example script URL was a placeholder and is NOT
+// used anywhere.
+export const EVERYWHERE_CONNECT_METHODS = [
+  { id: 'widget', name: 'Widget (JS embed)', status: 'live', note: 'GET /api/v1/everywhere/widget.js — a partner pastes one script tag with data-publisher (their source code), data-placement and data-category; the widget renders only approved live campaigns for that publisher and tracks end to end.' },
+  { id: 'api', name: 'API (embed JSON)', status: 'live', note: 'GET /api/v1/everywhere/embed/<source code>.json — the same serving rule as the HTML embed, as data, for partner apps and plugins.' },
+  { id: 'feed', name: 'Feed (discovery)', status: 'live', note: 'The PulseMap discovery feed over published public records.' },
+  { id: 'qr', name: 'QR', status: 'live', note: 'Server-generated QR codes (SVG) for every partner go-route and placement, downloadable from the console.' },
+  { id: 'receipt', name: 'Receipt', status: 'live', note: 'Receipt placements — QR through the tracked go-route.' },
+  { id: 'screen', name: 'Screen', status: 'live', note: 'Screen placements — QR / embed on partner screens.' },
+  { id: 'booking', name: 'Booking', status: 'live', note: 'Every click lands in the existing booking attribution contract.' },
+  { id: 'search', name: 'Search', status: 'live', note: 'PulseSearch — sponsored separated from organic.' },
+  { id: 'plugin', name: 'Plugin', status: 'record', note: 'Plugin connections are recorded as placements of the web type; no plugin package is published.' },
+  { id: 'sdk', name: 'SDK', status: 'specification', note: 'Named in the spec; the JS widget is the embed path today.' },
+  { id: 'nfc', name: 'NFC', status: 'specification', note: 'Named in the spec; NFC tags would carry the same go-route URL — no NFC writing is built.' },
+  { id: 'email', name: 'Email', status: 'specification', note: 'Named in the spec; no email placement is sent from here.' },
+  { id: 'sms', name: 'SMS (permission-based)', status: 'specification', note: 'Named in the spec; telephony stays behind its own consent gates (PT-322/376) and nothing sends from here.' },
+  { id: 'checkout', name: 'Checkout', status: 'specification', note: 'Named in the spec; no checkout integration is built.' },
+];
+
+// ─── Trust: frequency caps + signed tokens (Codex 54 §17) ─────────
+export const EVERYWHERE_FREQUENCY_CAP = {
+  perCampaignPerViewerPerDay: 3,
+  windowHours: 24,
+  note: 'A single viewer (hashed viewer key from the embed cookie — never a raw identifier) sees one campaign at most 3 times per day through the embed. At the cap, delivery moves to the next eligible campaign or the honest empty state.',
+};
+export const EVERYWHERE_TOKEN_TTL_SECONDS = 3600;
+export const EVERYWHERE_TOKEN_NOTE = 'Every embed serve issues a signed impression token (HMAC-SHA256, 1-hour window — the starter’s rule). View and click beacons validate the signature and expiry, and each token can be viewed once and clicked once (deduplicated flags, the starter’s model). Signing uses the platform’s server secret; with no secret configured, tokens are not issued and beacons refuse — never a fake token.';
+
+// ─── Verification (Codex 54 §17) ───────────────────────────────────
+export const EVERYWHERE_VERIFICATION_METHODS = [
+  { id: 'dns_txt', name: 'DNS TXT record', note: 'Add a TXT record on the domain containing the verification token; the check reads the domain’s live TXT records.' },
+  { id: 'file', name: 'Verification file', note: 'Serve the token in a file at https://<domain>/adshare-verify.txt; the check fetches it over HTTPS.' },
+];
+export const EVERYWHERE_VERIFICATION_STATES = ['unverified', 'pending', 'verified', 'failed'];
+
+// ─── Referral chain (Codex 54 §10) ─────────────────────────────────
+// source → interaction → booking → completion → compensation.
+// qualified is the staff-verified step that fires the proposed
+// schedule's qualified-referral award; completed fires the
+// completed-booking award (both PROPOSED schedule — see
+// EVERYWHERE_CREDITS).
+export const EVERYWHERE_REFERRAL_STATES = ['referred', 'qualified', 'interacted', 'booked', 'completed', 'compensated', 'cancelled'];
+export const EVERYWHERE_REFERRAL_TRANSITIONS = {
+  referred: ['qualified', 'interacted', 'cancelled'],
+  qualified: ['interacted', 'booked', 'cancelled'],
+  interacted: ['booked', 'cancelled'],
+  booked: ['completed', 'cancelled'],
+  completed: ['compensated'],
+  compensated: [],
+  cancelled: [],
+};
+export const EVERYWHERE_SETTLEMENT_STATES = ['open', 'closed_payable'];
+export const EVERYWHERE_SETTLEMENT_NOTE = 'Settlements close as PAYABLE records. Cash payouts are NOT executed — Stripe is not connected (Ramone’s step) — so a closed settlement is honestly labelled unpaid, on the NOT_CONNECTED rail, until a payout rail connects.';
