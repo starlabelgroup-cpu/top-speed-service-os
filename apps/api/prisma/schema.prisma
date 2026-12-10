@@ -5984,3 +5984,151 @@ model Care360CreditEntry {
 
   @@index([accountId, createdAt])
 }
+
+// ─── Top Speed Laundromat — Commercial Division (PT-426, 2026-12-09) ─
+// Doorman Laundry (the division's consumer service line) + Laundry Pro
+// (the division's commercial operations backbone), rebuilt into the
+// Service OS on the shared backend from Ramone's two packages.
+// Standing honesty rules for these tables:
+//  - every Doorman price is a PROPOSED test price (the source's own
+//    label); machine costs are paid separately to the partner
+//    laundromat and are never in an order total;
+//  - an order's paid flag is a MANUAL record only — no payment is
+//    processed anywhere in this division;
+//  - the location report is cash collected minus entered expenses —
+//    not audited profit;
+//  - Laundry Pro payments are manual payment RECORDS, never processed
+//    transactions; telemetry records are manually entered / simulated
+//    and labelled so, never live sensor data; sensor thresholds are
+//    ILLUSTRATIVE, not validated safety limits.
+model LaundryLocation {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String
+  address   String
+  partner   String
+  isDemo    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  staff    LaundryStaff[]
+  stations LaundryStation[]
+  orders   LaundryOrder[]
+  expenses LaundryExpense[]
+
+  @@index([createdAt])
+}
+
+model LaundryStaff {
+  id         String   @id @default(uuid()) @db.Uuid
+  locationId String   @db.Uuid
+  name       String
+  // doorman | driver | manager (validated in services/laundry.js)
+  role       String
+  isDemo     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  location LaundryLocation @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  orders   LaundryOrder[]
+
+  @@index([locationId])
+}
+
+model LaundryStation {
+  id         String   @id @default(uuid()) @db.Uuid
+  locationId String   @db.Uuid
+  name       String
+  address    String
+  starts     DateTime
+  ends       DateTime
+  van        String
+  // A station is published on the public page ONLY when permission is
+  // recorded (the source operating model's rule).
+  permission Boolean  @default(false)
+  isDemo     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  location LaundryLocation @relation(fields: [locationId], references: [id], onDelete: Cascade)
+
+  @@index([locationId, permission])
+}
+
+model LaundryOrder {
+  id         String   @id @default(uuid()) @db.Uuid
+  locationId String   @db.Uuid
+  customer   String
+  phone      String
+  address    String
+  // self | assist | dropoff | delivery | transport (services/laundry.js)
+  mode       String
+  pounds     Float
+  rush       Boolean  @default(false)
+  notes      String   @default("")
+  // Integer cents, computed by the ported quote() — PROPOSED prices.
+  total      Int
+  status     String   @default("booked")
+  assignedId String?  @db.Uuid
+  // Manual payment record only — never a processed payment.
+  paid       Boolean  @default(false)
+  isDemo     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  location LaundryLocation    @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  assigned LaundryStaff?      @relation(fields: [assignedId], references: [id], onDelete: SetNull)
+  events   LaundryOrderEvent[]
+
+  @@index([locationId, status])
+  @@index([createdAt])
+}
+
+model LaundryOrderEvent {
+  id        String   @id @default(uuid()) @db.Uuid
+  orderId   String   @db.Uuid
+  status    String
+  createdAt DateTime @default(now())
+
+  order LaundryOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId, createdAt])
+}
+
+model LaundryExpense {
+  id         String   @id @default(uuid()) @db.Uuid
+  locationId String   @db.Uuid
+  category   String
+  cents      Int
+  isDemo     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  location LaundryLocation @relation(fields: [locationId], references: [id], onDelete: Cascade)
+
+  @@index([locationId, createdAt])
+}
+
+// Laundry Pro records: the source stores every kind as a JSON record
+// under its kind inside the single operation scope; the same shape
+// here. Field schemas, integer-cent validation, reference integrity
+// and the work-order transition map live in services/laundryPro.js.
+model LaundryProRecord {
+  id        String   @id @default(uuid()) @db.Uuid
+  kind      String
+  data      Json
+  isDemo    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([kind, createdAt])
+}
+
+// Laundry Pro audit trail: one row per record create/update (and per
+// auto-created sensor alert), exactly as the source server wrote.
+model LaundryProAudit {
+  id        String   @id @default(uuid()) @db.Uuid
+  recordId  String?  @db.Uuid
+  kind      String
+  action    String
+  actorId   String?  @db.Uuid
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}

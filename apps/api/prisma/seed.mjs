@@ -1353,6 +1353,120 @@ await prisma.care360CreditEntry.upsert({
 });
 console.log('360 Care: DEMO seed records in place (6 records, 1 promotional credit grant).');
 
+// ─── Top Speed Laundromat — Commercial Division DEMO seed (PT-426) ──
+// DEMO data only — no customer PII anywhere. One demo location with a
+// doorman + a driver, one PERMITTED demo station (publicly listed)
+// and one UNPERMITTED demo station (never publicly listed — the pair
+// proves the permission filter), one PAID demo delivery order (20 lb
+// at the PROPOSED delivery price → 4500¢, the source quote drill) and
+// one demo expense, so the division report reads orders 1 / collected
+// 4500 / expenses 1000 for the demo location. Plus a small Laundry
+// Pro record set (account, location, equipment, a 'new' work order,
+// an invoice) so the Pro dashboard renders with real shapes.
+const LAUNDRY_DEMO_LOCATION = '7a11d000-0000-4000-8000-000000000001';
+await prisma.laundryLocation.upsert({
+  where: { id: LAUNDRY_DEMO_LOCATION },
+  update: {},
+  create: {
+    id: LAUNDRY_DEMO_LOCATION,
+    name: 'DEMO — Laundromat Division pilot location (seed)',
+    address: 'DEMO partner address — not a real location',
+    partner: 'DEMO partner laundromat (seed)',
+    isDemo: true,
+  },
+});
+const laundryDemoStaff = [
+  { id: '7a11d000-0000-4000-8000-000000000011', name: 'DEMO Doorman (seed)', role: 'doorman' },
+  { id: '7a11d000-0000-4000-8000-000000000012', name: 'DEMO Driver (seed)', role: 'driver' },
+];
+for (const member of laundryDemoStaff) {
+  await prisma.laundryStaff.upsert({
+    where: { id: member.id },
+    update: {},
+    create: { ...member, locationId: LAUNDRY_DEMO_LOCATION, isDemo: true },
+  });
+}
+const laundryDemoStations = [
+  {
+    id: '7a11d000-0000-4000-8000-000000000021',
+    name: 'DEMO — Approved van station (seed)',
+    address: 'DEMO station address',
+    van: 'DEMO-VAN-01',
+    permission: true,
+  },
+  {
+    id: '7a11d000-0000-4000-8000-000000000022',
+    name: 'DEMO — Unapproved van station (seed, never published)',
+    address: 'DEMO station address',
+    van: 'DEMO-VAN-02',
+    permission: false,
+  },
+];
+for (const station of laundryDemoStations) {
+  await prisma.laundryStation.upsert({
+    where: { id: station.id },
+    update: {},
+    create: {
+      ...station,
+      locationId: LAUNDRY_DEMO_LOCATION,
+      starts: new Date('2027-01-01T16:00:00-05:00'),
+      ends: new Date('2027-01-01T19:00:00-05:00'),
+      isDemo: true,
+    },
+  });
+}
+const LAUNDRY_DEMO_ORDER = '7a11d000-0000-4000-8000-000000000031';
+await prisma.laundryOrder.upsert({
+  where: { id: LAUNDRY_DEMO_ORDER },
+  update: {},
+  create: {
+    id: LAUNDRY_DEMO_ORDER,
+    locationId: LAUNDRY_DEMO_LOCATION,
+    customer: 'DEMO customer (seed)',
+    phone: 'DEMO',
+    address: 'At laundromat',
+    mode: 'delivery',
+    pounds: 20,
+    rush: false,
+    notes: 'Seed demonstration order. Not a customer order.',
+    total: 4500,
+    status: 'booked',
+    paid: true,
+    isDemo: true,
+  },
+});
+await prisma.laundryOrderEvent.upsert({
+  where: { id: '7a11d000-0000-4000-8000-000000000032' },
+  update: {},
+  create: { id: '7a11d000-0000-4000-8000-000000000032', orderId: LAUNDRY_DEMO_ORDER, status: 'booked' },
+});
+await prisma.laundryExpense.upsert({
+  where: { id: '7a11d000-0000-4000-8000-000000000041' },
+  update: {},
+  create: {
+    id: '7a11d000-0000-4000-8000-000000000041',
+    locationId: LAUNDRY_DEMO_LOCATION,
+    category: 'machine costs (DEMO seed)',
+    cents: 1000,
+    isDemo: true,
+  },
+});
+const laundryProDemoRecords = [
+  { id: '7a11d000-0000-4000-8000-000000000101', kind: 'accounts', data: { name: 'DEMO — Commercial laundry account (seed)' } },
+  { id: '7a11d000-0000-4000-8000-000000000102', kind: 'locations', data: { name: 'DEMO — Client site (seed)', accountId: '7a11d000-0000-4000-8000-000000000101', address: 'DEMO site address' } },
+  { id: '7a11d000-0000-4000-8000-000000000103', kind: 'equipment', data: { name: 'DEMO — Washer extractor (seed)', locationId: '7a11d000-0000-4000-8000-000000000102', brand: 'DEMO', model: 'DEMO', serial: 'DEMO-SERIAL', status: 'active' } },
+  { id: '7a11d000-0000-4000-8000-000000000104', kind: 'workorders', data: { name: 'DEMO — Inspect demo washer (seed)', equipmentId: '7a11d000-0000-4000-8000-000000000103', status: 'new', priority: 'normal', assignee: 'DEMO', description: 'Seed demonstration work order.' } },
+  { id: '7a11d000-0000-4000-8000-000000000105', kind: 'invoices', data: { name: 'DEMO — Invoice (seed, manual record)', accountId: '7a11d000-0000-4000-8000-000000000101', amountCents: 9900, status: 'open' } },
+];
+for (const record of laundryProDemoRecords) {
+  await prisma.laundryProRecord.upsert({
+    where: { id: record.id },
+    update: {},
+    create: { ...record, isDemo: true },
+  });
+}
+console.log('Laundromat Division: DEMO seed in place (1 location, 2 staff, 2 stations, 1 paid demo order, 1 expense, 5 Pro records).');
+
 const companyCount = await prisma.company.count();
 const providerCount = await prisma.provider.count();
 const marketingCityCount = await prisma.marketingCity.count();

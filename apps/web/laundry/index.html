@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top Speed Laundromat — Commercial Division — Top Speed Service OS</title>
+<link rel="icon" href="/favicon.ico">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<style>
+  :root{--bg:#060D1D;--panel:#0B1B33;--panel2:#0E2440;--line:#1D3A5F;--ink:#F5F7FB;--muted:#9DB4D0;--red:#E94E5C;--lime:#B7E33C;--gold:#F5B942}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+  .wrap{max-width:1280px;margin:0 auto;padding:22px 18px 60px}
+  header.top h1{font-size:24px;margin:0;display:flex;align-items:center;gap:10px}
+  header.top h1 span{color:var(--red)}
+  .sub{color:var(--muted);margin:0 0 18px}
+  h2.sec{font-size:18px;margin:30px 0 6px}
+  .divhead{display:flex;align-items:baseline;gap:10px;margin-top:30px}
+  .divhead h2{font-size:19px;margin:0}
+  .divhead span{color:var(--muted);font-size:13px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .tile b{display:block;font-size:20px;line-height:1.2}
+  .tile span{color:var(--muted);font-size:12.5px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:10px;align-items:start}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+  .card h3{margin:0 0 4px;font-size:15.5px}
+  .meta{color:var(--muted);font-size:13px}
+  .meta b{color:var(--ink)}
+  .chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}
+  .ok{color:var(--lime)} .bad{color:var(--red)} .warn{color:var(--gold)}
+  .err{background:#3A0E14;border:1px solid var(--red);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+  .note{color:var(--muted);font-size:13px;margin-top:10px}
+  .banner{background:#2A2008;border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin-bottom:12px;color:var(--gold);font-weight:600}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer}
+  button:hover{border-color:var(--lime)}
+  button:disabled{opacity:.5;cursor:default}
+  label{display:block;font-size:12.5px;color:var(--muted);margin:8px 0 3px}
+  input,select,textarea{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13.5px;width:100%}
+  textarea{min-height:64px;resize:vertical}
+  .formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+  .check{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-size:13px;margin-top:8px}
+  .check input{width:auto}
+  table.ledger{width:100%;border-collapse:collapse;font-size:13px}
+  table.ledger td,table.ledger th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;color:var(--muted)}
+  table.ledger td b,table.ledger th{color:var(--ink)}
+  pre.out{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12.5px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:20px}
+  a{color:var(--lime)}
+  .rowctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+  .rowctl select{width:auto;flex:1;min-width:130px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17c2-1.6 4-1.6 6 0s4 1.6 6 0 4-1.6 6 0" stroke="#E94E5C" stroke-width="2.2" stroke-linecap="round"/><path d="M3 12c2-1.6 4-1.6 6 0s4 1.6 6 0 4-1.6 6 0" stroke="#B7E33C" stroke-width="2.2" stroke-linecap="round"/><path d="M3 7c2-1.6 4-1.6 6 0s4 1.6 6 0 4-1.6 6 0" stroke="#9DB4D0" stroke-width="2.2" stroke-linecap="round"/></svg>Top Speed Laundromat — <span>Commercial Division</span></h1>
+    <p class="sub">A commercial division of Top Speed Service OS, alongside Appliance Pro and the commercial services family. <b>Doorman Laundry</b> is the division's service line — five modes, partner laundromats, van stations. <b>Laundry Pro</b> is its commercial operations backbone — accounts, contracts, equipment and work orders for laundromat clients.</p>
+  </header>
+
+  <div id="errbox"></div>
+  <div class="tiles" id="tiles"></div>
+
+  <div class="divhead"><h2>Doorman Laundry</h2><span>service line — locations, staff, stations, orders, expenses</span></div>
+  <div class="banner">PROPOSED test prices — not an adopted rate card. Machine costs are paid separately to the partner laundromat. Paid flags are manual records only; no payment is processed here.</div>
+  <div id="doorman"></div>
+
+  <div class="divhead"><h2>Laundry Pro</h2><span>commercial operations backbone — 21 modules, work orders, contracts, equipment</span></div>
+  <div class="banner">Payments are manual payment records only — never processed transactions. Telemetry is manually entered / simulated, never live sensor data; thresholds are ILLUSTRATIVE, not validated safety limits. Commercial plans ($99 / $299 / $799+) are PROPOSED.</div>
+  <div id="pro"></div>
+
+  <h2 class="sec">Division links</h2>
+  <div class="card">
+    <p class="meta">
+      Commercial family: <a href="https://appliancepro.net" target="_blank" rel="noopener">Appliance Pro — Commercial Portal</a> ·
+      Public service page: <a href="/doorman">Doorman Laundry by Top Speed</a> ·
+      Partner promotions: <a href="/pulsestreet">PulseStreet</a> · <a href="/everywhere">Top Speed Everywhere / Ad Share</a> ·
+      Care plans: <a href="/360-care">Top Speed 360 Care</a>
+    </p>
+    <p class="note">Laundry Pro's laundryorders module references Doorman Laundry orders by ID — a reference, never a duplicate. Stripe checkout, Resend/Twilio messaging, maps routing and manufacturer telemetry are NOT_CONNECTED contract notes only.</p>
+  </div>
+</div>
+
+<script>
+var API = '/api/v1';
+function token(){ try { return localStorage.getItem('tsos_token') || ''; } catch(e){ return ''; } }
+function api(path, opts){ opts = opts || {}; opts.headers = { 'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json' }; return fetch(API + path, opts).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error || ('status ' + r.status)); return j.data; }); }); }
+function esc(s){ return String(s == null ? '' : s).replace(/</g, '&lt;'); }
+function money(c){ return '$' + ((c || 0) / 100).toFixed(2); }
+function fail(msg){ document.getElementById('errbox').innerHTML = '<div class="err">' + esc(msg) + '</div>'; }
+function el(id){ return document.getElementById(id); }
+
+var STATE = { console: null, catalog: null, dashboard: null, proKind: 'accounts', proRecords: [] };
+
+function nextSteps(order){
+  var path = (STATE.console.paths || {})[order.mode] || [];
+  var i = path.indexOf(order.status);
+  var out = [];
+  if (i >= 0 && path[i + 1]) out.push(path[i + 1]);
+  if (order.status === 'booked') out.push('cancelled');
+  return out;
+}
+
+function renderTiles(){
+  var c = STATE.console, d = STATE.dashboard;
+  var orders = c ? c.orders.length : 0;
+  var collected = c ? c.report.reduce(function(s, r){ return s + r.collected; }, 0) : 0;
+  var expenses = c ? c.report.reduce(function(s, r){ return s + r.expenses; }, 0) : 0;
+  var tiles = [
+    [orders, 'Doorman orders'],
+    [money(collected), 'Collected (paid orders, manual records)'],
+    [money(expenses), 'Entered expenses'],
+    [d ? d.accounts : '—', 'Pro accounts'],
+    [d ? d.equipment : '—', 'Pro equipment'],
+    [d ? d.openJobs : '—', 'Pro open work orders'],
+    [d ? money(d.invoicedCents) : '—', 'Pro invoiced (records)'],
+  ];
+  el('tiles').innerHTML = tiles.map(function(t){ return '<div class="tile"><b>' + esc(t[0]) + '</b><span>' + esc(t[1]) + '</span></div>'; }).join('');
+}
+
+function locOptions(sel, includeBlank){
+  var c = STATE.console;
+  var html = includeBlank ? '<option value="">— choose location —</option>' : '';
+  (c ? c.locations : []).forEach(function(l){ html += '<option value="' + l.id + '"' + (sel === l.id ? ' selected' : '') + '>' + esc(l.name) + '</option>'; });
+  return html;
+}
+
+function renderDoorman(){
+  var c = STATE.console;
+  var h = '';
+  // Report
+  h += '<h2 class="sec">Division report</h2><div class="card"><table class="ledger"><tr><th>Location</th><th>Orders</th><th>Collected</th><th>Expenses</th><th>Net (collected − expenses)</th></tr>';
+  c.report.forEach(function(r){ h += '<tr><td><b>' + esc(r.name) + '</b></td><td>' + r.orders + '</td><td>' + money(r.collected) + '</td><td>' + money(r.expenses) + '</td><td>' + money(r.collected - r.expenses) + '</td></tr>'; });
+  h += '</table><p class="note">' + esc(c.reportLabel) + '</p></div>';
+
+  h += '<div class="grid">';
+  // Locations
+  h += '<div class="card"><h3>Locations</h3>';
+  c.locations.forEach(function(l){ h += '<p class="meta"><b>' + esc(l.name) + '</b>' + (l.isDemo ? ' <span class="chip warn">DEMO</span>' : '') + '<br>' + esc(l.address) + ' · Partner: ' + esc(l.partner) + '</p>'; });
+  h += '<form id="fLocation"><div class="formgrid"><div><label>Name</label><input name="name" required></div><div><label>Address</label><input name="address" required></div><div><label>Partner laundromat</label><input name="partner" required></div></div><div class="actions"><button type="submit">Add location</button></div></form></div>';
+  // Staff
+  h += '<div class="card"><h3>Staff</h3>';
+  c.staff.forEach(function(s){ h += '<p class="meta"><b>' + esc(s.name) + '</b> — ' + esc(s.role) + (s.isDemo ? ' <span class="chip warn">DEMO</span>' : '') + '</p>'; });
+  h += '<form id="fStaff"><div class="formgrid"><div><label>Location</label><select name="location">' + locOptions() + '</select></div><div><label>Name</label><input name="name" required></div><div><label>Role</label><select name="role"><option>doorman</option><option>driver</option><option>manager</option></select></div></div><div class="actions"><button type="submit">Add staff</button></div></form></div>';
+  // Stations
+  h += '<div class="card"><h3>Van stations</h3>';
+  c.stations.forEach(function(s){ h += '<p class="meta"><b>' + esc(s.name) + '</b> — ' + esc(s.address) + '<br>Van ' + esc(s.van) + ' · ' + esc(new Date(s.starts).toLocaleString()) + ' → ' + esc(new Date(s.ends).toLocaleString()) + ' · ' + (s.permission ? '<span class="ok">permission recorded — published</span>' : '<span class="warn">no permission — not published</span>') + '</p>'; });
+  h += '<form id="fStation"><div class="formgrid"><div><label>Location</label><select name="location">' + locOptions() + '</select></div><div><label>Name</label><input name="name" required></div><div><label>Address</label><input name="address" required></div><div><label>Van</label><input name="van" required></div><div><label>Starts</label><input name="starts" type="datetime-local" required></div><div><label>Ends</label><input name="ends" type="datetime-local" required></div></div><label class="check"><input type="checkbox" name="permission"> Permission recorded (publishes the station publicly)</label><div class="actions"><button type="submit">Add station</button></div></form></div>';
+  // Expenses
+  h += '<div class="card"><h3>Expenses</h3>';
+  c.expenses.forEach(function(e2){ h += '<p class="meta"><b>' + esc(e2.category) + '</b> — ' + money(e2.cents) + (e2.isDemo ? ' <span class="chip warn">DEMO</span>' : '') + '</p>'; });
+  h += '<form id="fExpense"><div class="formgrid"><div><label>Location</label><select name="location">' + locOptions() + '</select></div><div><label>Category</label><input name="category" required placeholder="wages, machine costs, fuel…"></div><div><label>Amount (cents)</label><input name="cents" type="number" min="1" step="1" required></div></div><div class="actions"><button type="submit">Add expense</button></div></form></div>';
+  h += '</div>';
+
+  // Orders
+  h += '<h2 class="sec">Orders</h2>';
+  if (!c.orders.length) h += '<div class="card"><p class="meta">No orders yet. Customers book on the public <a href="/doorman">Doorman page</a>.</p></div>';
+  c.orders.forEach(function(o){
+    var steps = nextSteps(o);
+    var staffHere = c.staff.filter(function(s){ return s.locationId === o.locationId; });
+    h += '<div class="card"><h3>' + esc(o.customer) + ' — ' + esc(o.mode) + ' <span class="chip">' + esc(o.status) + '</span>' + (o.isDemo ? ' <span class="chip warn">DEMO</span>' : '') + '</h3>'
+      + '<p class="meta">' + o.pounds + ' lb' + (o.rush ? ' · <span class="warn">rush requested</span>' : '') + ' · Total <b>' + money(o.total) + '</b> (proposed) · Paid (manual): <b>' + (o.paid ? 'yes' : 'no') + '</b><br>'
+      + esc(o.phone) + ' · ' + esc(o.address) + (o.notes ? '<br>' + esc(o.notes) : '') + '<br><span class="meta">Order ID ' + o.id + '</span></p>'
+      + '<div class="rowctl"><select id="st-' + o.id + '">' + (steps.length ? steps.map(function(s){ return '<option value="' + s + '">Move to: ' + s + '</option>'; }).join('') : '<option value="">No further steps</option>') + '</select>'
+      + '<select id="as-' + o.id + '"><option value="">Assign staff…</option>' + staffHere.map(function(s){ return '<option value="' + s.id + '"' + (o.assignedId === s.id ? ' selected' : '') + '>' + esc(s.name) + ' (' + esc(s.role) + ')</option>'; }).join('') + '</select>'
+      + '<label class="check" style="margin:0"><input type="checkbox" id="pd-' + o.id + '"' + (o.paid ? ' checked' : '') + '> Paid (manual)</label>'
+      + '<button data-update="' + o.id + '">Update order</button></div></div>';
+  });
+  el('doorman').innerHTML = h;
+
+  el('fLocation').addEventListener('submit', function(e){ e.preventDefault(); post('/laundry/locations', formObj(e.target)); });
+  el('fStaff').addEventListener('submit', function(e){ e.preventDefault(); post('/laundry/staff', formObj(e.target)); });
+  el('fStation').addEventListener('submit', function(e){ e.preventDefault(); var o = formObj(e.target); o.permission = !!e.target.querySelector('[name=permission]').checked; o.starts = new Date(o.starts).toISOString(); o.ends = new Date(o.ends).toISOString(); post('/laundry/stations', o); });
+  el('fExpense').addEventListener('submit', function(e){ e.preventDefault(); var o = formObj(e.target); o.cents = Number(o.cents); post('/laundry/expenses', o); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-update]'), function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-update');
+      var body = { paid: el('pd-' + id).checked };
+      var st = el('st-' + id).value; if (st) body.status = st;
+      var as = el('as-' + id).value; if (as) body.assigned = as;
+      post('/laundry/orders/' + id + '/update', body);
+    });
+  });
+}
+
+function formObj(form){ var o = {}; new FormData(form).forEach(function(v, k){ o[k] = v; }); return o; }
+function post(path, body){ api(path, { method: 'POST', body: JSON.stringify(body) }).then(function(){ load(); }).catch(function(e){ fail(e.message); }); }
+
+function renderPro(){
+  var cat = STATE.catalog, d = STATE.dashboard;
+  var h = '<div class="grid">';
+  h += '<div class="card"><h3>Dashboard</h3><p class="meta">Accounts <b>' + d.accounts + '</b> · Equipment <b>' + d.equipment + '</b> · Open work orders <b>' + d.openJobs + '</b> · Invoiced <b>' + money(d.invoicedCents) + '</b></p><p class="note">' + esc(d.paymentsLabel) + '<br>' + esc(d.sensorLabel) + '</p></div>';
+  h += '<div class="card"><h3>Commercial service plans — PROPOSED</h3>' + cat.commercialPlans.map(function(p){ return '<p class="meta"><b>' + esc(p.label) + '</b> <span class="chip warn">PROPOSED</span></p>'; }).join('') + '<p class="note">Roadmap item 5 — not adopted, not sellable. Contract records carry the plan name and monthly cents.</p></div>';
+  h += '<div class="card"><h3>Integrations</h3>' + cat.integrations.map(function(i){ return '<p class="meta"><b>' + esc(i.label) + '</b> <span class="chip bad">' + esc(i.status) + '</span></p>'; }).join('') + '</div>';
+  h += '</div>';
+
+  h += '<h2 class="sec">Module records</h2><div class="card"><label>Module</label><select id="proKind">'
+    + Object.keys(cat.modules).map(function(k){ return '<option value="' + k + '"' + (STATE.proKind === k ? ' selected' : '') + '>' + k + '</option>'; }).join('')
+    + '</select><p class="note">Fields: ' + esc((cat.modules[STATE.proKind] || []).join(', ')) + '. Money fields are integer cents. References (accountId, locationId, equipmentId, workorderId, invoiceId) must point at an existing record of that kind. Work orders start at status "new" and follow the enforced transition map.</p>'
+    + '<div id="proList"></div>'
+    + '<label>Record JSON (create, or edit the selected record)</label><textarea id="proJson" rows="7"></textarea>'
+    + '<div class="actions"><button id="proCreate">Create record</button><button id="proSave" disabled>Save edit</button><button id="proClear">Clear selection</button></div>'
+    + '<pre class="out" id="proOut"></pre></div>';
+  h += '<h2 class="sec">Audit trail</h2><div class="card"><pre class="out" id="auditOut">Loading…</pre></div>';
+  el('pro').innerHTML = h;
+
+  el('proKind').addEventListener('change', function(){ STATE.proKind = this.value; STATE.proEditId = null; renderPro(); loadProRecords(); });
+  el('proCreate').addEventListener('click', function(){
+    var body; try { body = JSON.parse(el('proJson').value || '{}'); } catch(e){ fail('Invalid JSON'); return; }
+    api('/laundry/pro/records/' + STATE.proKind, { method: 'POST', body: JSON.stringify(body) })
+      .then(function(r){ el('proOut').textContent = JSON.stringify(r, null, 2); load(); })
+      .catch(function(e){ fail(e.message); });
+  });
+  el('proSave').addEventListener('click', function(){
+    if (!STATE.proEditId) return;
+    var body; try { body = JSON.parse(el('proJson').value || '{}'); } catch(e){ fail('Invalid JSON'); return; }
+    api('/laundry/pro/records/' + STATE.proKind + '/' + STATE.proEditId, { method: 'PATCH', body: JSON.stringify(body) })
+      .then(function(r){ el('proOut').textContent = JSON.stringify(r, null, 2); load(); })
+      .catch(function(e){ fail(e.message); });
+  });
+  el('proClear').addEventListener('click', function(){ STATE.proEditId = null; el('proJson').value = ''; el('proSave').disabled = true; });
+  loadProRecords();
+  api('/laundry/pro/audit').then(function(rows){
+    el('auditOut').textContent = rows.slice(0, 40).map(function(a){ return a.createdAt + '  ' + a.action + '  ' + (a.recordId || ''); }).join('\n') || 'No audit rows yet.';
+  }).catch(function(e){ el('auditOut').textContent = e.message; });
+}
+
+function loadProRecords(){
+  api('/laundry/pro/records/' + STATE.proKind).then(function(rows){
+    STATE.proRecords = rows;
+    el('proList').innerHTML = rows.length ? rows.map(function(r){
+      var summary = Object.keys(r).filter(function(k){ return !['id','kind','created','updated','isDemo'].includes(k); }).map(function(k){ return k + ': ' + esc(r[k]); }).join(' · ');
+      return '<p class="meta"><b>' + esc(r.name || r.id) + '</b>' + (r.isDemo ? ' <span class="chip warn">DEMO</span>' : '') + '<br>' + summary + '<br><button data-edit="' + r.id + '">Edit</button></p>';
+    }).join('') : '<p class="meta">No records in this module yet.</p>';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-edit]'), function(btn){
+      btn.addEventListener('click', function(){
+        var rec = STATE.proRecords.find(function(r){ return r.id === btn.getAttribute('data-edit'); });
+        if (!rec) return;
+        var copy = {}; Object.keys(rec).forEach(function(k){ if (!['id','kind','created','updated','isDemo'].includes(k)) copy[k] = rec[k]; });
+        STATE.proEditId = rec.id;
+        el('proJson').value = JSON.stringify(copy, null, 2);
+        el('proSave').disabled = false;
+      });
+    });
+  }).catch(function(e){ fail(e.message); });
+}
+
+function load(){
+  Promise.all([api('/laundry/console'), api('/laundry/pro/catalog'), api('/laundry/pro/dashboard')])
+    .then(function(res){
+      STATE.console = res[0]; STATE.catalog = res[1]; STATE.dashboard = res[2];
+      renderTiles(); renderDoorman(); renderPro();
+    })
+    .catch(function(e){ fail(e.message); });
+}
+load();
+</script>
+</body>
+</html>
