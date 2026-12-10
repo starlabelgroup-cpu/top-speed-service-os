@@ -486,10 +486,11 @@ html,body{overflow-x:hidden}
 .ts-lanes{top:2px}
 .ts-streak{top:0}
 .ts-second{top:4px}
-.ts-bottom{padding:4px 10px;gap:6px;flex-wrap:nowrap;overflow:hidden;justify-content:space-between}
-.ts-bottom>span:first-child{display:none}
-.ts-bottom>span{display:flex!important;flex-direction:row!important;align-items:center;gap:6px;min-width:0;flex:0 1 auto!important}
-.ts-bottom button,.ts-bottom a{padding:5px 6px;white-space:nowrap;font-size:10px;letter-spacing:0;min-width:0;flex:none!important;text-align:center}
+/* p106-iter5: strip stacks - boost full row, buttons share row */
+.ts-bottom{padding:4px 44px 4px 10px;gap:4px 6px;flex-wrap:wrap;overflow:hidden;justify-content:stretch}
+.ts-bottom>span:first-child{display:block;flex:1 1 100%;min-width:0;font-size:9px;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.ts-bottom>span{display:flex!important;flex-direction:row!important;align-items:stretch;gap:6px;min-width:0;flex:1 1 0!important}
+.ts-bottom button,.ts-bottom a{padding:6px 2px;white-space:nowrap;font-size:min(10px,3.2vw);letter-spacing:0;min-width:0;flex:1 1 0!important;text-align:center}
 .ts-bottom img{display:none!important}
 .ts-gauge{flex:none}
 .ts-gauge b{font-size:6px;letter-spacing:.5px;white-space:nowrap}
