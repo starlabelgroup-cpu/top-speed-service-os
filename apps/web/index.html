@@ -474,7 +474,7 @@ body:has(#speedyPanel.open) #speedyBtn{opacity:0;visibility:hidden;pointer-event
 </script>
 <link rel="stylesheet" href="/overdrive.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6633461159620783" crossorigin="anonymous"></script>
-<style data-p106="mobile-compact">/* P-106 iter2: H1 structurally above hero photo; banners slim, no overflow; fold ~585 CSS px */
+<style data-p106="mobile-compact">/* P-106 iter3: scroll-rail clearance so BOOK SERVICE/Overdrive clear fixed .tps-rail (right:6px,w:32px); iter2: H1 structurally above hero photo; banners slim, no overflow; fold ~585 CSS px */
 @media(max-width:760px){
 html,body{overflow-x:hidden}
 .ts-top{padding:4px 10px;gap:6px}
@@ -511,13 +511,18 @@ header.site a.call{padding:6px 8px!important;font-size:12px;white-space:nowrap;f
 .nh-photo img{height:84px;object-fit:cover}
 .rt-kicker{font-size:10px;letter-spacing:.18em}
 .nh-top{align-items:center}
-.nh-brand{padding-right:52px}
+.nh-brand{padding-right:0;min-width:0}
 .nh-brand-red{font-size:11px}
 .nh-brand-name{font-size:19px}
 .nh-brand-tag{font-size:9px;letter-spacing:1.4px}
 .nh-book{padding:7px 10px;font-size:12px}
 .stickybar{gap:6px;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
 .stickybar .btn{padding:9px 4px;font-size:13px;white-space:nowrap;min-width:0}
+.ts-bottom{padding-right:44px}
+.ribbon{padding-right:44px}
+header.site .nav{padding-right:44px}
+.nh-top{padding-right:26px;gap:10px}
+.nh-book{flex:none}
 }
 </style>
 </head>
