@@ -545,12 +545,18 @@ header.site a.call{flex:none;white-space:nowrap;padding:10px 14px}
 .ribbon{display:block;-webkit-line-clamp:none;overflow:visible}
 .nh-chips{padding-right:44px;box-sizing:border-box}
 .nh-chip{max-width:100%;box-sizing:border-box}
-/* D-79 iter: chips centered narrow column clear of Guide/Turbo/Offers floats; photo slimmer pulls chips above sticky bar; sub/H1 clear R rail */
-.nh-photo img{height:52px}
-.nh .nh-chips{display:flex;flex-direction:column;align-items:center;gap:6px;padding-right:0;margin-top:6px}
-.nh-chip{max-width:min(313px,58vw);justify-content:center;text-align:center;font-size:12.5px;padding:6px 10px;line-height:1.25}
-.nh .nh-sub{padding-right:48px;box-sizing:border-box}
-.nh .nh-h1{padding-right:40px;box-sizing:border-box}
+/* D-79 iter3 (device FAIL v72): root cause geometry+cascade - hero <style> later in body overrode equal-specificity chip font/padding + photo height, and 313px/58vw chips left ~23px margins at 360 CSS px under ~165px edge floats. Higher-specificity .nh rules below actually apply; compact above-chip stack + reserved hero bottom space end chip stack above float dock (dock top ~152px from bottom); sub/H1 padded clear of R rail (right:6px,w:32px => 38px + margin). */
+.hero{padding-bottom:210px}
+.nh .rt-herorow{margin-bottom:0}
+.nh .nh-h1{font-size:25px;line-height:1.02;margin-top:4px;padding-right:48px;box-sizing:border-box}
+.nh .nh-sub{font-size:13.5px;line-height:1.4;margin-top:4px;padding-right:56px;box-sizing:border-box}
+.nh .nh-chips{display:flex;flex-direction:column;align-items:center;gap:5px;padding:0 12px;margin-top:6px;box-sizing:border-box}
+.nh .nh-chip{width:min(232px,calc(100vw - 24px));max-width:min(232px,calc(100vw - 24px));box-sizing:border-box;justify-content:center;text-align:center;font-size:12px;padding:5px 8px;line-height:1.25}
+.nh .nh-photo{margin-top:8px}
+.nh .nh-photo img{height:52px;object-fit:cover}
+/* dock pills slightly smaller/lower on mobile so dock top drops ~10px; settled positions/order unchanged */
+.sg-btn,.tsq-btn{padding:8px 13px!important;font-size:13px!important}
+.tsp-btn,.tsw-btn{padding:8px 13px!important;font-size:13px!important}
 }
 </style>
 </head>
