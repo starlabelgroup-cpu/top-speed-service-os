@@ -270,7 +270,80 @@ const usersRepo = DATABASE_ENABLED
       },
     };
 
-async function accountRow(user) {
+function isoOrNull(value) {
+  if (!value) return null;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date.toISOString();
+}
+
+// PT-444 (2026-12-10, Ramone: "more information on each"): read-only
+// per-account extras for the expandable user cards — last activity
+// (latest device-session lastSeenAt; there is no last-login column, so
+// this is labelled honestly as last activity, never as a login),
+// active device sessions, and the linked customer record's booking
+// count. Batched (groupBy), additive, Master-only like the list
+// itself. Any failure leaves the fields null — shown as "Not
+// recorded", never invented.
+async function accountExtras(users) {
+  const map = new Map(users.map((user) => [user.id, {
+    lastActivityAt: null,
+    activeSessions: null,
+    bookingsCount: null,
+    customerRecord: false,
+  }]));
+  try {
+    if (DATABASE_ENABLED) {
+      const ids = users.map((user) => user.id);
+      const [seen, active, customers] = await Promise.all([
+        db().userSession.groupBy({ by: ['userId'], where: { userId: { in: ids } }, _max: { lastSeenAt: true } }),
+        db().userSession.groupBy({ by: ['userId'], where: { userId: { in: ids }, revokedAt: null }, _count: { _all: true } }),
+        db().customer.findMany({ where: { userId: { in: ids } }, select: { id: true, userId: true } }),
+      ]);
+      for (const row of seen) {
+        const entry = map.get(row.userId);
+        if (entry) entry.lastActivityAt = isoOrNull(row._max?.lastSeenAt);
+      }
+      for (const entry of map.values()) entry.activeSessions = 0;
+      for (const row of active) {
+        const entry = map.get(row.userId);
+        if (entry) entry.activeSessions = row._count._all;
+      }
+      if (customers.length) {
+        const counts = await db().serviceRequest.groupBy({
+          by: ['customerId'],
+          where: { customerId: { in: customers.map((customer) => customer.id) } },
+          _count: { _all: true },
+        });
+        const byCustomer = new Map(counts.map((row) => [row.customerId, row._count._all]));
+        for (const customer of customers) {
+          const entry = map.get(customer.userId);
+          if (entry) {
+            entry.customerRecord = true;
+            entry.bookingsCount = (entry.bookingsCount || 0) + (byCustomer.get(customer.id) || 0);
+          }
+        }
+      }
+    } else {
+      // In-memory skeleton: bookings link through the customer record.
+      const bookingsByCustomer = new Map();
+      for (const booking of store.bookings.values()) {
+        if (booking?.customerId) bookingsByCustomer.set(booking.customerId, (bookingsByCustomer.get(booking.customerId) || 0) + 1);
+      }
+      for (const customer of store.customers.values()) {
+        const entry = customer?.userId ? map.get(customer.userId) : null;
+        if (entry) {
+          entry.customerRecord = true;
+          entry.bookingsCount = (entry.bookingsCount || 0) + (bookingsByCustomer.get(customer.id) || 0);
+        }
+      }
+    }
+  } catch (error) {
+    console.error(JSON.stringify({ level: 'error', message: 'account extras read failed', error: String(error?.message || error) }));
+  }
+  return map;
+}
+
+async function accountRow(user, extras = null) {
   const verify = await getVerifyState(user);
   return {
     ...publicUser(user),
@@ -283,6 +356,17 @@ async function accountRow(user) {
     // Temporary passwords (2026-11-17): status + audit view for the
     // office's anytime monitoring — never the hash.
     temp: tempStatusView(user),
+    // PT-444 expandable-card details (read-only, additive).
+    details: {
+      updatedAt: isoOrNull(user.updatedAt),
+      division: user.division ?? null,
+      fieldNumber: user.fieldNumber ?? null,
+      serviceStreet: user.serviceStreet ?? null,
+      lastActivityAt: extras?.lastActivityAt ?? null,
+      activeSessions: extras?.activeSessions ?? null,
+      bookingsCount: extras?.bookingsCount ?? null,
+      customerRecord: extras?.customerRecord ?? false,
+    },
   };
 }
 
@@ -340,8 +424,9 @@ router.get('/access-control/accounts', async (req, res, next) => {
       if (isMasterAccount(a) !== isMasterAccount(b)) return isMasterAccount(a) ? -1 : 1;
       return String(a.email).localeCompare(String(b.email));
     });
+    const extras = await accountExtras(users);
     const rows = [];
-    for (const user of users) rows.push(await accountRow(user));
+    for (const user of users) rows.push(await accountRow(user, extras.get(user.id)));
     return res.json({ data: rows, count: rows.length });
   } catch (error) {
     return next(error);

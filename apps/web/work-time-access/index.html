@@ -67,7 +67,18 @@ input.fi:focus,select.fi:focus{outline:none;border-color:#ed6372}
 .acct .nm{font-weight:800;color:var(--navy);font-size:14.5px}
 .acct .em{color:#52647c;font-size:13px;word-break:break-all}
 .acct .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-.pill{font-size:9.5px;font-weight:800;letter-spacing:.4px;padding:6px 9px;border-radius:5px;background:#f1f4f8;border:1px solid #e9edf3;color:#65758f;white-space:nowrap}
+.pill{font-size:9.5px;font-weight:800;letter-spacing:.4px;padding:6px 9px;border-radius:5px;background:#f1f4f8;border:1px solid #e9edf3;color:#65758f;white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.acct{overflow:hidden}
+.acct .acts .btn{flex:1 1 auto;white-space:normal;overflow-wrap:anywhere;text-align:center}
+.acct .morebtn{margin-top:12px;width:100%}
+.details{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.details.show{display:block}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px 16px}
+.dfield{min-width:0}
+.dfield .dk{font-size:9.5px;font-weight:800;letter-spacing:1px;color:#8591a4;text-transform:uppercase}
+.dfield .dv{font-size:13px;color:#25364f;margin-top:2px;overflow-wrap:anywhere;line-height:1.45}
+.dfield .dv.none{color:#a3aec0}
+@media(max-width:560px){.acct{padding:14px 13px}.acct .acts .btn{flex:1 1 46%}}
 .pill.ok{color:#138f79;background:#e6f8f2;border-color:#d9f4e9}
 .pill.warn{color:#b0802f;background:#fff5e4;border-color:#f9eac7}
 .pill.master{color:#fff;background:var(--red);border-color:transparent}
@@ -370,11 +381,69 @@ footer{color:#9ca8ba;font-size:12px;line-height:1.6;padding:24px 2px 6px}
     if(t.status==='PASSWORD_SET_BY_USER') return '<span class="pill ok">PASSWORD SET BY USER'+(t.passwordChangedAt?' · '+esc(fmtWhen(t.passwordChangedAt)):'')+'</span>';
     return '<span class="pill">TEMP PASSWORD — NONE</span>';
   }
+  function fmtDate(iso){ if(!iso) return ''; try { return new Date(iso).toLocaleString('en-US', { month:'short', day:'numeric', year:'numeric', hour:'numeric', minute:'2-digit' }); } catch(e){ return ''; } }
+  function dfield(label, value){
+    var has=value!==null&&value!==undefined&&value!=='';
+    return '<div class="dfield"><div class="dk">'+esc(label)+'</div><div class="dv'+(has?'':' none')+'">'+esc(has?value:'Not recorded')+'</div></div>';
+  }
+  function detailsHtml(u){
+    var d=u.details||{}, v=u.verify||{}, l=u.layer2||{}, t=u.temp||{};
+    var addr=[d.serviceStreet,u.serviceCity,u.serviceZip].filter(Boolean).join(', ');
+    var verifyState=u.master?'Master exempt (Rule Zero)':(v.required?(v.hasActiveCode?'Required — code active':'Required — waiting for code'):(v.hasActiveCode?'Code issued — not required':'Off'));
+    var layer2State=u.master?'Master exempt (Rule Zero)':(l.flagOn?'Required':'Grandfathered (off)');
+    var tempState=u.master?'Master exempt (Rule Zero)':(t.status==='ACTIVE'?'Active until '+fmtDate(t.expiresAt):t.status==='EXPIRED'?'Expired':t.status==='PASSWORD_SET_BY_USER'?'Password set by user':'None issued');
+    var h='<div class="details" data-details><div class="dgrid">';
+    h+=dfield('Full name', (((u.firstName||'')+' '+(u.lastName||'')).trim())||null);
+    h+=dfield('Email (sign-in name)', u.email);
+    h+=dfield('Phone', u.phone);
+    h+=dfield('Account type', u.surfaceLabel);
+    h+=dfield('Roles', (u.roles||[]).join(', ')||null);
+    h+=dfield('Signup audience', u.signupAudience);
+    h+=dfield('Employee number', u.master?'MASTER':u.employeeNumber);
+    h+=dfield('Division', d.division);
+    h+=dfield('Field number', d.fieldNumber);
+    h+=dfield('Account status', u.active?'Active':'Inactive');
+    h+=dfield('Email verified', u.emailVerified?('Yes'+(u.emailVerifiedAt?' — '+fmtDate(u.emailVerifiedAt):'')):'Not verified');
+    h+=dfield('Account created', fmtDate(u.createdAt)||null);
+    h+=dfield('Last updated', fmtDate(d.updatedAt)||null);
+    h+=dfield('Last activity (device session)', fmtDate(d.lastActivityAt)||null);
+    h+=dfield('Active device sessions', (d.activeSessions===null||d.activeSessions===undefined)?null:String(d.activeSessions));
+    h+=dfield('Bookings on linked customer record', d.customerRecord?String(d.bookingsCount||0):'No linked customer record');
+    h+=dfield('Service address', addr||null);
+    h+=dfield('Service area', u.serviceArea?(u.serviceArea+(u.serviceAreaStatus?' ('+u.serviceAreaStatus+')':'')):null);
+    h+=dfield('Signed up via', u.signupSource?(u.signupSource+(u.signupOfferSlug?' — '+u.signupOfferSlug:'')):null);
+    h+=dfield('Speedy Verify', verifyState);
+    if(!u.master){
+      h+=dfield('Access code issued', fmtDate(v.issuedAt)||null);
+      h+=dfield('Access code last used', fmtDate(v.lastUsedAt)||null);
+      h+=dfield('Layer 2', layer2State);
+      h+=dfield('Layer 2 channel', l.preferredChannel?String(l.preferredChannel):null);
+      h+=dfield('Layer 2 phone', l.phone);
+      h+=dfield('Authenticator app', (l.authenticator&&l.authenticator.enrolled)?('Enrolled'+(l.authenticator.enabledAt?' — '+fmtDate(l.authenticator.enabledAt):'')):'Not enrolled');
+      h+=dfield('Temporary password', tempState);
+      h+=dfield('Temp password issued', fmtDate(t.issuedAt)||null);
+      h+=dfield('Password set by user', fmtDate(t.passwordChangedAt)||null);
+      h+=dfield('Must change password', u.mustChangePassword?'Yes — temp password outstanding':'No');
+    } else {
+      h+=dfield('Layer 2', layer2State);
+      h+=dfield('Temporary password', tempState);
+    }
+    h+='</div></div>';
+    return h;
+  }
   function rowHtml(u){
     var h='<div class="acct" data-uid="'+esc(u.id)+'">';
     h+='<div class="r1"><div><span class="nm">'+esc(nameOf(u))+'</span><br><span class="em">'+esc(u.email)+'</span></div>';
     h+='<div>'+(u.master?'<span class="pill master">MASTER — OWNER ACCOUNT</span>':(u.employeeNumber?'<span class="pill emp">'+esc(u.employeeNumber)+'</span>':''))+'</div></div>';
     h+='<div class="meta"><span class="pill">'+esc(u.surfaceLabel||'')+'</span>'+verifyChip(u)+layer2Chip(u)+tempChip(u)+(u.active?'':'<span class="pill warn">INACTIVE</span>')+'</div>';
+    var dsum=[];
+    if(u.phone) dsum.push(u.phone);
+    if(u.createdAt) dsum.push('Joined '+fmtDate(u.createdAt));
+    if(u.details&&u.details.lastActivityAt) dsum.push('Last activity '+fmtDate(u.details.lastActivityAt));
+    if(u.details&&u.details.customerRecord) dsum.push((u.details.bookingsCount||0)+' booking'+((u.details.bookingsCount===1)?'':'s'));
+    if(dsum.length) h+='<p class="note" style="margin-top:8px">'+esc(dsum.join(' · '))+'</p>';
+    h+='<button class="btn ghost small morebtn" data-more type="button" aria-expanded="false">More information</button>';
+    h+=detailsHtml(u);
     h+='<div class="acts">';
     h+='<button class="btn ghost small" data-act="reset" type="button">Reset password</button>';
     if(!u.master){
@@ -435,6 +504,13 @@ footer{color:#9ca8ba;font-size:12px;line-height:1.6;padding:24px 2px 6px}
     var uid=acctEl.getAttribute('data-uid');
     var u=null; for(var i=0;i<accounts.length;i++){ if(accounts[i].id===uid) u=accounts[i]; }
     if(!u) return;
+    if(t.hasAttribute('data-more')){
+      var det=acctEl.querySelector('[data-details]');
+      var open=det.classList.toggle('show');
+      t.textContent=open?'Hide information':'More information';
+      t.setAttribute('aria-expanded', open?'true':'false');
+      return;
+    }
     if(t.hasAttribute('data-showpw')){
       var inp=acctEl.querySelector('[data-newp]'); var show=inp.type==='password';
       inp.type=show?'text':'password'; t.textContent=show?'Hide':'Show'; return;
