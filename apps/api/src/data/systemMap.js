@@ -765,6 +765,20 @@ export const SYSTEM_MAP_AREAS = [
     related: ['payments', 'finance'],
     keywords: ['sales os', 'sales', 'used appliances', 'topspeedappliances', 'storefront', 'catalog', 'shop', 'orders', 'vendor'],
   },
+  {
+    id: 'wave-growth',
+    name: 'Wave Growth — Finance, Customer 360, Reputation and Sales',
+    group: 'Money',
+    location: 'topspeedserviceos.com/wave-growth',
+    url: '/wave-growth',
+    purpose: 'The PT-308 wave growth layer (PT-312, PT-315, PT-317, PT-318): finance summary (accounts receivable from open invoices, payment reconciliation, daily and monthly revenue from recorded payments, job profitability with honest cost notes, QuickBooks labeled connected-not-synced), the Customer 360 aggregate (invoices, estimates and approvals, warranties, media counts, communications, lifetime value, reviews, referrals, memberships), the reputation read-and-alert view (real reviews only, negative-feedback alerts for the office), and the sales view (pipeline, estimate conversion, revenue attribution from stored fields, lost-sale analysis). Commissions read NOT_CONFIGURED until the owner sets a rate.',
+    access: 'All staff (DISPATCHER, COMPANY_ADMIN, COMPANY_OWNER, PLATFORM_ADMIN)',
+    accessLabel: 'STAFF ONLY',
+    accessRoles: ['DISPATCHER', 'COMPANY_ADMIN', 'COMPANY_OWNER', 'PLATFORM_ADMIN'],
+    actions: ['Read the finance summary', 'Look up a Customer 360 record by customer ID', 'Review reputation and negative-feedback alerts', 'Read the sales pipeline, conversion and attribution summary'],
+    related: ['finance', 'crm', 'sales-os'],
+    keywords: ['wave growth', 'finance summary', 'accounts receivable', 'job profitability', 'customer 360', 'reputation', 'negative feedback', 'sales pipeline', 'estimate conversion', 'revenue attribution'],
+  },
 
   /* ------------------------- Marketing, Media & Ads ------------------------- */
   {
