@@ -133,6 +133,12 @@ function orderFromDb(row) {
   };
 }
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+// Prisma @db.Uuid columns throw on malformed ids instead of missing;
+// the getters below answer null for a non-UUID id without querying, so
+// a bogus id is a clean not-found in both storage modes.
+const isUuid = (id) => typeof id === 'string' && UUID_RE.test(id);
+
 function insufficientError() {
   const err = new Error('Insufficient inventory');
   err.status = 409;
@@ -151,6 +157,7 @@ const prismaRepo = {
     return campaignFromDb(row);
   },
   async getCampaign(id) {
+    if (!isUuid(id)) return null;
     return campaignFromDb(await db().pulseCampaign.findUnique({ where: { id } }));
   },
   async listCampaigns() {
@@ -174,6 +181,7 @@ const prismaRepo = {
     return deviceFromDb(row, { withHash: true });
   },
   async getDevice(id) {
+    if (!isUuid(id)) return null;
     return deviceFromDb(await db().pulseDevice.findUnique({ where: { id } }));
   },
   async listDevices() {
@@ -208,6 +216,7 @@ const prismaRepo = {
     return linkFromDb(row);
   },
   async getLink(id) {
+    if (!isUuid(id)) return null;
     return linkFromDb(await db().pulseLink.findUnique({ where: { id } }));
   },
   async listLinks() {
@@ -291,6 +300,7 @@ const prismaRepo = {
     return rows.map((r) => ({ ...r.data }));
   },
   async getEntRecord(kind, id) {
+    if (!isUuid(id)) return null;
     const row = await db().pulseEntRecord.findUnique({ where: { id } });
     if (!row || row.kind !== kind) return null;
     return { ...row.data };
