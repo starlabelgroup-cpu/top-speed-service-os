@@ -5906,3 +5906,81 @@ model PulseEntEvent {
 
   @@index([campaignId, type])
 }
+
+// ─── Top Speed 360 Care (PT-424, 2026-12-09) ────────────────────────
+// The 360 Care scaffold rebuilt into the Service OS on the shared
+// backend. Tenant isolation reuses the EXISTING Service OS accounts:
+// accountId is the Service OS customer account (User id) a record
+// belongs to — no parallel account/tenant system is created here.
+// Records are care records only: they are not bookings (Book OS is the
+// single booking authority), not payments, not subscriptions and not
+// technician assignments. SpeedCare plan prices are PROPOSED — not
+// adopted and not sellable (Florida Chapter 634 legal review first).
+model Care360Record {
+  id          String   @id @default(uuid()) @db.Uuid
+  careRef     String   @unique
+  accountId   String   @db.Uuid
+  // One of the 25 module kinds (validated in services/care360.js).
+  kind        String
+  title       String
+  // draft | requested | scheduled | active | completed | cancelled |
+  // attention (the scaffold's status enum, validated in the service).
+  status      String   @default("draft")
+  notes       String   @default("")
+  // Optional reference to an appliances/equipment record of the SAME
+  // account (the scaffold's asset rule, enforced in the service).
+  assetId     String?  @db.Uuid
+  amountCents Int?
+  dueDate     DateTime? @db.Date
+  // Module-specific fields (observation score/provenance/confidence,
+  // membership planId/entryType, consultation hazard flag, property
+  // roles/thresholds, partner fee disclosure, ...), validated per kind
+  // in the service layer.
+  meta        Json     @default("{}")
+  isDemo      Boolean  @default(false)
+  createdById String?  @db.Uuid
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([accountId, kind])
+  @@index([kind, createdAt])
+  @@index([assetId])
+}
+
+// Audit trail: one row per record creation, exactly as the scaffold's
+// server wrote an audit row in the same transaction as the record.
+model Care360Audit {
+  id        String   @id @default(uuid()) @db.Uuid
+  accountId String   @db.Uuid
+  recordId  String?  @db.Uuid
+  action    String
+  actorId   String?  @db.Uuid
+  createdAt DateTime @default(now())
+
+  @@index([accountId, createdAt])
+}
+
+// Promotional credit ledger (Enterprise layer): append-only, noncash,
+// idempotent grants/redemptions. amountCents is signed (grants
+// positive, redemptions negative); the balance for an account can
+// never go negative (enforced transactionally in the service/repo).
+// Credits are promotional units — never money, never customer savings.
+model Care360CreditEntry {
+  id             String    @id @default(uuid()) @db.Uuid
+  entryRef       String    @unique
+  accountId      String    @db.Uuid
+  // grant | redemption
+  type           String
+  amountCents    Int
+  // Caller-supplied idempotency key: a repeat key returns the original
+  // entry instead of double-applying.
+  idempotencyKey String    @unique
+  note           String    @default("")
+  // Expiry disclosure: when the granted credit expires (grants only).
+  expiresAt      DateTime?
+  isDemo         Boolean   @default(false)
+  createdById    String?   @db.Uuid
+  createdAt      DateTime  @default(now())
+
+  @@index([accountId, createdAt])
+}

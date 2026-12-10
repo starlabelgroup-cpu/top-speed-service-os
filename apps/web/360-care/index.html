@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top Speed 360 Care — Top Speed Service OS</title>
+<link rel="icon" href="/favicon.ico">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<style>
+  :root{--bg:#060D1D;--panel:#0B1B33;--panel2:#0E2440;--line:#1D3A5F;--ink:#F5F7FB;--muted:#9DB4D0;--red:#E94E5C;--lime:#B7E33C;--gold:#F5B942}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+  .wrap{max-width:1280px;margin:0 auto;padding:22px 18px 60px}
+  header.top h1{font-size:24px;margin:0;display:flex;align-items:center;gap:10px}
+  header.top h1 span{color:var(--red)}
+  .sub{color:var(--muted);margin:0 0 18px}
+  h2.sec{font-size:18px;margin:30px 0 6px}
+  h3.sub2{font-size:15px;margin:18px 0 6px;color:var(--ink)}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .tile b{display:block;font-size:20px;line-height:1.2}
+  .tile span{color:var(--muted);font-size:12.5px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:10px;align-items:start}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+  .card h3{margin:0 0 4px;font-size:15.5px}
+  .meta{color:var(--muted);font-size:13px}
+  .meta b{color:var(--ink)}
+  .chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}
+  .ok{color:var(--lime)} .bad{color:var(--red)} .warn{color:var(--gold)}
+  .err{background:#3A0E14;border:1px solid var(--red);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+  .note{color:var(--muted);font-size:13px;margin-top:10px}
+  .banner{background:#2A2008;border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin-bottom:12px;color:var(--gold);font-weight:600}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer}
+  button:hover{border-color:var(--lime)}
+  button:disabled{opacity:.5;cursor:default}
+  label{display:block;font-size:12.5px;color:var(--muted);margin:8px 0 3px}
+  input,select,textarea{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13.5px;width:100%}
+  textarea{min-height:52px;resize:vertical}
+  .formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+  table.ledger{width:100%;border-collapse:collapse;font-size:13px}
+  table.ledger td,table.ledger th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;color:var(--muted)}
+  table.ledger td b,table.ledger th{color:var(--ink)}
+  pre.out{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12.5px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:20px}
+  a{color:var(--lime)}
+  .famhead{display:flex;align-items:baseline;gap:10px;margin-top:26px;flex-wrap:wrap}
+  .famhead h2{font-size:18px;margin:0}
+  .famhead span{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#E94E5C" stroke-width="2.2"/><path d="M12 7v5l3.5 2" stroke="#B7E33C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Top Speed <span>360 Care</span></h1>
+    <p class="sub">The care layer on the Service OS — 25 record modules, SpeedCare memberships, appliance health, and the Enterprise systems layer. One console, one backend, records isolated by the customer's Service OS account (Top Speed One).</p>
+  </header>
+
+  <div id="errbox"></div>
+  <div class="banner" id="legalgate">Loading the legal gate and catalog…</div>
+  <div class="banner">Records are care records only — not real bookings, payments, subscriptions or technician assignments. Book OS is the single booking authority. Every plan, package and white-label price here is PROPOSED — not adopted, not sellable. Promotional credits are noncash units, never money; the platform holds no customer savings.</div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <h2 class="sec">SpeedCare memberships</h2>
+  <p class="meta" id="plans-note">Plan catalog (all PROPOSED), membership records, entitlement ledger, cancellations and annual visit quotas.</p>
+  <div class="grid" id="plans"></div>
+  <div class="grid">
+    <div class="card">
+      <h3>New membership record</h3>
+      <div class="formgrid">
+        <div><label>Account id (Service OS customer) *</label><input id="m-account" placeholder="uuid"></div>
+        <div><label>Plan *</label><select id="m-plan"></select></div>
+        <div><label>Title *</label><input id="m-title" placeholder="SpeedCare membership"></div>
+        <div><label>Status</label><select id="m-status"></select></div>
+      </div>
+      <label>Notes</label><textarea id="m-notes" placeholder="Records only — no subscription is created"></textarea>
+      <div class="actions"><button id="m-create">Create membership record</button></div>
+      <pre class="out" id="m-out"></pre>
+    </div>
+    <div id="memberships"></div>
+  </div>
+
+  <h2 class="sec">Appliance health</h2>
+  <p class="meta">Health score = the mean of an asset's recorded observation scores. It is a health score — <b>not a failure probability</b>. Observations are staff-entered records with timestamps, provenance and confidence; nothing is fabricated.</p>
+  <div id="health"></div>
+
+  <h2 class="sec">Records — the 25 modules</h2>
+  <p class="meta">Every record is isolated by accountId (the existing Service OS account). assetId on a record must reference an appliances or equipment record of the SAME account. Every creation writes an audit entry.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>New record</h3>
+      <div class="formgrid">
+        <div><label>Module *</label><select id="r-kind"></select></div>
+        <div><label>Account id *</label><input id="r-account" placeholder="uuid"></div>
+        <div><label>Title *</label><input id="r-title" placeholder="Record title"></div>
+        <div><label>Status</label><select id="r-status"></select></div>
+        <div><label>Asset id (appliances/equipment, same account)</label><input id="r-asset" placeholder="optional uuid"></div>
+        <div><label>Amount (cents)</label><input id="r-amount" type="number" min="0" placeholder="optional"></div>
+        <div><label>Due date</label><input id="r-due" type="date"></div>
+      </div>
+      <label>Notes</label><textarea id="r-notes"></textarea>
+      <label>Meta (JSON, module fields — e.g. observation score/provenance/confidence, membership planId, consultation hazard)</label><textarea id="r-meta" placeholder="{}"></textarea>
+      <div class="actions"><button id="r-create">Create record</button></div>
+      <pre class="out" id="r-out"></pre>
+    </div>
+    <div class="card">
+      <h3>Browse records</h3>
+      <div class="formgrid">
+        <div><label>Module</label><select id="b-kind"></select></div>
+        <div><label>Account id filter</label><input id="b-account" placeholder="optional uuid"></div>
+      </div>
+      <div class="actions"><button id="b-load">Load records</button></div>
+      <div id="records"></div>
+    </div>
+  </div>
+
+  <h2 class="sec">Tools</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>SpeedSave calculator</h3>
+      <p class="meta">Customer-owned savings math (monthly × months). The platform holds no funds — this is a calculator, not an account.</p>
+      <div class="formgrid">
+        <div><label>Monthly (cents)</label><input id="s-monthly" type="number" min="0" value="2500"></div>
+        <div><label>Months</label><input id="s-months" type="number" min="0" value="36"></div>
+      </div>
+      <div class="actions"><button id="s-calc">Calculate</button></div>
+      <pre class="out" id="s-out"></pre>
+    </div>
+    <div class="card">
+      <h3>Repair cost screening</h3>
+      <p class="meta">Ratio screening only — never a quote.</p>
+      <div class="formgrid">
+        <div><label>Repair (cents)</label><input id="d-repair" type="number" min="0" value="25000"></div>
+        <div><label>Replacement (cents)</label><input id="d-replacement" type="number" min="1" value="100000"></div>
+      </div>
+      <div class="actions"><button id="d-run">Screen</button></div>
+      <pre class="out" id="d-out"></pre>
+    </div>
+  </div>
+
+  <div id="families"></div>
+
+  <h2 class="sec">Enterprise — the 16 systems</h2>
+  <p class="meta">The dedicated-workflow layer over the 25 modules: console sections and record flows (with the booking state machine where it applies). Record flows are not complete business workflows, and nothing here fakes a payment or a sensor reading.</p>
+  <div class="grid" id="systems"></div>
+
+  <h2 class="sec">Enterprise — fixed-price packages (PROPOSED)</h2>
+  <p class="meta">Defined-scope packages from the Enterprise catalog. Every price carries pricingStatus "proposed" — not sellable, no checkout. Where a figure resembles the repair price book, the PROPOSED label governs: these are not the adopted repair rate card.</p>
+  <div class="card"><table class="ledger" id="packages"></table></div>
+
+  <h2 class="sec">Enterprise — booking-record transitions</h2>
+  <p class="meta">State machine for 360 Care booking RECORDS only: requested → scheduled/cancelled · scheduled → active/cancelled · active → completed/attention · attention → scheduled/cancelled · completed and cancelled are terminal. Staff-only, concurrency-checked, one audit entry per transition. Book OS remains the authority for real bookings.</p>
+  <div class="card">
+    <div class="formgrid">
+      <div><label>Booking record id</label><input id="t-id" placeholder="uuid"></div>
+      <div><label>Move to</label><select id="t-status"></select></div>
+    </div>
+    <div class="actions"><button id="t-run">Apply transition</button></div>
+    <pre class="out" id="t-out"></pre>
+  </div>
+
+  <h2 class="sec">Enterprise — promotional credit ledger</h2>
+  <p class="meta">Append-only, noncash, idempotent grants and redemptions. The balance can never go negative. Grants carry an expiry disclosure. Credits are promotional units — never money, and never customer savings.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Grant / redeem</h3>
+      <div class="formgrid">
+        <div><label>Account id *</label><input id="c-account" placeholder="uuid"></div>
+        <div><label>Amount (cents) *</label><input id="c-amount" type="number" min="1" value="1000"></div>
+        <div><label>Idempotency key *</label><input id="c-key" placeholder="unique per operation"></div>
+        <div><label>Expiry disclosure (grants)</label><input id="c-expires" type="date"></div>
+      </div>
+      <label>Note</label><textarea id="c-note"></textarea>
+      <div class="actions"><button id="c-grant">Grant</button><button id="c-redeem">Redeem</button><button id="c-balance">Balance + entries</button></div>
+      <pre class="out" id="c-out"></pre>
+    </div>
+    <div class="card">
+      <h3>Marketplace — approve one quote</h3>
+      <p class="meta">Consented request → scoped bids → comparison → ONE quote approved transactionally (other bids for the same request are superseded in the same transaction) → completion documentation → dispute record. No fabricated ratings or availability.</p>
+      <div class="formgrid"><div><label>Winning estimate record id</label><input id="q-id" placeholder="uuid"></div></div>
+      <div class="actions"><button id="q-run">Approve quote</button></div>
+      <pre class="out" id="q-out"></pre>
+    </div>
+  </div>
+
+  <h2 class="sec">Enterprise — brands, white label, family, intelligence</h2>
+  <div class="grid">
+    <div class="card"><h3>Top Speed One</h3><p class="meta" id="tso"></p></div>
+    <div class="card"><h3>White-label tiers (PROPOSED)</h3><div id="whitelabel"></div><p class="note">Tenant branding and domain verification are records only — a domainVerified flag on a record is a recorded state, not a DNS check performed here.</p></div>
+    <div class="card"><h3>Family accounts</h3><p class="meta">Household permission and revocation records on the account (property records with meta.flow = "family-account", meta.member, meta.permissions). Revocation is audited.</p><div class="formgrid"><div><label>Permission record id</label><input id="f-id" placeholder="uuid"></div></div><div class="actions"><button id="f-revoke">Revoke permission</button></div><pre class="out" id="f-out"></pre></div>
+    <div class="card"><h3>Industry intelligence</h3><p class="meta">Aggregates only with consent, anonymized (counts only), a minimum sample size, and a bias disclosure. Below the minimum sample the aggregates are withheld, not published thin.</p><div class="actions"><button id="i-run">Read intelligence gate</button></div><pre class="out" id="i-out"></pre></div>
+  </div>
+  <h3 class="sub2">Brand catalog (+20 over the original 25 service brands)</h3>
+  <div class="grid" id="brands"></div>
+
+  <h2 class="sec">Integrations — adapter contracts</h2>
+  <p class="meta">Contracts only: NOT_CONNECTED, sandbox mode. No invented endpoints, no stored credentials, no live charges until explicit approval.</p>
+  <div class="grid" id="integrations"></div>
+
+  <h2 class="sec">PulseStreet</h2>
+  <div class="card"><p class="meta">Campaign records in the campaigns module cross-reference PulseStreet — the live delivery console is <a href="/pulsestreet">/pulsestreet</a>. PulseStreet promotions are opt-in, clearly labelled ads with consent and reporting, exactly as its own console states.</p></div>
+
+  <h2 class="sec">Audit trail</h2>
+  <p class="meta">Every record creation, booking-record transition, credit grant/redemption, quote approval and household revocation writes an audit entry.</p>
+  <div id="audit"></div>
+</div>
+
+<script>
+var API = 'https://top-speed-service-os.vercel.app/api/v1';
+function token(){ try { return localStorage.getItem('tsos_token') || ''; } catch(e){ return ''; } }
+function esc(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function showErr(msg){ document.getElementById('errbox').innerHTML = '<div class="err">' + esc(msg) + '</div>'; }
+function api(path, opts){ opts = opts || {}; opts.headers = { 'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json' }; return fetch(API + path, opts).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error || ('status ' + r.status)); return j.data; }); }); }
+function post(path, body){ return api(path, { method:'POST', body: JSON.stringify(body || {}) }); }
+function patch(path, body){ return api(path, { method:'PATCH', body: JSON.stringify(body || {}) }); }
+function money(c){ return '$' + (Number(c || 0) / 100).toFixed(2); }
+function val(id){ return document.getElementById(id).value.trim(); }
+function out(id, obj){ document.getElementById(id).textContent = typeof obj === 'string' ? obj : JSON.stringify(obj, null, 2); }
+
+var STATE = { console: null };
+
+function statusChip(s){ var cls = (s === 'active' || s === 'completed') ? 'ok' : (s === 'attention' ? 'bad' : (s === 'cancelled' ? 'warn' : '')); return '<span class="chip ' + cls + '">' + esc(s) + '</span>'; }
+
+function recordCard(r){
+  var h = '<div class="card"><h3>' + esc(r.title) + (r.isDemo ? ' <span class="chip warn">DEMO</span>' : '') + '</h3>';
+  h += '<p class="meta">Ref <b>' + esc(r.careRef) + '</b> · ' + statusChip(r.status) + ' · kind <b>' + esc(r.kind) + '</b></p>';
+  h += '<p class="meta">Account <b>' + esc(r.accountId) + '</b> · id <b>' + esc(r.id) + '</b></p>';
+  if (r.assetId) h += '<p class="meta">Asset <b>' + esc(r.assetId) + '</b></p>';
+  if (r.amountCents != null) h += '<p class="meta">Amount <b>' + money(r.amountCents) + '</b></p>';
+  if (r.dueDate) h += '<p class="meta">Due <b>' + esc(r.dueDate) + '</b></p>';
+  if (r.notes) h += '<p class="meta">' + esc(r.notes) + '</p>';
+  if (r.meta && Object.keys(r.meta).length) h += '<p class="meta">Meta <b>' + esc(JSON.stringify(r.meta)) + '</b></p>';
+  return h + '</div>';
+}
+
+function render(){
+  var d = STATE.console; if (!d) return;
+  document.getElementById('legalgate').textContent = d.legalGate + ' ' + d.disclaimer;
+  var tiles = '';
+  tiles += '<div class="tile"><b>' + d.totalRecords + '</b><span>care records (25 modules)</span></div>';
+  tiles += '<div class="tile"><b>' + d.memberships.length + '</b><span>SpeedCare membership records</span></div>';
+  tiles += '<div class="tile"><b>' + d.assetHealth.length + '</b><span>assets with a health score</span></div>';
+  tiles += '<div class="tile"><b>' + d.enterprise.monitoring.sensorVerifiedObservations + '</b><span>sensor-verified observations</span></div>';
+  tiles += '<div class="tile"><b>' + d.auditCount + '</b><span>audit entries</span></div>';
+  document.getElementById('tiles').innerHTML = tiles;
+
+  var plans = '';
+  d.plans.forEach(function(p){
+    plans += '<div class="card"><h3>SpeedCare ' + esc(p.id) + ' <span class="chip warn">PROPOSED</span></h3><p class="meta"><b>' + money(p.priceCents) + '</b> · included visits <b>' + p.visits + '</b> · pricingStatus <b>' + esc(p.pricingStatus) + '</b></p></div>';
+  });
+  document.getElementById('plans').innerHTML = plans;
+  document.getElementById('m-plan').innerHTML = d.plans.map(function(p){ return '<option value="' + esc(p.id) + '">' + esc(p.id) + ' — ' + money(p.priceCents) + ' (PROPOSED)</option>'; }).join('');
+
+  var ms = '';
+  d.memberships.forEach(function(m){
+    ms += '<div class="card"><h3>' + esc(m.record.title) + (m.record.isDemo ? ' <span class="chip warn">DEMO</span>' : '') + '</h3>';
+    ms += '<p class="meta">Ref <b>' + esc(m.record.careRef) + '</b> · plan <b>' + esc(m.plan ? m.plan.id : '—') + '</b> (PROPOSED) · ' + (m.cancelled ? '<span class="chip warn">CANCELLED</span>' : statusChip(m.record.status)) + '</p>';
+    ms += '<p class="meta">Visits used <b>' + m.visitsUsed + '</b> of <b>' + m.visitsIncluded + '</b> included · remaining <b>' + m.visitsRemaining + '</b></p></div>';
+  });
+  document.getElementById('memberships').innerHTML = ms || '<div class="card"><p class="meta">No membership records yet.</p></div>';
+
+  var hh = '';
+  d.assetHealth.forEach(function(a){
+    hh += '<div class="card"><h3>' + esc(a.title) + '</h3><p class="meta">Ref <b>' + esc(a.careRef) + '</b> · observations <b>' + a.observations + '</b> · health score <b>' + esc(a.healthScore) + '</b> / 100</p><p class="meta">' + esc(d.healthLabel) + '</p></div>';
+  });
+  document.getElementById('health').innerHTML = hh || '<div class="card"><p class="meta">No assets with observations yet.</p></div>';
+
+  var fams = '';
+  d.families.forEach(function(f){
+    fams += '<div class="famhead"><h2>' + esc(f.name) + '</h2><span>' + f.modules.map(function(m){ return m + ' (' + (d.counts[m] || 0) + ')'; }).join(' · ') + '</span></div><p class="meta">' + esc(f.note) + '</p>';
+  });
+  document.getElementById('families').innerHTML = '<h2 class="sec">Product families</h2>' + fams;
+
+  var sys = '';
+  d.enterprise.systems.forEach(function(s){
+    sys += '<div class="card"><h3>' + esc(s.id) + ' OS</h3><p class="meta">Modules <b>' + esc(s.modules.join(', ')) + '</b></p><p class="meta">' + esc(s.layer) + '</p></div>';
+  });
+  document.getElementById('systems').innerHTML = sys;
+
+  var pk = '<tr><th>Package</th><th>Price</th><th>Status</th></tr>';
+  d.enterprise.packages.forEach(function(p){ pk += '<tr><td><b>' + esc(p.name) + '</b></td><td>' + money(p.priceCents) + '</td><td><span class="chip warn">' + esc(p.pricingStatus.toUpperCase()) + '</span></td></tr>'; });
+  document.getElementById('packages').innerHTML = pk;
+
+  document.getElementById('tso').textContent = d.enterprise.topSpeedOne;
+  var wl = '';
+  d.enterprise.whiteLabelTiers.forEach(function(t){ wl += '<p class="meta"><b>' + esc(t.label) + '</b> / mo · <span class="chip warn">PROPOSED</span></p>'; });
+  document.getElementById('whitelabel').innerHTML = wl;
+
+  var br = '';
+  d.enterprise.brands.forEach(function(b){ br += '<div class="card"><h3>' + esc(b.name) + '</h3><p class="meta">' + esc(b.scope) + '</p><p class="meta">' + esc(b.layer) + '</p></div>'; });
+  document.getElementById('brands').innerHTML = br;
+
+  var ig = '';
+  d.integrations.forEach(function(a){
+    ig += '<div class="card"><h3>' + esc(a.name) + ' <span class="chip warn">' + esc(a.status) + '</span></h3><p class="meta">' + esc(a.purpose) + ' · mode <b>' + esc(a.mode) + '</b></p><p class="meta">' + esc(a.note) + '</p></div>';
+  });
+  document.getElementById('integrations').innerHTML = ig;
+
+  var au = '';
+  d.recentAudit.forEach(function(a){ au += '<div class="card"><p class="meta"><b>' + esc(a.action) + '</b> · account <b>' + esc(a.accountId) + '</b>' + (a.recordId ? ' · record <b>' + esc(a.recordId) + '</b>' : '') + ' · ' + esc(a.createdAt) + '</p></div>'; });
+  document.getElementById('audit').innerHTML = au || '<div class="card"><p class="meta">No audit entries yet.</p></div>';
+
+  var kindOpts = d.modules.map(function(m){ return '<option>' + esc(m) + '</option>'; }).join('');
+  document.getElementById('r-kind').innerHTML = kindOpts;
+  document.getElementById('b-kind').innerHTML = kindOpts;
+  var statusOpts = d.statuses.map(function(s){ return '<option>' + esc(s) + '</option>'; }).join('');
+  document.getElementById('r-status').innerHTML = statusOpts;
+  document.getElementById('m-status').innerHTML = statusOpts;
+  document.getElementById('t-status').innerHTML = statusOpts;
+}
+
+function refresh(){
+  return api('/care360/console').then(function(d){ STATE.console = d; render(); }).catch(function(e){ showErr(e.message); });
+}
+
+document.getElementById('m-create').addEventListener('click', function(){
+  var body = { accountId: val('m-account'), title: val('m-title'), status: val('m-status'), notes: val('m-notes'), meta: { planId: val('m-plan'), entryType: 'membership' } };
+  post('/care360/records/memberships', body).then(function(r){ out('m-out', r); refresh(); }).catch(function(e){ out('m-out', e.message); });
+});
+
+document.getElementById('r-create').addEventListener('click', function(){
+  var meta = {};
+  var raw = val('r-meta');
+  if (raw) { try { meta = JSON.parse(raw); } catch(e){ out('r-out', 'Meta is not valid JSON'); return; } }
+  var body = { accountId: val('r-account'), title: val('r-title'), status: val('r-status'), notes: val('r-notes'), meta: meta };
+  var asset = val('r-asset'); if (asset) body.assetId = asset;
+  var amount = val('r-amount'); if (amount) body.amountCents = parseInt(amount, 10);
+  var due = val('r-due'); if (due) body.dueDate = due;
+  post('/care360/records/' + val('r-kind'), body).then(function(r){ out('r-out', r); refresh(); }).catch(function(e){ out('r-out', e.message); });
+});
+
+document.getElementById('b-load').addEventListener('click', function(){
+  var q = '/care360/records/' + val('b-kind');
+  var acct = val('b-account'); if (acct) q += '?accountId=' + encodeURIComponent(acct);
+  api(q).then(function(rows){
+    document.getElementById('records').innerHTML = rows.length ? rows.map(recordCard).join('') : '<div class="card"><p class="meta">No records.</p></div>';
+  }).catch(function(e){ showErr(e.message); });
+});
+
+document.getElementById('s-calc').addEventListener('click', function(){
+  var monthly = parseInt(val('s-monthly'), 10), months = parseInt(val('s-months'), 10);
+  if (isNaN(monthly) || isNaN(months) || monthly < 0 || months < 0) { out('s-out', 'Enter non-negative integers'); return; }
+  out('s-out', { monthlyCents: monthly, months: months, totalCents: monthly * months, note: 'SpeedSave calculator — customer-owned savings math. The platform holds no funds.' });
+});
+
+document.getElementById('d-run').addEventListener('click', function(){
+  post('/care360/enterprise/decision', { repairCents: parseInt(val('d-repair'), 10), replacementCents: parseInt(val('d-replacement'), 10) })
+    .then(function(r){ out('d-out', r); }).catch(function(e){ out('d-out', e.message); });
+});
+
+document.getElementById('t-run').addEventListener('click', function(){
+  patch('/care360/bookings/' + encodeURIComponent(val('t-id')) + '/status', { status: val('t-status') })
+    .then(function(r){ out('t-out', r); refresh(); }).catch(function(e){ out('t-out', e.message); });
+});
+
+function creditBody(){
+  return { accountId: val('c-account'), amountCents: parseInt(val('c-amount'), 10), idempotencyKey: val('c-key'), note: val('c-note'), expiresAt: val('c-expires') ? new Date(val('c-expires')).toISOString() : undefined };
+}
+document.getElementById('c-grant').addEventListener('click', function(){
+  post('/care360/credits/grant', creditBody()).then(function(r){ out('c-out', r); refresh(); }).catch(function(e){ out('c-out', e.message); });
+});
+document.getElementById('c-redeem').addEventListener('click', function(){
+  var b = creditBody(); delete b.expiresAt;
+  post('/care360/credits/redeem', b).then(function(r){ out('c-out', r); refresh(); }).catch(function(e){ out('c-out', e.message); });
+});
+document.getElementById('c-balance').addEventListener('click', function(){
+  api('/care360/credits/' + encodeURIComponent(val('c-account'))).then(function(r){ out('c-out', r); }).catch(function(e){ out('c-out', e.message); });
+});
+
+document.getElementById('q-run').addEventListener('click', function(){
+  post('/care360/marketplace/approve-quote', { estimateId: val('q-id') }).then(function(r){ out('q-out', r); refresh(); }).catch(function(e){ out('q-out', e.message); });
+});
+
+document.getElementById('f-revoke').addEventListener('click', function(){
+  post('/care360/family/revoke', { recordId: val('f-id') }).then(function(r){ out('f-out', r); refresh(); }).catch(function(e){ out('f-out', e.message); });
+});
+
+document.getElementById('i-run').addEventListener('click', function(){
+  api('/care360/enterprise/intelligence').then(function(r){ out('i-out', r); }).catch(function(e){ out('i-out', e.message); });
+});
+
+refresh();
+</script>
+</body>
+</html>

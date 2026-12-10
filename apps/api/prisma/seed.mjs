@@ -1313,6 +1313,46 @@ let p93Created = 0;
   }
 }
 
+// ─── Top Speed 360 Care (PT-424) DEMO seed ──────────────────────────
+// Clearly-labelled DEMO records only — no customer PII. The account id
+// below is a seed-only demo account; SpeedCare plan prices referenced
+// by these records are PROPOSED (not adopted, not sellable; Florida
+// Chapter 634 legal review required before selling). Health over the
+// demo appliance computes from the two seeded observation scores
+// (80 and 90 → 85), exactly the domain drill.
+const CARE360_DEMO_ACCOUNT = '36000000-0000-4000-8000-000000000001';
+const care360DemoRecords = [
+  { id: '36000000-0000-4000-8000-000000000101', careRef: 'C36-DEMOAP', kind: 'appliances', title: 'DEMO — Refrigerator (seed record)', status: 'active', notes: 'Seed demonstration appliance. Not a customer record.', meta: { brand: 'DEMO', model: 'DEMO' } },
+  { id: '36000000-0000-4000-8000-000000000102', careRef: 'C36-DEMO01', kind: 'observations', title: 'DEMO — Observation (seed)', status: 'completed', notes: 'Seed demonstration observation.', assetId: '36000000-0000-4000-8000-000000000101', meta: { score: 80, provenance: 'seed demonstration', confidence: 0.5, sensorVerified: false } },
+  { id: '36000000-0000-4000-8000-000000000103', careRef: 'C36-DEMO02', kind: 'observations', title: 'DEMO — Observation (seed)', status: 'completed', notes: 'Seed demonstration observation.', assetId: '36000000-0000-4000-8000-000000000101', meta: { score: 90, provenance: 'seed demonstration', confidence: 0.5, sensorVerified: false } },
+  { id: '36000000-0000-4000-8000-000000000104', careRef: 'C36-DEMOMB', kind: 'memberships', title: 'DEMO — SpeedCare 360 membership record (PROPOSED plan)', status: 'active', notes: 'Seed demonstration membership record. Records only — no subscription, no charge.', meta: { planId: '360', entryType: 'membership' } },
+  { id: '36000000-0000-4000-8000-000000000105', careRef: 'C36-DEMOWA', kind: 'warranty', title: 'DEMO — Warranty record (seed)', status: 'active', notes: 'Seed demonstration warranty record.', assetId: '36000000-0000-4000-8000-000000000101', meta: {} },
+  { id: '36000000-0000-4000-8000-000000000106', careRef: 'C36-DEMOBK', kind: 'bookings', title: 'DEMO — 360 Care booking record (not a Book OS booking)', status: 'requested', notes: 'Seed demonstration booking record for the state-machine drill. Book OS is the single booking authority; this record dispatches no one.', meta: {} },
+];
+for (const record of care360DemoRecords) {
+  await prisma.care360Record.upsert({
+    where: { id: record.id },
+    update: {},
+    create: { accountId: CARE360_DEMO_ACCOUNT, notes: '', meta: {}, isDemo: true, ...record },
+  });
+}
+await prisma.care360CreditEntry.upsert({
+  where: { idempotencyKey: 'seed-360care-demo-grant' },
+  update: {},
+  create: {
+    id: '36000000-0000-4000-8000-000000000201',
+    entryRef: 'CCR-DEMO01',
+    accountId: CARE360_DEMO_ACCOUNT,
+    type: 'grant',
+    amountCents: 5000,
+    idempotencyKey: 'seed-360care-demo-grant',
+    note: 'DEMO — promotional credit grant (seed). Promotional units, never money.',
+    expiresAt: new Date('2027-12-31T00:00:00.000Z'),
+    isDemo: true,
+  },
+});
+console.log('360 Care: DEMO seed records in place (6 records, 1 promotional credit grant).');
+
 const companyCount = await prisma.company.count();
 const providerCount = await prisma.provider.count();
 const marketingCityCount = await prisma.marketingCity.count();
