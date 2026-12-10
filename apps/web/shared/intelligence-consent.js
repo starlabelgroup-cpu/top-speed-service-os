@@ -139,6 +139,13 @@
   function removeBar() {
     if (barEl && barEl.parentNode) barEl.parentNode.removeChild(barEl);
     barEl = null;
+    /* P-109 D-81: release the reserved top space. */
+    if (document.body) document.body.style.paddingTop = '';
+  }
+  function reserveTop() {
+    /* P-109 D-81: fixed overlay must not clip the header logo -
+       reserve exactly the bar's measured height while it shows. */
+    if (barEl && document.body) document.body.style.paddingTop = barEl.offsetHeight + 'px';
   }
 
   function el(tag, className, text) {
@@ -189,6 +196,8 @@
     barEl.appendChild(accept);
     barEl.appendChild(decline);
     if (document.body) document.body.insertBefore(barEl, document.body.firstChild);
+    reserveTop();
+    window.addEventListener('resize', reserveTop);
   }
 
   function addFooterLink() {

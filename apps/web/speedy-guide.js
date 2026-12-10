@@ -283,7 +283,7 @@
     /* P-106: while any floating dialog is open, every float pill hides so
        no pill paints over dialog content or buttons (dialogs carry their
        own close controls). Panels sit above the pill layer. */
-    'body:has(.tsp-panel.tsp-on) .sg-btn,body:has(.tsp-panel.tsp-on) .tsp-btn,body:has(.tsp-panel.tsp-on) .tsq-btn,body:has(.tsp-panel.tsp-on) .tsw-btn,body:has(.tsp-panel.tsp-on) #speedyBtn,body:has(.tsq-panel.tsq-open) .sg-btn,body:has(.tsq-panel.tsq-open) .tsp-btn,body:has(.tsq-panel.tsq-open) .tsq-btn,body:has(.tsq-panel.tsq-open) .tsw-btn,body:has(.tsq-panel.tsq-open) #speedyBtn,body:has(.tsw-panel.open) .sg-btn,body:has(.tsw-panel.open) .tsp-btn,body:has(.tsw-panel.open) .tsq-btn,body:has(.tsw-panel.open) #speedyBtn,body:has(.sg-card.sg-on) .tsp-btn,body:has(.sg-card.sg-on) .tsq-btn,body:has(.sg-card.sg-on) .tsw-btn,body:has(.sg-card.sg-on) #speedyBtn,body:has(#speedyPanel.open) .sg-btn,body:has(#speedyPanel.open) .tsp-btn,body:has(#speedyPanel.open) .tsq-btn,body:has(#speedyPanel.open) .tsw-btn{opacity:0!important;visibility:hidden!important;pointer-events:none!important}',
+    'body:has(.tsp-panel.tsp-on) .sg-btn,body:has(.tsp-panel.tsp-on) .tsp-btn,body:has(.tsp-panel.tsp-on) .tsq-btn,body:has(.tsp-panel.tsp-on) .tsw-btn,body:has(.tsp-panel.tsp-on) #speedyBtn,body:has(.tsq-panel.tsq-open) .sg-btn,body:has(.tsq-panel.tsq-open) .tsp-btn,body:has(.tsq-panel.tsq-open) .tsq-btn,body:has(.tsq-panel.tsq-open) .tsw-btn,body:has(.tsq-panel.tsq-open) #speedyBtn,body:has(.tsw-panel.open) .sg-btn,body:has(.tsw-panel.open) .tsp-btn,body:has(.tsw-panel.open) .tsq-btn,body:has(.tsw-panel.open) #speedyBtn,body:has(.sg-card.sg-on) .tsp-btn,body:has(.sg-card.sg-on) .tsq-btn,body:has(.sg-card.sg-on) .tsw-btn,body:has(.sg-card.sg-on) #speedyBtn,body:has(#speedyPanel.open) .sg-btn,body:has(#speedyPanel.open) .tsp-btn,body:has(#speedyPanel.open) .tsq-btn,body:has(#speedyPanel.open) .tsw-btn,body:has(.tsp-panel.tsp-on) .speedy-fab,body:has(.tsq-panel.tsq-open) .speedy-fab,body:has(.tsw-panel.open) .speedy-fab,body:has(.sg-card.sg-on) .speedy-fab,body:has(#speedyPanel.open) .speedy-fab{opacity:0!important;visibility:hidden!important;pointer-events:none!important}',
     'body:has(.tsp-panel.tsp-on) .stickybar,body:has(.tsp-panel.tsp-on) .os-stickybar,body:has(.tsp-panel.tsp-on) #tsosAccountSwitcher,body:has(.tsp-panel.tsp-on) .tps-rail,body:has(.tsq-panel.tsq-open) .stickybar,body:has(.tsq-panel.tsq-open) .os-stickybar,body:has(.tsq-panel.tsq-open) #tsosAccountSwitcher,body:has(.tsq-panel.tsq-open) .tps-rail,body:has(.tsw-panel.open) .stickybar,body:has(.tsw-panel.open) #tsosAccountSwitcher,body:has(.tsw-panel.open) .tps-rail,body:has(.sg-card.sg-on) .stickybar,body:has(.sg-card.sg-on) #tsosAccountSwitcher,body:has(.sg-card.sg-on) .tps-rail,body:has(#speedyPanel.open) .stickybar,body:has(#speedyPanel.open) #tsosAccountSwitcher,body:has(#speedyPanel.open) .tps-rail{opacity:0!important;visibility:hidden!important;pointer-events:none!important}',
     /* P-106 iter4: hero info chips (repairs .chips, flagship .nh-chips) peek below open dialogs; visibility-hide keeps layout, no shift. */
     'body:has(.tsp-panel.tsp-on) .chips,body:has(.tsp-panel.tsp-on) .nh-chips,body:has(.tsq-panel.tsq-open) .chips,body:has(.tsq-panel.tsq-open) .nh-chips,body:has(.tsw-panel.open) .chips,body:has(.tsw-panel.open) .nh-chips,body:has(.sg-card.sg-on) .chips,body:has(.sg-card.sg-on) .nh-chips,body:has(#speedyPanel.open) .chips,body:has(#speedyPanel.open) .nh-chips{visibility:hidden!important}',
@@ -443,7 +443,7 @@
        pills hide while a dialog is open (CSS above). */
     var pillM = document.querySelector('.tsp-btn');
     var turboM = document.querySelector('.tsq-btn');
-    var sBtnM = document.getElementById('speedyBtn') || document.querySelector('.tsw-btn');
+    var sBtnM = document.getElementById('speedyBtn') || document.querySelector('.tsw-btn') || document.querySelector('.speedy-fab');
     var sVisible = !!(sBtnM && dockH(sBtnM) && window.getComputedStyle(sBtnM).display !== 'none');
     if (window.innerWidth <= 760) {
       var rowA = bar + 10, rowB = bar + 62;
@@ -512,7 +512,7 @@
     /* right column: Speedy button above the bar, Turbo Search above
        Speedy (P-106: Turbo was hard-coded and overlapped once the bar
        pushed Speedy up); panels above their buttons. */
-    var sBtn = document.getElementById('speedyBtn') || document.querySelector('.tsw-btn');
+    var sBtn = document.getElementById('speedyBtn') || document.querySelector('.tsw-btn') || document.querySelector('.speedy-fab');
     var rightTop = 0;
     var sBottom = Math.max(14, bar + 12);
     if (sBtn && dockH(sBtn)) {
