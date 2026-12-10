@@ -132,39 +132,39 @@ function proAuditFromDb(row) {
 
 const prismaRepo = {
   async createLocation(data) {
-    const row = await db.laundryLocation.create({ data });
+    const row = await db().laundryLocation.create({ data });
     return locationFromDb(row);
   },
   async listLocations() {
-    const rows = await db.laundryLocation.findMany({ orderBy: { createdAt: 'asc' } });
+    const rows = await db().laundryLocation.findMany({ orderBy: { createdAt: 'asc' } });
     return rows.map(locationFromDb);
   },
   async getLocation(id) {
-    return locationFromDb(await db.laundryLocation.findUnique({ where: { id } }));
+    return locationFromDb(await db().laundryLocation.findUnique({ where: { id } }));
   },
 
   async createStaff(data) {
-    const row = await db.laundryStaff.create({ data });
+    const row = await db().laundryStaff.create({ data });
     return staffFromDb(row);
   },
   async listStaff() {
-    const rows = await db.laundryStaff.findMany({ orderBy: { createdAt: 'asc' } });
+    const rows = await db().laundryStaff.findMany({ orderBy: { createdAt: 'asc' } });
     return rows.map(staffFromDb);
   },
   async getStaff(id) {
-    return staffFromDb(await db.laundryStaff.findUnique({ where: { id } }));
+    return staffFromDb(await db().laundryStaff.findUnique({ where: { id } }));
   },
 
   async createStation(data) {
-    const row = await db.laundryStation.create({ data });
+    const row = await db().laundryStation.create({ data });
     return stationFromDb(row);
   },
   async listStations() {
-    const rows = await db.laundryStation.findMany({ orderBy: { createdAt: 'asc' } });
+    const rows = await db().laundryStation.findMany({ orderBy: { createdAt: 'asc' } });
     return rows.map(stationFromDb);
   },
   async listPermittedStations() {
-    const rows = await db.laundryStation.findMany({
+    const rows = await db().laundryStation.findMany({
       where: { permission: true },
       orderBy: { createdAt: 'asc' },
     });
@@ -172,7 +172,7 @@ const prismaRepo = {
   },
 
   async createOrder(data) {
-    const row = await db.$transaction(async (tx) => {
+    const row = await db().$transaction(async (tx) => {
       const created = await tx.laundryOrder.create({ data });
       await tx.laundryOrderEvent.create({
         data: { orderId: created.id, status: created.status },
@@ -182,21 +182,21 @@ const prismaRepo = {
     return orderFromDb(row);
   },
   async getOrder(id) {
-    return orderFromDb(await db.laundryOrder.findUnique({ where: { id } }));
+    return orderFromDb(await db().laundryOrder.findUnique({ where: { id } }));
   },
   async listOrders() {
-    const rows = await db.laundryOrder.findMany({ orderBy: { createdAt: 'desc' } });
+    const rows = await db().laundryOrder.findMany({ orderBy: { createdAt: 'desc' } });
     return rows.map(orderFromDb);
   },
   async listOrderEvents(orderId) {
-    const rows = await db.laundryOrderEvent.findMany({
+    const rows = await db().laundryOrderEvent.findMany({
       where: { orderId },
       orderBy: { createdAt: 'asc' },
     });
     return rows.map(eventFromDb);
   },
   async updateOrder(id, patch, eventStatus = null) {
-    const row = await db.$transaction(async (tx) => {
+    const row = await db().$transaction(async (tx) => {
       const updated = await tx.laundryOrder.update({ where: { id }, data: patch });
       if (eventStatus) {
         await tx.laundryOrderEvent.create({ data: { orderId: id, status: eventStatus } });
@@ -207,17 +207,17 @@ const prismaRepo = {
   },
 
   async createExpense(data) {
-    const row = await db.laundryExpense.create({ data });
+    const row = await db().laundryExpense.create({ data });
     return expenseFromDb(row);
   },
   async listExpenses() {
-    const rows = await db.laundryExpense.findMany({ orderBy: { createdAt: 'asc' } });
+    const rows = await db().laundryExpense.findMany({ orderBy: { createdAt: 'asc' } });
     return rows.map(expenseFromDb);
   },
 
   // ── Laundry Pro records ──
   async createProRecord(kind, data, actorId = null) {
-    const { record } = await db.$transaction(async (tx) => {
+    const { record } = await db().$transaction(async (tx) => {
       const created = await tx.laundryProRecord.create({ data: { kind, data } });
       await tx.laundryProAudit.create({
         data: { recordId: created.id, kind, action: `create:${kind}`, actorId },
@@ -227,7 +227,7 @@ const prismaRepo = {
     return proRecordFromDb(record);
   },
   async createProRecordWithAlert(kind, data, alertData, actorId = null) {
-    const { record, alert } = await db.$transaction(async (tx) => {
+    const { record, alert } = await db().$transaction(async (tx) => {
       const created = await tx.laundryProRecord.create({ data: { kind, data } });
       await tx.laundryProAudit.create({
         data: { recordId: created.id, kind, action: `create:${kind}`, actorId },
@@ -241,7 +241,7 @@ const prismaRepo = {
     return { record: proRecordFromDb(record), alert: proRecordFromDb(alert) };
   },
   async updateProRecord(id, kind, data, actorId = null) {
-    const row = await db.$transaction(async (tx) => {
+    const row = await db().$transaction(async (tx) => {
       const updated = await tx.laundryProRecord.update({ where: { id }, data: { data } });
       await tx.laundryProAudit.create({
         data: { recordId: id, kind, action: `update:${kind}`, actorId },
@@ -251,18 +251,18 @@ const prismaRepo = {
     return proRecordFromDb(row);
   },
   async getProRecord(id) {
-    const row = await db.laundryProRecord.findUnique({ where: { id } });
+    const row = await db().laundryProRecord.findUnique({ where: { id } });
     return row ? { ...proRecordFromDb(row), kind: row.kind } : null;
   },
   async listProRecords(kind) {
-    const rows = await db.laundryProRecord.findMany({
+    const rows = await db().laundryProRecord.findMany({
       where: kind ? { kind } : {},
       orderBy: { createdAt: 'desc' },
     });
     return rows.map(proRecordFromDb);
   },
   async listProAudit(limit = 200) {
-    const rows = await db.laundryProAudit.findMany({
+    const rows = await db().laundryProAudit.findMany({
       orderBy: { createdAt: 'desc' },
       take: limit,
     });
