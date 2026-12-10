@@ -557,6 +557,19 @@ header.site a.call{flex:none;white-space:nowrap;padding:10px 14px}
 /* dock pills slightly smaller/lower on mobile so dock top drops ~10px; settled positions/order unchanged */
 .sg-btn,.tsq-btn{padding:8px 13px!important;font-size:13px!important}
 .tsp-btn,.tsw-btn{padding:8px 13px!important;font-size:13px!important}
+/* D-79 iter4 (device 18:01: chip1 PASS, chip2/3 in dock zone): measured 360x780 consent-granted chips 607-719 vs dock top 626 (Guide/Turbo), sticky 727; 540 chips 523-635 vs dock 1016. Vertical stack above chips is the defect: herorow 82 + nh-top 92. Compact mobile hero decisively, no copy/dock change: herorow one line, brand block nowrap compact, ribbon/flag-strip slim, chips wider so chip1 is one line. Target chips bottom <=610 at 360. */
+.ribbon{font-size:10px;line-height:1.2;padding-top:3px;padding-bottom:3px}
+.flag-strip{height:8px}
+.nh .rt-herorow{flex-wrap:nowrap;gap:8px}
+.nh .rt-lights{padding:5px 8px;gap:5px;flex:none}
+.nh .rt-lights i{width:9px;height:9px}
+.nh .rt-kicker{font-size:9px;letter-spacing:.1em;white-space:nowrap}
+.nh .nh-top{align-items:center}
+.nh .nh-brand-red{font-size:10px;line-height:1.1;white-space:nowrap}
+.nh .nh-brand-name{font-size:17px;line-height:1.05;white-space:nowrap}
+.nh .nh-brand-tag{font-size:8px;letter-spacing:1.1px;line-height:1.2;margin-top:1px;white-space:nowrap}
+.nh .nh-book{padding:6px 10px;font-size:11px}
+.nh .nh-chip{width:min(272px,calc(100vw - 56px));max-width:min(272px,calc(100vw - 56px))}@media(max-width:380px){.nh .rt-kicker{font-size:8px;letter-spacing:.05em}.nh .rt-lights{padding:4px 6px;gap:4px}.nh .rt-lights i{width:8px;height:8px}}
 }
 </style>
 </head>
