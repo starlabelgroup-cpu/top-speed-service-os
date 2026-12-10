@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/shared/front-door.js" data-mode="signin"></script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wave Growth — Finance, Customer 360, Reputation, Sales — Top Speed</title>
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0A265C">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Michroma&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#071f4f;--navy2:#0a265c;--blue:#1473ff;--red:#e8322e;--light:#f2f6fb;--ink:#12233d;--muted:#5a6b82;--green:#0f7a3d;--line:#dbe6f3}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Inter,Arial,sans-serif;color:var(--ink);background:#fff}
+header{background:var(--navy);color:#fff;display:flex;gap:16px;padding:12px 28px;flex-wrap:wrap;align-items:center}
+.wordmark{font-family:Michroma,sans-serif;font-size:19px;letter-spacing:.06em}.wordmark span{color:#ff5252}
+.wordsub{font-size:11.5px;color:#b9cff2;letter-spacing:.14em;text-transform:uppercase}
+header nav{margin-left:auto;display:flex;gap:18px}header nav a{color:#cfe0f5;font-weight:600;font-size:14.5px;text-decoration:none}
+main{max-width:1180px;margin:0 auto;padding:30px 20px 60px}h1{font-size:28px;color:var(--navy)}h2{color:var(--navy);margin:22px 0 10px}
+.sub{color:var(--muted);margin:8px 0 20px;line-height:1.55}.card{background:var(--light);border-radius:14px;padding:20px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi small{display:block;color:var(--muted);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.07em}.kpi b{font-size:24px;color:var(--navy)}
+input{padding:11px;border:1px solid #c9d8ec;border-radius:10px;font-size:15px;font-family:inherit;min-width:280px}
+.btn{background:var(--blue);color:#fff;padding:11px 20px;border-radius:8px;font-weight:700;border:none;cursor:pointer;font-family:inherit}
+pre{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13px;max-height:520px;overflow:auto}
+.msg{font-weight:600;margin:10px 0}.msg.err{color:var(--red)}
+svg.ic{width:22px;height:22px;vertical-align:-5px;margin-right:8px}
+footer{background:#04122e;color:#9db6d8;padding:24px;text-align:center;font-size:14px}
+</style><script src="/google-tag.js"></script><link rel="stylesheet" href="/fonts.css"></head>
+<body>
+<header><div><div class="wordmark">TOP SPEED <span>WAVE GROWTH</span></div><div class="wordsub">Finance · Customer 360 · Reputation · Sales</div></div>
+<nav><a href="/finance">Finance</a><a href="/crm">CRM</a><a href="/sales-os">Sales OS</a><a href="/navigator">Navigator</a></nav></header>
+<main>
+<h1>Wave Growth Console</h1>
+<p class="sub">PT-312 Finance &amp; Accounting, PT-315 Customer 360, PT-317 Reputation and PT-318 Sales Management — read-only aggregates over the real Service OS records. Sections that cannot be computed from recorded data say so; no figure is invented and no commission rate is shown unless the owner has configured one. Staff only.</p>
+<div class="msg" id="msg">Loading…</div>
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#1473ff" stroke-width="2"><path d="M12 2v20M17 6.5C17 4.6 14.8 4 12 4s-5 1-5 3.2c0 4.8 10 2.6 10 7.3 0 2.2-2.2 2.8-5 2.8s-5-1-5-3"/></svg>Finance summary (PT-312)</h2>
+<div class="card"><div class="kpis" id="finKpis"></div><pre id="finance">—</pre></div>
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#1473ff" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>Customer 360 (PT-315)</h2>
+<div class="card"><input id="custId" placeholder="Customer ID" aria-label="Customer ID"> <button class="btn" type="button" onclick="load360()">Look up customer</button><pre id="c360" style="margin-top:12px">Enter a customer ID to load the full 360 record.</pre></div>
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#1473ff" stroke-width="2"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>Reputation (PT-317)</h2>
+<div class="card"><pre id="reputation">—</pre></div>
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#1473ff" stroke-width="2"><path d="M3 20h18M6 16v-5m6 5V8m6 8V5"/></svg>Sales management (PT-318)</h2>
+<div class="card"><pre id="sales">—</pre></div>
+</main>
+<footer><strong>Top Speed Service OS</strong> · Wave Growth — real records only</footer>
+<script>
+var API='https://top-speed-service-os.vercel.app/api/v1';
+function tok(){try{return localStorage.getItem('tsos_token')||''}catch(e){return ''}}
+function get(p){return fetch(API+p,{headers:{'Authorization':'Bearer '+tok()}}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j.data})})}
+function money(c){return c==null?'—':'$'+(c/100).toFixed(2)}
+function show(id,o){document.getElementById(id).textContent=JSON.stringify(o,null,2)}
+function load360(){var id=document.getElementById('custId').value.trim();if(!id)return;get('/wave-growth/customer-360/'+encodeURIComponent(id)).then(function(d){show('c360',d)}).catch(function(e){document.getElementById('c360').textContent='Error: '+e.message})}
+get('/wave-growth/finance-summary').then(function(d){
+ document.getElementById('msg').textContent='';
+ document.getElementById('finKpis').innerHTML='<div class="kpi"><small>Accounts receivable</small><b>'+money(d.accountsReceivable.totalCents)+'</b><div>'+d.accountsReceivable.count+' open</div></div><div class="kpi"><small>Revenue today</small><b>'+money(d.revenue.daily.cents)+'</b></div><div class="kpi"><small>Revenue this month</small><b>'+money(d.revenue.monthly.cents)+'</b></div><div class="kpi"><small>Tech commissions</small><b style="font-size:16px">'+d.technicianCommissions.status+'</b></div>';
+ show('finance',d);
+}).catch(function(e){var m=document.getElementById('msg');m.textContent='Sign in as staff to view this console. ('+e.message+')';m.className='msg err'});
+get('/wave-growth/reputation').then(function(d){show('reputation',d)}).catch(function(e){document.getElementById('reputation').textContent='Error: '+e.message});
+get('/wave-growth/sales').then(function(d){show('sales',d)}).catch(function(e){document.getElementById('sales').textContent='Error: '+e.message});
+</script>
+</body></html>
