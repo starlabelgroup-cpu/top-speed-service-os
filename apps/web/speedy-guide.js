@@ -284,6 +284,7 @@
        no pill paints over dialog content or buttons (dialogs carry their
        own close controls). Panels sit above the pill layer. */
     'body:has(.tsp-panel.tsp-on) .sg-btn,body:has(.tsp-panel.tsp-on) .tsp-btn,body:has(.tsp-panel.tsp-on) .tsq-btn,body:has(.tsp-panel.tsp-on) .tsw-btn,body:has(.tsp-panel.tsp-on) #speedyBtn,body:has(.tsq-panel.tsq-open) .sg-btn,body:has(.tsq-panel.tsq-open) .tsp-btn,body:has(.tsq-panel.tsq-open) .tsq-btn,body:has(.tsq-panel.tsq-open) .tsw-btn,body:has(.tsq-panel.tsq-open) #speedyBtn,body:has(.tsw-panel.open) .sg-btn,body:has(.tsw-panel.open) .tsp-btn,body:has(.tsw-panel.open) .tsq-btn,body:has(.tsw-panel.open) #speedyBtn,body:has(.sg-card.sg-on) .tsp-btn,body:has(.sg-card.sg-on) .tsq-btn,body:has(.sg-card.sg-on) .tsw-btn,body:has(.sg-card.sg-on) #speedyBtn,body:has(#speedyPanel.open) .sg-btn,body:has(#speedyPanel.open) .tsp-btn,body:has(#speedyPanel.open) .tsq-btn,body:has(#speedyPanel.open) .tsw-btn{opacity:0!important;visibility:hidden!important;pointer-events:none!important}',
+    'body:has(.tsp-panel.tsp-on) .stickybar,body:has(.tsp-panel.tsp-on) .os-stickybar,body:has(.tsp-panel.tsp-on) #tsosAccountSwitcher,body:has(.tsp-panel.tsp-on) .tps-rail,body:has(.tsq-panel.tsq-open) .stickybar,body:has(.tsq-panel.tsq-open) .os-stickybar,body:has(.tsq-panel.tsq-open) #tsosAccountSwitcher,body:has(.tsq-panel.tsq-open) .tps-rail,body:has(.tsw-panel.open) .stickybar,body:has(.tsw-panel.open) #tsosAccountSwitcher,body:has(.tsw-panel.open) .tps-rail,body:has(.sg-card.sg-on) .stickybar,body:has(.sg-card.sg-on) #tsosAccountSwitcher,body:has(.sg-card.sg-on) .tps-rail,body:has(#speedyPanel.open) .stickybar,body:has(#speedyPanel.open) #tsosAccountSwitcher,body:has(#speedyPanel.open) .tps-rail{opacity:0!important;visibility:hidden!important;pointer-events:none!important}',
     '.sg-btn,.tsp-btn,.tsq-btn,.tsw-btn{transition:opacity .18s ease,visibility .18s ease}',
     '@media(max-width:760px){.sg-btn{left:12px;padding:10px 15px;font-size:13.5px}.sg-card{left:12px;width:min(360px,calc(100vw - 24px))}}',
     '@media (prefers-reduced-motion: reduce){.sg-anim.sg-on .sg-pop-in,.sg-panel.sg-on .sg-panel-body{animation:none}.sg-avatar{animation:none}.sg-avatar::after{animation:none;display:none}.sg-card{transition:opacity .2s ease,visibility 0s linear .2s}.sg-card.sg-on{transition:opacity .2s ease}}'
@@ -467,12 +468,12 @@
       }
       var cardsM = root.querySelectorAll('.sg-card');
       for (var cm = 0; cm < cardsM.length; cm++) {
-        cardsM[cm].style.bottom = 'calc(' + (bar + 12) + 'px + env(safe-area-inset-bottom,0px))';
+        cardsM[cm].style.top = '12px'; cardsM[cm].style.bottom = '12px'; cardsM[cm].style.maxHeight = 'calc(100dvh - 24px)';
       }
       var tspPanel = document.querySelector('.tsp-panel');
-      if (tspPanel) tspPanel.style.bottom = 'calc(' + (bar + 12) + 'px + env(safe-area-inset-bottom,0px))';
+      if (tspPanel) { tspPanel.style.top = '12px'; tspPanel.style.bottom = '12px'; }
       var tsqPanel = document.querySelector('.tsq-panel');
-      if (tsqPanel) tsqPanel.style.bottom = 'calc(' + (bar + 12) + 'px + env(safe-area-inset-bottom,0px))';
+      if (tsqPanel) { tsqPanel.style.top = '12px'; tsqPanel.style.bottom = '12px'; tsqPanel.style.maxHeight = 'calc(100dvh - 24px)'; }
       root.classList.toggle('sg-up', bar > 0);
       reserveClearance(topM + 12, bar, GAP);
       return;

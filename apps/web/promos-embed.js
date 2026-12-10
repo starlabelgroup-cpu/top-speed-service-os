@@ -48,7 +48,7 @@
     'max-height:min(70vh,560px);overflow:auto;background:#0a1428;color:#eef2f7;border:1px solid #2b4a7f;',
     'border-radius:16px;box-shadow:0 18px 48px rgba(2,8,23,.55);display:none;font-family:Inter,system-ui,sans-serif}',
     '.tsp-panel.tsp-on{display:block}',
-    '@media(max-width:760px){.tsp-btn{padding:10px 15px;font-size:13.5px;white-space:nowrap}.tsp-btn.tsp-docked{left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom,0px))}.tsp-panel{left:12px;bottom:12px;width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}.tsp-panel.tsp-docked{left:50%;transform:translateX(-50%);bottom:12px}.tsp-head{position:sticky;top:0;background:inherit;z-index:1}}',
+    '@media(max-width:760px){.tsp-btn{padding:10px 15px;font-size:13.5px;white-space:nowrap}.tsp-btn.tsp-docked{left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom,0px))}.tsp-panel{left:12px;right:12px;top:12px;bottom:12px;width:auto;max-height:calc(100dvh - 24px);overscroll-behavior:contain}.tsp-panel.tsp-docked{left:12px;right:12px;transform:none;top:12px;bottom:12px}.tsp-head{position:sticky;top:0;background:#0a1428;z-index:2;padding:12px 14px 6px}.tsp-card{margin:8px 10px;padding:10px 12px}.tsp-card p{font-size:12.5px;margin-bottom:7px}.tsp-cta{padding:7px 12px}}',
     '.tsp-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px}',
     '.tsp-head b{font-size:16px;letter-spacing:.02em}',
     '.tsp-x{background:none;border:0;color:#9fb4d0;font-size:20px;cursor:pointer;line-height:1;padding:2px 4px}',
@@ -141,8 +141,9 @@
       if (dockTries++ < 12) setTimeout(dockCheck, 400);
     })();
 
-    btn.addEventListener('click', function () { panel.classList.toggle('tsp-on'); });
+    btn.addEventListener('click', function () { panel.classList.toggle('tsp-on'); if (panel.classList.contains('tsp-on')) panel.scrollTop = 0; });
     x.addEventListener('click', function () { panel.classList.remove('tsp-on'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.keyCode === 27) panel.classList.remove('tsp-on'); });
     clearReserve();
   }
 
