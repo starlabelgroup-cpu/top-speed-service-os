@@ -545,6 +545,12 @@ header.site a.call{flex:none;white-space:nowrap;padding:10px 14px}
 .ribbon{display:block;-webkit-line-clamp:none;overflow:visible}
 .nh-chips{padding-right:44px;box-sizing:border-box}
 .nh-chip{max-width:100%;box-sizing:border-box}
+/* D-79 iter: chips centered narrow column clear of Guide/Turbo/Offers floats; photo slimmer pulls chips above sticky bar; sub/H1 clear R rail */
+.nh-photo img{height:52px}
+.nh .nh-chips{display:flex;flex-direction:column;align-items:center;gap:6px;padding-right:0;margin-top:6px}
+.nh-chip{max-width:min(313px,58vw);justify-content:center;text-align:center;font-size:12.5px;padding:6px 10px;line-height:1.25}
+.nh .nh-sub{padding-right:48px;box-sizing:border-box}
+.nh .nh-h1{padding-right:40px;box-sizing:border-box}
 }
 </style>
 </head>
