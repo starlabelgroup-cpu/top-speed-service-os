@@ -1593,6 +1593,28 @@ await prisma.bookPosTerminal.upsert({
 });
 console.log('BookPOS: DEMO seed in place (1 partner, 1 kiosk device, 1 slot, 2 ads, 2 pipeline requests, 1 terminal).');
 
+// P-105 / PT-435 (Ramone approved 2026-12-10): record the serving
+// windows on the two house campaigns already in production, matched
+// by their fixed source tags. updateMany only — this never creates a
+// campaign, never changes copy/prices/audience/status, and is a no-op
+// on a fresh database where staff have not created them yet. Dates
+// are UTC instants; endsAt is inclusive (23:59:59Z on the end date,
+// the seed convention already used for BookPOS demo ads).
+//  - Refrigerator Repair (flywheel-visual-ad-01): extended by Ramone
+//    from 2026-11-30 to 2027-03-31.
+//  - Fall Refrigerator Repair Push: end date recorded as-is
+//    (2026-12-31); no extension.
+for (const windowUpdate of [
+  { sourceTag: 'adstudio-refrigerator-repair-speedy-booking-launch', endsAt: new Date('2027-03-31T23:59:59.000Z') },
+  { sourceTag: 'adstudio-fall-refrigerator-repair-push-2', endsAt: new Date('2026-12-31T23:59:59.000Z') },
+]) {
+  const updated = await prisma.adCampaign.updateMany({
+    where: { sourceTag: windowUpdate.sourceTag },
+    data: { endsAt: windowUpdate.endsAt },
+  });
+  console.log(`P-105 serving window: ${windowUpdate.sourceTag} endsAt=${windowUpdate.endsAt.toISOString()} rows=${updated.count}`);
+}
+
 const companyCount = await prisma.company.count();
 const providerCount = await prisma.provider.count();
 const marketingCityCount = await prisma.marketingCity.count();

@@ -22,6 +22,10 @@
  *     toward the approved repair, still due if the customer declines.
  *     RESIDENTIAL ONLY — never present this price as commercial.
  *
+ * SERVING WINDOW (P-105 / PT-435): house promos may carry
+ * startsAt/endsAt UTC instants; null means unbounded on that side.
+ * The /promotions date-guard serves only in-window items.
+ *
  * AUDIENCE SCOPING (P-61 / D-22, 2026-12-06): every promo carries an
  * `audience` — 'residential', 'commercial', or 'all'. The /promotions
  * feed filters by the requesting surface's audience (explicit query
@@ -40,6 +44,8 @@ export const HOUSE_PROMOS = [
     ctaText: 'Start referring',
     ctaUrl: 'https://www.appliancereferral.com/appliance-referral',
     tag: 'Referral Program',
+    startsAt: null,
+    endsAt: null,
   },
   {
     id: 'promo-diagnostic',
@@ -51,6 +57,8 @@ export const HOUSE_PROMOS = [
     ctaText: 'Book Service',
     ctaUrl: 'https://topspeedserviceos.com/book',
     tag: 'Home Repairs',
+    startsAt: null,
+    endsAt: null,
   },
   {
     id: 'promo-turbo-search',
@@ -62,6 +70,8 @@ export const HOUSE_PROMOS = [
     ctaText: 'Try Turbo Search',
     ctaUrl: 'https://turbo-ai-powered-search.vercel.app/',
     tag: 'Turbo Search',
+    startsAt: null,
+    endsAt: null,
   },
   {
     id: 'promo-review-credit',
@@ -73,5 +83,7 @@ export const HOUSE_PROMOS = [
     ctaText: 'Open the app',
     ctaUrl: 'https://topspeedserviceos.com/app',
     tag: 'Loyalty',
+    startsAt: null,
+    endsAt: null,
   },
 ];

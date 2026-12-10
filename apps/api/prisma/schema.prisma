@@ -2353,6 +2353,11 @@ model AdCampaign {
   // recorded (cost-per-won reads "No cost recorded"). Never estimated,
   // never imported from the external platforms.
   recordedSpendCents Int?
+  // Serving window (P-105 / PT-435, 2026-12-10): nullable UTC
+  // instants. Null = no bound on that side. Public feeds serve an
+  // ACTIVE campaign only while startsAt <= now <= endsAt.
+  startsAt           DateTime?
+  endsAt             DateTime?
   notes              String?
   createdById    String?          @db.Uuid
   approvedById   String?          @db.Uuid

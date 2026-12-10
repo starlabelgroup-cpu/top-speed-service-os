@@ -16,6 +16,7 @@ import {
   carriesResidentialPrice,
   effectiveAudience,
   forAudience,
+  isWithinServingWindow,
 } from './adStudio.js';
 import { PEPPER_VISUAL_API_BASE, PEPPER_VISUAL_SIZES } from '../services/pepperVisualUrl.js';
 
@@ -83,6 +84,7 @@ function copyFields(creative) {
 /** Serve-time claim gate: violators are invisible to the stream. */
 function serveable(creative) {
   if (!creative || creative.status !== 'ACTIVE') return false;
+  if (!isWithinServingWindow(creative)) return false;
   if ((creative.claimStatus || 'CLEAN') !== 'CLEAN') return false;
   return findClaimViolations(copyFields(creative)).length === 0;
 }
@@ -216,7 +218,7 @@ router.get('/ads-os/slot', (req, res) => {
 router.get('/ads-os/slot/click/:key', async (req, res) => {
   const creative = (store.adCreatives || []).find((c) => c.key === req.params.key);
   if (!creative) return res.redirect(302, 'https://topspeedserviceos.com/');
-  if (creative.status === 'ACTIVE') {
+  if (creative.status === 'ACTIVE' && isWithinServingWindow(creative)) {
     await bumpAdCreativeCounter(creative.key, 'clicked');
   }
   const slot = String(req.query.slot || '').slice(0, 60);

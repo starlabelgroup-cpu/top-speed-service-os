@@ -114,6 +114,33 @@ const PLACEMENTS = ['BANNER', 'NONE', 'STREAMING'];
 // 2026-12-08) so every public ad feed scopes audiences identically.
 export const RESIDENTIAL_PRICE_PATTERN = /\$99\s*diagnostic/i;
 export const carriesResidentialPrice = (text) => RESIDENTIAL_PRICE_PATTERN.test(String(text || ''));
+
+// Promotions date-guard (P-105 / PT-435, Ramone approved 2026-12-10):
+// startsAt/endsAt are UTC instants; null/absent means unbounded on
+// that side. An item serves only while startsAt <= now <= endsAt.
+// An unparseable bound fails closed (never serves) rather than
+// silently running forever.
+export function isWithinServingWindow(item, now = new Date()) {
+  const t = now instanceof Date ? now.getTime() : new Date(now).getTime();
+  if (!Number.isFinite(t)) return false;
+  for (const [key, isStart] of [['startsAt', true], ['endsAt', false]]) {
+    const raw = item?.[key];
+    if (raw == null || raw === '') continue;
+    const bound = raw instanceof Date ? raw.getTime() : new Date(raw).getTime();
+    if (!Number.isFinite(bound)) return false;
+    if (isStart && t < bound) return false;
+    if (!isStart && t > bound) return false;
+  }
+  return true;
+}
+export function servingWindowError(record) {
+  const start = record?.startsAt ? new Date(record.startsAt).getTime() : null;
+  const end = record?.endsAt ? new Date(record.endsAt).getTime() : null;
+  if (start != null && !Number.isFinite(start)) return 'startsAt must be a valid date-time';
+  if (end != null && !Number.isFinite(end)) return 'endsAt must be a valid date-time';
+  if (start != null && end != null && end < start) return 'endsAt must be on or after startsAt';
+  return null;
+}
 export function effectiveAudience(campaign, fields) {
   if (campaign.audience) return campaign.audience;
   return carriesResidentialPrice(`${fields?.headline || ''} ${fields?.copy || ''}`) ? 'residential' : 'all';
@@ -250,7 +277,7 @@ function displayFields(campaign) {
 }
 
 async function syncBanner(campaign) {
-  const shouldRun = campaign.status === 'ACTIVE' && campaign.placement === 'BANNER';
+  const shouldRun = campaign.status === 'ACTIVE' && campaign.placement === 'BANNER' && isWithinServingWindow(campaign);
   let banner = campaign.bannerId ? store.banners.find((b) => b.id === campaign.bannerId) : null;
   if (shouldRun) {
     const fields = {
@@ -373,6 +400,8 @@ function publicCampaign(record) {
     // on the campaign; null = nothing recorded. Cost per won job
     // divides this and only this.
     recordedSpendCents: record.recordedSpendCents ?? null,
+    startsAt: record.startsAt || null,
+    endsAt: record.endsAt || null,
     notes: record.notes || null,
     createdById: record.createdById || null,
     approvedById: record.approvedById || null,
@@ -753,6 +782,8 @@ const campaignCreateSchema = z.object({
   creativeId: z.string().uuid().nullable().optional(),
   destinationUrl: z.string().trim().min(1).max(1000),
   placement: z.enum(PLACEMENTS).optional(),
+  startsAt: z.string().datetime({ offset: true }).nullable().optional(),
+  endsAt: z.string().datetime({ offset: true }).nullable().optional(),
   notes: z.string().trim().max(2000).nullable().optional(),
   ...advertiserFields,
   ...streamingFields,
@@ -767,6 +798,8 @@ router.post('/ad-studio/campaigns', ...staffOnly, async (req, res) => {
   }
   const streamErr = streamingError({ placement: parsed.data.placement || 'NONE', ...streamingValues(parsed.data) });
   if (streamErr) return res.status(400).json({ error: streamErr });
+  const windowErr = servingWindowError(parsed.data);
+  if (windowErr) return res.status(400).json({ error: windowErr });
   if (claimGate(res, campaignCopyFields(parsed.data))) return;
   const now = new Date().toISOString();
   const record = {
@@ -789,6 +822,8 @@ router.post('/ad-studio/campaigns', ...staffOnly, async (req, res) => {
     category: parsed.data.category || null,
     imageUrl: parsed.data.imageUrl || null,
     recordedSpendCents: null,
+    startsAt: parsed.data.startsAt || null,
+    endsAt: parsed.data.endsAt || null,
     notes: parsed.data.notes || null,
     createdById: actorIdOf(req),
     approvedById: null,
@@ -828,6 +863,8 @@ const campaignPatchSchema = z.object({
   // path (it works in any campaign status); this field rides the
   // general edit for completeness.
   recordedSpendCents: z.number().int().min(0).nullable().optional(),
+  startsAt: z.string().datetime({ offset: true }).nullable().optional(),
+  endsAt: z.string().datetime({ offset: true }).nullable().optional(),
   notes: z.string().trim().max(2000).nullable().optional(),
   ...advertiserFields,
   ...streamingFields,
@@ -853,6 +890,8 @@ router.patch('/ad-studio/campaigns/:id', ...staffOnly, async (req, res) => {
   }
   const streamErr = streamingError({ ...record, ...parsed.data });
   if (streamErr) return res.status(400).json({ error: streamErr });
+  const windowErr = servingWindowError({ ...record, ...parsed.data });
+  if (windowErr) return res.status(400).json({ error: windowErr });
   if (claimGate(res, campaignCopyFields(parsed.data))) return;
   const previousSpendCents = record.recordedSpendCents ?? null;
   Object.assign(record, parsed.data, { updatedAt: new Date().toISOString() });
@@ -1102,6 +1141,8 @@ function displayItem(campaign) {
     bannerId: campaign.bannerId || null,
     ...fields,
     offering: campaign.offering || null,
+    startsAt: campaign.startsAt || null,
+    endsAt: campaign.endsAt || null,
     audience: effectiveAudience(campaign, fields),
     category: campaign.category || null,
     // Top Speed Ads click counting (2026-11-17): surfaces that render
@@ -1120,7 +1161,7 @@ router.get('/ad-studio/display', (req, res) => {
   // receives a residential-priced ad from here either.
   const audience = audienceForRequest(req);
   const campaigns = store.adCampaigns
-    .filter((c) => c.status === 'ACTIVE' && c.placement === 'BANNER')
+    .filter((c) => c.status === 'ACTIVE' && c.placement === 'BANNER' && isWithinServingWindow(c))
     .filter((c) => {
       const item = displayItem(c);
       return forAudience(item, audience) && (audience !== 'commercial' || !carriesResidentialPrice(`${item.headline || ''} ${item.copy || ''}`));
@@ -1174,12 +1215,12 @@ export const forAudience = (item, audience) => !audience || !item.audience || it
 router.get('/promotions', (req, res) => {
   const audience = audienceForRequest(req);
   const campaigns = store.adCampaigns
-    .filter((c) => c.status === 'ACTIVE' && c.placement === 'BANNER')
+    .filter((c) => c.status === 'ACTIVE' && c.placement === 'BANNER' && isWithinServingWindow(c))
     .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
   return res.json({
     data: {
       audience,
-      promos: HOUSE_PROMOS.filter((p) => forAudience(p, audience)).filter((p) => audience !== 'commercial' || !carriesResidentialPrice(`${p.headline || ''} ${p.copy || ''}`)),
+      promos: HOUSE_PROMOS.filter((p) => isWithinServingWindow(p)).filter((p) => forAudience(p, audience)).filter((p) => audience !== 'commercial' || !carriesResidentialPrice(`${p.headline || ''} ${p.copy || ''}`)),
       ads: campaigns.map((c) => ({ kind: 'ad', ...displayItem(c) })).filter((a) => forAudience(a, audience)).filter((a) => audience !== 'commercial' || !carriesResidentialPrice(`${a.headline || ''} ${a.copy || ''}`)),
     },
   });
@@ -1205,7 +1246,7 @@ router.get('/promotions', (req, res) => {
 router.get('/ad-studio/click/:id', async (req, res) => {
   const campaign = findCampaign(req.params.id);
   if (!campaign) return res.redirect(302, 'https://topspeedserviceos.com/');
-  if (campaign.status === 'ACTIVE' && campaign.placement === 'BANNER' && campaign.bannerId) {
+  if (campaign.status === 'ACTIVE' && campaign.placement === 'BANNER' && campaign.bannerId && isWithinServingWindow(campaign)) {
     await bumpBannerCounter(campaign.bannerId, 'clicks');
   }
   if (campaign.businessLine === 'EXTERNAL' && campaign.createdById) {
