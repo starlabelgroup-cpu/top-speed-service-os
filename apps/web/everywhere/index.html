@@ -142,6 +142,14 @@
     </div>
   </div>
 
+  <h2 class="sec">Everywhere architecture stack</h2>
+  <p class="meta">PT-431 stack: PulseStreet Kiosks · BookPOS Mobile · PulseCounter · PulseScreen · PulseTap / PulseScan · FlyWindow · Top Speed Ads • Flywheel AI • Ad Share · Pulse Network · PulseStreet · FLY Network · Speed Distribution · Media OS · Speed Local · BookPOS · Ad Share · TOP SPEED SERVICE OS. TOP SPEED SERVICE OS — Booking · Dispatch · Fulfillment · Attribution · Revenue.</p>
+  <div class="modgrid" id="architecture-stack"></div>
+
+  <h2 class="sec">Advertising management and network layers</h2>
+  <p class="meta">PT-431 layers: Pulse Digital Advertising · Pulse Intelligent Advertising · PulseStreet Physical Advertising · FLY Media Distribution · Speed Distribution Network · BookPOS Advertising and Booking · Ad Share Partner Network · Advertising Exchange · Publisher Management · Advertising Analytics and Attribution · Campaign Management · Advertising Hardware Management.</p>
+  <div class="modgrid" id="management-layers"></div>
+
   <h2 class="sec">Pulse placements</h2>
   <p class="meta">Missing-types catalog (PT-431): PulseTap · PulseScan · PulseCast · PulseReceipt · PulseWiFi · PulseAudio · PulseInvoice · PulseLive · PulsePrint · GeoPulse · TimePulse · WeatherPulse · SequencePulse · SpeedEmbed · SpeedTag · SpeedText · SpeedVoice · SpeedLink · ScreenNet · FlySubscribe · Micro-Apps · FlyTransit · FlyBillboard · FlyWrap · FlyTunnel · FlyRadio · FlyPodcast · FlyCast TV · FlyGame · FlyReserve · FlyEverywhere · FlyBoost · FlyTrack · FlyDash · FlyGauge · FlyFlag · FlyPit · FlyGrid · FlyCircuit · FlyTicker · FlyLap · Live Ads · Action Ads · Route Ads · Reserve Ads · Smart Ads · Rescue Ads · Community Ads · Inventory Ads · Broadcast Ads · Interactive Ads · Demand Ads · FlyStream. Status and gates load from the staff registry; mapped, reference, specification and adapter-gated types never claim delivery that does not exist.</p>
   <div class="modgrid" id="pulse-formats"></div>
@@ -527,6 +535,20 @@ function stateChip(st){
   if (st === 'reference') return '<span class="chip st-reference">REFERENCE</span>';
   if (st === 'adapter-gated') return '<span class="chip st-adapter">ADAPTER-GATED</span>';
   return '<span class="chip st-specification">SPECIFICATION</span>';
+}
+
+function renderStack(){
+  document.getElementById('architecture-stack').innerHTML = (DATA.architectureStack || []).map(function(f){
+    var links = (f.links || []).map(function(l){ return '<a href="' + esc(l.href) + '">' + esc(l.label) + '</a>'; }).join(' · ');
+    return '<div class="modtile"><h4>' + esc(f.name) + ' ' + stateChip(f.state) + '</h4><p class="meta"><b>' + esc(f.role) + '</b> — ' + esc(f.note) + '<br><b>Gate:</b> ' + esc(f.gate) + (links ? '<br>' + links : '') + '</p></div>';
+  }).join('');
+}
+
+function renderLayers(){
+  document.getElementById('management-layers').innerHTML = (DATA.managementLayers || []).map(function(f){
+    var links = (f.links || []).map(function(l){ return '<a href="' + esc(l.href) + '">' + esc(l.label) + '</a>'; }).join(' · ');
+    return '<div class="modtile"><h4>' + esc(f.name) + ' ' + stateChip(f.state) + '</h4><p class="meta"><b>' + esc(f.role) + '</b> — ' + esc(f.note) + '<br><b>Gate:</b> ' + esc(f.gate) + (links ? '<br>' + links : '') + '</p></div>';
+  }).join('');
 }
 
 function renderPulse(){
@@ -961,6 +983,8 @@ function loadConsole(){
     fillSelect('rc-partner', partnerOptions(), partnerLabels());
     renderPartners();
     renderRecords();
+    renderStack();
+    renderLayers();
     renderPulse();
     renderChannels();
     renderRateCard();
