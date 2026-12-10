@@ -48,7 +48,7 @@
     'max-height:min(70vh,560px);overflow:auto;background:#0a1428;color:#eef2f7;border:1px solid #2b4a7f;',
     'border-radius:16px;box-shadow:0 18px 48px rgba(2,8,23,.55);display:none;font-family:Inter,system-ui,sans-serif}',
     '.tsp-panel.tsp-on{display:block}',
-    '@media(max-width:760px){.tsp-btn.tsp-docked{left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom,0px))}.tsp-panel.tsp-docked{left:50%;transform:translateX(-50%);bottom:calc(140px + env(safe-area-inset-bottom,0px))}}',
+    '@media(max-width:760px){.tsp-btn{padding:10px 15px;font-size:13.5px;white-space:nowrap}.tsp-btn.tsp-docked{left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom,0px))}.tsp-panel{left:12px;width:calc(100vw - 24px);max-height:min(72dvh,560px)}.tsp-panel.tsp-docked{left:50%;transform:translateX(-50%);bottom:calc(140px + env(safe-area-inset-bottom,0px))}}',
     '.tsp-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px}',
     '.tsp-head b{font-size:16px;letter-spacing:.02em}',
     '.tsp-x{background:none;border:0;color:#9fb4d0;font-size:20px;cursor:pointer;line-height:1;padding:2px 4px}',

@@ -220,7 +220,7 @@
     '.sg-btn{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9980;display:flex;align-items:center;gap:8px;background:#0A265C;color:#fff;border:2px solid #1280FF;border-radius:999px;padding:11px 18px;font:700 14px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(6,20,45,.45)}',
     '.sg-btn svg{width:19px;height:19px;flex:none}',
     '.sg-btn:focus-visible,.sg-x:focus-visible,.sg-link:focus-visible,.sg-act:focus-visible,.sg-tile:focus-visible{outline:3px solid #1280FF;outline-offset:2px}',
-    '.sg-card{position:fixed;left:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:9981;width:min(332px,calc(100vw - 28px));background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(6,20,45,.5);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px);transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}',
+    '.sg-card{position:fixed;left:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:99993;width:min(332px,calc(100vw - 28px));background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(6,20,45,.5);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px);transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}',
     '.sg-card.sg-on{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);transition:opacity .25s ease,transform .25s ease}',
     '#sg-root.sg-up .sg-btn{bottom:calc(100px + env(safe-area-inset-bottom,0px))}',
     '#sg-root.sg-up .sg-card{bottom:calc(170px + env(safe-area-inset-bottom,0px))}',
@@ -280,6 +280,12 @@
     '.sg-act-go{background:#0A265C;color:#fff}',
     '.sg-act-next{background:#E8322E;color:#fff}',
     '.sg-act-end{background:#fff;color:#4A5D7E;border:1.5px solid #C9D6EA}',
+    /* P-106: while any floating dialog is open, every float pill hides so
+       no pill paints over dialog content or buttons (dialogs carry their
+       own close controls). Panels sit above the pill layer. */
+    'body:has(.tsp-panel.tsp-on) .sg-btn,body:has(.tsp-panel.tsp-on) .tsp-btn,body:has(.tsp-panel.tsp-on) .tsq-btn,body:has(.tsp-panel.tsp-on) .tsw-btn,body:has(.tsp-panel.tsp-on) #speedyBtn,body:has(.tsq-panel.tsq-open) .sg-btn,body:has(.tsq-panel.tsq-open) .tsp-btn,body:has(.tsq-panel.tsq-open) .tsq-btn,body:has(.tsq-panel.tsq-open) .tsw-btn,body:has(.tsq-panel.tsq-open) #speedyBtn,body:has(.tsw-panel.open) .sg-btn,body:has(.tsw-panel.open) .tsp-btn,body:has(.tsw-panel.open) .tsq-btn,body:has(.tsw-panel.open) #speedyBtn,body:has(.sg-card.sg-on) .tsp-btn,body:has(.sg-card.sg-on) .tsq-btn,body:has(.sg-card.sg-on) .tsw-btn,body:has(.sg-card.sg-on) #speedyBtn,body:has(#speedyPanel.open) .sg-btn,body:has(#speedyPanel.open) .tsp-btn,body:has(#speedyPanel.open) .tsq-btn,body:has(#speedyPanel.open) .tsw-btn{opacity:0!important;visibility:hidden!important;pointer-events:none!important}',
+    '.sg-btn,.tsp-btn,.tsq-btn,.tsw-btn{transition:opacity .18s ease,visibility .18s ease}',
+    '@media(max-width:760px){.sg-btn{left:12px;padding:10px 15px;font-size:13.5px}.sg-card{left:12px;width:min(360px,calc(100vw - 24px))}}',
     '@media (prefers-reduced-motion: reduce){.sg-anim.sg-on .sg-pop-in,.sg-panel.sg-on .sg-panel-body{animation:none}.sg-avatar{animation:none}.sg-avatar::after{animation:none;display:none}.sg-card{transition:opacity .2s ease,visibility 0s linear .2s}.sg-card.sg-on{transition:opacity .2s ease}}'
   ].join('');
 
@@ -425,6 +431,52 @@
       var bn = document.querySelector('.bnav');
       if (bn && dockH(bn)) bar = Math.max(0, window.innerHeight - Math.round(bn.getBoundingClientRect().top));
     }
+    /* P-106 mobile grid (<=760px): two measured rows above the bar so no
+       pill overlaps another or clips at 390px. With a widget Ask Speedy:
+       left column Offers (row A) / Guide (row B), right column Ask Speedy
+       (row A) / Turbo Search (row B). Without one (Ask Speedy lives in
+       the sticky bar): Offers centered in row A above Call, Guide left
+       and Turbo Search right in row B. Dialogs dock just above the bar;
+       pills hide while a dialog is open (CSS above). */
+    var pillM = document.querySelector('.tsp-btn');
+    var turboM = document.querySelector('.tsq-btn');
+    var sBtnM = document.getElementById('speedyBtn') || document.querySelector('.tsw-btn');
+    var sVisible = !!(sBtnM && dockH(sBtnM) && window.getComputedStyle(sBtnM).display !== 'none');
+    if (window.innerWidth <= 760) {
+      var rowA = bar + 10, rowB = bar + 62;
+      if (pillM) {
+        if (sVisible) { pillM.style.left = '12px'; pillM.style.transform = 'none'; }
+        else { pillM.style.left = '50%'; pillM.style.transform = 'translateX(-50%)'; }
+        pillM.style.bottom = 'calc(' + rowA + 'px + env(safe-area-inset-bottom,0px))';
+      }
+      btn.style.left = '12px';
+      btn.style.bottom = 'calc(' + rowB + 'px + env(safe-area-inset-bottom,0px))';
+      if (sVisible) {
+        sBtnM.style.right = '12px'; sBtnM.style.left = 'auto';
+        sBtnM.style.bottom = 'calc(' + rowA + 'px + env(safe-area-inset-bottom,0px))';
+      }
+      if (turboM) {
+        turboM.style.right = '12px'; turboM.style.left = 'auto';
+        turboM.style.bottom = 'calc(' + rowB + 'px + env(safe-area-inset-bottom,0px))';
+      }
+      var chipM = document.getElementById('tsosAccountSwitcher');
+      var topM = rowB + (dockH(btn) || 45);
+      if (chipM && dockH(chipM)) {
+        chipM.style.bottom = (topM + GAP) + 'px';
+        topM = topM + GAP + dockH(chipM);
+      }
+      var cardsM = root.querySelectorAll('.sg-card');
+      for (var cm = 0; cm < cardsM.length; cm++) {
+        cardsM[cm].style.bottom = 'calc(' + (bar + 12) + 'px + env(safe-area-inset-bottom,0px))';
+      }
+      var tspPanel = document.querySelector('.tsp-panel');
+      if (tspPanel) tspPanel.style.bottom = 'calc(' + (bar + 12) + 'px + env(safe-area-inset-bottom,0px))';
+      var tsqPanel = document.querySelector('.tsq-panel');
+      if (tsqPanel) tsqPanel.style.bottom = 'calc(' + (bar + 12) + 'px + env(safe-area-inset-bottom,0px))';
+      root.classList.toggle('sg-up', bar > 0);
+      reserveClearance(topM + 12, bar, GAP);
+      return;
+    }
     /* left column: chip above the bar, Guide above the chip. The Offers &
        Promos pill (.tsp-btn, added 2026-11-28) also lives in this corner on
        desktop - when it is present and not center-docked, the whole column
@@ -454,11 +506,13 @@
       cards[i].style.bottom = 'calc(' + (guideBottom + btnH + 10) + 'px + env(safe-area-inset-bottom,0px))';
     }
     root.classList.toggle('sg-up', bar > 0 || chipH > 0 || base > bar);
-    /* right column: Speedy button above the bar; widget panel above it */
+    /* right column: Speedy button above the bar, Turbo Search above
+       Speedy (P-106: Turbo was hard-coded and overlapped once the bar
+       pushed Speedy up); panels above their buttons. */
     var sBtn = document.getElementById('speedyBtn') || document.querySelector('.tsw-btn');
     var rightTop = 0;
+    var sBottom = Math.max(14, bar + 12);
     if (sBtn && dockH(sBtn)) {
-      var sBottom = Math.max(14, bar + 12);
       sBtn.style.bottom = 'calc(' + sBottom + 'px + env(safe-area-inset-bottom,0px))';
       rightTop = sBottom + dockH(sBtn);
       var panel2 = document.querySelector('.tsw-panel');
@@ -466,8 +520,19 @@
         panel2.style.bottom = 'calc(' + (sBottom + dockH(sBtn) + GAP) + 'px + env(safe-area-inset-bottom,0px))';
       }
     }
+    var turbo = document.querySelector('.tsq-btn');
+    if (turbo && dockH(turbo)) {
+      var tBottom = rightTop ? rightTop + GAP : sBottom;
+      turbo.style.bottom = 'calc(' + tBottom + 'px + env(safe-area-inset-bottom,0px))';
+      rightTop = tBottom + dockH(turbo);
+      var tsqPanelD = document.querySelector('.tsq-panel');
+      if (tsqPanelD) tsqPanelD.style.bottom = 'calc(' + (rightTop + GAP) + 'px + env(safe-area-inset-bottom,0px))';
+    }
     var dockTop = Math.max(guideBottom + btnH, rightTop);
-    var clear = dockTop + 12;
+    reserveClearance(dockTop + 12, bar, GAP);
+  }
+  function reserveClearance(clear, bar, GAP) {
+    var dockTop = clear - 12;
     /* end-of-scroll clearance: app scroller, else a measured page spacer */
     var screens = document.querySelector('.screens');
     if (screens && dockH(screens)) {
