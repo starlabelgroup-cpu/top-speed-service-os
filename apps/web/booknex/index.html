@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookNex — Architecture & Operations Layer — Top Speed Service OS</title>
+<link rel="icon" href="/favicon.ico">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<style>
+  :root{--bg:#060D1D;--panel:#0B1B33;--panel2:#0E2440;--line:#1D3A5F;--ink:#F5F7FB;--muted:#9DB4D0;--red:#E94E5C;--lime:#B7E33C;--gold:#F5B942;--blue:#8EEAFF}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:18px 14px 64px}
+  .brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .brand svg{width:min(360px,100%);height:auto}
+  .sub{color:var(--muted);margin:4px 0 14px;max-width:900px}
+  .banner{background:#2A2008;border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin:10px 0;color:var(--gold);font-weight:600}
+  .err{background:#3A0E14;border:1px solid var(--red);border-radius:12px;padding:12px 14px;margin:14px 0}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin:16px 0}
+  .tile,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .tile b{display:block;font-size:21px;line-height:1.2}.tile span,.meta{color:var(--muted);font-size:13px}
+  h2{font-size:19px;margin:32px 0 8px}h3{font-size:15.5px;margin:0 0 5px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+  .chip{display:inline-block;padding:1px 8px;border:1px solid var(--line);border-radius:999px;font-size:11.5px;font-weight:700;color:var(--gold)}
+  .live{color:var(--lime)}.bad{color:var(--red)}
+  table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}th{color:var(--ink)}td{color:var(--muted)}
+  a{color:var(--lime)}.links{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0}.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand" aria-label="BookNex">
+      <svg viewBox="0 0 800 180" role="img" aria-label="BookNex logo"><defs><linearGradient id="booknex-b" x2="1" y2="1"><stop stop-color="#8eeaff"/><stop offset=".5" stop-color="#175cff"/><stop offset="1" stop-color="#09265d"/></linearGradient><linearGradient id="booknex-s" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#9daec8"/></linearGradient></defs><path d="M45 15H116Q170 15 158 53Q154 70 133 80Q166 91 150 124Q135 155 87 155H10L45 15ZM69 42L61 70H100Q123 70 127 56Q130 42 108 42ZM53 95L45 127H88Q113 127 118 111Q122 95 99 95Z" fill="url(#booknex-b)" stroke="#b9e9ff" stroke-width="2"/><path d="M0 169L145 133 102 169Z" fill="#ff353c"/><text x="175" y="105" font-family="Arial,sans-serif" font-size="85" font-weight="900" font-style="italic" fill="url(#booknex-s)">BOOK<tspan fill="#ff353c">NEX</tspan></text><text x="180" y="145" font-family="Arial,sans-serif" font-size="22" letter-spacing="4" fill="#a9caff">ARCHITECTURE • OPERATIONS</text></svg>
+    </div>
+    <p class="sub">The super layer over BookPOS and the Top Speed Service OS: one admin overview, the full target architecture with honest status, product families, and the dispatch contract — with no parallel database.</p>
+    <nav class="links"><a href="/bookpos">BookPOS operations</a><a href="/book-os">Book OS</a><a href="/pulsestreet">PulseStreet</a><a href="/intelligence">Intelligence</a><a href="/navigator">System Navigator</a></nav>
+  </header>
+  <div class="banner">Book OS remains the single booking authority. BookNex is an architecture and operations layer over BookPOS/Service OS records, not a parallel database.</div>
+  <div class="banner">Payments are NOT_CONNECTED. BookNex and BookPOS process no payments, store no card data, and paid figures are recorded-only fields — never proof of live processing. The locked residential diagnostic is $99 where applicable; commercial work never uses it.</div>
+  <div id="errbox"></div>
+  <p class="meta" id="meLine">Loading staff console…</p>
+  <section class="tiles" id="tiles"></section>
+  <h2>Admin hub — existing BookPOS records</h2>
+  <div id="overview"></div>
+  <h2>Architecture registry</h2>
+  <p class="meta">Live means a real Service OS surface or record path exists. Planned, gated, contract-only and NOT_CONNECTED items name their exact unblock.</p>
+  <div id="architecture"></div>
+  <h2>Product families</h2>
+  <div class="grid" id="families"></div>
+  <h2>Dispatch receiver contract</h2>
+  <div class="card" id="dispatch"></div>
+  <h2>Brand and safety labels</h2>
+  <div class="card" id="labels"></div>
+</div>
+<script>
+var API = '/api/v1';
+function token(){ try { return localStorage.getItem('tsos_token') || ''; } catch(e){ return ''; } }
+function api(path){ return fetch(API + path, { headers: { 'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json' } }).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error || ('status ' + r.status)); return j.data; }); }); }
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function el(id){ return document.getElementById(id); }
+function money(cents){ return '$' + (Number(cents || 0) / 100).toFixed(2); }
+function statusClass(status){ return /^LIVE/.test(status) ? 'chip live' : (/NOT_CONNECTED|UNAVAILABLE/.test(status) ? 'chip bad' : 'chip'); }
+function itemCard(item){
+  return '<article class="card"><h3>' + esc(item.id) + '</h3><span class="' + statusClass(item.status) + '">' + esc(item.status) + '</span>'
+    + '<p class="meta"><b>Mapped to:</b> ' + esc(item.mappedTo) + '<br>' + esc(item.note)
+    + (item.unblock ? '<br><b>Unblock:</b> ' + esc(item.unblock) : '') + '</p></article>';
+}
+function table(headers, rows){
+  return '<div class="card scroll"><table><thead><tr>' + headers.map(function(h){ return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>'
+    + (rows.length ? rows.join('') : '<tr><td colspan="' + headers.length + '">No records.</td></tr>') + '</tbody></table></div>';
+}
+function render(data){
+  var o = data.overview, t = o.totals;
+  el('meLine').innerHTML = 'Signed in as <b>' + esc(data.me.email || data.me.id) + '</b> · hats: <b>' + esc((data.me.hats || []).join(', ') || 'none') + '</b> · payment status: <b>' + esc(o.paymentStatus) + '</b>';
+  var tiles = [[t.partners,'partners'],[t.devices,'devices'],[t.activeDevices,'active devices'],[t.slots,'capacity slots'],[t.bookings,'kiosk booking records'],[money(t.recordedPaidCents),'recorded paid only'],[money(t.completedCommissionCents),'completed commissions'],[t.pendingOutbox,'pending outbox']];
+  el('tiles').innerHTML = tiles.map(function(x){ return '<div class="tile"><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>'; }).join('');
+  var partnerNames = {}; o.partners.forEach(function(p){ partnerNames[p.id] = p.name; });
+  el('overview').innerHTML = '<h3>Partners</h3>' + table(['Partner','Share','Commission','Record'], o.partners.map(function(p){
+      return '<tr><td><b>' + esc(p.name) + '</b><br>' + esc(p.id) + '</td><td>' + esc(p.sharePercent) + '%</td><td>' + esc(p.commissionCents) + '¢</td><td>' + (p.isDemo ? 'DEMO' : 'Live record') + '</td></tr>';
+    }))
+    + '<h3>Devices — secrets never returned</h3>' + table(['Device','Partner','Vendor / model','Active','Last seen'], o.devices.map(function(d){
+      return '<tr><td>' + esc(d.id) + '</td><td>' + esc(partnerNames[d.partner] || d.partner || '') + '</td><td><b>' + esc(d.vendor) + '</b> / ' + esc(d.model) + '</td><td>' + (d.active ? 'Yes' : 'No') + '</td><td>' + esc(d.last_seen ? new Date(d.last_seen).toLocaleString() : 'Never') + '</td></tr>';
+    }))
+    + '<h3>Capacity slots</h3>' + table(['Service','ZIP','Starts','Capacity','Remaining'], o.slots.map(function(s){
+      return '<tr><td><b>' + esc(s.service) + '</b>' + (s.isDemo ? ' · DEMO' : '') + '</td><td>' + esc(s.zip) + '</td><td>' + esc(s.startsAt ? new Date(s.startsAt).toLocaleString() : '') + '</td><td>' + esc(s.capacity) + '</td><td>' + esc(s.remaining) + '</td></tr>';
+    }))
+    + '<p class="meta">Requests by status: ' + esc(JSON.stringify(t.requestsByStatus)) + '<br>Bookings by status: ' + esc(JSON.stringify(t.bookingsByStatus)) + '<br>' + esc(o.paidFigures) + '</p>';
+  var names = { apps:'Apps', services:'Services', integrations:'Integrations', packages:'Packages', platform:'Infrastructure, tests and docs' };
+  el('architecture').innerHTML = Object.keys(names).map(function(key){
+    return '<h3>' + esc(names[key]) + '</h3><div class="grid">' + data.architecture[key].map(itemCard).join('') + '</div>';
+  }).join('');
+  el('families').innerHTML = data.productFamilies.map(itemCard).join('');
+  var d = data.dispatchContract;
+  el('dispatch').innerHTML = '<span class="chip bad">' + esc(d.status) + '</span><p class="meta"><b>Source:</b> ' + esc(d.source)
+    + '<br><b>Idempotency-Key:</b> ' + esc(d.idempotencyKey) + '<br><b>Acknowledgement:</b> ' + esc(d.acknowledgement)
+    + '<br><b>Consumer rule:</b> ' + esc(d.consumerRule) + '<br>' + esc(d.note) + '<br><b>Unblock:</b> ' + esc(d.unblock) + '</p>';
+  el('labels').innerHTML = Object.keys(data.labels).map(function(key){ return '<p class="meta"><b>' + esc(key) + ':</b> ' + esc(data.labels[key]) + '</p>'; }).join('');
+}
+api('/booknex/console').then(render).catch(function(e){ el('errbox').innerHTML = '<div class="err">' + esc(e.message) + '</div>'; el('meLine').textContent = 'Staff sign-in required.'; });
+</script>
+</body>
+</html>

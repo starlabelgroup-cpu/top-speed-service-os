@@ -570,6 +570,25 @@ const memRepo = {
         };
       });
   },
+  async booknexAggregates() {
+    const bookings = [...mem.kioskBookings.values()];
+    const countByStatus = (rows) => rows.reduce((counts, row) => {
+      counts[row.status] = (counts[row.status] || 0) + 1;
+      return counts;
+    }, {});
+    return {
+      bookings: bookings.length,
+      recordedPaidCents: bookings
+        .filter((booking) => booking.paid || booking.paymentStatus === 'paid')
+        .reduce((sum, booking) => sum + (booking.feeCents || 0), 0),
+      completedCommissionCents: bookings
+        .filter((booking) => booking.status === 'completed')
+        .reduce((sum, booking) => sum + (booking.commissionCents || 0), 0),
+      pendingOutbox: [...mem.outbox.values()].filter((event) => !event.sent).length,
+      requestsByStatus: countByStatus([...mem.requests.values()]),
+      bookingsByStatus: countByStatus(bookings),
+    };
+  },
   async ackOutbox(id) {
     const row = mem.outbox.get(id);
     if (!row) return null;
@@ -932,6 +951,33 @@ const prismaRepo = {
       slot: row.booking?.slotId ?? null,
       createdAt: iso(row.createdAt),
     }));
+  },
+  async booknexAggregates() {
+    const client = db();
+    const [bookings, paid, completed, pendingOutbox, requestGroups, bookingGroups] =
+      await Promise.all([
+        client.bookPosKioskBooking.count(),
+        client.bookPosKioskBooking.aggregate({
+          where: { OR: [{ paid: true }, { paymentStatus: 'paid' }] },
+          _sum: { feeCents: true },
+        }),
+        client.bookPosKioskBooking.aggregate({
+          where: { status: 'completed' },
+          _sum: { commissionCents: true },
+        }),
+        client.bookPosOutboxEvent.count({ where: { sent: false } }),
+        client.bookPosRequest.groupBy({ by: ['status'], _count: { _all: true } }),
+        client.bookPosKioskBooking.groupBy({ by: ['status'], _count: { _all: true } }),
+      ]);
+    const groups = (rows) => Object.fromEntries(rows.map((row) => [row.status, row._count._all]));
+    return {
+      bookings,
+      recordedPaidCents: paid._sum.feeCents || 0,
+      completedCommissionCents: completed._sum.commissionCents || 0,
+      pendingOutbox,
+      requestsByStatus: groups(requestGroups),
+      bookingsByStatus: groups(bookingGroups),
+    };
   },
   async ackOutbox(id) {
     if (!UUID_RE.test(id)) return null;
