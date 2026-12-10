@@ -26,7 +26,7 @@
   .meta b{color:var(--ink)}
   .chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}
   .ok{color:var(--lime)} .bad{color:var(--red)} .warn{color:var(--gold)}
-  .st-live{color:var(--lime)} .st-mapped{color:var(--sky)} .st-specification{color:var(--gray)} .st-partial{color:var(--gold)} .st-reference{color:var(--purple)}
+  .st-live{color:var(--lime)} .st-mapped{color:var(--sky)} .st-specification{color:var(--gray)} .st-partial{color:var(--gold)} .st-reference{color:var(--purple)} .st-adapter{color:var(--orange)} .grouphead{grid-column:1/-1;margin:14px 0 0;font-size:15px}
   .err{background:#3A0E14;border:1px solid var(--red);border-radius:12px;padding:12px 14px;margin-bottom:16px}
   .note{color:var(--muted);font-size:13px;margin-top:14px}
   .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -143,6 +143,7 @@
   </div>
 
   <h2 class="sec">Pulse placements</h2>
+  <p class="meta">Missing-types catalog (PT-431): PulseTap · PulseScan · PulseCast · PulseReceipt · PulseWiFi · PulseAudio · PulseInvoice · PulseLive · PulsePrint · GeoPulse · TimePulse · WeatherPulse · SequencePulse · SpeedEmbed · SpeedTag · SpeedText · SpeedVoice · SpeedLink · ScreenNet · FlySubscribe · Micro-Apps · FlyTransit · FlyBillboard · FlyWrap · FlyTunnel · FlyRadio · FlyPodcast · FlyCast TV · FlyGame · FlyReserve · FlyEverywhere · FlyBoost · FlyTrack · FlyDash · FlyGauge · FlyFlag · FlyPit · FlyGrid · FlyCircuit · FlyTicker · FlyLap · Live Ads · Action Ads · Route Ads · Reserve Ads · Smart Ads · Rescue Ads · Community Ads · Inventory Ads · Broadcast Ads · Interactive Ads · Demand Ads · FlyStream. Status and gates load from the staff registry; mapped, reference, specification and adapter-gated types never claim delivery that does not exist.</p>
   <div class="modgrid" id="pulse-formats"></div>
   <div class="card" style="margin-top:10px">
     <h3>PulseReserve preview (public feed)</h3>
@@ -524,12 +525,23 @@ function stateChip(st){
   if (st === 'mapped') return '<span class="chip st-mapped">MAPPED</span>';
   if (st === 'partial') return '<span class="chip st-partial">PARTIAL</span>';
   if (st === 'reference') return '<span class="chip st-reference">REFERENCE</span>';
+  if (st === 'adapter-gated') return '<span class="chip st-adapter">ADAPTER-GATED</span>';
   return '<span class="chip st-specification">SPECIFICATION</span>';
 }
 
 function renderPulse(){
-  document.getElementById('pulse-formats').innerHTML = (DATA.placementFormats || []).map(function(f){
-    return '<div class="modtile"><h4>' + esc(f.name) + ' ' + stateChip(f.state) + '</h4><p class="meta"><b>' + esc(f.surface) + '</b> — ' + esc(f.note) + '</p></div>';
+  var groups = [], byGroup = {};
+  (DATA.placementFormats || []).forEach(function(f){
+    var g = f.group || 'Pulse placements';
+    if (!byGroup[g]) { byGroup[g] = []; groups.push(g); }
+    byGroup[g].push(f);
+  });
+  document.getElementById('pulse-formats').innerHTML = groups.map(function(g){
+    return '<h3 class="grouphead">' + esc(g) + '</h3>' + byGroup[g].map(function(f){
+      var link = f.href ? '<br><a href="' + esc(f.href) + '">Open real rail</a>' : '';
+      var gate = f.gate ? '<br><b>Gate:</b> ' + esc(f.gate) : '';
+      return '<div class="modtile"><h4>' + esc(f.name) + ' ' + stateChip(f.state) + '</h4><p class="meta"><b>' + esc(f.surface) + '</b> — ' + esc(f.note) + gate + link + '</p></div>';
+    }).join('');
   }).join('');
   fetch(API + '/everywhere/reserve').then(function(r){ return r.json(); }).then(function(j){
     var d = j.data || {};
