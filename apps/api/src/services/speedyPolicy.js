@@ -194,7 +194,7 @@ const BOUNDARY_REPLIES_ES = {
  * Handle a pre-screened message without calling the model at all.
  * Returns the chat result shape, or null when no category matched.
  */
-export function governanceGate(message) {
+export function governanceGate(message, source = null) {
   const category = classifySpeedyMessage(message);
   if (!category) return null;
   if (category === 'SAFETY_CRITICAL') {
@@ -205,7 +205,16 @@ export function governanceGate(message) {
     logGovernance(category, { message: String(message).slice(0, 300) });
   }
   const replies = detectSpanish(message) ? BOUNDARY_REPLIES_ES : BOUNDARY_REPLIES;
-  return { reply: replies[category], model: 'governance-policy', governance: category };
+  let reply = replies[category];
+  // P-110 Cleanout Vents: same boundary, Cleanout phone, and no $99
+  // diagnostic offer on the cleanoutvents surface.
+  if (source === 'cleanoutvents') {
+    reply = reply
+      .split(PHONE).join('954-931-7997')
+      .replace('(the $99 diagnostic, credited toward the repair)', '(a dryer vent cleaning visit)')
+      .replace('(el diagnóstico de $99, que se acredita a la reparación)', '(una visita de limpieza del conducto de la secadora)');
+  }
+  return { reply, model: 'governance-policy', governance: category };
 }
 
 /** The governance block that goes into Speedy's system prompt (layer 2). */

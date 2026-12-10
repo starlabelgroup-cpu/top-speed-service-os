@@ -735,13 +735,61 @@ function swLoadRecs(){
     else say('Voice hit a snag just now. You can type instead \u2014 that always works.');
   }
   if(!SR){ B.addEventListener('click',function(){ say('Voice isn\u2019t available on this browser \u2014 you can type instead. If this page is open inside another app, opening it in Chrome makes voice work.'); }); return; }
-  var rec=null, listening=false;
+  /* PT-441 mic upgrades: visible Listening placeholder + aria-pressed, interim transcript, 8s no-speech timeout, abort on panel close/Escape, start-failure + empty-end messages - never silent. VoiceError + permission pre-check kept. */
+  var rec=null, listening=false, base='', session=0, heard=false, errored=false, silentAbort=false, ended=true, voiceTimer=null, oldPlaceholder='', oldTitle='';
+  B.setAttribute('aria-pressed','false');
+  function finishVoice(my){
+    if(my!==session||ended) return false;
+    ended=true; listening=false;
+    if(voiceTimer){ clearTimeout(voiceTimer); voiceTimer=null; }
+    B.classList.remove('rec'); B.setAttribute('aria-pressed','false');
+    I.placeholder=oldPlaceholder; B.title=oldTitle;
+    return true;
+  }
+  function abortVoice(){
+    if(!listening) return;
+    silentAbort=true;
+    var my=session;
+    try{ if(rec) rec.abort(); }catch(e){}
+    finishVoice(my);
+  }
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') abortVoice(); });
+  var voicePanel=document.getElementById('speedyPanel')||document.getElementById('swPanel');
+  if(voicePanel&&window.MutationObserver&&voicePanel.contains(B)){
+    new MutationObserver(function(){ if(listening&&!voicePanel.classList.contains('open')) abortVoice(); }).observe(voicePanel,{attributes:true,attributeFilter:['class']});
+  }
   function startRec(){
-    rec=new SR(); rec.lang='en-US'; rec.interimResults=false; rec.maxAlternatives=1;
-    rec.onresult=function(e){ var t=e.results[0][0].transcript; I.value=(I.value?I.value.replace(/\s+$/,'')+' ':'')+t; I.focus(); };
-    rec.onend=function(){ listening=false; B.classList.remove('rec'); };
-    rec.onerror=function(e){ rec.onend(); voiceError(e); };
-    try{ rec.start(); listening=true; B.classList.add('rec'); }catch(e){}
+    var my=++session;
+    heard=false; errored=false; silentAbort=false; ended=false;
+    rec=new SR(); rec.lang='en-US'; rec.interimResults=true; rec.maxAlternatives=1;
+    base=I.value.replace(/\s+$/,'');
+    oldPlaceholder=I.placeholder; oldTitle=B.title;
+    rec.onresult=function(e){
+      if(my!==session) return;
+      var fin='', interim='';
+      for(var i=0;i<e.results.length;i++){
+        if(e.results[i].isFinal){ fin+=e.results[i][0].transcript; } else { interim+=e.results[i][0].transcript; }
+      }
+      if(fin||interim){ heard=true; if(voiceTimer){ clearTimeout(voiceTimer); voiceTimer=null; } }
+      I.value=(base?base+' ':'')+fin+interim;
+      I.focus();
+    };
+    rec.onend=function(){
+      if(my!==session) return;
+      var wasHeard=heard, wasError=errored, wasSilent=silentAbort;
+      if(finishVoice(my)&&!wasHeard&&!wasError&&!wasSilent) say('Voice stopped before I heard anything. Tap the mic and try again \u2014 or type instead, that always works.');
+    };
+    rec.onerror=function(e){ if(my!==session) return; errored=true; finishVoice(my); voiceError(e); };
+    try{
+      rec.start(); listening=true; B.classList.add('rec'); B.setAttribute('aria-pressed','true');
+      I.placeholder='Listening\u2026 speak now'; B.title='Listening\u2026 tap the mic to stop';
+      voiceTimer=setTimeout(function(){
+        if(my!==session||!listening||heard) return;
+        errored=true; say('I didn\u2019t hear anything that time. Tap the mic and try again \u2014 typing always works too.');
+        try{ if(rec) rec.abort(); }catch(e){}
+        finishVoice(my);
+      },8000);
+    }catch(e){ errored=true; finishVoice(my); say('Voice could not start just now. Tap the mic to try again \u2014 or type instead, that always works.'); }
   }
   B.addEventListener('click',function(){
     if(listening){ try{rec.stop();}catch(e){} return; }

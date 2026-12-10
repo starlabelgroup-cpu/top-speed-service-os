@@ -1112,6 +1112,9 @@ export function notifyPhotoDiagnosis({ submitter = {}, diagnosis = null, reply =
 /* ------------------------------------------------------------------ */
 
 export function notifyBookingConfirmation(booking, source = null) {
+  // P-110 Cleanout Vents: bookings attributed via cleanoutvents.com
+  // confirm with the Cleanout phone and NO $99 diagnostic terms.
+  const isCleanout = booking.attribution?.via === 'cleanoutvents.com';
   const appointment = booking.appointment?.status === 'SET' ? booking.appointment : null;
   const appointmentText = appointment
     ? ` Your appointment is ${appointment.date}, ${appointment.windowLabel || appointment.window}.`
@@ -1136,12 +1139,14 @@ export function notifyBookingConfirmation(booking, source = null) {
         appliance: booking.appliance,
         city: booking.city,
         appointment: appointment ? { date: appointment.date, window: appointment.window } : null,
-        diagnosticFee: PLATFORM_CONSTANTS.diagnosticFee,
-        feeTerms: PLATFORM_CONSTANTS.feeTerms,
-        businessPhone: PLATFORM_CONSTANTS.phone,
-        message:
-          `Top Speed Appliance: your ${booking.appliance} service in ${booking.city} is booked.${appointmentText} ` +
-          `${PLATFORM_CONSTANTS.feeTerms} Questions? Call ${PLATFORM_CONSTANTS.phoneDisplay}. Track your visit: ${trackLink}`,
+        diagnosticFee: isCleanout ? null : PLATFORM_CONSTANTS.diagnosticFee,
+        feeTerms: isCleanout ? null : PLATFORM_CONSTANTS.feeTerms,
+        businessPhone: isCleanout ? '+19549317997' : PLATFORM_CONSTANTS.phone,
+        message: isCleanout
+          ? `Cleanout Vents: your ${booking.appliance} service in ${booking.city} is booked.${appointmentText} ` +
+            `The team will confirm your appointment by text. Questions? Call 954-931-7997. Track your visit: ${trackLink}`
+          : `Top Speed Appliance: your ${booking.appliance} service in ${booking.city} is booked.${appointmentText} ` +
+            `${PLATFORM_CONSTANTS.feeTerms} Questions? Call ${PLATFORM_CONSTANTS.phoneDisplay}. Track your visit: ${trackLink}`,
       },
     }),
   );
@@ -2126,9 +2131,12 @@ export function notifyReviewReminder(booking, source = null) {
  */
 export function notifyBookingReceipt(booking, channel, source = null) {
   const paid = booking.payment?.status === 'PAID';
-  const diagnosticLine = paid
-    ? 'Diagnostic: $99 — PAID.'
-    : 'Diagnostic: $99 — collected at booking, credited toward your repair.';
+  const isCleanout = booking.attribution?.via === 'cleanoutvents.com';
+  const diagnosticLine = isCleanout
+    ? 'Dryer vent cleaning — the team confirms pricing with your appointment.'
+    : paid
+      ? 'Diagnostic: $99 — PAID.'
+      : 'Diagnostic: $99 — collected at booking, credited toward your repair.';
   const appointment = booking.appointment?.status === 'SET' ? booking.appointment : null;
   const when = appointment
     ? `${appointment.date}, ${appointment.windowLabel || appointment.window}`
@@ -2138,8 +2146,8 @@ export function notifyBookingReceipt(booking, channel, source = null) {
   if (!to) return null;
   const message =
     channel === 'email'
-      ? `Top Speed Appliance — booking receipt\nReference: ${booking.referenceCode}\nService: ${booking.appliance} — ${booking.issue}\nCity: ${booking.city}\nWhen: ${when}\nStatus: ${booking.status}\n${diagnosticLine}\nTrack your job live: ${trackingUrl}\nQuestions? Call ${PLATFORM_CONSTANTS.phoneDisplay}.`
-      : `Top Speed Appliance receipt: ${booking.appliance} in ${booking.city}, ref ${booking.referenceCode}. ${diagnosticLine} Track live: ${trackingUrl}.`;
+      ? `${isCleanout ? 'Cleanout Vents' : 'Top Speed Appliance'} — booking receipt\nReference: ${booking.referenceCode}\nService: ${booking.appliance} — ${booking.issue}\nCity: ${booking.city}\nWhen: ${when}\nStatus: ${booking.status}\n${diagnosticLine}\nTrack your job live: ${trackingUrl}\nQuestions? Call ${isCleanout ? '954-931-7997' : PLATFORM_CONSTANTS.phoneDisplay}.`
+      : `${isCleanout ? 'Cleanout Vents' : 'Top Speed Appliance'} receipt: ${booking.appliance} in ${booking.city}, ref ${booking.referenceCode}. ${diagnosticLine} Track live: ${trackingUrl}.`;
   return queueNotification({
     channel,
     template: NOTIFICATION_TEMPLATES.BOOKING_RECEIPT,
@@ -2155,7 +2163,7 @@ export function notifyBookingReceipt(booking, channel, source = null) {
       paid,
       diagnosticLine,
       trackingUrl,
-      businessPhone: PLATFORM_CONSTANTS.phone,
+      businessPhone: isCleanout ? '+19549317997' : PLATFORM_CONSTANTS.phone,
       message,
     },
   });

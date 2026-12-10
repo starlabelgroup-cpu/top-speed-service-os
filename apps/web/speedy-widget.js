@@ -17,6 +17,20 @@
 
   var API = 'https://top-speed-service-os.vercel.app/api/v1';
 
+  /* P-110 cleanoutvents host branch: this shared widget also runs on
+     cleanoutvents.com (dryer vent cleaning). On that host ONLY: the
+     Cleanout Vents phone (954-931-7997) replaces every fallback, no
+     $99 diagnostic and no vent price is ever quoted, chips/recs/
+     greeting/booking-card/photo copy are vent-appropriate, chat
+     source is 'cleanoutvents' (the API keys its no-$99 guard on it),
+     bookings attribute via 'cleanoutvents.com', and fonts load from
+     the flagship origin (root-relative /fonts.css would 404 there).
+     Every other host keeps the exact previous behaviour. */
+  var TSW_HOST = '';
+  try { TSW_HOST = String(location.hostname || '').toLowerCase(); } catch (e) {}
+  var TSW_CLEANOUT = TSW_HOST.indexOf('cleanoutvents') > -1;
+  var TSW_PHONE = TSW_CLEANOUT ? '954-931-7997' : '844-460-7038';
+
   /* Top Speed Ads first-touch attribution (2026-11-17): the widget
      runs on nearly every surface, so it captures the landing URL's
      UTM + click-ID parameters into the same localStorage record the
@@ -82,7 +96,8 @@
   st.textContent = css;
   document.head.appendChild(st);
   // Futuristic Font System: make sure the shared font layer is present wherever Speedy runs.
-  if(!document.querySelector('link[href="/fonts.css"]')){var fl=document.createElement('link');fl.rel='stylesheet';fl.href='/fonts.css';document.head.appendChild(fl);}
+  var tswFonts = TSW_CLEANOUT ? 'https://topspeedserviceos.com/fonts.css' : '/fonts.css';
+  if(!document.querySelector('link[href="' + tswFonts + '"]')){var fl=document.createElement('link');fl.rel='stylesheet';fl.href=tswFonts;document.head.appendChild(fl);}
 
   var btn = document.createElement('button');
   btn.className = 'tsw-btn';
@@ -96,12 +111,16 @@
   panel.setAttribute('aria-label', 'Ask Speedy chat assistant');
   panel.innerHTML =
     '<div class="tsw-grab" aria-hidden="true"></div>' +
-    '<div class="tsw-head"><span style="font-size:22px"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15.5l1.6-4.4A2 2 0 0 1 6.5 9.7h3.1l1.8-2.4h5.4l2.6 3.4 1.6 4.8M3 15.5h18M3 15.5a2.4 2.4 0 0 0 2.4 2.4h1M21 15.5a2.4 2.4 0 0 1-2.4 2.4h-1"/><circle cx="7.6" cy="17.9" r="1.8"/><circle cx="16.4" cy="17.9" r="1.8"/><path d="M11.3 9.7h6" stroke="#E8322E"/></svg></span><span><b>Speedy</b><small>Top Speed Service OS · Assistant Manager • Live</small></span>' +
+    '<div class="tsw-head"><span style="font-size:22px"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15.5l1.6-4.4A2 2 0 0 1 6.5 9.7h3.1l1.8-2.4h5.4l2.6 3.4 1.6 4.8M3 15.5h18M3 15.5a2.4 2.4 0 0 0 2.4 2.4h1M21 15.5a2.4 2.4 0 0 1-2.4 2.4h-1"/><circle cx="7.6" cy="17.9" r="1.8"/><circle cx="16.4" cy="17.9" r="1.8"/><path d="M11.3 9.7h6" stroke="#E8322E"/></svg></span><span><b>Speedy</b><small>' + (TSW_CLEANOUT ? 'Cleanout Vents · Dryer vent cleaning • Live' : 'Top Speed Service OS · Assistant Manager • Live') + '</small></span>' +
     '<button class="x" type="button" aria-label="Close chat">×</button></div>' +
     '<div class="tsw-quick">' +
-    '<button type="button" data-q="How much is the diagnostic?"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M15.8 6.2A4.4 4.4 0 0 0 12 4.6c-2 0-3.6 1.3-3.6 3 0 4.3 7.4 2.4 7.4 6.6 0 1.8-1.7 3-3.8 3a4.6 4.6 0 0 1-3.9-1.8" stroke="#E8322E"/></svg> Diagnostic cost</button>' +
+    (TSW_CLEANOUT
+      ? '<button type="button" data-q="I need dryer vent cleaning"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9.5a2.8 2.8 0 1 0-2.8-2.8M2.5 12.5h14a2.8 2.8 0 1 1-2.8 2.8M3 17h6" stroke="#E8322E"/></svg> Dryer vent cleaning</button>' +
+        '<button type="button" data-q="I want to book a dryer vent cleaning"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M7.5 3.5v4M16.5 3.5v4" stroke="#E8322E"/><path d="M7.4 14h2.2M11 14h2.2M14.6 14h2.2M7.4 17h2.2M11 17h2.2" stroke-width="2"/></svg> Book cleaning</button>' +
+        '<button type="button" data-q="What areas do you serve?"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.3" stroke="#E8322E"/></svg> Service area</button>'
+      : '<button type="button" data-q="How much is the diagnostic?"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M15.8 6.2A4.4 4.4 0 0 0 12 4.6c-2 0-3.6 1.3-3.6 3 0 4.3 7.4 2.4 7.4 6.6 0 1.8-1.7 3-3.8 3a4.6 4.6 0 0 1-3.9-1.8" stroke="#E8322E"/></svg> Diagnostic cost</button>' +
     '<button type="button" data-q="My fridge is not cooling"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 9.5h14" stroke="#E8322E"/><path d="M8 6.2v1M8 12.6v3.2" stroke-width="2.2"/></svg> Fridge help</button>' +
-    '<button type="button" data-q="I want to book"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M7.5 3.5v4M16.5 3.5v4" stroke="#E8322E"/><path d="M7.4 14h2.2M11 14h2.2M14.6 14h2.2M7.4 17h2.2M11 17h2.2" stroke-width="2"/></svg> Book me</button></div>' +
+    '<button type="button" data-q="I want to book"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M7.5 3.5v4M16.5 3.5v4" stroke="#E8322E"/><path d="M7.4 14h2.2M11 14h2.2M14.6 14h2.2M7.4 17h2.2M11 17h2.2" stroke-width="2"/></svg> Book me</button>') + '</div>' +
     '<div class="tsw-recs" id="tswRecs"></div>' +
     '<div class="tsw-body" id="tswBody"></div>' +
     '<form class="tsw-input" id="tswForm">' +
@@ -110,7 +129,7 @@
     '<button type="button" class="ic" id="tswMic" title="Speak instead of typing" aria-label="Speak to Speedy"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 10.2v3.6M8.3 7.4v9.2M15.7 7.4v9.2M19.5 10.2v3.6" stroke="#0A265C" stroke-width="2.1" stroke-linecap="round"/><path d="M12 4.8v14.4" stroke="#E8322E" stroke-width="2.1" stroke-linecap="round"/></svg></button>' +
     '<input type="text" id="tswText" placeholder="Ask anything — or tell Speedy what\'s wrong…" autocomplete="off" aria-label="Message Speedy">' +
     '<button type="submit" class="send">Send</button></form>' +
-    '<p class="tsw-fine">Speedy books real jobs into Book OS. It never invents prices or certifies a repair is safe — a technician diagnoses on site.</p>';
+    '<p class="tsw-fine">' + (TSW_CLEANOUT ? 'Speedy books real dryer vent cleanings. It never quotes a vent price here — the team confirms your service by text.' : 'Speedy books real jobs into Book OS. It never invents prices or certifies a repair is safe — a technician diagnoses on site.') + '</p>';
 
   document.body.appendChild(btn);
   document.body.appendChild(panel);
@@ -148,6 +167,7 @@
     } catch (e) { return undefined; }
   }
   function chatSource() {
+    if (TSW_CLEANOUT) return 'cleanoutvents';
     var p = location.pathname;
     if (p.indexOf('/connect-pro-app') === 0) return 'connect-pro';
     if (p.indexOf('/appliance-pro') === 0) return 'appliance-pro';
@@ -222,7 +242,14 @@
     if (h) { recsBox.innerHTML = h; recsBox.style.display = 'block'; }
   }
 
+  var CLEANOUT_RECS = [
+    { t: 'Dryer vent cleaning', d: 'Lint buildup makes dryers run long and hot — a full vent cleaning restores airflow.', href: 'tel:+19549317997', c: 'Call 954-931-7997' },
+    { t: 'Book in chat', d: 'Tell Speedy your city and ZIP and it will walk you to a cleaning appointment — no price is quoted in chat.' },
+    { t: 'Track My Tech', d: 'Every booked job gets live tracking.', href: 'https://topspeedserviceos.com/track', c: 'Track a job' }
+  ];
+
   function loadRecs() {
+    if (TSW_CLEANOUT) { renderRecs([], CLEANOUT_RECS); return; }
     if (!tok()) { renderRecs(GUEST_UPDATES, GUEST_RECS); return; }
     var updates = [];
     var recs = [];
@@ -274,7 +301,7 @@
         card.className = 'tsw-msg bot tsw-book';
         card.innerHTML = '<b>Here\'s what I\'ll send to our Service Setters office</b><br><span style="font-size:12.5px">Check it over — nothing is sent until you tap “Looks right — send it”.</span><br>' + rows.map(function (r) {
           return r[0] + ': <b>' + esc(r[1]) + '</b>';
-        }).join('<br>') + '<br><span style="font-size:12.5px">$99 diagnostic, collected at booking, credited toward your repair. A Service Setter confirms by text.</span><br><button type="button" id="tswBookBtn"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.8l5.2 5.2L20 6.8"/><circle cx="19" cy="17.5" r="1.15" fill="#E8322E" stroke="none"/></svg> Looks right — send it</button><button type="button" class="tsw-fix" id="tswFixBtn">Fix something</button>';
+        }).join('<br>') + '<br><span style="font-size:12.5px">' + (TSW_CLEANOUT ? 'A Service Setter confirms your dryer vent cleaning by text. Questions: call 954-931-7997.' : '$99 diagnostic, collected at booking, credited toward your repair. A Service Setter confirms by text.') + '</span><br><button type="button" id="tswBookBtn"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.8l5.2 5.2L20 6.8"/><circle cx="19" cy="17.5" r="1.15" fill="#E8322E" stroke="none"/></svg> Looks right — send it</button><button type="button" class="tsw-fix" id="tswFixBtn">Fix something</button>';
         body.appendChild(card);
         body.scrollTop = body.scrollHeight;
         card.querySelector('#tswBookBtn').addEventListener('click', bookIt);
@@ -407,9 +434,11 @@
        the via so the booking attributes to its own surface instead
        of the flagship. Inert on the flagship host itself. */
     try {
+      if (TSW_CLEANOUT) bookPayload.via = 'cleanoutvents.com';
       if (!bookPayload.via) {
         var host = String(location.hostname || '').toLowerCase();
         if (host.indexOf('pepperlists') > -1) bookPayload.via = 'pepperlists.com';
+        if (host.indexOf('cleanoutvents') > -1) bookPayload.via = 'cleanoutvents.com';
       }
     } catch (e) {}
     post('/speedy/book', bookPayload).then(function (j) {
@@ -425,7 +454,7 @@
       card.querySelector('[data-r="email"]').addEventListener('click', function () { sendReceipt('email'); });
       card.querySelector('[data-r="sms"]').addEventListener('click', function () { sendReceipt('sms'); });
     }).catch(function (e) {
-      addMsg('That booking did not go through (' + esc(e.message) + '). You can use the booking form on this site, or call 844-460-7038.', false);
+      addMsg('That booking did not go through (' + esc(e.message) + '). You can use the booking form on this site, or call ' + TSW_PHONE + '.', false);
     });
   }
   function sendReceipt(channel) {
@@ -433,7 +462,7 @@
     post('/speedy/send-receipt', { reference: bookedRef, phone: bookedPhone, channel: channel }).then(function (j) {
       addMsg('<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12V20l-2-1.4L14 20l-2-1.4L10 20l-2-1.4L6 20z"/><path d="M9 8h6M9 11.4h6" stroke="#E8322E"/></svg> ' + esc((j.data && j.data.message) || 'Done.'), false);
     }).catch(function (e) {
-      addMsg('<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12V20l-2-1.4L14 20l-2-1.4L10 20l-2-1.4L6 20z"/><path d="M9 8h6M9 11.4h6" stroke="#E8322E"/></svg> That did not go through: ' + esc(e.message) + '. Call 844-460-7038 and we will send it by phone.', false);
+      addMsg('<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12V20l-2-1.4L14 20l-2-1.4L10 20l-2-1.4L6 20z"/><path d="M9 8h6M9 11.4h6" stroke="#E8322E"/></svg> That did not go through: ' + esc(e.message) + '. Call ' + TSW_PHONE + ' and we will send it by phone.', false);
     });
   }
 
@@ -456,7 +485,7 @@
     }).catch(function () {
       t.remove();
       typing = false;
-      addMsg('Speedy hit a connection snag just now. For the fastest help, call dispatch at 844-460-7038 — or try me again in a moment.', false);
+      addMsg('Speedy hit a connection snag just now. For the fastest help, call ' + (TSW_CLEANOUT ? 'Cleanout Vents' : 'dispatch') + ' at ' + TSW_PHONE + ' — or try me again in a moment.', false);
     });
   }
 
@@ -467,7 +496,7 @@
     var f = file.files && file.files[0];
     file.value = '';
     if (!f) return;
-    addMsg('<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5V6.8A2.8 2.8 0 0 1 6.8 4h1.7M15.5 4h1.7A2.8 2.8 0 0 1 20 6.8v1.7M20 15.5v1.7a2.8 2.8 0 0 1-2.8 2.8h-1.7M8.5 20H6.8A2.8 2.8 0 0 1 4 17.2v-1.7"/><circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="1.15" fill="#E8322E" stroke="none"/></svg> Sent a photo of my appliance', true);
+    addMsg('<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5V6.8A2.8 2.8 0 0 1 6.8 4h1.7M15.5 4h1.7A2.8 2.8 0 0 1 20 6.8v1.7M20 15.5v1.7a2.8 2.8 0 0 1-2.8 2.8h-1.7M8.5 20H6.8A2.8 2.8 0 0 1 4 17.2v-1.7"/><circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="1.15" fill="#E8322E" stroke="none"/></svg> ' + (TSW_CLEANOUT ? 'Sent a photo of my dryer vent' : 'Sent a photo of my appliance'), true);
     var r = new FileReader();
     r.onload = function (ev) {
       var img = new Image();
@@ -478,13 +507,13 @@
         cv.width = Math.round(img.naturalWidth * sc);
         cv.height = Math.round(img.naturalHeight * sc);
         cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
-        post('/speedy/diagnose', { imageDataUrl: cv.toDataURL('image/jpeg', 0.82), note: 'Photo sent by a customer in the Speedy chat', sessionId: chatSessionId(), source: chatSource() }, true).then(function (j) {
+        post('/speedy/diagnose', { imageDataUrl: cv.toDataURL('image/jpeg', 0.82), note: TSW_CLEANOUT ? 'Photo sent by a customer in the Cleanout Vents Speedy chat' : 'Photo sent by a customer in the Speedy chat', sessionId: chatSessionId(), source: chatSource() }, true).then(function (j) {
           var rep = (j.data && (j.data.reply || j.data.summary || j.data.text)) || '';
           addMsg(rep
-            ? '<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5V6.8A2.8 2.8 0 0 1 6.8 4h1.7M15.5 4h1.7A2.8 2.8 0 0 1 20 6.8v1.7M20 15.5v1.7a2.8 2.8 0 0 1-2.8 2.8h-1.7M8.5 20H6.8A2.8 2.8 0 0 1 4 17.2v-1.7"/><circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="1.15" fill="#E8322E" stroke="none"/></svg> Speedy\'s first look: ' + fmtBot(rep) + ' A technician confirms the diagnosis on site — Speedy never certifies a repair is safe. Want me to book the $99 diagnostic visit?'
-            : '<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5V6.8A2.8 2.8 0 0 1 6.8 4h1.7M15.5 4h1.7A2.8 2.8 0 0 1 20 6.8v1.7M20 15.5v1.7a2.8 2.8 0 0 1-2.8 2.8h-1.7M8.5 20H6.8A2.8 2.8 0 0 1 4 17.2v-1.7"/><circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="1.15" fill="#E8322E" stroke="none"/></svg> I received your photo but could not read it clearly — a technician will review it in person. Want me to book the $99 diagnostic visit?', false);
+            ? '<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5V6.8A2.8 2.8 0 0 1 6.8 4h1.7M15.5 4h1.7A2.8 2.8 0 0 1 20 6.8v1.7M20 15.5v1.7a2.8 2.8 0 0 1-2.8 2.8h-1.7M8.5 20H6.8A2.8 2.8 0 0 1 4 17.2v-1.7"/><circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="1.15" fill="#E8322E" stroke="none"/></svg> Speedy\'s first look: ' + fmtBot(rep) + ' A technician confirms the diagnosis on site — Speedy never certifies a repair is safe. ' + (TSW_CLEANOUT ? 'Want me to book your dryer vent cleaning?' : 'Want me to book the $99 diagnostic visit?')
+            : '<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5V6.8A2.8 2.8 0 0 1 6.8 4h1.7M15.5 4h1.7A2.8 2.8 0 0 1 20 6.8v1.7M20 15.5v1.7a2.8 2.8 0 0 1-2.8 2.8h-1.7M8.5 20H6.8A2.8 2.8 0 0 1 4 17.2v-1.7"/><circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="1.15" fill="#E8322E" stroke="none"/></svg> I received your photo but could not read it clearly — a technician will review it in person. ' + (TSW_CLEANOUT ? 'Want me to book your dryer vent cleaning?' : 'Want me to book the $99 diagnostic visit?'), false);
         }).catch(function () {
-          addMsg('<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5V6.8A2.8 2.8 0 0 1 6.8 4h1.7M15.5 4h1.7A2.8 2.8 0 0 1 20 6.8v1.7M20 15.5v1.7a2.8 2.8 0 0 1-2.8 2.8h-1.7M8.5 20H6.8A2.8 2.8 0 0 1 4 17.2v-1.7"/><circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="1.15" fill="#E8322E" stroke="none"/></svg> Speedy could not read that photo just now — book the visit and the technician will diagnose on site, or call 844-460-7038.', false);
+          addMsg('<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5V6.8A2.8 2.8 0 0 1 6.8 4h1.7M15.5 4h1.7A2.8 2.8 0 0 1 20 6.8v1.7M20 15.5v1.7a2.8 2.8 0 0 1-2.8 2.8h-1.7M8.5 20H6.8A2.8 2.8 0 0 1 4 17.2v-1.7"/><circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="1.15" fill="#E8322E" stroke="none"/></svg> Speedy could not read that photo just now — book the visit and the technician will check it on site, or call ' + TSW_PHONE + '.', false);
         });
       };
       img.src = ev.target.result;
@@ -512,29 +541,66 @@
     else if (err === 'no-speech') sayVoice('I didn\'t hear anything that time. Tap the mic and try again — typing always works too.');
     else sayVoice('Voice hit a snag just now. You can type instead — that always works.');
   }
+  var abortVoice = function () {}; /* PT-441: panel close aborts a live mic (assigned below when SR exists) */
   if (!SR) {
     mic.addEventListener('click', function () {
       addMsg('<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.2v3.6M8.3 7.4v9.2M15.7 7.4v9.2M19.5 10.2v3.6"/><path d="M12 4.8v14.4" stroke="#E8322E"/></svg> Voice isn\'t available on this browser — you can type instead, and I\'ll book you the same way. (Voice works in Chrome on desktop and Android.) If this page is open inside another app, opening it in Chrome makes voice work.', false);
     });
   } else {
-    var rec = null, listening = false, voiceBase = '';
+    /* PT-441 mic upgrades: visible Listening placeholder + aria-pressed, 8s no-speech timeout, abort on panel close/Escape, start-failure + empty-end messages - never silent. voiceError + permission pre-check kept. */
+    var rec = null, listening = false, voiceBase = '', session = 0, heard = false, errored = false, silentAbort = false, ended = true, voiceTimer = null, oldPlaceholder = '', oldTitle = '';
+    mic.setAttribute('aria-pressed', 'false');
+    function finishVoice(my) {
+      if (my !== session || ended) return false;
+      ended = true; listening = false;
+      if (voiceTimer) { clearTimeout(voiceTimer); voiceTimer = null; }
+      mic.classList.remove('rec'); mic.setAttribute('aria-pressed', 'false');
+      input.placeholder = oldPlaceholder; mic.title = oldTitle;
+      return true;
+    }
+    abortVoice = function () {
+      if (!listening) return;
+      silentAbort = true;
+      var my = session;
+      try { if (rec) rec.abort(); } catch (e) {}
+      finishVoice(my);
+    };
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') abortVoice(); });
     function startVoice() {
+      var my = ++session;
+      heard = false; errored = false; silentAbort = false; ended = false;
       rec = new SR();
       rec.lang = 'en-US';
       rec.interimResults = true;
       rec.maxAlternatives = 1;
       voiceBase = input.value.replace(/\s+$/, '');
+      oldPlaceholder = input.placeholder; oldTitle = mic.title;
       rec.onresult = function (e) {
+        if (my !== session) return;
         var fin = '', interim = '';
         for (var i = 0; i < e.results.length; i++) {
           if (e.results[i].isFinal) fin += e.results[i][0].transcript; else interim += e.results[i][0].transcript;
         }
+        if (fin || interim) { heard = true; if (voiceTimer) { clearTimeout(voiceTimer); voiceTimer = null; } }
         input.value = (voiceBase ? voiceBase + ' ' : '') + fin + interim;
         input.focus();
       };
-      rec.onend = function () { listening = false; mic.classList.remove('rec'); };
-      rec.onerror = function (e) { rec.onend(); voiceError(e); };
-      try { rec.start(); listening = true; mic.classList.add('rec'); } catch (e) {}
+      rec.onend = function () {
+        if (my !== session) return;
+        var wasHeard = heard, wasError = errored, wasSilent = silentAbort;
+        if (finishVoice(my) && !wasHeard && !wasError && !wasSilent) sayVoice('Voice stopped before I heard anything. Tap the mic and try again — or type instead, that always works.');
+      };
+      rec.onerror = function (e) { if (my !== session) return; errored = true; finishVoice(my); voiceError(e); };
+      try {
+        rec.start(); listening = true; mic.classList.add('rec'); mic.setAttribute('aria-pressed', 'true');
+        input.placeholder = 'Listening… speak now'; mic.title = 'Listening… tap the mic to stop';
+        voiceTimer = setTimeout(function () {
+          if (my !== session || !listening || heard) return;
+          errored = true; sayVoice('I didn\'t hear anything that time. Tap the mic and try again — typing always works too.');
+          try { if (rec) rec.abort(); } catch (e) {}
+          finishVoice(my);
+        }, 8000);
+      } catch (e) { errored = true; finishVoice(my); sayVoice('Voice could not start just now. Tap the mic to try again — or type instead, that always works.'); }
     }
     mic.addEventListener('click', function () {
       if (listening) { try { rec.stop(); } catch (e) {} return; }
@@ -553,13 +619,13 @@
     e.preventDefault();
     send(input.value);
   });
-  panel.querySelector('.x').addEventListener('click', function () { panel.classList.remove('open'); });
+  panel.querySelector('.x').addEventListener('click', function () { abortVoice(); panel.classList.remove('open'); });
 
   function openPanel() {
     panel.classList.add('open');
     if (!greeted) {
       greeted = true;
-      addMsg('Hey, I\'m Speedy <svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15.5l1.6-4.4A2 2 0 0 1 6.5 9.7h3.1l1.8-2.4h5.4l2.6 3.4 1.6 4.8M3 15.5h18M3 15.5a2.4 2.4 0 0 0 2.4 2.4h1M21 15.5a2.4 2.4 0 0 1-2.4 2.4h-1"/><circle cx="7.6" cy="17.9" r="1.8"/><circle cx="16.4" cy="17.9" r="1.8"/><path d="M11.3 9.7h6" stroke="#E8322E"/></svg> — Top Speed\'s Assistant Manager. Ask me about the $99 diagnostic, your city, or a broken appliance — or say "book" and I\'ll walk you to an appointment. You can type, talk (<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.2v3.6M8.3 7.4v9.2M15.7 7.4v9.2M19.5 10.2v3.6"/><path d="M12 4.8v14.4" stroke="#E8322E"/></svg>), or send a photo (<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5V6.8A2.8 2.8 0 0 1 6.8 4h1.7M15.5 4h1.7A2.8 2.8 0 0 1 20 6.8v1.7M20 15.5v1.7a2.8 2.8 0 0 1-2.8 2.8h-1.7M8.5 20H6.8A2.8 2.8 0 0 1 4 17.2v-1.7"/><circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="1.15" fill="#E8322E" stroke="none"/></svg>).', false);
+      addMsg('Hey, I\'m Speedy <svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15.5l1.6-4.4A2 2 0 0 1 6.5 9.7h3.1l1.8-2.4h5.4l2.6 3.4 1.6 4.8M3 15.5h18M3 15.5a2.4 2.4 0 0 0 2.4 2.4h1M21 15.5a2.4 2.4 0 0 1-2.4 2.4h-1"/><circle cx="7.6" cy="17.9" r="1.8"/><circle cx="16.4" cy="17.9" r="1.8"/><path d="M11.3 9.7h6" stroke="#E8322E"/></svg> ' + (TSW_CLEANOUT ? '— here for Cleanout Vents dryer vent cleaning. Ask me about vent cleaning or your service area — or say "book" and I\'ll walk you to a cleaning appointment. You can also call 954-931-7997.' : '— Top Speed\'s Assistant Manager. Ask me about the $99 diagnostic, your city, or a broken appliance — or say "book" and I\'ll walk you to an appointment.') + ' You can type, talk (<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.2v3.6M8.3 7.4v9.2M15.7 7.4v9.2M19.5 10.2v3.6"/><path d="M12 4.8v14.4" stroke="#E8322E"/></svg>), or send a photo (<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5V6.8A2.8 2.8 0 0 1 6.8 4h1.7M15.5 4h1.7A2.8 2.8 0 0 1 20 6.8v1.7M20 15.5v1.7a2.8 2.8 0 0 1-2.8 2.8h-1.7M8.5 20H6.8A2.8 2.8 0 0 1 4 17.2v-1.7"/><circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="1.15" fill="#E8322E" stroke="none"/></svg>).', false);
       loadRecs();
     }
     setTimeout(function () { input.focus(); }, 80);
@@ -567,7 +633,7 @@
   window.TSOpenSpeedy = openPanel;
   window.addEventListener('ts-open-speedy', openPanel);
   btn.addEventListener('click', function () {
-    if (panel.classList.contains('open')) panel.classList.remove('open');
+    if (panel.classList.contains('open')) { abortVoice(); panel.classList.remove('open'); }
     else openPanel();
   });
 })();

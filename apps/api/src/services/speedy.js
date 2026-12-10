@@ -663,11 +663,11 @@ function logChatTiming(path, rounds, startedAt) {
 /* --------------------------------- chat ---------------------------------- */
 
 /** history: prior turns [{ role: 'user'|'assistant', content }], oldest first. */
-export async function speedyChat({ message, history = [], language, userId = null } = {}) {
+export async function speedyChat({ message, history = [], language, userId = null, source = null } = {}) {
   const startedAt = Date.now();
   // Governance layer 1: the deterministic pre-screen. A matched category
   // is answered by policy (and its action performed) without the model.
-  const gated = governanceGate(message);
+  const gated = governanceGate(message, source);
   if (gated) {
     logChatTiming('governance', 0, startedAt);
     return gated;
@@ -694,9 +694,18 @@ export async function speedyChat({ message, history = [], language, userId = nul
   const baseInstructions = knowledgeSection
     ? `${speedySystemPrompt()}\n${knowledgeSection}`
     : speedySystemPrompt();
-  const instructions = chatLanguage === 'es'
+  const localizedInstructions = chatLanguage === 'es'
     ? `${baseInstructions}\n${SPANISH_SYSTEM_DIRECTIVE}`
     : baseInstructions;
+  // P-110 Cleanout Vents guard: source 'cleanoutvents' (the shared
+  // widget on cleanoutvents.com) overrides every pricing/phone fact
+  // above for this conversation — dryer vent cleaning only, the
+  // Cleanout Vents phone, and NEVER the $99 diagnostic, the 844
+  // number, or any vent price. Appended last so it outranks the
+  // standing prompt; all other sources are byte-identical to before.
+  const instructions = source === 'cleanoutvents'
+    ? `${localizedInstructions}\nCLEANOUT VENTS OVERRIDE — this conversation is on cleanoutvents.com, the dryer vent cleaning service. You are helping with dryer vent cleaning only. The phone number for this service is 954-931-7997; never give the (844) 460-7038 number in this conversation. NEVER mention the $99 diagnostic, a diagnostic fee, or any price at all — Cleanout Vents has no published vent price, and no price may be quoted, estimated, or implied in this chat. If asked about cost, say plainly that pricing is confirmed by the team when they confirm the appointment, and offer to book or give 954-931-7997. To book a cleaning, collect step by step: name, phone, city, ZIP, and what they need (for example dryer vent cleaning, long dry times, or lint buildup); then summarize and say the team will confirm by text. Never promise a specific arrival time.`
+    : localizedInstructions;
 
   // Fast path: informational questions are answered from the knowledge
   // base in the system prompt — one Responses call, NO tools attached,
@@ -806,7 +815,7 @@ const DIAGNOSIS_FORMAT = {
   },
 };
 
-function renderDiagnosis(diagnosis) {
+function renderDiagnosis(diagnosis, source = null) {
   const lines = ['Here is my preliminary read from your photo — a first look, not a guaranteed diagnosis.', ''];
   lines.push(`Appliance: ${diagnosis.appliance}`);
   if (diagnosis.visible_findings?.length) {
@@ -826,7 +835,9 @@ function renderDiagnosis(diagnosis) {
     for (const action of diagnosis.safety_actions) lines.push(`• ${action}`);
   }
   lines.push('', diagnosis.next_step);
-  lines.push('', 'The $99 diagnostic visit (credited toward the repair) confirms it in person. Want me to book it? I just need your city and ZIP.');
+  lines.push('', source === 'cleanoutvents'
+    ? 'A technician confirms it in person. Want me to book your dryer vent cleaning? I just need your city and ZIP — or call 954-931-7997.'
+    : 'The $99 diagnostic visit (credited toward the repair) confirms it in person. Want me to book it? I just need your city and ZIP.');
   return lines.join('\n');
 }
 
@@ -861,7 +872,7 @@ export function assertImageDataUrl(value) {
   return value;
 }
 
-export async function speedyDiagnose({ imageUrl, note = '' }) {
+export async function speedyDiagnose({ imageUrl, note = '', source = null }) {
   assertImageDataUrl(imageUrl);
   const promptText =
     'A customer sent this photo of their appliance problem.' +
@@ -893,7 +904,7 @@ export async function speedyDiagnose({ imageUrl, note = '' }) {
         safetyCritical: true,
       });
     }
-    return { reply: renderDiagnosis(diagnosis), model: body.model || openAiConfig().model, diagnosis };
+    return { reply: renderDiagnosis(diagnosis, source), model: body.model || openAiConfig().model, diagnosis };
   } catch (error) {
     // Structured output is the reliable path, not the only one: if the
     // schema call fails for any reason, fall back to a plain read so the

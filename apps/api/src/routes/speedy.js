@@ -154,7 +154,7 @@ router.post('/speedy/chat', optionalAuthenticate, async (req, res) => {
       }));
     }
   } else {
-    result = governanceGate(message);
+    result = governanceGate(message, source);
   }
 
   if (result) {
@@ -172,7 +172,7 @@ router.post('/speedy/chat', optionalAuthenticate, async (req, res) => {
     });
   }
 
-  const fallback = composeFallbackAnswer(message);
+  const fallback = composeFallbackAnswer(message, source);
   const session = await captureSafely(() =>
     captureChatExchange({ sessionId, source, userId, userMessage: message, assistantReply: fallback.reply, answeredBy: 'knowledge-fallback' }),
   );
@@ -199,6 +199,7 @@ router.post('/speedy/diagnose', optionalAuthenticate, async (req, res) => {
     const result = await speedyDiagnose({
       imageUrl: parsed.data.imageDataUrl || parsed.data.imageUrl,
       note: parsed.data.note || '',
+      source: parsed.data.source,
     });
     // Record that a diagnosis happened in this chat session (+ the
     // note text). The image itself is never stored.
@@ -240,7 +241,7 @@ router.post('/speedy/diagnose', optionalAuthenticate, async (req, res) => {
       data: { ...result, sessionId: session?.id || normalizeChatSessionId(parsed.data.sessionId) || undefined },
     });
   } catch (error) {
-    return res.status(502).json({ error: 'Speedy could not read that photo — try again, or call (844) 460-7038', detail: String(error?.message || error) });
+    return res.status(502).json({ error: parsed.data.source === 'cleanoutvents' ? 'Speedy could not read that photo — try again, or call 954-931-7997' : 'Speedy could not read that photo — try again, or call (844) 460-7038', detail: String(error?.message || error) });
   }
 });
 
@@ -333,6 +334,11 @@ router.post('/speedy/book', intakeRateLimit('booking'), async (req, res) => {
   }
   const { customer, city, zip, appliance, issue, preferredWindow, preferredDate, source } = parsed.data;
   const attribution = normalizeAttribution(parsed.data);
+  // P-110 Cleanout Vents: a booking attributed via cleanoutvents.com is
+  // a dryer vent cleaning — it carries NO $99 diagnostic fee and no vent
+  // price is stated anywhere. diagnosticFee 0 + not_collected (null
+  // would be coerced back to 99 by the persistence layer).
+  const isCleanout = attribution?.via === 'cleanoutvents.com';
   // The success body, shared by the real booking at the bottom of
   // this handler and the intake shield's honeypot discard below —
   // the discard must be indistinguishable from a real success.
@@ -345,7 +351,7 @@ router.post('/speedy/book', intakeRateLimit('booking'), async (req, res) => {
     appliance: b.appliance,
     preferredWindow: b.preferredWindow,
     preferredDate: b.preferredDate ?? null,
-    diagnosticFee: 99,
+    diagnosticFee: isCleanout ? null : 99,
     ...(b.areaStatus === 'OUT_OF_AREA'
       ? {
           areaMessage:
@@ -432,10 +438,10 @@ router.post('/speedy/book', intakeRateLimit('booking'), async (req, res) => {
     issue,
     preferredWindow: preferredWindow || null,
     preferredDate: preferredDate || null,
-    diagnosticFee: 99,
+    diagnosticFee: isCleanout ? 0 : 99,
     diagnosticFeeCurrency: 'USD',
-    diagnosticFeeCreditedTowardRepair: true,
-    feeStatus: 'collected_at_booking',
+    diagnosticFeeCreditedTowardRepair: !isCleanout,
+    feeStatus: isCleanout ? 'not_collected' : 'collected_at_booking',
     status: 'PENDING_DISPATCH',
     dispatch: { mode: 'HYBRID', stage: 'AWAITING_MATCH', candidateProviderIds: [], assignmentIds: [] },
     history: [],
@@ -446,7 +452,7 @@ router.post('/speedy/book', intakeRateLimit('booking'), async (req, res) => {
   // priority before it is stored, so the setter queue shows the flag
   // from the first read. Fail-soft by design (the referral idiom).
   await applyCarePriority(booking);
-  addBookingEvent(booking, 'BOOKING_CREATED', booking.source === 'SPEEDY_CHAT' ? 'speedy-chat' : 'web-form', { diagnosticFee: 99, feeStatus: booking.feeStatus, priority: booking.priority || false });
+  addBookingEvent(booking, 'BOOKING_CREATED', booking.source === 'SPEEDY_CHAT' ? 'speedy-chat' : 'web-form', { diagnosticFee: booking.diagnosticFee, feeStatus: booking.feeStatus, priority: booking.priority || false });
   addBookingEvent(booking, 'AREA_RESOLVED', 'service-book', {
     area: resolution.area,
     areaStatus: resolution.areaStatus,

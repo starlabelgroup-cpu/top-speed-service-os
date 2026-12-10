@@ -201,8 +201,22 @@ const THANKS_PATTERN_ES = /\b(gracias|muchas gracias|te agradezco|se agradece)\b
  * knowledge match → general helpful answer. Always returns
  * { reply, kind, entryId } with a non-empty reply.
  */
-export function composeFallbackAnswer(message) {
+export function composeFallbackAnswer(message, source = null) {
   const text = String(message || '').trim();
+  // P-110 Cleanout Vents: the provider-down fallback on the
+  // cleanoutvents surface never quotes the $99 diagnostic, the 844
+  // number, or any vent price — a deterministic vent answer instead
+  // of the appliance knowledge framing below.
+  if (source === 'cleanoutvents') {
+    const esCleanout = detectSpanish(text);
+    return {
+      kind: 'cleanoutvents',
+      entryId: null,
+      reply: esCleanout
+        ? 'Estás hablando con Speedy en Cleanout Vents, el servicio de limpieza del conducto de la secadora. Puedo ayudarte a reservar una limpieza — dime tu ciudad y código postal — o puedes llamar al equipo al 954-931-7997. El precio se confirma cuando el equipo confirma tu cita; no cotizo precios en este chat.'
+        : "You're talking with Speedy on Cleanout Vents, the dryer vent cleaning service. I can help you book a cleaning — just tell me your city and ZIP — or you can reach the team at 954-931-7997. Pricing is confirmed by the team when they confirm your appointment; I don't quote prices in this chat.",
+    };
+  }
   // Spanish (2026-11-20, A5): the composer's canned answers and
   // framing are given in Spanish when the customer writes Spanish.
   // Grounded entry text is quoted as published (English) under a
