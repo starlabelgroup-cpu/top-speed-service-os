@@ -118,7 +118,8 @@
     '.fwb-x:hover{color:#fff}',
     '.fwb-prog{position:absolute;left:0;right:0;bottom:0;height:2px;pointer-events:none}',
     '.fwb-prog i{display:block;height:100%;background:#F5C518;transform-origin:0 50%;transform:scaleX(0)}',
-    '@media(max-width:560px){.fwb-view{height:25px}.fwb-txt{font-size:12.5px}.fwb-cta{font-size:12px;padding:6px 11px}.fwb-in{gap:8px;padding:7px 10px}}',
+    '@media(max-width:560px){.fwb-view{height:38px}.fwb-txt{font-size:12px;line-height:1.3;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.fwb-cta{font-size:12px;padding:6px 11px}.fwb-in{gap:8px;padding:7px 10px}}',
+    '@media(max-width:360px){.fwb-view{height:52px}.fwb-txt{-webkit-line-clamp:3}}',
     '@media (prefers-reduced-motion: reduce){.fwb-slide{transition:none}.fwb-prog{display:none}}',
   ].join('');
   var st = document.createElement('style');
