@@ -43,6 +43,18 @@ import {
   recordEntEvent,
   reserveEntInventory,
 } from '../services/pulseStreetEnterprise.js';
+import { pulseStreetRepo } from '../db/pulseStreetRepo.js';
+import {
+  completeReferral,
+  createProspect,
+  createReferral,
+  listProspects,
+  partnershipConsole,
+  protectionCheck,
+  scoreProspect,
+  setProspectProtection,
+  transitionProspect,
+} from '../services/pulseStreetPartnership.js';
 
 const router = Router();
 const staffGate = [authenticate, requireCompany, requireRole(...STAFF_ROLES)];
@@ -384,6 +396,100 @@ router.get('/pulsestreet/ent/analytics', ...staffGate, async (req, res, next) =>
   try {
     const dashboard = await entDashboard();
     return res.json({ data: { analytics: dashboard.analytics, scoreNote: dashboard.notes.score } });
+  } catch (error) {
+    return handleServiceError(error, res, next);
+  }
+});
+
+
+// ─── Partnership Playbook layer (PT-439) ────────────────────────────
+// PROPOSED planning material; staff-gated; no outreach, no payments
+// (NOT_CONNECTED), bookings stay in Book OS.
+
+const prospectSchema = z.object({
+  name: z.string().min(1).max(200),
+  category: z.string().min(1).max(120),
+  address: z.string().max(400).optional().nullable(),
+  owner: z.string().max(200).optional().nullable(),
+  contact: z.string().max(200).optional().nullable(),
+  trafficEstimate: z.string().max(120).optional().nullable(),
+  tvs: z.number().int().min(0).max(10000).optional().nullable(),
+  counterSpace: z.string().max(200).optional().nullable(),
+  inventory: z.string().max(400).optional().nullable(),
+  territory: z.string().max(20).optional().nullable(),
+  blocked: z.array(z.string().max(120)).max(50).optional(),
+  scores: z.record(z.string(), z.number().int().min(0).max(10)).optional().nullable(),
+});
+
+router.get('/pulsestreet/partnership', ...staffGate, async (req, res, next) => {
+  try {
+    res.json({ data: await partnershipConsole(pulseStreetRepo) });
+  } catch (error) {
+    return handleServiceError(error, res, next);
+  }
+});
+
+router.get('/pulsestreet/partnership/prospects', ...staffGate, async (req, res, next) => {
+  try {
+    res.json({ data: await listProspects(pulseStreetRepo) });
+  } catch (error) {
+    return handleServiceError(error, res, next);
+  }
+});
+
+router.post('/pulsestreet/partnership/prospects', ...staffGate, async (req, res, next) => {
+  try {
+    const parsed = prospectSchema.safeParse(req.body || {});
+    if (!parsed.success) throw fail(400, 'INVALID_PROSPECT', 'Invalid prospect');
+    const result = await createProspect(pulseStreetRepo, parsed.data, actorIdOf(req));
+    return res.status(201).json({ data: result });
+  } catch (error) {
+    return handleServiceError(error, res, next);
+  }
+});
+
+router.post('/pulsestreet/partnership/prospects/:id/status', ...staffGate, async (req, res, next) => {
+  try {
+    const to = String(req.body?.to || '');
+    res.json({ data: await transitionProspect(pulseStreetRepo, req.params.id, to, actorIdOf(req)) });
+  } catch (error) {
+    return handleServiceError(error, res, next);
+  }
+});
+
+router.post('/pulsestreet/partnership/prospects/:id/protect', ...staffGate, async (req, res, next) => {
+  try {
+    const campaigns = await pulseStreetRepo.listCampaigns();
+    res.json({ data: await setProspectProtection(pulseStreetRepo, req.params.id, req.body?.blocked, campaigns) });
+  } catch (error) {
+    return handleServiceError(error, res, next);
+  }
+});
+
+router.post('/pulsestreet/partnership/protection-check', ...staffGate, async (req, res) => {
+  res.json({ data: protectionCheck(req.body || {}) });
+});
+
+router.post('/pulsestreet/partnership/score', ...staffGate, async (req, res, next) => {
+  try {
+    res.json({ data: scoreProspect(req.body?.scores || req.body || {}) });
+  } catch (error) {
+    return handleServiceError(error, res, next);
+  }
+});
+
+router.post('/pulsestreet/partnership/referrals', ...staffGate, async (req, res, next) => {
+  try {
+    const result = await createReferral(pulseStreetRepo, req.body || {});
+    return res.status(201).json({ data: result });
+  } catch (error) {
+    return handleServiceError(error, res, next);
+  }
+});
+
+router.post('/pulsestreet/partnership/referrals/:id/complete', ...staffGate, async (req, res, next) => {
+  try {
+    res.json({ data: await completeReferral(pulseStreetRepo, req.params.id, req.body || {}) });
   } catch (error) {
     return handleServiceError(error, res, next);
   }

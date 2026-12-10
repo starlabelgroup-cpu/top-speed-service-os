@@ -169,6 +169,33 @@
   <p class="meta">Aggregates of recorded events by campaign and type — recorded events, not external market demand.</p>
   <div id="market"></div>
 
+
+  <div class="divhead"><h2>PulseStreet Partnership Playbook</h2><span>PT-439 · PROPOSED planning material — not confirmed partnerships, not adopted rates</span></div>
+  <div class="banner">Partnership honesty labels: every split, price and projection is PROPOSED (Ramone has not adopted them) · payments NOT_CONNECTED · no outreach is sent from here · prospect records are staff-entered and unverified until confirmed independently · bookings stay in Book OS.</div>
+  <div class="tiles" id="ps-tiles"></div>
+  <div id="ps-body"><p class="meta">Loading partnership playbook…</p></div>
+  <div class="grid">
+    <div class="card">
+      <h3>New prospect (staff-entered CRM record)</h3>
+      <div class="formgrid">
+        <div><label>Business name *</label><input id="ps-name" placeholder="Verify independently before outreach"></div>
+        <div><label>Category *</label><input id="ps-category" placeholder="Laundromats"></div>
+        <div><label>Territory</label><select id="ps-territory"><option value="">—</option></select></div>
+        <div><label>Owner / decision maker</label><input id="ps-owner" placeholder="optional"></div>
+        <div><label>Contact</label><input id="ps-contact" placeholder="optional"></div>
+        <div><label>Blocked categories (comma list)</label><input id="ps-blocked" placeholder="competitor categories"></div>
+      </div>
+      <label>Address</label><input id="ps-address" placeholder="optional">
+      <div class="actions"><button id="ps-create">Create prospect record</button></div>
+      <pre class="out" id="ps-out"></pre>
+      <p class="note">Creates a PS-P record in prospect status. This does not contact anyone and does not make them a partner.</p>
+    </div>
+    <div>
+      <h3 class="sub2">Prospects &amp; referrals</h3>
+      <div id="ps-prospects"></div>
+    </div>
+  </div>
+
   <div class="divhead"><h2>PulseStreet Enterprise v2</h2><span>records layer — divisions below; status is a descriptive field, not an enforced lifecycle</span></div>
   <p class="meta" id="ent-notes"></p>
   <div class="tiles" id="ent-tiles"></div>
@@ -486,7 +513,54 @@ document.getElementById('k-create').addEventListener('click', function(){
   post('/pulsestreet/ent/records/' + kind, body).then(function(r){ out('k-out', r.record); return load().then(function(){ return loadKind(); }); }).catch(function(e){ out('k-out', e.message); });
 });
 
-if (!token()) { showErr('You are signed out — this console loads after staff sign-in.'); } else { load().catch(function(e){ showErr(e.message); }); }
+
+function psList(title, rows){ return '<div class="card"><h3>' + esc(title) + '</h3><p class="meta">' + rows.map(esc).join('<br>') + '</p></div>'; }
+function loadPartnership(){
+  return api('/pulsestreet/partnership').then(function(d){
+    var c = d.counts || {};
+    document.getElementById('ps-tiles').innerHTML =
+      '<div class="tile"><b>' + esc(d.acquisitionTotal) + '</b><span>first-wave prospects (plan)</span></div>' +
+      '<div class="tile"><b>' + esc(c.prospects) + '</b><span>prospect records</span></div>' +
+      '<div class="tile"><b>' + esc(c.activePartners) + '</b><span>active partners</span></div>' +
+      '<div class="tile"><b>' + esc(c.referrals) + '</b><span>referral records</span></div>' +
+      '<div class="tile"><b>$' + esc((c.unpaidCreditCents/100).toFixed(2)) + '</b><span>unpaid credits (NOT_CONNECTED)</span></div>';
+    var tsel = document.getElementById('ps-territory');
+    if (tsel.options.length < 2) d.territories.forEach(function(t){ var o=document.createElement('option'); o.value=t.code; o.textContent=t.code+' — '+t.cities.join(', '); tsel.appendChild(o); });
+    var html = '<p class="meta">' + esc(d.notes.proposed) + ' ' + esc(d.notes.payments) + '</p>';
+    html += '<div class="grid">';
+    html += psList('Partner categories & placement', d.partnerCategories.map(function(r){ return r.category + ': ' + r.placements.join(', ') + ' · decision: ' + r.decisionMaker; }));
+    html += psList('Acquisition order (81 prospects, owner-operated first)', d.acquisitionOrder.map(function(r){ return r.category + ' — ' + r.prospects; }));
+    html += psList('Share models', d.shareModels.map(function(r){ return r.model + ' — ' + r.meaning; }));
+    html += psList('Partner protection (enforced pre-publication)', d.protectionRules.map(function(r){ return r.category + ': ' + r.rule; }));
+    html += psList('Founding offer (PROPOSED)', [d.foundingOffer.terms, 'Pitch: ' + d.foundingOffer.pitch]);
+    html += psList('Proposed terms', d.proposedTerms.map(function(r){ return r.model + ': ' + r.terms; }).concat(['Agreement: ' + d.agreementChecklist.join(', ')]));
+    html += psList('Partner levels (PROPOSED bands)', d.partnerLevels.map(function(r){ return r.level + ' — ' + r.surface + ' — ' + r.proposedBand; }));
+    html += psList('Territories', d.territories.map(function(r){ return r.code + ': ' + r.cities.join(', '); }));
+    html += psList('90-day schedule', d.schedule90.map(function(r){ return 'Days ' + r.days + ': ' + r.goal; }));
+    html += psList('Test pricing (PROPOSED)', d.testPricing.map(function(r){ return r.item + ': ' + r.proposed; }));
+    html += psList('Gateway partners & anchors', d.gatewayPartners.concat(['Anchor order: ' + d.anchorOrder.join(' > ')]));
+    html += psList('Industry programs (PROPOSED)', d.industryPrograms.map(function(r){ return r.name; }).concat([d.circularEconomy]));
+    html += psList('Cross-links', d.crossLinks.map(function(r){ return r.system + ' (' + r.path + ') — ' + r.relation; }));
+    html += psList('Unverified named prospects — no outreach completed', d.unverifiedProspects.map(function(r){ return r.name + ' — ' + r.status; }));
+    html += '</div>';
+    document.getElementById('ps-body').innerHTML = html;
+    var ph = (d.prospects || []).map(function(pr){
+      return '<div class="card"><h3>' + esc(pr.name) + ' <span class="chip">' + esc(pr.partnerRef) + '</span> <span class="chip">' + esc(pr.status) + '</span></h3><p class="meta">' + esc(pr.category) + (pr.territory ? ' · ' + esc(pr.territory) : '') + ' · unverified staff record</p></div>';
+    }).join('');
+    document.getElementById('ps-prospects').innerHTML = ph || '<p class="meta">No prospect records yet — the playbook plan above is ready; records start when staff enter verified prospects.</p>';
+  });
+}
+document.getElementById('ps-create').addEventListener('click', function(){
+  var body = { name: val('ps-name'), category: val('ps-category') };
+  if (val('ps-territory')) body.territory = val('ps-territory');
+  if (val('ps-owner')) body.owner = val('ps-owner');
+  if (val('ps-contact')) body.contact = val('ps-contact');
+  if (val('ps-address')) body.address = val('ps-address');
+  var blocked = csv('ps-blocked'); if (blocked.length) body.blocked = blocked;
+  post('/pulsestreet/partnership/prospects', body).then(function(r){ out('ps-out', r.prospect); return loadPartnership(); }).catch(function(e){ out('ps-out', e.message); });
+});
+
+if (!token()) { showErr('You are signed out — this console loads after staff sign-in.'); } else { load().catch(function(e){ showErr(e.message); }); loadPartnership().catch(function(e){ showErr(e.message); }); }
 </script>
 </body>
 </html>
