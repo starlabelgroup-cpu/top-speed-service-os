@@ -46,15 +46,18 @@
 //    payment. No keys are wired, no payment is ever processed here.
 //
 // Standing honesty rules for this module:
-//  - BookPOS processes NO payments — no card, no NFC, no Telpo
-//    payments. It is a booking / qualification terminal.
+//  - BookPOS itself processes NO payments today. Square is the
+//    chosen planned device/payment front end (Ramone, 2026-12-10),
+//    but it is NOT_CONNECTED and NOT_CERTIFIED IN BOOKPOS until the
+//    owner gates and a test transaction are complete.
 //  - Book OS remains the single booking authority. BookPOS creates
 //    NO Book OS bookings: a confirmed BookPOS request or kiosk
 //    booking carries an optional Book OS booking reference as a
 //    RECORDED LINK only, entered by staff.
 //  - The hardware capability registry is a capability boundary:
-//    every vendor capability reads UNAVAILABLE / NOT_CERTIFIED —
-//    there is no vendor bridge, SDK or certified hardware support
+//    Square is primary and PLANNED / NOT_CONNECTED / NOT_CERTIFIED
+//    IN BOOKPOS; secondary vendors read UNAVAILABLE / NOT_CERTIFIED.
+//    There is no vendor bridge, SDK or certified hardware support
 //    in this build, and no SDK method is invented.
 //  - Ad impression/click counts are DEVICE-REPORTED, NOT VERIFIED
 //    audience counts, wherever they are shown.
@@ -185,6 +188,52 @@ export const BOOKPOS_HARDWARE_VENDORS = [
 
 export const BOOKPOS_HARDWARE_CAPABILITIES = ['print', 'scan', 'tap', 'pay'];
 
+// Ramone's chosen hardware direction (2026-12-10): Square Stand +
+// compatible iPad for customer / partner locations, and Square
+// handheld/terminal devices for Top Connect field reps. This is a
+// provisioning and planning registry only — no Square account,
+// credentials, SDK, hardware bridge or payment rail is connected.
+export const BOOKPOS_SQUARE_STATUS =
+  'PLANNED / NOT_CONNECTED / NOT_CERTIFIED IN BOOKPOS';
+
+export const BOOKPOS_DEVICE_PRESETS = [
+  {
+    id: 'square-stand',
+    vendor: 'Square',
+    model: 'Square Stand',
+    role: 'Customer / partner kiosk or counter',
+    use: 'Compatible iPad required; Square Appointments is the planned booking front end and Square the planned service-call payment front end.',
+    status: BOOKPOS_SQUARE_STATUS,
+  },
+  {
+    id: 'square-handheld',
+    vendor: 'Square',
+    model: 'Square Handheld',
+    role: 'Top Connect field rep',
+    use: 'Planned pocketable field device for canvass booking and payment.',
+    status: BOOKPOS_SQUARE_STATUS,
+  },
+  {
+    id: 'square-terminal',
+    vendor: 'Square',
+    model: 'Square Terminal',
+    role: 'Top Connect field rep / portable counter',
+    use: 'Planned portable terminal for field booking, payment and receipts.',
+    status: BOOKPOS_SQUARE_STATUS,
+  },
+];
+
+export const BOOKPOS_SQUARE_HARDWARE = {
+  vendor: 'Square',
+  direction: 'PRIMARY — CHOSEN HARDWARE DIRECTION',
+  status: BOOKPOS_SQUARE_STATUS,
+  summary:
+    'Square Stand + compatible iPad for customer / partner locations; Square Appointments planned as the booking front end; Square planned as the service-call payment front end; Square handheld/terminal devices planned for Top Connect field reps.',
+  gates:
+    'Not live until Ramone completes the Square account, banking/payment setup, hardware purchase, iPad compatibility check, credentials/OAuth or API access, and a test transaction.',
+  devices: BOOKPOS_DEVICE_PRESETS,
+};
+
 // Port of adapters/hardware.mjs invoke() with NO bridge supplied:
 // the source throws `${vendor}: ${capability} unavailable`, and
 // every capability in this build takes exactly that path.
@@ -193,15 +242,33 @@ export function bookposHardwareInvoke(vendor, capability) {
 }
 
 export function bookposHardwareRegistry() {
-  return BOOKPOS_HARDWARE_VENDORS.map((vendor) => ({
-    vendor,
-    capabilities: Object.fromEntries(
-      BOOKPOS_HARDWARE_CAPABILITIES.map((capability) => [
-        capability,
-        'UNAVAILABLE / NOT_CERTIFIED',
-      ]),
-    ),
-  }));
+  const orderedVendors = [
+    'Square',
+    ...BOOKPOS_HARDWARE_VENDORS.filter((vendor) => vendor !== 'Square'),
+  ];
+  return orderedVendors.map((vendor) => {
+    const isSquare = vendor === 'Square';
+    return {
+      vendor,
+      direction: isSquare
+        ? BOOKPOS_SQUARE_HARDWARE.direction
+        : 'SECONDARY — NOT CHOSEN',
+      status: isSquare ? BOOKPOS_SQUARE_STATUS : 'UNAVAILABLE / NOT_CERTIFIED',
+      ...(isSquare
+        ? {
+            summary: BOOKPOS_SQUARE_HARDWARE.summary,
+            gates: BOOKPOS_SQUARE_HARDWARE.gates,
+            devices: BOOKPOS_DEVICE_PRESETS,
+          }
+        : {}),
+      capabilities: Object.fromEntries(
+        BOOKPOS_HARDWARE_CAPABILITIES.map((capability) => [
+          capability,
+          isSquare ? BOOKPOS_SQUARE_STATUS : 'UNAVAILABLE / NOT_CERTIFIED',
+        ]),
+      ),
+    };
+  });
 }
 
 // ─── Fleet role mapping ─────────────────────────────────────────────
@@ -292,7 +359,9 @@ export const bookposUserDirectory = {
 
 export const BOOKPOS_LABELS = {
   payments:
-    'BookPOS processes NO payments — no card, no NFC, no Telpo payments. It is a booking and qualification terminal.',
+    'BookPOS itself processes NO payments today. Square is the planned device/payment front end and is NOT_CONNECTED / NOT_CERTIFIED IN BOOKPOS; no card, NFC or terminal payment can be taken here yet.',
+  square:
+    'Square is the chosen primary hardware direction: Square Stand + compatible iPad for customer / partner locations, Square Appointments as the planned booking front end, Square as the planned service-call payment front end, and Square handheld/terminal devices for Top Connect field reps. Status: PLANNED / NOT_CONNECTED / NOT_CERTIFIED IN BOOKPOS.',
   bookOs:
     'Book OS is the single booking authority. BookPOS creates no Book OS bookings — a confirmed BookPOS request or kiosk booking carries an optional Book OS booking reference as a recorded link only, entered by staff.',
   slotGaps:
@@ -310,6 +379,12 @@ export const BOOKPOS_LABELS = {
 
 export const BOOKPOS_INTEGRATIONS = [
   {
+    label:
+      'Square Stand + compatible iPad / Square Appointments / Square service-call payments / Square handheld-terminal field devices',
+    status:
+      'PLANNED / NOT_CONNECTED / NOT_CERTIFIED IN BOOKPOS — chosen primary hardware direction; owner account, banking, hardware, iPad, credential and test-transaction gates outstanding',
+  },
+  {
     label: 'Top Connect ingest (verified voice/SMS/web events → BookPOS requests, stable source IDs)',
     status: 'NOT_CONNECTED — planned contract (BookPOS Mobile INTEGRATIONS.md)',
   },
@@ -326,8 +401,8 @@ export const BOOKPOS_INTEGRATIONS = [
     status: 'NOT_CONNECTED — planned contract (technician identities resolve against Service OS users today)',
   },
   {
-    label: 'Telpo / SUNMI / PAX / Clover / Square / Elo / NEXGO / Ingenico / Verifone hardware (vendor SDKs, printer/display/NFC)',
-    status: 'NOT_CERTIFIED — capability boundary only; every capability UNAVAILABLE in this build',
+    label: 'Secondary Telpo / SUNMI / PAX / Clover / Elo / Stripe / NEXGO / Ingenico / Verifone hardware (vendor SDKs, printer/display/NFC)',
+    status: 'UNAVAILABLE / NOT_CERTIFIED — capability boundary only; no secondary capability is live in this build',
   },
   {
     label:
@@ -685,7 +760,7 @@ export function bookposCheckoutUnavailable() {
   throw fail(
     503,
     'PAYMENTS_NOT_CONNECTED',
-    'Payments are NOT_CONNECTED in BookPOS — Stripe checkout is a documented contract only; no payment can be taken here.',
+    'Payments are NOT_CONNECTED in BookPOS — Square is the planned device/payment front end but is not connected or certified here; Stripe remains a documented secondary contract only. No payment can be taken here.',
   );
 }
 
@@ -721,6 +796,8 @@ export async function bookposConsole(actor) {
     labels: BOOKPOS_LABELS,
     integrations: BOOKPOS_INTEGRATIONS,
     hardware: bookposHardwareRegistry(),
+    squareHardware: BOOKPOS_SQUARE_HARDWARE,
+    devicePresets: BOOKPOS_DEVICE_PRESETS,
   };
 }
 

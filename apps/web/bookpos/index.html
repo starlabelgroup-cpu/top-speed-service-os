@@ -57,7 +57,7 @@
     <p class="sub">The field terminal system for Top Connect, Service Setters, Top Speed Techs and Service Dispatchers — the Mobile request pipeline plus the Kiosk/Merchant layer, on the one Service OS backend.</p>
   </header>
 
-  <div class="banner">BookPOS processes NO payments — no card, no NFC, no Telpo payments. It is a booking and qualification terminal. Deposits record NOT_REQUIRED; Stripe checkout is a NOT_CONNECTED contract only.</div>
+  <div class="banner">BookPOS itself processes NO payments today. Square is the chosen planned device/payment front end — Square Stand + compatible iPad for customer / partner locations and Square handheld/terminal devices for Top Connect field reps — but Square is NOT_CONNECTED / NOT_CERTIFIED IN BOOKPOS. Deposits record NOT_REQUIRED; no card, NFC or terminal payment can be taken here yet.</div>
   <div class="banner">Book OS is the single booking authority. BookPOS creates no Book OS bookings — a confirmed BookPOS request or kiosk booking carries an optional Book OS booking reference as a recorded link only, entered by staff.</div>
 
   <div id="errbox"></div>
@@ -85,7 +85,7 @@
   <div id="kiosk"></div>
 
   <h2 class="sec">Hardware capability registry</h2>
-  <div class="card"><p class="meta">A capability boundary, not vendor support: no vendor bridge or SDK exists in this build, so every capability reads <b>UNAVAILABLE / NOT_CERTIFIED</b>. No hardware claim is made for any vendor.</p><div id="hardware"></div></div>
+  <div class="card"><p class="meta"><b>Square is the primary chosen hardware direction</b>, but this remains a capability boundary, not live vendor support: Square reads <b>PLANNED / NOT_CONNECTED / NOT_CERTIFIED IN BOOKPOS</b>, and secondary vendors read <b>UNAVAILABLE / NOT_CERTIFIED</b>. No print, scan, tap or pay capability is live.</p><div id="hardware"></div></div>
 
   <h2 class="sec">Integration contracts</h2>
   <div class="card" id="integrations"></div>
@@ -202,10 +202,11 @@ function renderKiosk(){
   }
   h += '</div>';
   // Devices
-  h += '<div class="card"><h3>Kiosk devices</h3><p class="meta">Device tokens are shown ONCE at provisioning and stored SHA-256 hashed only. Revoking a device fails its token auth immediately. Model / vendor are labels — no hardware is connected or certified.</p>';
+  h += '<div class="card"><h3>Kiosk devices</h3><p class="meta">Device tokens are shown ONCE at provisioning and stored SHA-256 hashed only. Revoking a device fails its token auth immediately. Square presets are provisioning labels only — no Square hardware is connected or certified in BookPOS.</p>';
   STATE.devices.forEach(function(d){ h += '<p class="meta"><b>' + esc(d.model) + '</b> (' + esc(d.vendor) + ')' + (d.isDemo ? ' <span class="chip warn">DEMO</span>' : '') + ' — partner ' + esc(d.partnerName || '') + ' · ' + (d.active ? '<span class="ok">active</span>' : '<span class="bad">revoked</span>') + ' · last seen ' + (d.lastSeen ? esc(new Date(d.lastSeen).toLocaleString()) : 'never') + (d.active && isAdmin() ? ' <button data-revoke="' + d.id + '">Revoke</button>' : '') + '</p>'; });
   if (isAdmin()){
-    h += '<form id="fDevice"><div class="formgrid"><div><label>Partner</label><select name="merchant_id">' + partnerOptions() + '</select></div><div><label>Model (label)</label><input name="model" required placeholder="Telpo K20"></div><div><label>Vendor (label)</label><input name="vendor" placeholder="SUNMI"></div></div><div class="actions"><button type="submit">Provision device (token shown once)</button></div></form>';
+    var presets = (STATE.console && STATE.console.devicePresets) || [];
+    h += '<form id="fDevice"><div class="formgrid"><div><label>Partner</label><select name="merchant_id">' + partnerOptions() + '</select></div><div><label>Square preset (planned / not connected)</label><select id="fDevicePreset">' + presets.map(function(p){ return '<option value="' + esc(p.id) + '">' + esc(p.model) + ' — ' + esc(p.role) + '</option>'; }).join('') + '<option value="">Custom label</option></select></div><div><label>Model (label)</label><input id="fDeviceModel" name="model" required value="Square Stand"></div><div><label>Vendor (label)</label><input id="fDeviceVendor" name="vendor" value="Square"></div></div><p class="meta" id="fDevicePresetNote"></p><div class="actions"><button type="submit">Provision device (token shown once)</button></div></form>';
   }
   h += '</div>';
   // Slots
@@ -245,7 +246,17 @@ function renderKiosk(){
 
   if (isAdmin()){
     var fp = el('fPartner'); if (fp) fp.addEventListener('submit', function(e){ e.preventDefault(); var o = formObj(e.target); o.share = Number(o.share); o.commission = Number(o.commission); post('/bookpos/partners', o).then(load).catch(function(err){ fail(err.message); }); });
-    var fd = el('fDevice'); if (fd) fd.addEventListener('submit', function(e){ e.preventDefault(); post('/bookpos/kiosk/devices', formObj(e.target)).then(function(r){ el('tokenbox').innerHTML = '<div class="tokenbanner"><b>Device token — shown ONCE, save it now:</b><br>' + esc(r.token) + '<br><span class="meta">Device ID ' + esc(r.id) + '. Only its SHA-256 hash is stored.</span></div>'; load(); }).catch(function(err){ fail(err.message); }); });
+    var fd = el('fDevice');
+    if (fd){
+      var presetSelect = el('fDevicePreset');
+      function applyPreset(){
+        var preset = ((STATE.console && STATE.console.devicePresets) || []).filter(function(p){ return p.id === presetSelect.value; })[0];
+        if (preset){ el('fDeviceModel').value = preset.model; el('fDeviceVendor').value = preset.vendor; }
+        el('fDevicePresetNote').textContent = preset ? (preset.use + ' Status: ' + preset.status + '.') : 'Custom labels do not connect or certify hardware.';
+      }
+      if (presetSelect){ presetSelect.addEventListener('change', applyPreset); applyPreset(); }
+      fd.addEventListener('submit', function(e){ e.preventDefault(); post('/bookpos/kiosk/devices', formObj(e.target)).then(function(r){ el('tokenbox').innerHTML = '<div class="tokenbanner"><b>Device token — shown ONCE, save it now:</b><br>' + esc(r.token) + '<br><span class="meta">Device ID ' + esc(r.id) + '. Only its SHA-256 hash is stored.</span></div>'; load(); }).catch(function(err){ fail(err.message); }); });
+    }
     var fs = el('fSlot'); if (fs) fs.addEventListener('submit', function(e){ e.preventDefault(); var o = formObj(e.target); o.capacity = Number(o.capacity); o.starts_at = new Date(o.starts_at).toISOString(); post('/bookpos/kiosk/slots', o).then(load).catch(function(err){ fail(err.message); }); });
     var fa = el('fAd'); if (fa) fa.addEventListener('submit', function(e){ e.preventDefault(); var o = formObj(e.target); o.approved = !!e.target.querySelector('[name=approved]').checked; o.starts_at = new Date(o.starts_at).toISOString(); o.ends_at = new Date(o.ends_at).toISOString(); if (!o.merchant_id) delete o.merchant_id; post('/bookpos/kiosk/ads', o).then(load).catch(function(err){ fail(err.message); }); });
   }
@@ -267,7 +278,11 @@ function renderKiosk(){
 
 function renderHardware(){
   el('hardware').innerHTML = STATE.console.hardware.map(function(v){
-    return '<p class="meta"><b>' + esc(v.vendor) + '</b> — ' + Object.keys(v.capabilities).map(function(c){ return c + ': <span class="bad">' + esc(v.capabilities[c]) + '</span>'; }).join(' · ') + '</p>';
+    var detail = '';
+    if (v.summary) detail += '<br>' + esc(v.summary);
+    if (v.devices && v.devices.length) detail += '<br>' + v.devices.map(function(d){ return '<b>' + esc(d.model) + '</b> — ' + esc(d.role) + ' · <span class="warn">' + esc(d.status) + '</span>'; }).join('<br>');
+    if (v.gates) detail += '<br>' + esc(v.gates);
+    return '<p class="meta"><b>' + esc(v.vendor) + '</b> <span class="chip' + (v.vendor === 'Square' ? ' warn' : '') + '">' + esc(v.direction || v.status || '') + '</span>' + detail + '<br>' + Object.keys(v.capabilities).map(function(c){ return c + ': <span class="' + (v.vendor === 'Square' ? 'warn' : 'bad') + '">' + esc(v.capabilities[c]) + '</span>'; }).join(' · ') + '</p>';
   }).join('');
   el('integrations').innerHTML = STATE.console.integrations.map(function(i){
     return '<p class="meta"><b>' + esc(i.label) + '</b><br><span class="warn">' + esc(i.status) + '</span></p>';
