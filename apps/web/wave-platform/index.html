@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wave Platform — Desktop Organization, Portal Parity &amp; Companies | Top Speed Service OS</title>
+<link rel="icon" href="/favicon.ico">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<style>
+  :root{--bg:#060D1D;--panel:#0B1B33;--panel2:#0E2440;--line:#1D3A5F;--ink:#F5F7FB;--muted:#9DB4D0;--red:#E94E5C;--lime:#B7E33C;--gold:#F5B942;--sky:#7DD3FC}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+  .wrap{max-width:1280px;margin:0 auto;padding:22px 18px 60px}
+  header.top h1{font-size:24px;margin:0}
+  header.top h1 span{color:var(--sky)}
+  .sub{color:var(--muted);margin:0 0 18px}
+  h2.sec{font-size:18px;margin:26px 0 10px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:18px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .tile b{display:block;font-size:22px;line-height:1.2}
+  .tile span{color:var(--muted);font-size:12.5px}
+  .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+  .card h3{margin:0 0 4px;font-size:15.5px}
+  .meta{color:var(--muted);font-size:13px}
+  .meta b{color:var(--ink)}
+  a.btn{display:inline-block;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600;text-decoration:none;margin-top:8px}
+  a.btn:hover{border-color:var(--lime)}
+  .chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}
+  .ok{color:var(--lime)} .warn{color:var(--gold)} .bad{color:var(--red)}
+  .err{background:#3A0E14;border:1px solid var(--red);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+  .note{color:var(--muted);font-size:13px;margin-top:14px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+  svg.ic{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Wave Platform <span>— Desktop Organization</span></h1>
+    <p class="sub">PT-325 main-menu standard, PT-321 Customer Portal parity register, and the PT-323 Multi-Company foundation registry. Every count on this page is a live record read at load time — nothing seeded, nothing illustrative.</p>
+  </header>
+
+  <div id="errbox"></div>
+
+  <h2 class="sec">Today&rsquo;s operations (live)</h2>
+  <div class="tiles" id="opsTiles">
+    <div class="tile"><b>—</b><span>Loading live counts&hellip;</span></div>
+  </div>
+
+  <h2 class="sec">Main menu — PT-325 standard</h2>
+  <div class="menu" id="menuGrid"></div>
+  <p class="note">Each item links to the real surface that does that job today. Where a function has no dedicated page of its own, the card says so plainly instead of linking somewhere misleading.</p>
+
+  <h2 class="sec">Customer Portal parity — PT-321</h2>
+  <div class="card">
+    <div id="paritySummary" class="meta">Loading the parity register&hellip;</div>
+    <table>
+      <thead><tr><th>Capability</th><th>Status</th><th>Evidence (real route / surface)</th><th>Gap</th></tr></thead>
+      <tbody id="parityBody"></tbody>
+    </table>
+  </div>
+
+  <h2 class="sec">Companies — PT-323 Multi-Company foundation (Master only)</h2>
+  <div class="card" id="companiesCard">
+    <p class="meta" id="companiesNote">Loading&hellip;</p>
+    <div id="companiesList"></div>
+  </div>
+  <p class="note">Tenant isolation is <b>FOUNDATION-ONLY</b>: the company registry and Master oversight are live, and core records carry companyId in the schema so summary counts are scoped by it — but per-tenant branding columns, pricing / inventory / financial separation, and row-level enforcement on every route are not yet wired. This page never claims isolation that does not exist.</p>
+</div>
+
+<script>
+var API = 'https://top-speed-service-os.vercel.app/api/v1';
+function token(){ try { return localStorage.getItem('tsos_token') || ''; } catch(e){ return ''; } }
+function esc(x){ return String(x == null ? '' : x).replace(/</g,'&lt;'); }
+function api(path, opts){ opts = opts || {}; opts.headers = { 'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json' }; return fetch(API + path, opts).then(function(r){ return r.json().then(function(j){ if(!r.ok){ var e = new Error(j.error || ('status ' + r.status)); e.status = r.status; throw e; } return j.data; }); }); }
+function showErr(msg){ document.getElementById('errbox').innerHTML = '<div class="err">' + esc(msg) + '</div>'; }
+
+var MENU = [
+  { label:'Dashboard', url:'/dispatch-dashboard', note:'Dispatch dashboard — the live day at a glance.' },
+  { label:'Customers', url:'/crm', note:'CRM — customer records and Customer 360.' },
+  { label:'Leads & CRM', url:'/crm', note:'Lead pipeline lives inside the CRM / Lead Center surfaces.' },
+  { label:'Scheduling', url:'/ai-calendar', note:'Super Speedy AI Calendar (PT-307).' },
+  { label:'Dispatch', url:'/dispatch-dashboard', note:'Live dispatch board and assignments.' },
+  { label:'Work Orders', url:'/book-os', note:'Book OS — work orders end to end.' },
+  { label:'Technicians', url:'/tech', note:'Tech App door — field work orders.' },
+  { label:'Inventory', url:'/parts', note:'Parts and inventory surfaces.' },
+  { label:'Estimates', url:'/estimate', note:'Estimate surfaces and approval links.' },
+  { label:'Invoices', url:'/finance', note:'Invoices live in Finance and Book OS job money — no separate invoice page.' },
+  { label:'Payments', url:'/finance', note:'Payments live in Finance; online card pay rides the Stripe gate (see parity register). No separate payments page.' },
+  { label:'Reports', url:'/oversight', note:'Oversight and management reports (managers).' },
+  { label:'Marketing', url:'/marketing-os', note:'Marketing OS.' },
+  { label:'Reviews', url:'/reviews', note:'Customer reviews.' },
+  { label:'AI Assistant', url:'/ask-speedy', note:'Ask Speedy (customer surfaces) / Pepper on staff consoles.' },
+  { label:'Settings', url:'/work-time-access', note:'Work Time Access — accounts and access (Master).' }
+];
+document.getElementById('menuGrid').innerHTML = MENU.map(function(m){
+  return '<div class="card"><h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/></svg>' + esc(m.label) + '</h3><p class="meta">' + esc(m.note) + '</p><a class="btn" href="' + esc(m.url) + '">Open</a></div>';
+}).join('');
+
+api('/wave-platform/ops-today').then(function(d){
+  document.getElementById('opsTiles').innerHTML =
+    '<div class="tile"><b>' + esc(d.scheduledJobsToday) + '</b><span>Scheduled jobs today (' + esc(d.date) + ')</span></div>' +
+    '<div class="tile"><b>' + esc(d.activeTechnicians) + '</b><span>Active technicians</span></div>' +
+    '<div class="tile"><b>' + esc(d.pendingEstimates) + '</b><span>Pending estimates</span></div>' +
+    '<div class="tile"><b>' + esc(d.openInvoices) + '</b><span>Open invoices</span></div>';
+}).catch(function(e){ showErr('Today\u2019s operations could not load: ' + e.message + ' (staff sign-in required).'); });
+
+api('/wave-platform/portal-parity').then(function(d){
+  document.getElementById('paritySummary').innerHTML = 'Standard: <b>' + esc(d.standard) + '</b> &middot; ' +
+    Object.keys(d.counts).map(function(k){ return esc(k) + ': <b>' + esc(d.counts[k]) + '</b>'; }).join(' &middot; ');
+  document.getElementById('parityBody').innerHTML = d.capabilities.map(function(c){
+    var cls = c.status === 'LIVE' ? 'ok' : (c.status === 'PARTIAL' ? 'warn' : 'bad');
+    return '<tr><td><b>' + esc(c.capability) + '</b></td><td><span class="chip ' + cls + '">' + esc(c.status) + '</span></td><td>' + esc(c.evidence) + '</td><td>' + esc(c.gap || '—') + '</td></tr>';
+  }).join('');
+}).catch(function(e){ document.getElementById('paritySummary').textContent = 'Parity register could not load: ' + e.message; });
+
+api('/wave-platform/companies').then(function(d){
+  document.getElementById('companiesNote').innerHTML = '<b>Tenant isolation:</b> ' + esc(d.tenantIsolation);
+  document.getElementById('companiesList').innerHTML = d.companies.length ? d.companies.map(function(c){
+    return '<div class="card"><h3>' + esc(c.name) + '</h3><p class="meta">Slug <b>' + esc(c.slug) + '</b> &middot; Type <b>' + esc(c.type) + '</b> &middot; Isolation <b>' + esc(c.isolation) + '</b>' +
+      (c.branding && c.branding.displayName ? '<br>Brand display name <b>' + esc(c.branding.displayName) + '</b>' : '') +
+      (c.serviceAreas && c.serviceAreas.length ? '<br>Service areas: ' + esc(c.serviceAreas.join(', ')) : '') +
+      (c.pricingConfigRef ? '<br>Pricing config reference: <b>' + esc(c.pricingConfigRef) + '</b> (reference only — nothing repriced)' : '') + '</p></div>';
+  }).join('') : '<p class="meta">No companies are registered yet beyond the platform records the API returns.</p>';
+}).catch(function(e){
+  document.getElementById('companiesNote').textContent = e.status === 403
+    ? 'The companies registry is Master-only (COMPANY_OWNER). Your staff sign-in can use the menu, operations strip and parity register above; the registry stays closed.'
+    : 'Companies registry could not load: ' + e.message;
+});
+</script>
+</body>
+</html>
