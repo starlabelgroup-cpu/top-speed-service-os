@@ -1467,6 +1467,132 @@ for (const record of laundryProDemoRecords) {
 }
 console.log('Laundromat Division: DEMO seed in place (1 location, 2 staff, 2 stations, 1 paid demo order, 1 expense, 5 Pro records).');
 
+// ─── BookPOS DEMO seed (PT-427) ─────────────────────────────────────
+// DEMO data only — SYNTHETIC customers, no real customer PII. One
+// demo partner (share 20 + commission 1000 recorded as DEMO
+// provisioning values — provisioning examples, never defaults or an
+// adopted rate), one demo kiosk device (the DEMO plaintext token is
+// 'bookpos-demo-device-token', labelled DEMO here in the seed notes
+// like PulseStreet's demo device; only its SHA-256 hash is stored),
+// one future demo slot, one global + one merchant-scoped demo ad,
+// two demo pipeline requests and one demo terminal record.
+const BOOKPOS_DEMO_PARTNER = 'b9050000-0000-4000-8000-000000000001';
+await prisma.bookPosPartner.upsert({
+  where: { id: BOOKPOS_DEMO_PARTNER },
+  update: {},
+  create: {
+    id: BOOKPOS_DEMO_PARTNER,
+    name: 'DEMO — Pilot partner (seed)',
+    sharePercent: 20,
+    commissionCents: 1000,
+    isDemo: true,
+  },
+});
+await prisma.bookPosKioskDevice.upsert({
+  where: { id: 'b9050000-0000-4000-8000-000000000002' },
+  update: {},
+  create: {
+    id: 'b9050000-0000-4000-8000-000000000002',
+    partnerId: BOOKPOS_DEMO_PARTNER,
+    // SHA-256 of the DEMO plaintext token 'bookpos-demo-device-token'.
+    tokenHash: '5da6a4bad3571ec331c33cac115616b731a5b48ae87272041f4fc25d1fc1339f',
+    model: 'Telpo K20 (DEMO label — no hardware connected)',
+    vendor: 'Telpo',
+    active: true,
+    isDemo: true,
+  },
+});
+await prisma.bookPosSlot.upsert({
+  where: { id: 'b9050000-0000-4000-8000-000000000003' },
+  update: {},
+  create: {
+    id: 'b9050000-0000-4000-8000-000000000003',
+    service: 'Refrigerator',
+    zip: '33313',
+    startsAt: new Date('2027-01-01T15:00:00.000Z'),
+    capacity: 2,
+    isDemo: true,
+  },
+});
+const bookposDemoAds = [
+  {
+    id: 'b9050000-0000-4000-8000-000000000004',
+    partnerId: null,
+    headline: 'DEMO — Global ad (seed): Top Speed appliance repair',
+  },
+  {
+    id: 'b9050000-0000-4000-8000-000000000005',
+    partnerId: BOOKPOS_DEMO_PARTNER,
+    headline: 'DEMO — Partner-scoped ad (seed)',
+  },
+];
+for (const ad of bookposDemoAds) {
+  await prisma.bookPosAd.upsert({
+    where: { id: ad.id },
+    update: {},
+    create: {
+      ...ad,
+      startsAt: new Date('2026-01-01T00:00:00.000Z'),
+      endsAt: new Date('2027-12-31T23:59:59.000Z'),
+      approved: true,
+      isDemo: true,
+    },
+  });
+}
+const bookposDemoRequests = [
+  {
+    id: 'bookpos-demo-request-1',
+    data: {
+      customer: 'DEMO Customer One (seed)',
+      issue: 'Refrigerator not cooling (DEMO)',
+      address: 'DEMO address — not a real customer',
+      phone: '',
+      source: 'seed',
+      appliance: 'Refrigerator',
+    },
+  },
+  {
+    id: 'bookpos-demo-request-2',
+    data: {
+      customer: 'DEMO Customer Two (seed)',
+      issue: 'Washer will not drain (DEMO)',
+      address: 'DEMO address — not a real customer',
+      phone: '',
+      source: 'seed',
+      appliance: 'Washer',
+    },
+  },
+];
+for (const request of bookposDemoRequests) {
+  await prisma.bookPosRequest.upsert({
+    where: { id: request.id },
+    update: {},
+    create: { ...request, status: 'new', ownerId: 'DEMO (seed)', isDemo: true },
+  });
+  await prisma.bookPosAudit.upsert({
+    where: { id: `b9050000-0000-4000-8000-00000000001${request.id.endsWith('1') ? '1' : '2'}` },
+    update: {},
+    create: {
+      id: `b9050000-0000-4000-8000-00000000001${request.id.endsWith('1') ? '1' : '2'}`,
+      requestId: request.id,
+      actorId: 'DEMO (seed)',
+      action: 'created',
+    },
+  });
+}
+await prisma.bookPosTerminal.upsert({
+  where: { id: 'bookpos-demo-terminal-1' },
+  update: {},
+  create: {
+    id: 'bookpos-demo-terminal-1',
+    label: 'DEMO — Field terminal (seed, informational registry)',
+    role: 'connect',
+    active: true,
+    isDemo: true,
+  },
+});
+console.log('BookPOS: DEMO seed in place (1 partner, 1 kiosk device, 1 slot, 2 ads, 2 pipeline requests, 1 terminal).');
+
 const companyCount = await prisma.company.count();
 const providerCount = await prisma.provider.count();
 const marketingCityCount = await prisma.marketingCity.count();

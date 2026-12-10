@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookPOS — Booking & Qualification Terminals — Top Speed Service OS</title>
+<link rel="icon" href="/favicon.ico">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<style>
+  :root{--bg:#060D1D;--panel:#0B1B33;--panel2:#0E2440;--line:#1D3A5F;--ink:#F5F7FB;--muted:#9DB4D0;--red:#E94E5C;--lime:#B7E33C;--gold:#F5B942}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+  .wrap{max-width:1100px;margin:0 auto;padding:18px 14px 60px}
+  header.top h1{font-size:23px;margin:0;display:flex;align-items:center;gap:10px}
+  header.top h1 span{color:var(--red)}
+  .sub{color:var(--muted);margin:2px 0 14px}
+  h2.sec{font-size:18px;margin:30px 0 6px}
+  .divhead{display:flex;align-items:baseline;gap:10px;margin-top:30px;flex-wrap:wrap}
+  .divhead h2{font-size:19px;margin:0}
+  .divhead span{color:var(--muted);font-size:13px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:6px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+  .tile b{display:block;font-size:19px;line-height:1.2}
+  .tile span{color:var(--muted);font-size:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+  .card h3{margin:0 0 4px;font-size:15.5px}
+  .meta{color:var(--muted);font-size:13px}
+  .meta b{color:var(--ink)}
+  .chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}
+  .ok{color:var(--lime)} .bad{color:var(--red)} .warn{color:var(--gold)}
+  .err{background:#3A0E14;border:1px solid var(--red);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+  .banner{background:#2A2008;border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin-bottom:12px;color:var(--gold);font-weight:600}
+  .tokenbanner{background:#0E2A12;border:1px solid var(--lime);border-radius:12px;padding:12px 14px;margin-bottom:12px;overflow-wrap:anywhere}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;min-height:40px}
+  button:hover{border-color:var(--lime)}
+  button:disabled{opacity:.5;cursor:default}
+  label{display:block;font-size:12.5px;color:var(--muted);margin:8px 0 3px}
+  input,select,textarea{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;width:100%;min-height:40px}
+  .formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .check{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-size:13px;margin-top:8px}
+  .check input{width:auto;min-height:0}
+  table.ledger{width:100%;border-collapse:collapse;font-size:13px}
+  table.ledger td,table.ledger th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;color:var(--muted)}
+  table.ledger td b,table.ledger th{color:var(--ink)}
+  pre.out{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12.5px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:20px}
+  a{color:var(--lime)}
+  .note{color:var(--muted);font-size:13px;margin-top:10px}
+  .statuscol{margin-bottom:14px}
+  .statuscol h3{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2" stroke="#E94E5C" stroke-width="2"/><path d="M8 21h8M12 17v4" stroke="#B7E33C" stroke-width="2" stroke-linecap="round"/><path d="M7 9l3 3 4-4" stroke="#9DB4D0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>BookPOS — <span>Booking & Qualification Terminals</span></h1>
+    <p class="sub">The field terminal system for Top Connect, Service Setters, Top Speed Techs and Service Dispatchers — the Mobile request pipeline plus the Kiosk/Merchant layer, on the one Service OS backend.</p>
+  </header>
+
+  <div class="banner">BookPOS processes NO payments — no card, no NFC, no Telpo payments. It is a booking and qualification terminal. Deposits record NOT_REQUIRED; Stripe checkout is a NOT_CONNECTED contract only.</div>
+  <div class="banner">Book OS is the single booking authority. BookPOS creates no Book OS bookings — a confirmed BookPOS request or kiosk booking carries an optional Book OS booking reference as a recorded link only, entered by staff.</div>
+
+  <div id="errbox"></div>
+  <div id="tokenbox"></div>
+  <p class="meta" id="meLine">Loading…</p>
+  <div class="tiles" id="tiles"></div>
+
+  <div class="divhead"><h2>Mobile pipeline</h2><span>requests — role-gated transitions, optimistic versions, exact-slot reservations</span></div>
+  <p class="note" id="visNote"></p>
+  <div class="card">
+    <h3>New request</h3>
+    <form id="fRequest"><div class="formgrid">
+      <div><label>Customer</label><input name="customer" required></div>
+      <div><label>Issue</label><input name="issue" required></div>
+      <div><label>Address</label><input name="address" required></div>
+      <div><label>Phone (optional)</label><input name="phone"></div>
+      <div><label>Appliance (optional)</label><input name="appliance"></div>
+      <div><label>Source</label><input name="source" value="terminal"></div>
+    </div><div class="actions"><button type="submit">Create request</button></div></form>
+  </div>
+  <div id="pipeline"></div>
+  <div id="adminMobile"></div>
+
+  <div class="divhead"><h2>Kiosk / Merchants</h2><span>partners — devices — capacity slots — kiosk bookings — ads — outbox</span></div>
+  <div id="kiosk"></div>
+
+  <h2 class="sec">Hardware capability registry</h2>
+  <div class="card"><p class="meta">A capability boundary, not vendor support: no vendor bridge or SDK exists in this build, so every capability reads <b>UNAVAILABLE / NOT_CERTIFIED</b>. No hardware claim is made for any vendor.</p><div id="hardware"></div></div>
+
+  <h2 class="sec">Integration contracts</h2>
+  <div class="card" id="integrations"></div>
+</div>
+
+<script>
+var API = '/api/v1';
+function token(){ try { return localStorage.getItem('tsos_token') || ''; } catch(e){ return ''; } }
+function api(path, opts){ opts = opts || {}; opts.headers = { 'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json' }; return fetch(API + path, opts).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error || ('status ' + r.status)); return j.data; }); }); }
+function esc(s){ return String(s == null ? '' : s).replace(/</g, '&lt;'); }
+function fail(msg){ document.getElementById('errbox').innerHTML = '<div class="err">' + esc(msg) + '</div>'; }
+function el(id){ return document.getElementById(id); }
+function formObj(form){ var o = {}; new FormData(form).forEach(function(v, k){ o[k] = v; }); return o; }
+function post(path, body){ return api(path, { method: 'POST', body: JSON.stringify(body || {}) }); }
+
+var STATE = { console: null, requests: [], techs: [], partners: [], devices: [], slots: [], bookings: [], ads: [], report: [], outbox: [] };
+function hats(){ return (STATE.console && STATE.console.me && STATE.console.me.hats) || []; }
+function isAdmin(){ return hats().indexOf('admin') >= 0; }
+
+function nextStatuses(req){
+  var machine = (STATE.console && STATE.console.transitions) || {};
+  var edges = machine[req.status] || {};
+  var mine = hats();
+  return Object.keys(edges).filter(function(to){
+    return mine.some(function(h){ return h === 'admin' ? !!edges[to] : (edges[to] || []).indexOf(h) >= 0; });
+  });
+}
+
+function renderTiles(){
+  var counts = (STATE.console && STATE.console.pipelineCounts) || {};
+  var stages = ['new','processing','routed','qualified','reserved','confirmed','assigned','in_progress','completed'];
+  el('tiles').innerHTML = stages.map(function(s){ return '<div class="tile"><b>' + (counts[s] || 0) + '</b><span>' + s + '</span></div>'; }).join('')
+    + '<div class="tile"><b>' + STATE.bookings.length + '</b><span>kiosk bookings</span></div>'
+    + '<div class="tile"><b>' + STATE.outbox.length + '</b><span>outbox unsent</span></div>';
+  var me = STATE.console && STATE.console.me;
+  el('meLine').innerHTML = me ? ('Signed in as <b>' + esc(me.email || me.id) + '</b> · BookPOS hats: <b>' + esc(hats().join(', ') || 'none') + '</b> · Diagnostic fee recorded: <b>$99</b> (locked price book)') : '';
+  el('visNote').textContent = STATE.console ? STATE.console.labels.techVisibility + ' ' + STATE.console.labels.slotGaps : '';
+}
+
+function renderPipeline(){
+  var stages = ['new','processing','routed','qualified','reserved','confirmed','assigned','in_progress','completed'];
+  var h = '';
+  stages.forEach(function(stage){
+    var rows = STATE.requests.filter(function(r){ return r.status === stage; });
+    if (!rows.length) return;
+    h += '<div class="statuscol"><h3>' + esc(stage) + ' (' + rows.length + ')</h3>';
+    rows.forEach(function(r){
+      var nexts = nextStatuses(r);
+      h += '<div class="card"><h3>' + esc(r.data.customer) + ' — ' + esc(r.data.issue) + (r.isDemo ? ' <span class="chip warn">DEMO</span>' : '') + '</h3>'
+        + '<p class="meta">' + esc(r.data.address) + (r.data.phone ? ' · ' + esc(r.data.phone) : '') + (r.data.appliance ? ' · ' + esc(r.data.appliance) : '') + '<br>Request <b>' + esc(r.id) + '</b> · v' + r.version + ' · owner ' + esc(r.ownerId || '') + (r.techId ? ' · tech ' + esc(r.techId) : '') + (r.slot ? ' · slot ' + esc(new Date(r.slot).toLocaleString()) : '') + (r.bookOsRef ? ' · Book OS ref <b>' + esc(r.bookOsRef) + '</b>' : '') + '</p>';
+      if (nexts.length){
+        h += '<div class="formgrid">'
+          + '<div><label>Move to</label><select id="to-' + esc(r.id) + '">' + nexts.map(function(n){ return '<option value="' + n + '">' + n + '</option>'; }).join('') + '</select></div>'
+          + '<div><label>Slot (for reserved)</label><input type="datetime-local" id="slot-' + esc(r.id) + '"></div>'
+          + '<div><label>Technician (for reserved)</label><select id="tech-' + esc(r.id) + '"><option value="">— choose —</option>' + STATE.techs.map(function(t){ return '<option value="' + t.id + '">' + esc(t.name) + '</option>'; }).join('') + '</select></div>'
+          + '</div>'
+          + '<label class="check"><input type="checkbox" id="auth-' + esc(r.id) + '"> Customer authorized (required to confirm)</label>'
+          + '<div class="actions"><button data-transition="' + esc(r.id) + '" data-version="' + r.version + '">Apply transition</button></div>';
+      }
+      if (['confirmed','assigned','in_progress','completed'].indexOf(r.status) >= 0){
+        h += '<div class="formgrid"><div><label>Book OS booking reference (recorded link only)</label><input id="ref-' + esc(r.id) + '" value="' + esc(r.bookOsRef || '') + '" placeholder="e.g. TS-XXXXXX"></div></div>'
+          + '<div class="actions"><button data-bookosref="' + esc(r.id) + '">Save Book OS reference</button></div>';
+      }
+      h += '</div>';
+    });
+    h += '</div>';
+  });
+  el('pipeline').innerHTML = h || '<div class="card"><p class="meta">No requests in the pipeline yet.</p></div>';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-transition]'), function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-transition');
+      var body = { status: el('to-' + id).value, version: Number(btn.getAttribute('data-version')) };
+      var slotVal = el('slot-' + id).value; if (slotVal) body.slot = new Date(slotVal).toISOString();
+      var techVal = el('tech-' + id).value; if (techVal) body.tech = techVal;
+      if (el('auth-' + id).checked) body.authorized = true;
+      post('/bookpos/requests/' + encodeURIComponent(id) + '/transition', body).then(load).catch(function(e){ fail(e.message); });
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-bookosref]'), function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-bookosref');
+      post('/bookpos/requests/' + encodeURIComponent(id) + '/bookos-ref', { bookOsRef: el('ref-' + id).value }).then(load).catch(function(e){ fail(e.message); });
+    });
+  });
+}
+
+function renderAdminMobile(){
+  if (!isAdmin()){ el('adminMobile').innerHTML = ''; return; }
+  var h = '<h2 class="sec">Terminal registry (admin)</h2><div class="card"><p class="meta">' + esc(STATE.console.labels.terminalRegistry) + '</p><div id="termList"></div>'
+    + '<form id="fTerminal"><div class="formgrid"><div><label>Terminal ID</label><input name="id" required></div><div><label>Label</label><input name="label" required></div><div><label>Role</label><select name="role"><option>connect</option><option>setter</option><option>tech</option><option>dispatcher</option><option>admin</option></select></div></div><label class="check"><input type="checkbox" name="active" checked> Active</label><div class="actions"><button type="submit">Save terminal</button></div></form></div>'
+    + '<h2 class="sec">Audit trail (admin)</h2><div class="card"><pre class="out" id="auditOut">Loading…</pre></div>';
+  el('adminMobile').innerHTML = h;
+  el('fTerminal').addEventListener('submit', function(e){ e.preventDefault(); var o = formObj(e.target); o.active = !!e.target.querySelector('[name=active]').checked; post('/bookpos/terminals', o).then(load).catch(function(err){ fail(err.message); }); });
+  api('/bookpos/terminals').then(function(rows){
+    el('termList').innerHTML = rows.length ? rows.map(function(t){ return '<p class="meta"><b>' + esc(t.label) + '</b> — ' + esc(t.role) + ' · ' + (t.active ? '<span class="ok">active</span>' : '<span class="bad">inactive</span>') + (t.isDemo ? ' <span class="chip warn">DEMO</span>' : '') + '</p>'; }).join('') : '<p class="meta">No terminals registered.</p>';
+  }).catch(function(e){ fail(e.message); });
+  api('/bookpos/audit').then(function(rows){
+    el('auditOut').textContent = rows.slice(0, 60).map(function(a){ return a.at + '  ' + a.action + '  ' + (a.requestId || '') + '  by ' + (a.actorId || ''); }).join('\n') || 'No audit rows yet.';
+  }).catch(function(e){ el('auditOut').textContent = e.message; });
+}
+
+function partnerOptions(sel){
+  return STATE.partners.map(function(p){ return '<option value="' + p.id + '"' + (sel === p.id ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('');
+}
+
+function renderKiosk(){
+  var h = '';
+  // Partners
+  h += '<div class="card"><h3>Partners (merged registry)</h3>'
+    + '<p class="meta">Each partner carries BOTH compensation attributes — share percent (0–100) and flat commission cents (0–8900) — recorded at provisioning, never defaulted. Both are stamped onto each kiosk booking at creation.</p>';
+  STATE.partners.forEach(function(p){ h += '<p class="meta"><b>' + esc(p.name) + '</b>' + (p.isDemo ? ' <span class="chip warn">DEMO</span>' : '') + ' — share <b>' + p.sharePercent + '%</b> · commission <b>' + p.commissionCents + '¢</b></p>'; });
+  if (isAdmin()){
+    h += '<form id="fPartner"><div class="formgrid"><div><label>Name</label><input name="name" required></div><div><label>Share percent (0–100)</label><input name="share" type="number" min="0" max="100" step="any" required></div><div><label>Commission cents (0–8900)</label><input name="commission" type="number" min="0" max="8900" step="1" required></div></div><div class="actions"><button type="submit">Provision partner</button></div></form>';
+  }
+  h += '</div>';
+  // Devices
+  h += '<div class="card"><h3>Kiosk devices</h3><p class="meta">Device tokens are shown ONCE at provisioning and stored SHA-256 hashed only. Revoking a device fails its token auth immediately. Model / vendor are labels — no hardware is connected or certified.</p>';
+  STATE.devices.forEach(function(d){ h += '<p class="meta"><b>' + esc(d.model) + '</b> (' + esc(d.vendor) + ')' + (d.isDemo ? ' <span class="chip warn">DEMO</span>' : '') + ' — partner ' + esc(d.partnerName || '') + ' · ' + (d.active ? '<span class="ok">active</span>' : '<span class="bad">revoked</span>') + ' · last seen ' + (d.lastSeen ? esc(new Date(d.lastSeen).toLocaleString()) : 'never') + (d.active && isAdmin() ? ' <button data-revoke="' + d.id + '">Revoke</button>' : '') + '</p>'; });
+  if (isAdmin()){
+    h += '<form id="fDevice"><div class="formgrid"><div><label>Partner</label><select name="merchant_id">' + partnerOptions() + '</select></div><div><label>Model (label)</label><input name="model" required placeholder="Telpo K20"></div><div><label>Vendor (label)</label><input name="vendor" placeholder="SUNMI"></div></div><div class="actions"><button type="submit">Provision device (token shown once)</button></div></form>';
+  }
+  h += '</div>';
+  // Slots
+  h += '<div class="card"><h3>Capacity slots</h3>';
+  STATE.slots.forEach(function(s){ h += '<p class="meta"><b>' + esc(s.service) + '</b> — ZIP ' + esc(s.zip) + ' · ' + esc(new Date(s.startsAt).toLocaleString()) + ' · capacity ' + s.capacity + ' · remaining <b>' + s.remaining + '</b>' + (s.isDemo ? ' <span class="chip warn">DEMO</span>' : '') + '</p>'; });
+  if (isAdmin()){
+    h += '<form id="fSlot"><div class="formgrid"><div><label>Service</label><select name="service">' + STATE.console.services.map(function(s){ return '<option>' + s + '</option>'; }).join('') + '</select></div><div><label>ZIP (5 digits)</label><input name="zip" required pattern="[0-9]{5}"></div><div><label>Starts at</label><input name="starts_at" type="datetime-local" required></div><div><label>Capacity</label><input name="capacity" type="number" min="1" step="1" required></div></div><div class="actions"><button type="submit">Create slot</button></div></form>';
+  }
+  h += '</div>';
+  // Kiosk bookings
+  h += '<h2 class="sec">Kiosk bookings</h2>';
+  if (!STATE.bookings.length) h += '<div class="card"><p class="meta">No kiosk bookings yet. Devices create them through the device API.</p></div>';
+  STATE.bookings.forEach(function(b){
+    var nexts = ({ reserved: ['confirmed','cancelled'], confirmed: ['completed','cancelled'] })[b.status] || [];
+    h += '<div class="card"><h3>' + esc(b.name) + ' <span class="chip">' + esc(b.status) + '</span>' + (b.isDemo ? ' <span class="chip warn">DEMO</span>' : '') + '</h3>'
+      + '<p class="meta">' + esc(b.phone) + ' · ' + esc(b.address) + '<br>Fee <b>$99</b> (locked price book) · commission stamped <b>' + b.commissionCents + '¢</b> · share stamped <b>' + b.sharePercent + '%</b> · deposit <b>' + esc(b.depositStatus) + '</b> · payment <b>' + esc(b.paymentStatus) + '</b>' + (b.bookOsRef ? ' · Book OS ref <b>' + esc(b.bookOsRef) + '</b>' : '') + '</p>'
+      + (nexts.length ? '<div class="formgrid"><div><label>Book OS reference (on confirm, recorded link only)</label><input id="kref-' + b.id + '" placeholder="TS-XXXXXX"></div></div><div class="actions">' + nexts.map(function(n){ return '<button data-kstatus="' + b.id + '" data-to="' + n + '">Move to ' + n + '</button>'; }).join('') + '</div>' : '')
+      + '</div>';
+  });
+  // Ads
+  h += '<div class="card"><h3>Device ads</h3><p class="meta">' + esc(STATE.console.labels.adCounts) + ' Kiosk ads are the BookPOS device surface of the <a href="/pulsestreet">PulseStreet</a> inventory — linked by reference; PulseStreet stays the campaign authority. Devices fetch only approved, in-window ads scoped to their partner or global.</p>';
+  STATE.ads.forEach(function(a){ h += '<p class="meta"><b>' + esc(a.headline) + '</b>' + (a.isDemo ? ' <span class="chip warn">DEMO</span>' : '') + ' — ' + (a.partnerId ? 'partner-scoped' : 'global') + ' · ' + (a.approved ? '<span class="ok">approved</span>' : '<span class="warn">not approved</span>') + ' · ' + esc(new Date(a.starts_at).toLocaleDateString()) + ' → ' + esc(new Date(a.ends_at).toLocaleDateString()) + '</p>'; });
+  if (isAdmin()){
+    h += '<form id="fAd"><div class="formgrid"><div><label>Headline</label><input name="headline" required></div><div><label>Partner (blank = global)</label><select name="merchant_id"><option value="">Global</option>' + partnerOptions() + '</select></div><div><label>Image URL (HTTPS only)</label><input name="image_url"></div><div><label>Link URL (HTTPS only)</label><input name="link_url"></div><div><label>Starts</label><input name="starts_at" type="datetime-local" required></div><div><label>Ends</label><input name="ends_at" type="datetime-local" required></div></div><label class="check"><input type="checkbox" name="approved"> Approved</label><div class="actions"><button type="submit">Create ad</button></div></form>';
+  }
+  h += '</div>';
+  // Report
+  h += '<div class="card"><h3>Device report</h3><table class="ledger"><tr><th>Device</th><th>Partner</th><th>Bookings</th><th>Impressions (device-reported)</th><th>Last seen</th></tr>';
+  STATE.report.forEach(function(r){ h += '<tr><td><b>' + esc(r.model) + '</b> (' + esc(r.vendor) + ')</td><td>' + esc(r.partnerName || '') + '</td><td>' + r.bookings + '</td><td>' + r.impressions + '</td><td>' + (r.lastSeen ? esc(new Date(r.lastSeen).toLocaleString()) : 'never') + '</td></tr>'; });
+  h += '</table></div>';
+  // Outbox
+  h += '<div class="card"><h3>Outbox — unsent events</h3><p class="meta">' + esc(STATE.console.labels.outbox) + '</p>';
+  STATE.outbox.forEach(function(e2){ h += '<p class="meta"><b>' + esc(e2.kind) + '</b> — event ' + esc(e2.id) + ' · booking ' + esc(e2.bookingId) + ' <button data-ack="' + e2.id + '">Ack sent</button></p>'; });
+  if (!STATE.outbox.length) h += '<p class="meta">No unsent events.</p>';
+  h += '</div>';
+  el('kiosk').innerHTML = h;
+
+  if (isAdmin()){
+    var fp = el('fPartner'); if (fp) fp.addEventListener('submit', function(e){ e.preventDefault(); var o = formObj(e.target); o.share = Number(o.share); o.commission = Number(o.commission); post('/bookpos/partners', o).then(load).catch(function(err){ fail(err.message); }); });
+    var fd = el('fDevice'); if (fd) fd.addEventListener('submit', function(e){ e.preventDefault(); post('/bookpos/kiosk/devices', formObj(e.target)).then(function(r){ el('tokenbox').innerHTML = '<div class="tokenbanner"><b>Device token — shown ONCE, save it now:</b><br>' + esc(r.token) + '<br><span class="meta">Device ID ' + esc(r.id) + '. Only its SHA-256 hash is stored.</span></div>'; load(); }).catch(function(err){ fail(err.message); }); });
+    var fs = el('fSlot'); if (fs) fs.addEventListener('submit', function(e){ e.preventDefault(); var o = formObj(e.target); o.capacity = Number(o.capacity); o.starts_at = new Date(o.starts_at).toISOString(); post('/bookpos/kiosk/slots', o).then(load).catch(function(err){ fail(err.message); }); });
+    var fa = el('fAd'); if (fa) fa.addEventListener('submit', function(e){ e.preventDefault(); var o = formObj(e.target); o.approved = !!e.target.querySelector('[name=approved]').checked; o.starts_at = new Date(o.starts_at).toISOString(); o.ends_at = new Date(o.ends_at).toISOString(); if (!o.merchant_id) delete o.merchant_id; post('/bookpos/kiosk/ads', o).then(load).catch(function(err){ fail(err.message); }); });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-revoke]'), function(btn){
+    btn.addEventListener('click', function(){ post('/bookpos/kiosk/devices/' + btn.getAttribute('data-revoke') + '/revoke', {}).then(load).catch(function(e){ fail(e.message); }); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-kstatus]'), function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-kstatus');
+      var body = { status: btn.getAttribute('data-to') };
+      var ref = el('kref-' + id); if (ref && ref.value) body.bookOsRef = ref.value;
+      post('/bookpos/kiosk/bookings/' + id + '/status', body).then(load).catch(function(e){ fail(e.message); });
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ack]'), function(btn){
+    btn.addEventListener('click', function(){ post('/bookpos/outbox/' + btn.getAttribute('data-ack') + '/ack', {}).then(load).catch(function(e){ fail(e.message); }); });
+  });
+}
+
+function renderHardware(){
+  el('hardware').innerHTML = STATE.console.hardware.map(function(v){
+    return '<p class="meta"><b>' + esc(v.vendor) + '</b> — ' + Object.keys(v.capabilities).map(function(c){ return c + ': <span class="bad">' + esc(v.capabilities[c]) + '</span>'; }).join(' · ') + '</p>';
+  }).join('');
+  el('integrations').innerHTML = STATE.console.integrations.map(function(i){
+    return '<p class="meta"><b>' + esc(i.label) + '</b><br><span class="warn">' + esc(i.status) + '</span></p>';
+  }).join('') + '<p class="note">' + esc(STATE.console.labels.payments) + '<br>' + esc(STATE.console.labels.receipt) + '<br>' + esc(STATE.console.labels.fee) + '</p>';
+}
+
+function load(){
+  Promise.all([
+    api('/bookpos/console'), api('/bookpos/requests'), api('/bookpos/technicians'),
+    api('/bookpos/partners'), api('/bookpos/kiosk/devices'), api('/bookpos/kiosk/slots'),
+    api('/bookpos/kiosk/bookings'), api('/bookpos/kiosk/ads'), api('/bookpos/kiosk/report'), api('/bookpos/outbox'),
+  ]).then(function(res){
+    STATE.console = res[0]; STATE.requests = res[1]; STATE.techs = res[2];
+    STATE.partners = res[3]; STATE.devices = res[4]; STATE.slots = res[5];
+    STATE.bookings = res[6]; STATE.ads = res[7]; STATE.report = res[8]; STATE.outbox = res[9];
+    renderTiles(); renderPipeline(); renderAdminMobile(); renderKiosk(); renderHardware();
+  }).catch(function(e){ fail(e.message); });
+}
+el('fRequest').addEventListener('submit', function(e){ e.preventDefault(); post('/bookpos/requests', formObj(e.target)).then(function(){ e.target.reset(); load(); }).catch(function(err){ fail(err.message); }); });
+load();
+</script>
+</body>
+</html>

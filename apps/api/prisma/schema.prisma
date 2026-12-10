@@ -6132,3 +6132,185 @@ model LaundryProAudit {
 
   @@index([createdAt])
 }
+
+// ─── BookPOS (PT-427, 2026-12-10) ───────────────────────────────────
+// Three packages integrated as one system: BookPOS Mobile (request
+// pipeline), Top Speed BookPOS Codex (kiosk/merchant layer) and the
+// BookPOS partner/device baseline. Partners carry BOTH compensation
+// attributes (sharePercent + commissionCents), each recorded at
+// provisioning, never defaulted; both are stamped onto each kiosk
+// booking at creation. The diagnostic fee recorded is the locked
+// price book's 9900¢ (the baseline's 8900¢ pilot value is superseded
+// and appears nowhere). Deposits record 0 / NOT_REQUIRED — Stripe is
+// a NOT_CONNECTED contract only; BookPosPaymentEvent exists so the
+// documented webhook contract has its idempotency table. Device
+// tokens are stored ONLY as SHA-256 hashes. The Mobile layer's exact
+// (tech, slot) reservation uniqueness is a partial unique index —
+// Prisma cannot express it, so it lives in the migration SQL only.
+
+model BookPosRequest {
+  id        String   @id
+  data      Json
+  status    String   @default("new")
+  ownerId   String
+  slot      DateTime?
+  techId    String?
+  version   Int      @default(0)
+  bookOsRef String?
+  isDemo    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  audit BookPosAudit[]
+
+  @@index([status, createdAt])
+  @@index([techId, slot])
+}
+
+model BookPosAudit {
+  id        String   @id @default(uuid()) @db.Uuid
+  requestId String?
+  actorId   String?
+  actorHat  String?
+  action    String
+  createdAt DateTime @default(now())
+
+  request BookPosRequest? @relation(fields: [requestId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+}
+
+// Mobile package's device registry: INFORMATIONAL, NOT ENFORCEMENT.
+model BookPosTerminal {
+  id        String   @id
+  label     String
+  role      String
+  active    Boolean  @default(true)
+  isDemo    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model BookPosPartner {
+  id              String   @id @default(uuid()) @db.Uuid
+  name            String
+  sharePercent    Float
+  commissionCents Int
+  isDemo          Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  devices BookPosKioskDevice[]
+  ads     BookPosAd[]
+}
+
+model BookPosKioskDevice {
+  id        String    @id @default(uuid()) @db.Uuid
+  partnerId String    @db.Uuid
+  tokenHash String    @unique
+  model     String
+  vendor    String    @default("web")
+  active    Boolean   @default(true)
+  lastSeen  DateTime?
+  isDemo    Boolean   @default(false)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  partner  BookPosPartner       @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+  bookings BookPosKioskBooking[]
+  adEvents BookPosAdEvent[]
+}
+
+model BookPosSlot {
+  id        String   @id @default(uuid()) @db.Uuid
+  service   String
+  zip       String
+  startsAt  DateTime
+  capacity  Int
+  isDemo    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  bookings BookPosKioskBooking[]
+
+  @@index([startsAt])
+}
+
+model BookPosKioskBooking {
+  id              String   @id @default(uuid()) @db.Uuid
+  deviceId        String   @db.Uuid
+  slotId          String   @db.Uuid
+  name            String
+  phone           String
+  address         String
+  contact         String   @default("")
+  status          String   @default("reserved")
+  feeCents        Int
+  commissionCents Int
+  sharePercent    Float
+  depositCents    Int      @default(0)
+  depositStatus   String   @default("NOT_REQUIRED")
+  paymentStatus   String   @default("unpaid")
+  paymentId       String?
+  paid            Boolean  @default(false)
+  requestKey      String
+  bookOsRef       String?
+  isDemo          Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  device BookPosKioskDevice  @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  slot   BookPosSlot         @relation(fields: [slotId], references: [id], onDelete: Cascade)
+  outbox BookPosOutboxEvent[]
+
+  @@unique([deviceId, requestKey])
+  @@index([slotId, status])
+}
+
+model BookPosAd {
+  id        String   @id @default(uuid()) @db.Uuid
+  partnerId String?  @db.Uuid
+  headline  String
+  imageUrl  String?
+  linkUrl   String?
+  startsAt  DateTime
+  endsAt    DateTime
+  approved  Boolean  @default(false)
+  isDemo    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  partner BookPosPartner?  @relation(fields: [partnerId], references: [id], onDelete: SetNull)
+  events  BookPosAdEvent[]
+}
+
+model BookPosAdEvent {
+  id        String   @id @default(uuid()) @db.Uuid
+  deviceId  String   @db.Uuid
+  adId      String   @db.Uuid
+  kind      String
+  createdAt DateTime @default(now())
+
+  device BookPosKioskDevice @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  ad     BookPosAd          @relation(fields: [adId], references: [id], onDelete: Cascade)
+
+  @@index([deviceId, kind])
+}
+
+model BookPosOutboxEvent {
+  id        String   @id @default(uuid()) @db.Uuid
+  kind      String
+  bookingId String   @db.Uuid
+  sent      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  booking BookPosKioskBooking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([sent, createdAt])
+}
+
+// Idempotency record for the NOT_CONNECTED Stripe webhook contract:
+// one row per provider event id, written only if a webhook is ever
+// connected under the documented semantics.
+model BookPosPaymentEvent {
+  id        String   @id
+  createdAt DateTime @default(now())
+}
