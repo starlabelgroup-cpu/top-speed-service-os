@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wave Ops — Top Speed Service OS</title>
+<link rel="icon" href="/favicon.ico">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<style>
+  :root{--bg:#060D1D;--panel:#0B1B33;--panel2:#0E2440;--line:#1D3A5F;--ink:#F5F7FB;--muted:#9DB4D0;--red:#E94E5C;--lime:#B7E33C;--gold:#F5B942}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+  .wrap{max-width:1280px;margin:0 auto;padding:22px 18px 60px}
+  header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  header.top h1{font-size:24px;margin:0;letter-spacing:.01em;display:flex;align-items:center;gap:10px}
+  header.top h1 span{color:var(--red)}
+  header.top svg{flex:none}
+  .sub{color:var(--muted);margin:0 0 18px}
+  h2.sec{font-size:18px;margin:26px 0 10px;display:flex;align-items:center;gap:8px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:8px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .tile b{display:block;font-size:22px;line-height:1.15}
+  .tile span{color:var(--muted);font-size:12.5px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;align-items:start}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+  .card.emg{border-color:var(--red)}
+  .card .nm{font-weight:800}
+  .card .meta{font-size:12.5px;color:var(--muted)}
+  .card .meta b{color:var(--ink);font-weight:600}
+  .cand{font-size:12.5px;color:var(--muted);margin-top:4px}
+  .cand b{color:var(--lime)}
+  .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:11.5px;color:var(--muted);margin-right:4px}
+  .pill.hot{border-color:var(--red);color:var(--red)}
+  button{background:linear-gradient(180deg,#F4502A,#E5161A 55%,#C01419);color:#fff;border:none;border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+  button.alt{background:var(--panel2);border:1px solid var(--line);color:var(--ink)}
+  button.small{padding:4px 9px;font-size:12px}
+  input{background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:9px 12px;font:inherit;min-width:220px}
+  .err{background:#3A0E14;border:1px solid var(--red);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+  .empty{color:var(--muted);font-size:13px;padding:6px 0}
+  .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+  .kv div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+  .kv b{display:block;font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+  .miss{color:var(--gold)} .ok{color:var(--lime)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  td,th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E94E5C" stroke-width="2" stroke-linecap="round"><path d="M3 17l4-6 4 3 5-8 5 6"/><path d="M3 21h18"/></svg>Wave <span>Ops</span></h1>
+    <button class="alt small" id="refreshBtn" type="button">Refresh</button>
+    <button class="alt small" id="signOutBtn" type="button">Sign out</button>
+  </header>
+  <p class="sub">The PT-308 operations wave on one board: dispatch, intake (PT-309), work orders (PT-310) and estimates (PT-311) — all read from the same Service OS records the CRM uses. Match scores sort only; Service Setters assign.</p>
+
+  <div id="errBox"></div>
+
+  <h2 class="sec">Business dashboard</h2>
+  <div class="tiles" id="tiles"><p class="empty">Loading…</p></div>
+
+  <h2 class="sec">Dispatch board</h2>
+  <div id="dispatch"><p class="empty">Loading…</p></div>
+
+  <h2 class="sec">Intake</h2>
+  <div id="intake"><p class="empty">Loading…</p></div>
+
+  <h2 class="sec">Estimates</h2>
+  <div id="estimates"><p class="empty">Loading…</p></div>
+
+  <h2 class="sec">Work-order lookup</h2>
+  <div class="card">
+    <input id="refInput" type="text" placeholder="Booking reference (e.g. TS-XXXXXX)" aria-label="Booking reference">
+    <button type="button" id="lookupBtn">Open work order</button>
+    <div id="workOrder" style="margin-top:12px"></div>
+  </div>
+</div>
+
+<script>
+var API = 'https://top-speed-service-os.vercel.app/api/v1';
+function token(){ try { return localStorage.getItem('tsos_token') || ''; } catch(e){ return ''; } }
+function esc(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function api(path){
+  var t = token();
+  return fetch(API + path, { headers: t ? { 'Authorization': 'Bearer ' + t } : {} }).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error || ('status ' + r.status)); return j; }); });
+}
+function showErr(msg){ document.getElementById('errBox').innerHTML = '<div class="err">' + esc(msg) + '</div>'; }
+function money(cents){ return cents == null ? '—' : '$' + (cents / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
+
+function tile(b, label){ return '<div class="tile"><b>' + esc(b) + '</b><span>' + esc(label) + '</span></div>'; }
+
+function renderDashboard(d){
+  var t = d.tiles, h = '';
+  h += tile(money(t.dailyRevenueCents), 'Revenue today (recorded payments only)');
+  h += tile(t.completedJobsToday, 'Jobs completed today');
+  h += tile(t.jobsScheduledToday, 'Jobs scheduled today');
+  h += tile(t.newServiceRequestsToday, 'New service requests today');
+  h += tile(t.activeTechnicians, 'Active technicians');
+  h += tile(t.jobsInProgress, 'Jobs in progress');
+  h += tile(t.pendingEstimates, 'Pending estimates');
+  h += tile(t.outstandingInvoices.count + ' · ' + money(t.outstandingInvoices.totalCents), 'Outstanding invoices');
+  if (t.customerSatisfaction) h += tile(t.customerSatisfaction.averageRating + ' / 5', 'Customer satisfaction — ' + t.customerSatisfaction.reviewCount + ' real reviews');
+  document.getElementById('tiles').innerHTML = h;
+}
+
+function jobCard(b, emergency){
+  var meta = [];
+  if (b.appliance) meta.push(esc(b.appliance));
+  if (b.city) meta.push(esc(b.city));
+  if (b.appointmentDate) meta.push(esc(b.appointmentDate) + (b.appointmentWindow ? ' · ' + esc(b.appointmentWindow) : ''));
+  var cands = '';
+  if (b.candidates && b.candidates.length) {
+    cands = '<div class="cand">Top matches (sort only): ' + b.candidates.map(function(c){ return '<b>' + esc(c.businessName) + '</b> ' + c.score; }).join(' · ') + '</div>';
+  }
+  return '<div class="card' + (emergency ? ' emg' : '') + '"><div class="nm">' + esc(b.referenceCode || b.id) + ' — ' + esc(b.customerName || 'Customer') + '</div>' +
+    '<div class="meta">' + meta.join(' · ') + '</div>' +
+    (b.issue ? '<div class="meta">' + esc(b.issue) + '</div>' : '') +
+    '<div style="margin-top:5px"><span class="pill' + (b.emergencyLane ? ' hot' : '') + '">' + esc(b.priorityTier) + '</span>' +
+    '<span class="pill">' + esc(b.status || '') + '</span>' +
+    (b.assignment ? '<span class="pill">Assigned: ' + esc(b.assignment.providerName || b.assignment.providerId) + ' (' + esc(b.assignment.status) + ')</span>' : '<span class="pill">Unassigned</span>') +
+    (b.awaitingParts ? '<span class="pill">Awaiting parts</span>' : '') + '</div>' + cands + '</div>';
+}
+
+function renderDispatch(d){
+  var h = '';
+  h += '<p class="sub">' + d.counts.todayJobs + ' jobs today · ' + d.counts.upcomingJobs + ' upcoming · ' + d.counts.unassigned + ' unassigned · ' + d.counts.activeTechnicians + ' active technicians. ' + esc(d.rankingNote) + '</p>';
+  h += '<h3>Emergency / same-day lane</h3>';
+  h += d.emergencyLane.length ? d.emergencyLane.map(function(b){ return jobCard(b, true); }).join('') : '<p class="empty">No P1/P2 jobs waiting.</p>';
+  h += '<h3>Today</h3>';
+  h += d.todayJobs.length ? d.todayJobs.map(function(b){ return jobCard(b, false); }).join('') : '<p class="empty">No jobs scheduled today.</p>';
+  h += '<h3>Technician workload</h3><div class="grid">';
+  d.technicians.forEach(function(t){
+    h += '<div class="card"><div class="nm">' + esc(t.businessName) + '</div><div class="meta">' +
+      esc(t.availability.replace(/_/g,' ')) + ' · ' + t.openJobs + ' open job' + (t.openJobs === 1 ? '' : 's') +
+      (t.division ? ' · ' + esc(t.division) : '') + (t.fieldNumber ? ' · ' + esc(t.fieldNumber) : '') + '</div></div>';
+  });
+  h += '</div>';
+  document.getElementById('dispatch').innerHTML = h;
+}
+
+function countTable(obj){
+  var keys = Object.keys(obj || {});
+  if (!keys.length) return '<p class="empty">None recorded.</p>';
+  return '<table>' + keys.map(function(k){ return '<tr><td>' + esc(k) + '</td><td><b>' + obj[k] + '</b></td></tr>'; }).join('') + '</table>';
+}
+
+function renderIntake(d){
+  var h = '<div class="tiles">' +
+    tile(d.totals.intakeRecords, 'Intake records (all sources)') +
+    tile(d.totals.intakeToday, 'Intake today') +
+    tile(d.totals.bookingsToday, 'Bookings created today') +
+    tile(d.totals.openEmergency, 'Open emergency (P1/P2)') + '</div>';
+  h += '<div class="grid"><div class="card"><div class="nm">By category</div>' + countTable(d.byType) + '</div>' +
+    '<div class="card"><div class="nm">By source</div>' + countTable(d.bySource) + '</div>' +
+    '<div class="card"><div class="nm">Request status tracking (bookings)</div>' + countTable(d.bookingStatusTracking) + '</div></div>';
+  h += '<h3>Recent intake</h3>';
+  h += d.recentIntake.length ? d.recentIntake.slice(0, 15).map(function(c){
+    return '<div class="card"><div class="nm">' + esc(c.name || 'Unnamed request') + '</div><div class="meta">' +
+      [c.type, c.source, c.city, c.createdAt].filter(Boolean).map(esc).join(' · ') + '</div>' +
+      (c.message ? '<div class="meta">' + esc(c.message) + '</div>' : '') + '</div>';
+  }).join('') : '<p class="empty">No intake records yet.</p>';
+  document.getElementById('intake').innerHTML = h;
+}
+
+function renderEstimates(d){
+  var pb = d.priceBook, h = '<div class="tiles">' +
+    tile(d.counts.total, 'Estimates on record') +
+    tile(d.counts.byStatus.PENDING + ' · ' + money(d.totalsCentsByStatus.PENDING), 'Pending') +
+    tile(d.counts.byStatus.APPROVED + ' · ' + money(d.totalsCentsByStatus.APPROVED), 'Approved') +
+    tile(d.counts.byStatus.DECLINED + ' · ' + money(d.totalsCentsByStatus.DECLINED), 'Declined') + '</div>';
+  h += '<p class="sub">Locked price book — Residential: ' + money(pb.residential.diagnosticCents) + ' diagnostic credited toward ' + money(pb.residential.flatLaborCents) +
+    ' flat labor · Property managers: ' + money(pb.propertyManager.diagnosticCents) + ' / ' + money(pb.propertyManager.flatLaborCents) +
+    ' · Commercial: written quote only (no $99 diagnostic in commercial work).</p>';
+  h += d.estimates.length ? '<div class="card"><table><tr><th>Reference</th><th>Segment</th><th>Total</th><th>Status</th></tr>' +
+    d.estimates.slice(0, 25).map(function(e){ return '<tr><td>' + esc(e.referenceCode) + '</td><td>' + esc(e.segment) + '</td><td>' + money(e.totalCents) + '</td><td>' + esc(e.status) + '</td></tr>'; }).join('') + '</table></div>'
+    : '<p class="empty">No estimates saved yet.</p>';
+  document.getElementById('estimates').innerHTML = h;
+}
+
+function photoLine(label, f){
+  return '<div><b>' + label + ' photos</b>' + (f.present ? '<span class="ok">Present — ' + f.count + '</span>' : '<span class="miss">Missing</span>') + '</div>';
+}
+
+function renderWorkOrder(w){
+  var h = '<div class="kv">' +
+    '<div><b>Customer</b>' + esc(w.customer.name || '—') + (w.customer.phone ? ' · ' + esc(w.customer.phone) : '') + '</div>' +
+    '<div><b>Property</b>' + esc(w.property.serviceAddress || 'Not recorded') + (w.property.city ? ' · ' + esc(w.property.city) : '') + '</div>' +
+    '<div><b>Equipment</b>' + esc(w.equipment.appliance || 'Not recorded') + (w.equipment.diagnosisPlate && w.equipment.diagnosisPlate.brand ? ' · ' + esc(w.equipment.diagnosisPlate.brand) + ' ' + esc(w.equipment.diagnosisPlate.model || '') : '') + '</div>' +
+    '<div><b>Problem</b>' + esc(w.problem.issue || 'Not recorded') + '</div>' +
+    '<div><b>Assignment</b>' + (w.assignment.length ? esc(w.assignment[0].providerName || w.assignment[0].providerId) + ' (' + esc(w.assignment[0].status) + ')' : 'Unassigned') + '</div>' +
+    '<div><b>Schedule</b>' + (w.schedule.appointment ? esc(w.schedule.appointment.date || '') + ' ' + esc(w.schedule.appointment.window || '') : esc(w.schedule.preferredDate || 'Not set')) + '</div>' +
+    '<div><b>Diagnosis</b>' + (w.diagnosis ? esc(w.diagnosis.confirmedFault || 'Recorded') : 'Not recorded yet') + '</div>' +
+    '<div><b>Parts</b>' + (w.parts.usedFromVan.length ? w.parts.usedFromVan.map(function(p){ return esc(p.name || p.sku || p.partId); }).join(', ') : 'None recorded') + (w.parts.awaitingParts ? ' · Awaiting parts' : '') + '</div>' +
+    '<div><b>Labor / estimate</b>' + (w.labor.estimate ? money(w.labor.estimate.totalCents) + ' total · balance ' + money(w.labor.balanceDueCents) : 'No estimate saved') + '</div>' +
+    '<div><b>Signature / approval</b>' + (w.signatureApproval.signedOrApproved ? '<span class="ok">Approved</span>' : (w.signatureApproval.decision ? esc(w.signatureApproval.decision.decision) : 'Not approved yet')) + '</div>' +
+    '<div><b>Completion</b>' + esc(w.completion.status || '') + (w.completion.completedAt ? ' · ' + esc(w.completion.completedAt) : '') + '</div>' +
+    photoLine('Before', w.photos.before) + photoLine('During', w.photos.during) + photoLine('After', w.photos.after) +
+    '</div>';
+  document.getElementById('workOrder').innerHTML = h;
+}
+
+function load(){
+  api('/wave-ops/dashboard').then(function(j){ renderDashboard(j.data); }).catch(function(e){ showErr('Dashboard failed: ' + e.message); });
+  api('/wave-ops/dispatch-board').then(function(j){ renderDispatch(j.data); }).catch(function(e){ showErr('Dispatch board failed: ' + e.message); });
+  api('/wave-ops/intake').then(function(j){ renderIntake(j.data); }).catch(function(e){ showErr('Intake failed: ' + e.message); });
+  api('/wave-ops/estimates-summary').then(function(j){ renderEstimates(j.data); }).catch(function(e){ showErr('Estimates failed: ' + e.message); });
+}
+document.getElementById('lookupBtn').addEventListener('click', function(){
+  var ref = document.getElementById('refInput').value.trim();
+  if (!ref) return;
+  api('/wave-ops/work-orders/' + encodeURIComponent(ref)).then(function(j){ renderWorkOrder(j.data); })
+    .catch(function(e){ document.getElementById('workOrder').innerHTML = '<p class="empty">No work order found for that reference.</p>'; });
+});
+document.getElementById('refreshBtn').addEventListener('click', load);
+document.getElementById('signOutBtn').addEventListener('click', function(){ try { localStorage.removeItem('tsos_token'); } catch(e){} location.reload(); });
+if (!token()) { showErr('You are signed out — Wave Ops loads after staff sign-in.'); } else { load(); }
+</script>
+</body>
+</html>
