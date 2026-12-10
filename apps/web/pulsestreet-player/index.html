@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PulseFrame Player — PulseStreet</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+  :root{--bg:#07192C;--zone:#123B65;--ink:#FFFFFF;--muted:#9DB4D0;--accent:#8DE0FF;--red:#E94E5C}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:24px/1.4 system-ui,sans-serif;text-align:center}
+  .setup{max-width:520px;margin:12vh auto;padding:24px}
+  .setup h1{font-size:26px;margin:0 0 8px}
+  .setup p{color:var(--muted);font-size:16px}
+  .setup input{width:100%;padding:12px;border-radius:10px;border:1px solid #2A4A73;background:#0B2440;color:var(--ink);font-size:16px;margin:10px 0}
+  .setup button{padding:12px 22px;border-radius:10px;border:1px solid var(--accent);background:transparent;color:var(--accent);font-size:16px;font-weight:700;cursor:pointer}
+  main{display:none;grid-template-columns:2fr 1fr;gap:20px;padding:5vw;text-align:left}
+  main.on{display:grid}
+  @media (max-width:760px){ main{grid-template-columns:1fr} }
+  #media img,#media video{max-width:100%;max-height:60vh;border-radius:12px}
+  aside{background:var(--zone);padding:30px;border-radius:12px}
+  aside .lab{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  aside a{color:var(--accent);font-weight:700}
+  #head{font-size:34px;margin:6px 0 12px}
+  #copy{color:var(--ink)}
+  .brand{display:flex;align-items:center;gap:8px;justify-content:center;color:var(--muted);font-size:14px;padding:10px}
+</style>
+</head>
+<body>
+<div class="brand"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12h4l2.5-7 4 14 2.5-7H22" stroke="#E94E5C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>PulseFrame — PulseStreet player</div>
+<div class="setup" id="setup">
+  <h1>Start this display</h1>
+  <p>Enter the PulsePassport device secret for this screen. It is stored only in this browser on this device. Weather and targeting come from the device record — weather is manually supplied by staff, never a live feed.</p>
+  <input id="secret" type="password" placeholder="Device secret" autocomplete="off">
+  <button id="start">Start display</button>
+</div>
+<main id="stage">
+  <section><h1 id="head">PulseStreet</h1><div id="media"></div></section>
+  <aside><p class="lab">Sponsored</p><p id="copy"></p><a id="cta" href="#">Learn more</a></aside>
+</main>
+<script>
+var API = 'https://top-speed-service-os.vercel.app/api/v1';
+var token = '';
+var ads = [];
+var i = 0;
+function el(id){ return document.getElementById(id); }
+async function cycle(){
+  try {
+    var r = await fetch(API + '/pulsestreet/feed', { headers: { 'Authorization': 'Bearer ' + token } });
+    if (r.ok) { ads = await r.json(); }
+    var c = ads[i++ % ads.length];
+    var head = el('head'), media = el('media'), copy = el('copy'), cta = el('cta');
+    if (!c) {
+      head.textContent = 'No eligible campaigns';
+      media.replaceChildren(); copy.textContent = ''; cta.removeAttribute('href');
+      return;
+    }
+    head.textContent = c.headline;
+    copy.textContent = c.body || '';
+    cta.href = c.destination;
+    cta.textContent = 'Learn more';
+    media.replaceChildren();
+    if (c.media) {
+      var node = document.createElement(c.mediaType === 'video' ? 'video' : (c.mediaType === 'audio' ? 'audio' : 'img'));
+      node.src = c.media;
+      node.autoplay = true; node.muted = true; node.controls = true; node.loop = true;
+      if (node.tagName === 'IMG') { node.alt = c.headline; }
+      media.append(node);
+    }
+    await fetch(API + '/pulsestreet/event', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: crypto.randomUUID(), campaign: c.id, type: 'play' })
+    });
+  } catch (e) {
+    el('head').textContent = 'Connection unavailable';
+  }
+}
+el('start').onclick = function(){
+  token = el('secret').value.trim();
+  if (!token) return;
+  try { localStorage.setItem('pulse_device_secret', token); } catch (e) {}
+  el('setup').style.display = 'none';
+  el('stage').classList.add('on');
+  cycle();
+  setInterval(cycle, 15000);
+};
+try {
+  var saved = localStorage.getItem('pulse_device_secret');
+  if (saved) { el('secret').value = saved; }
+} catch (e) {}
+</script>
+</body>
+</html>

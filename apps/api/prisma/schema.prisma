@@ -5745,3 +5745,164 @@ model GeoMetric {
   @@index([module, observedAt])
   @@index([territoryId, observedAt])
 }
+
+// ─── PulseStreet (PT-423, 2026-12-09) ───────────────────────────────────
+// The PulseStreet package (base delivery network + Enterprise v2 layer)
+// rebuilt into the Service OS on the one shared backend. Base layer:
+// campaigns targeted by channel/city/weather/hour/blocked-category and
+// a previous-played sequence gate, scored priority + 100*conversions /
+// (plays+100) — the prototype engine's exact math; PulsePassport
+// devices whose secrets are stored SHA-256 hashed and shown once;
+// tracked scan links (clicks, never verified bookings); a records-only
+// PulseRevenue split ledger on the UNPAID / NOT_CONNECTED rail (no
+// payment rails, bps supplied per record, never defaulted); conversions
+// recorded by staff only. Enterprise layer: the v2 core's generic
+// records (13 kinds, exact schemas validated in the service), capacity
+// reservations (holds — not payments, not time-slot bookings),
+// id-deduplicated events with a smoothed score (labelled smoothed, not
+// trained AI), and the fixed pilot plan (planned, never spent).
+
+enum PulseCampaignStatus {
+  DRAFT
+  ACTIVE
+  PAUSED
+}
+
+model PulseCampaign {
+  id          String              @id @default(uuid()) @db.Uuid
+  pulseRef    String              @unique
+  headline    String
+  body        String?
+  destination String
+  mediaUrl    String?
+  mediaType   String?
+  channels    String[]
+  city        String?
+  weather     String?
+  hours       Int[]
+  priority    Int                 @default(0)
+  category    String?
+  // Sequence gate: id of the campaign that must have played on the
+  // device before this one becomes eligible (device-level, as sourced).
+  previousId  String?
+  status      PulseCampaignStatus @default(DRAFT)
+  isDemo      Boolean             @default(false)
+  createdById String?             @db.Uuid
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+
+  events PulseEvent[]
+  links  PulseLink[]
+
+  @@index([status])
+}
+
+model PulseDevice {
+  id         String   @id @default(uuid()) @db.Uuid
+  pulseRef   String   @unique
+  name       String?
+  channel    String
+  city       String?
+  timezone   String   @default("America/New_York")
+  // Manually supplied by staff — never a live weather feed.
+  weather    String?
+  blocked    String[]
+  secretHash String
+  status     String   @default("ACTIVE")
+  isDemo     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  events PulseEvent[]
+  links  PulseLink[]
+
+  @@index([channel, city])
+}
+
+model PulseLink {
+  id          String   @id @default(uuid()) @db.Uuid
+  pulseRef    String   @unique
+  channel     String
+  destination String
+  campaignId  String?  @db.Uuid
+  deviceId    String?  @db.Uuid
+  isDemo      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  campaign PulseCampaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  device   PulseDevice?   @relation(fields: [deviceId], references: [id], onDelete: SetNull)
+}
+
+model PulseEvent {
+  // Client-supplied id for play events (dedupe is insert-or-ignore on
+  // this id, exactly as the prototype); server-generated for link
+  // clicks and staff-recorded conversions without one.
+  id         String   @id
+  deviceId   String?  @db.Uuid
+  campaignId String?  @db.Uuid
+  // play | click | conversion (validated in the service layer)
+  type       String
+  // device | link | admin
+  source     String   @default("device")
+  createdAt  DateTime @default(now())
+
+  campaign PulseCampaign? @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  device   PulseDevice?   @relation(fields: [deviceId], references: [id], onDelete: SetNull)
+
+  @@index([campaignId, type])
+  @@index([deviceId, type])
+}
+
+model PulseLedgerEntry {
+  id             String   @id @default(uuid()) @db.Uuid
+  pulseRef       String   @unique
+  cents          Int
+  bps            Int
+  publisherCents Int
+  platformCents  Int
+  // Records only: every entry is born UNPAID on the NOT_CONNECTED rail.
+  status         String   @default("UNPAID")
+  rail           String   @default("NOT_CONNECTED")
+  note           String?
+  campaignId     String?  @db.Uuid
+  createdAt      DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+// Enterprise v2 records: the source core stores every kind as a JSON
+// record under its kind; the same shape here. Schemas, integer bounds
+// and reference checks live in services/pulseStreetEnterprise.js.
+model PulseEntRecord {
+  id        String   @id @default(uuid()) @db.Uuid
+  kind      String
+  data      Json
+  createdAt DateTime @default(now())
+
+  @@index([kind, createdAt])
+}
+
+model PulseEntOrder {
+  id          String   @id @default(uuid()) @db.Uuid
+  inventoryId String   @db.Uuid
+  accountId   String   @db.Uuid
+  units       Int
+  totalCents  Int
+  // Capacity holds only — 'reserved' is the only status the source
+  // creates; a reservation is not a payment or a time-slot booking.
+  status      String   @default("reserved")
+  createdAt   DateTime @default(now())
+
+  @@index([inventoryId, status])
+}
+
+model PulseEntEvent {
+  // Caller-supplied id; a repeat id is not accepted (dedupe).
+  id         String   @id
+  campaignId String   @db.Uuid
+  // play | click | conversion
+  type       String
+  createdAt  DateTime @default(now())
+
+  @@index([campaignId, type])
+}

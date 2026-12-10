@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PulseStreet — Top Speed Service OS</title>
+<link rel="icon" href="/favicon.ico">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<style>
+  :root{--bg:#060D1D;--panel:#0B1B33;--panel2:#0E2440;--line:#1D3A5F;--ink:#F5F7FB;--muted:#9DB4D0;--red:#E94E5C;--lime:#B7E33C;--gold:#F5B942}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+  .wrap{max-width:1280px;margin:0 auto;padding:22px 18px 60px}
+  header.top h1{font-size:24px;margin:0;display:flex;align-items:center;gap:10px}
+  header.top h1 span{color:var(--red)}
+  .sub{color:var(--muted);margin:0 0 18px}
+  h2.sec{font-size:18px;margin:30px 0 6px}
+  h3.sub2{font-size:15px;margin:18px 0 6px;color:var(--ink)}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .tile b{display:block;font-size:20px;line-height:1.2}
+  .tile span{color:var(--muted);font-size:12.5px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:10px;align-items:start}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+  .card h3{margin:0 0 4px;font-size:15.5px}
+  .meta{color:var(--muted);font-size:13px}
+  .meta b{color:var(--ink)}
+  .chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}
+  .ok{color:var(--lime)} .bad{color:var(--red)} .warn{color:var(--gold)}
+  .err{background:#3A0E14;border:1px solid var(--red);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+  .note{color:var(--muted);font-size:13px;margin-top:10px}
+  .banner{background:#2A2008;border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin-bottom:12px;color:var(--gold);font-weight:600}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer}
+  button:hover{border-color:var(--lime)}
+  button:disabled{opacity:.5;cursor:default}
+  label{display:block;font-size:12.5px;color:var(--muted);margin:8px 0 3px}
+  input,select,textarea{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13.5px;width:100%}
+  textarea{min-height:52px;resize:vertical}
+  .formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+  .checks{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+  .checks label{display:inline-flex;align-items:center;gap:5px;margin:0;color:var(--ink);font-size:13px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;cursor:pointer}
+  .checks input{width:auto}
+  table.ledger{width:100%;border-collapse:collapse;font-size:13px}
+  table.ledger td,table.ledger th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;color:var(--muted)}
+  table.ledger td b,table.ledger th{color:var(--ink)}
+  pre.out{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12.5px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:20px}
+  .secretbox{background:#122B12;border:1px solid var(--lime);border-radius:12px;padding:12px 14px;margin:10px 0;color:var(--ink)}
+  .secretbox code{font-size:14px;overflow-wrap:anywhere}
+  a{color:var(--lime)}
+  .divhead{display:flex;align-items:baseline;gap:10px;margin-top:26px}
+  .divhead h2{font-size:18px;margin:0}
+  .divhead span{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12h4l2.5-7 4 14 2.5-7H22" stroke="#E94E5C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Pulse<span>Street</span></h1>
+    <p class="sub">Street-level ad delivery on the Service OS — campaigns to counter screens, cast displays, scan points and 11 more channels, plus the Enterprise v2 records layer. One console, one backend.</p>
+  </header>
+
+  <div id="errbox"></div>
+  <div class="banner">Honesty labels stay on: device weather is manually supplied (no live feed) · scan-link clicks are not verified bookings · PulseRevenue is records-only (UNPAID, NOT_CONNECTED rail) · conversions are staff-recorded, not verified bookings · PulseMarket counts recorded events, not market demand.</div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <h2 class="sec">Campaigns</h2>
+  <p class="meta">Targeting: channel + city (case-insensitive) + weather + hours (device timezone) + blocked categories excluded + previous-played sequence gate. Score = priority + 100 × conversions / (plays + 100). Lifecycle: DRAFT → ACTIVE → PAUSED.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>New campaign</h3>
+      <div class="formgrid">
+        <div><label>Headline *</label><input id="c-headline" placeholder="Repair today"></div>
+        <div><label>Destination (HTTPS) *</label><input id="c-destination" placeholder="https://topspeedappliance.net"></div>
+        <div><label>City</label><input id="c-city" placeholder="Lauderhill"></div>
+        <div><label>Weather tag</label><input id="c-weather" placeholder="hot"></div>
+        <div><label>Hours (comma list, 0–23)</label><input id="c-hours" placeholder="9,10,11"></div>
+        <div><label>Priority</label><input id="c-priority" type="number" value="0" min="0"></div>
+        <div><label>Category</label><input id="c-category" placeholder="repair"></div>
+        <div><label>Previous campaign id (sequence gate)</label><input id="c-previous" placeholder="optional"></div>
+        <div><label>Media URL (HTTPS)</label><input id="c-media" placeholder="optional"></div>
+        <div><label>Media type</label><select id="c-mediatype"><option value="">none</option><option value="image">image</option><option value="video">video</option><option value="audio">audio</option></select></div>
+        <div><label>Status</label><select id="c-status"><option>DRAFT</option><option>ACTIVE</option><option>PAUSED</option></select></div>
+      </div>
+      <label>Body</label><textarea id="c-body" placeholder="Book online"></textarea>
+      <label>Channels *</label><div class="checks" id="c-channels"></div>
+      <div class="actions"><button id="c-create">Create campaign</button></div>
+      <pre class="out" id="c-out"></pre>
+    </div>
+    <div id="campaigns"></div>
+  </div>
+
+  <h2 class="sec">Devices — PulsePassport</h2>
+  <p class="meta">Each device gets a secret shown once and stored hashed. Weather is typed in by staff — it is never a live feed. The PulseFrame player runs at <a href="/pulsestreet-player" target="_blank" rel="noopener">/pulsestreet-player</a>.</p>
+  <div id="demobox"></div>
+  <div class="grid">
+    <div class="card">
+      <h3>Register device</h3>
+      <div class="formgrid">
+        <div><label>Name</label><input id="d-name" placeholder="Shop counter screen"></div>
+        <div><label>Channel *</label><select id="d-channel"></select></div>
+        <div><label>City</label><input id="d-city" placeholder="Lauderhill"></div>
+        <div><label>Timezone</label><input id="d-timezone" value="America/New_York"></div>
+        <div><label>Weather (manual)</label><input id="d-weather" placeholder="hot"></div>
+        <div><label>Blocked categories (comma list)</label><input id="d-blocked" placeholder="optional"></div>
+      </div>
+      <div class="actions"><button id="d-create">Register device</button></div>
+      <div id="d-secret"></div>
+    </div>
+    <div id="devices"></div>
+  </div>
+
+  <h2 class="sec">Scan links</h2>
+  <p class="meta">Tracked go-route links for QR codes and NFC tags (encode the go URL in your external QR generator). A click is recorded on every visit — clicks are not verified bookings.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>New scan link</h3>
+      <div class="formgrid">
+        <div><label>Channel *</label><select id="l-channel"></select></div>
+        <div><label>Destination (HTTPS) *</label><input id="l-destination" placeholder="https://topspeedappliance.net"></div>
+        <div><label>Campaign id</label><input id="l-campaign" placeholder="optional"></div>
+        <div><label>Device id</label><input id="l-device" placeholder="optional"></div>
+      </div>
+      <div class="actions"><button id="l-create">Create link</button></div>
+      <pre class="out" id="l-out"></pre>
+    </div>
+    <div id="links"></div>
+  </div>
+
+  <h2 class="sec">PulseStudio · PulseRevenue · Conversions</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>PulseStudio (template draft)</h3>
+      <div class="formgrid">
+        <div><label>Business</label><input id="s-business" placeholder="Top Speed"></div>
+        <div><label>Offer</label><input id="s-offer" placeholder="Book repair"></div>
+      </div>
+      <div class="actions"><button id="s-run">Generate draft</button></div>
+      <pre class="out" id="s-out"></pre>
+      <p class="note">Template-based — not connected AI.</p>
+    </div>
+    <div class="card">
+      <h3>PulseRevenue (records only)</h3>
+      <div class="formgrid">
+        <div><label>Amount (cents) *</label><input id="r-cents" type="number" min="0" placeholder="10000"></div>
+        <div><label>Publisher split (bps) *</label><input id="r-bps" type="number" min="0" max="10000" placeholder="3000"></div>
+        <div><label>Campaign id</label><input id="r-campaign" placeholder="optional"></div>
+        <div><label>Note</label><input id="r-note" placeholder="optional"></div>
+      </div>
+      <div class="actions"><button id="r-create">Record split</button></div>
+      <pre class="out" id="r-out"></pre>
+      <p class="note">Records a proposed split — not a payment. Every entry is UNPAID on the NOT_CONNECTED rail; bps is supplied per record, never defaulted.</p>
+    </div>
+    <div class="card">
+      <h3>Record a conversion (staff only)</h3>
+      <div class="formgrid">
+        <div><label>Unique conversion id *</label><input id="v-id" placeholder="unique-booking-id"></div>
+        <div><label>Campaign id *</label><input id="v-campaign" placeholder="campaign id"></div>
+      </div>
+      <div class="actions"><button id="v-create">Record conversion</button></div>
+      <pre class="out" id="v-out"></pre>
+      <p class="note">Trusted admin integration only. A recorded conversion is not a verified booking unless it carries a real Book OS reference.</p>
+    </div>
+  </div>
+  <div id="ledger"></div>
+
+  <h2 class="sec">PulseMarket</h2>
+  <p class="meta">Aggregates of recorded events by campaign and type — recorded events, not external market demand.</p>
+  <div id="market"></div>
+
+  <div class="divhead"><h2>PulseStreet Enterprise v2</h2><span>records layer — divisions below; status is a descriptive field, not an enforced lifecycle</span></div>
+  <p class="meta" id="ent-notes"></p>
+  <div class="tiles" id="ent-tiles"></div>
+
+  <h3 class="sub2">Pilot plan (fixed — planned, never spent)</h3>
+  <div id="pilot"></div>
+
+  <div class="grid">
+    <div>
+      <h3 class="sub2">Reservations (Exchange)</h3>
+      <div class="card">
+        <div class="formgrid">
+          <div><label>Inventory record id *</label><input id="x-inventory" placeholder="inventory id"></div>
+          <div><label>Account record id *</label><input id="x-account" placeholder="account id"></div>
+          <div><label>Units *</label><input id="x-units" type="number" min="1" placeholder="1"></div>
+        </div>
+        <div class="actions"><button id="x-reserve">Reserve capacity</button></div>
+        <pre class="out" id="x-out"></pre>
+        <p class="note">Transactional capacity check: reserved units + new units must not exceed inventory capacity. A reservation is a capacity hold — not a payment and not a time-slot booking.</p>
+      </div>
+      <div id="orders"></div>
+      <h3 class="sub2">Intelligence — record an event</h3>
+      <div class="card">
+        <div class="formgrid">
+          <div><label>Event id (unique) *</label><input id="e-id" placeholder="event-1"></div>
+          <div><label>Enterprise campaign id *</label><input id="e-campaign" placeholder="campaign record id"></div>
+          <div><label>Type *</label><select id="e-type"><option>play</option><option>click</option><option>conversion</option></select></div>
+        </div>
+        <div class="actions"><button id="e-create">Record event</button></div>
+        <pre class="out" id="e-out"></pre>
+        <p class="note">Deduplicated by event id — a repeat id is not accepted. Analytics score is a smoothed score, not trained AI.</p>
+      </div>
+      <div id="analytics"></div>
+    </div>
+    <div>
+      <h3 class="sub2">Records by division</h3>
+      <div class="card">
+        <label>Record kind</label><select id="k-kind"></select>
+        <div class="actions"><button id="k-load">Load records</button></div>
+        <div id="k-form"></div>
+        <div class="actions"><button id="k-create">Create record</button></div>
+        <pre class="out" id="k-out"></pre>
+        <p class="note">Create/read only, exactly as the source scopes it. Reference fields must point at existing records — create partners and accounts before dependent records.</p>
+      </div>
+      <div id="k-list"></div>
+      <h3 class="sub2">Manufacturing (planning only)</h3>
+      <div id="manufacturing"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+var API = 'https://top-speed-service-os.vercel.app/api/v1';
+function token(){ try { return localStorage.getItem('tsos_token') || ''; } catch(e){ return ''; } }
+function esc(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function showErr(msg){ document.getElementById('errbox').innerHTML = '<div class="err">' + esc(msg) + '</div>'; }
+function api(path, opts){ opts = opts || {}; opts.headers = { 'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json' }; return fetch(API + path, opts).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error || ('status ' + r.status)); return j.data; }); }); }
+function post(path, body){ return api(path, { method:'POST', body: JSON.stringify(body || {}) }); }
+function patch(path, body){ return api(path, { method:'PATCH', body: JSON.stringify(body || {}) }); }
+function del(path){ return api(path, { method:'DELETE' }); }
+function money(c){ return '$' + (Number(c || 0) / 100).toFixed(2); }
+function csv(id){ var v = document.getElementById(id).value.trim(); return v ? v.split(',').map(function(x){ return x.trim(); }).filter(Boolean) : []; }
+function csvInts(id){ return csv(id).map(function(x){ return parseInt(x, 10); }).filter(function(n){ return !isNaN(n); }); }
+function val(id){ return document.getElementById(id).value.trim(); }
+function out(id, obj){ document.getElementById(id).textContent = typeof obj === 'string' ? obj : JSON.stringify(obj, null, 2); }
+
+var STATE = { base:null, ent:null, channels:[] };
+
+function statusChip(s){ var cls = s === 'ACTIVE' ? 'ok' : (s === 'PAUSED' ? 'warn' : ''); return '<span class="chip ' + cls + '">' + esc(s) + '</span>'; }
+
+function campaignCard(c){
+  var h = '<div class="card"><h3>' + esc(c.headline) + (c.isDemo ? ' <span class="chip warn">DEMO</span>' : '') + '</h3>';
+  h += '<p class="meta">Ref <b>' + esc(c.pulseRef) + '</b> · ' + statusChip(c.status) + ' · id <b>' + esc(c.id) + '</b></p>';
+  if (c.body) h += '<p class="meta">' + esc(c.body) + '</p>';
+  h += '<p class="meta">Channels <b>' + esc((c.channels || []).join(', ')) + '</b></p>';
+  h += '<p class="meta">City <b>' + esc(c.city || 'any') + '</b> · Weather <b>' + esc(c.weather || 'any') + '</b> · Hours <b>' + esc((c.hours && c.hours.length) ? c.hours.join(',') : 'all') + '</b> · Priority <b>' + esc(c.priority) + '</b> · Category <b>' + esc(c.category || '—') + '</b></p>';
+  if (c.previousId) h += '<p class="meta">Sequence gate: plays after <b>' + esc(c.previousId) + '</b></p>';
+  h += '<p class="meta">Destination <b>' + esc(c.destination) + '</b></p>';
+  h += '<p class="meta">Plays <b>' + esc(c.plays) + '</b> · Clicks <b>' + esc(c.clicks) + '</b> · Conversions <b>' + esc(c.conversions) + '</b> · Score <b>' + esc(Number(c.score || 0).toFixed(3)) + '</b></p>';
+  h += '<div class="actions">';
+  if (c.status !== 'ACTIVE') h += '<button data-act="activate" data-id="' + esc(c.id) + '">Activate</button>';
+  if (c.status === 'ACTIVE') h += '<button data-act="pause" data-id="' + esc(c.id) + '">Pause</button>';
+  if (c.status !== 'DRAFT') h += '<button data-act="draft" data-id="' + esc(c.id) + '">Back to draft</button>';
+  h += '<button data-act="delcampaign" data-id="' + esc(c.id) + '">Delete</button></div></div>';
+  return h;
+}
+
+function deviceCard(d){
+  var h = '<div class="card"><h3>' + esc(d.name || d.pulseRef) + (d.isDemo ? ' <span class="chip warn">DEMO</span>' : '') + '</h3>';
+  h += '<p class="meta">Ref <b>' + esc(d.pulseRef) + '</b> · ' + statusChip(d.status) + ' · id <b>' + esc(d.id) + '</b></p>';
+  h += '<p class="meta">Channel <b>' + esc(d.channel) + '</b> · City <b>' + esc(d.city || '—') + '</b> · Timezone <b>' + esc(d.timezone) + '</b></p>';
+  h += '<div class="formgrid"><div><label>Weather (manual)</label><input id="w-' + esc(d.id) + '" value="' + esc(d.weather || '') + '" placeholder="hot"></div>';
+  h += '<div><label>Blocked categories (comma list)</label><input id="b-' + esc(d.id) + '" value="' + esc((d.blocked || []).join(',')) + '"></div></div>';
+  h += '<div class="actions"><button data-act="devupdate" data-id="' + esc(d.id) + '">Save device</button>';
+  h += '<button data-act="devpause" data-id="' + esc(d.id) + '">' + (d.status === 'ACTIVE' ? 'Pause' : 'Activate') + '</button>';
+  h += '<button data-act="devrotate" data-id="' + esc(d.id) + '">Rotate secret</button>';
+  h += '<button data-act="devdelete" data-id="' + esc(d.id) + '">Delete</button></div>';
+  h += '<div id="sec-' + esc(d.id) + '"></div></div>';
+  return h;
+}
+
+function linkCard(l){
+  var go = API + '/pulsestreet/go/' + l.id;
+  var h = '<div class="card"><h3>' + esc(l.pulseRef) + (l.isDemo ? ' <span class="chip warn">DEMO</span>' : '') + '</h3>';
+  h += '<p class="meta">Channel <b>' + esc(l.channel) + '</b> · Destination <b>' + esc(l.destination) + '</b></p>';
+  if (l.campaignId) h += '<p class="meta">Campaign <b>' + esc(l.campaignId) + '</b></p>';
+  h += '<p class="meta">Go URL <b>' + esc(go) + '</b></p>';
+  h += '<div class="actions"><button data-act="copygo" data-url="' + esc(go) + '">Copy go URL</button><button data-act="dellink" data-id="' + esc(l.id) + '">Delete</button></div></div>';
+  return h;
+}
+
+function renderBase(){
+  var b = STATE.base; if (!b) return;
+  var totalEvents = (b.market || []).reduce(function(s, r){ return s + (r.count || 0); }, 0);
+  document.getElementById('tiles').innerHTML =
+    '<div class="tile"><b>' + b.campaigns.length + '</b><span>campaigns</span></div>' +
+    '<div class="tile"><b>' + b.devices.length + '</b><span>PulsePassport devices</span></div>' +
+    '<div class="tile"><b>' + b.links.length + '</b><span>scan links</span></div>' +
+    '<div class="tile"><b>' + totalEvents + '</b><span>recorded events</span></div>' +
+    '<div class="tile"><b>' + b.ledger.length + '</b><span>PulseRevenue records (UNPAID)</span></div>' +
+    '<div class="tile"><b>' + STATE.channels.length + '</b><span>delivery channels</span></div>';
+  document.getElementById('campaigns').innerHTML = b.campaigns.length ? b.campaigns.map(campaignCard).join('') : '<div class="card"><p class="meta">No campaigns yet.</p></div>';
+  document.getElementById('devices').innerHTML = b.devices.length ? b.devices.map(deviceCard).join('') : '<div class="card"><p class="meta">No devices yet.</p></div>';
+  document.getElementById('links').innerHTML = b.links.length ? b.links.map(linkCard).join('') : '<div class="card"><p class="meta">No scan links yet.</p></div>';
+  if (b.demo && b.demo.deviceId) {
+    document.getElementById('demobox').innerHTML = '<div class="secretbox">DEMO device secret (published demo credential, demo records only): <code>' + esc(b.demo.deviceSecret) + '</code> — paste it into the <a href="/pulsestreet-player" target="_blank" rel="noopener">PulseFrame player</a> to watch the demo feed.</div>';
+  }
+  var led = '<h3 class="sub2">PulseRevenue ledger</h3>';
+  if (b.ledger.length) {
+    led += '<div class="card"><table class="ledger"><tr><th>Ref</th><th>Amount</th><th>Split</th><th>Publisher</th><th>Platform</th><th>Status</th><th>Rail</th></tr>';
+    b.ledger.forEach(function(e){ led += '<tr><td><b>' + esc(e.pulseRef) + '</b></td><td>' + money(e.cents) + '</td><td>' + esc(e.bps) + ' bps</td><td>' + money(e.publisherCents) + '</td><td>' + money(e.platformCents) + '</td><td>' + esc(e.status) + '</td><td>' + esc(e.rail) + '</td></tr>'; });
+    led += '</table></div>';
+  } else { led += '<div class="card"><p class="meta">No revenue records yet.</p></div>'; }
+  document.getElementById('ledger').innerHTML = led;
+  var mk = '';
+  if (b.market.length) {
+    mk = '<div class="card"><table class="ledger"><tr><th>Campaign</th><th>Type</th><th>Recorded events</th></tr>';
+    b.market.forEach(function(r){ mk += '<tr><td><b>' + esc(r.campaign || '—') + '</b></td><td>' + esc(r.type) + '</td><td>' + esc(r.count) + '</td></tr>'; });
+    mk += '</table></div>';
+  } else { mk = '<div class="card"><p class="meta">No recorded events yet.</p></div>'; }
+  document.getElementById('market').innerHTML = mk;
+}
+
+function renderEnt(){
+  var e = STATE.ent; if (!e) return;
+  var d = e.dashboard;
+  document.getElementById('ent-notes').textContent = d.notes.records + ' ' + d.notes.status + ' ' + d.notes.pilot;
+  var total = Object.keys(d.counts).reduce(function(s, k){ return s + d.counts[k]; }, 0);
+  document.getElementById('ent-tiles').innerHTML =
+    '<div class="tile"><b>' + total + '</b><span>Enterprise records (13 kinds)</span></div>' +
+    '<div class="tile"><b>' + money(d.plannedCents) + '</b><span>pilot plan total (planned)</span></div>' +
+    '<div class="tile"><b>' + money(d.procurementCents) + '</b><span>procurement estimate (manual records)</span></div>' +
+    '<div class="tile"><b>' + d.orders.length + '</b><span>reservations (capacity holds)</span></div>';
+  var p = '<div class="card"><table class="ledger"><tr><th>Line</th><th>Qty</th><th>Unit</th><th>Total</th><th>Status</th></tr>';
+  d.pilot.forEach(function(line){ p += '<tr><td><b>' + esc(line.name) + '</b></td><td>' + esc(line.quantity) + '</td><td>' + money(line.unitCents) + '</td><td>' + money(line.totalCents) + '</td><td>' + esc(line.status) + '</td></tr>'; });
+  p += '<tr><td><b>Planned total</b></td><td></td><td></td><td><b>' + money(d.plannedCents) + '</b></td><td>planned</td></tr></table>';
+  p += '<p class="note">A fixed plan — never presented as spent or committed. Procurement totals are separate, manually entered estimates.</p></div>';
+  document.getElementById('pilot').innerHTML = p;
+  var o = '';
+  if (d.orders.length) {
+    o = '<div class="card"><table class="ledger"><tr><th>Reservation</th><th>Inventory</th><th>Account</th><th>Units</th><th>Total</th><th>Status</th></tr>';
+    d.orders.forEach(function(r){ o += '<tr><td><b>' + esc(r.id) + '</b></td><td>' + esc(r.inventoryId) + '</td><td>' + esc(r.accountId) + '</td><td>' + esc(r.units) + '</td><td>' + money(r.totalCents) + '</td><td>' + esc(r.status) + '</td></tr>'; });
+    o += '</table></div>';
+  } else { o = '<div class="card"><p class="meta">No reservations yet.</p></div>'; }
+  document.getElementById('orders').innerHTML = o;
+  var a = '<h3 class="sub2">Intelligence — per-campaign analytics</h3>';
+  if (d.analytics.length) {
+    a += '<div class="card"><table class="ledger"><tr><th>Campaign</th><th>Plays</th><th>Clicks</th><th>Conversions</th><th>Smoothed score</th></tr>';
+    d.analytics.forEach(function(r){ a += '<tr><td><b>' + esc(r.campaign) + '</b></td><td>' + esc(r.plays) + '</td><td>' + esc(r.clicks) + '</td><td>' + esc(r.conversions) + '</td><td>' + esc(Number(r.score).toFixed(3)) + '</td></tr>'; });
+    a += '</table><p class="note">Score = (conversions + 1) / (plays + 20) — a smoothed score, not trained AI.</p></div>';
+  } else { a += '<div class="card"><p class="meta">No Enterprise campaigns yet.</p></div>'; }
+  document.getElementById('analytics').innerHTML = a;
+  var m = '';
+  if (d.manufacturing.length) {
+    m = '<div class="card"><table class="ledger"><tr><th>Product</th><th>BOM rollup</th></tr>';
+    d.manufacturing.forEach(function(r){ m += '<tr><td><b>' + esc(r.name) + '</b></td><td>' + money(r.bomCents) + '</td></tr>'; });
+    m += '</table><p class="note">Sum of BOM quantity × component unit cost — planning only.</p></div>';
+  } else { m = '<div class="card"><p class="meta">No products yet.</p></div>'; }
+  document.getElementById('manufacturing').innerHTML = m;
+}
+
+function fillKindForm(){
+  var kind = document.getElementById('k-kind').value;
+  var fields = (STATE.ent && STATE.ent.schemas[kind]) || [];
+  document.getElementById('k-form').innerHTML = fields.map(function(f){
+    return '<div><label>' + esc(f) + '</label><input id="kf-' + esc(f) + '" data-field="' + esc(f) + '"></div>';
+  }).join('');
+}
+
+function loadKind(){
+  var kind = document.getElementById('k-kind').value;
+  return api('/pulsestreet/ent/records/' + kind).then(function(d){
+    var h = '';
+    if (d.records.length) {
+      d.records.forEach(function(r){
+        h += '<div class="card"><h3>' + esc(r.name || r.id) + '</h3><p class="meta">id <b>' + esc(r.id) + '</b></p><p class="meta">' +
+          Object.keys(r).filter(function(k){ return k !== 'id'; }).map(function(k){ return esc(k) + ' <b>' + esc(r[k]) + '</b>'; }).join(' · ') + '</p></div>';
+      });
+    } else { h = '<div class="card"><p class="meta">No ' + esc(kind) + ' records yet.</p></div>'; }
+    document.getElementById('k-list').innerHTML = h;
+  });
+}
+
+function load(){
+  return api('/pulsestreet/console').then(function(d){
+    STATE.base = d.base; STATE.ent = d.enterprise; STATE.channels = d.base.channels || [];
+    document.getElementById('c-channels').innerHTML = STATE.channels.map(function(ch){
+      return '<label><input type="checkbox" class="c-ch" value="' + esc(ch) + '"> ' + esc(ch) + '</label>';
+    }).join('');
+    var dsel = document.getElementById('d-channel'); var lsel = document.getElementById('l-channel');
+    dsel.innerHTML = ''; lsel.innerHTML = '';
+    STATE.channels.forEach(function(ch){ dsel.innerHTML += '<option>' + esc(ch) + '</option>'; lsel.innerHTML += '<option>' + esc(ch) + '</option>'; });
+    var ksel = document.getElementById('k-kind'); ksel.innerHTML = '';
+    var divs = STATE.ent.divisions || {};
+    Object.keys(divs).forEach(function(div){
+      (divs[div] || []).forEach(function(kind){ ksel.innerHTML += '<option value="' + esc(kind) + '">' + esc(div) + ' — ' + esc(kind) + '</option>'; });
+    });
+    ['partners','accounts','territories','products','components','campaigns'].forEach(function(kind){
+      if (!divs || !Object.keys(divs).some(function(div){ return (divs[div] || []).indexOf(kind) >= 0; })) { /* covered by divisions map */ }
+    });
+    renderBase(); renderEnt(); fillKindForm();
+    return loadKind();
+  });
+}
+
+document.addEventListener('click', function(ev){
+  var btn = ev.target.closest('button[data-act]'); if (!btn) return;
+  var act = btn.getAttribute('data-act'); var id = btn.getAttribute('data-id');
+  btn.disabled = true;
+  var done = function(){ return load(); };
+  if (act === 'activate' || act === 'pause' || act === 'draft') {
+    var st = act === 'activate' ? 'ACTIVE' : (act === 'pause' ? 'PAUSED' : 'DRAFT');
+    post('/pulsestreet/campaigns/' + id + '/status', { status: st }).then(done).catch(function(e){ showErr(e.message); btn.disabled = false; });
+  } else if (act === 'delcampaign') {
+    del('/pulsestreet/campaigns/' + id).then(done).catch(function(e){ showErr(e.message); btn.disabled = false; });
+  } else if (act === 'devupdate') {
+    patch('/pulsestreet/devices/' + id, { weather: document.getElementById('w-' + id).value.trim() || null, blocked: document.getElementById('b-' + id).value.split(',').map(function(x){ return x.trim(); }).filter(Boolean) }).then(done).catch(function(e){ showErr(e.message); btn.disabled = false; });
+  } else if (act === 'devpause') {
+    var dev = (STATE.base.devices || []).find(function(d){ return d.id === id; });
+    patch('/pulsestreet/devices/' + id, { status: dev && dev.status === 'ACTIVE' ? 'PAUSED' : 'ACTIVE' }).then(done).catch(function(e){ showErr(e.message); btn.disabled = false; });
+  } else if (act === 'devrotate') {
+    post('/pulsestreet/devices/' + id + '/rotate-secret', {}).then(function(r){
+      document.getElementById('sec-' + id).innerHTML = '<div class="secretbox">New secret (shown once): <code>' + esc(r.secret) + '</code></div>';
+      btn.disabled = false;
+    }).catch(function(e){ showErr(e.message); btn.disabled = false; });
+  } else if (act === 'devdelete') {
+    del('/pulsestreet/devices/' + id).then(done).catch(function(e){ showErr(e.message); btn.disabled = false; });
+  } else if (act === 'dellink') {
+    del('/pulsestreet/links/' + id).then(done).catch(function(e){ showErr(e.message); btn.disabled = false; });
+  } else if (act === 'copygo') {
+    var url = btn.getAttribute('data-url');
+    if (navigator.clipboard) { navigator.clipboard.writeText(url); }
+    btn.textContent = 'Copied'; btn.disabled = false;
+  }
+});
+
+document.getElementById('c-create').addEventListener('click', function(){
+  var channels = Array.prototype.map.call(document.querySelectorAll('.c-ch:checked'), function(x){ return x.value; });
+  var body = { headline: val('c-headline'), destination: val('c-destination'), channels: channels, status: val('c-status'), priority: parseInt(val('c-priority') || '0', 10) };
+  if (val('c-body')) body.body = val('c-body');
+  if (val('c-city')) body.city = val('c-city');
+  if (val('c-weather')) body.weather = val('c-weather');
+  var hrs = csvInts('c-hours'); if (hrs.length) body.hours = hrs;
+  if (val('c-category')) body.category = val('c-category');
+  if (val('c-previous')) body.previousId = val('c-previous');
+  if (val('c-media')) { body.mediaUrl = val('c-media'); body.mediaType = val('c-mediatype') || 'image'; }
+  post('/pulsestreet/campaigns', body).then(function(r){ out('c-out', r.campaign); return load(); }).catch(function(e){ out('c-out', e.message); });
+});
+document.getElementById('d-create').addEventListener('click', function(){
+  var body = { channel: val('d-channel'), timezone: val('d-timezone') || 'America/New_York' };
+  if (val('d-name')) body.name = val('d-name');
+  if (val('d-city')) body.city = val('d-city');
+  if (val('d-weather')) body.weather = val('d-weather');
+  var blocked = csv('d-blocked'); if (blocked.length) body.blocked = blocked;
+  post('/pulsestreet/devices', body).then(function(r){
+    document.getElementById('d-secret').innerHTML = '<div class="secretbox">Device secret (shown once — copy it into the player): <code>' + esc(r.secret) + '</code></div>';
+    return load();
+  }).catch(function(e){ showErr(e.message); });
+});
+document.getElementById('l-create').addEventListener('click', function(){
+  var body = { channel: val('l-channel'), destination: val('l-destination') };
+  if (val('l-campaign')) body.campaignId = val('l-campaign');
+  if (val('l-device')) body.deviceId = val('l-device');
+  post('/pulsestreet/links', body).then(function(r){ out('l-out', { link: r.link, goUrl: API + '/pulsestreet/go/' + r.link.id, note: r.clickNote }); return load(); }).catch(function(e){ out('l-out', e.message); });
+});
+document.getElementById('s-run').addEventListener('click', function(){
+  post('/pulsestreet/studio', { business: val('s-business'), offer: val('s-offer') }).then(function(r){ out('s-out', r); }).catch(function(e){ out('s-out', e.message); });
+});
+document.getElementById('r-create').addEventListener('click', function(){
+  var body = { cents: parseInt(val('r-cents'), 10), bps: parseInt(val('r-bps'), 10) };
+  if (val('r-campaign')) body.campaignId = val('r-campaign');
+  if (val('r-note')) body.note = val('r-note');
+  post('/pulsestreet/revenue', body).then(function(r){ out('r-out', r.entry); return load(); }).catch(function(e){ out('r-out', e.message); });
+});
+document.getElementById('v-create').addEventListener('click', function(){
+  post('/pulsestreet/conversions', { id: val('v-id'), campaign: val('v-campaign') }).then(function(r){ out('v-out', r); return load(); }).catch(function(e){ out('v-out', e.message); });
+});
+document.getElementById('x-reserve').addEventListener('click', function(){
+  post('/pulsestreet/ent/reserve', { inventoryId: val('x-inventory'), accountId: val('x-account'), units: parseInt(val('x-units'), 10) }).then(function(r){ out('x-out', r.order); return load(); }).catch(function(e){ out('x-out', e.message); });
+});
+document.getElementById('e-create').addEventListener('click', function(){
+  post('/pulsestreet/ent/event', { id: val('e-id'), campaignId: val('e-campaign'), type: val('e-type') }).then(function(r){ out('e-out', r); return load(); }).catch(function(e){ out('e-out', e.message); });
+});
+document.getElementById('k-kind').addEventListener('change', function(){ fillKindForm(); loadKind().catch(function(e){ showErr(e.message); }); });
+document.getElementById('k-load').addEventListener('click', function(){ loadKind().catch(function(e){ showErr(e.message); }); });
+document.getElementById('k-create').addEventListener('click', function(){
+  var kind = document.getElementById('k-kind').value;
+  var fields = (STATE.ent && STATE.ent.schemas[kind]) || [];
+  var body = {};
+  fields.forEach(function(f){
+    var el = document.getElementById('kf-' + f); if (!el) return;
+    var v = el.value.trim();
+    if (['priceCents','capacity','unitCents','quantity','budgetCents'].indexOf(f) >= 0) { body[f] = parseInt(v, 10); } else { body[f] = v; }
+  });
+  post('/pulsestreet/ent/records/' + kind, body).then(function(r){ out('k-out', r.record); return load().then(function(){ return loadKind(); }); }).catch(function(e){ out('k-out', e.message); });
+});
+
+if (!token()) { showErr('You are signed out — this console loads after staff sign-in.'); } else { load().catch(function(e){ showErr(e.message); }); }
+</script>
+</body>
+</html>
