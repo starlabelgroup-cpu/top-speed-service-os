@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Traffic Truth — Visitor Verification — Top Speed Service OS</title>
+<link rel="icon" href="/favicon.ico">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<style>
+:root{--bg:#060D1D;--panel:#0B1B33;--line:#1D3A5F;--ink:#F5F7FB;--muted:#9DB4D0;--red:#E94E5C;--lime:#B7E33C;--gold:#F5B942}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 14px 64px}.sub{color:var(--muted);max-width:920px}
+.banner{background:#2A2008;border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin:10px 0;color:var(--gold);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:16px 0}
+.tile,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tile b{display:block;font-size:21px}.tile span,.meta{color:var(--muted);font-size:13px}
+h1{font-size:30px;margin:8px 0}h2{font-size:19px;margin:30px 0 8px}h3{margin:0 0 5px;font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px}
+.chip{display:inline-block;padding:1px 8px;border:1px solid var(--line);border-radius:999px;font-size:11.5px;font-weight:700;color:var(--gold)}
+.ok{color:var(--lime)}.bad{color:var(--red)}a{color:var(--lime)}.links{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{border-bottom:1px solid var(--line);padding:7px;text-align:left;vertical-align:top}td{color:var(--muted)}
+input,select{background:#081426;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px}
+label{color:var(--muted);font-size:13px;display:block;margin:6px 0}
+.funnel{display:flex;gap:6px;flex-wrap:wrap;align-items:stretch}.step{flex:1;min-width:150px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}.arrow{align-self:center;color:var(--gold);font-weight:800}
+</style></head><body><div class="wrap">
+<header><p class="meta">TOP SPEED SERVICE OS · STAFF CONSOLE · PT-462</p>
+<h1>Traffic Truth — Visitor Verification</h1>
+<p class="sub">Ramone saw <b>261 active users, up 38.83%</b> in Google Analytics (2026-12-11). This console is how Pepper verifies visitors every day — real customers vs bots — and makes sure real people get talked to by Speedy and guided to a booking or a call, never missed.</p>
+<nav class="links"><a href="/pulsestreet">PulseStreet</a><a href="/everywhere">Everywhere</a><a href="/partner-network">Partner Network</a><a href="/jobs">Jobs</a><a href="/navigator">System Navigator</a></nav></header>
+<div class="banner">HONEST STATUS: Google Analytics is NOT connected to this console by API. The 261 / +38.83% figure is Ramone's own GA reading, recorded here — not live data. No number on this page is presented as live GA data until GA API access is verified.</div>
+<div class="tiles">
+<div class="tile"><b>261</b><span>active users Ramone read in GA, 2026-12-11</span></div>
+<div class="tile"><b>+38.83%</b><span>growth Ramone read in GA</span></div>
+<div class="tile"><b>Daily</b><span>Pepper verification routine (below)</span></div>
+<div class="tile"><b>0</b><span>fake-live GA feeds claimed</span></div>
+</div>
+
+<h2>What “active users” actually means</h2>
+<div class="grid">
+<div class="card"><h3>It is a headcount, not customers</h3><p class="meta">GA “active users” = distinct browsers/devices that had an engaged session or a first visit in the date range on screen. 261 active users does NOT mean 261 people wanted a repair, and it does NOT mean 261 missed bookings.</p></div>
+<div class="card"><h3>The date range decides everything</h3><p class="meta">261 over 28 days is ~9/day. 261 in realtime (last 30 minutes) would be a surge. Pepper records the exact range with every reading — a number without its range is not evidence.</p></div>
+<div class="card"><h3>Engagement separates people from noise</h3><p class="meta">Real customers stay, scroll, open service/city pages, tap call or Speedy. Bots and scrapers hit one page for ~0 seconds, from odd geographies, at machine-regular hours.</p></div>
+</div>
+
+<h2>Bot vs real customer — signal checklist</h2>
+<table><tr><th>Signal</th><th>Looks real</th><th>Looks like a bot</th><th>Where Pepper checks</th></tr>
+<tr><td>Engagement time</td><td>30s+ on service/city pages</td><td>0–2s average</td><td>GA Pages report</td></tr>
+<tr><td>Pages / session</td><td>2+ (home → service → book/call)</td><td>Exactly 1.0</td><td>GA Engagement</td></tr>
+<tr><td>Geography</td><td>South Florida / 65-city area</td><td>Foreign or datacenter cities with no service fit</td><td>GA Demographics → Location</td></tr>
+<tr><td>Source / medium</td><td>Organic search, GBP, direct, partner QR, flyer QR</td><td>Unknown referral spam, (not set) floods</td><td>GA Acquisition</td></tr>
+<tr><td>Device</td><td>Mobile-heavy, normal screen sizes</td><td>Desktop-only, one resolution, headless patterns</td><td>GA Tech details</td></tr>
+<tr><td>Repeat / returning</td><td>Some returning users</td><td>100% new, never returns</td><td>GA Retention</td></tr>
+<tr><td>Actions</td><td>Call taps, Speedy opens, booking starts</td><td>Zero events ever</td><td>GA Events + Book OS</td></tr>
+<tr><td>Timing</td><td>Daytime, Mon–Fri weighted</td><td>Flat 24h machine rhythm</td><td>GA Realtime / hourly</td></tr>
+</table>
+<p class="meta">Verdict rule: 3+ bot signals on the same segment = treat as bot traffic, exclude from customer counts, never report it to Ramone as demand. Mixed = report both numbers separately: total active, and verified-engaged.</p>
+
+<h2>Score a reading</h2>
+<div class="card">
+<label>Active users <input id="u" type="number" value="261" min="0"></label>
+<label>Avg engagement seconds <input id="e" type="number" value="45" min="0"></label>
+<label>Pages per session <input id="p" type="number" value="2" step="0.1" min="0"></label>
+<label>% from South Florida <input id="g" type="number" value="60" min="0" max="100"></label>
+<label>Speedy opens / chats <input id="s" type="number" value="0" min="0"></label>
+<p>Verdict: <b id="out" class="ok">—</b> <span class="meta">(scoring aid only — Pepper still reads the GA reports behind it)</span></p>
+</div>
+
+<h2>Speedy interaction funnel — nobody missed</h2>
+<div class="funnel">
+<div class="step"><h3>1 · Visit</h3><p class="meta">Landing / city / service page loads. Source recorded (search, GBP, QR, flyer, partner).</p></div><div class="arrow">→</div>
+<div class="step"><h3>2 · Speedy offered</h3><p class="meta">Settled rule: Speedy pops at most once, calm, never a salesman. Silent after “Not now”.</p></div><div class="arrow">→</div>
+<div class="step"><h3>3 · Chat / diagnose</h3><p class="meta">Questions, photo diagnosis, mic that works or says exactly why not.</p></div><div class="arrow">→</div>
+<div class="step"><h3>4 · Summary + confirm</h3><p class="meta">Speedy summarizes and confirms before sending — no surprise bookings.</p></div><div class="arrow">→</div>
+<div class="step"><h3>5 · Booked / called</h3><p class="meta">Booking lands in Book OS (single authority) or call to (844) 460-7038, Mon–Fri 8am–7pm.</p></div>
+</div>
+<p class="meta">Every drop between steps is a named leak Pepper reports: visits with no Speedy opens = offer problem; chats with no bookings = flow/price/trust problem; bookings with no dispatch = operations problem.</p>
+
+<h2>Daily verification routine — Pepper runs it</h2>
+<table><tr><th>Step</th><th>Check</th><th>Output</th></tr>
+<tr><td>1</td><td>GA active users + exact date range; realtime snapshot</td><td>Reading logged with range</td></tr>
+<tr><td>2</td><td>Bot-signal checklist on top source, top geography, top page</td><td>Verified-engaged estimate vs bot share</td></tr>
+<tr><td>3</td><td>Search Console: clicks, impressions, top queries (.net was 10 clicks/28d on 2026-12-11)</td><td>SEO movement, conquer-Google progress</td></tr>
+<tr><td>4</td><td>Speedy funnel: opens → chats → booking starts → Book OS bookings; intake sync</td><td>Leak named, or “no leak”</td></tr>
+<tr><td>5</td><td>GBP views/calls/directions when owner access allows</td><td>Local demand signal</td></tr>
+<tr><td>6</td><td>Report in daily acquisition run — real numbers only, range attached</td><td>Ramone sees truth, not vanity</td></tr>
+</table>
+
+<h2>Alert thresholds</h2>
+<table><tr><th>Trigger</th><th>Meaning</th><th>Action</th></tr>
+<tr><td>Active users jump 50%+ day-over-day</td><td>Surge or bot flood</td><td>Same-day bot checklist before celebrating</td></tr>
+<tr><td>Engagement under 10s average</td><td>Mostly noise / wrong landing page</td><td>Check source + page match, fix offer</td></tr>
+<tr><td>100+ verified visits, 0 Speedy opens</td><td>Speedy offer invisible/broken</td><td>Mic + widget check on that surface same day</td></tr>
+<tr><td>Chats happening, 0 bookings 3 days</td><td>Flow, price or trust leak</td><td>Read chat summaries, fix the step</td></tr>
+<tr><td>South Florida share under 30%</td><td>Traffic not in service area</td><td>Tighten targeting/SEO, don't count as demand</td></tr>
+</table>
+
+<h2>Convert, don't chase</h2>
+<div class="grid">
+<div class="card"><h3>Every contact point talks</h3><p class="meta">Speedy, Pepper Assist, Pepper Book, satellite Guides, QR/flyer landings — each guides to booking or call. No dead ends (Ramone, 2026-12-09).</p></div>
+<div class="card"><h3>Settled Speedy manners</h3><p class="meta">Pops at most once. Silent after “Not now”. Calm friend, never salesman. Hours Mon–Fri 8am–7pm stated honestly.</p></div>
+<div class="card"><h3>Honest prices only</h3><p class="meta">$99 residential diagnostic credited toward $210 labor, written quote, 90-day parts+labor. No invented urgency, reviews or discounts to convert.</p></div>
+</div>
+
+<h2>Connection status</h2>
+<table><tr><th>System</th><th>Status</th><th>Gate</th></tr>
+<tr><td>Google Analytics</td><td>Ramone has the app + access; Pepper reads via browser when directed</td><td>Ramone confirms which Google account/property + grants Pepper read access for API automation</td></tr>
+<tr><td>Search Console</td><td>Readable in daily brief (.net 10 clicks/28d, 2026-12-11)</td><td>Same account confirmation</td></tr>
+<tr><td>Book OS queue</td><td>Authoritative booking count</td><td>Master sign-in for queue read</td></tr>
+<tr><td>GBP insights</td><td>Owner-side read blind while Facebook/Meta reconnect pending</td><td>Ramone reconnect tap</td></tr>
+</table>
+</div>
+<script>
+function score(){var u=+document.getElementById('u').value||0,e=+document.getElementById('e').value||0,p=+document.getElementById('p').value||0,g=+document.getElementById('g').value||0,s=+document.getElementById('s').value||0;
+var bot=0;if(e<10)bot++;if(p<1.2)bot++;if(g<30)bot++;if(s===0&&u>=100)bot++;
+var out=document.getElementById('out');
+if(bot>=3){out.textContent='LIKELY BOT-HEAVY ('+bot+'/4 signals) — do not count as demand';out.className='bad';}
+else if(bot===2){out.textContent='MIXED ('+bot+'/4 signals) — report total and verified-engaged separately';out.className='';}
+else{out.textContent='LOOKS REAL ('+bot+'/4 bot signals) — work the Speedy funnel';out.className='ok';}}
+['u','e','p','g','s'].forEach(function(id){document.getElementById(id).addEventListener('input',score);});score();
+</script>
+</body></html>

@@ -39,6 +39,20 @@ export const SYSTEM_MAP_GROUPS = [
   'Network & Referrals',
   'Customer Surfaces',
   'External Dashboards',
+  {
+    id: 'traffic-truth',
+    name: 'Traffic Truth — Visitor Verification',
+    group: 'Marketing & Growth',
+    location: 'topspeedserviceos.com/traffic-truth',
+    url: '/traffic-truth',
+    purpose: 'Traffic Truth (PT-462, Ramone voice 2026-12-11 after reading 261 GA active users +38.83%): daily visitor verification — what GA active users means, bot vs real-customer signal checklist (engagement, pages/session, geography, source, device, repeat, actions, timing), Speedy interaction funnel visit to booking, daily Pepper verification routine, alert thresholds, convert-don\'t-chase rules (Speedy pops once, silent after Not now). GA NOT API-connected; no fake-live data; 261 figure is Ramone\'s GA reading. Staff console; signed out shows only the customer front door.',
+    access: 'Staff (workstation roles)',
+    accessLabel: 'STAFF ONLY',
+    accessRoles: ['COMPANY_ADMIN', 'COMPANY_OWNER', 'PLATFORM_ADMIN', 'DISPATCHER'],
+    actions: ['Score a GA reading bot vs real','Run the daily verification routine','Check Speedy funnel leaks and alert thresholds'],
+    related: ['pulsestreet','everywhere','partner-network','navigator'],
+    keywords: ['traffic truth','visitor verification','google analytics','active users','bots','speedy funnel','pt-462'],
+  },
 ];
 
 export const SYSTEM_MAP_AREAS = [
