@@ -55,6 +55,7 @@ import {
   setProspectProtection,
   transitionProspect,
 } from '../services/pulseStreetPartnership.js';
+import { capacityDecision, deploymentPlan, equipmentSimulator, revenueSimulator, superConsole, workedExample } from '../services/pulseStreetSuper.js';
 
 const router = Router();
 const staffGate = [authenticate, requireCompany, requireRole(...STAFF_ROLES)];
@@ -509,6 +510,13 @@ async function deviceGate(req, res, next) {
     return next(error);
   }
 }
+
+// ─── Enterprise SUPER PLATFORM (PT-446) ─────────────────────────────
+router.get('/pulsestreet/super', ...staffGate, async (req, res) => { res.json({ data: { ...superConsole(), workedExample: workedExample() } }); });
+router.post('/pulsestreet/super/capacity', ...staffGate, async (req, res, next) => { try { res.json({ data: capacityDecision(req.body || {}) }); } catch (e) { handleServiceError(e, res, next); } });
+router.post('/pulsestreet/super/revenue-simulator', ...staffGate, async (req, res, next) => { try { res.json({ data: revenueSimulator(req.body || {}) }); } catch (e) { handleServiceError(e, res, next); } });
+router.post('/pulsestreet/super/equipment-simulator', ...staffGate, async (req, res, next) => { try { res.json({ data: equipmentSimulator(req.body || {}) }); } catch (e) { handleServiceError(e, res, next); } });
+router.post('/pulsestreet/super/deployment-plan', ...staffGate, async (req, res, next) => { try { res.json({ data: deploymentPlan(req.body || {}) }); } catch (e) { handleServiceError(e, res, next); } });
 
 router.get('/pulsestreet/feed', deviceGate, async (req, res, next) => {
   try {

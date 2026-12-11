@@ -57,7 +57,7 @@
 <div class="wrap">
   <header class="top">
     <h1><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12h4l2.5-7 4 14 2.5-7H22" stroke="#E94E5C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Pulse<span>Street</span></h1>
-    <p class="sub">Street-level ad delivery on the Service OS — campaigns to counter screens, cast displays, scan points and 11 more channels, plus the Enterprise v2 records layer. One console, one backend.</p>
+    <p class="sub">Street-level ad delivery on the Service OS — campaigns to counter screens, cast displays, scan points and 11 more channels, plus the Enterprise v2 records layer, Partnership Playbook and Enterprise Super Platform (80 channels). One console, one backend.</p>
   </header>
 
   <div id="errbox"></div>
@@ -169,6 +169,15 @@
   <p class="meta">Aggregates of recorded events by campaign and type — recorded events, not external market demand.</p>
   <div id="market"></div>
 
+
+  <div class="divhead"><h2>PulseStreet Enterprise — Super Platform</h2><span>PT-446 · full channel catalog + intelligence + hardware + software + exchange · pricing PROPOSED</span></div>
+  <div class="tiles" id="sp-tiles"></div>
+  <div id="sp-body"><p class="meta">Loading super platform…</p></div>
+  <div class="grid">
+    <div class="card"><h3>CapacityPulse decision (illustrative)</h3><div class="formgrid"><div><label>Techs</label><input id="sp-techs" type="number" value="3"></div><div><label>Open slots</label><input id="sp-slots" type="number" value="8"></div></div><div class="actions"><button id="sp-cap">Decide</button></div><pre class="out" id="sp-cap-out"></pre></div>
+    <div class="card"><h3>Revenue simulator (PROPOSED)</h3><div class="formgrid"><div><label>Partners</label><input id="sp-partners" type="number" value="50"></div><div><label>Placements each</label><input id="sp-placements" type="number" value="3"></div><div><label>Monthly price $</label><input id="sp-price" type="number" value="50"></div><div><label>Fill rate 0–1</label><input id="sp-fill" type="number" step="0.05" value="0.7"></div><div><label>Partner share %</label><input id="sp-share" type="number" value="30"></div></div><div class="actions"><button id="sp-rev">Simulate</button></div><pre class="out" id="sp-rev-out"></pre></div>
+    <div class="card"><h3>Equipment + deployment plan</h3><div class="formgrid"><div><label>Locations</label><input id="sp-locations" type="number" value="10"></div><div><label>Venue type</label><select id="sp-venue"></select></div></div><div class="actions"><button id="sp-equip">Equipment estimate</button><button id="sp-deploy">Deployment plan</button></div><pre class="out" id="sp-eq-out"></pre></div>
+  </div>
 
   <div class="divhead"><h2>PulseStreet Partnership Playbook</h2><span>PT-439 · PROPOSED planning material — not confirmed partnerships, not adopted rates</span></div>
   <div class="banner">Partnership honesty labels: every split, price and projection is PROPOSED (Ramone has not adopted them) · payments NOT_CONNECTED · no outreach is sent from here · prospect records are staff-entered and unverified until confirmed independently · bookings stay in Book OS.</div>
@@ -560,7 +569,42 @@ document.getElementById('ps-create').addEventListener('click', function(){
   post('/pulsestreet/partnership/prospects', body).then(function(r){ out('ps-out', r.prospect); return loadPartnership(); }).catch(function(e){ out('ps-out', e.message); });
 });
 
-if (!token()) { showErr('You are signed out — this console loads after staff sign-in.'); } else { load().catch(function(e){ showErr(e.message); }); loadPartnership().catch(function(e){ showErr(e.message); }); }
+
+function loadSuper(){
+  return api('/pulsestreet/super').then(function(d){
+    var c=d.counts;
+    document.getElementById('sp-tiles').innerHTML=
+      '<div class="tile"><b>'+esc(c.channels)+'</b><span>channels catalogued</span></div>'+
+      '<div class="tile"><b>'+esc(c.liveRail)+'</b><span>live rails in this console</span></div>'+
+      '<div class="tile"><b>'+esc(c.adapterGated)+'</b><span>adapter-gated (honest)</span></div>'+
+      '<div class="tile"><b>'+esc(c.intelligence)+'</b><span>intelligence modules</span></div>'+
+      '<div class="tile"><b>'+esc(c.software)+'</b><span>software systems</span></div>'+
+      '<div class="tile"><b>'+esc(c.hardware)+'</b><span>hardware types</span></div>';
+    var vsel=document.getElementById('sp-venue');
+    if(vsel.options.length<1) Object.keys(d.deployment).forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=v;vsel.appendChild(o);});
+    var byGroup={}; d.channels.forEach(function(ch){(byGroup[ch.group]=byGroup[ch.group]||[]).push(ch.id+' — '+ch.description+' ['+ch.status+']');});
+    var html='<p class="meta">'+esc(d.notes.pricing)+' · '+esc(d.notes.payments)+' · '+esc(d.notes.adapter)+'</p><div class="grid">';
+    Object.keys(byGroup).forEach(function(g){ html+=psList('Channels — '+g, byGroup[g]); });
+    html+=psList('Intelligence', d.intelligence.map(function(r){return r[0]+' — '+r[1];}));
+    html+=psList('Hardware (third-party first)', d.hardware.map(function(r){return r[0]+' — '+r[1];}));
+    html+=psList('Software', d.software.map(function(r){return r[0]+' — '+r[1];}));
+    html+=psList('Exchange & partner types', d.exchange.map(function(r){return r[0]+' — '+r[1];}).concat(['Partners approve categories and block competitors.']));
+    html+=psList('Partner deployment matrix', Object.keys(d.deployment).map(function(v){return v+': '+d.deployment[v].join(', ');}).concat(d.phases).concat(['Start: 10 Broward partners (plan only)']));
+    html+=psList('Economics (PROPOSED)', d.pricing.map(function(r){return r[0]+': '+r[1];}).concat(['Worked example: $'+d.workedExample.monthlyGross+'/mo, $'+d.workedExample.annualized+' annualized — illustrative']));
+    html+=psList('Customer journey', d.journey);
+    html+=psList('Integrations', d.integrations.concat(['PulseLabel equipment ID links registration, repair, maintenance, installation, parts, manuals, warranty.']));
+    html+=psList('Corporate architecture', d.corporate.map(function(r){return r[0]+' — '+r[1];}));
+    html+=psList('Limitations — honest gates', d.limitations);
+    html+='</div>';
+    document.getElementById('sp-body').innerHTML=html;
+  });
+}
+document.getElementById('sp-cap').addEventListener('click',function(){post('/pulsestreet/super/capacity',{techs:parseInt(val('sp-techs'),10),slots:parseInt(val('sp-slots'),10)}).then(function(r){out('sp-cap-out',r);}).catch(function(e){out('sp-cap-out',e.message);});});
+document.getElementById('sp-rev').addEventListener('click',function(){post('/pulsestreet/super/revenue-simulator',{partners:parseInt(val('sp-partners'),10),placements:parseInt(val('sp-placements'),10),monthlyPrice:parseFloat(val('sp-price')),fillRate:parseFloat(val('sp-fill')),partnerSharePct:parseFloat(val('sp-share'))}).then(function(r){out('sp-rev-out',r);}).catch(function(e){out('sp-rev-out',e.message);});});
+document.getElementById('sp-equip').addEventListener('click',function(){post('/pulsestreet/super/equipment-simulator',{locations:parseInt(val('sp-locations'),10)}).then(function(r){out('sp-eq-out',r);}).catch(function(e){out('sp-eq-out',e.message);});});
+document.getElementById('sp-deploy').addEventListener('click',function(){post('/pulsestreet/super/deployment-plan',{venue:val('sp-venue')}).then(function(r){out('sp-eq-out',r);}).catch(function(e){out('sp-eq-out',e.message);});});
+
+if (!token()) { showErr('You are signed out — this console loads after staff sign-in.'); } else { load().catch(function(e){ showErr(e.message); }); loadPartnership().catch(function(e){ showErr(e.message); }); loadSuper().catch(function(e){ showErr(e.message); }); }
 </script>
 </body>
 </html>
