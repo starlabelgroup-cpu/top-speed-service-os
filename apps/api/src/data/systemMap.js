@@ -39,20 +39,8 @@ export const SYSTEM_MAP_GROUPS = [
   'Network & Referrals',
   'Customer Surfaces',
   'External Dashboards',
-  {
-    id: 'traffic-truth',
-    name: 'Traffic Truth — Visitor Verification',
-    group: 'Marketing & Growth',
-    location: 'topspeedserviceos.com/traffic-truth',
-    url: '/traffic-truth',
-    purpose: 'Traffic Truth (PT-462, Ramone voice 2026-12-11 after reading 261 GA active users +38.83%): daily visitor verification — what GA active users means, bot vs real-customer signal checklist (engagement, pages/session, geography, source, device, repeat, actions, timing), Speedy interaction funnel visit to booking, daily Pepper verification routine, alert thresholds, convert-don\'t-chase rules (Speedy pops once, silent after Not now). GA NOT API-connected; no fake-live data; 261 figure is Ramone\'s GA reading. Staff console; signed out shows only the customer front door.',
-    access: 'Staff (workstation roles)',
-    accessLabel: 'STAFF ONLY',
-    accessRoles: ['COMPANY_ADMIN', 'COMPANY_OWNER', 'PLATFORM_ADMIN', 'DISPATCHER'],
-    actions: ['Score a GA reading bot vs real','Run the daily verification routine','Check Speedy funnel leaks and alert thresholds'],
-    related: ['pulsestreet','everywhere','partner-network','navigator'],
-    keywords: ['traffic truth','visitor verification','google analytics','active users','bots','speedy funnel','pt-462'],
-  },
+  'Marketing & Growth',
+  'People & Hiring',
 ];
 
 export const SYSTEM_MAP_AREAS = [
@@ -1569,6 +1557,35 @@ export const SYSTEM_MAP_AREAS = [
     related: ['top-speed-centers','partner-network','navigator'],
     keywords: ['jobs','careers','hiring','commission','technician jobs','dispatcher','partner rep','flyer rep','pt-460'],
   },
+  {
+    id: 'traffic-truth',
+    name: 'Traffic Truth — Visitor Verification',
+    group: 'Marketing & Growth',
+    location: 'topspeedserviceos.com/traffic-truth',
+    url: '/traffic-truth',
+    purpose: 'Traffic Truth (PT-462, Ramone voice 2026-12-11 after reading 261 GA active users +38.83%): daily visitor verification — what GA active users means, bot vs real-customer signal checklist (engagement, pages/session, geography, source, device, repeat, actions, timing), Speedy interaction funnel visit to booking, daily Pepper verification routine, alert thresholds, convert-don\'t-chase rules (Speedy pops once, silent after Not now). GA NOT API-connected; no fake-live data; 261 figure is Ramone\'s GA reading. Staff console; signed out shows only the customer front door.',
+    access: 'Staff (workstation roles)',
+    accessLabel: 'STAFF ONLY',
+    accessRoles: ['COMPANY_ADMIN', 'COMPANY_OWNER', 'PLATFORM_ADMIN', 'DISPATCHER'],
+    actions: ['Score a GA reading bot vs real','Run the daily verification routine','Check Speedy funnel leaks and alert thresholds'],
+    related: ['pulsestreet','everywhere','partner-network','navigator'],
+    keywords: ['traffic truth','visitor verification','google analytics','active users','bots','speedy funnel','pt-462'],
+  },
+  {
+    id: 'seo-command',
+    name: 'SEO Command — PulseStreet SEO Engine',
+    group: 'Marketing & Growth',
+    location: 'topspeedserviceos.com/seo-command',
+    url: '/seo-command',
+    purpose: 'SEO Command (PT-466, Ramone voice approval 2026-12-11, SEO only no Google Ads): master Search Console + Bing Webmaster, sitemap/IndexNow, 131 landing/65 cities Florida-only indexation, crawl health, structured data inventory, llms/AI visibility, GBP/reviews, content engine, daily task-force routine, PulseTalk/Speedy conversion. Search Console/Bing NOT API-connected; gates named, no fake-live metrics. Staff console; signed out shows only the customer front door.',
+    access: 'Staff (workstation roles)',
+    accessLabel: 'STAFF ONLY',
+    accessRoles: ['COMPANY_ADMIN', 'COMPANY_OWNER', 'PLATFORM_ADMIN', 'DISPATCHER'],
+    actions: ['Run Search Console/Bing mastery checklist','Track Florida indexation and crawl health','Check structured data and AI visibility status'],
+    related: ['traffic-truth','pulsestreet','everywhere','partner-network','navigator'],
+    keywords: ['seo command','search console','bing webmaster','indexnow','sitemap','indexation','llms','pulsestreet seo','pt-466'],
+  },
+
 ];
 
 /* ------------------------------- HOW-TO procedures -------------------------------
