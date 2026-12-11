@@ -651,6 +651,15 @@ header.site .tse-lock small{color:#E3EEFF}
 @media (prefers-color-scheme: dark){.logo small{color:#C9DCF7}}
 .stat span{color:#C9DCF7}
 footer{color:#C9DCF7}
+/* P-119 hero clip: headline letter-tops clipped below the sticky header
+   (desktop + mobile). Higher specificity (body .hero / body .hero .nh
+   .nh-h1) so the later equal-specificity hero <style> in <body> and the
+   mobile .hero padding-top:6px/2px rules cannot override this offset.
+   Copy/price/logo unchanged; mobile dock clearance re-proof owed. */
+body .hero{padding-top:74px}
+body .hero .nh .nh-h1{padding-top:8px;line-height:1.16}
+@media(max-width:760px){body .hero{padding-top:14px}body .hero .nh .nh-h1{margin-top:0;padding-top:6px;line-height:1.08}}
+@media(max-width:760px) and (max-height:860px){body .hero{padding-top:8px}body .hero .nh .nh-h1{line-height:1.05}}
 </style>
 </head>
 <body>
