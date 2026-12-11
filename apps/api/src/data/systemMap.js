@@ -1600,6 +1600,20 @@ export const SYSTEM_MAP_AREAS = [
     keywords: ['turbofind','discovery','search','find','florida search','turbo find','area 116'],
   },
 
+  {
+    id: 'megamap-reviews',
+    name: 'Super MegaMap Pack Reviews (Area 117)',
+    group: 'Marketing & Growth',
+    location: 'topspeedserviceos.com/megamap-reviews',
+    url: '/megamap-reviews',
+    purpose: 'Super MegaMap Pack Reviews (PT-469, Ramone 2026-12-11 16:53 EST daily user interactions + 16:54 EST Google/Bing/Apple addendum): map-pack presence + honest review engine. Verified GBP 16 reviews, canonical PEAE review link, Lauderhill competitor seed (Appliances N Things 4.7/178, CRS 4.6/265, Mega Appliance Pro 4.2/99, screenshot 2026-12-11, stale warning) with gap math + labelled honest-pace scenarios. Platforms: Google CLAIMED name pending since Dec 4, Bing Places NOT_VERIFIED (mail PIN requested 2026-11-12), Apple Business Connect NOT_CLAIMED (Ramone Apple ID + org verification); no invented review URLs. Review asks after completed jobs: consent/opt-in gated, approved templates only, direct sending gated, $25 credit PRICE-06 any rating separate from referrals. Response drafts only, Ramone approval before posting. Funnel visit-Speedy-booking-review tied to Traffic Truth, SEO Command, TurboFind; GBP flywheel 14-day rotation; daily MegaMap line in user-monitor/acquisition crons. Staff console; signed out shows only the customer front door; staff API GET /api/v1/megamap-reviews/console 401 signed-out.',
+    access: 'Staff (workstation roles)',
+    accessLabel: 'STAFF ONLY',
+    accessRoles: ['COMPANY_ADMIN', 'COMPANY_OWNER', 'PLATFORM_ADMIN', 'DISPATCHER'],
+    actions: ['Track map-pack presence per engine (Google/Bing/Apple)','Run consent-gated review asks after completed jobs','Approve draft review responses before posting','Check listings consistency and competitor gap'],
+    related: ['traffic-truth','seo-command','turbofind','flywheel','navigator'],
+    keywords: ['megamap','map pack','reviews','google business profile','bing places','apple maps','area 117','pt-469'],
+  },
 ];
 
 /* ------------------------------- HOW-TO procedures -------------------------------
