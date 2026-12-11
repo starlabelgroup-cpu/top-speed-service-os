@@ -22,6 +22,7 @@
   if (window.__tsosAccessBadgeLoaded) return;
   window.__tsosAccessBadgeLoaded = true;
 
+  /* TurboFind (/turbofind) is a PUBLIC customer discovery page — no badge. Its staff data lives at GET /api/v1/turbofind/console (STAFF ONLY per-route gate, System Map area 116). */
   var CONSOLE_ACCESS = {
     '/work-time-access': { label: 'OWNER ONLY', roles: ['COMPANY_OWNER'] },
     '/turbo-boss': { label: 'MANAGER ONLY', roles: ['COMPANY_ADMIN', 'COMPANY_OWNER', 'PLATFORM_ADMIN'] },

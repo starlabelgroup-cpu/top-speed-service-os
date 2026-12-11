@@ -1585,6 +1585,20 @@ export const SYSTEM_MAP_AREAS = [
     related: ['traffic-truth','pulsestreet','everywhere','partner-network','navigator'],
     keywords: ['seo command','search console','bing webmaster','indexnow','sitemap','indexation','llms','pulsestreet seo','pt-466'],
   },
+  {
+    id: 'turbofind',
+    name: 'TurboFind — Florida Discovery (Area 116)',
+    group: 'Marketing & Growth',
+    location: 'topspeedserviceos.com/turbofind',
+    url: '/turbofind',
+    purpose: 'TurboFind (Ramone 2026-12-11, build all: "If I search I should find what I want"): public Florida discovery layer over the one Service OS — GET /turbofind/search aggregates read-only Turbo Search corpus, live listings, city/service registry (12 covered / 65 published), Speedy knowledge base, Everywhere/PulseStreet catalogs, Pepper Lists feed, price book and referral, each source labelled with counts; no parallel store, no private data, parts detail staff-only, ads labelled AD separate from organic. 20 categories, 27 views REAL/GATED, Florida rings COVERED/PAGE-ONLY/STANDBY/STAFF-ONLY. Hands intent to Turbo Search, Ask Speedy, Tell Speedy, Pepper Book and Pepper Assist; Book via=turbofind. Staff data at GET /api/v1/turbofind/console (per-route STAFF gate). External crawl/Common Crawl/licensed APIs/CZDS/graph/billing gated as named; tier prices PROPOSED. Signed out shows only the customer discovery page.',
+    access: 'Public (customers); console API staff only',
+    accessLabel: 'PUBLIC',
+    accessRoles: [],
+    actions: ['Search Florida services, symptoms, cities, offers and knowledge','Book via TurboFind or hand off to Pepper Book / Ask Speedy / Tell Speedy','Staff: read source counts, view statuses and gates at /api/v1/turbofind/console'],
+    related: ['turbo-search-site','seo-command','traffic-truth','everywhere','pulsestreet','navigator'],
+    keywords: ['turbofind','discovery','search','find','florida search','turbo find','area 116'],
+  },
 
 ];
 
