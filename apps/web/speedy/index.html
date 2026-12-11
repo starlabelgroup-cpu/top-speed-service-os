@@ -125,7 +125,7 @@ function toggleSpeedy(){
   spOpen=!spOpen;
   document.getElementById('speedyPanel').classList.toggle('open',spOpen);
   if(spOpen&&!spGreeted){spGreeted=true;botSay('Hey, I\u2019m Speedy <svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15.5l1.6-4.4A2 2 0 0 1 6.5 9.7h3.1l1.8-2.4h5.4l2.6 3.4 1.6 4.8M3 15.5h18M3 15.5a2.4 2.4 0 0 0 2.4 2.4h1M21 15.5a2.4 2.4 0 0 1-2.4 2.4h-1"/><circle cx="7.6" cy="17.9" r="1.8"/><circle cx="16.4" cy="17.9" r="1.8"/><path d="M11.3 9.7h6" stroke="#E8322E"/></svg> — Top Speed\u2019s Assistant Manager. Ask me about the $99 diagnostic, your city, a broken appliance, or type "book" and I\u2019ll walk you to an appointment.');}
-  if(spOpen){ spLoadRecs(); setTimeout(function(){document.getElementById('spText').focus();},80); }
+  if(spOpen){ spLoadRecs(); setTimeout(function(){document.getElementById('spText').focus({preventScroll:true});},80); }
 }
 function addMsg(text,me,html){
   var d=document.createElement('div'); d.className='msg '+(me?'me':'bot');
@@ -447,7 +447,9 @@ wireVoice('spMic','spText');
   spLoadRecs();
   var q=new URLSearchParams(location.search).get('q');
   if(q){ setTimeout(function(){ askSpeedy(q); }, 450); }
-  setTimeout(function(){ var i=document.getElementById('spText'); if(i) i.focus(); }, 120);
+  try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }catch(e){}
+  if(!location.hash) window.scrollTo(0,0);
+  setTimeout(function(){ var i=document.getElementById('spText'); if(i) i.focus({preventScroll:true}); if(!location.hash) window.scrollTo(0,0); }, 120);
 })();
 </script>
 <script>

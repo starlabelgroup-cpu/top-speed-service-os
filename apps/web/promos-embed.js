@@ -33,7 +33,22 @@
   /* Audience scoping (P-61 / D-22): commercial hosts never render
      residential-only offers. The feed filters server-side; this is the
      client-side second layer. */
-  var AUD = /(^|\.)appliancepro\.(net|app)$/.test(location.hostname) ? 'commercial' : 'residential';
+  /* P-116 host scoping (pattern: P-110 speedy-widget cleanout branch):
+     cleanoutvents = vent-only, never the $99 diagnostic card/ad;
+     broward = price-free (its footer publishes no prices on purpose).
+     Both ride the commercial feed (server scrubs residential $99) plus
+     the client filter below. Flagship/appliancepro unchanged. */
+  var HOST = String(location.hostname || '').toLowerCase();
+  var CLEANOUT = HOST.indexOf('cleanoutvents') > -1;
+  var BROWARD = HOST.indexOf('broward') > -1;
+  var AUD = (/(^|\.)appliancepro\.(net|app)$/.test(HOST) || CLEANOUT || BROWARD) ? 'commercial' : 'residential';
+  function scopedItem(it) {
+    if (!CLEANOUT && !BROWARD) return true;
+    var text = ((it.headline || '') + ' ' + (it.copy || '') + ' ' + (it.tag || '')).toLowerCase();
+    if (BROWARD) return !/\$\s?\d/.test(text);
+    if (/\$\s?99\b|diagnostic/.test(text)) return false;
+    return /vent|dryer|turbo/.test(text);
+  }
   var CLICK_BASE = 'https://top-speed-service-os.vercel.app/api/v1';
 
   var css = [
@@ -180,7 +195,7 @@
       .then(function (j) {
         if (!j || !j.data) { removeShell(); return; }
         var items = (j.data.promos || []).concat(j.data.ads || []).filter(function (it) {
-          return !it.audience || it.audience === 'all' || it.audience === AUD;
+          return (!it.audience || it.audience === 'all' || it.audience === AUD) && scopedItem(it);
         });
         populate(items);
       })

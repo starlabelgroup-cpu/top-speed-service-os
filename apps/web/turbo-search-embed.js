@@ -15,7 +15,34 @@
   if (window.__turboSearchEmbed) return;
   window.__turboSearchEmbed = true;
   var API = 'https://top-speed-service-os.vercel.app/api/v1';
-    var AUD = /(^|\.)appliancepro\.(net|app)$/.test(location.hostname) ? 'commercial' : 'residential';
+    /* P-116 host scoping (pattern: P-110 speedy-widget cleanout branch):
+       cleanoutvents = vent-safe recs, never a $99 recommendation, calls
+       stay 954-931-7997; broward = price-free recs/results. Both ride the
+       commercial audience (server scrubs residential $99) plus the client
+       filters below. Flagship/appliancepro unchanged. */
+    var HOST = String(location.hostname || '').toLowerCase();
+    var CLEANOUT = HOST.indexOf('cleanoutvents') > -1;
+    var BROWARD = HOST.indexOf('broward') > -1;
+    var AUD = (/(^|\.)appliancepro\.(net|app)$/.test(HOST) || CLEANOUT || BROWARD) ? 'commercial' : 'residential';
+    function bannedText(text) {
+      if (CLEANOUT) return /\$\s?99\b/.test(text);
+      if (BROWARD) return /\$\s?\d/.test(text);
+      return false;
+    }
+    function scopedRecs(list) {
+      if (CLEANOUT) return [
+        { t: 'Dryer vent cleaning', d: 'Lint buildup makes dryers run long and hot \u2014 a full vent cleaning restores airflow.', a: 'tel:+19549317997', c: 'Call 954-931-7997' },
+        { t: 'Not sure what\u2019s wrong?', d: 'Ask Speedy about your vent, or call the Cleanout Vents team.', a: 'tel:+19549317997', c: 'Call 954-931-7997' }
+      ];
+      if (BROWARD) return (list || []).filter(function (r) {
+        return !bannedText((r.t || '') + ' ' + (r.d || '')) && !/commercial/i.test((r.t || '') + ' ' + (r.d || ''));
+      });
+      return list;
+    }
+    function scopedText(text) {
+      if (!CLEANOUT && !BROWARD) return text;
+      return String(text || '').split(/(?<=[.!?])\s+/).filter(function (s) { return !bannedText(s); }).join(' ');
+    }
 
   var style = document.createElement('style');
   style.textContent = [
@@ -190,7 +217,7 @@
 
   function renderResults(list) {
     results.textContent = '';
-    (list || []).forEach(function (r) {
+    (list || []).filter(function (r) { return !bannedText((r.title || '') + ' ' + (r.snippet || '')); }).forEach(function (r) {
       var card = el('div', 'tsq-card');
       card.appendChild(el('span', 'tsq-tag', r.type));
       var a = el('a', 'tsq-title', r.title);
@@ -201,6 +228,7 @@
     });
   }
   function renderRecs(list) {
+    list = scopedRecs(list);
     recs.textContent = '';
     if (!list || !list.length) { recs.style.display = 'none'; return; }
     recs.appendChild(el('div', 'tsq-rec-h', 'Speedy recommends'));
@@ -313,7 +341,7 @@
   }
   var searchSeq = 0;
   function countLine(data) {
-    return data.count ? data.count + ' result' + (data.count === 1 ? '' : 's') : 'No matches — try different words, or call (844) 460-7038.';
+    return data.count ? data.count + ' result' + (data.count === 1 ? '' : 's') : 'No matches — try different words, or call ' + (CLEANOUT ? '954-931-7997' : '(844) 460-7038') + '.';
   }
   function renderFull(data, q) {
     lastQuery = q;
@@ -410,7 +438,7 @@
         if (!data.ok) { status.textContent = data.error || 'Ask hit a problem — please try again.'; return; }
         status.textContent = '';
         answer.textContent = '';
-        answer.appendChild(document.createTextNode(data.answer || ''));
+        answer.appendChild(document.createTextNode(scopedText(data.answer || '')));
         (data.citations || []).slice(0, 3).forEach(function (c) {
           var a = el('a', null, c.title);
           a.href = c.url;

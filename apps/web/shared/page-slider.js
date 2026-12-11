@@ -35,14 +35,14 @@
   var SVG_DOWN = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 10 12 17 19 10"></polyline></svg>';
 
   var css = [
-    '.tps-rail{position:fixed;right:6px;top:50%;transform:translateY(-50%);z-index:900;width:32px;height:248px;display:none;flex-direction:column;align-items:center;gap:4px;padding:6px 0;box-sizing:border-box;background:rgba(12,22,43,.62);border:1px solid rgba(255,255,255,.22);border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 6px 20px rgba(6,15,35,.35);font-family:system-ui,sans-serif;pointer-events:auto;touch-action:none}',
+    '.tps-rail{position:fixed;right:6px;top:50%;transform:translateY(-50%);z-index:900;width:32px;height:248px;display:none;flex-direction:column;align-items:center;gap:4px;padding:6px 0;box-sizing:border-box;background:rgba(12,22,43,.94);border:1.5px solid rgba(255,255,255,.65);opacity:1;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 6px 20px rgba(6,15,35,.35);font-family:system-ui,sans-serif;pointer-events:auto;touch-action:none}',
     '.tps-rail.on{display:flex}',
     '.tps-btn{flex:none;width:32px;height:40px;min-height:40px;display:flex;align-items:center;justify-content:center;background:none;border:none;color:#fff;cursor:pointer;padding:0;border-radius:999px;-webkit-tap-highlight-color:transparent}',
     '.tps-btn:hover{background:rgba(255,255,255,.16)}',
     '.tps-btn:active{background:rgba(255,255,255,.28)}',
     '.tps-btn:focus-visible{outline:2px solid #7FB2FF;outline-offset:-2px}',
     '.tps-track{position:relative;flex:1 1 auto;width:32px;cursor:pointer}',
-    '.tps-thumb{position:absolute;left:50%;transform:translateX(-50%);width:20px;min-height:26px;border-radius:999px;background:rgba(255,255,255,.88);box-shadow:inset 0 0 0 1px rgba(12,22,43,.18);cursor:grab}',
+    '.tps-thumb{position:absolute;left:50%;transform:translateX(-50%);width:20px;min-height:26px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px rgba(12,22,43,.18);cursor:grab}',
     '.tps-thumb:active{cursor:grabbing;background:#fff}',
     '@media (prefers-reduced-motion:reduce){.tps-rail{backdrop-filter:none;-webkit-backdrop-filter:none}}'
   ].join('\n');
