@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top Speed Centers — Pilot Console — Top Speed Service OS</title>
+<link rel="icon" href="/favicon.ico">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<style>
+:root{--bg:#060D1D;--panel:#0B1B33;--line:#1D3A5F;--ink:#F5F7FB;--muted:#9DB4D0;--red:#E94E5C;--lime:#B7E33C;--gold:#F5B942}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 14px 64px}.sub{color:var(--muted);max-width:900px}
+.banner{background:#2A2008;border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin:10px 0;color:var(--gold);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:16px 0}
+.tile,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tile b{display:block;font-size:21px}.tile span,.meta{color:var(--muted);font-size:13px}
+h1{font-size:30px;margin:8px 0}h2{font-size:19px;margin:30px 0 8px}h3{margin:0 0 5px;font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px}
+.chip{display:inline-block;padding:1px 8px;border:1px solid var(--line);border-radius:999px;font-size:11.5px;font-weight:700;color:var(--gold)}
+.ok{color:var(--lime)}a{color:var(--lime)}.links{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{border-bottom:1px solid var(--line);padding:7px;text-align:left}td{color:var(--muted)}
+input{background:#081426;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px;width:110px}
+label{color:var(--muted);font-size:13px;display:block;margin:6px 0}
+</style></head><body><div class="wrap">
+<header><p class="meta">TOP SPEED SERVICE OS · STAFF CONSOLE · P-120</p>
+<h1>Top Speed Centers</h1>
+<p class="sub">Walk-in centers where people buy appliances, water filters and parts — physical attraction points that feed bookings, tying PulseStreet screens, the BookPOS counter and Everywhere / Ad Share into one front door.</p>
+<nav class="links"><a href="/partner-network">Partner Network</a><a href="/pulsestreet">PulseStreet</a><a href="/bookpos">BookPOS</a><a href="/everywhere">Everywhere</a><a href="/navigator">System Navigator</a></nav></header>
+<div class="banner">PILOT PLAN — no lease signed, no spend committed, no inventory purchased. Every price on this page is PROPOSED until Ramone adopts it. Locked repair pricing is unchanged: $99 residential diagnostic credited toward $210 labor.</div>
+<div class="tiles">
+<div class="tile"><b>1</b><span>pilot center first</span></div>
+<div class="tile"><b>90 days</b><span>foot-traffic → booking measurement</span></div>
+<div class="tile"><b>5</b><span>format zones</span></div>
+<div class="tile"><b>0</b><span>leases / spend committed</span></div>
+</div>
+
+<h2>Pilot format — five zones</h2>
+<div class="grid">
+<div class="card"><h3>1 · Parts &amp; filter wall</h3><p class="meta">Water filters, common parts, accessories. Filter subscription sign-up at the wall — recurring revenue and a reason to return. Stock list and prices PROPOSED, set only from real supplier costs.</p><span class="chip">PROPOSED PRICING</span></div>
+<div class="card"><h3>2 · BookPOS counter</h3><p class="meta">Booking and qualification counter on the existing BookPOS system. Book OS stays the single booking authority; the counter records, it does not dispatch.</p><a href="/bookpos">Open BookPOS</a></div>
+<div class="card"><h3>3 · Speedy / Pepper Assist kiosk</h3><p class="meta">Self-serve diagnosis and guided booking for walk-ins who prefer a screen. Same Speedy that runs on every customer surface, with mic.</p></div>
+<div class="card"><h3>4 · PulseStreet screens</h3><p class="meta">Counter and wall screens running offers, service spotlights and partner placements — the center is a PulseStreet venue from day one.</p><a href="/pulsestreet">Open PulseStreet</a></div>
+<div class="card"><h3>5 · Repair intake / drop-off</h3><p class="meta">Small-appliance drop-off and repair intake with tracked references into Book OS. Every walk-in leaves as a booking, a filter subscription, or a referral.</p></div>
+</div>
+
+<h2>Location pipeline</h2>
+<table><tr><th>Stage</th><th>Location</th><th>Status</th><th>Gate</th></tr>
+<tr><td>Pilot</td><td>Inside / beside the planned office</td><td>Concept approved by Ramone 2026-12-11</td><td>Office lease + city business tax receipt</td></tr>
+<tr><td>Center 2+</td><td>City by city across the 65-city service area</td><td>Not started</td><td>90-day pilot conversion proof</td></tr>
+</table>
+<p class="meta">No address is published here — the public address stays hidden everywhere until Ramone directs otherwise.</p>
+
+<h2>90-day measurement plan</h2>
+<p class="sub">Count daily: walk-ins, kiosk sessions, counter bookings, filter subscriptions, parts sales. The pilot passes if walk-in → booking conversion and retail margin cover the center's added cost. Try the math:</p>
+<div class="card">
+<label>Walk-ins per day <input id="w" type="number" value="20" min="0"></label>
+<label>Booking conversion % <input id="c" type="number" value="15" min="0" max="100"></label>
+<label>Days <input id="d" type="number" value="90" min="1"></label>
+<p>Projected bookings: <b id="out" class="ok">270</b> <span class="meta">(illustrative math only — not a forecast or a promise)</span></p>
+</div>
+
+<h2>Opening checklist</h2>
+<table><tr><th>Item</th><th>State</th></tr>
+<tr><td>Broward County business tax receipt</td><td class="ok">Have it (Ramone)</td></tr>
+<tr><td>City business tax receipt (Coconut Creek)</td><td>Pending — Ramone to obtain</td></tr>
+<tr><td>Office lease / pilot space</td><td>Pending — Ramone</td></tr>
+<tr><td>Lawyer review of partner + retail terms</td><td>Pending — draft pack ready (P-122)</td></tr>
+<tr><td>Insurance certificate on file</td><td>To confirm</td></tr>
+<tr><td>Supplier stock list + adopted prices</td><td>PROPOSED only — nothing ordered</td></tr>
+<tr><td>BookPOS counter + PulseStreet screens installed</td><td>After space is secured</td></tr>
+</table>
+</div>
+<script>
+function calc(){var w=+document.getElementById('w').value||0,c=+document.getElementById('c').value||0,d=+document.getElementById('d').value||0;document.getElementById('out').textContent=Math.round(w*c/100*d);}
+['w','c','d'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});calc();
+</script>
+</body></html>
