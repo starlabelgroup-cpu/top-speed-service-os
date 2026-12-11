@@ -100,7 +100,7 @@ code{color:var(--lime);word-break:break-all}
   try{
     var t=localStorage.getItem('tsos_token');
     if(!t) return;
-    fetch('/api/v1/megamap-reviews/console',{headers:{Authorization:'Bearer '+t}})
+    fetch('https://top-speed-service-os.vercel.app/api/v1/megamap-reviews/console',{headers:{Authorization:'Bearer '+t}})
       .then(function(r){return r.ok?r.json():null;})
       .then(function(j){
         if(!j||!j.data||!j.data.liveStore) return;
