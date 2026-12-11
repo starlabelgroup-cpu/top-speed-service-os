@@ -1541,6 +1541,20 @@ export const SYSTEM_MAP_AREAS = [
     related: ['top-speed-centers', 'pulsestreet', 'everywhere', 'bookpos', 'navigator'],
     keywords: ['partner network', 'partners', 'laundromats', 'appliance stores', 'property managers', 'qr booking', 'ad share credits', 'agreement pack', 'p-121', 'p-122'],
   },
+  {
+    id: 'jobs',
+    name: 'Jobs — Careers Platform',
+    group: 'People & Hiring',
+    location: 'topspeedserviceos.com/jobs',
+    url: '/jobs',
+    purpose: 'Jobs platform (PT-460, Ramone voice 2026-12-11): 27 roles across 8 departments — Service/Field Pro L1-L7, Dispatch/Book OS, Centers retail, Partner Network + flyer commission reps, Advertising/Book Media, Office/Finance/Parts, Training/Academy, Commercial/Laundry/Property accounts, distributors. Pepper System Operations Manager org chart; Ramone ground, Pepper digital. Public applicant page, no workstation status; pay/commission PROPOSED until Ramone adopts, lawyer review for commission classification. Apply by email/call, no fake form.',
+    access: 'Public (applicants)',
+    accessLabel: 'PUBLIC',
+    accessRoles: [],
+    actions: ['Browse roles by department','Apply by email or phone','Review commission model status'],
+    related: ['top-speed-centers','partner-network','navigator'],
+    keywords: ['jobs','careers','hiring','commission','technician jobs','dispatcher','partner rep','flyer rep','pt-460'],
+  },
 ];
 
 /* ------------------------------- HOW-TO procedures -------------------------------
