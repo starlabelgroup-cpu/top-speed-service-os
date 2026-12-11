@@ -51,6 +51,15 @@
   .divhead{display:flex;align-items:baseline;gap:10px;margin-top:26px}
   .divhead h2{font-size:18px;margin:0}
   .divhead span{color:var(--muted);font-size:13px}
+
+  details.tut{background:#0A1E38;border:1px solid var(--line);border-left:4px solid var(--lime);border-radius:12px;padding:10px 14px;margin:10px 0}
+  details.tut summary{cursor:pointer;font-weight:700;color:var(--lime)}
+  details.tut ol,details.tut ul{margin:8px 0;padding-left:20px;color:var(--muted);font-size:13.5px}
+  details.tut p{color:var(--muted);font-size:13.5px;margin:8px 0}
+  details.tut b{color:var(--ink)}
+  .gate{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--gold);color:var(--gold)}
+  .signinbox{background:#0A1E38;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:16px}
+  .signinbox a.btn{display:inline-block;background:var(--red);color:#fff;font-weight:700;border-radius:10px;padding:8px 16px;text-decoration:none;margin-top:8px}
 </style>
 </head>
 <body>
@@ -64,8 +73,12 @@
   <div class="banner">Honesty labels stay on: device weather is manually supplied (no live feed) · scan-link clicks are not verified bookings · PulseRevenue is records-only (UNPAID, NOT_CONNECTED rail) · conversions are staff-recorded, not verified bookings · PulseMarket counts recorded events, not market demand.</div>
 
   <div class="tiles" id="tiles"></div>
+<details class="tut"><summary>Tutorial — Start here — the whole console</summary><p><span class="gate">READABLE SIGNED-OUT · ACTIONS NEED STAFF SIGN-IN</span></p><p><b>How it works:</b> PulseStreet is one console with four layers: live delivery (Campaigns, Devices, Scan links), records (Studio, Revenue, Conversions, Market), the Enterprise Super Platform catalog + simulators, the Partnership Playbook, and Enterprise v2 records. Tutorials open for everyone; creating or changing anything needs a staff sign-in.</p><p><b>Step by step:</b></p><ol><li>Read the honesty banner at the top — it states what is live, recorded-only, or proposed.</li><li>Open each Tutorial below before using that module.</li><li>Sign in as staff (button in the calm box at top when signed out), then the tiles and lists load.</li><li>Work top to bottom: device first, campaign second, scan link third — then watch PulseMarket.</li></ol><p><b>Inputs:</b> Staff account for actions; nothing to read tutorials.</p><p><b>Output:</b> A working street-level ad setup: a screen playing matched campaigns, scan links recording clicks, revenue splits recorded honestly.</p><p><b>Example:</b> Register the shop counter screen, create a refrigerator campaign for its city, print a scan-link QR for the counter, and watch plays/clicks appear in PulseMarket.</p></details>
+
 
   <h2 class="sec">Campaigns</h2>
+<details class="tut"><summary>Tutorial — Campaigns</summary><p><span class="gate">LIVE RAIL</span></p><p><b>How it works:</b> A campaign is an ad plus targeting rules. When a device asks for content, PulseStreet matches channel + city + weather tag + hour + blocked categories + sequence gate, then scores matches (priority + 100 × conversions ÷ (plays + 100)) and serves the best. Lifecycle: DRAFT → ACTIVE → PAUSED; only ACTIVE campaigns can play.</p><p><b>Step by step:</b></p><ol><li>Fill Headline and Destination (HTTPS) — both required.</li><li>Add City, Weather tag, Hours, Priority, Category to narrow targeting; leave blank for 'any'.</li><li>Tick at least one Channel. Optionally add media URL/type and a Previous campaign id (this ad only plays after that one).</li><li>Choose Status (start DRAFT to review, ACTIVE to go live) and tap Create campaign.</li><li>On the campaign card use Activate / Pause / Back to draft / Delete; watch Plays, Clicks, Conversions and Score.</li></ol><p><b>Inputs:</b> Headline*, HTTPS destination*, channels*; optional city, weather, hours 0–23, priority, category, body, media, previous id.</p><p><b>Output:</b> A campaign card with reference, status, targeting summary and live play/click/conversion counters.</p><p><b>Example:</b> Headline 'Refrigerator not cooling?', destination the booking page, city Lauderhill, weather 'hot', hours 9–18, channel counter screen, status ACTIVE — it plays on matching devices in those hours.</p></details>
+
   <p class="meta">Targeting: channel + city (case-insensitive) + weather + hours (device timezone) + blocked categories excluded + previous-played sequence gate. Score = priority + 100 × conversions / (plays + 100). Lifecycle: DRAFT → ACTIVE → PAUSED.</p>
   <div class="grid">
     <div class="card">
@@ -92,6 +105,8 @@
   </div>
 
   <h2 class="sec">Devices — PulsePassport</h2>
+<details class="tut"><summary>Tutorial — Devices — PulsePassport</summary><p><span class="gate">LIVE RAIL · WEATHER IS MANUAL</span></p><p><b>How it works:</b> Each physical screen/point registers as a device with a secret shown once and stored hashed. The PulseFrame player (/pulsestreet-player) uses that secret to pull the best-matching ACTIVE campaign for its channel, city, weather and hour. Weather is typed by staff — there is no live weather feed.</p><p><b>Step by step:</b></p><ol><li>Enter Name, pick Channel, set City, Timezone and today's Weather tag (e.g. hot).</li><li>Add Blocked categories the venue refuses (e.g. competitor categories).</li><li>Tap Register device and copy the secret immediately — it is shown once.</li><li>Paste the secret into the PulseFrame player on that screen; it starts pulling matched campaigns.</li><li>Later: edit weather/blocked and Save device, Pause/Activate, Rotate secret if leaked, or Delete.</li></ol><p><b>Inputs:</b> Channel*; name, city, timezone, manual weather, blocked categories.</p><p><b>Output:</b> A device card + one-time secret; the player then shows matched campaigns and records plays.</p><p><b>Example:</b> Register 'Laundromat counter screen', channel counter, city Fort Lauderdale, weather 'rain', blocked 'competitor' — rainy-day campaigns win on that screen.</p></details>
+
   <p class="meta">Each device gets a secret shown once and stored hashed. Weather is typed in by staff — it is never a live feed. The PulseFrame player runs at <a href="/pulsestreet-player" target="_blank" rel="noopener">/pulsestreet-player</a>.</p>
   <div id="demobox"></div>
   <div class="grid">
@@ -112,6 +127,8 @@
   </div>
 
   <h2 class="sec">Scan links</h2>
+<details class="tut"><summary>Tutorial — Scan links</summary><p><span class="gate">LIVE RAIL · CLICKS ≠ BOOKINGS</span></p><p><b>How it works:</b> A scan link is a tracked go-route URL for QR codes and NFC tags. Every visit records a click, then redirects to your HTTPS destination. A click proves interest, never a verified booking.</p><p><b>Step by step:</b></p><ol><li>Pick Channel and enter the HTTPS Destination.</li><li>Optionally attach Campaign id and/or Device id so clicks credit the right place.</li><li>Tap Create link, then Copy go URL from the link card.</li><li>Encode that go URL in your external QR generator or NFC tag and place it.</li><li>Watch clicks land in PulseMarket; delete the link to retire it.</li></ol><p><b>Inputs:</b> Channel*, HTTPS destination*; optional campaign/device ids.</p><p><b>Output:</b> A go URL + recorded clicks per visit, redirected to the destination.</p><p><b>Example:</b> Counter QR → booking page, attached to the refrigerator campaign: 40 scans show as 40 clicks in PulseMarket, bookings still count only in Book OS.</p></details>
+
   <p class="meta">Tracked go-route links for QR codes and NFC tags (encode the go URL in your external QR generator). A click is recorded on every visit — clicks are not verified bookings.</p>
   <div class="grid">
     <div class="card">
@@ -132,6 +149,8 @@
   <div class="grid">
     <div class="card">
       <h3>PulseStudio (template draft)</h3>
+<details class="tut"><summary>Tutorial — PulseStudio</summary><p><span class="gate">LIVE · TEMPLATE, NOT AI</span></p><p><b>How it works:</b> PulseStudio drafts ad copy from a fixed template using your business and offer text. It is template-based — not connected AI — so always read and edit the draft before use.</p><p><b>Step by step:</b></p><ol><li>Type Business and Offer.</li><li>Tap Generate draft.</li><li>Copy the draft into a campaign Headline/Body and edit it to sound like you.</li></ol><p><b>Inputs:</b> Business, offer text.</p><p><b>Output:</b> A template draft you can paste into a campaign.</p><p><b>Example:</b> Business 'Top Speed', offer 'Same-day refrigerator repair' → a ready-to-edit headline/body draft.</p></details>
+
       <div class="formgrid">
         <div><label>Business</label><input id="s-business" placeholder="Top Speed"></div>
         <div><label>Offer</label><input id="s-offer" placeholder="Book repair"></div>
@@ -142,6 +161,8 @@
     </div>
     <div class="card">
       <h3>PulseRevenue (records only)</h3>
+<details class="tut"><summary>Tutorial — PulseRevenue</summary><p><span class="gate">RECORDS ONLY · UNPAID · NOT_CONNECTED</span></p><p><b>How it works:</b> PulseRevenue records a proposed money split between publisher and platform. It does not pay anyone: every entry is UNPAID on the NOT_CONNECTED rail until Ramone connects payments and adopts rates. The split (bps) is entered per record, never defaulted.</p><p><b>Step by step:</b></p><ol><li>Enter Amount in cents (10000 = $100) and Publisher split in bps (3000 = 30%).</li><li>Optionally attach Campaign id and a Note.</li><li>Tap Record split and check the ledger row: amount, publisher share, platform share, UNPAID.</li></ol><p><b>Inputs:</b> Cents*, bps* (0–10000); optional campaign, note.</p><p><b>Output:</b> A ledger entry with exact publisher/platform cents — a record, not a payment.</p><p><b>Example:</b> $100.00 at 3000 bps records $30.00 publisher / $70.00 platform, status UNPAID.</p></details>
+
       <div class="formgrid">
         <div><label>Amount (cents) *</label><input id="r-cents" type="number" min="0" placeholder="10000"></div>
         <div><label>Publisher split (bps) *</label><input id="r-bps" type="number" min="0" max="10000" placeholder="3000"></div>
@@ -154,6 +175,8 @@
     </div>
     <div class="card">
       <h3>Record a conversion (staff only)</h3>
+<details class="tut"><summary>Tutorial — Record a conversion</summary><p><span class="gate">STAFF ONLY · NOT A VERIFIED BOOKING</span></p><p><b>How it works:</b> Staff record that a campaign produced a result, using a unique id so it cannot double-count. It only becomes a verified booking if it carries a real Book OS reference; otherwise it is a staff-recorded signal that lifts the campaign score.</p><p><b>Step by step:</b></p><ol><li>Enter a Unique conversion id (never reuse one).</li><li>Enter the Campaign id it belongs to.</li><li>Tap Record conversion; the campaign's Conversions and Score update.</li></ol><p><b>Inputs:</b> Unique id*, campaign id*.</p><p><b>Output:</b> Conversion count +1 on that campaign; score recalculated.</p><p><b>Example:</b> Booking TS-XXXXXX from a counter QR: record id 'TS-XXXXXX' against that campaign — traceable and deduped.</p></details>
+
       <div class="formgrid">
         <div><label>Unique conversion id *</label><input id="v-id" placeholder="unique-booking-id"></div>
         <div><label>Campaign id *</label><input id="v-campaign" placeholder="campaign id"></div>
@@ -166,26 +189,38 @@
   <div id="ledger"></div>
 
   <h2 class="sec">PulseMarket</h2>
+<details class="tut"><summary>Tutorial — PulseMarket</summary><p><span class="gate">LIVE · RECORDED EVENTS ONLY</span></p><p><b>How it works:</b> PulseMarket aggregates recorded events (plays, clicks, conversions) by campaign and type. It counts what this system recorded — it is not external market demand and not foot-traffic data.</p><p><b>Step by step:</b></p><ol><li>No input — it fills itself as devices play, links get clicked and staff record conversions.</li><li>Read the table: campaign, event type, recorded count.</li><li>Use it to compare campaigns, then pause weak ones and raise priority on winners.</li></ol><p><b>Inputs:</b> None — automatic.</p><p><b>Output:</b> Per-campaign recorded-event counts.</p><p><b>Example:</b> Refrigerator campaign: 120 plays, 18 clicks, 3 conversions vs washer 90/4/0 — shift priority to refrigerator.</p></details>
+
   <p class="meta">Aggregates of recorded events by campaign and type — recorded events, not external market demand.</p>
   <div id="market"></div>
 
 
   <div class="divhead"><h2>PulseStreet Enterprise — Super Platform</h2><span>PT-446 · full channel catalog + intelligence + hardware + software + exchange · pricing PROPOSED</span></div>
-  <div class="tiles" id="sp-tiles"></div>
-  <div id="sp-body"><p class="meta">Loading super platform…</p></div>
+  <details class="tut"><summary>Tutorial — Enterprise Super Platform — 124-channel catalog</summary><p><span class="gate">CATALOG LIVE · 96 ADAPTER-GATED · PRICING PROPOSED</span></p><p><b>How it works:</b> The catalog lists every channel from the Enterprise + 4.0 codexes with honest status: LIVE_RAIL channels work in this console today, ADAPTER_GATED channels need a named outside partner/API/hardware before they can deliver, VENUE_CATEGORY entries are placement types. Intelligence, hardware, software, exchange, deployment, economics, journey, integrations, corporate and 4.0 roadmap registries sit below the channels. A registry entry is a map, not an integration.</p><p><b>Step by step:</b></p><ol><li>Read the tiles: channels, live rails, adapter-gated, intelligence, software, hardware.</li><li>Scan Channels by group; check each status tag before promising a customer anything.</li><li>Read Limitations — honest gates before quoting timelines.</li><li>Use the three simulator cards below to test numbers; all pricing is PROPOSED until Ramone adopts it.</li></ol><p><b>Inputs:</b> None to read; staff sign-in loads the catalog data.</p><p><b>Output:</b> A truthful map of what can run now vs what needs a gate opened, with the exact gate named.</p><p><b>Example:</b> A hotel asks for lobby-screen ads: find the channel, see ADAPTER_GATED + its gate, and quote the gate honestly instead of promising live delivery.</p></details>
+<div class="tiles" id="sp-tiles"></div>
+  <div id="sp-body"><p class="meta">Sign in as staff to load the 124-channel catalog — the tutorial above is readable signed out.</p></div>
   <div class="grid">
-    <div class="card"><h3>CapacityPulse decision (illustrative)</h3><div class="formgrid"><div><label>Techs</label><input id="sp-techs" type="number" value="3"></div><div><label>Open slots</label><input id="sp-slots" type="number" value="8"></div></div><div class="actions"><button id="sp-cap">Decide</button></div><pre class="out" id="sp-cap-out"></pre></div>
-    <div class="card"><h3>Revenue simulator (PROPOSED)</h3><div class="formgrid"><div><label>Partners</label><input id="sp-partners" type="number" value="50"></div><div><label>Placements each</label><input id="sp-placements" type="number" value="3"></div><div><label>Monthly price $</label><input id="sp-price" type="number" value="50"></div><div><label>Fill rate 0–1</label><input id="sp-fill" type="number" step="0.05" value="0.7"></div><div><label>Partner share %</label><input id="sp-share" type="number" value="30"></div></div><div class="actions"><button id="sp-rev">Simulate</button></div><pre class="out" id="sp-rev-out"></pre></div>
-    <div class="card"><h3>Equipment + deployment plan</h3><div class="formgrid"><div><label>Locations</label><input id="sp-locations" type="number" value="10"></div><div><label>Venue type</label><select id="sp-venue"></select></div></div><div class="actions"><button id="sp-equip">Equipment estimate</button><button id="sp-deploy">Deployment plan</button></div><pre class="out" id="sp-eq-out"></pre></div>
+    <div class="card"><h3>CapacityPulse decision (illustrative)</h3>
+<details class="tut"><summary>Tutorial — CapacityPulse decision</summary><p><span class="gate">ILLUSTRATIVE</span></p><p><b>How it works:</b> CapacityPulse turns today's tech count and open slots into a simple advertising posture: push hard when slots are open, ease off when the board is full. It advises; it never changes budgets or campaigns by itself.</p><p><b>Step by step:</b></p><ol><li>Enter Techs on today and Open slots.</li><li>Tap Decide.</li><li>Read the recommendation and apply it manually to campaign status/priority if you agree.</li></ol><p><b>Inputs:</b> Techs, open slots.</p><p><b>Output:</b> An illustrative posture recommendation.</p><p><b>Example:</b> 3 techs, 8 open slots → push same-day campaigns; 3 techs, 0 slots → pause push, keep brand presence.</p></details>
+<div class="formgrid"><div><label>Techs</label><input id="sp-techs" type="number" value="3"></div><div><label>Open slots</label><input id="sp-slots" type="number" value="8"></div></div><div class="actions"><button id="sp-cap">Decide</button></div><pre class="out" id="sp-cap-out"></pre></div>
+    <div class="card"><h3>Revenue simulator (PROPOSED)</h3>
+<details class="tut"><summary>Tutorial — Revenue simulator</summary><p><span class="gate">PROPOSED PRICING</span></p><p><b>How it works:</b> The simulator multiplies partners × placements × monthly price × fill rate for gross, then splits by partner share. It is source math on PROPOSED prices — a planning tool, not a forecast or a promise.</p><p><b>Step by step:</b></p><ol><li>Set Partners, Placements each, Monthly price, Fill rate (0–1), Partner share %.</li><li>Tap Simulate.</li><li>Read gross, partner share and platform share; change one number at a time to see sensitivity.</li></ol><p><b>Inputs:</b> Five numbers; defaults prefilled.</p><p><b>Output:</b> Gross / partner / platform monthly figures.</p><p><b>Example:</b> 50 partners × 3 placements × $50 × 0.7 fill = $5,250 gross; 30% partner = $1,575; platform $3,675.</p></details>
+<div class="formgrid"><div><label>Partners</label><input id="sp-partners" type="number" value="50"></div><div><label>Placements each</label><input id="sp-placements" type="number" value="3"></div><div><label>Monthly price $</label><input id="sp-price" type="number" value="50"></div><div><label>Fill rate 0–1</label><input id="sp-fill" type="number" step="0.05" value="0.7"></div><div><label>Partner share %</label><input id="sp-share" type="number" value="30"></div></div><div class="actions"><button id="sp-rev">Simulate</button></div><pre class="out" id="sp-rev-out"></pre></div>
+    <div class="card"><h3>Equipment + deployment plan</h3>
+<details class="tut"><summary>Tutorial — Equipment + deployment plan</summary><p><span class="gate">PROPOSED · PLAN ONLY</span></p><p><b>How it works:</b> Equipment estimate prices the kit per location from the codex list; Deployment plan returns the channel bundle and phases for a venue type. Both are plans — nothing is ordered, shipped or installed from here.</p><p><b>Step by step:</b></p><ol><li>Enter Locations and tap Equipment estimate for the kit total.</li><li>Pick a Venue type and tap Deployment plan for its channel bundle + phases.</li><li>Take the plan to Ramone for approval before any purchase or partner promise.</li></ol><p><b>Inputs:</b> Locations; venue type.</p><p><b>Output:</b> Equipment total and/or venue deployment bundle with phases.</p><p><b>Example:</b> 10 locations → $1,350 equipment estimate; laundromat venue → its counter/scan/screen bundle in phase order.</p></details>
+<div class="formgrid"><div><label>Locations</label><input id="sp-locations" type="number" value="10"></div><div><label>Venue type</label><select id="sp-venue"></select></div></div><div class="actions"><button id="sp-equip">Equipment estimate</button><button id="sp-deploy">Deployment plan</button></div><pre class="out" id="sp-eq-out"></pre></div>
   </div>
 
   <div class="divhead"><h2>PulseStreet Partnership Playbook</h2><span>PT-439 · PROPOSED planning material — not confirmed partnerships, not adopted rates</span></div>
   <div class="banner">Partnership honesty labels: every split, price and projection is PROPOSED (Ramone has not adopted them) · payments NOT_CONNECTED · no outreach is sent from here · prospect records are staff-entered and unverified until confirmed independently · bookings stay in Book OS.</div>
-  <div class="tiles" id="ps-tiles"></div>
-  <div id="ps-body"><p class="meta">Loading partnership playbook…</p></div>
+  <details class="tut"><summary>Tutorial — Partnership Playbook</summary><p><span class="gate">PROPOSED · NO OUTREACH SENT</span></p><p><b>How it works:</b> The playbook is the partner-acquisition plan: 18 categories, 81-prospect first wave, ten Share models, partner-protection rules enforced before publication, founding offer, territories, 90-day schedule and test pricing. Every rate is PROPOSED, payments NOT_CONNECTED, named prospects unverified, and nothing here contacts anyone.</p><p><b>Step by step:</b></p><ol><li>Read categories + acquisition order to pick who to approach first (owner-operated first).</li><li>Check Partner protection for that category before offering anything.</li><li>Use Share models + founding offer as the conversation frame — rates stay PROPOSED until Ramone adopts.</li><li>Record real prospects in the CRM card below only after independent verification.</li></ol><p><b>Inputs:</b> None to read; staff sign-in loads playbook data.</p><p><b>Output:</b> A ready acquisition plan with honest proposed terms.</p><p><b>Example:</b> Start with laundromats in the first territory, offer the founding terms as PROPOSED, and log each verified owner as a prospect record.</p></details>
+<div class="tiles" id="ps-tiles"></div>
+  <div id="ps-body"><p class="meta">Sign in as staff to load the playbook data — the tutorial above is readable signed out.</p></div>
   <div class="grid">
     <div class="card">
       <h3>New prospect (staff-entered CRM record)</h3>
+<details class="tut"><summary>Tutorial — New prospect (CRM record)</summary><p><span class="gate">STAFF-ENTERED · UNVERIFIED UNTIL CONFIRMED</span></p><p><b>How it works:</b> Creates a PS-P prospect record so partner outreach is tracked in one place. It does not contact the business and does not make them a partner; status moves only as staff verify and agree terms.</p><p><b>Step by step:</b></p><ol><li>Verify the business independently first (real name, owner, category).</li><li>Enter Business name*, Category*, Territory, Owner, Contact, Address, Blocked categories.</li><li>Tap Create prospect record; it appears under Prospects & referrals with its PS- reference.</li></ol><p><b>Inputs:</b> Name*, category*; optional territory/owner/contact/address/blocked.</p><p><b>Output:</b> A tracked prospect record — no message sent, no partnership created.</p><p><b>Example:</b> Verified laundromat owner agrees to talk: record name, category 'Laundromats', territory, blocked 'competitor repair' — protection applies from day one.</p></details>
+
       <div class="formgrid">
         <div><label>Business name *</label><input id="ps-name" placeholder="Verify independently before outreach"></div>
         <div><label>Category *</label><input id="ps-category" placeholder="Laundromats"></div>
@@ -210,11 +245,15 @@
   <div class="tiles" id="ent-tiles"></div>
 
   <h3 class="sub2">Pilot plan (fixed — planned, never spent)</h3>
+<details class="tut"><summary>Tutorial — Pilot plan</summary><p><span class="gate">FIXED PLAN · NEVER SPENT</span></p><p><b>How it works:</b> The pilot plan is the fixed starter budget table from the codex: line, quantity, unit, total, status planned. It is a plan ceiling, never presented as spent or committed; procurement estimates are separate manual records.</p><p><b>Step by step:</b></p><ol><li>Read each line and the planned total.</li><li>Compare against Records by division procurement entries.</li><li>Any spend still needs Ramone's approval outside this page.</li></ol><p><b>Inputs:</b> None.</p><p><b>Output:</b> Planned totals to plan against.</p><p><b>Example:</b> Pilot total reads as planned — if a line is bought, that purchase is recorded separately, not by editing this table.</p></details>
+
   <div id="pilot"></div>
 
   <div class="grid">
     <div>
       <h3 class="sub2">Reservations (Exchange)</h3>
+<details class="tut"><summary>Tutorial — Reservations (Exchange)</summary><p><span class="gate">LIVE RECORDS · CAPACITY HOLD, NOT PAYMENT</span></p><p><b>How it works:</b> A reservation holds units of an inventory record for an account record, with a transactional check: reserved + new units can never exceed capacity. It is a capacity hold — not a payment and not a time-slot booking.</p><p><b>Step by step:</b></p><ol><li>Create inventory + account records first (Records by division below) and copy their ids.</li><li>Enter Inventory record id, Account record id, Units.</li><li>Tap Reserve capacity; over-capacity requests are rejected with the reason.</li><li>See the hold in the reservations table with units and total.</li></ol><p><b>Inputs:</b> Inventory id*, account id*, units*.</p><p><b>Output:</b> A capacity hold row, or an honest rejection if capacity would be exceeded.</p><p><b>Example:</b> Inventory capacity 10, already reserved 8: reserving 3 is rejected; reserving 2 succeeds and fills it.</p></details>
+
       <div class="card">
         <div class="formgrid">
           <div><label>Inventory record id *</label><input id="x-inventory" placeholder="inventory id"></div>
@@ -227,6 +266,8 @@
       </div>
       <div id="orders"></div>
       <h3 class="sub2">Intelligence — record an event</h3>
+<details class="tut"><summary>Tutorial — Intelligence — record an event</summary><p><span class="gate">LIVE RECORDS · SMOOTHED SCORE, NOT AI</span></p><p><b>How it works:</b> Enterprise events (play/click/conversion) are recorded against Enterprise campaign records, deduplicated by event id. Analytics score = (conversions + 1) ÷ (plays + 20) — a smoothed score, not trained AI.</p><p><b>Step by step:</b></p><ol><li>Enter a unique Event id, the Enterprise campaign id, and Type.</li><li>Tap Record event; a repeat id is refused so nothing double-counts.</li><li>Read per-campaign plays/clicks/conversions/score in the analytics table.</li></ol><p><b>Inputs:</b> Event id*, campaign id*, type*.</p><p><b>Output:</b> Updated analytics row for that campaign.</p><p><b>Example:</b> 100 plays, 9 conversions → score (9+1)/(100+20) = 0.083 — comparable across campaigns without small-sample spikes.</p></details>
+
       <div class="card">
         <div class="formgrid">
           <div><label>Event id (unique) *</label><input id="e-id" placeholder="event-1"></div>
@@ -241,6 +282,8 @@
     </div>
     <div>
       <h3 class="sub2">Records by division</h3>
+<details class="tut"><summary>Tutorial — Records by division</summary><p><span class="gate">LIVE RECORDS · CREATE/READ ONLY</span></p><p><b>How it works:</b> Enterprise v2 is a records layer across 13 kinds grouped by division (partners, accounts, territories, products, components, campaigns, inventory and more). Create/read only, exactly as scoped; reference fields must point at existing records, so create partners/accounts before dependent records. Status is descriptive, not an enforced lifecycle.</p><p><b>Step by step:</b></p><ol><li>Pick a Record kind — the form rebuilds with that kind's fields.</li><li>Tap Load records to see existing rows and copy ids you need as references.</li><li>Fill every field (money in cents, e.g. priceCents 5000 = $50) and tap Create record.</li><li>Fix reference errors by creating the referenced record first, then retry.</li></ol><p><b>Inputs:</b> Kind + that kind's fields; cents fields are integers.</p><p><b>Output:</b> A stored record with id, listed under its kind.</p><p><b>Example:</b> Create a partner, then an account referencing it, then inventory referencing the account — reservations can then hold its units.</p></details>
+
       <div class="card">
         <label>Record kind</label><select id="k-kind"></select>
         <div class="actions"><button id="k-load">Load records</button></div>
@@ -251,6 +294,8 @@
       </div>
       <div id="k-list"></div>
       <h3 class="sub2">Manufacturing (planning only)</h3>
+<details class="tut"><summary>Tutorial — Manufacturing</summary><p><span class="gate">PLANNING ONLY</span></p><p><b>How it works:</b> Manufacturing rolls up each product's bill of materials: sum of BOM quantity × component unit cost. It is a planning estimate from manual records — no factory, purchase order or production is connected.</p><p><b>Step by step:</b></p><ol><li>Create products + components in Records by division with unit costs.</li><li>Read the BOM rollup per product here.</li><li>Use it to sanity-check hardware pricing before quoting.</li></ol><p><b>Inputs:</b> Product/component records.</p><p><b>Output:</b> BOM cost rollup per product.</p><p><b>Example:</b> Counter screen kit: display + mount + player components roll up to one planning cost per unit.</p></details>
+
       <div id="manufacturing"></div>
     </div>
   </div>
@@ -605,7 +650,18 @@ document.getElementById('sp-rev').addEventListener('click',function(){post('/pul
 document.getElementById('sp-equip').addEventListener('click',function(){post('/pulsestreet/super/equipment-simulator',{locations:parseInt(val('sp-locations'),10)}).then(function(r){out('sp-eq-out',r);}).catch(function(e){out('sp-eq-out',e.message);});});
 document.getElementById('sp-deploy').addEventListener('click',function(){post('/pulsestreet/super/deployment-plan',{venue:val('sp-venue')}).then(function(r){out('sp-eq-out',r);}).catch(function(e){out('sp-eq-out',e.message);});});
 
-if (!token()) { showErr('You are signed out — this console loads after staff sign-in.'); } else { load().catch(function(e){ showErr(e.message); }); loadPartnership().catch(function(e){ showErr(e.message); }); loadSuper().catch(function(e){ showErr(e.message); }); }
+function authGate(msg){
+  document.getElementById('errbox').innerHTML = '<div class="signinbox"><b>Staff sign-in needed for live data.</b><p class="meta">' + esc(msg) + ' Every tutorial on this page stays readable signed out — open any “Tutorial” panel to see how each module works.</p><a class="btn" href="/sign-in?next=' + encodeURIComponent('/pulsestreet') + '">Staff sign in</a></div>';
+  document.getElementById('sp-body').innerHTML = '<p class="meta">Catalog data loads after staff sign-in. Tutorial above explains every module.</p>';
+  document.getElementById('ps-body').innerHTML = '<p class="meta">Playbook data loads after staff sign-in. Tutorial above explains every module.</p>';
+}
+function isAuthErr(e){ return /expired|jwt|unauthor|401|sign/i.test(String(e && e.message || e)); }
+if (!token()) { authGate('You are signed out.'); }
+else {
+  load().catch(function(e){ if (isAuthErr(e)) authGate('Your session expired.'); else showErr(e.message); });
+  loadPartnership().catch(function(e){ if (!isAuthErr(e)) showErr(e.message); });
+  loadSuper().catch(function(e){ if (!isAuthErr(e)) showErr(e.message); });
+}
 </script>
 </body>
 </html>
