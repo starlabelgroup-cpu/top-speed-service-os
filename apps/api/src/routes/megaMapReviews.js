@@ -7,8 +7,8 @@
 // Staff only: GET /megamap-reviews/console — per-route gate ONLY (shared
 // /api/v1 prefix; never an unscoped router.use auth wall).
 // Honesty law: real reviews only, NO invented reviews/ratings ever.
-// Canonical Google review link fleet-wide (PT-428):
-//   https://g.page/r/CcII31xB8cIPEAE/review
+// Google review link RETIRED: GBP deleted by Ramone 2026-12-11.
+// Internal Top Reviews is the only review destination now.
 // $25 review credit = PRICE-06: any rating, once per completed job,
 // office-applied to next invoice, never tied to a good rating or to
 // posting on Google; separate from referrals (PRICE-05).
@@ -25,11 +25,11 @@ import { NOTIFICATION_TEMPLATES } from '../services/notifications.js';
 const router = Router();
 const staffGate = [authenticate, requireCompany, requireRole(...STAFF_ROLES)];
 
-export const CANONICAL_REVIEW_LINK = 'https://g.page/r/CcII31xB8cIPEAE/review';
+export const CANONICAL_REVIEW_LINK = 'https://topspeedserviceos.com/top-reviews';
 // Verified profile reading carried in the 2026-12-11 brief. Count only —
 // our star average is NOT asserted here until read from the profile.
 export const VERIFIED_REVIEW_COUNT = 16;
-export const VERIFIED_REVIEW_SOURCE = 'Verified GBP profile, per Ramone brief 2026-12-11';
+export const VERIFIED_REVIEW_SOURCE = 'Historical verified GBP count before profile deletion 2026-12-11; not a current profile reading';
 
 // Screenshot evidence: Google "top speed appliance near me", Lauderhill,
 // 2026-12-11. Top Speed ranked organic top-4 but was NOT in the map pack.
@@ -62,13 +62,13 @@ export const PLATFORMS = [
   {
     id: 'google',
     name: 'Google — GBP + Search Console + Maps',
-    state: 'CLAIMED_NAME_PENDING',
+    state: 'DELETED_2026-12-11',
     reviewLink: CANONICAL_REVIEW_LINK,
-    reviewLinkState: 'CANONICAL (PT-428 fleet standard)',
+    reviewLinkState: 'RETIRED — GBP deleted 2026-12-11; internal Top Reviews only',
     presence: 'Organic top-4 for "top speed appliance near me" (Lauderhill screenshot 2026-12-11); NOT in the 3-pack yet.',
     gates: [
-      'GBP displays old name — rename pending Google since 2026-12-04; only Google clears it.',
-      'GBP owner-side insights/reviews read is blind until owner access reconnect (Facebook/GBP gate); GET /google-reviews returns available:false until GBP OAuth exists — no placeholder stars, ever.',
+      'GBP deleted by Ramone 2026-12-11 — do not recreate without his explicit new order.',
+      'No Google profile exists to read reviews from (deleted 2026-12-11) — no placeholder stars, ever.',
       'Search Console readable in daily brief, NOT API-connected; Ramone confirms property list + read access for automation.',
       'Maps Platform APIs off, no billing linked — enabling is Ramone approval step (2026-11-16 record).',
     ],
@@ -119,7 +119,7 @@ export const REVIEW_REQUEST_FLOW = {
   trigger: 'Job reaches COMPLETED in Book OS (flywheel already queues REVIEW_REQUEST in the outbox on completion — GET /flywheel/reviews)',
   consentGate: 'Ask only customers with consent/opt-in on file for service messages; one ask per completed job; stop on opt-out, forever for that channel',
   sendingGate: 'DIRECT SENDING GATED — approved templates only, sent only through already-approved gates; no unsolicited SMS/email beyond approved gates, no new sender, no bulk blast',
-  template: 'Hi {firstName}, thanks for choosing Top Speed for your {appliance} repair. If we earned it, a Google review helps your Florida neighbors find us: ' + CANONICAL_REVIEW_LINK + ' — any honest rating is welcome. Questions about your repair? Call (844) 460-7038.',
+  template: 'Hi {firstName}, thanks for choosing Top Speed for your {appliance} repair. If we earned it, a review helps your Florida neighbors find us: ' + CANONICAL_REVIEW_LINK + ' — any honest rating is welcome. Questions about your repair? Call (844) 460-7038.',
   creditTerms: '$25 thank-you credit (PRICE-06): customer who reviews a completed repair on the platform earns $25, any rating, once per job, applied by the office to their next invoice, never tied to a good rating or to posting on Google. Separate from referral rewards (PRICE-05).',
   antiGaming: 'No review gating (never ask only happy customers), no incentives for 5 stars, no staff/family reviews, no purchased reviews — Google policy + honesty law',
 };

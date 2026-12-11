@@ -9,9 +9,10 @@
 //  - Booking: the profile's booking link points at the Service OS
 //    /book page with google/gbp UTM attribution (set 2026-12-04), so
 //    Google bookings land in Book OS + CRM labeled by source.
-//  - Reviews: the profile's Google review link is captured into
-//    GBP_CONFIG.reviewLink and the Service OS review platform
-//    (PT-317) routes post-job review requests to it.
+//  - Reviews: GBP was DELETED by Ramone 2026-12-11; the Google
+//    review link is retired and GBP_CONFIG.reviewLink now points
+//    at internal Top Reviews. Do not recreate GBP without his
+//    explicit new order.
 //  - Content: the Flywheel Advertising cycle (daily/weekly/monthly)
 //    prepares profile updates; publishing is browser-side with
 //    Ramone's per-item approval.
@@ -24,11 +25,11 @@ export const GBP_CONFIG = {
   accountLabel: 'Top Speed Appliance Network (starlabelgroup@gmail.com)',
   profileName: 'Top Speed Appliance',
   profileAddress: '6810 N State Rd 7, Coconut Creek, FL 33073',
-  verified: true,
+  verified: false, // GBP deleted 2026-12-11
   duplicatesRemoved: '2026-12-04 (5 unverified duplicates removed; 1 business, 100% verified)',
   bookingLink: 'https://topspeedserviceos.com/book?utm_source=google&utm_medium=gbp&utm_campaign=book-online',
-  reviewLink: 'https://g.page/r/CcII31xB8cIPEAE/review', // captured from the profile 2026-12-04; the PT-317 funnel routes post-job review asks here once Ramone approves the ask template (PT-313)
-  publicNameStatus: 'PENDING — Google review of the name change to Top Speed Appliance (public still shows the prior name until Google clears it)',
+  reviewLink: 'https://topspeedserviceos.com/top-reviews', // internal Top Reviews; Google review link retired with GBP deletion 2026-12-11
+  publicNameStatus: 'DELETED 2026-12-11 by Ramone — do not recreate without his explicit new order',
   residual: 'Public Contact section still shows an "Appointments: housecallpro.com" provider entry — removable only inside Housecall Pro settings.',
   cadence: 'Flywheel Advertising: daily rotation, weekly post (Mondays), monthly refresh audit — drafts wait for Ramone approval',
 };
@@ -47,10 +48,10 @@ export function integrationsStatus() {
     {
       id: 'google_business_profile',
       name: 'Google Business Profile',
-      state: 'CONNECTED',
-      mode: 'Browser-managed (Business Profile Manager) + Service OS links',
-      detail: `${GBP_CONFIG.profileName} — verified, ${GBP_CONFIG.duplicatesRemoved}. Booking link → Service OS /book (google/gbp attribution). ${GBP_CONFIG.cadence}.`,
-      gate: 'Deep API sync (reviews pull, posts, Q&A) needs Google’s Business Profile API approval — application-gated.',
+      state: 'DELETED',
+      mode: 'Deleted 2026-12-11 by Ramone; internal Top Reviews only',
+      detail: 'Google Business Profile deleted 2026-12-11 by Ramone. Review asks route to internal Top Reviews; do not recreate GBP without his explicit new order.',
+      gate: 'No profile exists (deleted 2026-12-11). Recreating GBP needs Ramone explicit new order.',
       config: GBP_CONFIG,
     },
     {
