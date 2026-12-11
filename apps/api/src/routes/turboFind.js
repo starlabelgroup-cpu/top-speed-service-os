@@ -92,7 +92,7 @@ function listingsResults(qt) {
   const out = [];
   for (const s of SERVICE_CATALOG) {
     const sc = scoreText(qt, s.name+' '+s.slug+' '+s.blurb);
-    if (sc) out.push(card({ title:s.name, snippet:s.blurb+' '+priceTermsFor(s.segment), url:SITE+'/listings/services/'+s.slug, source:'live-listings', type:'service', score:sc+2 }));
+    if (sc>=2) out.push(card({ title:s.name, snippet:s.blurb+' '+priceTermsFor(s.segment), url:SITE+'/listings/services/'+s.slug, source:'live-listings', type:'service', score:sc+2 }));
   }
   return out.sort((a,b)=>b.score-a.score).slice(0,8);
 }
