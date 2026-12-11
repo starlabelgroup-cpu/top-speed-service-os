@@ -57,7 +57,7 @@
 <div class="wrap">
   <header class="top">
     <h1><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12h4l2.5-7 4 14 2.5-7H22" stroke="#E94E5C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Pulse<span>Street</span></h1>
-    <p class="sub">Street-level ad delivery on the Service OS — campaigns to counter screens, cast displays, scan points and 11 more channels, plus the Enterprise v2 records layer, Partnership Playbook and Enterprise Super Platform (80 channels). One console, one backend.</p>
+    <p class="sub">Street-level ad delivery on the Service OS — campaigns to counter screens, cast displays, scan points and 11 more channels, plus the Enterprise v2 records layer, Partnership Playbook and Enterprise Super Platform (124 channels). One console, one backend.</p>
   </header>
 
   <div id="errbox"></div>
@@ -594,6 +594,7 @@ function loadSuper(){
     html+=psList('Customer journey', d.journey);
     html+=psList('Integrations', d.integrations.concat(['PulseLabel equipment ID links registration, repair, maintenance, installation, parts, manuals, warranty.']));
     html+=psList('Corporate architecture', d.corporate.map(function(r){return r[0]+' — '+r[1];}));
+    html+=psList('PulseStreet 4.0 roadmap registries', ['Exchange models: '+d.roadmap.exchangeModels.join(', '),'AI modules (gated): '+d.roadmap.aiModules.join(', '),'Targeting: '+d.roadmap.targeting.join(', '),'Measurement: '+d.roadmap.measurement.join(', '),'Industry networks: '+d.roadmap.industryNetworks.join(', '),'Creative compiler: '+d.roadmap.creativeCompiler.join(' · '),'Command departments: '+d.roadmap.commandDepartments.join(', '),'Adapters (authorized APIs only): '+d.roadmap.adapters.join(', ')].concat(d.roadmap.notes));
     html+=psList('Limitations — honest gates', d.limitations);
     html+='</div>';
     document.getElementById('sp-body').innerHTML=html;

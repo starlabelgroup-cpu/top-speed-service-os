@@ -1,7 +1,7 @@
 // PulseStreet Enterprise SUPER PLATFORM (PT-446) — Ramone 2026-12-10
 // "Build full super platform" from PulseStreet_Enterprise PDF + Codex ZIP
 // (read reference-only, ZIP code never executed). Additive layer over
-// base (PT-423) + Enterprise v2 + Partnership (PT-439): full 80-channel
+// base (PT-423) + Enterprise v2 + Partnership (PT-439): full 124-channel (80 Enterprise + 44 PulseStreet 4.0)
 // catalog with honest rail status, intelligence/hardware/software/
 // exchange registries, partner deployment matrix, economics simulators,
 // capacity decision, journey, corporate map. Rates PROPOSED/illustrative.
@@ -111,119 +111,119 @@ const DATA = {
    "description": "Website ads",
    "group": "Digital",
    "status": "ADAPTER_GATED",
-   "gate": "Owned/partner digital surface adapter required; no external inventory connected"
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
   },
   {
    "id": "PulseSearch",
    "description": "Sponsored results",
    "group": "Digital",
    "status": "ADAPTER_GATED",
-   "gate": "Owned/partner digital surface adapter required; no external inventory connected"
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
   },
   {
    "id": "PulseMap",
    "description": "Sponsored maps",
    "group": "Digital",
    "status": "ADAPTER_GATED",
-   "gate": "Owned/partner digital surface adapter required; no external inventory connected"
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
   },
   {
    "id": "PulseBanner",
    "description": "Display ads",
    "group": "Digital",
    "status": "ADAPTER_GATED",
-   "gate": "Owned/partner digital surface adapter required; no external inventory connected"
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
   },
   {
    "id": "PulseNative",
    "description": "Sponsored content",
    "group": "Digital",
    "status": "ADAPTER_GATED",
-   "gate": "Owned/partner digital surface adapter required; no external inventory connected"
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
   },
   {
    "id": "PulseWidget",
    "description": "Embeddable ads",
    "group": "Digital",
    "status": "ADAPTER_GATED",
-   "gate": "Owned/partner digital surface adapter required; no external inventory connected"
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
   },
   {
    "id": "PulsePortal",
    "description": "Customer portals",
    "group": "Digital",
    "status": "ADAPTER_GATED",
-   "gate": "Owned/partner digital surface adapter required; no external inventory connected"
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
   },
   {
    "id": "PulseMarket",
    "description": "Marketplace listings",
    "group": "Digital",
    "status": "ADAPTER_GATED",
-   "gate": "Owned/partner digital surface adapter required; no external inventory connected"
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
   },
   {
    "id": "PulseLanding",
    "description": "Landing pages",
    "group": "Digital",
    "status": "ADAPTER_GATED",
-   "gate": "Owned/partner digital surface adapter required; no external inventory connected"
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
   },
   {
    "id": "PulseCity",
    "description": "City websites",
    "group": "Digital",
    "status": "ADAPTER_GATED",
-   "gate": "Owned/partner digital surface adapter required; no external inventory connected"
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
   },
   {
    "id": "PulseDirectory",
    "description": "Business profiles",
    "group": "Digital",
    "status": "ADAPTER_GATED",
-   "gate": "Owned/partner digital surface adapter required; no external inventory connected"
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
   },
   {
    "id": "PulseFeed",
    "description": "Content feeds",
    "group": "Digital",
    "status": "ADAPTER_GATED",
-   "gate": "Owned/partner digital surface adapter required; no external inventory connected"
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
   },
   {
    "id": "PulseStory",
    "description": "Short-form ads",
    "group": "Digital",
    "status": "ADAPTER_GATED",
-   "gate": "Owned/partner digital surface adapter required; no external inventory connected"
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
   },
   {
    "id": "PulseGame",
    "description": "Video game placements",
    "group": "Digital",
    "status": "ADAPTER_GATED",
-   "gate": "Owned/partner digital surface adapter required; no external inventory connected"
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
   },
   {
    "id": "PulseStream",
    "description": "On-demand video",
    "group": "Digital",
    "status": "ADAPTER_GATED",
-   "gate": "Owned/partner digital surface adapter required; no external inventory connected"
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
   },
   {
    "id": "PulseArticle",
    "description": "Sponsored educational articles",
    "group": "Digital",
    "status": "ADAPTER_GATED",
-   "gate": "Owned/partner digital surface adapter required; no external inventory connected"
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
   },
   {
    "id": "PulseBrowser",
    "description": "Authorized browser extensions",
    "group": "Digital",
    "status": "ADAPTER_GATED",
-   "gate": "Owned/partner digital surface adapter required; no external inventory connected"
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
   },
   {
    "id": "PulseReceipt",
@@ -567,6 +567,314 @@ const DATA = {
    "group": "Venues",
    "status": "VENUE_CATEGORY",
    "gate": "Venue inventory category \u2014 partner agreement required, not an independent engine"
+  },
+  {
+   "id": "PulseTouch",
+   "description": "Touch advertising placement",
+   "group": "Digital",
+   "status": "ADAPTER_GATED",
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
+  },
+  {
+   "id": "PulseTalk",
+   "description": "Talk advertising placement",
+   "group": "Digital",
+   "status": "ADAPTER_GATED",
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
+  },
+  {
+   "id": "PulseAsk",
+   "description": "Ask advertising placement",
+   "group": "Digital",
+   "status": "ADAPTER_GATED",
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
+  },
+  {
+   "id": "PulseDemo",
+   "description": "Demo advertising placement",
+   "group": "Digital",
+   "status": "ADAPTER_GATED",
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
+  },
+  {
+   "id": "PulseTry",
+   "description": "Try advertising placement",
+   "group": "Digital",
+   "status": "ADAPTER_GATED",
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
+  },
+  {
+   "id": "PulseQuiz",
+   "description": "Quiz advertising placement",
+   "group": "Digital",
+   "status": "ADAPTER_GATED",
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
+  },
+  {
+   "id": "PulsePlay",
+   "description": "Play advertising placement",
+   "group": "Digital",
+   "status": "ADAPTER_GATED",
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
+  },
+  {
+   "id": "PulseSpin",
+   "description": "Spin advertising placement",
+   "group": "Digital",
+   "status": "ADAPTER_GATED",
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
+  },
+  {
+   "id": "PulseContest",
+   "description": "Contest advertising placement",
+   "group": "Digital",
+   "status": "ADAPTER_GATED",
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
+  },
+  {
+   "id": "PulsePoll",
+   "description": "Poll advertising placement",
+   "group": "Digital",
+   "status": "ADAPTER_GATED",
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
+  },
+  {
+   "id": "PulseCompare",
+   "description": "Compare advertising placement",
+   "group": "Digital",
+   "status": "ADAPTER_GATED",
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
+  },
+  {
+   "id": "PulseRequest",
+   "description": "Request advertising placement",
+   "group": "Digital",
+   "status": "ADAPTER_GATED",
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
+  },
+  {
+   "id": "PulseInstant",
+   "description": "Instant advertising placement",
+   "group": "Digital",
+   "status": "ADAPTER_GATED",
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
+  },
+  {
+   "id": "PulseAssist",
+   "description": "Assist advertising placement",
+   "group": "Digital",
+   "status": "ADAPTER_GATED",
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
+  },
+  {
+   "id": "PulseExperience",
+   "description": "Experience advertising placement",
+   "group": "Digital",
+   "status": "ADAPTER_GATED",
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
+  },
+  {
+   "id": "PulseAppliance",
+   "description": "Appliance advertising placement",
+   "group": "Digital",
+   "status": "ADAPTER_GATED",
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
+  },
+  {
+   "id": "PulseMachine",
+   "description": "Machine advertising placement",
+   "group": "Digital",
+   "status": "ADAPTER_GATED",
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
+  },
+  {
+   "id": "PulseSmartHome",
+   "description": "SmartHome advertising placement",
+   "group": "Digital",
+   "status": "ADAPTER_GATED",
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
+  },
+  {
+   "id": "PulseClimate",
+   "description": "Climate advertising placement",
+   "group": "Digital",
+   "status": "ADAPTER_GATED",
+   "gate": "Owned/partner digital surface adapter required; registry entry is not a live integration"
+  },
+  {
+   "id": "PulseWelcome",
+   "description": "Welcome advertising placement",
+   "group": "Transactions",
+   "status": "ADAPTER_GATED",
+   "gate": "Transaction-surface integration + partner approval required; bookings stay in Book OS"
+  },
+  {
+   "id": "PulseOnboard",
+   "description": "Onboard advertising placement",
+   "group": "Transactions",
+   "status": "ADAPTER_GATED",
+   "gate": "Transaction-surface integration + partner approval required; bookings stay in Book OS"
+  },
+  {
+   "id": "PulseConfirm",
+   "description": "Confirm advertising placement",
+   "group": "Transactions",
+   "status": "ADAPTER_GATED",
+   "gate": "Transaction-surface integration + partner approval required; bookings stay in Book OS"
+  },
+  {
+   "id": "PulseReminder",
+   "description": "Reminder advertising placement",
+   "group": "Transactions",
+   "status": "ADAPTER_GATED",
+   "gate": "Transaction-surface integration + partner approval required; bookings stay in Book OS"
+  },
+  {
+   "id": "PulseArrival",
+   "description": "Arrival advertising placement",
+   "group": "Transactions",
+   "status": "ADAPTER_GATED",
+   "gate": "Transaction-surface integration + partner approval required; bookings stay in Book OS"
+  },
+  {
+   "id": "PulseWait",
+   "description": "Wait advertising placement",
+   "group": "Transactions",
+   "status": "ADAPTER_GATED",
+   "gate": "Transaction-surface integration + partner approval required; bookings stay in Book OS"
+  },
+  {
+   "id": "PulseDiagnosis",
+   "description": "Diagnosis advertising placement",
+   "group": "Transactions",
+   "status": "ADAPTER_GATED",
+   "gate": "Transaction-surface integration + partner approval required; bookings stay in Book OS"
+  },
+  {
+   "id": "PulseEstimate",
+   "description": "Estimate advertising placement",
+   "group": "Transactions",
+   "status": "ADAPTER_GATED",
+   "gate": "Transaction-surface integration + partner approval required; bookings stay in Book OS"
+  },
+  {
+   "id": "PulseComplete",
+   "description": "Complete advertising placement",
+   "group": "Transactions",
+   "status": "ADAPTER_GATED",
+   "gate": "Transaction-surface integration + partner approval required; bookings stay in Book OS"
+  },
+  {
+   "id": "PulseReview",
+   "description": "Review advertising placement",
+   "group": "Transactions",
+   "status": "ADAPTER_GATED",
+   "gate": "Transaction-surface integration + partner approval required; bookings stay in Book OS"
+  },
+  {
+   "id": "PulseCare",
+   "description": "Care advertising placement",
+   "group": "Transactions",
+   "status": "ADAPTER_GATED",
+   "gate": "Transaction-surface integration + partner approval required; bookings stay in Book OS"
+  },
+  {
+   "id": "PulseRenew",
+   "description": "Renew advertising placement",
+   "group": "Transactions",
+   "status": "ADAPTER_GATED",
+   "gate": "Transaction-surface integration + partner approval required; bookings stay in Book OS"
+  },
+  {
+   "id": "PulseReturn",
+   "description": "Return advertising placement",
+   "group": "Transactions",
+   "status": "ADAPTER_GATED",
+   "gate": "Transaction-surface integration + partner approval required; bookings stay in Book OS"
+  },
+  {
+   "id": "PulseReplace",
+   "description": "Replace advertising placement",
+   "group": "Transactions",
+   "status": "ADAPTER_GATED",
+   "gate": "Transaction-surface integration + partner approval required; bookings stay in Book OS"
+  },
+  {
+   "id": "PulseUpgrade",
+   "description": "Upgrade advertising placement",
+   "group": "Transactions",
+   "status": "ADAPTER_GATED",
+   "gate": "Transaction-surface integration + partner approval required; bookings stay in Book OS"
+  },
+  {
+   "id": "PulseWinback",
+   "description": "Winback advertising placement",
+   "group": "Transactions",
+   "status": "ADAPTER_GATED",
+   "gate": "Transaction-surface integration + partner approval required; bookings stay in Book OS"
+  },
+  {
+   "id": "PulseAsset",
+   "description": "Asset advertising placement",
+   "group": "Physical",
+   "status": "ADAPTER_GATED",
+   "gate": "Partner location + installed hardware/print placement required; no location enrolled from here"
+  },
+  {
+   "id": "PulseTower",
+   "description": "Tower advertising placement",
+   "group": "Physical",
+   "status": "ADAPTER_GATED",
+   "gate": "Partner location + installed hardware/print placement required; no location enrolled from here"
+  },
+  {
+   "id": "PulseShelf",
+   "description": "Shelf advertising placement",
+   "group": "Physical",
+   "status": "ADAPTER_GATED",
+   "gate": "Partner location + installed hardware/print placement required; no location enrolled from here"
+  },
+  {
+   "id": "PulseShelter",
+   "description": "Shelter advertising placement",
+   "group": "Physical",
+   "status": "ADAPTER_GATED",
+   "gate": "Partner location + installed hardware/print placement required; no location enrolled from here"
+  },
+  {
+   "id": "PulseBench",
+   "description": "Bench advertising placement",
+   "group": "Physical",
+   "status": "ADAPTER_GATED",
+   "gate": "Partner location + installed hardware/print placement required; no location enrolled from here"
+  },
+  {
+   "id": "PulseLocker",
+   "description": "Locker advertising placement",
+   "group": "Physical",
+   "status": "ADAPTER_GATED",
+   "gate": "Partner location + installed hardware/print placement required; no location enrolled from here"
+  },
+  {
+   "id": "PulseEntrance",
+   "description": "Entrance advertising placement",
+   "group": "Physical",
+   "status": "ADAPTER_GATED",
+   "gate": "Partner location + installed hardware/print placement required; no location enrolled from here"
+  },
+  {
+   "id": "PulseGo",
+   "description": "Go advertising placement",
+   "group": "Physical",
+   "status": "ADAPTER_GATED",
+   "gate": "Partner location + installed hardware/print placement required; no location enrolled from here"
+  },
+  {
+   "id": "PulseBasket",
+   "description": "Basket advertising placement",
+   "group": "Physical",
+   "status": "ADAPTER_GATED",
+   "gate": "Partner location + installed hardware/print placement required; no location enrolled from here"
   }
  ],
  "intelligence": [
@@ -1004,8 +1312,152 @@ const DATA = {
   "Beacon needs compatible app + permissions; WiFi needs authorized captive portal; Ring needs compatible telephony",
   "Marketing requires consent + opt-out; sponsored content disclosed",
   "All Enterprise pricing PROPOSED / illustrative \u2014 not adopted, nothing sold or spent",
-  "Start target: 10 Broward partners (plan only; no outreach from here)"
- ]
+  "Start target: 10 Broward partners (plan only; no outreach from here)",
+  "PulseStreet 4.0 package: registry entries are not live integrations",
+  "Device frequency cap counts delivery requests, not people",
+  "Reservations do not constrain serving yet; ledger/credit manual records, not payments or balance enforcement",
+  "No budget enforcement, tenant isolation, verified conversions, external SDK adapters, AI calls, route optimization or automated creative rendering connected"
+ ],
+ "version": "PulseStreet 4.0 Super Platform",
+ "roadmap": {
+  "exchangeModels": [
+   "Bid",
+   "Spot",
+   "Swap",
+   "Trade",
+   "Credit",
+   "Bulk",
+   "Bundle",
+   "Pass",
+   "Direct",
+   "Programmatic",
+   "Broker",
+   "Wholesale",
+   "Remnant",
+   "Guarantee",
+   "Exclusive",
+   "Sponsor"
+  ],
+  "aiModules": [
+   "Match",
+   "Creative",
+   "Price",
+   "Forecast",
+   "Route",
+   "Sales",
+   "Partner",
+   "Yield",
+   "Fraud",
+   "Vision",
+   "Copy",
+   "Translate",
+   "Schedule",
+   "Attribution",
+   "Compliance",
+   "Budget",
+   "Competition",
+   "Retention",
+   "Opportunity",
+   "Agent"
+  ],
+  "targeting": [
+   "Traffic",
+   "Location",
+   "Neighborhood",
+   "Language",
+   "Service",
+   "Availability",
+   "Maintenance",
+   "Equipment",
+   "PartnerSafe",
+   "Loyalty",
+   "Value",
+   "Margin",
+   "Distance",
+   "Queue",
+   "EventTrigger",
+   "Stock",
+   "Recovery",
+   "Balance",
+   "Saturation",
+   "Quality"
+  ],
+  "measurement": [
+   "Proof",
+   "Reach",
+   "Track",
+   "Lead",
+   "Convert",
+   "Revenue",
+   "ROI",
+   "Audit",
+   "Score",
+   "Health"
+  ],
+  "industryNetworks": [
+   "Home",
+   "Appliance",
+   "Laundry",
+   "Auto",
+   "Retail",
+   "Food",
+   "Property",
+   "Hospitality",
+   "Industrial",
+   "Logistics",
+   "Entertainment",
+   "Commerce",
+   "Professional",
+   "Marketplace"
+  ],
+  "creativeCompiler": [
+   "Master asset to video, audio, text, QR, mobile, chat, print and game formats",
+   "Creative approval + channel compatibility required"
+  ],
+  "commandDepartments": [
+   "campaigns",
+   "publishers",
+   "exchange",
+   "navigator",
+   "devices",
+   "creative",
+   "AI",
+   "partners",
+   "billing",
+   "analytics",
+   "integrations",
+   "ServiceOS",
+   "security",
+   "reservations",
+   "field-operations",
+   "telecom",
+   "media-library",
+   "administration"
+  ],
+  "adapters": [
+   "POS",
+   "ecommerce",
+   "payments",
+   "telecom",
+   "signage",
+   "hardware",
+   "CRM",
+   "service-management",
+   "maps",
+   "streaming",
+   "AI",
+   "email",
+   "gaming",
+   "smart-home",
+   "publishing"
+  ],
+  "notes": [
+   "AI modules need evaluation, human approval and provider credentials \u2014 none connected",
+   "Targeting needs consent + context schemas first",
+   "Measurement distinguishes play, estimated impression and verified conversion",
+   "Adapters only against authorized provider APIs"
+  ]
+ }
 };
 export function superConsole(){return {counts:{channels:DATA.channels.length,liveRail:DATA.channels.filter(c=>c.status==='LIVE_RAIL').length,adapterGated:DATA.channels.filter(c=>c.status==='ADAPTER_GATED').length,venueCategories:DATA.channels.filter(c=>c.status==='VENUE_CATEGORY').length,intelligence:DATA.intelligence.length,hardware:DATA.hardware.length,software:DATA.software.length,exchange:DATA.exchange.length,deploymentVenues:Object.keys(DATA.deployment).length},...DATA,notes:{pricing:'PROPOSED / illustrative — not adopted',payments:'UNPAID / NOT_CONNECTED — no payment, payout or spend',adapter:'Universal channel adapter architecture; venues are inventory categories, not independent engines'}};}
 export function capacityDecision({techs,slots}){const t=Number(techs),s=Number(slots);if(!Number.isFinite(t)||!Number.isFinite(s)||t<0||s<0)throw Object.assign(new Error('techs and slots must be non-negative numbers'),{status:400});let decision;if(s===0)decision='PAUSE';else if(s<=1)decision='REDUCE';else if(s>=8)decision='INCREASE';else decision='NORMAL';return{techs:t,slots:s,decision,illustrative:true,note:'CapacityPulse illustrative rule (source example: 3 techs/8 slots increase; 2/4 normal; 1/1 reduce; 2/0 pause). No campaign changed automatically.'};}
