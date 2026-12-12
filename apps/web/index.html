@@ -663,6 +663,21 @@ body .hero .nh .nh-h1{padding-top:8px;line-height:1.16}
 header.site [data-lang-toggle]{padding:6px 16px 8px 40px}
 @media(max-width:1180px){header.site [data-lang-toggle]{padding-left:16px}}
 </style>
+<style data-p130="offers-pill-banner-clearance">/* P-130 D-104c (2026-12-12): Offers pill fully on-screen at rest +
+   banner/header clearance under the fixed consent bar and sticky header.
+   14:12 pass did not reproduce the half-cut pill; safe clearance only:
+   desktop pill bottom 16px -> 24px (Guide stack measures the pill and
+   rises with it; mobile dock offsets are inline/!important and win).
+   Sticky header now sticks below the consent bar (--tsiq-h, published by
+   shared/intelligence-consent.js) with a 1px overlap, and anchor/banner
+   scroll-margin accounts for consent bar + header. No copy/price/logo. */
+header.site{top:calc(max(var(--tsiq-h,0px) - 1px,0px))}
+html{scroll-padding-top:calc(96px + var(--tsiq-h,0px))}
+.hero,section[id],.ribbon,.fwb-bar{scroll-margin-top:calc(96px + var(--tsiq-h,0px))}
+body .tsp-btn{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+@media(min-width:761px){body .tsp-btn{transform:none}}
+@media(max-width:760px){html{scroll-padding-top:calc(72px + var(--tsiq-h,0px))}.hero,section[id],.ribbon,.fwb-bar{scroll-margin-top:calc(72px + var(--tsiq-h,0px))}}
+</style>
 </head>
 <body>
 <header class="ts-header"><div class="ts-top"><a class="ts-brand" href="/">TOP <span>SPEED</span><small>APPLIANCE</small></a><div class="ts-lights" aria-hidden="true"><i></i><i></i><i></i></div><div class="ts-gauge" aria-hidden="true"><svg viewBox="0 0 160 100"><path d="M15 80 A65 65 0 0 1 145 80" fill="none" stroke="#45474c" stroke-width="10"/><path d="M126 34 A65 65 0 0 1 145 80" fill="none" stroke="#ff3030" stroke-width="10"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(-90.0 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(-67.5 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(-45.0 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(-22.5 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(0.0 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(22.5 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(45.0 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(67.5 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(90.0 80 80)"/><g class="ts-needle"><path d="M80 80 L80 24" stroke="#ff3030" stroke-width="4"/><circle cx="80" cy="80" r="5" fill="white"/></g><g fill="white" font-size="10"><text x="12" y="96">0</text><text x="69" y="42">120</text><text x="132" y="96">240</text></g></svg><b>OVERDRIVE</b></div></div><div class="ts-road" aria-hidden="true"><div class="ts-lanes"></div><div class="ts-streak"></div><div class="ts-streak ts-second"></div></div><div class="ts-bottom"><span>GET TOP SPEED — SERVICE IN OVERDRIVE</span><span style="display:inline-flex;flex-direction:column;align-items:flex-start;gap:8px"><button type="button" class="ts-boost-btn" aria-pressed="false">ENGAGE OVERDRIVE</button><img src="/api/v1/app/brand-images/engage-logo" alt="Engage Overdrive TV" style="height:80px;width:auto;border-radius:8px"></span><a class="ts-book" href="/book">BOOK SERVICE</a></div></header>
