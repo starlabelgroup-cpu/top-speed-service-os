@@ -89,7 +89,7 @@ export const CREATIVE_SPECS = {
   EMAIL: { format: 'email', width: 600, height: null, file: 'HTML/text', note: 'Sent only through the approved Resend sending domain, to the named lawful audience.' },
   SMS: { format: 'text', width: null, height: null, file: 'text ≤ 320 chars', note: 'Transactional/consented audiences only — never a cold blast.' },
   SEARCH_AI: { format: 'directory/listing copy', width: null, height: null, file: 'text', note: 'Facts-only copy for search engines, AI answers and directories — the llms.txt discipline.' },
-  MAPS_PROFILES: { format: 'profile post', width: 1200, height: 900, file: 'JPG', note: 'Google Business / Bing / Apple profile posts — hours stay Mon–Fri 8–7 everywhere except the deliberate GBP 24-hour display.' },
+  MAPS_PROFILES: { format: 'profile post', width: 1200, height: 900, file: 'JPG', note: 'Bing Places / Apple Business Connect profile posts only. Hours Mon–Fri 8–7.' },
   APP: { format: 'in-app card / push', width: 1080, height: 1080, file: 'JPG/PNG', note: 'Customer-app surfaces only (Pepper Lists, Appliance Connect) — accounts are free; nothing paywalled by a campaign.' },
   INTERNAL: { format: 'workstation card', width: 1200, height: 628, file: 'JPG/PNG', note: 'Staff-facing adoption/ops campaigns inside the workstations — never customer-visible.' },
 };
@@ -221,7 +221,7 @@ const CLAIM_RULES = [
   { id: 'free-service', re: /\bfree\s+(diagnostic|estimate|service call|repair|installation)\b/i, why: 'no free-service claims — the $99 diagnostic is credited, not free' },
   { id: 'percent-off', re: /\b\d+\s?%\s?off\b/i, why: 'percentage discounts are not approved economics' },
   { id: 'same-day', re: /\bsame[-\s]?day\s+(service|repair|guarantee)\b/i, why: 'same-day service is not a promise the platform makes' },
-  { id: 'always-open', re: /24\s?\/\s?7|24[-\s]hour service|open 24 hours/i, why: 'platform hours are Mon–Fri 8am–7pm on every surface except the deliberate GBP display' },
+  { id: 'always-open', re: /24\s?\/\s?7|24[-\s]hour service|open 24 hours/i, why: 'platform hours are Mon–Fri 8am–7pm on every surface, no exceptions' },
   { id: 'licensed-claim', re: /\blicensed\s*(and|&)\s*insured\b|\bcertified technicians\b/i, why: 'credential claims are not in the locked facts' },
   { id: 'vent-price', re: /vent[^.]{0,40}\$\d|\$\d+[^.]{0,40}vent/i, why: 'no vent price is ever quoted on any surface' },
   { id: 'commercial-99', re: /commercial[^.]{0,60}\$99|\$99[^.]{0,60}commercial/i, why: 'the $99 diagnostic is residential only — commercial is custom quote' },
