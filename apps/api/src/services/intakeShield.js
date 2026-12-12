@@ -95,6 +95,11 @@ export const INTAKE_RATE_LIMITS = {
   // after moving; sized like the estimate-approval door rather than
   // an intake form.
   geoMatch: { limit: 60, windowMs: 60 * 60 * 1000 },
+  // Jobs OS apply (POST /jobs/apply, 2026-12-11): public application
+  // door — same hourly per-IP cap + honeypot/form-token shield as the
+  // other intake doors, its OWN family so applications never eat the
+  // lead/booking budgets.
+  jobsApply: { limit: 10, windowMs: 60 * 60 * 1000 },
 };
 
 /** True when the hidden honeypot field arrived filled — a bot tell. */

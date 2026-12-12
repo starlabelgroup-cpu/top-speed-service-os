@@ -85,6 +85,7 @@ import pepperOpsRouter from './routes/pepperOps.js';
 import turboSearchRouter from './routes/turboSearch.js';
 import turboFindRouter from './routes/turboFind.js';
 import megaMapReviewsRouter from './routes/megaMapReviews.js';
+import jobsOsRouter from './routes/jobsOs.js';
 import listingsRouter from './routes/listings.js';
 import guidedSessionsRouter from './routes/guidedSessions.js';
 import vaultRouter from './routes/vault.js';
@@ -245,6 +246,13 @@ for (const satelliteOrigin of [
   // Lists) is already carried above.
   'https://topspeedappliance.net',
   'https://www.topspeedappliance.net',
+  // Flagship (2026-12-11, Jobs OS apply): flagship pages call this
+  // API at its absolute vercel.app origin (shared/intake-form-shield.js
+  // pattern; apps/web/vercel.json proxies only /api/v1/app/*-images),
+  // so the flagship origin must be CORS-allowed explicitly rather
+  // than relying on the CORS_ORIGIN env alone.
+  'https://topspeedserviceos.com',
+  'https://www.topspeedserviceos.com',
 ]) {
   if (!corsOrigin.includes(satelliteOrigin)) corsOrigin.push(satelliteOrigin);
 }
@@ -468,6 +476,9 @@ app.use('/api/v1', pepperOpsRouter);
 app.use('/api/v1', turboSearchRouter);
 app.use('/api/v1', turboFindRouter);
 app.use('/api/v1', megaMapReviewsRouter);
+// Jobs OS apply (2026-12-11): public POST /jobs/apply + staff
+// /jobs-os/applications; gates are per-route inside the router.
+app.use('/api/v1', jobsOsRouter);
 app.use('/api/v1', listingsRouter);
 app.use('/api/v1', guidedSessionsRouter);
 app.use('/api/v1', vaultRouter);

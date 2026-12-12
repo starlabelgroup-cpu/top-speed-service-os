@@ -482,6 +482,7 @@ export function staffAlertConsoleLink({ kind, reference, consolePath = '/portal'
     if (kind === 'VIDEO_REQUEST') return `/book-os?video=${ref}`;
     if (kind === 'REFERRAL_REWARD' || kind === 'REFERRAL_REWARD_REJECTED') return `/book-os?ref=${ref}`;
     if (kind === 'VOICEMAIL') return `/notifications?ref=${ref}`;
+    if (kind === 'JOB_APPLICATION') return `/jobs-os?application=${ref}`;
     if (kind === 'COCOCANE_ORDER' || kind === 'COCOCANE_WHOLESALE') return `/cococane-express?order=${ref}`;
     if (STAFF_LINK_CRM_LEAD_KINDS.has(kind)) return `/crm?ref=${ref}`;
   }
