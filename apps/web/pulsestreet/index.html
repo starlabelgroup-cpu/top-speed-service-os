@@ -568,7 +568,7 @@ document.getElementById('k-create').addEventListener('click', function(){
 });
 
 
-function psList(title, rows){ return '<div class="card"><h3>' + esc(title) + '</h3><p class="meta">' + rows.map(esc).join('<br>') + '</p></div>'; }
+function psList(title, rows, href){ return '<div class="card"><h3>' + esc(title) + '</h3><p class="meta">' + rows.map(esc).join('<br>') + '</p>' + (href ? '<p><a href="' + href + '" style="color:#2563eb;font-weight:700;">Open \u2192</a></p>' : '<p><a href="/everywhere" style="color:#2563eb;font-weight:700;">Open \u2192</a></p>') + '</div>'; }
 function loadPartnership(){
   return api('/pulsestreet/partnership').then(function(d){
     var c = d.counts || {};
