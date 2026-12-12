@@ -1628,6 +1628,20 @@ export const SYSTEM_MAP_AREAS = [
     related: ['traffic-truth','seo-command','turbofind','flywheel','navigator'],
     keywords: ['megamap','map pack','reviews','google business profile','bing places','apple maps','area 117','pt-469'],
   },
+  {
+    id: 'approval-log',
+    name: 'Pepper Approval Log (Area 119)',
+    group: 'Command & Consoles',
+    location: 'topspeedserviceos.com/approval-log',
+    url: '/approval-log',
+    purpose: 'Pepper Approval Log (Ramone directive 2026-12-12 15:26 EST "Create a approval log system by pepper approve"; deploy approved 2026-12-12 15:58 EST APR-20261212-011): the durable record of every Ramone approval Pepper acts on - APR id, date/time EST, item, exact wording or option, scope, status, evidence/commit. Searchable staff console with status filter and counts; partial stays partial with the remainder named, blocked names the exact Ramone-only step, declines/supersessions logged too, original wording never rewritten (GOV-07: interpretation is never approval). Source of truth is the Pepper approval-log approvals.json, logged same turn as each approval and updated when execution lands; this page is its staff snapshot. Staff console; signed out shows only the customer front door (PT-244).',
+    access: 'Staff (workstation roles)',
+    accessLabel: 'STAFF ONLY',
+    accessRoles: ['COMPANY_ADMIN', 'COMPANY_OWNER', 'PLATFORM_ADMIN', 'DISPATCHER'],
+    actions: ['Search approvals by item, wording, APR id, commit or status','Filter by status (live / partial / blocked)','Check the exact wording and scope Ramone approved before acting','Verify execution evidence and what is still owed'],
+    related: ['navigator','jobs-os'],
+    keywords: ['approval log','approvals','pepper approve','ramone approval','apr','governance','area 119'],
+  },
 ];
 
 /* ------------------------------- HOW-TO procedures -------------------------------

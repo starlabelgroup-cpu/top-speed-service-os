@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#040A17"><meta name="color-scheme" content="dark">
+<title>Pepper Approval Log — Top Speed Service OS</title>
+<meta name="description" content="Staff console: Pepper Approval Log — every Ramone approval, exact wording, scope, status and evidence.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.ico">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<style>
+:root{--bg:#040A17;--bg2:#07142A;--panel:rgba(13,31,58,.86);--line:#274B78;--line2:#1D3A5F;--ink:#F7F9FD;--muted:#B9CDE6;--faint:#93ABC9;--red:#E5161A;--red2:#FF4653;--lime:#8FE388;--gold:#FFC95C;--cyan:#6FD3FF;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 480px at 85% -10%,rgba(229,22,26,.20),transparent 60%),radial-gradient(1000px 560px at -10% 0%,rgba(38,96,180,.28),transparent 62%),linear-gradient(180deg,var(--bg2),var(--bg) 420px);min-height:100vh}
+.checker{height:10px;background:repeating-conic-gradient(#E9EEF6 0 25%,#0A1830 0 50%) 0 0/20px 20px;border-bottom:2px solid var(--red)}
+.wrap{max-width:1080px;margin:0 auto;padding:30px 16px 72px}
+.eyebrow{letter-spacing:.24em;font-size:12px;font-weight:800;color:var(--cyan);margin:0}
+h1{font-size:clamp(30px,5.4vw,50px);line-height:1.06;margin:10px 0 12px;letter-spacing:-.02em;font-weight:900}
+h1 .accent{background:linear-gradient(92deg,#fff 30%,var(--red2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);max-width:920px}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.links a{text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;border:1px solid var(--line);background:rgba(11,27,51,.7);border-radius:999px;padding:8px 15px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+.tile,.card{background:linear-gradient(160deg,rgba(21,47,86,.75),var(--panel));border:1px solid var(--line2);border-radius:18px;padding:18px;box-shadow:0 18px 44px rgba(0,0,0,.42)}
+.tile b{display:block;font-size:28px;line-height:1.15}.tile span{color:var(--muted);font-size:13.5px;font-weight:650}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+input,select{flex:1 1 220px;min-width:0;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:#081831;color:var(--ink);font:inherit}
+input:focus,select:focus{outline:3px solid var(--gold);outline-offset:2px}
+.card{margin:12px 0;position:relative}
+.card::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--red2),transparent 80%)}
+.card h2{font-size:19px;margin:0 40px 6px 0;line-height:1.35}
+.st{display:inline-block;color:#061F14;background:var(--lime);font-weight:800;font-size:12px;border-radius:999px;padding:2px 10px;vertical-align:middle}
+.meta{color:var(--faint);font-size:13.5px}
+.wording{font-weight:700;margin:8px 0}
+small{color:var(--muted);display:block;overflow-wrap:anywhere}
+.count{color:var(--muted);font-weight:700}
+@media(max-width:560px){.wrap{padding:22px 12px 56px}.card h2{margin-right:0}}
+</style></head>
+<body><div class="checker"></div><main class="wrap">
+<p class="eyebrow">TOP SPEED SERVICE OS · STAFF ONLY · AREA 119</p>
+<h1>Pepper <span class="accent">Approval Log</span></h1>
+<p class="sub">Every Ramone approval Pepper acts on — exact wording, scope, status and evidence. Interpretation is never approval. Partial stays partial, blocked names the exact Ramone-only step, and declines or supersessions are logged too.</p>
+<nav class="links"><a href="/navigator">System Navigator</a><a href="/jobs-os">Jobs OS</a><a href="/">Flagship home</a><a href="tel:+18444607038">Call (844) 460-7038</a></nav>
+<section class="tiles" id="tiles" aria-label="Approval counts"></section>
+<div class="controls">
+<input id="q" type="search" placeholder="Search item, wording, APR id, commit, status..." aria-label="Search approvals">
+<select id="status" aria-label="Filter by status"><option value="">All statuses</option></select>
+</div>
+<p class="count" id="count"></p>
+<div id="out"></div>
+<p class="sub">Source of truth: Pepper Approval Log (approvals.json), logged same turn as each approval and updated when execution lands. This page is a staff snapshot; signed out, only the customer front door shows.</p>
+</main>
+<script>
+var R=[{"id": "APR-20261212-001", "datetime_est": "2026-12-12 09:17", "item": "P-126 + P-127 + P-128 + P-129 overlap/contrast/sitemap fix packs", "wording": "Approve P-126 + P-127 + P-128 + P-129 (option tap)", "scope": "Flagship, satellites, .net Preview, Overdrive staging; D-100/D-101/D-102", "status": "EXECUTED_PARTIAL", "evidence": "Flagship 72058ae9 sw v94; repairs bcab71da; cleanout a333c46f; shop d78b94d9; turbo 72a0eb46; .net Preview f6615145; Overdrive staged Vercel re-auth; phone proof owed"}, {"id": "APR-20261212-002", "datetime_est": "2026-12-12 10:21", "item": ".net Preview promotion", "wording": "Promote .net Preview (option tap)", "scope": "Promote orbit-haven Preview f6615145 to www.topspeedappliance.net production", "status": "EXECUTED_LIVE", "evidence": "Production deployment 326oETHVsQ1pfoVVqfieTCtwdUQV Ready 10:22 EST; hero/MEET SPEEDY/Jobs footer/no g.page verified"}, {"id": "APR-20261212-003", "datetime_est": "2026-12-12 11:43", "item": "Apple Developer documents setup", "wording": "Setup now / Send to apple / Open in browser", "scope": "Prepare Apple enrollment FDHS5X8P4Q document upload; Ramone signs/pays/verifies", "status": "IN_PROGRESS_BLOCKED", "evidence": "Exact list found service@ Gmail; Managed Apple Account blocked; packet + employment letter ready; nothing uploaded"}, {"id": "APR-20261212-004", "datetime_est": "2026-12-12 14:32", "item": "LSA restore research", "wording": "Show me what restoring LSA would take before I decide (option tap)", "scope": "Research only, no GBP recreation at that step", "status": "EXECUTED", "evidence": "Report: GBP recreation required, up to 5 business days, screening 3-4 weeks if redo, $390/week budget"}, {"id": "APR-20261212-005", "datetime_est": "2026-12-12 14:32", "item": "P-130 + P-131 fix packs", "wording": "Approve P-130 + P-131 (option tap)", "scope": "D-103/D-104/D-105: Total Home dead GBP links, clearance, .net pill stack, fleet guard", "status": "EXECUTED_PARTIAL", "evidence": "Total Home 9a285921; shop c1a7e6b4; flagship de49c95c sw v95; .net edcfa65c Preview only not promoted; phone proof owed"}, {"id": "APR-20261212-006", "datetime_est": "2026-12-12 14:32", "item": "Sunbiz Certificate of Status payment preparation", "wording": "Open Sunbiz so I can pay the $5 Certificate of Status (option tap)", "scope": "Prepare order to payment for TOP SPEED APPLIANCE, LLC; Ramone pays himself", "status": "BLOCKED_PAYMENT", "evidence": "Entity L26000549117 ACTIVE; total $5.00; delivery service@topspeedappliance.net; payment failed AVS billing-address mismatch, retry owed"}, {"id": "APR-20261212-007", "datetime_est": "2026-12-12 14:32", "item": "Campaign GBP cleanup", "wording": "Approve campaign GBP cleanup (option tap)", "scope": "Remove stale GBP spec from 6 MAPS_PROFILES campaign records/factory", "status": "EXECUTED", "evidence": "Commit 3c4e9ab9; counts GBP/Google Business/g.page 0; today's 6 drafts blocked, tomorrow clean; zero spend"}, {"id": "APR-20261212-008", "datetime_est": "2026-12-12 14:34", "item": "GBP recreation + LSA dashboard read", "wording": "Authorize GBP recreation + LSA dashboard read (option tap)", "scope": "Recreate Top Speed Appliance GBP service-area, read LSA 473-487-5749, no budget/billing change", "status": "EXECUTED_PARTIAL", "evidence": "GBP recreated ID 13198738789351155752 verification required not visible; LSA only GBP link blocks, $390/week, toggle on, no spend changed; Ramone verification owed"}, {"id": "APR-20261212-009", "datetime_est": "2026-12-12 14:39", "item": "Broward dead GBP link fix", "wording": "Approve Broward dead-link fix (option tap)", "scope": "Remove PEAE/g.page home+llms+llms-full, point to /top-reviews", "status": "EXECUTED_LIVE", "evidence": "Commit 32844254; live counts 0/0/0; guards 0/0"}, {"id": "APR-20261212-010", "datetime_est": "2026-12-12 15:26", "item": "Pepper Approval Log System", "wording": "Create a approval log system by pepper approve", "scope": "Durable searchable approval log, backfill today, workstation/System Map if platform surface built", "status": "EXECUTED_FILE_SYSTEM", "evidence": "~/workspace/pepper-ops/approval-log/ (json+md+CLI+console.html); platform deploy staged only - fresh clone flagged execution-risk, not deployed"}, {"id": "APR-20261212-011", "datetime_est": "2026-12-12 15:58", "item": "Deploy Approval Log live to flagship", "wording": "Deploy Approval Log live", "scope": "Flagship /approval-log staff-gated (PT-244 signed-out front door) + System Map area (OPS-13), searchable entries, guards 0/0, push readback, live verify, SW bump if needed", "status": "APPROVED", "evidence": "Ramone option tap 2026-12-12 15:58 EST"}];
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+var statuses=[];R.forEach(function(r){if(statuses.indexOf(r.status)<0)statuses.push(r.status);});
+var sel=document.getElementById('status');
+statuses.sort().forEach(function(s){var o=document.createElement('option');o.value=s;o.textContent=s;sel.appendChild(o);});
+function tile(n,label){return '<div class="tile"><b>'+n+'</b><span>'+esc(label)+'</span></div>';}
+document.getElementById('tiles').innerHTML=
+ tile(R.length,'approvals logged')+
+ tile(R.filter(function(r){return /LIVE/.test(r.status);}).length,'executed live')+
+ tile(R.filter(function(r){return /PARTIAL/.test(r.status);}).length,'partial — remainder named')+
+ tile(R.filter(function(r){return /BLOCKED/.test(r.status);}).length,'blocked — Ramone step named');
+function draw(){
+ var q=document.getElementById('q').value.toLowerCase(), st=sel.value;
+ var rows=R.filter(function(r){return (!st||r.status===st)&&JSON.stringify(r).toLowerCase().indexOf(q)>=0;});
+ document.getElementById('count').textContent=rows.length+' of '+R.length+' approvals';
+ document.getElementById('out').innerHTML=rows.slice().reverse().map(function(r){
+  return '<article class="card"><h2>'+esc(r.item)+' <span class="st">'+esc(r.status)+'</span></h2>'+
+  '<div class="meta">'+esc(r.id)+' · '+esc(r.datetime_est)+' EST</div>'+
+  '<p class="wording">&ldquo;'+esc(r.wording)+'&rdquo;</p>'+
+  '<small>Scope: '+esc(r.scope)+'</small><small>Evidence: '+esc(r.evidence)+'</small></article>';
+ }).join('')||'<p class="sub">No approvals match that search.</p>';
+}
+document.getElementById('q').addEventListener('input',draw);
+sel.addEventListener('change',draw);
+draw();
+</script></body></html>
