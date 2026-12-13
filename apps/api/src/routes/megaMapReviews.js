@@ -21,6 +21,7 @@ import { authenticate, requireCompany, requireRole } from '../middleware/auth.js
 import { STAFF_ROLES } from '../config/security.js';
 import { store } from '../data/store.js';
 import { NOTIFICATION_TEMPLATES } from '../services/notifications.js';
+import { MEGAMAP_REVIEWS_CONTENT_HTML } from '../data/megamapReviewsContent.js';
 
 const router = Router();
 const staffGate = [authenticate, requireCompany, requireRole(...STAFF_ROLES)];
@@ -155,6 +156,13 @@ export const DAILY_REPORTING = {
   jobs: ['daily-user-monitor-seo-social (~10:12 ET)', 'daily-customer-acquisition (~10:12 ET)', 'gbp-flywheel-daily (~09:50 ET)'],
   hook: 'Daily interaction report adds a MegaMap line: map-pack presence per engine (Google/Bing/Apple, source+date), verified review count change, review asks queued vs completed jobs, draft responses awaiting Ramone, listing-consistency defects. Real numbers only; unreadable = named gate, never estimated.',
 };
+
+// P-142 / D-122: console content behind staff auth; the public page is
+// a shell. Per-route gate only (shared /api/v1 prefix).
+router.get('/megamap-reviews/content', ...staffGate, (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.json({ data: { html: MEGAMAP_REVIEWS_CONTENT_HTML } });
+});
 
 router.get('/megamap-reviews/console', ...staffGate, async (req, res) => {
   const bookings = [...store.bookings.values()];
