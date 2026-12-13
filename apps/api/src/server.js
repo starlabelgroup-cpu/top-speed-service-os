@@ -256,6 +256,10 @@ for (const satelliteOrigin of [
   // than relying on the CORS_ORIGIN env alone.
   'https://topspeedserviceos.com',
   'https://www.topspeedserviceos.com',
+  // Appliance Plus OS + Appliance Express Sales OS (2026-12-13, APR-20261213-015):
+  // storefront booking posts directly to Book OS from this origin;
+  // single authority, source APPLIANCE_PLUS, via appliance-plus/appliance-express.
+  'https://appliance-plus-app.vercel.app',
 ]) {
   if (!corsOrigin.includes(satelliteOrigin)) corsOrigin.push(satelliteOrigin);
 }

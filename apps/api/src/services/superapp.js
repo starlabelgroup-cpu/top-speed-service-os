@@ -46,6 +46,7 @@ export const SOURCE_LABELS = {
   SPEEDY_CHAT: 'Booked with Speedy (chat)',
   WEB_FORM: 'Booked on the Smart Booking form',
   FLAGSHIP_NET: 'Booked on topspeedappliance.net',
+  APPLIANCE_PLUS: 'Booked on Appliance Plus',
   COMMERCIAL: 'Commercial service request',
   REFERRAL: 'Booked through a referral',
   PHONE: 'Booked by phone with the team',

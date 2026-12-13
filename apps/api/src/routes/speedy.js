@@ -301,7 +301,7 @@ const guestBookingSchema = z.object({
   preferredDate: z.string().refine(isValidDateString, { message: 'preferredDate must be a valid YYYY-MM-DD date' }).optional(),
   // Which coordinated booking surface created this: the Speedy chat or
   // the five-step Smart Booking form. Attribution only — same pipeline.
-  source: z.enum(['SPEEDY_CHAT', 'WEB_FORM', 'FLAGSHIP_NET']).optional(),
+  source: z.enum(['SPEEDY_CHAT', 'WEB_FORM', 'FLAGSHIP_NET', 'APPLIANCE_PLUS']).optional(),
   // ApplianceReferral: the referrer's personal TS-REF-XXXX code, when the
   // guest arrived through a referral link/invite. Normalized (trim +
   // uppercase) and resolved after the booking is created — an unknown

@@ -283,6 +283,22 @@ export const INTERCONNECT_SURFACES = [
     services: { speedy: true, attribution: true, payments: true, outbox: true },
   },
   {
+    id: 'appliance-plus',
+    name: 'Appliance Plus OS + Appliance Express Sales OS — storefront',
+    hosts: ['appliance-plus-app.vercel.app'],
+    home: 'https://appliance-plus-app.vercel.app',
+    kind: 'Store + Parts Supply storefront and Appliance Express sales surface; booking and dispatch integrate into Service OS Book OS (single authority, no duplicate booking store).',
+    identity: {
+      state: 'guest-booking',
+      receiverPath: null,
+      verifiedOn: '2026-12-13',
+      note: 'Guest booking channel (APR-20261213-015); no separate customer store — bookings land in Book OS PENDING_DISPATCH for setter dispatch to Field Pro / Network Pro (sort-only matching).',
+    },
+    api: { mode: 'direct-cors', verifiedOn: '2026-12-13', note: 'Bookings post straight to POST /speedy/book (origin allowlisted) with source APPLIANCE_PLUS, via appliance-plus or appliance-express, consent + UTM attribution. Sales OS is the staff sales console over the same records.' },
+    eventSources: ['APPLIANCE_PLUS'],
+    services: { speedy: true, attribution: true, payments: false, outbox: true },
+  },
+  {
     id: 'appliancepro',
     name: 'appliancepro.net — Appliance Pro (commercial)',
     hosts: ['appliancepro.net', 'www.appliancepro.net'],

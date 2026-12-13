@@ -112,6 +112,7 @@ const CONNECTION_SOURCE_SURFACES = {
 /** Booking.source values with a fixed surface meaning. */
 const BOOKING_SOURCE_SURFACES = {
   FLAGSHIP_NET: 'topspeed-net',
+  APPLIANCE_PLUS: 'appliance-plus',
   SPEEDY_CHAT: 'flagship-web',
   WEB_FORM: 'flagship-web',
   WEBSITE: 'flagship-web',
