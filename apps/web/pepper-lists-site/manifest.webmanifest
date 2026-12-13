@@ -1,0 +1,26 @@
+{
+  "background_color": "#061F14",
+  "description": "Super Pepper Lists by Top Speed OS — discover, list, shop and sell, post to social media and search directories, and book appliance repair with Speedy AI.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "/pepper-lists-site/favicon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "/pepper-lists-site/favicon-512.png",
+      "type": "image/png"
+    }
+  ],
+  "id": "/pepper-lists-site/",
+  "name": "Super Pepper Lists",
+  "orientation": "portrait",
+  "scope": "/pepper-lists-site/",
+  "short_name": "Pepper Lists",
+  "start_url": "/pepper-lists-site/",
+  "theme_color": "#0C130E"
+}
