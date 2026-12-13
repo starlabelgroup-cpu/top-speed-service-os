@@ -87,6 +87,7 @@ import turboFindRouter from './routes/turboFind.js';
 import megaMapReviewsRouter from './routes/megaMapReviews.js';
 import jobsOsRouter from './routes/jobsOs.js';
 import approvalLogRouter from './routes/approvalLog.js';
+import cspReportRouter from './routes/cspReport.js';
 import listingsRouter from './routes/listings.js';
 import guidedSessionsRouter from './routes/guidedSessions.js';
 import vaultRouter from './routes/vault.js';
@@ -296,6 +297,7 @@ app.use('/api/v1/twilio', express.urlencoded({ extended: false, limit: '16kb' })
 // Sign in with Apple (F9, 2026-11-20): Apple's callback is a form POST
 // (response_mode=form_post), so that path gets the same treatment.
 app.use('/api/v1/auth/apple', express.urlencoded({ extended: false, limit: '16kb' }));
+app.use('/api/v1/csp-report', express.json({ type: ['application/json','application/csp-report','application/reports+json'], limit: '32kb' }));
 app.use(express.json({ limit: '100kb' }));
 app.use('/api/v1', generalRateLimit);
 app.use('/api/v1/auth', authRateLimit);
@@ -483,6 +485,7 @@ app.use('/api/v1', jobsOsRouter);
 // Pepper Approval Log staff door (P-132 / D-107): entries served only
 // behind staff auth at GET /approval-log/entries; gate is per-route.
 app.use('/api/v1', approvalLogRouter);
+app.use('/api/v1', cspReportRouter);
 app.use('/api/v1', listingsRouter);
 app.use('/api/v1', guidedSessionsRouter);
 app.use('/api/v1', vaultRouter);
@@ -559,3 +562,4 @@ if (isMain) {
 }
 
 export default app;
+

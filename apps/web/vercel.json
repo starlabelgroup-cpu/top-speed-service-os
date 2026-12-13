@@ -7,136 +7,158 @@
   "outputDirectory": ".",
   "redirects": [
     {
-          "source": "/llms.txt",
-          "has": [
-                {
-                      "type": "host",
-                      "value": "pepperlists.com"
-                }
-          ],
-          "destination": "/pepper-lists-site/llms.txt",
-          "permanent": false
+      "source": "/manifest.webmanifest",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.pepperlists.com"
+        }
+      ],
+      "destination": "/pepper-lists-site/manifest.webmanifest",
+      "permanent": false
     },
     {
-          "source": "/llms-full.txt",
-          "has": [
-                {
-                      "type": "host",
-                      "value": "pepperlists.com"
-                }
-          ],
-          "destination": "/pepper-lists-site/llms-full.txt",
-          "permanent": false
+      "source": "/manifest.webmanifest",
+      "has": [
+        {
+          "type": "host",
+          "value": "pepperlists.com"
+        }
+      ],
+      "destination": "/pepper-lists-site/manifest.webmanifest",
+      "permanent": false
     },
     {
-          "source": "/llms.txt",
-          "has": [
-                {
-                      "type": "host",
-                      "value": "www.pepperlists.com"
-                }
-          ],
-          "destination": "/pepper-lists-site/llms.txt",
-          "permanent": false
+      "source": "/llms.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "pepperlists.com"
+        }
+      ],
+      "destination": "/pepper-lists-site/llms.txt",
+      "permanent": false
     },
     {
-          "source": "/llms-full.txt",
-          "has": [
-                {
-                      "type": "host",
-                      "value": "www.pepperlists.com"
-                }
-          ],
-          "destination": "/pepper-lists-site/llms-full.txt",
-          "permanent": false
+      "source": "/llms-full.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "pepperlists.com"
+        }
+      ],
+      "destination": "/pepper-lists-site/llms-full.txt",
+      "permanent": false
     },
     {
-          "source": "/llms.txt",
-          "has": [
-                {
-                      "type": "host",
-                      "value": "appliancepro.net"
-                }
-          ],
-          "destination": "/appliance-pro-site/llms.txt",
-          "permanent": false
+      "source": "/llms.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.pepperlists.com"
+        }
+      ],
+      "destination": "/pepper-lists-site/llms.txt",
+      "permanent": false
     },
     {
-          "source": "/llms-full.txt",
-          "has": [
-                {
-                      "type": "host",
-                      "value": "appliancepro.net"
-                }
-          ],
-          "destination": "/appliance-pro-site/llms-full.txt",
-          "permanent": false
+      "source": "/llms-full.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.pepperlists.com"
+        }
+      ],
+      "destination": "/pepper-lists-site/llms-full.txt",
+      "permanent": false
     },
     {
-          "source": "/llms.txt",
-          "has": [
-                {
-                      "type": "host",
-                      "value": "www.appliancepro.net"
-                }
-          ],
-          "destination": "/appliance-pro-site/llms.txt",
-          "permanent": false
+      "source": "/llms.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "appliancepro.net"
+        }
+      ],
+      "destination": "/appliance-pro-site/llms.txt",
+      "permanent": false
     },
     {
-          "source": "/llms-full.txt",
-          "has": [
-                {
-                      "type": "host",
-                      "value": "www.appliancepro.net"
-                }
-          ],
-          "destination": "/appliance-pro-site/llms-full.txt",
-          "permanent": false
+      "source": "/llms-full.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "appliancepro.net"
+        }
+      ],
+      "destination": "/appliance-pro-site/llms-full.txt",
+      "permanent": false
     },
     {
-          "source": "/llms.txt",
-          "has": [
-                {
-                      "type": "host",
-                      "value": "topspeedapplianceservice.com"
-                }
-          ],
-          "destination": "/network-site/llms.txt",
-          "permanent": false
+      "source": "/llms.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.appliancepro.net"
+        }
+      ],
+      "destination": "/appliance-pro-site/llms.txt",
+      "permanent": false
     },
     {
-          "source": "/llms-full.txt",
-          "has": [
-                {
-                      "type": "host",
-                      "value": "topspeedapplianceservice.com"
-                }
-          ],
-          "destination": "/network-site/llms-full.txt",
-          "permanent": false
+      "source": "/llms-full.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.appliancepro.net"
+        }
+      ],
+      "destination": "/appliance-pro-site/llms-full.txt",
+      "permanent": false
     },
     {
-          "source": "/llms.txt",
-          "has": [
-                {
-                      "type": "host",
-                      "value": "www.topspeedapplianceservice.com"
-                }
-          ],
-          "destination": "/network-site/llms.txt",
-          "permanent": false
+      "source": "/llms.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "topspeedapplianceservice.com"
+        }
+      ],
+      "destination": "/network-site/llms.txt",
+      "permanent": false
     },
     {
-          "source": "/llms-full.txt",
-          "has": [
-                {
-                      "type": "host",
-                      "value": "www.topspeedapplianceservice.com"
-                }
-          ],
-          "destination": "/network-site/llms-full.txt",
-          "permanent": false
+      "source": "/llms-full.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "topspeedapplianceservice.com"
+        }
+      ],
+      "destination": "/network-site/llms-full.txt",
+      "permanent": false
+    },
+    {
+      "source": "/llms.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.topspeedapplianceservice.com"
+        }
+      ],
+      "destination": "/network-site/llms.txt",
+      "permanent": false
+    },
+    {
+      "source": "/llms-full.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.topspeedapplianceservice.com"
+        }
+      ],
+      "destination": "/network-site/llms-full.txt",
+      "permanent": false
     },
     {
       "source": "/favicon.ico",
@@ -1836,7 +1858,7 @@
         },
         {
           "key": "Content-Security-Policy-Report-Only",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src 'self' https: wss:; media-src 'self' data: blob: https:; frame-src https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https:; frame-ancestors 'self'"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src 'self' https: wss:; media-src 'self' data: blob: https:; frame-src https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https:; frame-ancestors 'self'; report-uri https://top-speed-service-os.vercel.app/api/v1/csp-report"
         }
       ]
     }
