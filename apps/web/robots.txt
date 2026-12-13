@@ -29,6 +29,7 @@ Disallow: /notifications/
 Disallow: /tracking/
 Disallow: /connections
 Disallow: /connect/appliances
+Disallow: /approval-log
 
 # AI search & answer engines — explicitly welcome on public content
 User-agent: OAI-SearchBot

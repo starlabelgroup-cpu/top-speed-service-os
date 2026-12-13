@@ -45,20 +45,20 @@ small{color:var(--muted);display:block;overflow-wrap:anywhere}
 </div>
 <p class="count" id="count"></p>
 <div id="out"></div>
-<p class="sub">Source of truth: Pepper Approval Log (approvals.json), logged same turn as each approval and updated when execution lands. This page is a staff snapshot; signed out, only the customer front door shows.</p>
+<p class="sub">Source of truth: Pepper Approval Log (approvals.json), logged same turn as each approval and updated when execution lands. Entries load only behind staff sign-in (authenticated API); signed out, only the customer front door shows and no entry data is in this page.</p>
 </main>
 <script>
-var R=[{"id": "APR-20261212-001", "datetime_est": "2026-12-12 09:17", "item": "P-126 + P-127 + P-128 + P-129 overlap/contrast/sitemap fix packs", "wording": "Approve P-126 + P-127 + P-128 + P-129 (option tap)", "scope": "Flagship, satellites, .net Preview, Overdrive staging; D-100/D-101/D-102", "status": "EXECUTED_PARTIAL", "evidence": "Flagship 72058ae9 sw v94; repairs bcab71da; cleanout a333c46f; shop d78b94d9; turbo 72a0eb46; .net Preview f6615145; Overdrive staged Vercel re-auth; phone proof owed"}, {"id": "APR-20261212-002", "datetime_est": "2026-12-12 10:21", "item": ".net Preview promotion", "wording": "Promote .net Preview (option tap)", "scope": "Promote orbit-haven Preview f6615145 to www.topspeedappliance.net production", "status": "EXECUTED_LIVE", "evidence": "Production deployment 326oETHVsQ1pfoVVqfieTCtwdUQV Ready 10:22 EST; hero/MEET SPEEDY/Jobs footer/no g.page verified"}, {"id": "APR-20261212-003", "datetime_est": "2026-12-12 11:43", "item": "Apple Developer documents setup", "wording": "Setup now / Send to apple / Open in browser", "scope": "Prepare Apple enrollment FDHS5X8P4Q document upload; Ramone signs/pays/verifies", "status": "IN_PROGRESS_BLOCKED", "evidence": "Exact list found service@ Gmail; Managed Apple Account blocked; packet + employment letter ready; nothing uploaded"}, {"id": "APR-20261212-004", "datetime_est": "2026-12-12 14:32", "item": "LSA restore research", "wording": "Show me what restoring LSA would take before I decide (option tap)", "scope": "Research only, no GBP recreation at that step", "status": "EXECUTED", "evidence": "Report: GBP recreation required, up to 5 business days, screening 3-4 weeks if redo, $390/week budget"}, {"id": "APR-20261212-005", "datetime_est": "2026-12-12 14:32", "item": "P-130 + P-131 fix packs", "wording": "Approve P-130 + P-131 (option tap)", "scope": "D-103/D-104/D-105: Total Home dead GBP links, clearance, .net pill stack, fleet guard", "status": "EXECUTED_PARTIAL", "evidence": "Total Home 9a285921; shop c1a7e6b4; flagship de49c95c sw v95; .net edcfa65c Preview only not promoted; phone proof owed"}, {"id": "APR-20261212-006", "datetime_est": "2026-12-12 14:32", "item": "Sunbiz Certificate of Status payment preparation", "wording": "Open Sunbiz so I can pay the $5 Certificate of Status (option tap)", "scope": "Prepare order to payment for TOP SPEED APPLIANCE, LLC; Ramone pays himself", "status": "BLOCKED_PAYMENT", "evidence": "Entity L26000549117 ACTIVE; total $5.00; delivery service@topspeedappliance.net; payment failed AVS billing-address mismatch, retry owed"}, {"id": "APR-20261212-007", "datetime_est": "2026-12-12 14:32", "item": "Campaign GBP cleanup", "wording": "Approve campaign GBP cleanup (option tap)", "scope": "Remove stale GBP spec from 6 MAPS_PROFILES campaign records/factory", "status": "EXECUTED", "evidence": "Commit 3c4e9ab9; counts GBP/Google Business/g.page 0; today's 6 drafts blocked, tomorrow clean; zero spend"}, {"id": "APR-20261212-008", "datetime_est": "2026-12-12 14:34", "item": "GBP recreation + LSA dashboard read", "wording": "Authorize GBP recreation + LSA dashboard read (option tap)", "scope": "Recreate Top Speed Appliance GBP service-area, read LSA 473-487-5749, no budget/billing change", "status": "EXECUTED_PARTIAL", "evidence": "GBP recreated ID 13198738789351155752 verification required not visible; LSA only GBP link blocks, $390/week, toggle on, no spend changed; Ramone verification owed"}, {"id": "APR-20261212-009", "datetime_est": "2026-12-12 14:39", "item": "Broward dead GBP link fix", "wording": "Approve Broward dead-link fix (option tap)", "scope": "Remove PEAE/g.page home+llms+llms-full, point to /top-reviews", "status": "EXECUTED_LIVE", "evidence": "Commit 32844254; live counts 0/0/0; guards 0/0"}, {"id": "APR-20261212-010", "datetime_est": "2026-12-12 15:26", "item": "Pepper Approval Log System", "wording": "Create a approval log system by pepper approve", "scope": "Durable searchable approval log, backfill today, workstation/System Map if platform surface built", "status": "EXECUTED_FILE_SYSTEM", "evidence": "~/workspace/pepper-ops/approval-log/ (json+md+CLI+console.html); platform deploy staged only - fresh clone flagged execution-risk, not deployed"}, {"id": "APR-20261212-011", "datetime_est": "2026-12-12 15:58", "item": "Deploy Approval Log live to flagship", "wording": "Deploy Approval Log live", "scope": "Flagship /approval-log staff-gated (PT-244 signed-out front door) + System Map area (OPS-13), searchable entries, guards 0/0, push readback, live verify, SW bump if needed", "status": "APPROVED", "evidence": "Ramone option tap 2026-12-12 15:58 EST"}];
+var R=[];
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-var statuses=[];R.forEach(function(r){if(statuses.indexOf(r.status)<0)statuses.push(r.status);});
 var sel=document.getElementById('status');
-statuses.sort().forEach(function(s){var o=document.createElement('option');o.value=s;o.textContent=s;sel.appendChild(o);});
+function initStatuses(){var statuses=[];R.forEach(function(r){if(statuses.indexOf(r.status)<0)statuses.push(r.status);});
+statuses.sort().forEach(function(s){var o=document.createElement('option');o.value=s;o.textContent=s;sel.appendChild(o);});}
 function tile(n,label){return '<div class="tile"><b>'+n+'</b><span>'+esc(label)+'</span></div>';}
-document.getElementById('tiles').innerHTML=
+function drawTiles(){document.getElementById('tiles').innerHTML=
  tile(R.length,'approvals logged')+
  tile(R.filter(function(r){return /LIVE/.test(r.status);}).length,'executed live')+
  tile(R.filter(function(r){return /PARTIAL/.test(r.status);}).length,'partial — remainder named')+
- tile(R.filter(function(r){return /BLOCKED/.test(r.status);}).length,'blocked — Ramone step named');
+ tile(R.filter(function(r){return /BLOCKED/.test(r.status);}).length,'blocked — Ramone step named');}
 function draw(){
  var q=document.getElementById('q').value.toLowerCase(), st=sel.value;
  var rows=R.filter(function(r){return (!st||r.status===st)&&JSON.stringify(r).toLowerCase().indexOf(q)>=0;});
@@ -72,5 +72,12 @@ function draw(){
 }
 document.getElementById('q').addEventListener('input',draw);
 sel.addEventListener('change',draw);
-draw();
+// P-132 / D-107: entries are staff data — never embedded in this public
+// HTML. They load only from the authenticated API with the staff session.
+function token(){try{return localStorage.getItem('tsos_token')||'';}catch(e){return '';}}
+document.getElementById('count').textContent='Loading approvals...';
+fetch('https://top-speed-service-os.vercel.app/api/v1/approval-log/entries',{headers:{Authorization:'Bearer '+token()}})
+ .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+ .then(function(j){R=(j.data&&j.data.entries)||[];initStatuses();drawTiles();draw();})
+ .catch(function(){document.getElementById('count').textContent='Staff sign-in required to view approval entries.';document.getElementById('out').innerHTML='';});
 </script></body></html>
