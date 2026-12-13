@@ -1596,7 +1596,7 @@ export const SYSTEM_MAP_AREAS = [
     accessLabel: 'STAFF ONLY',
     accessRoles: ['COMPANY_ADMIN', 'COMPANY_OWNER', 'PLATFORM_ADMIN', 'DISPATCHER'],
     actions: ['Run Search Console/Bing mastery checklist','Track Florida indexation and crawl health','Check structured data and AI visibility status'],
-    related: ['traffic-truth','pulsestreet','everywhere','partner-network','navigator'],
+    related: ['rank-tracker','megamap-reviews','traffic-truth','pulsestreet','everywhere','partner-network','navigator'],
     keywords: ['seo command','search console','bing webmaster','indexnow','sitemap','indexation','llms','pulsestreet seo','pt-466'],
   },
   {
@@ -1625,7 +1625,7 @@ export const SYSTEM_MAP_AREAS = [
     accessLabel: 'STAFF ONLY',
     accessRoles: ['COMPANY_ADMIN', 'COMPANY_OWNER', 'PLATFORM_ADMIN', 'DISPATCHER'],
     actions: ['Track map-pack presence per engine (Google/Bing/Apple)','Run consent-gated review asks after completed jobs','Approve draft review responses before posting','Check listings consistency and competitor gap'],
-    related: ['traffic-truth','seo-command','turbofind','flywheel','navigator'],
+    related: ['rank-tracker','traffic-truth','seo-command','turbofind','flywheel','navigator'],
     keywords: ['megamap','map pack','reviews','google business profile','bing places','apple maps','area 117','pt-469'],
   },
   {
@@ -1641,6 +1641,20 @@ export const SYSTEM_MAP_AREAS = [
     actions: ['Search approvals by item, wording, APR id, commit or status','Filter by status (live / partial / blocked)','Check the exact wording and scope Ramone approved before acting','Verify execution evidence and what is still owed'],
     related: ['navigator','jobs-os'],
     keywords: ['approval log','approvals','pepper approve','ramone approval','apr','governance','area 119'],
+  },
+  {
+    id: 'rank-tracker',
+    name: 'City Rank Tracker (Area 120)',
+    group: 'Marketing & Growth',
+    location: 'topspeedserviceos.com/rank-tracker',
+    url: '/rank-tracker',
+    purpose: 'City Rank Tracker (APR-20261213-006, Ramone approved 2026-12-13 with the Tier 1 audit): pack position + organic position per city, per query, per engine (Google/Bing/Apple), Tier 1 first (Lauderhill, Fort Lauderdale, Sunrise, then the 12 matcher cities, then 65-city coverage). Honest baseline 2026-12-13: Top Speed not in the top returned organic results for appliance repair <city> FL in any Tier 1 city, GBP unverified so not in the map pack, competitors seen Express Xpert/Berne/Oleg; Bing and Apple not yet checked at baseline. A dash means not seen in the returned results checked, never a guessed rank. Data model city/state/tier/query/engine/packPos/organicPos/status/date/source/checkedDepth/competitorsSeen/notes; source of truth data/rank-entries.json in the rank-tracker workspace, page generated from it, weekly check via scripts/rank_tracker.py due/add/validate. No SERP scraping. Staff console; signed out shows only the customer front door.',
+    access: 'Staff (workstation roles)',
+    accessLabel: 'STAFF ONLY',
+    accessRoles: ['COMPANY_ADMIN', 'COMPANY_OWNER', 'PLATFORM_ADMIN', 'DISPATCHER'],
+    actions: ['Run the weekly rank check (due list, signed-out search per city/engine)', 'Record pack/organic position or honest not-found with date and source', 'Report pack top-3 and organic #1 movement city by city'],
+    related: ['seo-command','megamap-reviews','traffic-truth','navigator'],
+    keywords: ['rank tracker','city rank','ranking','map pack position','organic position','google bing apple','area 120','apr-20261213-006'],
   },
 ];
 
@@ -1787,6 +1801,20 @@ export const SYSTEM_HOWTOS = [
       'No deploy or code change is needed: once credit lands, Speedy flips to live AI on its own. Verify with a test chat — answeredBy should read "ai".',
     ],
     note: 'Never tell a customer Speedy is "broken" — on fallback it still answers; and never invent a restoration time.',
+  },
+  {
+    id: 'weekly-rank-check',
+    title: 'Run the weekly city rank check',
+    areaId: 'rank-tracker',
+    keywords: ['rank check','weekly rank','city ranking','pack position','organic position','rank tracker','where do we rank'],
+    steps: [
+      'Open the City Rank Tracker (/rank-tracker) and note which city/engine rows are not yet checked or stale.',
+      'In the rank-tracker workspace run: python3 scripts/rank_tracker.py due — it lists every city/engine/query never checked or last checked over 7 days ago.',
+      'For each due row, search the exact query signed out (clean profile), location set to that city. Check the map pack first, then organic results to a recorded depth (20 standard).',
+      'Record only what you actually see with scripts/rank_tracker.py add: pack/organic position only when Top Speed appears, competitor names seen, and the source. Absent means record not-found — never estimate a rank.',
+      'Rebuild the console (scripts/build_console.py), validate (rank_tracker.py validate), push, live-verify /rank-tracker, and report movement: pack top-3 count, organic #1 count, per city.',
+    ],
+    note: 'No SERP scraping — it breaks engine terms and returns bot-skewed data. GBP verification, Bing PIN and Apple claim are Ramone-only gates; until they clear, pack positions stay honestly absent.',
   },
 ];
 

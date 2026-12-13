@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>City Rank Tracker — Top Speed Service OS</title>
+<meta name="description" content="Staff city rank tracker: pack and organic position per city, query and engine (Google, Bing, Apple), with honest not-found baseline.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<style>
+:root{--bg:#060D1D;--panel:#0B1B33;--line:#1D3A5F;--ink:#F5F7FB;--muted:#9DB4D0;--red:#E94E5C;--lime:#B7E33C;--gold:#F5B942}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 14px 64px}.sub{color:var(--muted);max-width:920px}
+.banner{background:#2A2008;border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin:10px 0;color:var(--gold);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:16px 0}
+.tile,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tile b{display:block;font-size:21px}.tile span,.meta{color:var(--muted);font-size:13px}
+h1{font-size:30px;margin:8px 0}h2{font-size:19px;margin:30px 0 8px}h3{margin:0 0 5px;font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px}
+.chip{display:inline-block;padding:1px 8px;border:1px solid var(--line);border-radius:999px;font-size:11.5px;font-weight:700;color:var(--gold)}
+.ok{color:var(--lime)}.bad{color:var(--red)}a{color:var(--lime)}.links{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:760px}
+td,th{border-bottom:1px solid var(--line);padding:7px;text-align:left;vertical-align:top}td{color:var(--muted)}
+td.pos{color:var(--ink);font-weight:700;text-align:center}th.pos{text-align:center}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+select{background:#081426;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px}
+label{color:var(--muted);font-size:13px}
+code{background:#081426;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12.5px}
+ol li{color:var(--muted);margin:5px 0}
+</style></head><body><div class="wrap">
+<header><p class="meta">TOP SPEED SERVICE OS · STAFF CONSOLE · APR-20261213-006</p>
+<h1>City Rank Tracker</h1>
+<p class="sub">Pack position + organic position per city, per query, per engine — Google, Bing, Apple. Tier 1 first: Lauderhill, Fort Lauderdale, Sunrise, then the 12 matcher cities, then the 65-city coverage. Approved by Ramone 2026-12-13 with the Tier 1 audit. This is the scoreboard for “#1 in every city”: a city counts only when a position was actually seen and recorded with its date and source.</p>
+<nav class="links"><a href="/seo-command">SEO Command</a><a href="/megamap-reviews">MegaMap Reviews</a><a href="/traffic-truth">Traffic Truth</a><a href="/navigator">System Navigator</a></nav></header>
+<div class="banner">HONEST BASELINE 2026-12-13: for “appliance repair &lt;city&gt; FL” in Lauderhill, Fort Lauderdale and Sunrise, Top Speed was NOT in the top returned organic results, and the Google Business Profile is unverified, so Top Speed is not in the map pack. “—” below means not seen in the returned results that were checked — it is never a guessed rank. Bing and Apple had not been checked at baseline.</div>
+<div class="tiles" id="tiles"></div>
+
+<h2>Latest position per city × engine</h2>
+<div class="filters">
+<label>City <select id="f-city"><option value="">All cities</option></select></label>
+<label>Engine <select id="f-engine"><option value="">All engines</option><option>Google</option><option>Bing</option><option>Apple</option></select></label>
+<label>Status <select id="f-status"><option value="">All statuses</option><option value="ranked">Ranked</option><option value="not_found_in_returned_results">Not found in returned results</option><option value="not_in_pack">Not in pack</option><option value="not_yet_checked">Not yet checked</option></select></label>
+</div>
+<div class="tablewrap"><table><thead><tr><th>City</th><th>Query</th><th>Engine</th><th class="pos">Pack</th><th class="pos">Organic</th><th>Status</th><th>Date</th><th>Competitors seen</th><th>Source</th></tr></thead><tbody id="latest-body"></tbody></table></div>
+<p class="meta" id="latest-count"></p>
+
+<h2>What is blocking the pack</h2>
+<div class="grid">
+<div class="card"><h3>Google — GBP unverified <span class="chip">RAMONE GATE</span></h3><p class="meta">Profile recreated 2026-12-12, verification required, not visible. Until Ramone completes “Get verified”, there is no map pack position to track and LSA stays blocked. Tracker records pack = — honestly until then.</p></div>
+<div class="card"><h3>Bing — Places PIN pending <span class="chip">RAMONE GATE</span></h3><p class="meta">Bing Places listing built; postcard PIN still to enter. Bing also feeds Yahoo, DuckDuckGo and Copilot, so the first Bing weekly check matters even before the PIN lands.</p></div>
+<div class="card"><h3>Apple — Maps not claimed <span class="chip">RAMONE GATE</span></h3><p class="meta">Apple Business Connect claim still open (Siri / Apple Maps searches). Tracker holds Apple rows as not-yet-checked until the first real observation.</p></div>
+<div class="card"><h3>Competitors seen at baseline</h3><p class="meta">Express Xpert, Berne, Oleg — ranking in the Tier 1 cities with neighborhood/ZIP depth, reviews, pricing tables and FAQ depth. Names recorded; their exact positions were not, so none are claimed here.</p></div>
+</div>
+
+<h2>Weekly check procedure</h2>
+<ol>
+<li>Run <code>python3 scripts/rank_tracker.py due</code> — it lists every city × engine × query never checked or last checked over 7 days ago.</li>
+<li>For each due row, search the exact query signed out (or in a clean profile), location set to that city. Check the map pack first, then organic results to a recorded depth (20 is the standard).</li>
+<li>Record only what you actually see: pack position if Top Speed is in the pack, organic position if a Top Speed page appears, competitor names seen, and the source (engine, signed-out, location, depth). If Top Speed is absent, record it absent — never estimate a rank.</li>
+<li>Log it: <code>python3 scripts/rank_tracker.py add --city Lauderhill --engine Google --query "appliance repair Lauderhill FL" --depth 20 --competitors "Express Xpert,Berne,Oleg" --source "manual SERP check, signed out, Lauderhill location"</code> (add <code>--pack N</code> / <code>--organic N</code> only when seen).</li>
+<li>Rebuild this page from the data (<code>python3 scripts/build_console.py</code>), validate (<code>python3 scripts/rank_tracker.py validate</code>), then push + live-verify. Report movement city by city: pack top-3 count, organic #1 count, review trend.</li>
+<li>Cross-check with Search Console + Bing Webmaster clicks/impressions per city page in <a href="/seo-command">SEO Command</a>. No SERP scraping: it breaks engine terms and returns bot-skewed data.</li>
+</ol>
+
+<h2>Full history</h2>
+<div class="tablewrap"><table><thead><tr><th>Date</th><th>City</th><th>Query</th><th>Engine</th><th class="pos">Pack</th><th class="pos">Organic</th><th>Status</th><th>Notes</th></tr></thead><tbody id="history-body"></tbody></table></div>
+<p class="meta">Data model: city, state, tier, query, engine (Google/Bing/Apple), packPos, organicPos, status, date, source, checkedDepth, competitorsSeen, notes. Source of truth: <code>data/rank-entries.json</code> in the rank-tracker workspace; this page is generated from it, never hand-edited.</p>
+</div>
+<script>
+var ENTRIES = [{"checkedDepth": null, "city": "Lauderhill", "competitorsSeen": ["Express Xpert", "Berne", "Oleg"], "date": "2026-12-13", "engine": "Google", "id": "2026-12-13-lauderhill-google-appliance-repair-lauderhill-fl", "notes": "Top Speed not in top returned organic results. GBP unverified / not in map pack, so no pack position exists to record.", "organicPos": null, "packPos": null, "query": "appliance repair Lauderhill FL", "source": "Baseline check 2026-12-13 (APR-20261213-006 brief)", "state": "FL", "status": "not_found_in_returned_results", "tier": 1}, {"checkedDepth": null, "city": "Fort Lauderdale", "competitorsSeen": ["Express Xpert", "Berne", "Oleg"], "date": "2026-12-13", "engine": "Google", "id": "2026-12-13-fort-lauderdale-google-appliance-repair-fort-lauderdale-fl", "notes": "Top Speed not in top returned organic results. GBP unverified / not in map pack, so no pack position exists to record.", "organicPos": null, "packPos": null, "query": "appliance repair Fort Lauderdale FL", "source": "Baseline check 2026-12-13 (APR-20261213-006 brief)", "state": "FL", "status": "not_found_in_returned_results", "tier": 1}, {"checkedDepth": null, "city": "Sunrise", "competitorsSeen": ["Express Xpert", "Berne", "Oleg"], "date": "2026-12-13", "engine": "Google", "id": "2026-12-13-sunrise-google-appliance-repair-sunrise-fl", "notes": "Top Speed not in top returned organic results. GBP unverified / not in map pack, so no pack position exists to record.", "organicPos": null, "packPos": null, "query": "appliance repair Sunrise FL", "source": "Baseline check 2026-12-13 (APR-20261213-006 brief)", "state": "FL", "status": "not_found_in_returned_results", "tier": 1}, {"checkedDepth": null, "city": "Lauderhill", "competitorsSeen": [], "date": "2026-12-13", "engine": "Bing", "id": "2026-12-13-lauderhill-bing-appliance-repair-lauderhill-fl", "notes": "No Bing observation yet. First weekly check fills this in; do not read null as a rank.", "organicPos": null, "packPos": null, "query": "appliance repair Lauderhill FL", "source": "Placeholder created at baseline \u2014 Bing not checked yet (Bing Places PIN pending)", "state": "FL", "status": "not_yet_checked", "tier": 1}, {"checkedDepth": null, "city": "Fort Lauderdale", "competitorsSeen": [], "date": "2026-12-13", "engine": "Bing", "id": "2026-12-13-fort-lauderdale-bing-appliance-repair-fort-lauderdale-fl", "notes": "No Bing observation yet. First weekly check fills this in; do not read null as a rank.", "organicPos": null, "packPos": null, "query": "appliance repair Fort Lauderdale FL", "source": "Placeholder created at baseline \u2014 Bing not checked yet (Bing Places PIN pending)", "state": "FL", "status": "not_yet_checked", "tier": 1}, {"checkedDepth": null, "city": "Sunrise", "competitorsSeen": [], "date": "2026-12-13", "engine": "Bing", "id": "2026-12-13-sunrise-bing-appliance-repair-sunrise-fl", "notes": "No Bing observation yet. First weekly check fills this in; do not read null as a rank.", "organicPos": null, "packPos": null, "query": "appliance repair Sunrise FL", "source": "Placeholder created at baseline \u2014 Bing not checked yet (Bing Places PIN pending)", "state": "FL", "status": "not_yet_checked", "tier": 1}, {"checkedDepth": null, "city": "Lauderhill", "competitorsSeen": [], "date": "2026-12-13", "engine": "Apple", "id": "2026-12-13-lauderhill-apple-appliance-repair-lauderhill-fl", "notes": "No Apple observation yet. First weekly check fills this in; do not read null as a rank.", "organicPos": null, "packPos": null, "query": "appliance repair Lauderhill FL", "source": "Placeholder created at baseline \u2014 Apple Maps not claimed / not checked yet", "state": "FL", "status": "not_yet_checked", "tier": 1}, {"checkedDepth": null, "city": "Fort Lauderdale", "competitorsSeen": [], "date": "2026-12-13", "engine": "Apple", "id": "2026-12-13-fort-lauderdale-apple-appliance-repair-fort-lauderdale-fl", "notes": "No Apple observation yet. First weekly check fills this in; do not read null as a rank.", "organicPos": null, "packPos": null, "query": "appliance repair Fort Lauderdale FL", "source": "Placeholder created at baseline \u2014 Apple Maps not claimed / not checked yet", "state": "FL", "status": "not_yet_checked", "tier": 1}, {"checkedDepth": null, "city": "Sunrise", "competitorsSeen": [], "date": "2026-12-13", "engine": "Apple", "id": "2026-12-13-sunrise-apple-appliance-repair-sunrise-fl", "notes": "No Apple observation yet. First weekly check fills this in; do not read null as a rank.", "organicPos": null, "packPos": null, "query": "appliance repair Sunrise FL", "source": "Placeholder created at baseline \u2014 Apple Maps not claimed / not checked yet", "state": "FL", "status": "not_yet_checked", "tier": 1}];
+var BASELINE = "2026-12-13";
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function pos(v){return v==null?"—":String(v);}
+function statusLabel(s){return {ranked:"Ranked",not_found_in_returned_results:"Not found in returned results",not_in_pack:"Not in pack",not_yet_checked:"Not yet checked"}[s]||s;}
+function latestEntries(){
+  var map={},sorted=ENTRIES.slice().sort(function(a,b){return a.date<b.date?-1:1;});
+  sorted.forEach(function(e){map[e.city+"|"+e.engine+"|"+e.query]=e;});
+  return Object.keys(map).map(function(k){return map[k];}).sort(function(a,b){
+    return (a.city+a.engine+a.query)<(b.city+b.engine+b.query)?-1:1;});
+}
+var LATEST=latestEntries();
+(function tiles(){
+  var cities={},ranked=0,packTop3=0,organic1=0;
+  LATEST.forEach(function(e){cities[e.city]=1;
+    if(e.status==="ranked")ranked++;
+    if(e.packPos!=null&&e.packPos<=3)packTop3++;
+    if(e.organicPos===1)organic1++;});
+  var t=[[Object.keys(cities).length,"Tier 1 cities tracked"],["3","engines: Google · Bing · Apple"],
+    [ranked,"city × engine combos ranked"],[packTop3,"in map pack top 3"],[organic1,"organic #1"],
+    [BASELINE,"baseline date (honest not-found)"]];
+  document.getElementById("tiles").innerHTML=t.map(function(x){
+    return '<div class="tile"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>';}).join("");
+  var sel=document.getElementById("f-city");
+  Object.keys(cities).sort().forEach(function(c){
+    var o=document.createElement("option");o.value=c;o.textContent=c;sel.appendChild(o);});
+})();
+function renderLatest(){
+  var city=document.getElementById("f-city").value,
+      engine=document.getElementById("f-engine").value,
+      status=document.getElementById("f-status").value;
+  var rows=LATEST.filter(function(e){
+    return (!city||e.city===city)&&(!engine||e.engine===engine)&&(!status||e.status===status);});
+  document.getElementById("latest-body").innerHTML=rows.map(function(e){
+    var cls=e.status==="ranked"?"ok":(e.status==="not_yet_checked"?"":"bad");
+    return "<tr><td>"+esc(e.city)+", "+esc(e.state||"FL")+"</td><td>"+esc(e.query)+"</td><td>"+esc(e.engine)+
+      '</td><td class="pos">'+pos(e.packPos)+'</td><td class="pos">'+pos(e.organicPos)+
+      '</td><td class="'+cls+'">'+esc(statusLabel(e.status))+"</td><td>"+esc(e.date)+"</td><td>"+
+      esc((e.competitorsSeen||[]).join(", ")||"—")+"</td><td>"+esc(e.source)+"</td></tr>";}).join("");
+  document.getElementById("latest-count").textContent=
+    rows.length+" of "+LATEST.length+" tracked combinations shown. “—” = not seen in returned results, not a rank.";
+}
+["f-city","f-engine","f-status"].forEach(function(id){
+  document.getElementById(id).addEventListener("change",renderLatest);});
+renderLatest();
+document.getElementById("history-body").innerHTML=ENTRIES.slice()
+  .sort(function(a,b){return a.date>b.date?-1:1;}).map(function(e){
+    return "<tr><td>"+esc(e.date)+"</td><td>"+esc(e.city)+"</td><td>"+esc(e.query)+"</td><td>"+esc(e.engine)+
+      '</td><td class="pos">'+pos(e.packPos)+'</td><td class="pos">'+pos(e.organicPos)+"</td><td>"+
+      esc(statusLabel(e.status))+"</td><td>"+esc(e.notes||"")+"</td></tr>";}).join("");
+</script>
+</body></html>
