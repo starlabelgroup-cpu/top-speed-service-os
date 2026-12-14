@@ -211,3 +211,31 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
+
+/* Web Apps launcher link (APR-20261214-028, Ramone 2026-12-14:
+   "every platforms systems apps websites landing city pages full
+   package no demo"). Every surface that loads this fleet embed gets
+   one honest footer link to the separate-web-apps launcher, unless
+   the page already links it or IS the launcher/an app page. */
+(function () {
+  function addWebAppsLink() {
+    try {
+      var path = location.pathname || '/';
+      if (path.indexOf('/web-apps') === 0 || path.indexOf('/apps/') === 0) return;
+      if (document.querySelector('a[href="/web-apps"],a[href="https://topspeedserviceos.com/web-apps"]')) return;
+      var bar = document.createElement('div');
+      bar.setAttribute('data-web-apps-link', 'fleet');
+      bar.style.cssText = 'background:#0a265c;border-top:4px solid #e01a22;padding:18px 20px;text-align:center;font-family:system-ui,sans-serif';
+      var a = document.createElement('a');
+      a.href = 'https://topspeedserviceos.com/web-apps';
+      a.textContent = 'Top Speed Web Apps — every platform as its own installable app';
+      a.style.cssText = 'color:#fff;font-weight:800;text-decoration:underline;font-size:16px';
+      bar.appendChild(a);
+      var foot = document.querySelector('footer');
+      if (foot && foot.parentNode) foot.parentNode.insertBefore(bar, foot);
+      else document.body.appendChild(bar);
+    } catch (e) { /* never break the host page */ }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addWebAppsLink);
+  else addWebAppsLink();
+})();
