@@ -519,6 +519,8 @@ footer{color:#9ca8ba;font-size:12px;line-height:1.6;padding:22px 2px 6px}
         <div id="mcMsg" class="small" style="margin:8px 0"></div>
         <h3 style="margin:14px 0 6px">One-tap: delete all customers</h3>
         <div id="mcDeleteCustomers"><span class="mut small">Loading customer count…</span></div>
+        <h3 style="margin:14px 0 6px">One-tap: delete FAILED notifications only</h3>
+        <div id="mcDeleteFailed"><span class="mut small">Loading outbox counts…</span></div>
         <h3 style="margin:14px 0 6px">Delete / Reset</h3>
         <div id="mcCollections"><span class="mut small">Loading collections…</span></div>
         <h3 style="margin:18px 0 6px">Settings</h3>
@@ -2470,6 +2472,14 @@ body.amx-owner .amx-owner-only{display:inline-block!important}
           +refWarn
           +'<button type="button" id="mcDeleteAllCustomers" style="background:#b3261e;color:#fff;border:none;border-radius:9px;padding:10px 16px;font-weight:800;cursor:pointer">Delete all '+cs.count+' customers</button>';
       }
+      var ns=d.notificationsSummary;
+      if(!ns){ document.getElementById('mcDeleteFailed').innerHTML='<span class="mut small">Outbox summary unavailable.</span>'; }
+      else if(!ns.failed){ document.getElementById('mcDeleteFailed').innerHTML='<span class="mut small">No FAILED notifications — nothing to delete. Queued: '+ns.queued+'.</span>'; }
+      else{
+        document.getElementById('mcDeleteFailed').innerHTML=
+          '<div class="small">'+ns.failed+' FAILED notification(s) in the outbox. Deleting removes FAILED records only — '+ns.queued+' queued and '+ns.sent+' sent record(s) stay untouched. This cannot be undone; deleted record ids are written to the audit log.</div>'
+          +'<button type="button" id="mcDeleteFailedBtn" style="background:#b3261e;color:#fff;border:none;border-radius:9px;padding:10px 16px;font-weight:800;cursor:pointer;margin-top:8px">Delete '+ns.failed+' FAILED only</button>';
+      }
       var sh=(d.settings||[]).map(function(s){
         if(!s.rows||!s.rows.length) return '<div style="padding:7px 0;border-bottom:1px solid #eef1f6"><b>'+esc(s.key)+'</b> <span class="mut small">no rows — defaults apply</span></div>';
         return s.rows.map(function(r){
@@ -2494,6 +2504,16 @@ body.amx-owner .amx-owner-only{display:inline-block!important}
       mcPost('/admin/master-control/delete-all-customers',{confirm:'DELETE ALL CUSTOMERS'}).then(function(r){
         if(r.ok){ mcMsg('Deleted '+r.j.deleted.customers+' customers, '+r.j.deleted.bookings+' bookings, '+r.j.deleted.invoices+' invoices, '+r.j.deleted.referralCodes+' referral codes. Customers remaining: '+r.j.remaining,true); load(); }
         else { mcMsg('Delete all customers failed: '+((r.j&&r.j.error)||r.status)); dac.disabled=false; }
+      });
+    };
+    var dfb=document.getElementById('mcDeleteFailedBtn');
+    if(dfb) dfb.onclick=function(){
+      var c=prompt('Permanently delete FAILED notification records only? Queued and sent records stay untouched. This cannot be undone. Type DELETE FAILED to confirm.');
+      if(c!=='DELETE FAILED'){ mcMsg('Cancelled — no notifications deleted.'); return; }
+      dfb.disabled=true; dfb.textContent='Deleting…';
+      mcPost('/admin/master-control/delete-failed-notifications',{confirm:'DELETE FAILED'}).then(function(r){
+        if(r.ok){ mcMsg('Deleted '+r.j.deleted+' FAILED notifications. FAILED remaining: '+r.j.remainingFailed+', queued untouched: '+r.j.queued,true); load(); }
+        else { mcMsg('Delete FAILED failed: '+((r.j&&r.j.error)||r.status)); dfb.disabled=false; }
       });
     };
     document.querySelectorAll('[data-mc-del]').forEach(function(b){ b.onclick=function(){

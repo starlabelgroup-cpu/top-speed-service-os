@@ -666,6 +666,10 @@ router.get('/admin/conversions/summary', ...managerOnly, (req, res) => {
  * POST /admin/master-control/delete  { collection, id, confirm: "DELETE" }
  * POST /admin/master-control/reset   { collection, confirm: "RESET" }   (whole collection)
  * POST /admin/master-control/settings { collection, id, patch }          (scalar fields only)
+ * POST /admin/master-control/delete-failed-notifications
+ *        { confirm: "DELETE FAILED" }  one-tap: FAILED outbox records
+ *        only; QUEUED/SENT records are never touched
+ *        (Ramone, 2026-12-14: "Build delete FAILED only").
  * POST /admin/master-control/delete-all-customers
  *        { confirm: "DELETE ALL CUSTOMERS" }  one-tap clean slate: every
  *        customer plus their bookings, invoices and linked referral codes,
@@ -752,7 +756,22 @@ router.get('/admin/master-control/catalog', ...masterOnly, async (req, res) => {
       customers: custs, referralCodes,
     };
   } catch (e) { customersSummary = null; }
-  return res.json({ ok: true, collections, settings, customersSummary, audit: JSON.parse(JSON.stringify(audit)) });
+  // One-tap delete-FAILED preview: exact FAILED vs QUEUED counts so the
+  // Master sees queued records stay untouched BEFORE tapping.
+  let notificationsSummary = null;
+  try {
+    const grouped = await prisma.notificationOutbox.groupBy({ by: ['status'], _count: { _all: true } });
+    const byStatus = {};
+    for (const g of grouped) byStatus[g.status] = g._count._all;
+    notificationsSummary = {
+      failed: byStatus.FAILED || 0,
+      queued: (byStatus.QUEUED || 0) + (byStatus.QUEUED_SIMULATED || 0),
+      sent: byStatus.SENT || 0,
+      total: Object.values(byStatus).reduce((a, b) => a + b, 0),
+      byStatus,
+    };
+  } catch (e) { notificationsSummary = null; }
+  return res.json({ ok: true, collections, settings, customersSummary, notificationsSummary, audit: JSON.parse(JSON.stringify(audit)) });
 });
 
 router.post('/admin/master-control/delete-all-customers', ...masterOnly, async (req, res) => {
@@ -796,6 +815,41 @@ router.post('/admin/master-control/delete-all-customers', ...masterOnly, async (
     return res.json({ ok: true, deleted, remaining });
   } catch (error) {
     return res.status(500).json({ error: error.message || 'Delete all customers failed' });
+  }
+});
+
+router.post('/admin/master-control/delete-failed-notifications', ...masterOnly, async (req, res) => {
+  if (!DATABASE_ENABLED) return res.status(503).json({ error: 'Database is not connected.' });
+  if (String(req.body?.confirm || '') !== 'DELETE FAILED') {
+    return res.status(400).json({ error: 'Type DELETE FAILED to confirm.' });
+  }
+  const prisma = db();
+  try {
+    // FAILED only — the status filter is the whole guard: QUEUED,
+    // QUEUED_SIMULATED and SENT records can never match it.
+    const failed = await prisma.notificationOutbox.findMany({
+      where: { status: 'FAILED' },
+      select: { id: true, channel: true, createdAt: true },
+      orderBy: { createdAt: 'asc' },
+    });
+    const queuedBefore = await prisma.notificationOutbox.count({
+      where: { status: { in: ['QUEUED', 'QUEUED_SIMULATED'] } },
+    });
+    if (!failed.length) {
+      return res.json({ ok: true, deleted: 0, remainingFailed: 0, queued: queuedBefore });
+    }
+    const out = await prisma.notificationOutbox.deleteMany({ where: { status: 'FAILED' } });
+    const [remainingFailed, queued] = await Promise.all([
+      prisma.notificationOutbox.count({ where: { status: 'FAILED' } }),
+      prisma.notificationOutbox.count({ where: { status: { in: ['QUEUED', 'QUEUED_SIMULATED'] } } }),
+    ]);
+    await masterAudit(prisma, req, 'MASTER_DELETE_FAILED_NOTIFICATIONS', 'notifications', null, {
+      deleted: out.count, queuedBefore, queuedAfter: queued,
+      records: JSON.parse(JSON.stringify(failed)),
+    });
+    return res.json({ ok: true, deleted: out.count, remainingFailed, queued });
+  } catch (error) {
+    return res.status(500).json({ error: error.message || 'Delete FAILED notifications failed' });
   }
 });
 
