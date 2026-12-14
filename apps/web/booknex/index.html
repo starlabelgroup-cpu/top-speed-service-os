@@ -99,5 +99,7 @@ function render(data){
 }
 api('/booknex/console').then(render).catch(function(e){ el('errbox').innerHTML = '<div class="err">' + esc(e.message) + '</div>'; el('meLine').textContent = 'Staff sign-in required.'; });
 </script>
+<!-- Streaming ads APR-20261213-040: live streaming ads on every page -->
+<div data-fly-rotation></div><script async src="https://speed-flyers-flyos.vercel.app/rotation-embed.js"></script>
 </body>
 </html>
