@@ -512,6 +512,19 @@ footer{color:#9ca8ba;font-size:12px;line-height:1.6;padding:22px 2px 6px}
         <div id="plGroups"></div>
       </div></div>
 
+
+      <h2 class="sec" id="sec-master-control" style="display:none">Master Control — Delete / Reset / Settings</h2>
+      <div class="grid" id="mcGrid" style="display:none"><div class="card wide">
+        <p class="small mut" style="margin-top:0"><b>Master-only.</b> Delete any record, reset a whole collection, or edit system settings. Every action needs a typed confirmation and is written to the audit log. Rule Zero: the Master account and the Company record can never be deleted here.</p>
+        <div id="mcMsg" class="small" style="margin:8px 0"></div>
+        <h3 style="margin:14px 0 6px">Delete / Reset</h3>
+        <div id="mcCollections"><span class="mut small">Loading collections…</span></div>
+        <h3 style="margin:18px 0 6px">Settings</h3>
+        <div id="mcSettings"><span class="mut small">Loading settings…</span></div>
+        <h3 style="margin:18px 0 6px">Recent Master Control audit</h3>
+        <div id="mcAudit" class="small mut">—</div>
+      </div></div>
+
       <footer>
         Top Speed Appliance LLC — ApplianceMan, the Service OS super manager. Every number on this page is pulled live from the platform; anything that can't be reached says so instead of guessing.<br>
         Add this hub to your phone's home screen (browser menu → “Add to Home screen”) and it opens like an app — no app store needed.
@@ -2421,5 +2434,78 @@ body.amx-owner .amx-owner-only{display:inline-block!important}
 
 <!-- Streaming ads APR-20261213-040: live streaming ads on every page -->
 <div data-fly-rotation></div><script async src="https://speed-flyers-flyos.vercel.app/rotation-embed.js"></script>
+
+<script>
+(function(){
+  var loaded=false;
+  function mcMsg(t,ok){ var el=document.getElementById('mcMsg'); if(el){ el.textContent=t||''; el.style.color=ok?'#137333':'#b3261e'; el.style.fontWeight='700'; } }
+  function mcPost(path,body){ return fetch(API+path,{method:'POST',headers:hdr(),body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){return{ok:r.ok,status:r.status,j:j};});}).catch(function(){return{ok:false,status:0,j:null};}); }
+  function load(){
+    get('/admin/master-control/catalog', true).then(function(res){
+      if(!res.ok){ mcMsg('Master Control unavailable ('+res.status+'). Master sign-in required.'); return; }
+      var d=res.j||{};
+      var ch=(d.collections||[]).map(function(c){
+        return '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:7px 0;border-bottom:1px solid #eef1f6">'
+        +'<b style="min-width:170px">'+esc(c.key)+'</b><span class="mut small">'+(c.count==null?'—':c.count+' records')+'</span>'
+        +'<input id="mcId-'+esc(c.key)+'" placeholder="record id to delete" style="flex:1;min-width:180px;padding:8px 10px;border:1px solid #d7dee9;border-radius:9px">'
+        +'<button type="button" data-mc-del="'+esc(c.key)+'" style="background:#fff;color:#b3261e;border:1px solid #e5b4b0;border-radius:9px;padding:8px 14px;font-weight:700;cursor:pointer">Delete</button>'
+        +'<button type="button" data-mc-reset="'+esc(c.key)+'" style="background:#b3261e;color:#fff;border:none;border-radius:9px;padding:8px 14px;font-weight:700;cursor:pointer">Reset all</button></div>';
+      }).join('');
+      document.getElementById('mcCollections').innerHTML=ch||'<span class="mut small">No collections.</span>';
+      var sh=(d.settings||[]).map(function(s){
+        if(!s.rows||!s.rows.length) return '<div style="padding:7px 0;border-bottom:1px solid #eef1f6"><b>'+esc(s.key)+'</b> <span class="mut small">no rows — defaults apply</span></div>';
+        return s.rows.map(function(r){
+          return '<div style="padding:7px 0;border-bottom:1px solid #eef1f6"><b>'+esc(s.key)+'</b> <span class="mut small">'+esc(r.id)+'</span>'
+          +'<textarea id="mcSet-'+esc(s.key)+'-'+esc(r.id)+'" rows="3" style="width:100%;margin-top:6px;padding:8px 10px;border:1px solid #d7dee9;border-radius:9px;font-family:monospace;font-size:12px">'+esc(JSON.stringify(r,null,1))+'</textarea>'
+          +'<span style="display:inline-flex;gap:8px;margin-top:6px"><button type="button" data-mc-save="'+esc(s.key)+'" data-mc-row="'+esc(r.id)+'" style="background:#182742;color:#fff;border:none;border-radius:9px;padding:8px 14px;font-weight:700;cursor:pointer">Save settings</button>'
+          +'<button type="button" data-mc-reset="'+esc(s.key)+'" style="background:#fff;color:#b3261e;border:1px solid #e5b4b0;border-radius:9px;padding:8px 14px;font-weight:700;cursor:pointer">Reset to defaults</button></span></div>';
+        }).join('');
+      }).join('');
+      document.getElementById('mcSettings').innerHTML=sh||'<span class="mut small">No settings.</span>';
+      var ah=(d.audit||[]).map(function(a){ return '<div>'+esc(fmtWhen(a.createdAt))+' — <b>'+esc(a.type)+'</b> '+esc(a.entityType||'')+' '+esc(a.entityId||'')+'</div>'; }).join('');
+      document.getElementById('mcAudit').innerHTML=ah||'No Master Control actions yet.';
+      bind();
+    });
+  }
+  function bind(){
+    document.querySelectorAll('[data-mc-del]').forEach(function(b){ b.onclick=function(){
+      var key=b.getAttribute('data-mc-del'); var id=(document.getElementById('mcId-'+key)||{}).value||'';
+      id=id.trim(); if(!id){ mcMsg('Enter the record id to delete from '+key+'.'); return; }
+      var c=prompt('Permanently delete record '+id+' from '+key+'? This cannot be undone. Type DELETE to confirm.');
+      if(c!=='DELETE'){ mcMsg('Cancelled — nothing deleted.'); return; }
+      mcPost('/admin/master-control/delete',{collection:key,id:id,confirm:'DELETE'}).then(function(r){
+        if(r.ok){ mcMsg('Deleted '+key+' '+id+'. Remaining: '+(r.j.remaining==null?'—':r.j.remaining),true); load(); }
+        else mcMsg('Delete failed: '+((r.j&&r.j.error)||r.status));
+      });
+    };});
+    document.querySelectorAll('[data-mc-reset]').forEach(function(b){ b.onclick=function(){
+      var key=b.getAttribute('data-mc-reset');
+      var c=prompt('Reset ALL of '+key+'? Every record in this collection will be permanently deleted. This cannot be undone. Type RESET to confirm.');
+      if(c!=='RESET'){ mcMsg('Cancelled — nothing reset.'); return; }
+      mcPost('/admin/master-control/reset',{collection:key,confirm:'RESET'}).then(function(r){
+        if(r.ok){ mcMsg('Reset '+key+': '+r.j.deleted+' records deleted.',true); load(); }
+        else mcMsg('Reset failed: '+((r.j&&r.j.error)||r.status));
+      });
+    };});
+    document.querySelectorAll('[data-mc-save]').forEach(function(b){ b.onclick=function(){
+      var key=b.getAttribute('data-mc-save'), row=b.getAttribute('data-mc-row');
+      var patch; try{ patch=JSON.parse(document.getElementById('mcSet-'+key+'-'+row).value); }catch(e){ mcMsg('Settings JSON is invalid — nothing saved.'); return; }
+      mcPost('/admin/master-control/settings',{collection:key,id:row,patch:patch}).then(function(r){
+        if(r.ok){ mcMsg('Settings saved: '+key,true); load(); }
+        else mcMsg('Save failed: '+((r.j&&r.j.error)||r.status));
+      });
+    };});
+  }
+  var iv=setInterval(function(){
+    var rb=document.getElementById('roleBadge');
+    if(rb && rb.textContent==='MASTER' && rb.style.display!=='none'){
+      document.getElementById('sec-master-control').style.display='';
+      document.getElementById('mcGrid').style.display='';
+      if(!loaded){ loaded=true; load(); }
+      clearInterval(iv);
+    }
+  },800);
+})();
+</script>
 </body>
 </html>

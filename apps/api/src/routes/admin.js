@@ -651,4 +651,152 @@ router.get('/admin/conversions/summary', ...managerOnly, (req, res) => {
   return res.json({ data: buildAdTrackingSummary() });
 });
 
+
+/**
+ * Master Control — Delete / Reset / Settings (Ramone, 2026-12-14:
+ * "Create delete, reset and settings in applianceman console to delete
+ * anything"). COMPANY_OWNER (Master) ONLY — not managers, not
+ * PLATFORM_ADMIN. Every destructive call requires a typed confirmation
+ * and writes a PlatformEvent audit row. Rule Zero protections that no
+ * confirmation can override: the Master account itself, any
+ * COMPANY_OWNER account, and the Company record can never be deleted
+ * or reset from here.
+ *
+ * GET  /admin/master-control/catalog            collections + counts + settings + recent audit
+ * POST /admin/master-control/delete  { collection, id, confirm: "DELETE" }
+ * POST /admin/master-control/reset   { collection, confirm: "RESET" }   (whole collection)
+ * POST /admin/master-control/settings { collection, id, patch }          (scalar fields only)
+ */
+const masterOnly = [authenticate, requireCompany, requireRole('COMPANY_OWNER')];
+
+const MASTER_COLLECTIONS = {
+  bookings: 'serviceRequest', connections: 'connection', customers: 'customer',
+  users: 'user', providers: 'provider', dispatchAssignments: 'dispatchAssignment',
+  invoices: 'invoice', payments: 'payment', referrals: 'referral',
+  notifications: 'notificationOutbox', videoRequests: 'videoConsultRequest',
+  customerAppliances: 'customerAppliance', reviews: 'review', banners: 'banner',
+  trackingNumbers: 'trackingNumber', contactEvents: 'contactEvent',
+  parts: 'part', suppliers: 'supplier', purchaseOrders: 'purchaseOrder',
+  listings: 'listingProfile', adCampaigns: 'adCampaign', flyRecords: 'flyRecord',
+  everywhereRecords: 'everywhereRecord', jobApplications: 'jobApplication',
+  vaultItems: 'vaultItem', properties: 'property', warranties: 'warranty',
+  giftCards: 'giftCard', campaignRecords: 'campaignRecord',
+  pepperReports: 'pepperReport', departmentReports: 'departmentReport',
+  speedyChatSessions: 'speedyChatSession', inboxMessages: 'inboxMessage',
+  crmNotes: 'crmNote', mediaAssets: 'mediaAsset', helpArticles: 'helpArticleState',
+};
+const MASTER_SETTINGS = {
+  dispatchSettings: 'dispatchSetting', notificationSettings: 'notificationSetting',
+  referralSettings: 'referralProgramSetting', paymentsSettings: 'paymentsSetting',
+  adBillingSettings: 'adBillingSetting', careBillingSettings: 'careBillingSetting',
+};
+
+async function masterAudit(prisma, req, type, entityType, entityId, details) {
+  try {
+    await prisma.platformEvent.create({ data: {
+      type, source: 'applianceman-master-control',
+      actor: String(req.user?.id || req.user?.email || 'master'),
+      entityType, entityId: entityId ? String(entityId) : null, details,
+    } });
+  } catch (e) { /* audit failure must not mask the result */ }
+  try { await appendEvent(type, { entityType, entityId, ...details }); } catch (e) {}
+}
+
+router.get('/admin/master-control/catalog', ...masterOnly, async (req, res) => {
+  if (!DATABASE_ENABLED) return res.status(503).json({ error: 'Database is not connected.' });
+  const prisma = db();
+  const collections = [];
+  for (const [key, delegate] of Object.entries(MASTER_COLLECTIONS)) {
+    let count = null;
+    try { count = await prisma[delegate].count(); } catch (e) { count = null; }
+    collections.push({ key, count });
+  }
+  const settings = [];
+  for (const [key, delegate] of Object.entries(MASTER_SETTINGS)) {
+    let rows = [];
+    try { rows = await prisma[delegate].findMany({ take: 20 }); } catch (e) { rows = []; }
+    settings.push({ key, rows: JSON.parse(JSON.stringify(rows)) });
+  }
+  let audit = [];
+  try {
+    audit = await prisma.platformEvent.findMany({
+      where: { source: 'applianceman-master-control' },
+      orderBy: { createdAt: 'desc' }, take: 25,
+    });
+  } catch (e) { audit = []; }
+  return res.json({ ok: true, collections, settings, audit: JSON.parse(JSON.stringify(audit)) });
+});
+
+router.post('/admin/master-control/delete', ...masterOnly, async (req, res) => {
+  if (!DATABASE_ENABLED) return res.status(503).json({ error: 'Database is not connected.' });
+  const collection = String(req.body?.collection || '');
+  const id = String(req.body?.id || '').trim();
+  if (String(req.body?.confirm || '') !== 'DELETE') return res.status(400).json({ error: 'Type DELETE to confirm.' });
+  const delegate = MASTER_COLLECTIONS[collection] || MASTER_SETTINGS[collection];
+  if (!delegate) return res.status(400).json({ error: 'Unknown collection.' });
+  if (!id) return res.status(400).json({ error: 'A record id is required.' });
+  const prisma = db();
+  try {
+    if (collection === 'users') {
+      const target = await prisma.user.findUnique({ where: { id }, select: { id: true, roles: true } });
+      if (!target) return res.status(404).json({ error: 'No such record.' });
+      if (String(target.id) === String(req.user?.id) || (target.roles || []).includes('COMPANY_OWNER')) {
+        return res.status(403).json({ error: 'Rule Zero: the Master account can never be deleted.' });
+      }
+    }
+    await prisma[delegate].delete({ where: { id } });
+    await masterAudit(prisma, req, 'MASTER_DELETE', collection, id, { collection, id });
+    let remaining = null;
+    try { remaining = await prisma[delegate].count(); } catch (e) {}
+    return res.json({ ok: true, deleted: { collection, id }, remaining });
+  } catch (error) {
+    return res.status(500).json({ error: error.message || 'Delete failed' });
+  }
+});
+
+router.post('/admin/master-control/reset', ...masterOnly, async (req, res) => {
+  if (!DATABASE_ENABLED) return res.status(503).json({ error: 'Database is not connected.' });
+  const collection = String(req.body?.collection || '');
+  if (String(req.body?.confirm || '') !== 'RESET') return res.status(400).json({ error: 'Type RESET to confirm.' });
+  if (collection === 'users') return res.status(403).json({ error: 'Rule Zero: accounts cannot be bulk-reset. Delete one account at a time.' });
+  const delegate = MASTER_COLLECTIONS[collection] || MASTER_SETTINGS[collection];
+  if (!delegate) return res.status(400).json({ error: 'Unknown collection.' });
+  const prisma = db();
+  try {
+    const before = await prisma[delegate].count();
+    const out = await prisma[delegate].deleteMany({});
+    await masterAudit(prisma, req, 'MASTER_RESET', collection, null, { collection, before, deleted: out.count });
+    return res.json({ ok: true, reset: collection, deleted: out.count });
+  } catch (error) {
+    return res.status(500).json({ error: error.message || 'Reset failed' });
+  }
+});
+
+router.post('/admin/master-control/settings', ...masterOnly, async (req, res) => {
+  if (!DATABASE_ENABLED) return res.status(503).json({ error: 'Database is not connected.' });
+  const collection = String(req.body?.collection || '');
+  const id = String(req.body?.id || '').trim();
+  const patch = req.body?.patch;
+  const delegate = MASTER_SETTINGS[collection];
+  if (!delegate) return res.status(400).json({ error: 'Unknown settings collection.' });
+  if (!id || !patch || typeof patch !== 'object' || Array.isArray(patch)) {
+    return res.status(400).json({ error: 'A settings id and patch object are required.' });
+  }
+  const data = {};
+  for (const [k, v] of Object.entries(patch)) {
+    if (['id', 'companyId', 'createdAt', 'updatedAt'].includes(k)) continue;
+    if (v !== null && typeof v === 'object') continue; // scalar fields only
+    data[k] = v;
+  }
+  if (!Object.keys(data).length) return res.status(400).json({ error: 'No editable fields in patch.' });
+  const prisma = db();
+  try {
+    const row = await prisma[delegate].update({ where: { id }, data });
+    await masterAudit(prisma, req, 'MASTER_SETTINGS_UPDATE', collection, id, { collection, id, fields: Object.keys(data) });
+    return res.json({ ok: true, row: JSON.parse(JSON.stringify(row)) });
+  } catch (error) {
+    return res.status(500).json({ error: error.message || 'Settings update failed' });
+  }
+});
+
 export default router;
