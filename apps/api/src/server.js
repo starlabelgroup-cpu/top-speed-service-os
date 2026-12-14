@@ -132,6 +132,8 @@ import handoffRouter from './routes/handoff.js';
 import enginesRouter from './routes/engines.js';
 import wavePlatformRouter from './routes/wavePlatform.js';
 import { authRateLimit, generalRateLimit } from './middleware/rateLimit.js';
+import apiGatewayRouter from './routes/apiGateway.js';
+import { randomUUID } from 'node:crypto';
 import { DATABASE_ENABLED, databaseStatus } from './db/client.js';
 import { hydrateStore, refreshCoreBookings } from './db/bookingsRepo.js';
 import { providersStatus } from './services/senders.js';
@@ -267,6 +269,13 @@ for (const satelliteOrigin of [
 app.disable('x-powered-by');
 app.use(helmet());
 app.use(cors({ origin: corsOrigin, credentials: false }));
+// API gateway headers (APR-20261214-005): additive only — version + request
+// id on every response; echo a client-supplied X-Request-Id for tracing.
+app.use((req, res, next) => {
+  res.set('X-API-Version', 'v1');
+  res.set('X-Request-Id', req.headers['x-request-id'] || randomUUID());
+  next();
+});
 // Photo diagnosis carries a base64 image, so that one path gets a larger
 // body limit; it must be registered before the global parser.
 // Stripe webhook: signature verification needs the untouched bytes,
@@ -338,6 +347,12 @@ app.get('/api/v1/health', async (req, res) => {
 app.get('/api/v1/service-areas', (req, res) => {
   res.json({ data: SERVICE_AREAS });
 });
+
+// API gateway surface (APR-20261214-005): OpenAPI/docs/Postman/manifest.
+// Public read-only, mounted before hydration + sessionGuard; the router
+// itself applies no auth (shared-prefix trap) and performs no writes.
+app.use('/api/v1', apiGatewayRouter);
+app.use('/api', apiGatewayRouter);
 
 // Cold-start hydration: serverless instances are stateless, so the working
 // store is loaded from the database once before the routers serve traffic.
