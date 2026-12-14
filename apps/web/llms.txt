@@ -32,6 +32,7 @@ Commercial:
 ## Booking and contact
 
 - [Book online](https://topspeedserviceos.com/book): every booking is confirmed by a human Service Setter, and customers track their technician live with Track My Tech.
+- [Top Speed Customer OS](https://topspeedserviceos.com/customer-os): the customer home for booking, tracking, appliances, care plans and support on Top Speed Service OS.
 - Phone: (844) 460-7038
 - Hours: Monday–Friday, 8:00 AM – 7:00 PM
 - [Top Reviews](https://topspeedserviceos.com/top-reviews)
