@@ -567,7 +567,7 @@ export const SYSTEM_MAP_AREAS = [
   },
   {
     id: 'crm',
-    name: 'Top Speed CRM',
+    name: 'Top Speed CRM 360',
     group: 'Bookings, Dispatch & Customers',
     location: 'topspeedserviceos.com/crm',
     url: '/crm',
@@ -575,9 +575,9 @@ export const SYSTEM_MAP_AREAS = [
     access: 'All staff',
     accessLabel: 'STAFF ONLY',
     accessRoles: ['DISPATCHER', 'COMPANY_ADMIN', 'COMPANY_OWNER', 'PLATFORM_ADMIN'],
-    actions: ['Open a customer record', 'Read the communications log', 'Read Speedy briefs on the customer'],
+    actions: ['Open a customer record', 'Read the communications log', 'Read Speedy briefs on the customer', 'Open CRM 360 command center (36 modules + opportunity radar)', 'Review radar items — staff approval required'],
     related: ['book-os', 'dispatch-dashboard', 'email-manager', 'speedy-pro', 'oversight', 'manager', 'turbo-boss'],
-    keywords: ['crm', 'customer 360', 'customer record', 'customers', 'customer file', 'communications log'],
+    keywords: ['crm', 'crm 360', 'opportunity radar', 'customer 360', 'customer record', 'customers', 'customer file', 'communications log'],
   },
   {
     id: 'chats',

@@ -3,7 +3,7 @@
 <head><script src="/shared/front-door.js" data-mode="signin"></script><style>.fxi{width:1.12em;height:1.12em;vertical-align:-.16em;flex:none;filter:drop-shadow(0 0 2.5px rgba(18,128,255,.45))}</style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Top Speed CRM — Top Speed Appliance</title>
+<title>Top Speed CRM 360 — Top Speed Appliance</title>
 <meta name="description" content="Top Speed CRM: the team's single home for the business — customers, the Service Book, Service Book Pro dispatch by area, and every business tool on the Service OS. Staff only.">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0A265C">
@@ -94,7 +94,7 @@ footer strong{color:#fff}
 </header>
 
 <main>
-  <h1>Top Speed CRM</h1>
+  <h1>Top Speed CRM 360</h1>
   <p class="sub">The team's single home for the business: every customer with their full history, bookings by area through the Service Book, dispatch in Service Book Pro, and Speedy assisting the setters — drafts and suggestions only, a human approves every send and every dispatch. Staff only.</p>
 
   <div class="card" id="crmLogin">
@@ -116,6 +116,7 @@ footer strong{color:#fff}
       <button class="tab" id="tab-pipeline" onclick="crmTab('pipeline')">Leads &amp; Pipeline</button>
       <button class="tab" id="tab-winback" onclick="crmTab('winback')">Win-back</button>
       <button class="tab" id="tab-tools" onclick="crmTab('tools')">Business Tools</button>
+      <button class="tab" id="tab-360" onclick="crmTab('360')">CRM 360</button>
     </div>
 
     <section id="pane-home">
@@ -203,6 +204,13 @@ footer strong{color:#fff}
         <a class="tool" href="/commercial"><b>Commercial — Appliance Pro</b><p>Commercial accounts (APC-), facilities, equipment registry and work orders. Custom-quoted — the residential $99 diagnostic never applies here.</p></a>
         <a class="tool" href="/book-os"><b>Referrals — ApplianceReferral</b><p>Referral approvals, issued credits and program settings live in the Referrals panel of Service Book Pro. Credits issue only on a human <svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.8l5.2 5.2L20 6.8"/><circle cx="19" cy="17.5" r="1.15" fill="#E8322E" stroke="none"/></svg>.</p></a>
       </div>
+    </section>
+    <section id="pane-360" style="display:none;">
+      <h2 style="margin:4px 0;">CRM 360 Command Center</h2>
+      <p class="mut">36 modules over live Service OS records. A dash means no record collection backs that module yet — honest gated, never invented. Radar items need staff approval; nothing sends or dispatches from here.</p>
+      <div id="crm360Radar"><p class="mut">Loading radar…</p></div>
+      <div class="tools" id="crm360Modules" style="margin-top:14px;"><p class="mut">Loading modules…</p></div>
+      <h3>Integrations</h3><div class="tools" id="crm360Integrations"></div>
     </section>
   </div>
 </main>
@@ -306,18 +314,29 @@ function crmShow(){
   crmHome(); crmLoad();
 }
 function crmTab(name){
-  ['home','customers','waitlist','tools'].forEach(function(t){
+  ['home','customers','waitlist','tools','360'].forEach(function(t){
     document.getElementById('pane-'+t).style.display=(t===name?'':'none');
     document.getElementById('tab-'+t).className='tab'+(t===name?' on':'');
   });
   if(name==='waitlist') crmWaitlist();
   if(name==='home') crmHome();
+  if(name==='360') crm360Load();
 }
 function statusPill(s){
   if(s==='OUT_OF_AREA') return '<span class="pill red">OUT OF AREA</span>';
   if(s==='AREA_REVIEW') return '<span class="pill amber">AREA REVIEW</span>';
   if(s==='COMPLETED') return '<span class="pill green">COMPLETED</span>';
   return '<span class="pill">'+crmEsc(s||'')+'</span>';
+}
+
+function crm360Load(){
+  crmFetch('/crm/360').then(function(j){
+    var d=j.data||{};
+    var radar=d.radar||[];
+    document.getElementById('crm360Radar').innerHTML='<h3>Opportunity Radar ('+radar.length+')</h3>'+(radar.length?radar.map(function(r){return '<div class="line"><b>'+crmEsc(r.reason)+'</b>'+(r.referenceCode?' · '+crmEsc(r.referenceCode):'')+' — '+crmEsc(r.recommendation)+' <span class="pill amber">APPROVAL REQUIRED</span></div>';}).join(''):'<p class="mut">Nothing on radar right now.</p>');
+    document.getElementById('crm360Modules').innerHTML=(d.modules||[]).map(function(m){return '<a class="tool" href="'+crmEsc(m.url)+'"><b>'+crmEsc(m.name)+'</b><p>'+(m.count===null?'— gated, no records yet':m.count+' records')+' · '+crmEsc(m.status)+'</p></a>';}).join('');
+    document.getElementById('crm360Integrations').innerHTML=(d.integrations||[]).map(function(m){return '<a class="tool" href="'+crmEsc(m.url)+'"><b>'+crmEsc(m.name)+'</b><p>'+crmEsc(m.status)+'</p></a>';}).join('');
+  }).catch(function(e){ document.getElementById('crm360Modules').innerHTML='<p class="mut">Could not load CRM 360 ('+crmEsc(e.message)+').</p>'; });
 }
 function crmHome(){
   crmFetch('/crm/home').then(function(j){

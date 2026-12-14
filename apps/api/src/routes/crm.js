@@ -191,6 +191,62 @@ router.get('/crm/home', ...staffOnly, (req, res) => {
   });
 });
 
+
+/** CRM 360 (2026-12-14, APR-20261214-026): the 36-module command
+ * layer from the CRM 360 Codex, integrated over the records Service
+ * OS already keeps. Counts are real store sizes or null when no
+ * collection backs a module yet (honest gated, never invented).
+ * Radar is deterministic over real records; every item requires
+ * staff approval — nothing sends or dispatches from here. */
+const CRM360_MODULES = [
+  ['customers','Customers','customers','/crm'],['households','Households',null,'/crm'],
+  ['properties','Properties','commercialAccounts','/commercial'],['assets','Appliance Assets','appliances','/crm'],
+  ['leads','Leads','connections','/crm'],['opportunities','Opportunities','connections','/crm'],
+  ['bookings','Bookings','bookings','/book-os'],['dispatch','Dispatch','bookings','/book-os'],
+  ['technicians','Technicians',null,'/navigator'],['providers','Providers',null,'/navigator'],
+  ['estimates','Estimates',null,'/finance'],['invoices','Invoices',null,'/finance'],
+  ['payments','Payments','payments','/finance'],['subscriptions','Subscriptions',null,'/navigator'],
+  ['communications','Communications','notificationOutbox','/notifications'],['consents','Consents',null,'/crm'],
+  ['campaigns','Campaigns',null,'/marketing-os'],['attribution','Attribution','referralJourneys','/crm'],
+  ['partners','Partners',null,'/partner-network'],['referrals','Referrals','referrals','/refer'],
+  ['territories','Territories',null,'/navigator'],['waitlist','Expansion Waitlist','bookings','/crm'],
+  ['events','Events','events','/applianceman'],['recommendations','Recommendations',null,'/crm'],
+  ['workflows','Workflows',null,'/navigator'],['approvals','Approvals',null,'/approval-log'],
+  ['tasks','Tasks',null,'/navigator'],['contracts','Contracts','commercialAccounts','/commercial'],
+  ['vendors','Vendors',null,'/parts'],['complaints','Complaints',null,'/crm'],
+  ['memberships','Memberships',null,'/navigator'],['stations','SpeedStations',null,'https://speedstation-os.vercel.app'],
+  ['products','Products',null,'https://appliance-plus-app.vercel.app'],['inventory','Inventory',null,'/parts'],
+  ['prospects','Prospects','connections','/crm'],['webhooks','Webhooks',null,'/api/v1/docs'],
+];
+router.get('/crm/360', ...staffOnly, (req, res) => {
+  const size = (k) => (k && store[k] && typeof store[k].size === 'number' ? store[k].size : null);
+  const bookings = [...store.bookings.values()];
+  const outbox = store.notificationOutbox ? [...store.notificationOutbox.values()] : [];
+  const radar = [
+    ...bookings.filter((b) => b.status === 'PENDING_DISPATCH').slice(0, 20).map((b) => ({ recordId: b.id, referenceCode: b.referenceCode || null, reason: 'Booking waiting for dispatch', recommendation: 'Staff review and assign from Book OS', requiresApproval: true })),
+    ...bookings.filter((b) => ['OUT_OF_AREA','AREA_REVIEW'].includes(effectiveAreaStatus(b)) && b.status !== 'CANCELLED').slice(0, 20).map((b) => ({ recordId: b.id, referenceCode: b.referenceCode || null, reason: 'Expansion waitlist / area review', recommendation: 'Staff review coverage before any promise', requiresApproval: true })),
+    ...outbox.filter((n) => n.status === 'FAILED').slice(0, 20).map((n) => ({ recordId: n.id, referenceCode: null, reason: 'Notification failed delivery', recommendation: 'Review in Notifications outbox; human approves any resend', requiresApproval: true })),
+  ];
+  return res.json({ data: {
+    version: '360', generatedAt: new Date().toISOString(),
+    modules: CRM360_MODULES.map(([id,name,collection,url]) => ({ id, name, count: size(collection), status: collection ? 'live-records' : 'gated-no-collection-yet', url })),
+    radar,
+    integrations: [
+      { name: 'Service Book / Book OS', url: '/book-os', status: 'live' },
+      { name: 'Dispatch', url: '/book-os', status: 'live' },
+      { name: 'Field Pro / Network Pro', url: '/navigator', status: 'live-apps' },
+      { name: 'Appliance Plus', url: 'https://appliance-plus-app.vercel.app', status: 'live-gated-stock' },
+      { name: 'SpeedStation Tent Network', url: 'https://speedstation-os.vercel.app/#tent-network', status: 'ready-not-launched' },
+      { name: 'FlyOS / Speed Flyers', url: 'https://speed-flyers-flyos.vercel.app/#hub-campaigns', status: 'ready-not-launched' },
+      { name: 'BookPOS', url: '/bookpos', status: 'live-processor-gated' },
+      { name: 'Notifications', url: '/notifications', status: 'live' },
+      { name: 'Approval Log', url: '/approval-log', status: 'live-staff' },
+      { name: 'Workstation Navigator', url: '/navigator', status: 'live' },
+    ],
+    governance: 'Human approval for every outbound message and dispatch. ' + SPEEDY_ASSIST_BOUNDARIES,
+  }});
+});
+
 router.get('/crm/customers', ...staffOnly, (req, res) => {
   const q = String(req.query.q || '').trim().toLowerCase();
   const paidMap = paidCentsByBooking();
