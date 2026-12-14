@@ -666,6 +666,11 @@ router.get('/admin/conversions/summary', ...managerOnly, (req, res) => {
  * POST /admin/master-control/delete  { collection, id, confirm: "DELETE" }
  * POST /admin/master-control/reset   { collection, confirm: "RESET" }   (whole collection)
  * POST /admin/master-control/settings { collection, id, patch }          (scalar fields only)
+ * POST /admin/master-control/delete-all-customers
+ *        { confirm: "DELETE ALL CUSTOMERS" }  one-tap clean slate: every
+ *        customer plus their bookings, invoices and linked referral codes,
+ *        snapshotted into the audit row before anything is deleted
+ *        (Ramone, 2026-12-14: "Build one-tap delete customers").
  */
 const masterOnly = [authenticate, requireCompany, requireRole('COMPANY_OWNER')];
 
@@ -724,7 +729,74 @@ router.get('/admin/master-control/catalog', ...masterOnly, async (req, res) => {
       orderBy: { createdAt: 'desc' }, take: 25,
     });
   } catch (e) { audit = []; }
-  return res.json({ ok: true, collections, settings, audit: JSON.parse(JSON.stringify(audit)) });
+  // One-tap delete-all-customers preview: exact counts + referral-code
+  // owners so the Master sees the referral warning BEFORE tapping.
+  let customersSummary = null;
+  try {
+    const custs = await prisma.customer.findMany({
+      select: { id: true, name: true, phone: true, source: true },
+      orderBy: { createdAt: 'asc' }, take: 500,
+    });
+    const ids = custs.map((c) => c.id);
+    const [bookings, invoices, referralCodes] = await Promise.all([
+      ids.length ? prisma.serviceRequest.count({ where: { customerId: { in: ids } } }) : 0,
+      ids.length ? prisma.invoice.count({ where: { customerId: { in: ids } } }) : 0,
+      ids.length ? prisma.referral.findMany({
+        where: { customerId: { in: ids } },
+        select: { code: true, customerName: true, customerPhone: true, status: true, track: true },
+        orderBy: { createdAt: 'asc' }, take: 100,
+      }) : [],
+    ]);
+    customersSummary = {
+      count: custs.length, bookings, invoices,
+      customers: custs, referralCodes,
+    };
+  } catch (e) { customersSummary = null; }
+  return res.json({ ok: true, collections, settings, customersSummary, audit: JSON.parse(JSON.stringify(audit)) });
+});
+
+router.post('/admin/master-control/delete-all-customers', ...masterOnly, async (req, res) => {
+  if (!DATABASE_ENABLED) return res.status(503).json({ error: 'Database is not connected.' });
+  if (String(req.body?.confirm || '') !== 'DELETE ALL CUSTOMERS') {
+    return res.status(400).json({ error: 'Type DELETE ALL CUSTOMERS to confirm.' });
+  }
+  const prisma = db();
+  try {
+    const customers = await prisma.customer.findMany({
+      select: { id: true, name: true, phone: true, email: true, source: true, referredByCode: true, createdAt: true },
+      orderBy: { createdAt: 'asc' },
+    });
+    const ids = customers.map((c) => c.id);
+    if (!ids.length) return res.json({ ok: true, deleted: { customers: 0, bookings: 0, invoices: 0, referralCodes: 0 }, remaining: 0 });
+    const referralCodes = await prisma.referral.findMany({
+      where: { customerId: { in: ids } },
+      select: { id: true, code: true, customerId: true, customerName: true, customerPhone: true, status: true, track: true },
+    });
+    // Bookings/invoices Restrict-block customer deletion, so the clean
+    // slate removes them first, in one transaction. Dispatch assignments,
+    // payments and tracking tokens cascade from their booking. Referral
+    // codes linked to these customers go too — the audit row below keeps
+    // the full snapshot (names, phones, codes) of everything removed.
+    const [invoices, bookings, referrals, custs] = await prisma.$transaction([
+      prisma.invoice.deleteMany({ where: { customerId: { in: ids } } }),
+      prisma.serviceRequest.deleteMany({ where: { customerId: { in: ids } } }),
+      prisma.referral.deleteMany({ where: { customerId: { in: ids } } }),
+      prisma.customer.deleteMany({ where: { id: { in: ids } } }),
+    ]);
+    const deleted = {
+      customers: custs.count, bookings: bookings.count,
+      invoices: invoices.count, referralCodes: referrals.count,
+    };
+    await masterAudit(prisma, req, 'MASTER_DELETE_ALL_CUSTOMERS', 'customers', null, {
+      deleted,
+      customers: JSON.parse(JSON.stringify(customers)),
+      referralCodes: JSON.parse(JSON.stringify(referralCodes)),
+    });
+    const remaining = await prisma.customer.count();
+    return res.json({ ok: true, deleted, remaining });
+  } catch (error) {
+    return res.status(500).json({ error: error.message || 'Delete all customers failed' });
+  }
 });
 
 router.post('/admin/master-control/delete', ...masterOnly, async (req, res) => {

@@ -517,6 +517,8 @@ footer{color:#9ca8ba;font-size:12px;line-height:1.6;padding:22px 2px 6px}
       <div class="grid" id="mcGrid" style="display:none"><div class="card wide">
         <p class="small mut" style="margin-top:0"><b>Master-only.</b> Delete any record, reset a whole collection, or edit system settings. Every action needs a typed confirmation and is written to the audit log. Rule Zero: the Master account and the Company record can never be deleted here.</p>
         <div id="mcMsg" class="small" style="margin:8px 0"></div>
+        <h3 style="margin:14px 0 6px">One-tap: delete all customers</h3>
+        <div id="mcDeleteCustomers"><span class="mut small">Loading customer count…</span></div>
         <h3 style="margin:14px 0 6px">Delete / Reset</h3>
         <div id="mcCollections"><span class="mut small">Loading collections…</span></div>
         <h3 style="margin:18px 0 6px">Settings</h3>
@@ -2452,6 +2454,22 @@ body.amx-owner .amx-owner-only{display:inline-block!important}
         +'<button type="button" data-mc-reset="'+esc(c.key)+'" style="background:#b3261e;color:#fff;border:none;border-radius:9px;padding:8px 14px;font-weight:700;cursor:pointer">Reset all</button></div>';
       }).join('');
       document.getElementById('mcCollections').innerHTML=ch||'<span class="mut small">No collections.</span>';
+      var cs=d.customersSummary;
+      if(!cs){ document.getElementById('mcDeleteCustomers').innerHTML='<span class="mut small">Customer summary unavailable.</span>'; }
+      else if(!cs.count){ document.getElementById('mcDeleteCustomers').innerHTML='<span class="mut small">No customers on file — nothing to delete.</span>'; }
+      else{
+        var refWarn=(cs.referralCodes&&cs.referralCodes.length)
+          ? '<div style="background:#fdf3e3;border:1px solid #ecc27a;border-radius:9px;padding:9px 12px;margin:8px 0"><b>Referral warning:</b> '+cs.referralCodes.length+' referral code(s) are linked to these customers and will be deleted with them: '
+            +cs.referralCodes.map(function(r){ return '<b>'+esc(r.code)+'</b> ('+esc(r.customerName||'no name')+', '+esc(r.status||'')+')'; }).join(', ')
+            +'. If one of these is a real customer, cancel and delete records one at a time instead.</div>'
+          : '<div class="small mut" style="margin:8px 0">No referral codes are linked to these customers.</div>';
+        document.getElementById('mcDeleteCustomers').innerHTML=
+          '<div class="small">'+cs.count+' customer(s) on file'
+          +(cs.customers&&cs.customers.length?': '+cs.customers.map(function(c){ return esc(c.name)+' ('+esc(c.phone)+')'; }).join(', '):'')
+          +'. Deleting all also deletes their '+cs.bookings+' booking(s) and '+cs.invoices+' invoice(s). This cannot be undone; a snapshot is written to the audit log.</div>'
+          +refWarn
+          +'<button type="button" id="mcDeleteAllCustomers" style="background:#b3261e;color:#fff;border:none;border-radius:9px;padding:10px 16px;font-weight:800;cursor:pointer">Delete all '+cs.count+' customers</button>';
+      }
       var sh=(d.settings||[]).map(function(s){
         if(!s.rows||!s.rows.length) return '<div style="padding:7px 0;border-bottom:1px solid #eef1f6"><b>'+esc(s.key)+'</b> <span class="mut small">no rows — defaults apply</span></div>';
         return s.rows.map(function(r){
@@ -2468,6 +2486,16 @@ body.amx-owner .amx-owner-only{display:inline-block!important}
     });
   }
   function bind(){
+    var dac=document.getElementById('mcDeleteAllCustomers');
+    if(dac) dac.onclick=function(){
+      var c=prompt('Permanently delete ALL customers, their bookings, invoices and linked referral codes? This cannot be undone. Type DELETE ALL CUSTOMERS to confirm.');
+      if(c!=='DELETE ALL CUSTOMERS'){ mcMsg('Cancelled — no customers deleted.'); return; }
+      dac.disabled=true; dac.textContent='Deleting…';
+      mcPost('/admin/master-control/delete-all-customers',{confirm:'DELETE ALL CUSTOMERS'}).then(function(r){
+        if(r.ok){ mcMsg('Deleted '+r.j.deleted.customers+' customers, '+r.j.deleted.bookings+' bookings, '+r.j.deleted.invoices+' invoices, '+r.j.deleted.referralCodes+' referral codes. Customers remaining: '+r.j.remaining,true); load(); }
+        else { mcMsg('Delete all customers failed: '+((r.j&&r.j.error)||r.status)); dac.disabled=false; }
+      });
+    };
     document.querySelectorAll('[data-mc-del]').forEach(function(b){ b.onclick=function(){
       var key=b.getAttribute('data-mc-del'); var id=(document.getElementById('mcId-'+key)||{}).value||'';
       id=id.trim(); if(!id){ mcMsg('Enter the record id to delete from '+key+'.'); return; }
