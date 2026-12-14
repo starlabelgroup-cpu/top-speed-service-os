@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpeedBoard OS — Top Speed Appliance Florida</title>
+<meta name="description" content="SpeedBoard OS: 12 appliance service boards SB-01 to SB-12 with real QR cards, consent-gated service requests and staff board management. $99 diagnostic credited toward $210 flat labor, Mon-Fri 8am-7pm, (844) 460-7038. Membership PROPOSED interest-only.">
+<link rel="canonical" href="https://topspeedserviceos.com/speedboard-os">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#07130d;color:#f2f7f2}
+main{max-width:1120px;margin:auto;padding:22px 18px 60px}
+a{color:#b6ff5e}.tag{background:#E5161A;color:#fff;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700}
+.btn{display:inline-block;background:#E5161A;color:#fff;padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:700;margin:4px 4px 4px 0;border:0;cursor:pointer;font-size:15px}
+.btn.alt{background:#123b24;color:#b6ff5e;border:1px solid #2c6b45}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
+.card{background:#0e2417;border:1px solid #1f4d33;border-radius:14px;padding:16px}
+.card img{width:132px;height:132px;background:#fff;border-radius:8px;padding:6px}
+label{display:block;margin:12px 0 4px;font-weight:600}
+input,select,textarea{width:100%;box-sizing:border-box;padding:11px;border-radius:9px;border:1px solid #2c6b45;background:#0a1d12;color:#fff;font-size:16px}
+.panel{background:#0b2014;border:1px solid #1f4d33;border-radius:14px;padding:18px;margin:20px 0}
+.muted{color:#b9d6c2}.small{font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #1f4d33;padding:7px;text-align:left;vertical-align:top}
+.chk{display:flex;gap:9px;align-items:flex-start;margin:12px 0}.chk input{width:auto;margin-top:3px}
+.hp{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<main>
+<p><span class="tag">SPEEDBOARD OS · SB-01..SB-12 · APR-20261214-045</span></p>
+<h1>SpeedBoard OS — scan, request, manage</h1>
+<p>Twelve appliance-only board slots, each with its own real QR card. Scanning a card records a scan event and opens that service. <b>A request below is not a confirmed appointment</b> — Top Speed contacts you to schedule and confirm. Locked offer: $99 diagnostic credited toward $210 flat labor · parts separate · no work without an approved written quote · Mon–Fri 8am–7pm · Florida · <a href="tel:+18444607038">(844) 460-7038</a>. SB-12 Service Membership is <b>PROPOSED — interest only</b>, not offered, sold or priced. Boards are placed only with written host permission.</p>
+<p><a class="btn" href="/book?utm_source=speedboard-os&utm_medium=page&utm_campaign=book">Book Service</a><a class="btn alt" href="/speedboard">SpeedBoard placements</a><a class="btn alt" href="tel:+18444607038">Call (844) 460-7038</a></p>
+
+<h2>The 12 slots &amp; QR cards</h2>
+<div class="grid" id="catalog"><p class="muted">Loading catalog…</p></div>
+
+<section class="panel" aria-label="Service request">
+<h2>Request service from a board</h2>
+<p class="muted">Tell us what you need. Do not include sensitive details (no card numbers, passwords or ID numbers). This request is <b>not</b> a confirmed appointment.</p>
+<form id="reqForm">
+<label for="slot">Board slot</label>
+<select id="slot" required></select>
+<label for="name">Your name</label>
+<input id="name" autocomplete="name" maxlength="120" required>
+<label for="contact">Phone or email</label>
+<input id="contact" autocomplete="tel" maxlength="80" required>
+<label for="details">What do you need?</label>
+<textarea id="details" rows="4" maxlength="1000" required placeholder="Example: Refrigerator not cooling since yesterday"></textarea>
+<input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="chk"><input type="checkbox" id="consent" required><label for="consent" style="margin:0;font-weight:400" id="consentText">I agree Top Speed Appliance may contact me about this request by phone, text or email. I understand this request is not a confirmed appointment — Top Speed will contact me to schedule and confirm.</label></div>
+<div class="chk"><input type="checkbox" id="marketing"><label for="marketing" style="margin:0;font-weight:400">Optional: also send me Top Speed offers and service reminders. (Separate from your request — leave unchecked and we still contact you about this request.)</label></div>
+<button class="btn" type="submit">Send request</button>
+<p id="reqOut" role="status"></p>
+</form>
+</section>
+
+<section class="panel" aria-label="Staff console">
+<h2>Staff console — boards, requests, analytics</h2>
+<p class="muted" id="adminGate">Checking sign-in…</p>
+<div id="adminBody" hidden>
+<p><button class="btn alt" id="refreshAdmin" type="button">Refresh boards / requests / analytics</button></p>
+<h3>Create a board</h3>
+<p class="small muted">Written host permission must be on file before any board is placed. Creating a board generates its 12 slot QR cards.</p>
+<label for="boardName">Board name</label><input id="boardName" maxlength="160" placeholder="Example: Laundromat counter board">
+<label for="boardLoc">Host location</label><input id="boardLoc" maxlength="240" placeholder="Host business + city (no home addresses)">
+<p><button class="btn" id="createBoard" type="button">Create board + QR cards</button></p>
+<p id="boardOut" role="status"></p>
+<h3>Boards</h3><div id="boardsOut" class="small">—</div>
+<h3>Requests</h3><div id="requestsOut" class="small">—</div>
+<h3>Analytics (events, not people — no revenue)</h3><div id="analyticsOut" class="small">—</div>
+<h3>Audit log (manager)</h3><div id="auditOut" class="small">—</div>
+</div>
+<p class="small muted">Gated exactly: no auto-dispatch (staff create the real Book OS booking), no parts checkout here (SB-03 opens Appliance Plus), no membership enrollment (PROPOSED), no payments taken by SpeedBoard, no automated email/SMS from intake.</p>
+</section>
+</main>
+<script>
+var API='https://top-speed-service-os.vercel.app/api/v1';
+var consentVersion=null;
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function token(){try{return localStorage.getItem('tsos_token')||'';}catch(e){return '';}}
+fetch(API+'/speedboard/catalog').then(function(r){return r.json();}).then(function(d){
+  consentVersion=d.consentVersion;
+  if(d.consentText)document.getElementById('consentText').textContent=d.consentText+' ('+d.consentVersion+')';
+  var sel=document.getElementById('slot');
+  sel.innerHTML=d.catalog.map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.id)+' — '+esc(c.title)+'</option>';}).join('');
+  var pre=new URLSearchParams(location.search).get('slot');
+  if(pre&&d.catalog.some(function(c){return c.id===pre.toUpperCase();}))sel.value=pre.toUpperCase();
+  document.getElementById('catalog').innerHTML=d.catalog.map(function(c){
+    return '<article class="card"><p><span class="tag">'+esc(c.id)+'</span> <span class="small muted">'+esc(c.status)+'</span></p>'
+      +'<h3>'+esc(c.title)+'</h3><p><img alt="QR card '+esc(c.id)+' — scan to open '+esc(c.title)+'" src="'+esc(c.qrPngUrl)+'" width="132" height="132"></p>'
+      +'<p class="small muted">Scan: '+esc(c.scanUrl)+'</p>'
+      +'<p><a class="btn" href="'+esc(c.landing)+'">'+esc(c.cta)+'</a> <a class="btn alt" href="'+esc(c.qrPngUrl)+'" download>QR PNG</a></p></article>';
+  }).join('');
+}).catch(function(){document.getElementById('catalog').innerHTML='<p>Catalog could not load — book at <a href="/book">/book</a> or call (844) 460-7038.</p>';});
+
+document.getElementById('reqForm').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var out=document.getElementById('reqOut');out.textContent='Sending…';
+  fetch(API+'/speedboard/requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+    slot:document.getElementById('slot').value,
+    name:document.getElementById('name').value,
+    contact:document.getElementById('contact').value,
+    details:document.getElementById('details').value,
+    website:document.getElementById('website').value,
+    consent:document.getElementById('consent').checked,
+    marketing:document.getElementById('marketing').checked,
+    consentVersion:consentVersion
+  })}).then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d};});}).then(function(x){
+    out.textContent=x.ok?(x.d.notice+' Request ID: '+x.d.id):(x.d.error||'Request failed — call (844) 460-7038.');
+  }).catch(function(){out.textContent='Request could not be sent — book at /book or call (844) 460-7038.';});
+});
+
+function adminFetch(path,opts){
+  opts=opts||{};opts.headers=Object.assign({'Content-Type':'application/json','Authorization':'Bearer '+token()},opts.headers||{});
+  return fetch(API+path,opts).then(function(r){return r.json().then(function(d){return{ok:r.ok,status:r.status,d:d};});});
+}
+function loadAdmin(){
+  if(!token()){document.getElementById('adminGate').innerHTML='Staff only. <a href="/applianceman">Sign in to the workstation</a>, then return here — board, request and analytics data is never shown signed out.';return;}
+  document.getElementById('adminGate').textContent='Signed in — loading staff data (role-gated by the API)…';
+  document.getElementById('adminBody').hidden=false;
+  adminFetch('/speedboard/admin/boards').then(function(x){
+    document.getElementById('boardsOut').innerHTML=x.ok?(x.d.boards.length?'<table><tr><th>Board</th><th>Location</th><th>Active</th><th>Slots</th><th></th></tr>'+x.d.boards.map(function(b){
+      return '<tr><td>'+esc(b.name)+'<br><span class="muted">'+esc(b.id)+'</span></td><td>'+esc(b.location)+'</td><td>'+(b.active?'yes':'no')+'</td><td>'+(b.slots||[]).map(function(s){return esc(s.catalogId)+' <a href="/qr/'+esc(s.code)+'.png">QR</a>';}).join('<br>')+'</td><td><button class="btn alt" data-board="'+esc(b.id)+'" data-active="'+(b.active?'0':'1')+'">'+(b.active?'Deactivate':'Activate')+'</button></td></tr>';
+    }).join('')+'</table>':'No boards created yet. Default SB-01..SB-12 cards above work without a board.'):'<p>'+esc(x.d.error||'Boards unavailable for this role.')+'</p>';
+    document.querySelectorAll('[data-board]').forEach(function(btn){btn.addEventListener('click',function(){
+      adminFetch('/speedboard/admin/boards/'+btn.getAttribute('data-board')+'/status',{method:'POST',body:JSON.stringify({active:btn.getAttribute('data-active')==='1'})}).then(loadAdmin);
+    });});
+  });
+  adminFetch('/speedboard/admin/requests').then(function(x){
+    document.getElementById('requestsOut').innerHTML=x.ok?(x.d.requests.length?'<table><tr><th>When</th><th>Slot</th><th>Customer</th><th>Details</th><th>Status</th><th>Move</th></tr>'+x.d.requests.map(function(r){
+      var next={requested:['contacted','cancelled'],contacted:['scheduled','cancelled'],scheduled:['completed','cancelled']}[r.status]||[];
+      return '<tr><td>'+esc(String(r.createdAt).slice(0,16).replace('T',' '))+'</td><td>'+esc(r.catalogId)+'<br><span class="muted">'+esc(r.slotCode)+'</span></td><td>'+esc(r.name)+'<br>'+esc(r.contact)+(r.marketing?'<br><span class="muted">marketing opt-in</span>':'')+'</td><td>'+esc(r.details)+'</td><td>'+esc(r.status)+'</td><td>'+next.map(function(s){return '<button class="btn alt" data-req="'+esc(r.id)+'" data-status="'+s+'">'+s+'</button>';}).join(' ')+' <button class="btn alt" data-del="'+esc(r.id)+'">Delete data</button></td></tr>';
+    }).join('')+'</table>':'No requests yet — counts come only from real submissions.'):'<p>'+esc(x.d.error||'Requests unavailable for this role.')+'</p>';
+    document.querySelectorAll('[data-req]').forEach(function(btn){btn.addEventListener('click',function(){
+      adminFetch('/speedboard/admin/requests/'+btn.getAttribute('data-req'),{method:'PATCH',body:JSON.stringify({status:btn.getAttribute('data-status')})}).then(loadAdmin);
+    });});
+    document.querySelectorAll('[data-del]').forEach(function(btn){btn.addEventListener('click',function(){
+      if(!confirm('Permanently delete this request and its contact details?'))return;
+      adminFetch('/speedboard/admin/requests/'+btn.getAttribute('data-del'),{method:'DELETE'}).then(loadAdmin);
+    });});
+  });
+  adminFetch('/speedboard/admin/analytics').then(function(x){
+    document.getElementById('analyticsOut').innerHTML=x.ok?('<p>'+esc(x.d.note)+'</p><p>Scan events: <b>'+x.d.totals.scanEvents+'</b> · Request events: <b>'+x.d.totals.requestEvents+'</b> · Completed: <b>'+x.d.totals.completedRequests+'</b> · Storage: '+esc(x.d.storage)+'</p><table><tr><th>Slot</th><th>Scans</th><th>Requests</th><th>Completed</th></tr>'+x.d.byCatalog.map(function(c){return '<tr><td>'+esc(c.catalogId)+' '+esc(c.title)+'</td><td>'+c.scanEvents+'</td><td>'+c.requestEvents+'</td><td>'+c.completedRequests+'</td></tr>';}).join('')+'</table>'):'<p>'+esc(x.d.error||'Analytics unavailable for this role.')+'</p>';
+  });
+  adminFetch('/speedboard/admin/audit').then(function(x){
+    document.getElementById('auditOut').innerHTML=x.ok?(x.d.audit.length?'<table><tr><th>When</th><th>Action</th><th>Actor</th></tr>'+x.d.audit.slice(0,30).map(function(a){return '<tr><td>'+esc(String(a.createdAt).slice(0,16).replace('T',' '))+'</td><td>'+esc(a.action)+'</td><td>'+esc(a.actorEmail||a.actorId||'customer/system')+'</td></tr>';}).join('')+'</table>':'No audit events yet.'):'<p>'+esc(x.d.error||'Audit log is manager-only.')+'</p>';
+  });
+}
+document.getElementById('refreshAdmin').addEventListener('click',loadAdmin);
+document.getElementById('createBoard').addEventListener('click',function(){
+  adminFetch('/speedboard/admin/boards',{method:'POST',body:JSON.stringify({name:document.getElementById('boardName').value,location:document.getElementById('boardLoc').value})}).then(function(x){
+    document.getElementById('boardOut').textContent=x.ok?('Board created: '+x.d.board.id+' with 12 QR cards. Place only with written host permission.'):(x.d.error||'Board creation failed.');
+    if(x.ok)loadAdmin();
+  });
+});
+loadAdmin();
+</script>
+</body>
+</html>

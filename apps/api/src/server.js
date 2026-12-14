@@ -131,6 +131,7 @@ import superappRouter from './routes/superapp.js';
 import handoffRouter from './routes/handoff.js';
 import enginesRouter from './routes/engines.js';
 import wavePlatformRouter from './routes/wavePlatform.js';
+import speedboardRouter from './routes/speedboard.js';
 import { authRateLimit, generalRateLimit } from './middleware/rateLimit.js';
 import apiGatewayRouter from './routes/apiGateway.js';
 import { randomUUID } from 'node:crypto';
@@ -551,6 +552,7 @@ app.use('/api/v1', superappRouter);
 app.use('/api/v1', handoffRouter);
 app.use('/api/v1', enginesRouter);
 app.use('/api/v1', wavePlatformRouter);
+app.use('/api/v1', speedboardRouter);
 
 app.use((req, res) => {
   res.status(404).json({ error: 'Route not found' });

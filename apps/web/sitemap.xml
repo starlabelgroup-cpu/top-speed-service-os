@@ -164,4 +164,5 @@
   <url><loc>https://topspeedserviceos.com/top-reviews</loc></url>
   <url><loc>https://topspeedserviceos.com/jobs/apply</loc></url>
   <url><loc>https://topspeedserviceos.com/speedboard</loc></url>
+  <url><loc>https://topspeedserviceos.com/speedboard-os</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>

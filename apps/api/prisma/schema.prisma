@@ -6357,3 +6357,74 @@ model JobApplication {
   @@index([department, createdAt])
   @@index([email])
 }
+
+// ─── SpeedBoard OS (Leg D, 2026-12-14, APR-20261214-045) ─────────
+// Boards carry the 12 appliance-only catalog slots SB-01..SB-12.
+// Scans/requests are EVENTS (not unique people); no revenue fields —
+// SpeedBoard takes no payments. Requests are NOT confirmed
+// appointments. Consent version is stored per request; marketing is
+// a separate opt-in. Audit detail never carries request PII.
+model SpeedBoardBoard {
+  id        String           @id
+  name      String
+  location  String
+  active    Boolean          @default(true)
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+  slots     SpeedBoardSlot[]
+
+  @@index([active, createdAt])
+}
+
+model SpeedBoardSlot {
+  id        String          @id
+  boardId   String
+  code      String          @unique
+  catalogId String
+  active    Boolean         @default(true)
+  createdAt DateTime        @default(now())
+  board     SpeedBoardBoard @relation(fields: [boardId], references: [id], onDelete: Cascade)
+
+  @@index([boardId, catalogId])
+}
+
+model SpeedBoardScan {
+  id        String   @id
+  slotCode  String
+  catalogId String
+  boardId   String?
+  createdAt DateTime @default(now())
+
+  @@index([catalogId, createdAt])
+  @@index([slotCode, createdAt])
+}
+
+model SpeedBoardRequest {
+  id             String   @id
+  slotCode       String
+  catalogId      String
+  boardId        String?
+  name           String
+  contact        String
+  details        String
+  marketing      Boolean  @default(false)
+  consentVersion String
+  status         String   @default("requested")
+  statusHistory  Json     @default("[]")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([status, createdAt])
+  @@index([catalogId, createdAt])
+}
+
+model SpeedBoardAudit {
+  id         String   @id
+  action     String
+  actorId    String?
+  actorEmail String?
+  detail     Json     @default("{}")
+  createdAt  DateTime @default(now())
+
+  @@index([action, createdAt])
+}
