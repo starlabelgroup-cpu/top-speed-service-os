@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Appliance Connect \u2014 App Website",
+  "short_name": "Appliance Connect",
+  "id": "/apps/appliance-connect-site/",
+  "start_url": "/apps/appliance-connect-site/",
+  "scope": "/apps/appliance-connect-site/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The public website for the Appliance Connect app: features, the property-manager Pro mode, service areas, and the download doors (Android APK + the web app). The app itself lives at topspeedserviceos.com/app and in the Expo builds.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

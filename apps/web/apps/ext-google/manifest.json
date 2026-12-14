@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Google \u2014 Ads, Business, Workspace",
+  "short_name": "Google",
+  "id": "/apps/ext-google/",
+  "start_url": "/apps/ext-google/",
+  "scope": "/apps/ext-google/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The platform's Google presence: Ads campaigns (all per-domain campaigns stay paused until the owner funds them), Business Profiles, and Workspace admin for the service@ mailbox. Outside the platform.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Payments \u2014 Stripe Status",
+  "short_name": "Payments",
+  "id": "/apps/payments/",
+  "start_url": "/apps/payments/",
+  "scope": "/apps/payments/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Whether card payments are live: the status check returns configured, webhookConfigured, and the $99 diagnostic amount (diagnosticAmountCents 9900). Payouts and the bank account on file live in the Stripe dashboard, not on the platform.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

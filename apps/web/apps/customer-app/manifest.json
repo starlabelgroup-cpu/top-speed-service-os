@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Appliance Connect \u2014 Customer App",
+  "short_name": "Appliance Connect",
+  "id": "/apps/customer-app/",
+  "start_url": "/apps/customer-app/",
+  "scope": "/apps/customer-app/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The customer app: book, track your tech, talk to Speedy, and manage jobs from one place.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

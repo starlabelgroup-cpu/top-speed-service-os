@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Email Manager",
+  "short_name": "Email Manager",
+  "id": "/apps/email-manager/",
+  "start_url": "/apps/email-manager/",
+  "scope": "/apps/email-manager/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Every email to the managed mailboxes in one console: the forwarded service@ inbox (service@topspeedappliance.net forwards a copy of everything here), service@topspeedserviceos.com, and booking@topspeedserviceos.com. Mail from a known customer files onto their CRM record automatically; anything else ",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

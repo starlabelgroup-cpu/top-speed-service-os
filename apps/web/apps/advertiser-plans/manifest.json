@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Advertiser Plans & Billing (Flywheel)",
+  "short_name": "Advertiser Plans & Billing (Fl",
+  "id": "/apps/advertiser-plans/",
+  "start_url": "/apps/advertiser-plans/",
+  "scope": "/apps/advertiser-plans/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The paid-plan layer of Flywheel AI Advertising: Starter / Growth / Pro plan tiers gate advertiser features (campaign caps, the Streaming Ads channel, the AI copy drafter, attribution and loop views, the creative picker) above the grandfathered baseline every existing advertiser keeps. Advertisers su",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

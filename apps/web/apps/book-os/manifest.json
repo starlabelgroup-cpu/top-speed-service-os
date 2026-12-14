@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Book OS \u2014 Service Book Pro",
+  "short_name": "Book OS",
+  "id": "/apps/book-os/",
+  "start_url": "/apps/book-os/",
+  "scope": "/apps/book-os/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The Service Setters' home: the booking queue and dispatch board, the Email Manager, and the Pepper Lists review moderation queue. Every lead lands here first \u2014 setters review and assign; nothing auto-dispatches.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

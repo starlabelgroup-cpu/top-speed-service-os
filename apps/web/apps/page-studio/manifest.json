@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Page Studio",
+  "short_name": "Page Studio",
+  "id": "/apps/page-studio/",
+  "start_url": "/apps/page-studio/",
+  "scope": "/apps/page-studio/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Where Marketing OS landing pages are built and published: pick the city, brand, service and symptom from the taxonomy, draft, review, publish, then verify the page live.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

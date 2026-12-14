@@ -13,7 +13,7 @@
  * Bump CACHE_VERSION whenever the shell changes so old caches are purged
  * on activate.
  */
-const CACHE_VERSION = 'v113';
+const CACHE_VERSION = 'v114';
 const SHELL_CACHE = `top-speed-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `top-speed-runtime-${CACHE_VERSION}`;
 
@@ -31,6 +31,9 @@ const SHELL_ASSETS = [
   '/icon-maskable-512.png',
   '/download/',
   '/download/index.html',
+  '/web-apps/',
+  '/web-apps/index.html',
+  '/web-apps/manifest.json',
 ];
 
 self.addEventListener('install', (event) => {

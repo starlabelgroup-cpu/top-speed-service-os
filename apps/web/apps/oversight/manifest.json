@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Management Oversight",
+  "short_name": "Management Oversight",
+  "id": "/apps/oversight/",
+  "start_url": "/apps/oversight/",
+  "scope": "/apps/oversight/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Every department on one live screen: dispatch, commercial, providers, customers, finance, marketing, referrals, parts, system health, and the platform activity feed.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

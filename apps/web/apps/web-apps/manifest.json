@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Top Speed Web Apps \u2014 Separate Installable Apps",
+  "short_name": "Top Speed Web Apps",
+  "id": "/apps/web-apps/",
+  "start_url": "/apps/web-apps/",
+  "scope": "/apps/web-apps/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Launcher directory for every separate Top Speed web app: each flagship platform/module and external platform/satellite has its own installable web app entry at /apps/<slug>/ with its own web app manifest (standalone display), presenting the real module record from the System Map and opening the real",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

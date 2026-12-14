@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Campaigns Console",
+  "short_name": "Campaigns Console",
+  "id": "/apps/campaigns/",
+  "start_url": "/apps/campaigns/",
+  "scope": "/apps/campaigns/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The marketing campaigns layer (PT-316, built 2026-12-04): one board over the daily organic campaign engine (batches and record counts) plus the paid-campaign registry whose states Pepper verifies in the ad accounts \u2014 the Total Home set paused awaiting Ramone\u2019s unpause, the PepperLists Brand Defense ",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Speedy Verify \u2014 Access Codes",
+  "short_name": "Speedy Verify",
+  "id": "/apps/speedy-verify/",
+  "start_url": "/apps/speedy-verify/",
+  "scope": "/apps/speedy-verify/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The Master's access-code system: an 8-digit code per account, entered after the password at sign-in. Codes are stored hashed and shown once, when issued. Revoking a code denies sign-in immediately; 5 wrong tries lock code entry for 15 minutes.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

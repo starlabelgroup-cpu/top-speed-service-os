@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Ads Super System",
+  "short_name": "Ads Super System",
+  "id": "/apps/ads-super-system/",
+  "start_url": "/apps/ads-super-system/",
+  "scope": "/apps/ads-super-system/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The multi-brand Google system from Ramone\u2019s hand-drawn strategy (2026-12-04): every brand carries its own Gmail and Google Ads account under one manager roof, run by Pepper through the Google Ads API MCP connector and Ryze, and every brand website books into the ONE Service OS (Book OS + CRM) with f",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Jobs \u2014 Careers Platform",
+  "short_name": "Jobs",
+  "id": "/apps/jobs/",
+  "start_url": "/apps/jobs/",
+  "scope": "/apps/jobs/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Jobs platform (PT-460, Ramone voice 2026-12-11; apply system added 2026-12-11 on Ramone screenshot directive): 27 roles across 8 departments \u2014 Service/Field Pro L1-L7, Dispatch/Book OS, Centers retail, Partner Network + flyer commission reps, Advertising/Book Media, Office/Finance/Parts, Training/Ac",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

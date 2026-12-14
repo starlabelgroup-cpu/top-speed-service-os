@@ -1764,6 +1764,18 @@ export const SYSTEM_MAP_AREAS = [
     related: ['book', 'customer-app', 'referral', 'crm', 'speedy', 'appliance-plus-os', 'livesphere', 'flyos-fly-stream', 'speedstation', 'turbo-search-site'],
     keywords: ['customer os', 'customer home', 'my appliances', 'bookings history', 'maintenance', 'favorites', 'app catalog', 'access request', 'area 129', 'apr-20261214-027'],
   },
+  {
+    id: 'web-apps',
+    name: 'Top Speed Web Apps — Separate Installable Apps (Area 130)',
+    group: 'Command & Consoles',
+    location: 'topspeedserviceos.com/web-apps',
+    url: '/web-apps',
+    purpose: 'Separate web apps launcher (APR-20261214-028, Ramone approved 2026-12-14 "Build all separate Web apps" + "Full package no demo" + "every platforms systems apps websites landing city pages full package no demo"): every flagship platform/module, external platform (Appliance Plus, LiveSphere, FlyOS, AdStream, SpeedStation, Book AI, Turbo Search, PepperLists) and satellite site (repairs, broward, totalhome, cleanout, appliancepro, US1, .net, referral) has its own installable web app entry at /apps/<slug>/ with its own web app manifest (name/short_name/start_url/scope/display=standalone/theme/background/icons), presenting the real System Map record (purpose, access, actions, location) and opening the real module URL. The /web-apps launcher lists all of them grouped and searchable. No demo or sample data anywhere; gated modules keep their real access labels and sign-in gates.',
+    access: 'Public launcher; each app keeps its own module access gate',
+    actions: ['Browse and search every separate web app at /web-apps', 'Install any app to the home screen from its /apps/<slug>/ page', 'Open the real module from its app page'],
+    related: ['navigator', 'applianceman', 'customer-os', 'flagship', 'book'],
+    keywords: ['web apps', 'separate apps', 'installable', 'pwa', 'manifest', 'launcher', 'home screen', 'area 130', 'apr-20261214-028'],
+  },
 ];
 
 /* ------------------------------- HOW-TO procedures -------------------------------

@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Network Tech",
+  "short_name": "Network Tech",
+  "id": "/apps/tech-network/",
+  "start_url": "/apps/tech-network/",
+  "scope": "/apps/tech-network/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The Network Tech door of the Tech App: independent providers who applied to join work their offered and assigned jobs here \u2014 the same one Service Setters dispatch pipeline.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

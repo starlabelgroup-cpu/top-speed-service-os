@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Integrations Hub",
+  "short_name": "Integrations Hub",
+  "id": "/apps/integrations/",
+  "start_url": "/apps/integrations/",
+  "scope": "/apps/integrations/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The integrations registry (PT-324, built 2026-12-04): every external system the Service OS touches, its true state, and the exact gate on anything not connected. Google Business Profile is a first-class entry \u2014 verified profile, the Service OS booking link with google/gbp attribution, the captured G",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 AI Search Database Manager",
+  "short_name": "AI Search Database Manager",
+  "id": "/apps/ai-search-manager/",
+  "start_url": "/apps/ai-search-manager/",
+  "scope": "/apps/ai-search-manager/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The workstation console for every AI search in the Service OS (Ramone, 2026-12-03): the Turbo AI Powered Search corpus and provider roster with true statuses, the Super Speedy AI knowledge base and task tools, the Pepper Lists catalog and connector registry, upload connectors that push database reco",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

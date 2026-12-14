@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Appliance Plus Parts Supply (Vendor Partner)",
+  "short_name": "Appliance Plus Parts Supply (V",
+  "id": "/apps/appliance-plus/",
+  "start_url": "/apps/appliance-plus/",
+  "scope": "/apps/appliance-plus/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The vendor partner's own platform, powered by PLUS AI: fast parts shopping with fitment help. Fitment counts as \"verified\" only from stored compatibility records \u2014 an AI suggestion alone is never verified. Checkout currently records demo orders; live payments wait on the partner's own Stripe. This i",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

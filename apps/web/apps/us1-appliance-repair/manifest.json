@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 US1 Appliance Repair",
+  "short_name": "US1 Appliance Repair",
+  "id": "/apps/us1-appliance-repair/",
+  "start_url": "/apps/us1-appliance-repair/",
+  "scope": "/apps/us1-appliance-repair/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "US1 Appliance Repair satellite site \u2014 repair booking into Top Speed Service OS. Custom domain us1appliance.com is not attached yet; this live address is the working site.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

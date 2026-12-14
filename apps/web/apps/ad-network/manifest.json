@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Ad Network",
+  "short_name": "Ad Network",
+  "id": "/apps/ad-network/",
+  "start_url": "/apps/ad-network/",
+  "scope": "/apps/ad-network/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The paid network-campaign layer (PT-371, built 2026-12-07, ported from the Codex starter\u2019s model): campaigns carry per-channel budgets plus an optimization reserve in integer cents that must sum exactly to the lifetime cap, a ZIP launch gate (verified service ZIP codes imported from the Service OS \u2014",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

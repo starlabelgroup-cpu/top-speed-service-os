@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Super Speedy AI Calendar",
+  "short_name": "Super Speedy AI Calendar",
+  "id": "/apps/ai-calendar/",
+  "start_url": "/apps/ai-calendar/",
+  "scope": "/apps/ai-calendar/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The Super Speedy AI Calendar (PT-307, Ramone 2026-12-03, built 2026-12-04): the AI scheduling brain of the Service OS on the same live booking records \u2014 the five arrival windows with their real appointed jobs, the live availability engine verdict per window, the week view, and the awaiting-schedulin",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

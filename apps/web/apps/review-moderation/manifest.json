@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Review Moderation Queue",
+  "short_name": "Review Moderation Queue",
+  "id": "/apps/review-moderation/",
+  "start_url": "/apps/review-moderation/",
+  "scope": "/apps/review-moderation/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Where the office handles Pepper Lists reviews: positive reviews publish immediately, but flagged or low-rating reviews wait PENDING (and escalated ones flagged) in this queue. Staff publish, hide, or send the office reply (\"Top Speed Appliance \u2014 Office\"). Ratings only ever come from real reviews of ",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

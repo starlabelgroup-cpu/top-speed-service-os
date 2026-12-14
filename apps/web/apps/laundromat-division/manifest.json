@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Top Speed Laundromat \u2014 Commercial Division",
+  "short_name": "Top Speed Laundromat",
+  "id": "/apps/laundromat-division/",
+  "start_url": "/apps/laundromat-division/",
+  "scope": "/apps/laundromat-division/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The Top Speed Laundromat \u2014 Commercial Division (PT-426, built 2026-12-09 from Ramone\u2019s Doorman Laundry + Laundry Pro packages, rebuilt into the Service OS on the one shared backend as ONE laundry platform). A commercial division of Top Speed, in the commercial family alongside Appliance Pro and the ",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

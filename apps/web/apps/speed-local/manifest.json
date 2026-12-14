@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Speed Local \u2014 Merchant Lead Center",
+  "short_name": "Speed Local",
+  "id": "/apps/speed-local/",
+  "start_url": "/apps/speed-local/",
+  "scope": "/apps/speed-local/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The merchant-facing half of the Live Search roadmap: live lead cards (intake leads, new leads this week, requests awaiting confirmation, jobs on today's board), the real Setter Queue requests and intake leads \u2014 all on live Service OS records. Merchant rates are not set yet, so the workspace shows no",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

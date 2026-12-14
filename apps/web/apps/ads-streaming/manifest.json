@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Display Ads Streaming \u2014 Ads Library",
+  "short_name": "Display Ads Streaming",
+  "id": "/apps/ads-streaming/",
+  "start_url": "/apps/ads-streaming/",
+  "scope": "/apps/ads-streaming/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The Ads Library streaming system: the house display and text creatives stream into ad slots across every Top Speed customer platform \u2014 the flagship, topspeedappliance.net, topspeedrepairs.com, the satellite sites and the customer apps. Display (IMAGE) and TEXT creatives alternate in each slot, serve",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

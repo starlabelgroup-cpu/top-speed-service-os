@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Pepper Lists",
+  "short_name": "Pepper Lists",
+  "id": "/apps/pepper-lists/",
+  "start_url": "/apps/pepper-lists/",
+  "scope": "/apps/pepper-lists/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Pepper Lists It by Top Speed OS \u2014 exactly three purposes (Ramone, 2026-11-17; supersedes the 2026-11-16 two-category rule). Purpose 1, Pepper Lists Sell: individuals list from a photo through Speedy chat or the camera platform; businesses use the Advertise lane. Purpose 2, Pepper Lists Post: social ",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

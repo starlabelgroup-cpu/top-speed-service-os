@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Dispatch Capacity \u2014 Service Setters",
+  "short_name": "Dispatch Capacity",
+  "id": "/apps/dispatch-capacity/",
+  "start_url": "/apps/dispatch-capacity/",
+  "scope": "/apps/dispatch-capacity/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The day's booking ceiling from the Operations Blueprint formula \u2014 active technicians \u00d7 working hours \u00d7 60 \u00d7 (1 \u2212 buffer) \u00f7 minutes per job including travel \u2014 with today's appointed jobs counted against it and the remaining room shown. The office tunes the inputs (defaults: 25% buffer, 120 minutes pe",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

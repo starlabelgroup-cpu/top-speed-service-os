@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 City Rank Tracker",
+  "short_name": "City Rank Tracker",
+  "id": "/apps/rank-tracker/",
+  "start_url": "/apps/rank-tracker/",
+  "scope": "/apps/rank-tracker/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "City Rank Tracker (APR-20261213-006, Ramone approved 2026-12-13 with the Tier 1 audit): pack position + organic position per city, per query, per engine (Google/Bing/Apple), Tier 1 first (Lauderhill, Fort Lauderdale, Sunrise, then the 12 matcher cities, then 65-city coverage). Honest baseline 2026-1",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

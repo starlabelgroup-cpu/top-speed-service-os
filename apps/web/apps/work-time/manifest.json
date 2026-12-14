@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Work Time Account Access",
+  "short_name": "Work Time Account Access",
+  "id": "/apps/work-time/",
+  "start_url": "/apps/work-time/",
+  "scope": "/apps/work-time/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Where the Master issues accounts for every platform and app: create the account for any of the 9 surfaces, choose its password, and see the exact 2-step defaults before issuing. Employee accounts (setters, managers, providers/techs) get a permanent employee number (TS-1001, TS-1002, \u2026) minted automa",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

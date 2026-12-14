@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Appliance Connect Pro",
+  "short_name": "Appliance Connect Pro",
+  "id": "/apps/connect-pro/",
+  "start_url": "/apps/connect-pro/",
+  "scope": "/apps/connect-pro/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Homeowners and property managers ONLY, behind a business login \u2014 a plain customer session never unlocks it. New accounts are created on the web portal first; the app is sign-in-only for existing accounts.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

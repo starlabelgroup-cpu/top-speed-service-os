@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Vercel Dashboard",
+  "short_name": "Vercel Dashboard",
+  "id": "/apps/ext-vercel/",
+  "start_url": "/apps/ext-vercel/",
+  "scope": "/apps/ext-vercel/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Deploys, domains and project settings for every site (flagship \"web\", the API project, .net, appliancepro, cleanoutvents, applianceplus). Outside the platform \u2014 you sign in there with the team account.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

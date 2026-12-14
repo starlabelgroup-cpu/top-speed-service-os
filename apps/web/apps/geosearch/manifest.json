@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Top Speed GeoSearch",
+  "short_name": "Top Speed GeoSearch",
+  "id": "/apps/geosearch/",
+  "start_url": "/apps/geosearch/",
+  "scope": "/apps/geosearch/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The 12-module location platform (PT-408, built 2026-12-09, ported from the Top Speed GeoSearch Codex 62 starter \u2014 the Node/PostGIS tree was read as reference, never run): GeoSearch and GeoDetect resolve coverage by city name, 5-digit ZIP or GPS point-in-polygon over ACTIVE territories; GeoPages rend",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

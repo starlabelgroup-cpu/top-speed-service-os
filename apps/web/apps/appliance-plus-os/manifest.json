@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Appliance Plus OS \u2014 Store + Parts Supply",
+  "short_name": "Appliance Plus OS",
+  "id": "/apps/appliance-plus-os/",
+  "start_url": "/apps/appliance-plus-os/",
+  "scope": "/apps/appliance-plus-os/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Appliance Plus full platform (APR-20261213-010..015, built 2026-12-13, no-demo conversion APR-20261213-025): consumer Store + professional Parts Supply divisions, Commerce OS 51 industry queues, PlusCart 360, monochrome theme with futuristic plus logo. Booking and dispatch integrate into Top Speed S",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

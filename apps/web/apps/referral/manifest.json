@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Appliance Referral",
+  "short_name": "Appliance Referral",
+  "id": "/apps/referral/",
+  "start_url": "/apps/referral/",
+  "scope": "/apps/referral/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The referral program home: customers share their personal TS-REF link and earn a $25 credit per completed referral \u2014 $35 at 5\u20139, $50 at 10+, milestones $100 at 10 and $250 at 25, 12-month expiry. The referred friend gets $25 off their first repair.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

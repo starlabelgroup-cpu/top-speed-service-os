@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Flywheel AI Advertising",
+  "short_name": "Flywheel AI Advertising",
+  "id": "/apps/flywheel/",
+  "start_url": "/apps/flywheel/",
+  "scope": "/apps/flywheel/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The Flywheel AI Advertising system: the mini banner that renders approved ads across the platform's surfaces. Nothing renders until a campaign is approved in Ad Studio. The manager consoles (Turbo Boss, ApplianceMan, Oversight) carry the Flywheel doors \u2014 Marketing OS, Ad Studio and the Advertiser Co",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

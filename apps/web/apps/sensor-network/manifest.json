@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Top Speed Ignition \u2014 Predict",
+  "short_name": "Top Speed Ignition",
+  "id": "/apps/sensor-network/",
+  "start_url": "/apps/sensor-network/",
+  "scope": "/apps/sensor-network/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Top Speed Ignition \u2014 Predict 11.0, the Top Speed 360 manual\u2019s flagship sensor identity (\u00a726, \u201cIgnition Predict\u201d): \u201cThe intelligence before the repair.\u201d The appliance telemetry layer (PT-380, built 2026-12-08, ported from the Top Speed 360 Super Pack prototype\u2019s implemented core): a sensor device reg",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Communications Center",
+  "short_name": "Communications Center",
+  "id": "/apps/communications/",
+  "start_url": "/apps/communications/",
+  "scope": "/apps/communications/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The communications layer (PT-313, built 2026-12-04): every customer-facing message the platform can send \u2014 the notification templates in code, the channel readiness (email live through Resend, WhatsApp per settings, SMS honestly NOT_CONNECTED), and the automated event map (booking confirmation, remi",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

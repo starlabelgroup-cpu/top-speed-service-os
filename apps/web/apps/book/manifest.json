@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Book a Repair \u2014 Web Form",
+  "short_name": "Book a Repair",
+  "id": "/apps/book/",
+  "start_url": "/apps/book/",
+  "scope": "/apps/book/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The classic booking form \u2014 the PRIMARY booking path on every surface, because traditional customers prefer it. It is never removed, hidden, or gated behind chat; Speedy AI booking sits below it as the high-tech option. The $99 residential diagnostic is collected at booking and credited toward an app",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

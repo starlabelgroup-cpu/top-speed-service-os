@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Service OS Insights",
+  "short_name": "Service OS Insights",
+  "id": "/apps/insights/",
+  "start_url": "/apps/insights/",
+  "scope": "/apps/insights/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The web traffic & website activity manager: FIRST-PARTY lead and booking activity counted from the Service OS database itself (28 days by day, by source/medium/campaign, landing pages, surface tags, ad click IDs, and the lead \u2192 booking \u2192 completed funnel \u2014 records without captured attribution sit in",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 SEO Command \u2014 PulseStreet SEO Engine",
+  "short_name": "SEO Command",
+  "id": "/apps/seo-command/",
+  "start_url": "/apps/seo-command/",
+  "scope": "/apps/seo-command/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "SEO Command (PT-466, Ramone voice approval 2026-12-11, SEO only no Google Ads): master Search Console + Bing Webmaster, sitemap/IndexNow, 131 landing/65 cities Florida-only indexation, crawl health, structured data inventory, llms/AI visibility, GBP/reviews, content engine, daily task-force routine,",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

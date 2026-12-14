@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Training Academy",
+  "short_name": "Training Academy",
+  "id": "/apps/academy/",
+  "start_url": "/apps/academy/",
+  "scope": "/apps/academy/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The staff university: 29 training modules in 8 role tracks, the System Navigator course (modules 30\u201338, generated from this same system map), Speedy Class, and an AI Specialist coach for every department. Every staff role and provider trainees enter as learners; Media OS admin stays separate.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

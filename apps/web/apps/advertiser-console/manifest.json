@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Advertiser Console",
+  "short_name": "Advertiser Console",
+  "id": "/apps/advertiser-console/",
+  "start_url": "/apps/advertiser-console/",
+  "scope": "/apps/advertiser-console/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The advertiser-facing console where businesses run advertising on the platform \u2014 the business side of the Pepper Lists Advertise lane and Flywheel AI Advertising.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

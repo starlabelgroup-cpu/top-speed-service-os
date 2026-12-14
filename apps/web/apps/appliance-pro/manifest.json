@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Appliance Pro \u2014 Commercial Portal",
+  "short_name": "Appliance Pro",
+  "id": "/apps/appliance-pro/",
+  "start_url": "/apps/appliance-pro/",
+  "scope": "/apps/appliance-pro/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "COMMERCIAL only: the business portal for companies and facilities \u2014 service requests, agreements, and multi-unit work. Commercial work is priced by custom quote; the $99 diagnostic is residential-only and never appears here.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

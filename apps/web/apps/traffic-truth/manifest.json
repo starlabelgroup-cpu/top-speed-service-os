@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Traffic Truth \u2014 Visitor Verification",
+  "short_name": "Traffic Truth",
+  "id": "/apps/traffic-truth/",
+  "start_url": "/apps/traffic-truth/",
+  "scope": "/apps/traffic-truth/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Traffic Truth (PT-462, Ramone voice 2026-12-11 after reading 261 GA active users +38.83%): daily visitor verification \u2014 what GA active users means, bot vs real-customer signal checklist (engagement, pages/session, geography, source, device, repeat, actions, timing), Speedy interaction funnel visit t",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

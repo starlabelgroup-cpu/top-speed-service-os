@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Ad Studio",
+  "short_name": "Ad Studio",
+  "id": "/apps/ad-studio/",
+  "start_url": "/apps/ad-studio/",
+  "scope": "/apps/ad-studio/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The in-house ad system: campaigns are built here and move DRAFT \u2192 PENDING_APPROVAL \u2192 ACTIVE. Approving is owner-only \u2014 approving the house campaign (\"Refrigerator Repair \u2014 Speedy Booking Launch\") activates the Flywheel banner on the customer surfaces.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

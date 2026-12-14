@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 PulseStreet",
+  "short_name": "PulseStreet",
+  "id": "/apps/pulsestreet/",
+  "start_url": "/apps/pulsestreet/",
+  "scope": "/apps/pulsestreet/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The PulseStreet system (PT-423, built 2026-12-09 from Ramone\u2019s PulseStreet package \u2014 the base delivery network plus the Enterprise v2 layer, rebuilt into the Service OS on the one shared backend; not the Everywhere PulseStreet source-code surface, which is a separate feature of the Everywhere area).",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

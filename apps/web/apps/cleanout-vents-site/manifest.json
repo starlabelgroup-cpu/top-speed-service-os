@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Cleanout Vents",
+  "short_name": "Cleanout Vents",
+  "id": "/apps/cleanout-vents-site/",
+  "start_url": "/apps/cleanout-vents-site/",
+  "scope": "/apps/cleanout-vents-site/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Cleanout Vents partner website \u2014 dryer vent cleaning and full vent line cleanout. Call 954-931-7997.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Top Speed Local OS",
+  "short_name": "Top Speed Local OS",
+  "id": "/apps/local-os/",
+  "start_url": "/apps/local-os/",
+  "scope": "/apps/local-os/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The local face of the one Local OS + Marketing OS platform: local search directories, maps presence, listings and the reviews engine. Marketing OS is the other face of the same platform \u2014 the local websites, landing pages and city pages.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

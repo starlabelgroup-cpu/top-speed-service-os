@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Total Home Appliance",
+  "short_name": "Total Home Appliance",
+  "id": "/apps/total-home-appliance/",
+  "start_url": "/apps/total-home-appliance/",
+  "scope": "/apps/total-home-appliance/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Total Home Appliance satellite website \u2014 appliance services and booking.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

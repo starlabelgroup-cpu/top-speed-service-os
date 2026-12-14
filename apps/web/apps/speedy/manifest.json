@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Speedy \u2014 Customer AI",
+  "short_name": "Speedy",
+  "id": "/apps/speedy/",
+  "start_url": "/apps/speedy/",
+  "scope": "/apps/speedy/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The customer-facing AI \u2014 the platform's Assistant Manager: answers questions, reads photos for a preliminary diagnosis, and books through chat ONLY after summarizing the details and getting the customer's confirmation (the summary gate \u2014 nothing goes to the Service Setters without it). Status and an",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

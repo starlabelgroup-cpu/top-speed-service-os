@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Top Speed Sales OS",
+  "short_name": "Top Speed Sales OS",
+  "id": "/apps/sales-os/",
+  "start_url": "/apps/sales-os/",
+  "scope": "/apps/sales-os/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The FIRST Top Speed Sales OS platform \u2014 the OS platform for everything sales inside the Service OS. Its first sales vendor is Top Speed Appliances, the used-appliance shop at topspeedappliances.com: staff enter real used units (category, brand, model, condition grade LIKE_NEW/EXCELLENT/GOOD/FAIR, pr",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

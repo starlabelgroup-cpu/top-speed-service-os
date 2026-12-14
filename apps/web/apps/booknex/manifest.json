@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 BookNex \u2014 Architecture & Operations Layer",
+  "short_name": "BookNex",
+  "id": "/apps/booknex/",
+  "start_url": "/apps/booknex/",
+  "scope": "/apps/booknex/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "BookNex Super Codex (PT-430, built 2026-12-10) as a read-only architecture and operations layer over the live BookPOS and Service OS records \u2014 no parallel customer, partner, device, slot, booking or outbox database. The staff admin hub reads existing partners, devices (id, partner, vendor, model, ac",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

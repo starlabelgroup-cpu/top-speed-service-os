@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Marketing OS",
+  "short_name": "Marketing OS",
+  "id": "/apps/marketing-os/",
+  "start_url": "/apps/marketing-os/",
+  "scope": "/apps/marketing-os/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The in-house marketing agency hub, built on one taxonomy: 15 cities, 14 brands, 11 services, 7 symptoms. Pages, the Studio, and SEO all run from here.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

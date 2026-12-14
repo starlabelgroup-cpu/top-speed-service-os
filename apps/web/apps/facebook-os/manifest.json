@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Top Speed Facebook OS Manager",
+  "short_name": "Top Speed Facebook OS Manager",
+  "id": "/apps/facebook-os/",
+  "start_url": "/apps/facebook-os/",
+  "scope": "/apps/facebook-os/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The official Top Speed Appliance Facebook Page (Repair & Installation) integrated with the Service OS in both directions: OUT \u2014 a database-backed daily stream queue (7 slots a week: the 3 Top Speed Posts by Pepper series posts plus City Spotlight, Quick Tip, Rewards explainer and Review Invite rotat",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

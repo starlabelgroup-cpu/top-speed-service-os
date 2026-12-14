@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Exception Queue \u2014 Service Setters",
+  "short_name": "Exception Queue",
+  "id": "/apps/setter-exception-queue/",
+  "start_url": "/apps/setter-exception-queue/",
+  "scope": "/apps/setter-exception-queue/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Every open work order that needs office intervention, derived live from job state \u2014 never a hand-kept list: missed acceptance (an approved offer unaccepted after 60 minutes), late arrival (the appointment window passed with no arrival recorded), parts delay (awaiting parts over 48 hours), unresolved",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

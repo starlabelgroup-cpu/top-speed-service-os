@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Wave Growth \u2014 Finance, Customer 360, Reputation and Sales",
+  "short_name": "Wave Growth",
+  "id": "/apps/wave-growth/",
+  "start_url": "/apps/wave-growth/",
+  "scope": "/apps/wave-growth/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The PT-308 wave growth layer (PT-312, PT-315, PT-317, PT-318): finance summary (accounts receivable from open invoices, payment reconciliation, daily and monthly revenue from recorded payments, job profitability with honest cost notes, QuickBooks labeled connected-not-synced), the Customer 360 aggre",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

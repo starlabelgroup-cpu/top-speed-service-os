@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Publish Center",
+  "short_name": "Publish Center",
+  "id": "/apps/publish-center/",
+  "start_url": "/apps/publish-center/",
+  "scope": "/apps/publish-center/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The platform's publishing center \u2014 where published output is coordinated and the publish feed is reviewed.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

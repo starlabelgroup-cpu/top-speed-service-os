@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Layer 2 \u2014 2-Step Sign-In",
+  "short_name": "Layer 2",
+  "id": "/apps/layer2/",
+  "start_url": "/apps/layer2/",
+  "scope": "/apps/layer2/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The second sign-in step: after the password (and Speedy Verify, where the account requires it), a 6-digit code is emailed and entered to finish signing in. Email is the working channel; text codes wait on the Twilio upgrade and fall back to email honestly. The Master is never locked out.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

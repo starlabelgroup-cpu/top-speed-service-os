@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Stripe Dashboard",
+  "short_name": "Stripe Dashboard",
+  "id": "/apps/ext-stripe/",
+  "start_url": "/apps/ext-stripe/",
+  "scope": "/apps/ext-stripe/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The live Stripe account (Top Speed Appliance LLC): payments, and Settings \u2192 Payouts where the bank account is added \u2014 payouts stay disabled until that step is done. Outside the platform.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

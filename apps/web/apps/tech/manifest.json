@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Tech App \u2014 Company Tech",
+  "short_name": "Tech App",
+  "id": "/apps/tech/",
+  "start_url": "/apps/tech/",
+  "scope": "/apps/tech/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The Company Tech door of the Tech App: office-issued accounts for Top Speed\u2019s own technicians \u2014 their own jobs, stages and field work, feeding the one Service Setters dispatch pipeline.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

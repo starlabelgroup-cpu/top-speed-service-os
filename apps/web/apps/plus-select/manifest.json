@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Plus Select \u2014 Parts Update Center",
+  "short_name": "Plus Select",
+  "id": "/apps/plus-select/",
+  "start_url": "/apps/plus-select/",
+  "scope": "/apps/plus-select/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The parts price-book and inventory update system (PT-381, built 2026-12-08 at Ramone\u2019s direction; Plus Select is the update system\u2019s own name, not a distributor). Distributor price and stock updates for Marcone, Encompass, Parts Town, Sears PartsDirect and the partner distributor Appliance Plus Part",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

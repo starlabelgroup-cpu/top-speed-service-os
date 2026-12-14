@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Top Speed AdStream OS",
+  "short_name": "Top Speed AdStream OS",
+  "id": "/apps/adstream-os/",
+  "start_url": "/apps/adstream-os/",
+  "scope": "/apps/adstream-os/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Top Speed AdStream OS (APR-20261213-036, live 2026-12-13): one campaign, every format, every platform \u2014 video/stream/text/display formats, publishers, placements, creatives, decisioning with honest fill:false, events with dedup, analytics, integrations and signed webhooks, own repo and API. It carri",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

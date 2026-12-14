@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 System Navigator X",
+  "short_name": "System Navigator X",
+  "id": "/apps/navigator/",
+  "start_url": "/apps/navigator/",
+  "scope": "/apps/navigator/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "This guide: the staff-only AI navigator and directory for the whole platform. Ask where anything lives or how anything is done; it answers from the system map and deep-links you there. It explains and links \u2014 it never performs actions.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

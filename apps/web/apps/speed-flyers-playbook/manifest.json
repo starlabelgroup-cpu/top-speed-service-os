@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Speed Flyers Playbook Campaigns",
+  "short_name": "Speed Flyers Playbook Campaign",
+  "id": "/apps/speed-flyers-playbook/",
+  "start_url": "/apps/speed-flyers-playbook/",
+  "scope": "/apps/speed-flyers-playbook/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Speed Flyers Full Campaign Playbook (APR-20261214-003, Ramone \"Build Speed Flyers playbook campaigns\" 2026-12-14, live in FlyOS): 12 campaigns SF-01..SF-12 (Repair Before Replace, Neighborhood Service Day, Appliance/Laundry/Refrigerator Rescue, Landlord Express $45/$185, Second Opinion, Senior Savin",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Wave Platform \u2014 Desktop Organization, Portal Parity & Companies",
+  "short_name": "Wave Platform",
+  "id": "/apps/wave-platform/",
+  "start_url": "/apps/wave-platform/",
+  "scope": "/apps/wave-platform/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The PT-321 + PT-323 + PT-325 wave console (Ramone wave approved 2026-12-03, built 2026-12-10): the PT-325 main-menu standard linking every function to its real surface, a Today's operations strip computed from live records only, the honest PT-321 Customer Portal parity register (LIVE / PARTIAL / MIS",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

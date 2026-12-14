@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 LiveSphere \u2014 Live Commerce",
+  "short_name": "LiveSphere",
+  "id": "/apps/livesphere/",
+  "start_url": "/apps/livesphere/",
+  "scope": "/apps/livesphere/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "LiveSphere super live-commerce platform (APR-20261213-016/017/019, v3 live 2026-12-13, no-demo conversion APR-20261213-025): live sessions, seller studio, live-shop interface, universal cart with reserve-no-payment, merchant admin publishing, own repo and API. Real platform, honest empty states: no ",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

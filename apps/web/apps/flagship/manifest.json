@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Service OS Flagship",
+  "short_name": "Service OS Flagship",
+  "id": "/apps/flagship/",
+  "start_url": "/apps/flagship/",
+  "scope": "/apps/flagship/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The flagship platform home \u2014 every console, app, and customer surface hangs off this one domain and the shared Service OS backend.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

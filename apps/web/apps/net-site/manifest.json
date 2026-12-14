@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 TopSpeedAppliance.net \u2014 Customer Website",
+  "short_name": "TopSpeedAppliance.net",
+  "id": "/apps/net-site/",
+  "start_url": "/apps/net-site/",
+  "scope": "/apps/net-site/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The customer website: services, service areas, and the 131 published landing pages across 65 tri-county cities, with booking and portal login. Its bookings flow into the same Service OS setter queue.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

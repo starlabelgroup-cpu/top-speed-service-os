@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 TopSpeedApplianceRepair.com",
+  "short_name": "TopSpeedApplianceRepair.com",
+  "id": "/apps/topspeed-appliance-repair/",
+  "start_url": "/apps/topspeed-appliance-repair/",
+  "scope": "/apps/topspeed-appliance-repair/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Top Speed Appliance Repair satellite website.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

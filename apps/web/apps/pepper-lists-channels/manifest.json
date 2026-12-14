@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Pepper Lists Channel Connections",
+  "short_name": "Pepper Lists Channel Connectio",
+  "id": "/apps/pepper-lists-channels/",
+  "start_url": "/apps/pepper-lists-channels/",
+  "scope": "/apps/pepper-lists-channels/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Where Pepper Lists sellers connect the channels they sell and post on: SELL \u2014 Facebook Marketplace, Google Shopping, eBay, Etsy, Walmart; POST \u2014 TikTok, Facebook, YouTube, Instagram, X, LinkedIn, plus the search directories (Google Business Profile, Bing Places, and a general search-directories requ",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

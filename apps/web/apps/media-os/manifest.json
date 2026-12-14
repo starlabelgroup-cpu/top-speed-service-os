@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Media OS",
+  "short_name": "Media OS",
+  "id": "/apps/media-os/",
+  "start_url": "/apps/media-os/",
+  "scope": "/apps/media-os/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The media library behind publishing and the Academy: content records with statuses (Draft \u2192 In review \u2192 Approved \u2192 Published). The Academy curriculum is the library records tagged \"training-academy\". Library admin stays admin-gated.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

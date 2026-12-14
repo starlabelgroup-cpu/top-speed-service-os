@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 BookPOS \u2014 Booking & Qualification Terminals",
+  "short_name": "BookPOS",
+  "id": "/apps/bookpos/",
+  "start_url": "/apps/bookpos/",
+  "scope": "/apps/bookpos/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "BookPOS (PT-427, built 2026-12-10 from Ramone\u2019s three packages \u2014 BookPOS Mobile, Top Speed BookPOS Codex (kiosk layer) and the BookPOS partner/device baseline \u2014 integrated as ONE system on the Service OS backend). The Mobile layer is the field request pipeline: five BookPOS hats mapped onto the flee",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

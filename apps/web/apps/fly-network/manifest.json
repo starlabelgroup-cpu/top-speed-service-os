@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 FLY Network (FlyOS)",
+  "short_name": "FLY Network (FlyOS)",
+  "id": "/apps/fly-network/",
+  "start_url": "/apps/fly-network/",
+  "scope": "/apps/fly-network/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The owned-network serving layer (PT-375, built 2026-12-08, ported from the FLY Enterprise starter): placements keyed by placement key, campaigns reserved against a synthetic capacity of 100,000 outstanding impressions, serving that picks the least-progress ACTIVE campaign in a market and returns an ",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

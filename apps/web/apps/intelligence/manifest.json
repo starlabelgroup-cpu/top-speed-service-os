@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Top Speed Intelligence\u2122",
+  "short_name": "Top Speed Intelligence\u2122",
+  "id": "/apps/intelligence/",
+  "start_url": "/apps/intelligence/",
+  "scope": "/apps/intelligence/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The intelligence layer (PT-320, built 2026-12-04): the scoped assistants over the one Service OS record \u2014 AI Diagnostic, Speedy the customer AI, Turbo AI Powered Search, Inventory, Revenue, Marketing, Review and the Business Analyst \u2014 each reporting its true engine state from the live services. Cust",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 SpeedStation Super OS",
+  "short_name": "SpeedStation Super OS",
+  "id": "/apps/speedstation/",
+  "start_url": "/apps/speedstation/",
+  "scope": "/apps/speedstation/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "SpeedStation Super OS 3.0.0 (APR-20261214-012, Ramone \"Build full super system\" 2026-12-14, live same night; supersedes APR-20261214-001 build): network architecture (Top Connect/BookPOS/Speed Flyers/PulseStreet/TurboSearch/Service OS), equipment (SpeedTent/SpeedFlag/SpeedCounter/BookPOS Mobile/QR-N",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

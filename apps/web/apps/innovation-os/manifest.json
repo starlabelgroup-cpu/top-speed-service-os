@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Innovation OS \u2014 Portfolio Registry",
+  "short_name": "Innovation OS",
+  "id": "/apps/innovation-os/",
+  "start_url": "/apps/innovation-os/",
+  "scope": "/apps/innovation-os/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The enterprise innovation register: 900 numbered portfolio slots \u2014 500 recovered concept names plus 400 slots filled December 2, 2026 from the Innovation package themes and new concepts, each labeled by source. Search, category and stage filters, per-slot stage and research notes, JSON export, and t",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

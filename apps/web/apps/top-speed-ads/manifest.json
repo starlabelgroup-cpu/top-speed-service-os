@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Top Speed Ads",
+  "short_name": "Top Speed Ads",
+  "id": "/apps/top-speed-ads/",
+  "start_url": "/apps/top-speed-ads/",
+  "scope": "/apps/top-speed-ads/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Top Speed Ads is the name of the in-house ads system (the Ad Studio console): Flywheel AI Advertising campaigns built, approved and served on Top Speed's own surfaces. It adds first-touch attribution (UTM + Google/Meta/Microsoft click IDs captured on landing pages and attached to bookings), raw serv",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

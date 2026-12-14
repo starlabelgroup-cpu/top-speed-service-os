@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Top Speed 360 Care",
+  "short_name": "Top Speed 360 Care",
+  "id": "/apps/top-speed-360-care/",
+  "start_url": "/apps/top-speed-360-care/",
+  "scope": "/apps/top-speed-360-care/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Top Speed 360 Care (PT-424, built 2026-12-09 from Ramone\u2019s 360 Care package \u2014 the base scaffold plus the Enterprise v2 layer, rebuilt into the Service OS on the one shared backend as ONE system). Base layer: the package\u2019s 25 record modules (appliances, memberships, bookings, inspections, maintenance",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

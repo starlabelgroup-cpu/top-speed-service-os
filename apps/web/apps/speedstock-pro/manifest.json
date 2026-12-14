@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 SpeedStock Pro Parts \u2014 House Division Console",
+  "short_name": "SpeedStock Pro Parts",
+  "id": "/apps/speedstock-pro/",
+  "start_url": "/apps/speedstock-pro/",
+  "scope": "/apps/speedstock-pro/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The standalone console for SpeedStock Pro Parts, the house parts division of Parts Supply OS (division directed 2026-11-27; the surface was PT-381 flag F1, approved and built as PT-382 on 2026-12-08). SpeedStock Pro brands the same 186-part genuine OEM catalog and holds no prices or stock of its own",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

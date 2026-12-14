@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Porkbun",
+  "short_name": "Porkbun",
+  "id": "/apps/ext-porkbun/",
+  "start_url": "/apps/ext-porkbun/",
+  "scope": "/apps/ext-porkbun/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Registrar for topspeedserviceos.com and the newer domains; its DNS also carries the Resend email records. Outside the platform.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

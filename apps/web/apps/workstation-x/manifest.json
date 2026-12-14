@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Workstation X",
+  "short_name": "Workstation X",
+  "id": "/apps/workstation-x/",
+  "start_url": "/apps/workstation-x/",
+  "scope": "/apps/workstation-x/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The executive desktop launcher: every application and console as a tile grid in the manual\u2019s order \u2014 Navigator, ApplianceMan, Service OS, Book OS, Setters, Dispatchers, Field Pro, Network Pro, Ignition, CRM, SpeedStock and the rest \u2014 with the universal system search (Ctrl + K) answering from the sam",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

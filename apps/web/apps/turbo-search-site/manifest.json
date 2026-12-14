@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Turbo AI Powered Search \u2014 turbo.ai",
+  "short_name": "Turbo AI Powered Search",
+  "id": "/apps/turbo-search-site/",
+  "start_url": "/apps/turbo-search-site/",
+  "scope": "/apps/turbo-search-site/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The standalone home of Turbo AI Powered Search: the live Turbo Search engine (open-web answers plus local listings, the Top Speed network pinned first in near-me results and disclosed). The same embed runs on every flagship and satellite surface.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

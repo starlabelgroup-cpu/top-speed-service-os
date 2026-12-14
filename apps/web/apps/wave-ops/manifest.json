@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Wave Ops \u2014 Dispatch, Intake, Work Orders",
+  "short_name": "Wave Ops",
+  "id": "/apps/wave-ops/",
+  "start_url": "/apps/wave-ops/",
+  "scope": "/apps/wave-ops/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The PT-308 operations wave console (approved by Ramone 2026-12-03 as the full PT-308 wave): the dispatch board (today and upcoming jobs, the P1/P2 emergency and same-day lane, technician availability and workload, match-score ranking from dispatchOps that sorts only and never blocks \u2014 Service Setter",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

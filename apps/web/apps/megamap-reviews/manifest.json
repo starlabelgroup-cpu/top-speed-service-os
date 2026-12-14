@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Super MegaMap Pack Reviews",
+  "short_name": "Super MegaMap Pack Reviews",
+  "id": "/apps/megamap-reviews/",
+  "start_url": "/apps/megamap-reviews/",
+  "scope": "/apps/megamap-reviews/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Super MegaMap Pack Reviews (PT-469, Ramone 2026-12-11 16:53 EST daily user interactions + 16:54 EST Google/Bing/Apple addendum): map-pack presence + honest review engine. Verified GBP 16 reviews, canonical PEAE review link, Lauderhill competitor seed (Appliances N Things 4.7/178, CRS 4.6/265, Mega A",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

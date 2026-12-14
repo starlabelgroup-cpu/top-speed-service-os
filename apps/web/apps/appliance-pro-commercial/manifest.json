@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Appliance Pro Commercial \u2014 Service Network Site",
+  "short_name": "Appliance Pro Commercial",
+  "id": "/apps/appliance-pro-commercial/",
+  "start_url": "/apps/appliance-pro-commercial/",
+  "scope": "/apps/appliance-pro-commercial/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The commercial service network's public home: businesses book commercial service (doors to Appliance Pro), and commercial service companies and techs apply to join the network \u2014 equipment and areas picked with the tap-to-select system, applications land in the Service OS intake.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

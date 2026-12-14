@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Top Speed Centers \u2014 Pilot Console",
+  "short_name": "Top Speed Centers",
+  "id": "/apps/top-speed-centers/",
+  "start_url": "/apps/top-speed-centers/",
+  "scope": "/apps/top-speed-centers/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Top Speed Centers (P-120, Ramone voice approval 2026-12-11): walk-in centers where people buy appliances, water filters and parts \u2014 physical attraction points feeding bookings. Pilot ONE center inside/beside the planned office before leasing multiples; five-zone format (parts & filter wall, BookPOS ",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

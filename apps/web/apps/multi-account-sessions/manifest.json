@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Multi-Account Sessions & Handoffs",
+  "short_name": "Multi-Account Sessions & Hando",
+  "id": "/apps/multi-account-sessions/",
+  "start_url": "/apps/multi-account-sessions/",
+  "scope": "/apps/multi-account-sessions/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Ramone's rule: an account holder can go anywhere in the platforms while staying signed in \u2014 to any account, and any number of accounts at the same time \u2014 with no security risks and no conflicts. Each browser keeps a session vault: one entry per signed-in account, entered only when a final sign-in to",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

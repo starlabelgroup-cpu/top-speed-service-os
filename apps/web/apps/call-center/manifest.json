@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Call Center \u2014 Speedy Dialer",
+  "short_name": "Call Center",
+  "id": "/apps/call-center/",
+  "start_url": "/apps/call-center/",
+  "scope": "/apps/call-center/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The call-center workspace (PT-322) and the home of the Speedy.io AI dialer (adopted 2026-12-04): the call queue is the live Lead Center board, worked fastest-first by the recorded speed-to-lead. Telephony is DISABLED and there is deliberately no dial endpoint: outbound calling waits on the Twilio IS",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

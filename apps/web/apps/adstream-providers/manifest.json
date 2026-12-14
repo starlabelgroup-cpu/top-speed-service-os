@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 AdStream Providers (Top Speed Ads)",
+  "short_name": "AdStream Providers (Top Speed ",
+  "id": "/apps/adstream-providers/",
+  "start_url": "/apps/adstream-providers/",
+  "scope": "/apps/adstream-providers/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The provider layer of Top Speed Ads: the external ad-serving providers the platform can serve through \u2014 Kevel (API-first ad infrastructure), AdButler (multi-format serving), Google Ad Manager (publisher display + video), SpringServe by Magnite and FreeWheel (video/CTV). Phase 1 is a connection regis",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

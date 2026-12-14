@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Jobs OS \u2014 Applications Console",
+  "short_name": "Jobs OS",
+  "id": "/apps/jobs-os/",
+  "start_url": "/apps/jobs-os/",
+  "scope": "/apps/jobs-os/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Top Speed Jobs OS (Ramone directive 2026-12-11): the staff console where every application submitted through the public Jobs apply form (/jobs/apply -> POST /api/v1/jobs/apply) is reviewed and worked through the hiring pipeline NEW -> REVIEWING -> CONTACTED -> INTERVIEW -> OFFER -> HIRED -> ONBOARDI",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

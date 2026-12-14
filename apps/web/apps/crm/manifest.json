@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Top Speed CRM 360",
+  "short_name": "Top Speed CRM 360",
+  "id": "/apps/crm/",
+  "start_url": "/apps/crm/",
+  "scope": "/apps/crm/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Customer 360: every customer's record, communications log, and Speedy briefs. Customer email from the Email Manager files onto these records. Connected systems: Service Setters Book OS and the dispatch software work the same booking records; the Tech App (Speedy Pro) and the Field Pro mobile app rea",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

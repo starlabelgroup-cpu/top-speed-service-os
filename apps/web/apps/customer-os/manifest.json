@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Top Speed Customer OS \u2014 Customer Home",
+  "short_name": "Top Speed Customer OS",
+  "id": "/apps/customer-os/",
+  "start_url": "/apps/customer-os/",
+  "scope": "/apps/customer-os/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Customer OS flagship home (APR-20261214-027, Ramone approved 2026-12-14): one grouped customer front door for account/register, booking service at the locked residential offer ($99 diagnostic credited toward $210 flat labor, 90-day warranty, Mon-Fri 8am-7pm, (844) 460-7038), my appliances, bookings ",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

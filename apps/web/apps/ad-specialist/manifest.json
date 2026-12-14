@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Ad Specialist Accounts",
+  "short_name": "Ad Specialist Accounts",
+  "id": "/apps/ad-specialist/",
+  "start_url": "/apps/ad-specialist/",
+  "scope": "/apps/ad-specialist/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The account class for Top Speed's own ad specialists \u2014 the people who RUN the advertising (Google Search, Display and retargeting ads, Facebook ads, SEO marketing, and the in-house Flywheel system), fully separate from the advertiser marketplace accounts businesses hold. Specialists work in Marketin",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

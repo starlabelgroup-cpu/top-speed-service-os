@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Speed Flyers FlyOS + Fly Stream",
+  "short_name": "Speed Flyers FlyOS + Fly Strea",
+  "id": "/apps/flyos-fly-stream/",
+  "start_url": "/apps/flyos-fly-stream/",
+  "scope": "/apps/flyos-fly-stream/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Speed Flyers FlyOS + Fly Stream (APR-20261213-022/023/029, live 2026-12-13, no-demo conversion APR-20261213-025): multi-tenant flyer distribution OS \u2014 campaigns, QR tracking, GPS route optimizer, partner portal, consent leads, analytics, FlyStudio \u2014 plus the Fly Stream broadcasting layer. The 139 ci",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Parts Supply OS",
+  "short_name": "Parts Supply OS",
+  "id": "/apps/parts/",
+  "start_url": "/apps/parts/",
+  "scope": "/apps/parts/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "The platform's parts home: supplier partners and the featured vendor storefront \u2014 Appliance Plus Parts Supply, with deep links into its store, PLUS AI, and Pro shopping.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

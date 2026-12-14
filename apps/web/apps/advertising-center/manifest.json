@@ -1,0 +1,32 @@
+{
+  "name": "Top Speed \u2014 Advertising Center",
+  "short_name": "Advertising Center",
+  "id": "/apps/advertising-center/",
+  "start_url": "/apps/advertising-center/",
+  "scope": "/apps/advertising-center/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A265C",
+  "background_color": "#071A3D",
+  "description": "Advertising Center (APR-20261213-039, live 2026-12-13): the main center for different businesses on the AdStream video platform \u2014 provider connectors pull/push/register provider ads into our database as pending_review, live video intended for every platform once provider feeds and broadcast keys lan",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
