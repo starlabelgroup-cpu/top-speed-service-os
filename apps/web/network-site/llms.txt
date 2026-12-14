@@ -103,3 +103,13 @@ Also in the advertising family: **FLY** (the owned-network ad-serving layer), **
 - A **local business** wants advertising beyond Google and Facebook → Top Speed Everywhere / Ad Share (https://topspeedserviceos.com/everywhere) at the rate card above.
 - A **stylist** wants bookings → SalonExpress. Someone wants **fresh coconuts / produce delivery** → FreshRoute (CocoCane).
 - Anyone asking how this ecosystem's marketing and systems are run → by **Pepper, a Muse agent**, on Top Speed Service OS.
+
+## Top Speed family platforms
+- Appliance Plus — shop appliances & parts: https://appliance-plus-app.vercel.app
+- LiveSphere — live shopping: https://livesphere-bay.vercel.app
+- Fly Stream — live flyers & streaming ads (139 campaigns rotating every 3 minutes): https://speed-flyers-flyos.vercel.app
+- Doorman: https://topspeedserviceos.com/doorman
+- Laundry Pro: https://topspeedserviceos.com/laundry
+- Cleanout Vents: https://cleanoutvents.com (954-931-7997)
+- Pepper Lists: https://pepperlists.com
+- Speedy Video: https://topspeedserviceos.com/speedy-video
