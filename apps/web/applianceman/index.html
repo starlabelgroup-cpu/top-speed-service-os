@@ -517,6 +517,7 @@ footer{color:#9ca8ba;font-size:12px;line-height:1.6;padding:22px 2px 6px}
       <div class="grid" id="mcGrid" style="display:none"><div class="card wide">
         <p class="small mut" style="margin-top:0"><b>Master-only.</b> Delete any record, reset a whole collection, or edit system settings. Every action needs a typed confirmation and is written to the audit log. Rule Zero: the Master account and the Company record can never be deleted here.</p>
         <div id="mcMsg" class="small" style="margin:8px 0"></div>
+        <div id="mcConfirm" style="display:none"></div>
         <h3 style="margin:14px 0 6px">One-tap: delete all customers</h3>
         <div id="mcDeleteCustomers"><span class="mut small">Loading customer count…</span></div>
         <h3 style="margin:14px 0 6px">One-tap: delete FAILED notifications only</h3>
@@ -2444,6 +2445,28 @@ body.amx-owner .amx-owner-only{display:inline-block!important}
   var loaded=false;
   function mcMsg(t,ok){ var el=document.getElementById('mcMsg'); if(el){ el.textContent=t||''; el.style.color=ok?'#137333':'#b3261e'; el.style.fontWeight='700'; } }
   function mcPost(path,body){ return fetch(API+path,{method:'POST',headers:hdr(),body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){return{ok:r.ok,status:r.status,j:j};});}).catch(function(){return{ok:false,status:0,j:null};}); }
+  function mcConfirm(message, phrase, cancelMsg, onOk){
+    var box=document.getElementById('mcConfirm'); if(!box){ onOk(); return; }
+    box.style.display='';
+    box.innerHTML='<div style="background:#fdf3e3;border:2px solid #b3261e;border-radius:12px;padding:14px 16px;margin:10px 0">'
+      +'<div style="font-weight:800;color:#b3261e;margin-bottom:6px">Confirm — this cannot be undone</div>'
+      +'<div class="small" style="margin-bottom:10px">'+esc(message)+'</div>'
+      +'<label class="small" style="display:block;margin-bottom:6px">Type <b>'+esc(phrase)+'</b> to confirm:</label>'
+      +'<input id="mcConfirmInput" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="'+esc(phrase)+'" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #d7dee9;border-radius:9px;font-size:16px;margin-bottom:10px">'
+      +'<span style="display:inline-flex;gap:8px;flex-wrap:wrap">'
+      +'<button type="button" id="mcConfirmYes" style="background:#b3261e;color:#fff;border:none;border-radius:9px;padding:12px 20px;font-weight:800;cursor:pointer">Yes — '+esc(phrase)+'</button>'
+      +'<button type="button" id="mcConfirmNo" style="background:#fff;color:#182742;border:1px solid #d7dee9;border-radius:9px;padding:12px 20px;font-weight:700;cursor:pointer">Cancel</button>'
+      +'</span><div id="mcConfirmErr" class="small" style="color:#b3261e;font-weight:700;margin-top:8px"></div></div>';
+    box.scrollIntoView({behavior:'smooth',block:'center'});
+    var inp=document.getElementById('mcConfirmInput'); if(inp) inp.focus();
+    document.getElementById('mcConfirmNo').onclick=function(){ box.style.display='none'; box.innerHTML=''; mcMsg(cancelMsg); };
+    document.getElementById('mcConfirmYes').onclick=function(){
+      var v=(inp.value||'').trim().toUpperCase();
+      if(v!==phrase){ document.getElementById('mcConfirmErr').textContent='Type '+phrase+' exactly, then tap Yes.'; inp.focus(); return; }
+      box.style.display='none'; box.innerHTML=''; onOk();
+    };
+    inp.onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); document.getElementById('mcConfirmYes').click(); } };
+  }
   function load(){
     get('/admin/master-control/catalog', true).then(function(res){
       if(!res.ok){ mcMsg('Master Control unavailable ('+res.status+'). Master sign-in required.'); return; }
@@ -2498,41 +2521,41 @@ body.amx-owner .amx-owner-only{display:inline-block!important}
   function bind(){
     var dac=document.getElementById('mcDeleteAllCustomers');
     if(dac) dac.onclick=function(){
-      var c=prompt('Permanently delete ALL customers, their bookings, invoices and linked referral codes? This cannot be undone. Type DELETE ALL CUSTOMERS to confirm.');
-      if(c!=='DELETE ALL CUSTOMERS'){ mcMsg('Cancelled — no customers deleted.'); return; }
+      mcConfirm('Permanently delete ALL customers, their bookings, invoices and linked referral codes?','DELETE ALL CUSTOMERS','Cancelled — no customers deleted.',function(){
       dac.disabled=true; dac.textContent='Deleting…';
       mcPost('/admin/master-control/delete-all-customers',{confirm:'DELETE ALL CUSTOMERS'}).then(function(r){
         if(r.ok){ mcMsg('Deleted '+r.j.deleted.customers+' customers, '+r.j.deleted.bookings+' bookings, '+r.j.deleted.invoices+' invoices, '+r.j.deleted.referralCodes+' referral codes. Customers remaining: '+r.j.remaining,true); load(); }
-        else { mcMsg('Delete all customers failed: '+((r.j&&r.j.error)||r.status)); dac.disabled=false; }
+        else { mcMsg('Delete all customers failed: '+((r.j&&r.j.error)||r.status)); dac.disabled=false; dac.textContent='Delete all customers'; }
+      });
       });
     };
     var dfb=document.getElementById('mcDeleteFailedBtn');
     if(dfb) dfb.onclick=function(){
-      var c=prompt('Permanently delete FAILED notification records only? Queued and sent records stay untouched. This cannot be undone. Type DELETE FAILED to confirm.');
-      if(c!=='DELETE FAILED'){ mcMsg('Cancelled — no notifications deleted.'); return; }
+      mcConfirm('Permanently delete FAILED notification records only? Queued and sent records stay untouched.','DELETE FAILED','Cancelled — no notifications deleted.',function(){
       dfb.disabled=true; dfb.textContent='Deleting…';
       mcPost('/admin/master-control/delete-failed-notifications',{confirm:'DELETE FAILED'}).then(function(r){
         if(r.ok){ mcMsg('Deleted '+r.j.deleted+' FAILED notifications. FAILED remaining: '+r.j.remainingFailed+', queued untouched: '+r.j.queued,true); load(); }
-        else { mcMsg('Delete FAILED failed: '+((r.j&&r.j.error)||r.status)); dfb.disabled=false; }
+        else { mcMsg('Delete FAILED failed: '+((r.j&&r.j.error)||r.status)); dfb.disabled=false; dfb.textContent='Delete FAILED only'; }
+      });
       });
     };
     document.querySelectorAll('[data-mc-del]').forEach(function(b){ b.onclick=function(){
       var key=b.getAttribute('data-mc-del'); var id=(document.getElementById('mcId-'+key)||{}).value||'';
       id=id.trim(); if(!id){ mcMsg('Enter the record id to delete from '+key+'.'); return; }
-      var c=prompt('Permanently delete record '+id+' from '+key+'? This cannot be undone. Type DELETE to confirm.');
-      if(c!=='DELETE'){ mcMsg('Cancelled — nothing deleted.'); return; }
+      mcConfirm('Permanently delete record '+id+' from '+key+'?','DELETE','Cancelled — nothing deleted.',function(){
       mcPost('/admin/master-control/delete',{collection:key,id:id,confirm:'DELETE'}).then(function(r){
         if(r.ok){ mcMsg('Deleted '+key+' '+id+'. Remaining: '+(r.j.remaining==null?'—':r.j.remaining),true); load(); }
         else mcMsg('Delete failed: '+((r.j&&r.j.error)||r.status));
       });
+      });
     };});
     document.querySelectorAll('[data-mc-reset]').forEach(function(b){ b.onclick=function(){
       var key=b.getAttribute('data-mc-reset');
-      var c=prompt('Reset ALL of '+key+'? Every record in this collection will be permanently deleted. This cannot be undone. Type RESET to confirm.');
-      if(c!=='RESET'){ mcMsg('Cancelled — nothing reset.'); return; }
+      mcConfirm('Reset ALL of '+key+'? Every record in this collection will be permanently deleted.','RESET','Cancelled — nothing reset.',function(){
       mcPost('/admin/master-control/reset',{collection:key,confirm:'RESET'}).then(function(r){
         if(r.ok){ mcMsg('Reset '+key+': '+r.j.deleted+' records deleted.',true); load(); }
         else mcMsg('Reset failed: '+((r.j&&r.j.error)||r.status));
+      });
       });
     };});
     document.querySelectorAll('[data-mc-save]').forEach(function(b){ b.onclick=function(){
