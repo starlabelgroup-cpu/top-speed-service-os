@@ -1752,6 +1752,18 @@ export const SYSTEM_MAP_AREAS = [
     related: ['integrations', 'navigator', 'appliance-plus-os', 'livesphere', 'flyos-fly-stream', 'adstream-os', 'speedstation'],
     keywords: ['api gateway', 'api upgrade', 'openapi', 'swagger', 'postman', 'redoc', 'pagination', 'idempotency', 'area 128', 'apr-20261214-005'],
   },
+  {
+    id: 'customer-os',
+    name: 'Top Speed Customer OS — Customer Home (Area 129)',
+    group: 'Customer Surfaces',
+    location: 'topspeedserviceos.com/customer-os',
+    url: '/customer-os',
+    purpose: 'Customer OS flagship home (APR-20261214-027, Ramone approved 2026-12-14): one grouped customer front door for account/register, booking service at the locked residential offer ($99 diagnostic credited toward $210 flat labor, 90-day warranty, Mon-Fri 8am-7pm, (844) 460-7038), my appliances, bookings history, maintenance, support, favorites, app catalog and access requests, plus Appliance Plus, LiveSphere, Fly Stream, SpeedStation and Turbo Search. Honest gates: this page shows no customer, appliance, booking or favorite data signed out and invents none — personal sections open the signed-in customer account/app (/account, /app) or booking (/book); staff records stay in staff-only CRM (/crm); store/live/station persistence, stock, sellers and station opening remain gated on their platform credentials, real inventory/sellers, and written property permission/licensing/insurance as named on those platforms.',
+    access: 'Public customer home; personal account, appliance, booking, maintenance and favorite data require customer sign-in; CRM is staff-only',
+    actions: ['Register or sign in, then open the customer account/app', 'Book service or call (844) 460-7038 Mon-Fri 8am-7pm', 'Open appliances, bookings history, maintenance, support and favorites from the signed-in account', 'Browse the app catalog and request access through register/portal', 'Open Appliance Plus, LiveSphere, Fly Stream, SpeedStation, Turbo Search and Appliance Referral'],
+    related: ['book', 'customer-app', 'referral', 'crm', 'speedy', 'appliance-plus-os', 'livesphere', 'flyos-fly-stream', 'speedstation', 'turbo-search-site'],
+    keywords: ['customer os', 'customer home', 'my appliances', 'bookings history', 'maintenance', 'favorites', 'app catalog', 'access request', 'area 129', 'apr-20261214-027'],
+  },
 ];
 
 /* ------------------------------- HOW-TO procedures -------------------------------
