@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SpeedBoard OS — Top Speed Appliance Florida</title>
-<meta name="description" content="SpeedBoard OS: 12 appliance service boards SB-01 to SB-12 with real QR cards, consent-gated service requests and staff board management. $99 diagnostic credited toward $210 flat labor, Mon-Fri 8am-7pm, (844) 460-7038. Membership PROPOSED interest-only.">
+<meta name="description" content="SpeedBoard OS: 12 appliance service boards SB-01 to SB-12 with real QR cards, consent-gated service requests and staff board management. $99 diagnostic credited toward $210 flat labor, Mon-Fri 8am-7pm, (844) 460-7038. Service Membership coming soon, interest only — not available to buy yet.">
 <link rel="canonical" href="https://topspeedserviceos.com/speedboard-os">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#07130d;color:#f2f7f2}
@@ -22,13 +22,15 @@ input,select,textarea{width:100%;box-sizing:border-box;padding:11px;border-radiu
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #1f4d33;padding:7px;text-align:left;vertical-align:top}
 .chk{display:flex;gap:9px;align-items:flex-start;margin:12px 0}.chk input{width:auto;margin-top:3px}
 .hp{position:absolute;left:-9999px}
+input::placeholder,textarea::placeholder{color:#fff;opacity:1}
+.btn[disabled]{background:#123b24;color:#fff;cursor:not-allowed;opacity:1}
 </style>
 </head>
 <body>
 <main>
-<p><span class="tag">SPEEDBOARD OS · SB-01..SB-12 · APR-20261214-045</span></p>
+<p><span class="tag">SPEEDBOARD OS · SB-01..SB-12</span></p>
 <h1>SpeedBoard OS — scan, request, manage</h1>
-<p>Twelve appliance-only board slots, each with its own real QR card. Scanning a card records a scan event and opens that service. <b>A request below is not a confirmed appointment</b> — Top Speed contacts you to schedule and confirm. Locked offer: $99 diagnostic credited toward $210 flat labor · parts separate · no work without an approved written quote · Mon–Fri 8am–7pm · Florida · <a href="tel:+18444607038">(844) 460-7038</a>. SB-12 Service Membership is <b>PROPOSED — interest only</b>, not offered, sold or priced. Boards are placed only with written host permission.</p>
+<p>Twelve appliance-only board slots, each with its own real QR card. Scanning a card records a scan event and opens that service. <b>A request below is not a confirmed appointment</b> — Top Speed contacts you to schedule and confirm. Our offer: $99 diagnostic credited toward $210 flat labor · parts separate · no work without an approved written quote · Mon–Fri 8am–7pm · Florida · <a href="tel:+18444607038">(844) 460-7038</a>. SB-12 Service Membership is <b>coming soon — interest only</b>; it is not available to buy or enroll in yet and no price has been set. Boards are placed only with written host permission.</p>
 <p><a class="btn" href="/book?utm_source=speedboard-os&utm_medium=page&utm_campaign=book">Book Service</a><a class="btn alt" href="/speedboard">SpeedBoard placements</a><a class="btn alt" href="tel:+18444607038">Call (844) 460-7038</a></p>
 
 <h2>The 12 slots &amp; QR cards</h2>
@@ -70,7 +72,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px
 <h3>Analytics (events, not people — no revenue)</h3><div id="analyticsOut" class="small">—</div>
 <h3>Audit log (manager)</h3><div id="auditOut" class="small">—</div>
 </div>
-<p class="small muted">Gated exactly: no auto-dispatch (staff create the real Book OS booking), no parts checkout here (SB-03 opens Appliance Plus), no membership enrollment (PROPOSED), no payments taken by SpeedBoard, no automated email/SMS from intake.</p>
+<p class="small muted">Please note: SpeedBoard does not dispatch a technician automatically — our staff confirm every booking with you. There is no parts checkout here (SB-03 opens Appliance Plus), no membership enrollment while Service Membership is coming soon, no payments taken by SpeedBoard, and sending a request does not trigger automated email or text messages.</p>
 </section>
 </main>
 <script>
@@ -82,14 +84,15 @@ fetch(API+'/speedboard/catalog').then(function(r){return r.json();}).then(functi
   consentVersion=d.consentVersion;
   if(d.consentText)document.getElementById('consentText').textContent=d.consentText+' ('+d.consentVersion+')';
   var sel=document.getElementById('slot');
-  sel.innerHTML=d.catalog.map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.id)+' — '+esc(c.title)+'</option>';}).join('');
+  sel.innerHTML=d.catalog.map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.id)+' — '+esc(c.title)+(c.id==='SB-12'?' — coming soon (interest only, not for sale)':'')+'</option>';}).join('');
   var pre=new URLSearchParams(location.search).get('slot');
   if(pre&&d.catalog.some(function(c){return c.id===pre.toUpperCase();}))sel.value=pre.toUpperCase();
   document.getElementById('catalog').innerHTML=d.catalog.map(function(c){
-    return '<article class="card"><p><span class="tag">'+esc(c.id)+'</span> <span class="small muted">'+esc(c.status)+'</span></p>'
+    var soon=c.id==='SB-12';
+    return '<article class="card"><p><span class="tag">'+esc(c.id)+'</span>'+(soon?' <span class="small muted">Coming soon — interest only, not for sale</span>':'')+'</p>'
       +'<h3>'+esc(c.title)+'</h3><p><img alt="QR card '+esc(c.id)+' — scan to open '+esc(c.title)+'" src="'+esc(c.qrPngUrl)+'" width="132" height="132"></p>'
-      +'<p class="small muted">Scan: '+esc(c.scanUrl)+'</p>'
-      +'<p><a class="btn" href="'+esc(c.landing)+'">'+esc(c.cta)+'</a> <a class="btn alt" href="'+esc(c.qrPngUrl)+'" download>QR PNG</a></p></article>';
+      +(soon?'<p class="small muted">Service Membership is not available to buy or enroll in yet and no price has been set. You may send a request below to register your interest only.</p>':'')
+      +'<p>'+(soon?'<button class="btn" type="button" disabled aria-disabled="true">Coming soon</button>':'<a class="btn" href="'+esc(c.landing)+'">'+esc(c.cta)+'</a>')+' <a class="btn alt" href="'+esc(c.qrPngUrl)+'" download>QR PNG</a></p></article>';
   }).join('');
 }).catch(function(){document.getElementById('catalog').innerHTML='<p>Catalog could not load — book at <a href="/book">/book</a> or call (844) 460-7038.</p>';});
 
