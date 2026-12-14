@@ -5,6 +5,7 @@ import { authenticate, requireCompany, requireRole } from '../middleware/auth.js
 import { ROLES, STAFF_ROLES } from '../config/security.js';
 import {
   getNotificationSettings,
+  notifyEmailTest,
   notifyWhatsAppOfficeMessage,
   NOTIFICATION_SETTING_KEYS,
   whatsappEnabled,
@@ -68,7 +69,14 @@ router.get('/notifications/summary', ...staffOnly, (req, res) => {
   const gatedReasons = {};
   const dayAgo = Date.now() - 24 * 3600 * 1000;
   let last24h = 0;
+  let failedLast24h = 0;
+  let emailFailedLast24h = 0;
   for (const entry of entries) {
+    const recent = entry.createdAt && new Date(entry.createdAt).getTime() >= dayAgo;
+    if (recent && entry.status === 'FAILED') {
+      failedLast24h += 1;
+      if (entry.channel === 'email') emailFailedLast24h += 1;
+    }
     byStatus[entry.status] = (byStatus[entry.status] || 0) + 1;
     byChannel[entry.channel] = (byChannel[entry.channel] || 0) + 1;
     if (entry.status === 'GATED' && entry.reason) {
@@ -87,6 +95,12 @@ router.get('/notifications/summary', ...staffOnly, (req, res) => {
       sent: byStatus.SENT || 0,
       failed: byStatus.FAILED || 0,
       gated: byStatus.GATED || 0,
+      failedLast24h,
+      emailFailedLast24h,
+      // Failure alarm (APR-20261214-014): the OPS sweep alerts Ramone
+      // whenever this is true, so a broken email pipe never sits
+      // silent for days again.
+      alarm: emailFailedLast24h > 0,
     },
   });
 });
@@ -109,8 +123,8 @@ router.get('/notifications/health', ...staffOnly, async (req, res) => {
         ...health.email,
         note: (health.email.configured
           ? (health.email.fromVerifiedDomain
-            ? 'Sends from the verified updates subdomain.'
-            : 'WARNING: the From address is not on the verified updates subdomain — Resend rejects sends from unverified domains (topspeedappliance.net failed SPF/DKIM). Set EMAIL_FROM to service@updates.topspeedapplianceservice.com in the API environment.')
+            ? `Sends from a Resend-verified domain (${(health.email.verifiedDomains || []).join(', ')} — verified 2026-12-14, sending enabled).`
+            : `WARNING: the From address is not on a Resend-verified domain (${(health.email.verifiedDomains || []).join(', ')}). Resend rejects sends from unverified domains — set EMAIL_FROM to an address on a verified domain in the API environment.`)
           : 'RESEND_API_KEY is not set in the API environment — email entries gate as RESEND_NOT_CONFIGURED.')
           + chainNote(health.email.chain, 'sendgrid', 'SENDGRID_API_KEY'),
       },
@@ -207,6 +221,22 @@ router.post('/notifications/whatsapp/send', ...staffOnly, (req, res) => {
     reference: parsed.data.reference || null,
     source: 'NOTIFICATIONS_CONSOLE',
   });
+  return res.status(201).json({ data: publicEntry(entry) });
+});
+
+/* ------------------------------------------------------------------ */
+/* Controlled email test (APR-20261214-014). Staff-only; sends ONE   */
+/* test email to the signed-in user's own address — no recipient in  */
+/* the request, so it cannot mail anyone else. The entry drains     */
+/* through the real production Resend chain; read the result in the  */
+/* outbox (SENT + providerId = pipe proven, FAILED = exact error).   */
+/* ------------------------------------------------------------------ */
+router.post('/notifications/test-email', ...staffOnly, (req, res) => {
+  const to = req.user?.email;
+  if (!to) {
+    return res.status(400).json({ error: 'no_email_on_account', message: 'Your account has no email address to test to.' });
+  }
+  const entry = notifyEmailTest({ to, source: 'NOTIFICATIONS_CONSOLE' });
   return res.status(201).json({ data: publicEntry(entry) });
 });
 

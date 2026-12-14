@@ -523,13 +523,25 @@ export async function drainEntries(entries) {
   return summary;
 }
 
+// Resend-verified sending domains (verified 2026-12-14 via the Resend
+// domains API; all three sending-enabled). Update this list only from
+// a fresh Resend domains read — never from memory.
+export const VERIFIED_EMAIL_DOMAINS = [
+  'topspeedappliance.net',
+  'topspeedserviceos.com',
+  'updates.topspeedapplianceservice.com',
+];
+
 /**
  * Channel health for the staff Notifications console: configuration
  * PRESENCE only — no secret values ever leave the server. The email
  * `from` address is public sender identity, so it is reported as-is;
- * `fromVerifiedDomain` flags whether sends originate from the
- * SPF/DKIM-verified updates subdomain (the .net domain failed
- * verification, so a From on it means Resend will reject the send).
+ * `fromVerifiedDomain` flags whether sends originate from a
+ * Resend-verified domain. Verified 2026-12-14 (all sending enabled):
+ * topspeedappliance.net, topspeedserviceos.com, and
+ * updates.topspeedapplianceservice.com. The old updates-only check
+ * was stale — the .net domain verified 2026-11-16/17 and delivered
+ * mail Dec 8-11, yet the console still warned it would be rejected.
  * The SMS trial flag is NOT derivable from configuration — callers
  * pass the live probe result (twilioTrialState()): true = Twilio
  * reports a trial account, false = Twilio reports a full account,
@@ -548,7 +560,10 @@ export function channelHealth({ smsTrial = null } = {}) {
       provider: 'resend',
       configured: eChain.some((provider) => provider.configured),
       from: email.from,
-      fromVerifiedDomain: /@updates\.topspeedapplianceservice\.com>?\s*$/.test(email.from || ''),
+      verifiedDomains: VERIFIED_EMAIL_DOMAINS,
+      fromVerifiedDomain: VERIFIED_EMAIL_DOMAINS.some(
+        (domain) => new RegExp(`@${domain.replace(/\./g, '\\.')}>(\\s*)$|@${domain.replace(/\./g, '\\.')}$`).test((email.from || '').trim()),
+      ),
       chain: chainView(eChain),
     },
     sms: {

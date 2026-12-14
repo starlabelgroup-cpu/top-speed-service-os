@@ -1281,6 +1281,30 @@ export function notifyAppointmentReminder(booking, source = null) {
 }
 
 /**
+ * Controlled email pipe test (APR-20261214-014): queues ONE test email
+ * to the signed-in staff member's own address only — the route never
+ * accepts a recipient, so this cannot be used to mail anyone else.
+ * Delivery runs through the real production chain (Resend via the
+ * API environment key), so SENT + providerId proves the live pipe and
+ * FAILED carries the exact provider error.
+ */
+export function notifyEmailTest({ to, source = null }) {
+  return queueNotification({
+    channel: 'email',
+    template: 'EMAIL_TEST',
+    to,
+    source,
+    eventKey: `email-test:${createId()}`,
+    eventType: 'EMAIL_TEST',
+    payload: {
+      kind: 'EMAIL_TEST',
+      subject: 'Top Speed email test — notification pipe check',
+      message: 'This is the controlled email test Ramone approved on 2026-12-14. If you received it, the production email pipe (Resend, verified domain) is delivering. No action needed.',
+    },
+  });
+}
+
+/**
  * An office reply to a customer over WhatsApp (F7, 2026-11-20) —
  * queued by the staff compose endpoint (POST
  * /notifications/whatsapp/send), which owns the flag check. The
