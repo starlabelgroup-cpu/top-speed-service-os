@@ -1970,6 +1970,1133 @@ export function navigatorEntries() {
   return [...areas, ...howtos];
 }
 
+
+/* Database / API records links (Ramone, 2026-12-14 "Create links to
+ * databases. Module cards link to their database/API records, honest
+ * gated."). Every URL below was probed live signed-out on 2026-12-14
+ * and its gate label states exactly what it returned: staff endpoints
+ * 401 signed out (records load in the Navigator with the staff
+ * session token — never in the public Portal projection), public
+ * reads 200, unconfigured platform databases 503 not_configured.
+ * Areas with no records endpoint (the 8 external dashboards) carry
+ * no entry — no invented records, no fake counts. */
+export const AREA_RECORDS = {
+  "applianceman": [
+    {
+      "label": "Navigator Map records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/navigator/map",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Gateway Services records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/gateway/services",
+      "gate": "Live \u2014 public read (200)"
+    }
+  ],
+  "ai-search-manager": [
+    {
+      "label": "Ai Search Corpus records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/ai-search/corpus",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Ai Search Activity records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/ai-search/activity",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "ai-calendar": [
+    {
+      "label": "Ai Calendar Week records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/ai-calendar/week",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "wave-platform": [
+    {
+      "label": "Wave Platform Companies records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/wave-platform/companies",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "integrations": [
+    {
+      "label": "Integrations Registry records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/integrations/registry",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "call-center": [
+    {
+      "label": "Call Center Tracking records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/call-center/tracking",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "lead-center": [
+    {
+      "label": "Lead Center Board records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/lead-center/board",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "wave-ops": [
+    {
+      "label": "Wave Ops Dashboard records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/wave-ops/dashboard",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "communications": [
+    {
+      "label": "Communications Registry records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/communications/registry",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "campaigns": [
+    {
+      "label": "Campaign Engine Campaigns records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/campaign-engine/campaigns",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Campaign Engine Batches records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/campaign-engine/batches",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "direct": [
+    {
+      "label": "Direct Contacts records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/direct/contacts",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Direct Campaigns records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/direct/campaigns",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Direct Audit records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/direct/audit",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "geosearch": [
+    {
+      "label": "Geosearch Territories records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/geosearch/territories",
+      "gate": "Live \u2014 public read (200)"
+    }
+  ],
+  "ad-network": [
+    {
+      "label": "Ad Network Console records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/ad-network/console",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "fly-network": [
+    {
+      "label": "Fly Records records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/fly/records",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Fly Registry records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/fly/registry",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "everywhere": [
+    {
+      "label": "Everywhere Records records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/everywhere/records",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Everywhere Campaigns records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/everywhere/campaigns",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Everywhere Partners records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/everywhere/partners",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "pulsestreet": [
+    {
+      "label": "Pulsestreet Campaigns records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/pulsestreet/campaigns",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Pulsestreet Devices records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/pulsestreet/devices",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Pulsestreet Channels records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/pulsestreet/channels",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "top-speed-360-care": [
+    {
+      "label": "Care360 Memberships records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/care360/memberships",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Care360 Catalog records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/care360/catalog",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "laundromat-division": [
+    {
+      "label": "Laundry Orders records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/laundry/orders",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "bookpos": [
+    {
+      "label": "Bookpos Terminals records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/bookpos/terminals",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Bookpos Partners records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/bookpos/partners",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Bookpos Audit records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/bookpos/audit",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "booknex": [
+    {
+      "label": "Booknex Console records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/booknex/console",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "sensor-network": [
+    {
+      "label": "Sensor Devices records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/sensor/devices",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Sensor Readings records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/sensor/readings",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "discovery-os": [
+    {
+      "label": "Discovery Requests records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/discovery/requests",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Discovery Modules records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/discovery/modules",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "intelligence": [
+    {
+      "label": "Intelligence Hq Events records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/intelligence-hq/events",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Intelligence Hq Properties records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/intelligence-hq/properties",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "recovery": [
+    {
+      "label": "Recovery Board records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/recovery/board",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "ads-super-system": [
+    {
+      "label": "Ads Super System Registry records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/ads-super-system/registry",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Ads Super System Connectors records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/ads-super-system/connectors",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "os-directory": [
+    {
+      "label": "Os Directory records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/os-directory",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "turbo-boss": [
+    {
+      "label": "Management Reports records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/management/reports",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "oversight": [
+    {
+      "label": "Management Reports Summary records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/management/reports/summary",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "manager": [
+    {
+      "label": "Bookos Dispatch Board records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/bookos/dispatch-board",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "book-os": [
+    {
+      "label": "Bookings records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/bookings",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Bookos Customers records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/bookos/customers",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "email-manager": [
+    {
+      "label": "Bookos Inbox records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/bookos/inbox",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "link-center": [
+    {
+      "label": "Link Center Log records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/link-center/log",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "dispatch-dashboard": [
+    {
+      "label": "Bookos Dispatch Board records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/bookos/dispatch-board",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Bookos Capacity records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/bookos/capacity",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "setter-exception-queue": [
+    {
+      "label": "Bookos Exceptions records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/bookos/exceptions",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "setter-recovery-queues": [
+    {
+      "label": "Bookos Recovery Queues records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/bookos/recovery-queues",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "dispatch-capacity": [
+    {
+      "label": "Bookos Capacity records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/bookos/capacity",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "service-setters": [
+    {
+      "label": "Bookos Setter Queue records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/bookos/setter-queue",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "crm": [
+    {
+      "label": "Crm Customers records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/crm/customers",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Crm Pipeline records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/crm/pipeline",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "chats": [
+    {
+      "label": "Chats Sessions records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/chats/sessions",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "notifications": [
+    {
+      "label": "Notifications Summary records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/notifications/summary",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "track-console": [
+    {
+      "label": "Tracking Console records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/tracking/console",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "pro-booking": [
+    {
+      "label": "Bookings records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/bookings",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "work-time": [
+    {
+      "label": "Access Control Accounts records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/access-control/accounts",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "speedy-verify": [
+    {
+      "label": "Access Control Accounts records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/access-control/accounts",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "layer2": [
+    {
+      "label": "Auth Layer2 Status records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/auth/layer2/status",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "multi-account-sessions": [
+    {
+      "label": "Auth Sessions records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/auth/sessions",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "navigator": [
+    {
+      "label": "Navigator Map records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/navigator/map",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "workstation-x": [
+    {
+      "label": "Platform Surfaces records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/platform/surfaces",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "pepper-console": [
+    {
+      "label": "Pepper Console Reports records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/pepper-console/reports",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Pepper Ops Tasks records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/pepper-ops/tasks",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "platform-interconnect": [
+    {
+      "label": "Interconnect Registry records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/interconnect/registry",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "innovation-os": [
+    {
+      "label": "Os Directory records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/os-directory",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "finance": [
+    {
+      "label": "Finance Overview records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/finance/overview",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "payments": [
+    {
+      "label": "Payments Status records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/payments/status",
+      "gate": "Live \u2014 public read (200)"
+    }
+  ],
+  "sales-os": [
+    {
+      "label": "Sales Os Orders records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/sales-os/orders",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Sales Os Products records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/sales-os/products",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "wave-growth": [
+    {
+      "label": "Wave Growth Sales records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/wave-growth/sales",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "os-updates": [
+    {
+      "label": "Os Updates Platforms records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/os-updates/platforms",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Os Updates Cycles records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/os-updates/cycles",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "marketing-os": [
+    {
+      "label": "Marketing Os Admin Pages records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/marketing-os/admin/pages",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "local-os": [
+    {
+      "label": "Marketing Os Seo Pages records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/marketing-os/seo/pages",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "speed-local": [
+    {
+      "label": "Marketing Os Seo Queries records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/marketing-os/seo/queries",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "page-studio": [
+    {
+      "label": "Marketing Os Pages records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/marketing-os/pages",
+      "gate": "Live \u2014 public read (200)"
+    }
+  ],
+  "seo-dashboard": [
+    {
+      "label": "Marketing Os Seo Overview records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/marketing-os/seo/overview",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "google-accounts": [
+    {
+      "label": "Marketing Os Google Accounts records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/marketing-os/google-accounts",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "ad-studio": [
+    {
+      "label": "Ad Studio Campaigns records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/ad-studio/campaigns",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Ad Studio Creative Library records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/ad-studio/creative-library",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "facebook-os": [
+    {
+      "label": "Facebook Os Summary records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/facebook-os/summary",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Facebook Os Feed records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/facebook-os/feed",
+      "gate": "Live \u2014 public read (200)"
+    }
+  ],
+  "streaming-ads": [
+    {
+      "label": "Ads Os Stream records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/ads-os/stream",
+      "gate": "Live \u2014 public read (200)"
+    }
+  ],
+  "top-speed-ads": [
+    {
+      "label": "Ad Studio Campaigns records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/ad-studio/campaigns",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "ads-streaming": [
+    {
+      "label": "Ads Os Stream records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/ads-os/stream",
+      "gate": "Live \u2014 public read (200)"
+    }
+  ],
+  "adstream-providers": [
+    {
+      "label": "Ad Studio Providers records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/ad-studio/providers",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "insights": [
+    {
+      "label": "Insights Overview records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/insights/overview",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "flywheel": [
+    {
+      "label": "Flywheel Metrics records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/flywheel/metrics",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Flywheel Reviews records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/flywheel/reviews",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "media-os": [
+    {
+      "label": "Media Os Admin Content records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/media-os/admin/content",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Media Os Admin Assets records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/media-os/admin/assets",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "publish-center": [
+    {
+      "label": "Publishing Items records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/publishing/items",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Publishing Channels records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/publishing/channels",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "advertiser-console": [
+    {
+      "label": "Ad Studio My Campaigns records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/ad-studio/my-campaigns",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "advertiser-plans": [
+    {
+      "label": "Advertiser Plans records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/advertiser/plans",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "ad-specialist": [
+    {
+      "label": "Ad Studio My Overview records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/ad-studio/my-overview",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "academy": [
+    {
+      "label": "Academy Curriculum records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/academy/curriculum",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Academy Progress records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/academy/progress",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "pepper-lists": [
+    {
+      "label": "Pepper Lists Listings Public records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/pepper-lists/listings/public",
+      "gate": "Live \u2014 public read (200)"
+    },
+    {
+      "label": "Pepper Lists Catalog records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/pepper-lists/catalog",
+      "gate": "Live \u2014 public read (200)"
+    }
+  ],
+  "pepper-lists-channels": [
+    {
+      "label": "Pepper Lists Channels records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/pepper-lists/channels",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "review-moderation": [
+    {
+      "label": "Pepper Lists Reviews Admin records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/pepper-lists/reviews/admin",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "parts": [
+    {
+      "label": "Parts Parts records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/parts/parts",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Parts Suppliers records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/parts/suppliers",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Parts Purchase Orders records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/parts/purchase-orders",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "appliance-plus": [
+    {
+      "label": "Sales Os Products records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/sales-os/products",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "plus-select": [
+    {
+      "label": "Plus Select Inventory records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/plus-select/inventory",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "speedstock-pro": [
+    {
+      "label": "Speedstock Pro Catalog records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/speedstock-pro/catalog",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "referral": [
+    {
+      "label": "Referrals Admin Queue records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/referrals/admin/queue",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "network-site": [
+    {
+      "label": "Listings Providers records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/listings/providers",
+      "gate": "Live \u2014 public read (200)"
+    }
+  ],
+  "pro-tech": [
+    {
+      "label": "Workforce Registry records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/workforce/registry",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "appliance-pro-commercial": [
+    {
+      "label": "Commercial Work Orders records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/commercial/work-orders",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Commercial Accounts records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/commercial/accounts",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "speedy-pro": [
+    {
+      "label": "Provider Assignments records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/provider/assignments",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "tech": [
+    {
+      "label": "Provider Assignments records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/provider/assignments",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "tech-network": [
+    {
+      "label": "Provider Company records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/provider/company",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "provider-join": [
+    {
+      "label": "Listings Providers records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/listings/providers",
+      "gate": "Live \u2014 public read (200)"
+    }
+  ],
+  "flagship": [
+    {
+      "label": "Health records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/health",
+      "gate": "Live \u2014 public read (200)"
+    }
+  ],
+  "book": [
+    {
+      "label": "Bookos Slots records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/bookos/slots",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "customer-app": [
+    {
+      "label": "Connect Summary records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/connect/summary",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "appliance-connect-site": [
+    {
+      "label": "Connect Appliances records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/connect/appliances",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "turbo-search-site": [
+    {
+      "label": "Turbo Search Status records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/turbo-search/status",
+      "gate": "Live \u2014 public read (200)"
+    }
+  ],
+  "connect-pro": [
+    {
+      "label": "Pm Properties records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/pm/properties",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Pm Requests records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/pm/requests",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "appliance-pro": [
+    {
+      "label": "Commercial Work Orders records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/commercial/work-orders",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "net-site": [
+    {
+      "label": "Marketing Os Seo Pages records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/marketing-os/seo/pages",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "cleanout-vents": [
+    {
+      "label": "Bookings records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/bookings",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "explore": [
+    {
+      "label": "Geo Cities records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/geo/cities",
+      "gate": "Live \u2014 public read (200)"
+    }
+  ],
+  "speedy": [
+    {
+      "label": "Speedy Status records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/speedy/status",
+      "gate": "Live \u2014 public read (200)"
+    }
+  ],
+  "top-speed-centers": [
+    {
+      "label": "Bookpos Partners records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/bookpos/partners",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "partner-network": [
+    {
+      "label": "Pulsestreet Partnership Prospects records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/pulsestreet/partnership/prospects",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "jobs": [
+    {
+      "label": "Jobs Os Applications records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/jobs-os/applications",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "jobs-os": [
+    {
+      "label": "Jobs Os Applications records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/jobs-os/applications",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "traffic-truth": [
+    {
+      "label": "Insights Overview records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/insights/overview",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "seo-command": [
+    {
+      "label": "Marketing Os Seo Status records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/marketing-os/seo/status",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "turbofind": [
+    {
+      "label": "Turbofind Console records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/turbofind/console",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "megamap-reviews": [
+    {
+      "label": "Megamap Reviews Console records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/megamap-reviews/console",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    },
+    {
+      "label": "Megamap Reviews Content records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/megamap-reviews/content",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "approval-log": [
+    {
+      "label": "Approval Log Entries records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/approval-log/entries",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "rank-tracker": [
+    {
+      "label": "Rank Tracker Entries records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/rank-tracker/entries",
+      "gate": "Staff sign-in required \u2014 401 signed out; records load with your staff session"
+    }
+  ],
+  "api-gateway": [
+    {
+      "label": "Gateway records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/gateway",
+      "gate": "Live \u2014 public read (200)"
+    },
+    {
+      "label": "Openapi.Json records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/openapi.json",
+      "gate": "Live \u2014 public read (200)"
+    },
+    {
+      "label": "Docs records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/docs",
+      "gate": "Live \u2014 public read (200)"
+    }
+  ],
+  "appliance-plus-os": [
+    {
+      "label": "Catalog records",
+      "url": "https://appliance-plus-app.vercel.app/api/catalog",
+      "gate": "Gated \u2014 not_configured (503) until database/auth is configured; no records yet"
+    },
+    {
+      "label": "Inventory records",
+      "url": "https://appliance-plus-app.vercel.app/api/inventory",
+      "gate": "Gated \u2014 not_configured (503) until database/auth is configured; no records yet"
+    },
+    {
+      "label": "Order records",
+      "url": "https://appliance-plus-app.vercel.app/api/orders",
+      "gate": "Gated \u2014 not_configured (503) until database/auth is configured; no records yet"
+    },
+    {
+      "label": "Queue records",
+      "url": "https://appliance-plus-app.vercel.app/api/queues",
+      "gate": "Gated \u2014 not_configured (503) until database/auth is configured; no records yet"
+    }
+  ],
+  "livesphere": [
+    {
+      "label": "Product records",
+      "url": "https://livesphere-bay.vercel.app/api/products",
+      "gate": "Gated \u2014 not_configured (503) until database/auth is configured; no records yet"
+    },
+    {
+      "label": "Seller records",
+      "url": "https://livesphere-bay.vercel.app/api/sellers",
+      "gate": "Gated \u2014 not_configured (503) until database/auth is configured; no records yet"
+    },
+    {
+      "label": "Live session records",
+      "url": "https://livesphere-bay.vercel.app/api/sessions",
+      "gate": "Gated \u2014 not_configured (503) until database/auth is configured; no records yet"
+    }
+  ],
+  "flyos-fly-stream": [
+    {
+      "label": "Campaign records",
+      "url": "https://speed-flyers-flyos.vercel.app/api/campaigns",
+      "gate": "Gated \u2014 not_configured (503) until database/auth is configured; no records yet"
+    },
+    {
+      "label": "Partner records",
+      "url": "https://speed-flyers-flyos.vercel.app/api/partners",
+      "gate": "Gated \u2014 not_configured (503) until database/auth is configured; no records yet"
+    },
+    {
+      "label": "Agent records",
+      "url": "https://speed-flyers-flyos.vercel.app/api/agents",
+      "gate": "Gated \u2014 not_configured (503) until database/auth is configured; no records yet"
+    },
+    {
+      "label": "Lead records",
+      "url": "https://speed-flyers-flyos.vercel.app/api/leads",
+      "gate": "Gated \u2014 not_configured (503) until database/auth is configured; no records yet"
+    }
+  ],
+  "adstream-os": [
+    {
+      "label": "Campaign records",
+      "url": "https://top-speed-adstream-os.vercel.app/api/campaigns",
+      "gate": "Gated \u2014 not_configured (503) until database/auth is configured; no records yet"
+    },
+    {
+      "label": "Publisher records",
+      "url": "https://top-speed-adstream-os.vercel.app/api/publishers",
+      "gate": "Gated \u2014 not_configured (503) until database/auth is configured; no records yet"
+    },
+    {
+      "label": "Placement records",
+      "url": "https://top-speed-adstream-os.vercel.app/api/placements",
+      "gate": "Gated \u2014 not_configured (503) until database/auth is configured; no records yet"
+    },
+    {
+      "label": "Creative records",
+      "url": "https://top-speed-adstream-os.vercel.app/api/creatives",
+      "gate": "Gated \u2014 not_configured (503) until database/auth is configured; no records yet"
+    },
+    {
+      "label": "Analytics records",
+      "url": "https://top-speed-adstream-os.vercel.app/api/analytics",
+      "gate": "Gated \u2014 not_configured (503) until database/auth is configured; no records yet"
+    }
+  ],
+  "advertising-center": [
+    {
+      "label": "Campaign records",
+      "url": "https://top-speed-adstream-os.vercel.app/api/campaigns",
+      "gate": "Gated \u2014 not_configured (503) until database/auth is configured; no records yet"
+    },
+    {
+      "label": "Publisher records",
+      "url": "https://top-speed-adstream-os.vercel.app/api/publishers",
+      "gate": "Gated \u2014 not_configured (503) until database/auth is configured; no records yet"
+    }
+  ],
+  "speedstation": [
+    {
+      "label": "Station records",
+      "url": "https://speedstation-os.vercel.app/api/records?module=stations",
+      "gate": "Gated \u2014 not_configured (503) until database/auth is configured; no records yet"
+    },
+    {
+      "label": "Partner records",
+      "url": "https://speedstation-os.vercel.app/api/records?module=partners",
+      "gate": "Gated \u2014 not_configured (503) until database/auth is configured; no records yet"
+    },
+    {
+      "label": "Booking records",
+      "url": "https://speedstation-os.vercel.app/api/bookings",
+      "gate": "Gated \u2014 not_configured (503) until database/auth is configured; no records yet"
+    },
+    {
+      "label": "Analytics records",
+      "url": "https://speedstation-os.vercel.app/api/analytics",
+      "gate": "Gated \u2014 not_configured (503) until database/auth is configured; no records yet"
+    }
+  ],
+  "speed-flyers-playbook": [
+    {
+      "label": "Campaign records",
+      "url": "https://speed-flyers-flyos.vercel.app/api/campaigns",
+      "gate": "Gated \u2014 not_configured (503) until database/auth is configured; no records yet"
+    },
+    {
+      "label": "Playbook records",
+      "url": "https://speed-flyers-flyos.vercel.app/api/playbook",
+      "gate": "Live \u2014 public read (200)"
+    }
+  ]
+};
+
+export function areaRecords(areaId) {
+  return AREA_RECORDS[areaId] || [];
+}
+
 /** The directory payload for GET /navigator/map — the same source,
  *  grouped for the page. Carries no data beyond what staff already see. */
 export function systemMapPayload() {
@@ -1986,6 +3113,7 @@ export function systemMapPayload() {
         actions: area.actions || [],
         keywords: area.keywords || [],
         related: area.related || [],
+        records: areaRecords(area.id),
       })),
     })).filter((group) => group.areas.length),
     howtos: SYSTEM_HOWTOS.map((howto) => {

@@ -62,7 +62,15 @@ h2.sec{font-family:"Rajdhani";font-size:20px;margin:28px 0 6px;display:flex;alig
 .card .loc{font-size:12px;color:#B9CFF2;word-break:break-word}
 .card ul{margin:2px 0 0 16px;color:var(--mut);font-size:12.5px;line-height:1.6}
 .pill{font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:3px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--mut);white-space:nowrap;text-transform:uppercase}
-.card .openrow{margin-top:auto;padding-top:6px}
+.card .openrow{margin-top:auto;padding-top:6px;display:flex;gap:8px;flex-wrap:wrap}
+.reclinks{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.reclinks .rlabel{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#B9CFF2}
+.reclink{display:block;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:12.5px;font-weight:600}
+.reclink:hover{border-color:var(--blue)}
+.reclink .gate{display:block;color:var(--mut);font-size:11px;font-weight:400;margin-top:2px;line-height:1.45}
+#recViewer{position:fixed;inset:0;background:rgba(2,6,18,.82);z-index:90;display:none;align-items:center;justify-content:center;padding:16px}
+#recViewer .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;max-width:860px;width:100%;max-height:86vh;display:flex;flex-direction:column;padding:18px}
+#recViewer pre{overflow:auto;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
 .empty{background:var(--panel);border:1px dashed var(--line);border-radius:var(--rad);padding:22px;color:var(--mut);font-size:14px;line-height:1.6;margin-top:14px}
 .console{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:18px;margin-top:14px}
 .console h3{font-family:"Rajdhani";font-size:16px;margin-bottom:4px}
@@ -278,6 +286,7 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
   <div style="margin-top:8px">Top Speed Appliance LLC · System Navigator X — Top Speed Intelligence OS · Powered by ApplianceMan &amp; Top Speed Service OS · Staff only</div>
 </footer>
 
+<div id="recViewer" role="dialog" aria-modal="true"><div class="box"><h3 id="recTitle" style="font-family:Rajdhani;font-size:18px;margin-bottom:4px"></h3><div id="recGate" style="color:var(--mut);font-size:12.5px;margin-bottom:10px"></div><pre id="recBody">Loading records…</pre><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><a class="btn ghost sm" id="recRaw" href="#" target="_blank" rel="noopener">Open raw endpoint</a><button class="btn sm" id="recClose" type="button">Close</button></div></div></div>
 <script src="/layer2.js" defer></script>
 <script>
 var API = 'https://top-speed-service-os.vercel.app/api/v1';
@@ -394,14 +403,51 @@ var MAPDATA = null;
 function areaCard(a){
   var actions = (a.actions && a.actions.length)
     ? '<ul>' + a.actions.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '';
-  return '<div class="card" data-search="' + esc((a.name + ' ' + a.location + ' ' + a.purpose + ' ' + (a.actions || []).join(' ')).toLowerCase()) + '">' +
+  var recs = (a.records && a.records.length)
+    ? '<div class="reclinks"><span class="rlabel">Database / API records</span>' + a.records.map(function(r){
+        return '<a class="reclink" href="' + esc(r.url) + '" data-records="' + esc(r.url) + '" data-reclabel="' + esc(a.name + ' — ' + r.label) + '" data-recgate="' + esc(r.gate) + '">' + esc(r.label) + '<span class="gate">' + esc(r.gate) + '</span></a>';
+      }).join('') + '</div>' : '';
+  return '<div class="card" data-search="' + esc((a.name + ' ' + a.location + ' ' + a.purpose + ' ' + (a.actions || []).join(' ') + ' database api records').toLowerCase()) + '">' +
     '<h3>' + esc(a.name) + '</h3>' +
     '<div class="loc">' + esc(a.location) + '</div>' +
     '<p>' + esc(a.purpose) + '</p>' + actions +
-    '<div><span class="pill">' + esc(a.access) + '</span></div>' +
+    '<div><span class="pill">' + esc(a.access) + '</span></div>' + recs +
     '<div class="openrow"><a class="btn sm" href="' + esc(doorUrl(a.url)) + '"' + (isExternal(a.url) ? ' target="_blank" rel="noopener"' : '') + '>Open</a></div>' +
     '</div>';
 }
+
+/* Database / API records viewer: staff endpoints are fetched WITH the
+ * staff session token (a raw browser open would 401 — the token is not
+ * a cookie), gated platform endpoints answer their honest 503, and the
+ * raw endpoint link stays available. No records are ever invented. */
+function openRecords(url, label, gate){
+  var v = document.getElementById('recViewer');
+  document.getElementById('recTitle').textContent = label;
+  document.getElementById('recGate').textContent = gate + ' · ' + url;
+  document.getElementById('recRaw').href = url;
+  var body = document.getElementById('recBody');
+  body.textContent = 'Loading records…';
+  v.style.display = 'flex';
+  var opts = { headers: {} };
+  if (url.indexOf(API + '/') === 0 && tok()) opts.headers['Authorization'] = 'Bearer ' + tok();
+  fetch(url, opts).then(function(r){
+    return r.text().then(function(t){ return { status: r.status, t: t }; });
+  }).then(function(res){
+    var shown = res.t;
+    try { shown = JSON.stringify(JSON.parse(res.t), null, 2); } catch(e){}
+    if (shown.length > 20000) shown = shown.slice(0, 20000) + '\n… (truncated in viewer — open the raw endpoint for the full payload)';
+    body.textContent = 'HTTP ' + res.status + '\n' + shown;
+  }).catch(function(){
+    body.textContent = 'Could not fetch this endpoint from the browser (network/CORS). Gate state: ' + gate + '. Use “Open raw endpoint” to see its live answer.';
+  });
+}
+document.addEventListener('click', function(ev){
+  var a = ev.target && ev.target.closest ? ev.target.closest('[data-records]') : null;
+  if (a){ ev.preventDefault(); openRecords(a.getAttribute('data-records'), a.getAttribute('data-reclabel'), a.getAttribute('data-recgate')); return; }
+  if (ev.target && (ev.target.id === 'recClose' || ev.target.id === 'recViewer')){
+    document.getElementById('recViewer').style.display = 'none';
+  }
+});
 function renderDirectory(filter){
   var zone = document.getElementById('dirZone');
   if (!MAPDATA){ zone.innerHTML = '<div class="empty">The directory could not be loaded — refresh to try again.</div>'; return; }
