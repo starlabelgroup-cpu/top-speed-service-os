@@ -426,14 +426,18 @@
        wide viewports, so its in-flow .bnav can float above the viewport
        bottom, and the dock must align to where the bar actually is. */
     var bar = 0;
-    var sb = document.querySelector('.stickybar');
-    if (sb && dockH(sb) && window.getComputedStyle(sb).display !== 'none') {
-      bar = Math.max(0, window.innerHeight - Math.round(sb.getBoundingClientRect().top));
+    /* P-149 D-150 Guide persistence: only a bar actually docked at the
+       viewport bottom counts. An in-flow .stickybar/.bnav scrolled past
+       (rect.top << 0) previously made bar = innerHeight + scroll offset,
+       pushing the Guide pill off the top of the screen after one scroll
+       (blue sliver only). Clamp to a real bottom dock. */
+    function dockedBar(el) {
+      if (!el || !dockH(el) || window.getComputedStyle(el).display === 'none') return 0;
+      var r = el.getBoundingClientRect();
+      if (r.bottom <= window.innerHeight - 4 || r.top < 0 || r.top >= window.innerHeight) return 0;
+      return Math.min(180, Math.max(0, window.innerHeight - Math.round(r.top)));
     }
-    if (!bar) {
-      var bn = document.querySelector('.bnav');
-      if (bn && dockH(bn)) bar = Math.max(0, window.innerHeight - Math.round(bn.getBoundingClientRect().top));
-    }
+    bar = dockedBar(document.querySelector('.stickybar')) || dockedBar(document.querySelector('.bnav'));
     /* P-106 mobile grid (<=760px): two measured rows above the bar so no
        pill overlaps another or clips at 390px. With a widget Ask Speedy:
        left column Offers (row A) / Guide (row B), right column Ask Speedy
@@ -492,8 +496,8 @@
          the class says nothing about where the pill sits. The left-corner
          pill is anchored at left:16px; the center-docked pill is not. */
       var pr = pill.getBoundingClientRect();
-      if (pr.left <= 40) {
-        var pillTop = Math.max(0, window.innerHeight - Math.round(pr.top));
+      if (pr.left <= 40 && pr.top >= 0 && pr.bottom <= window.innerHeight + 4) {
+        var pillTop = Math.min(220, Math.max(0, window.innerHeight - Math.round(pr.top)));
         if (pillTop > base) base = pillTop;
       }
     }
@@ -501,7 +505,7 @@
     var chipH = dockH(chip);
     if (chip && chipH) chip.style.bottom = (base + GAP) + 'px';
     var chipTop = chipH ? base + GAP + chipH : 0;
-    var guideBottom = chipH ? chipTop + GAP : base + 12;
+    var guideBottom = Math.min(chipH ? chipTop + GAP : base + 12, Math.max(12, window.innerHeight - 140)); /* P-149 D-150: Guide never leaves the viewport */
     btn.style.bottom = 'calc(' + guideBottom + 'px + env(safe-area-inset-bottom,0px))';
     var btnH = dockH(btn) || 45;
     var cards = root.querySelectorAll('.sg-card');
