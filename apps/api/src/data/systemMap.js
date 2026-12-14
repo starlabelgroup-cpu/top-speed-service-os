@@ -1776,6 +1776,18 @@ export const SYSTEM_MAP_AREAS = [
     related: ['navigator', 'applianceman', 'customer-os', 'flagship', 'book'],
     keywords: ['web apps', 'separate apps', 'installable', 'pwa', 'manifest', 'launcher', 'home screen', 'area 130', 'apr-20261214-028'],
   },
+  {
+    id: 'speedboard',
+    name: 'SpeedBoard SB-01..SB-12 (Area 131)',
+    group: 'Marketing & Growth',
+    location: 'topspeedserviceos.com/speedboard — FlyOS #speedboard, AdStream #speedboard-placement, SpeedStation #speedboard-tent',
+    url: '/speedboard',
+    purpose: 'SpeedBoard full SB-01..SB-12 (APR-20261214-045, Ramone approved full 2026-12-14, Leg C integration): twelve board placements (tent header, counter, A-frame, PulseStreet screen, laundromat, property-manager, appliance store, community, senior community, new homeowner, referral, membership) wired into FlyOS rotation/playbook (/api/speedboard-integration 3-minute slate), AdStream placement inventory (decision serving gated on admin publisher/placement rows + DATABASE_URL/ADSTREAM_ADMIN_KEY), PulseStreet SB-04 screen feed (partner screens permission-gated, none claimed live) and the SpeedStation tent. Ready, NOT launched: no board placed, printed, sold or counted until written host permission/permit, print budget and Ramone launch; membership tiers/pricing PROPOSED — not adopted, not sellable; impressions never invented. Locked offer on boards $99 diagnostic credited / $210 labor / 90-day / Mon-Fri 8-7 / (844) 460-7038 (SB-06 $45/$185).',
+    access: 'Public flagship page and FlyOS/SpeedStation sections; AdStream placement inventory staff/business only',
+    actions: ['Open /speedboard and review SB-01..SB-12', 'Check FlyOS /api/speedboard-integration returns 12 boards', 'Name permission/print/launch gates before placing any board or selling membership'],
+    related: ['flyos-fly-stream', 'adstream-os', 'speedstation', 'speed-flyers-playbook'],
+    keywords: ['speedboard', 'speed board', 'sb-01', 'boards', 'membership proposed', 'area 131', 'apr-20261214-045'],
+  },
 ];
 
 /* ------------------------------- HOW-TO procedures -------------------------------
