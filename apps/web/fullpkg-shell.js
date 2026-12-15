@@ -161,7 +161,7 @@ function collect(){
       if(el.id&&HOME_MAP[el.id])cur=HOME_MAP[el.id];
       else if(el.classList&&el.classList.contains('tse-panel'))cur='Apps & Ecosystem';
       else if(el.hasAttribute&&(el.hasAttribute('data-appliance-plus-snippet')||el.hasAttribute('data-livesphere-snippet')||el.hasAttribute('data-fly-stream-snippet')||el.hasAttribute('data-speedstation-snippet')||el.hasAttribute('data-web-apps-snippet')))cur='Apps & Ecosystem';
-      else if(el.tagName==='FOOTER')cur='Apps & Ecosystem';
+      else if(el.tagName==='FOOTER')cur='Footer & Platform';
       blocks.push({el:el,panel:cur});
     });
   }else{
@@ -183,12 +183,13 @@ function collect(){
           var nm2=headingName(el,el.id||'Section');
           if(used[nm2])nm2=nm2+' '+(++used[nm2]);else used[nm2]=1;
           blocks.push({el:el,panel:nm2});
-        }else blocks.push({el:el,panel:'Overview'});
+        }else if(el.tagName==='FOOTER')blocks.push({el:el,panel:'Footer & Platform'});
+        else blocks.push({el:el,panel:'Overview'});
       });
     }else{
       Array.prototype.forEach.call(document.body.children,function(el){
         if(el===bar||el===drop||el.matches(skipSel))return;
-        blocks.push({el:el,panel:'Overview'});
+        blocks.push({el:el,panel:el.tagName==='FOOTER'?'Footer & Platform':'Overview'});
       });
     }
   }
