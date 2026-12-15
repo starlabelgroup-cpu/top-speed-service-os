@@ -68,4 +68,4 @@ fetch('https://top-speed-service-os.vercel.app/api/v1/pulsestream/catalog').then
 fetch('https://top-speed-service-os.vercel.app/api/v1/pulsestream/health').then(function(r){return r.json()}).then(function(d){
  document.getElementById('gt').innerHTML=d.gates.map(function(g){return '<div class="card"><h3>'+esc(g.id)+'</h3><p><span class="pill y">'+esc(g.status)+'</span></p><p>'+esc((g.missing_env||[]).join(', ')||'—')+'</p></div>'}).join('');
 });
-</script></body></html>
+</script><script src="/fullpkg-shell.js?v=129" defer data-fullpkg-shell="APR-20261215-008"></script></body></html>
