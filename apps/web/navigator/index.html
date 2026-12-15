@@ -129,6 +129,19 @@ details.howto .note{color:var(--txt);font-size:13px;line-height:1.6;margin-top:1
 details.howto .where{margin-top:10px}
 footer{max-width:1060px;margin:30px auto 0;padding:18px 16px 30px;color:var(--mut);font-size:12.5px;line-height:1.7;border-top:1px solid var(--line)}
 footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
+
+/* APR-20261215 Navigator search super setup: sticky console, results scroll inside, pill clearance */
+main{padding-bottom:190px}
+#searchPanel{position:sticky;top:8px;z-index:30;max-height:calc(100dvh - 200px);display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+#mapResults{overflow-y:auto;min-height:0;flex:1;padding-right:2px;scroll-padding-bottom:24px}
+.navsearch{display:flex;gap:8px;align-items:stretch}
+.navsearch input{flex:1;min-width:0;scroll-margin-bottom:190px}
+#mapSearchClear{flex:none;background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:0 16px;font-weight:700;cursor:pointer;font-family:Inter}
+#mapSearchClear:hover{border-color:var(--blue)}
+.sres{cursor:pointer}
+.sres:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.searchhint{font-size:12px;color:var(--mut);margin-top:8px}
+@media(max-width:640px){#searchPanel{max-height:calc(100dvh - 210px)}main{padding-bottom:210px}}
 </style>
 <link rel="stylesheet" href="/fonts.css">
 </head>
@@ -162,10 +175,10 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
   <div id="staffZone" style="display:none">
     <div class="console" id="searchPanel">
       <h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3" stroke="#E8322E"/></svg>Search the system map</h3>
-      <p class="small mut">Every console and procedure in one search — ranked as you type, straight from the live system map (<span id="searchMapCounts">130 areas · 11 procedures</span>). Press <b>/</b> anywhere on this page to jump here; arrow keys move through the results, Enter opens, Esc clears.</p>
+      <p class="small mut">Every console and procedure in one search — ranked as you type, straight from the live system map (<span id="searchMapCounts">134 areas · 11 procedures</span>). Press <b>/</b> anywhere on this page to jump here; arrow keys move through the results, Enter opens, Esc clears.</p>
       <div class="navsearch">
-        <input id="mapSearch" type="text" placeholder="Search consoles and procedures — try “ads”, “fly”, “email manager”, “verify code”…" autocomplete="off" aria-label="Search the system map">
-        <div class="scount" id="mapSearchCount" aria-live="polite"></div>
+        <input id="mapSearch" type="text" placeholder="Search consoles and procedures — try “ads”, “fly”, “email manager”, “verify code”…" autocomplete="off" aria-label="Search the system map"><button id="mapSearchClear" type="button" aria-label="Clear search">Clear</button>
+        <div class="scount" id="mapSearchCount" aria-live="polite"></div><div class="searchhint">Type to search 134 areas live · ↑↓ move · Enter opens · Esc clears</div>
       </div>
       <div class="catchips" id="catChips" role="group" aria-label="Filter the directory and search by category">
         <button class="catchip on" type="button" data-cat="All">All</button>
@@ -659,13 +672,15 @@ var searchActive = -1;
 function searchResultRow(x){
   var e = x.e;
   var grp = e.kind === 'area' ? e.group + (e.cat && e.cat !== 'All' ? ' · ' + e.cat : '') : 'Procedure — done in ' + (e.areaName || 'the console');
-  return '<div class="sres"><div class="smain"><h4>' + esc(e.name) + '</h4>' +
+  return '<div class="sres" tabindex="0" role="link" aria-label="Open ' + esc(e.name) + '"><div class="smain"><h4>' + esc(e.name) + '</h4>' +
     '<div class="sgrp">' + esc(grp) + '</div><p>' + esc(e.purpose) + '</p></div>' +
     '<div class="open"><a class="btn sm" data-slink href="' + esc(doorUrl(e.url)) + '"' + (isExternal(e.url) ? ' target="_blank" rel="noopener"' : '') + '>Open</a></div></div>';
 }
 function wireSearchRows(){
   Array.prototype.forEach.call(document.querySelectorAll('#mapResults .sres'), function(row, i){
     row.addEventListener('mouseenter', function(){ setSearchActive(i); });
+    row.addEventListener('click', function(ev){ if (!ev.target.closest('a')){ var l=row.querySelector('[data-slink]'); if(l) l.click(); } });
+    row.addEventListener('keydown', function(ev){ if(ev.key==='Enter'){ ev.preventDefault(); var l=row.querySelector('[data-slink]'); if(l) l.click(); } });
   });
 }
 function setSearchActive(i){
@@ -682,7 +697,7 @@ function runMapSearch(){
   var q = input.value.trim();
   searchActive = -1;
   if (!q){ zone.innerHTML = ''; count.textContent = ''; return; }
-  if (!SEARCH_INDEX.length){ zone.innerHTML = ''; count.textContent = 'The system map is still loading…'; return; }
+  if (!SEARCH_INDEX.length){ count.textContent = 'System map not loaded yet — retrying…'; zone.innerHTML = '<div class="sempty">Search index is loading from the live system map. <button class="btn sm" type="button" id="mapRetry">Retry now</button></div>'; var rb=document.getElementById('mapRetry'); if(rb) rb.addEventListener('click', function(){ boot(); setTimeout(runMapSearch, 900); }); if(!window.__navRetried){ window.__navRetried=true; boot(); setTimeout(runMapSearch, 1200); } return; }
   var res = navSearch(SEARCH_INDEX, q, 8);
   if (activeCat !== 'All'){
     res = {
@@ -707,6 +722,7 @@ function runMapSearch(){
   if (res.procedures.length) html += '<div class="sgroup">Procedures</div>' + res.procedures.map(searchResultRow).join('');
   zone.innerHTML = html;
   wireSearchRows();
+  if (document.querySelectorAll('#mapResults .sres').length) setSearchActive(0);
 }
 
 /* ── Boot ───────────────────────────────────────────────────── */
@@ -774,14 +790,16 @@ Array.prototype.forEach.call(document.querySelectorAll('#catChips .catchip'), fu
   });
 });
 document.getElementById('mapSearch').addEventListener('input', runMapSearch);
+document.getElementById('mapSearchClear').addEventListener('click', function(){ var i=document.getElementById('mapSearch'); i.value=''; runMapSearch(); i.focus(); });
+document.getElementById('mapSearch').addEventListener('focus', function(ev){ ev.target.scrollIntoView({block:'center', behavior:'smooth'}); });
 document.getElementById('mapSearch').addEventListener('keydown', function(ev){
   var rows = document.querySelectorAll('#mapResults .sres');
   if (ev.key === 'ArrowDown'){ ev.preventDefault(); if (rows.length) setSearchActive(searchActive + 1); }
   else if (ev.key === 'ArrowUp'){ ev.preventDefault(); if (rows.length) setSearchActive(searchActive - 1); }
   else if (ev.key === 'Enter'){
-    if (searchActive >= 0 && rows[searchActive]){
+    if (rows.length){
       ev.preventDefault();
-      var link = rows[searchActive].querySelector('[data-slink]');
+      var link = rows[Math.max(0, searchActive)].querySelector('[data-slink]');
       if (link) link.click();
     }
   }
