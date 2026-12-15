@@ -13,7 +13,7 @@
  * Bump CACHE_VERSION whenever the shell changes so old caches are purged
  * on activate.
  */
-const CACHE_VERSION = 'v124'; // P-152 sticky-slice + Guide/pill clearance shell change
+const CACHE_VERSION = 'v125'; // APR-20261215-001 player overlap/clip fix shell change
 const SHELL_CACHE = `top-speed-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `top-speed-runtime-${CACHE_VERSION}`;
 
