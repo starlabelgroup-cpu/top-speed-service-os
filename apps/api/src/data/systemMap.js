@@ -1836,6 +1836,18 @@ export const SYSTEM_MAP_AREAS = [
     related: ['approval-log','applianceman'],
     keywords: ['pepper tasks','task system','tasks','ledger','area 135'],
   },
+  {
+    id: 'speed-indexnow',
+    name: 'Speed IndexNow — Super SEO Platform (Area 136)',
+    group: 'Marketing & Growth',
+    location: 'topspeedserviceos.com/speed-indexnow — API /api/v1/speed-indexnow/health + /console + /submit staff gated',
+    url: '/speed-indexnow',
+    purpose: 'Ramone 2026-12-15: Create a super SEO platform called speed indexnow to manage all SEO. One staff console for all SEO: real IndexNow submission (owned hosts only, api.indexnow.org + Bing, acceptance reported exactly, submitted is not indexed), host/sitemap/robots/llms registry with verified counts, Google Search Console flagship validation + .net indexing state, Bing Places PIN, Apple Business Connect, GBP/LSA state, 131 landing pages / 65 Florida cities / 12 matcher cities, city rank and MegaMap links, work queue and honest gates. Florida only, SEO only until SEO mastered, real reviews only, public address hidden, locked $99/$210 facts.',
+    access: 'Staff only; submit staff-gated; GBP/Bing PIN/Apple/LSA verifications Ramone-only',
+    actions: ['Open /speed-indexnow and pick a category from the Menu dropdown', 'Submit changed owned URLs to IndexNow same day', 'Check sitemap counts, engine states, city coverage and the work queue', 'Never claim indexed or ranking from a submission acceptance'],
+    related: ['rank-tracker', 'megamap-reviews', 'seo-command', 'applianceman'],
+    keywords: ['speed indexnow', 'seo', 'indexnow', 'search console', 'bing', 'sitemap', 'city pages', 'rank', 'area 136'],
+  },
 ];
 
 

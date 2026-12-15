@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speed IndexNow — Super SEO Platform — Top Speed Service OS</title><meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#060d1d;color:#eef3ff}
+header{padding:18px;background:#0b1d33;border-bottom:3px solid #e5161a;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+h1{margin:0;font-size:26px;letter-spacing:.5px}h1 .red{color:#ff4d57}.sub{color:#b9c7e6;margin:4px 0 0}
+main{padding:16px;max-width:1180px;margin:auto}
+select,input,textarea,button{padding:11px;border-radius:10px;border:1px solid #345;background:#0e2242;color:#fff;font:inherit}
+button{background:#e5161a;border:0;font-weight:700;cursor:pointer}button.green{background:#16a34a}
+.card{background:#0e2242;border:1px solid #234;border-radius:14px;padding:14px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
+.kpi{font-size:30px;font-weight:800;color:#8fe388}.st{color:#8fe388;font-weight:700}.warn{color:#ffd166;font-weight:700}
+small{color:#b9c7e6}a{color:#8fe388}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #234;text-align:left;vertical-align:top}
+.panel{display:none}.panel.on{display:block}.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+textarea{width:100%;min-height:110px}.pill{display:inline-block;border:1px solid #345;border-radius:999px;padding:3px 10px;margin:2px}
+</style></head>
+<body><header>
+<svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="21" r="14" fill="none" stroke="#8fe388" stroke-width="5"/><path d="M32 32 L44 44" stroke="#e5161a" stroke-width="6" stroke-linecap="round"/><path d="M14 21h14M21 14v14" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+<div><h1>Speed <span class="red">IndexNow</span></h1><p class="sub">Super SEO platform — manage all SEO in one place. Area 136 · Staff only · Submitted is not indexed.</p></div>
+</header>
+<main>
+<p id="msg">Loading Speed IndexNow…</p>
+<div class="bar"><label for="cat"><b>Menu</b></label>
+<select id="cat">
+<option value="overview">Overview</option><option value="indexnow">IndexNow Submit</option>
+<option value="hosts">Hosts, Sitemaps &amp; Robots</option><option value="engines">Search Engines</option>
+<option value="cities">City Pages &amp; Ranks</option><option value="queue">Work Queue &amp; Gates</option>
+<option value="log">Submissions Log</option><option value="links">SEO Consoles</option>
+</select></div>
+<section class="panel" id="p-overview"></section>
+<section class="panel" id="p-indexnow">
+<div class="card"><h2>Submit changed URLs to IndexNow</h2>
+<p><small>Owned https hosts only, one URL per line, max 100. Posts to api.indexnow.org + Bing with the public key file hosted at each site root. Acceptance is reported exactly — never as indexed.</small></p>
+<textarea id="urls" placeholder="https://topspeedserviceos.com/book"></textarea>
+<div class="bar"><button class="green" id="submit">Submit to IndexNow</button><span id="submitMsg"></span></div>
+<pre id="submitOut" style="white-space:pre-wrap"></pre></div>
+</section>
+<section class="panel" id="p-hosts"></section>
+<section class="panel" id="p-engines"></section>
+<section class="panel" id="p-cities"></section>
+<section class="panel" id="p-queue"></section>
+<section class="panel" id="p-log"></section>
+<section class="panel" id="p-links"></section>
+</main>
+<script>
+var API='https://top-speed-service-os.vercel.app/api/v1/speed-indexnow';
+function tok(){return localStorage.getItem('tsos_token')||''}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function show(id){document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id==='p-'+id)})}
+document.getElementById('cat').onchange=function(){show(this.value);location.hash=this.value};
+function render(d){
+ document.getElementById('msg').innerHTML='<span class="st">Live</span> '+esc(d.name)+' v'+esc(d.version)+' · Area '+esc(d.area)+' · '+esc(d.mission);
+ document.getElementById('p-overview').innerHTML='<div class="grid">'
+  +'<div class="card"><div class="kpi">'+d.coverage.landingPages+'</div>Landing pages<br><small>'+d.coverage.cities+' cities · Broward '+d.coverage.broward+' · Palm Beach '+d.coverage.palmBeach+' · Miami-Dade '+d.coverage.miamiDade+'</small></div>'
+  +'<div class="card"><div class="kpi">'+d.hosts.length+'</div>Managed hosts<br><small>IndexNow key verified on flagship, .net, repairs, pepperlists, totalhome</small></div>'
+  +'<div class="card"><div class="kpi">'+d.coverage.matcherCities+'</div>Matcher cities<br><small>Win the map pack here first, organic #1 city by city</small></div>'
+  +'<div class="card"><div class="kpi">'+d.submissions.length+'</div>Logged submissions<br><small>Submitted, not indexed — honest states only</small></div></div>'
+  +'<div class="card"><h2>Rules</h2>'+d.rules.map(function(r){return '<p>• '+esc(r)+'</p>'}).join('')+'</div>';
+ document.getElementById('p-hosts').innerHTML='<div class="card"><table><tr><th>Host</th><th>Role</th><th>Sitemap</th><th>IndexNow</th></tr>'
+  +d.hosts.map(function(h){return '<tr><td><b>'+esc(h.host)+'</b></td><td>'+esc(h.role)+'</td><td>'+(h.sitemap?'<a href="'+esc(h.sitemap)+'">sitemap.xml</a>':'—')+(h.sitemapUrls?' · '+h.sitemapUrls+' URLs':'')+'<br><small>'+esc(h.sitemapChecked)+'</small></td><td>'+esc(h.indexNow)+'<br><small>key file: '+esc(h.indexNowKeyFile)+'</small></td></tr>'}).join('')+'</table></div>';
+ document.getElementById('p-engines').innerHTML=d.engines.map(function(e){return '<div class="card"><h3>'+esc(e.engine)+'</h3><p>'+esc(e.state)+'</p><small>Owner: '+esc(e.owner)+' · Next: '+esc(e.next)+'</small></div>'}).join('');
+ document.getElementById('p-cities').innerHTML='<div class="card"><h2>City coverage</h2><p>'+esc(d.coverage.note)+'</p><p><small>'+esc(d.coverage.competitorsSeen20261213)+'</small></p><p><a href="/rank-tracker">Open City Rank Tracker (Area 120)</a> · <a href="/megamap-reviews">Super MegaMap Pack Reviews (Area 117)</a> · <a href="/service-areas">Service Areas</a></p></div>';
+ document.getElementById('p-queue').innerHTML='<div class="card"><h2>Work queue</h2>'+d.workQueue.map(function(q){return '<p><span class="pill">'+esc(q.priority)+'</span> '+esc(q.item)+' <small>— '+esc(q.owner)+'</small></p>'}).join('')+'</div>'
+  +'<div class="card"><h2>Gates</h2>'+d.gates.map(function(g){return '<p class="warn">• '+esc(g)+'</p>'}).join('')+'</div>';
+ var log=(d.sessionSubmissions||[]).map(function(s){return {date:s.at,what:(s.urls||[]).join(', '),result:JSON.stringify(s.results),state:s.state}}).concat(d.submissions);
+ document.getElementById('p-log').innerHTML='<div class="card"><table><tr><th>Date</th><th>What</th><th>Result</th><th>State</th></tr>'
+  +log.map(function(s){return '<tr><td>'+esc(s.date)+'</td><td>'+esc(s.what)+'</td><td>'+esc(s.result)+'</td><td class="st">'+esc(s.state)+'</td></tr>'}).join('')+'</table></div>';
+ document.getElementById('p-links').innerHTML='<div class="grid">'+d.links.map(function(l){return '<div class="card"><a href="'+esc(l.url)+'"><b>'+esc(l.name)+'</b></a><br><small>'+esc(l.url)+'</small></div>'}).join('')+'</div>';
+ show((location.hash||'#overview').slice(1)||'overview');
+ document.getElementById('cat').value=(location.hash||'#overview').slice(1)||'overview';
+}
+async function load(){
+ try{
+  var r=await fetch(API+'/console',{headers:{Authorization:'Bearer '+tok()}});
+  if(r.status===401){document.getElementById('msg').innerHTML='Staff sign-in required. <a href="/applianceman">Sign in via ApplianceMan</a>, then return to Speed IndexNow.';show('overview');return;}
+  var d=await r.json();render(d.data);
+ }catch(e){document.getElementById('msg').textContent='Could not load Speed IndexNow — retry.';}
+}
+document.getElementById('submit').onclick=async function(){
+ var urls=document.getElementById('urls').value.split(/\s+/).filter(Boolean);
+ var m=document.getElementById('submitMsg');m.textContent='Submitting…';
+ try{
+  var r=await fetch(API+'/submit',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok()},body:JSON.stringify({urls:urls})});
+  var d=await r.json();
+  document.getElementById('submitOut').textContent=JSON.stringify(d,null,2);
+  m.textContent=r.ok?'Submitted — acceptance above. Not indexed until engines confirm.':'Failed: '+(d.error||r.status);
+ }catch(e){m.textContent='Submit failed — retry.';}
+};
+load();
+</script><script src="/fullpkg-shell.js?v=151"></script></body></html>

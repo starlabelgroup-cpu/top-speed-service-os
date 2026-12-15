@@ -1979,6 +1979,24 @@
       ]
     },
     {
+      "source": "/speed-indexnow",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/speed-indexnow/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/book-os",
       "headers": [
         {
