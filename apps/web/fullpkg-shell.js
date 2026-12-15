@@ -93,12 +93,26 @@ var css=[
 '.fp-panel.fp-active{display:block}',
 /* Original homepage restored (Ramone voice 2026-12-15): homepage body back like it was — all sections visible in normal flow; menu dropdown unchanged. Home only. */
 'html.fp-on body.fp-home{height:auto!important;overflow:visible!important;padding-top:var(--fp-bar)}',
+'html.fp-on.fp-home-html{height:auto!important;overflow:visible!important}',
 'body.fp-home #fpView{position:static;overflow:visible}',
 'body.fp-home .fp-panel{display:block;position:static;overflow:visible;padding-bottom:0}',
 'body.fp-home #data-adstream-live-player{position:static!important}',
 'body.fp-home .ts-header,body.fp-home header.site,body.fp-home .ribbon,body.fp-home [data-appliance-plus-snippet="header"],body.fp-home [data-livesphere-snippet="header"],body.fp-home [data-fly-stream-snippet="header"],body.fp-home [data-speedstation-snippet="header"],body.fp-home .flag-rail{display:none!important}',
 '@media(max-width:900px){#fpOverdriveBtn{display:none!important}}',
 '@media(max-width:640px){#fpBar .fp-brand small{display:none}#fpBar .fp-brand b{font-size:13px}#fpSpeedyBtn{display:none}#fpMenuBtn,#fpBookBtn{padding:8px 11px;font-size:13px}}',
+/* P-155 D-158/D-157 residual: pills inset fully at all times, no periodic
+   edge-nudge clip; content gutter so pills never overlay body text/card
+   letters while scrolling (desktop/tablet); More From Top Speed full
+   contrast; hero banner whole (no crop slicing its small text). */
+'.sg-btn,.tsp-btn:not(.tsp-docked){left:16px!important;right:auto!important;margin:0!important;transform:none!important;animation:none!important;transition:none!important}',
+'.tsq-btn,.tsw-btn,#speedyBtn{margin:0!important}',
+'@media(min-width:1024px){body.fp-home .fp-panel{padding-left:176px;padding-right:176px}}',
+'@media(min-width:761px) and (max-width:1023px){body.fp-home .fp-panel{padding-left:152px;padding-right:152px}}',
+'#ts-more-from .adstream-promo-card{background:#fff!important;color:#071f4f!important;opacity:1!important}',
+'#ts-more-from .adstream-promo-card strong{color:#071f4f!important;opacity:1!important}',
+'#ts-more-from .adstream-promo-card span{color:#1d2f4d!important;opacity:1!important;-webkit-line-clamp:unset!important}',
+'body.fp-home .nh-photo img{width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;object-position:center top!important;display:block}',
+'#ts-hero-actions{min-height:46px;align-items:center}',
 /* Visible homepage-bottom footer (Ramone approve-all APR-20261215-025): compact clone of the
    original footer (all 70 links) at the bottom of the Home panel; Menu > Footer & Platform
    panel kept untouched. In-flow (not fixed) so it never overlaps pills/ad player/hero;
@@ -112,7 +126,7 @@ var css=[
 var st=document.createElement('style');st.id='fpShellCss';st.textContent=css;document.head.appendChild(st);
 if(MENU_ONLY){document.body.classList.add('fp-menu-only');}else{document.documentElement.classList.add('fp-on');}
 var isHome=(location.pathname==='/'||location.pathname==='/index.html');
-if(isHome)document.body.classList.add('fp-home');
+if(isHome){document.body.classList.add('fp-home');document.documentElement.classList.add('fp-home-html');}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
 /* ---- top bar + dropdown ---- */
 var bar=document.createElement('div');bar.id='fpBar';bar.setAttribute('data-fullpkg','bar');
@@ -256,7 +270,7 @@ document.body.appendChild(view);
    details + platform/workstation links) to the bottom of the Home panel so it is VISIBLE
    on the homepage; the original stays in Menu > Footer & Platform, nothing removed.
    Duplicate ids stripped in the clone so footer-ad/speedy scripts keep targeting originals. */
-if(false&&isHome&&panelByName['Home']&&panelByName['Footer & Platform']){
+if(isHome&&panelByName['Home']&&panelByName['Footer & Platform']){ /* P-155 D-158: clone reachable at bottom of Home panel, no blank dead zone after Customer stories */
   var fpOrigFooter=panelByName['Footer & Platform'].querySelector('footer');
   if(fpOrigFooter&&!panelByName['Home'].querySelector('[data-fp-home-footer]')){
     var fpHomeFooter=fpOrigFooter.cloneNode(true);
@@ -359,19 +373,20 @@ if(isHome){var moveMore=function(){var ad=document.getElementById('data-adstream
    they are fully visible and overlap nothing. Same DOM node/links; menu and
    ad stream unchanged. Re-checked on an interval because the embed
    re-renders the player as ads rotate. */
-if(isHome){var moveActions=function(){var ad=document.getElementById('data-adstream-live-player');if(!ad)return;var act=ad.querySelector('.adstream-actions');if(!act)return;var home=panelByName['Home'];var hero=home?home.querySelector('.hero'):null;if(!hero)return;var nh=hero.querySelector('.nh')||hero;var row=hero.querySelector('.rt-herorow');var box=document.getElementById('ts-hero-actions');if(!box){box=document.createElement('div');box.id='ts-hero-actions';box.setAttribute('aria-label','Book service, create account, call, or track my tech');if(row&&row.parentNode===nh)nh.insertBefore(box,row);else nh.insertBefore(box,nh.firstChild);}var old=box.querySelector('.adstream-actions');if(old&&old!==act)old.remove();box.appendChild(act);if(!box.querySelector('.ts-track-btn')){var tb=document.createElement('a');tb.className='ts-track-btn';tb.href='/track';tb.textContent='Track My Tech';box.appendChild(tb);}};moveActions();setInterval(moveActions,800);}
+if(isHome){var ensureHeroBox=function(){var home=panelByName['Home'];var hero=home?home.querySelector('.hero'):null;if(!hero)return null;var nh=hero.querySelector('.nh')||hero;var row=hero.querySelector('.rt-herorow');var box=document.getElementById('ts-hero-actions');if(!box){box=document.createElement('div');box.id='ts-hero-actions';box.setAttribute('aria-label','Book service, create account, call, or track my tech');if(row&&row.parentNode===nh)nh.insertBefore(box,row);else nh.insertBefore(box,nh.firstChild);}if(!box.querySelector('.ts-track-btn')){var tb=document.createElement('a');tb.className='ts-track-btn';tb.href='/track';tb.textContent='Track My Tech';box.appendChild(tb);}return box;};ensureHeroBox();var moveActions=function(){var ad=document.getElementById('data-adstream-live-player');if(!ad)return;var act=ad.querySelector('.adstream-actions');if(!act)return;var home=panelByName['Home'];var hero=home?home.querySelector('.hero'):null;if(!hero)return;var nh=hero.querySelector('.nh')||hero;var row=hero.querySelector('.rt-herorow');var box=document.getElementById('ts-hero-actions');if(!box){box=document.createElement('div');box.id='ts-hero-actions';box.setAttribute('aria-label','Book service, create account, call, or track my tech');if(row&&row.parentNode===nh)nh.insertBefore(box,row);else nh.insertBefore(box,nh.firstChild);}var old=box.querySelector('.adstream-actions');if(old&&old!==act)old.remove();var tb2=box.querySelector('.ts-track-btn');if(tb2)box.insertBefore(act,tb2);else box.appendChild(act);ensureHeroBox();};moveActions();setInterval(moveActions,800);}
 /* Turbo Search / Ask Speedy stable slots (Ramone approved): assign each
    right-side pill one fixed bottom slot once; never re-stack, never jump,
    never overlap. Slot 0 = Ask Speedy at 16px, Turbo Search above it. */
-(function(){var SLOTS=[['.tsw-btn','16px'],['#speedyBtn','16px'],['.tsq-btn','74px']];
+(function(){var SLOTS=[['.tsw-btn','16px'],['#speedyBtn','16px'],['.tsq-btn','74px']];var LEFTPILLS=['.sg-btn','.tsp-btn:not(.tsp-docked)'];
 var pinPills=function(){var both=document.querySelector('.tsw-btn')&&document.querySelector('#speedyBtn');SLOTS.forEach(function(pair){if(both&&pair[0]==='.tsw-btn')pair=['.tsw-btn','132px'];Array.prototype.forEach.call(document.querySelectorAll(pair[0]),function(el){
   [['position','fixed'],['bottom',pair[1]],['right','16px'],['left','auto'],['top','auto'],['margin','0'],['transition','none'],['animation','none'],['transform','none'],['height','44px']].forEach(function(kv){
     if(el.style.getPropertyValue(kv[0])!==kv[1]||el.style.getPropertyPriority(kv[0])!=='important')el.style.setProperty(kv[0],kv[1],'important');});});});};
-pinPills();
-if(window.MutationObserver){var mo=new MutationObserver(function(){pinPills();});
-  var watch=function(){SLOTS.forEach(function(pair){Array.prototype.forEach.call(document.querySelectorAll(pair[0]),function(el){if(!el.__fpWatched){el.__fpWatched=true;mo.observe(el,{attributes:true,attributeFilter:['style','class']});}});});};
+var pinLeft=function(){LEFTPILLS.forEach(function(sel){Array.prototype.forEach.call(document.querySelectorAll(sel),function(el){[['position','fixed'],['left','16px'],['right','auto'],['margin','0'],['transition','none'],['animation','none'],['transform','none']].forEach(function(kv){if(el.style.getPropertyValue(kv[0])!==kv[1]||el.style.getPropertyPriority(kv[0])!=='important')el.style.setProperty(kv[0],kv[1],'important');});});});};
+pinPills();pinLeft();
+if(window.MutationObserver){var mo=new MutationObserver(function(){pinPills();pinLeft();});
+  var watch=function(){SLOTS.forEach(function(pair){Array.prototype.forEach.call(document.querySelectorAll(pair[0]),function(el){if(!el.__fpWatched){el.__fpWatched=true;mo.observe(el,{attributes:true,attributeFilter:['style','class']});}});});LEFTPILLS.forEach(function(sel){Array.prototype.forEach.call(document.querySelectorAll(sel),function(el){if(!el.__fpWatchedL){el.__fpWatchedL=true;mo.observe(el,{attributes:true,attributeFilter:['style','class']});}});});};
   watch();new MutationObserver(watch).observe(document.body,{childList:true,subtree:true});}
-setInterval(pinPills,2000);})();
+setInterval(function(){pinPills();pinLeft();},2000);})();
 /* tab order: Home, Book first (1-click booking), then appearance order */
 var PRIORITY=['Home','Overview','Book Service','Services','Diagnose','Speedy AI','Track My Tech','Options, Promotions & Ads'];
 panels.sort(function(a,b){
