@@ -130,10 +130,10 @@ if(MENU_ONLY){
 }
 /* ---- panel interface: one panel at a time, no page scroll ---- */
 var HOME_MAP={top:'Home',need:'Home',stories:'Home',services:'Services',masterpiece:'Why Top Speed',
- offers:'Offers & Pricing',promise:'Why Top Speed',recentRepairs:'Reviews','ask-speedy':'Speedy AI',
- diagnose:'Diagnose',track:'Track My Tech',book:'Book Service',garage:'My Garage',plans:'Offers & Pricing',
+ offers:'Options, Promotions & Ads',promise:'Why Top Speed',recentRepairs:'Reviews','ask-speedy':'Speedy AI',
+ diagnose:'Diagnose',track:'Track My Tech',book:'Book Service',garage:'My Garage',plans:'Options, Promotions & Ads',
  brands:'Services',reviews:'Reviews',areas:'Service Areas',tips:'Tips & Guides',providers:'Providers',
- 'app-access':'Apps & Ecosystem'};
+ 'app-access':'Platforms, Features & Apps'};
 var panels=[],panelByName={};
 var view=document.createElement('div');view.id='fpView';view.setAttribute('data-fullpkg','panels');
 function getPanel(name){
@@ -159,8 +159,8 @@ function collect(){
       if(el.tagName==='HEADER'&&el.classList.contains('site'))return;
       if(el.hasAttribute&&/header$/.test(el.getAttribute('data-appliance-plus-snippet')||''))return;
       if(el.id&&HOME_MAP[el.id])cur=HOME_MAP[el.id];
-      else if(el.classList&&el.classList.contains('tse-panel'))cur='Apps & Ecosystem';
-      else if(el.hasAttribute&&(el.hasAttribute('data-appliance-plus-snippet')||el.hasAttribute('data-livesphere-snippet')||el.hasAttribute('data-fly-stream-snippet')||el.hasAttribute('data-speedstation-snippet')||el.hasAttribute('data-web-apps-snippet')))cur='Apps & Ecosystem';
+      else if(el.classList&&el.classList.contains('tse-panel'))cur='Platforms, Features & Apps';
+      else if(el.hasAttribute&&(el.hasAttribute('data-appliance-plus-snippet')||el.hasAttribute('data-livesphere-snippet')||el.hasAttribute('data-fly-stream-snippet')||el.hasAttribute('data-speedstation-snippet')||el.hasAttribute('data-web-apps-snippet')))cur='Platforms, Features & Apps';
       else if(el.tagName==='FOOTER')cur='Footer & Platform';
       blocks.push({el:el,panel:cur});
     });
@@ -199,7 +199,7 @@ var blocks=collect();
 blocks.forEach(function(b){getPanel(b.panel).appendChild(b.el);});
 document.body.appendChild(view);
 /* tab order: Home, Book first (1-click booking), then appearance order */
-var PRIORITY=['Home','Overview','Book Service','Services','Diagnose','Speedy AI','Track My Tech','Offers & Pricing'];
+var PRIORITY=['Home','Overview','Book Service','Services','Diagnose','Speedy AI','Track My Tech','Options, Promotions & Ads'];
 panels.sort(function(a,b){
   var ia=PRIORITY.indexOf(a.name),ib=PRIORITY.indexOf(b.name);
   if(ia<0)ia=99;if(ib<0)ib=99;return ia-ib;
