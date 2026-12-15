@@ -73,6 +73,13 @@ var css=[
 '#ts-more-from .adstream-promo-card{display:block;padding:14px;border:1px solid #d8e2f2;border-radius:14px;background:#fff;color:#0b1b33;text-decoration:none;box-sizing:border-box;min-width:0}',
 '#ts-more-from .adstream-promo-card strong{display:block;font-size:15px;line-height:1.25}',
 '#ts-more-from .adstream-promo-card span{display:block;font-size:13px;line-height:1.4;color:#43536b;margin-top:4px}',
+/* Hero actions (Ramone voice 2026-12-15): Book service / Create Account / Call moved
+   out of the ad player (were blurred/clipped at its bottom edge) to above the
+   stoplight dots (.rt-herorow) at the top of the hero. Same buttons/links;
+   menu + ad stream unchanged. */
+'#ts-hero-actions{order:-1;display:flex;gap:12px;flex-wrap:wrap;margin:14px 0 16px;position:relative;z-index:2}',
+'#ts-hero-actions .adstream-actions{display:flex!important;gap:12px;flex-wrap:wrap;margin:0!important;position:static!important}',
+'#ts-hero-actions .adstream-actions a{white-space:nowrap}',
 /* Turbo Search / Ask Speedy: fixed slots, no jumping, no overlap. */
 '.tsq-btn,.tsw-btn,#speedyBtn{transition:none!important;animation:none!important;transform:none!important;height:44px!important;min-height:44px!important;box-sizing:border-box!important}',
 '#fpCur{flex:1;min-width:0;text-align:center;font-weight:800;font-size:13px;color:#bcd2f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
@@ -269,6 +276,12 @@ if(isHome){var pinAd=function(){var ad=document.getElementById('data-adstream-li
    header and pill slots unchanged. Re-checked on an interval because
    the embed re-renders the player as ads rotate. */
 if(isHome){var moveMore=function(){var ad=document.getElementById('data-adstream-live-player');if(!ad)return;var promo=ad.querySelector('.adstream-promo');if(!promo)return;var sec=document.getElementById('ts-more-from');if(!sec){sec=document.createElement('section');sec.id='ts-more-from';sec.setAttribute('aria-label','More From Top Speed');var home=panelByName['Home'];var hero=home?home.querySelector('.hero'):null;if(hero&&hero.parentNode===home)home.insertBefore(sec,hero.nextSibling);else if(home)home.appendChild(sec);else document.body.appendChild(sec);}var old=sec.querySelector('.adstream-promo');if(old&&old!==promo)old.remove();if(!/more from/i.test(promo.textContent||'')&&!sec.querySelector('h2')){var h2=document.createElement('h2');h2.textContent='More From Top Speed';sec.insertBefore(h2,sec.firstChild);}sec.appendChild(promo);};moveMore();setInterval(moveMore,800);}
+/* Hero actions (Ramone voice 2026-12-15): move Book service / Create Account /
+   Call out of the ad player to above the stoplight dots in the hero, where
+   they are fully visible and overlap nothing. Same DOM node/links; menu and
+   ad stream unchanged. Re-checked on an interval because the embed
+   re-renders the player as ads rotate. */
+if(isHome){var moveActions=function(){var ad=document.getElementById('data-adstream-live-player');if(!ad)return;var act=ad.querySelector('.adstream-actions');if(!act)return;var home=panelByName['Home'];var hero=home?home.querySelector('.hero'):null;if(!hero)return;var nh=hero.querySelector('.nh')||hero;var row=hero.querySelector('.rt-herorow');var box=document.getElementById('ts-hero-actions');if(!box){box=document.createElement('div');box.id='ts-hero-actions';box.setAttribute('aria-label','Book service, create account, or call');if(row&&row.parentNode===nh)nh.insertBefore(box,row);else nh.insertBefore(box,nh.firstChild);}var old=box.querySelector('.adstream-actions');if(old&&old!==act)old.remove();box.appendChild(act);};moveActions();setInterval(moveActions,800);}
 /* Turbo Search / Ask Speedy stable slots (Ramone approved): assign each
    right-side pill one fixed bottom slot once; never re-stack, never jump,
    never overlap. Slot 0 = Ask Speedy at 16px, Turbo Search above it. */
