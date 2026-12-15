@@ -46,7 +46,8 @@ var css=[
 '#fpList a{display:flex;justify-content:space-between;gap:10px;padding:10px 16px;color:#0b1b33;text-decoration:none;font-weight:650;border-top:1px solid #eef3fa}',
 '#fpList a:hover,#fpList a:focus{background:#eef4ff}',
 '#fpList a span{color:#6b82a6;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46%}',
-'#fpView{position:fixed;top:var(--fp-bar);left:0;right:0;bottom:0;overflow:hidden}',
+'#fpView{position:fixed;top:calc(var(--fp-bar) + var(--fp-ad,0px));left:0;right:0;bottom:0;overflow:hidden}',
+'body.fp-home #data-adstream-live-player{position:fixed!important;top:var(--fp-bar);left:0;right:0;z-index:1200;max-height:42dvh;overflow:hidden}',
 '#fpCur{flex:1;min-width:0;text-align:center;font-weight:800;font-size:13px;color:#bcd2f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
 '#fpList .fp-panels{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:4px 16px 6px}',
 '#fpList .fp-panels button{border:2px solid #123a7d;background:#fff;color:#071A3D;border-radius:12px;padding:11px 10px;font-weight:800;font-size:13.5px;cursor:pointer;text-align:left}',
@@ -198,6 +199,8 @@ function collect(){
 var blocks=collect();
 blocks.forEach(function(b){getPanel(b.panel).appendChild(b.el);});
 document.body.appendChild(view);
+/* Ad stream header (Ramone approved): 139 rotating ads pinned under menu bar on homepage, panels offset below, no overlap/clipping. */
+if(isHome){var pinAd=function(){var ad=document.getElementById('data-adstream-live-player');if(!ad)return;if(ad.parentNode!==document.body)document.body.appendChild(ad);var h=Math.min(ad.offsetHeight||0,Math.round(window.innerHeight*0.42));document.documentElement.style.setProperty('--fp-ad',h+'px');};pinAd();setInterval(pinAd,800);window.addEventListener('resize',pinAd);}
 /* tab order: Home, Book first (1-click booking), then appearance order */
 var PRIORITY=['Home','Overview','Book Service','Services','Diagnose','Speedy AI','Track My Tech','Options, Promotions & Ads'];
 panels.sort(function(a,b){
