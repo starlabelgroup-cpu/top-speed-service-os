@@ -81,7 +81,10 @@ var css=[
 '#ts-hero-actions .adstream-actions{display:flex!important;gap:12px;flex-wrap:wrap;margin:0!important;position:static!important}',
 '#ts-hero-actions .adstream-actions a{white-space:nowrap}',
 /* Turbo Search / Ask Speedy: fixed slots, no jumping, no overlap. */
-'.tsq-btn,.tsw-btn,#speedyBtn{transition:none!important;animation:none!important;transform:none!important;height:44px!important;min-height:44px!important;box-sizing:border-box!important}',
+'.tsq-btn,.tsw-btn,#speedyBtn{transition:none!important;animation:none!important;transform:none!important;height:44px!important;min-height:44px!important;box-sizing:border-box!important;position:fixed!important;right:16px!important;left:auto!important;top:auto!important;margin:0!important}',
+'.tsw-btn,#speedyBtn{bottom:16px!important}',
+'.tsq-btn{bottom:74px!important}',
+'#ts-hero-actions .ts-track-btn{display:inline-flex;align-items:center;padding:10px 18px;border-radius:999px;background:#0A265C;color:#fff!important;border:2px solid #1280FF;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}',
 '#fpCur{flex:1;min-width:0;text-align:center;font-weight:800;font-size:13px;color:#bcd2f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
 '#fpList .fp-panels{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:4px 16px 6px}',
 '#fpList .fp-panels button{border:2px solid #123a7d;background:#fff;color:#071A3D;border-radius:12px;padding:11px 10px;font-weight:800;font-size:13.5px;cursor:pointer;text-align:left}',
@@ -281,17 +284,19 @@ if(isHome){var moveMore=function(){var ad=document.getElementById('data-adstream
    they are fully visible and overlap nothing. Same DOM node/links; menu and
    ad stream unchanged. Re-checked on an interval because the embed
    re-renders the player as ads rotate. */
-if(isHome){var moveActions=function(){var ad=document.getElementById('data-adstream-live-player');if(!ad)return;var act=ad.querySelector('.adstream-actions');if(!act)return;var home=panelByName['Home'];var hero=home?home.querySelector('.hero'):null;if(!hero)return;var nh=hero.querySelector('.nh')||hero;var row=hero.querySelector('.rt-herorow');var box=document.getElementById('ts-hero-actions');if(!box){box=document.createElement('div');box.id='ts-hero-actions';box.setAttribute('aria-label','Book service, create account, or call');if(row&&row.parentNode===nh)nh.insertBefore(box,row);else nh.insertBefore(box,nh.firstChild);}var old=box.querySelector('.adstream-actions');if(old&&old!==act)old.remove();box.appendChild(act);};moveActions();setInterval(moveActions,800);}
+if(isHome){var moveActions=function(){var ad=document.getElementById('data-adstream-live-player');if(!ad)return;var act=ad.querySelector('.adstream-actions');if(!act)return;var home=panelByName['Home'];var hero=home?home.querySelector('.hero'):null;if(!hero)return;var nh=hero.querySelector('.nh')||hero;var row=hero.querySelector('.rt-herorow');var box=document.getElementById('ts-hero-actions');if(!box){box=document.createElement('div');box.id='ts-hero-actions';box.setAttribute('aria-label','Book service, create account, call, or track my tech');if(row&&row.parentNode===nh)nh.insertBefore(box,row);else nh.insertBefore(box,nh.firstChild);}var old=box.querySelector('.adstream-actions');if(old&&old!==act)old.remove();box.appendChild(act);if(!box.querySelector('.ts-track-btn')){var tb=document.createElement('a');tb.className='ts-track-btn';tb.href='/track';tb.textContent='Track My Tech';box.appendChild(tb);}};moveActions();setInterval(moveActions,800);}
 /* Turbo Search / Ask Speedy stable slots (Ramone approved): assign each
    right-side pill one fixed bottom slot once; never re-stack, never jump,
    never overlap. Slot 0 = Ask Speedy at 16px, Turbo Search above it. */
-(function(){var pinPills=function(){var els=[];var seen=[];
-  ['#speedyBtn','.tsw-btn','.tsq-btn'].forEach(function(sel){Array.prototype.forEach.call(document.querySelectorAll(sel),function(el){if(seen.indexOf(el)<0){seen.push(el);els.push(el);}});});
-  els.forEach(function(el,i){if(!el.dataset.fpSlot)el.dataset.fpSlot=String(i);
-    var bottom=(16+parseInt(el.dataset.fpSlot,10)*58)+'px';
-    [['position','fixed'],['bottom',bottom],['right','16px'],['left','auto'],['top','auto'],['transition','none'],['transform','none'],['height','44px']].forEach(function(kv){
-      if(el.style.getPropertyValue(kv[0])!==kv[1])el.style.setProperty(kv[0],kv[1],'important');});});};
-  pinPills();setInterval(pinPills,600);window.addEventListener('resize',pinPills);})();
+(function(){var SLOTS=[['.tsw-btn','16px'],['#speedyBtn','16px'],['.tsq-btn','74px']];
+var pinPills=function(){var both=document.querySelector('.tsw-btn')&&document.querySelector('#speedyBtn');SLOTS.forEach(function(pair){if(both&&pair[0]==='.tsw-btn')pair=['.tsw-btn','132px'];Array.prototype.forEach.call(document.querySelectorAll(pair[0]),function(el){
+  [['position','fixed'],['bottom',pair[1]],['right','16px'],['left','auto'],['top','auto'],['margin','0'],['transition','none'],['animation','none'],['transform','none'],['height','44px']].forEach(function(kv){
+    if(el.style.getPropertyValue(kv[0])!==kv[1]||el.style.getPropertyPriority(kv[0])!=='important')el.style.setProperty(kv[0],kv[1],'important');});});});};
+pinPills();
+if(window.MutationObserver){var mo=new MutationObserver(function(){pinPills();});
+  var watch=function(){SLOTS.forEach(function(pair){Array.prototype.forEach.call(document.querySelectorAll(pair[0]),function(el){if(!el.__fpWatched){el.__fpWatched=true;mo.observe(el,{attributes:true,attributeFilter:['style','class']});}});});};
+  watch();new MutationObserver(watch).observe(document.body,{childList:true,subtree:true});}
+setInterval(pinPills,2000);})();
 /* tab order: Home, Book first (1-click booking), then appearance order */
 var PRIORITY=['Home','Overview','Book Service','Services','Diagnose','Speedy AI','Track My Tech','Options, Promotions & Ads'];
 panels.sort(function(a,b){
