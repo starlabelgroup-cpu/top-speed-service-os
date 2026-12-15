@@ -1812,7 +1812,20 @@ export const SYSTEM_MAP_AREAS = [
     related: ['flyos-fly-stream', 'adstream-os', 'speedboard', 'speedstation'],
     keywords: ['pulsestream', 'pulse stream', 'publisher network', 'area 133'],
   },
+  {
+    id: 'pulsestream-connect',
+    name: 'PulseStream Connect Enterprise 5.0 (Area 134)',
+    group: 'Marketing & Growth',
+    location: 'topspeedserviceos.com/pulsestream-connect — exact codex operator console, player /pulsestream-connect/player.js, API /api/v1/pulsestream-connect/v2/*',
+    url: '/pulsestream-connect',
+    purpose: 'Built exactly from PulseStream Connect Master blueprint/codex (Ramone 2026-12-15: build exactly, do not build your own platform; build like what you analyze). Implemented per codex README: admin registration, manual activation after verified domain + signed agreement, exact origin check, placement/city/channel filtering, campaign rotation/expiry/pause, capacity gating, signed referrals, event dedup, service-authenticated conversion/commission, revocation, operator console, SQLite schema, Docker. Backlog per MASTER.md (not claimed): DNS verification, self-service RBAC, consent, auctions, payments/refunds, fraud, CMS plugins, federation, video provider, slot reservation. 16 prospects, zero confirmed partners, none serving, no impressions/revenue claimed. GATED: ADMIN/SERVICE/SIGNING keys + persistent DB host behind TLS before writes/dashboard; never bill on player events.',
+    access: 'Operator console staff use; API writes/dashboard key-gated 503 until configured',
+    actions: ['Open /pulsestream-connect operator console', 'Configure three secrets + persistent DB host', 'Verify domain + signed agreement before activating any publisher'],
+    related: ['pulsestream', 'flyos-fly-stream', 'adstream-os'],
+    keywords: ['pulsestream connect', 'pulse connect', 'publisher', 'area 134'],
+  },
 ];
+
 
 /* ------------------------------- HOW-TO procedures -------------------------------
  * Steps match the audited live system. If a console changes, change the

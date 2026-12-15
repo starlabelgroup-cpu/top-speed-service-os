@@ -133,6 +133,7 @@ import enginesRouter from './routes/engines.js';
 import wavePlatformRouter from './routes/wavePlatform.js';
 import speedboardRouter from './routes/speedboard.js';
 import pulsestreamRouter from './routes/pulsestream.js';
+import pulsestreamConnectRouter from './routes/pulsestreamConnect.js';
 import { authRateLimit, generalRateLimit } from './middleware/rateLimit.js';
 import apiGatewayRouter from './routes/apiGateway.js';
 import { randomUUID } from 'node:crypto';
@@ -555,6 +556,7 @@ app.use('/api/v1', enginesRouter);
 app.use('/api/v1', wavePlatformRouter);
 app.use('/api/v1', speedboardRouter);
 app.use('/api/v1', pulsestreamRouter);
+app.use('/api/v1', pulsestreamConnectRouter);
 
 app.use((req, res) => {
   res.status(404).json({ error: 'Route not found' });
