@@ -13,7 +13,7 @@
  * Bump CACHE_VERSION whenever the shell changes so old caches are purged
  * on activate.
  */
-const CACHE_VERSION = 'v129'; // APR-20261215-008 full-package interface shell (menu dropdown + no-scroll panels) // PulseStream Connect exact codex console // P-154 pill insets + PulseStream ApplianceMan card shell change // APR-20261215-001 player overlap/clip fix shell change
+const CACHE_VERSION = 'v130'; // APR-20261215-008 full-package interface shell (menu dropdown + no-scroll panels) // PulseStream Connect exact codex console // P-154 pill insets + PulseStream ApplianceMan card shell change // APR-20261215-001 player overlap/clip fix shell change
 const SHELL_CACHE = `top-speed-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `top-speed-runtime-${CACHE_VERSION}`;
 
