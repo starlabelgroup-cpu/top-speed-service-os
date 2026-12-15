@@ -65,6 +65,14 @@ var css=[
 'body.fp-home #data-adstream-live-player .adstream-promo-card span{font-size:10.5px!important;-webkit-line-clamp:1!important}',
 '@media(max-width:1023px){body.fp-home #data-adstream-live-player{height:244px!important;max-height:36dvh!important}body.fp-home #data-adstream-live-player .adstream-headline{font-size:20px!important}}',
 '@media(max-width:760px){body.fp-home #data-adstream-live-player{height:316px!important;max-height:44dvh!important}body.fp-home #data-adstream-live-player .adstream-headline{font-size:19px!important}body.fp-home #data-adstream-live-player .adstream-offer{font-size:12.5px!important}body.fp-home #data-adstream-live-player .adstream-promo-card{padding:5px!important}body.fp-home #data-adstream-live-player .adstream-promo-card strong{font-size:11px!important}}',
+/* More From Top Speed cards: homepage section below hero, out of ad player (Ramone approved 2026-12-15). */
+'#ts-more-from{max-width:1180px;margin:28px auto;padding:0 16px;box-sizing:border-box;clear:both}',
+'#ts-more-from h2{font-size:24px;color:#071f4f;margin:0 0 14px}',
+'#ts-more-from .adstream-promo{position:static!important;margin:0!important;overflow:visible!important}',
+'#ts-more-from .adstream-promo-cards{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr))!important;gap:12px!important;overflow:visible!important}',
+'#ts-more-from .adstream-promo-card{display:block;padding:14px;border:1px solid #d8e2f2;border-radius:14px;background:#fff;color:#0b1b33;text-decoration:none;box-sizing:border-box;min-width:0}',
+'#ts-more-from .adstream-promo-card strong{display:block;font-size:15px;line-height:1.25}',
+'#ts-more-from .adstream-promo-card span{display:block;font-size:13px;line-height:1.4;color:#43536b;margin-top:4px}',
 /* Turbo Search / Ask Speedy: fixed slots, no jumping, no overlap. */
 '.tsq-btn,.tsw-btn,#speedyBtn{transition:none!important;animation:none!important;transform:none!important;height:44px!important;min-height:44px!important;box-sizing:border-box!important}',
 '#fpCur{flex:1;min-width:0;text-align:center;font-weight:800;font-size:13px;color:#bcd2f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
@@ -222,6 +230,14 @@ blocks.forEach(function(b){getPanel(b.panel).appendChild(b.el);});
 document.body.appendChild(view);
 /* Ad stream header (Ramone approved): 139 rotating ads pinned under menu bar on homepage, panels offset below, no overlap/clipping. */
 if(isHome){var pinAd=function(){var ad=document.getElementById('data-adstream-live-player');if(!ad)return;if(ad.parentNode!==document.body)document.body.appendChild(ad);var h=ad.offsetHeight||0;document.documentElement.style.setProperty('--fp-ad',h+'px');};pinAd();setInterval(pinAd,800);window.addEventListener('resize',pinAd);}
+/* More From Top Speed (Ramone approved 2026-12-15): move the promo cards
+   (Doorman, Laundry Pro, Cleanout Vents, PepperLists, LiveSphere,
+   Appliance Plus, Speedy Video, SpeedStation, Web Apps) out of the ad
+   player into a homepage section below the hero in the Home panel.
+   Same DOM node, all cards/links kept, nothing removed; compact ad
+   header and pill slots unchanged. Re-checked on an interval because
+   the embed re-renders the player as ads rotate. */
+if(isHome){var moveMore=function(){var ad=document.getElementById('data-adstream-live-player');if(!ad)return;var promo=ad.querySelector('.adstream-promo');if(!promo)return;var sec=document.getElementById('ts-more-from');if(!sec){sec=document.createElement('section');sec.id='ts-more-from';sec.setAttribute('aria-label','More From Top Speed');var home=panelByName['Home'];var hero=home?home.querySelector('.hero'):null;if(hero&&hero.parentNode===home)home.insertBefore(sec,hero.nextSibling);else if(home)home.appendChild(sec);else document.body.appendChild(sec);}var old=sec.querySelector('.adstream-promo');if(old&&old!==promo)old.remove();if(!/more from/i.test(promo.textContent||'')&&!sec.querySelector('h2')){var h2=document.createElement('h2');h2.textContent='More From Top Speed';sec.insertBefore(h2,sec.firstChild);}sec.appendChild(promo);};moveMore();setInterval(moveMore,800);}
 /* Turbo Search / Ask Speedy stable slots (Ramone approved): assign each
    right-side pill one fixed bottom slot once; never re-stack, never jump,
    never overlap. Slot 0 = Ask Speedy at 16px, Turbo Search above it. */
