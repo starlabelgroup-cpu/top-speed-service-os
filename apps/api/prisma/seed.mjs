@@ -1603,16 +1603,50 @@ console.log('BookPOS: DEMO seed in place (1 partner, 1 kiosk device, 1 slot, 2 a
 //  - Refrigerator Repair (flywheel-visual-ad-01): extended by Ramone
 //    from 2026-11-30 to 2027-03-31.
 //  - Fall Refrigerator Repair Push: end date recorded as-is
-//    (2026-12-31); no extension.
+//    (2026-12-31); no extension. Superseded by P-158 below.
 for (const windowUpdate of [
   { sourceTag: 'adstudio-refrigerator-repair-speedy-booking-launch', endsAt: new Date('2027-03-31T23:59:59.000Z') },
-  { sourceTag: 'adstudio-fall-refrigerator-repair-push-2', endsAt: new Date('2026-12-31T23:59:59.000Z') },
 ]) {
   const updated = await prisma.adCampaign.updateMany({
     where: { sourceTag: windowUpdate.sourceTag },
     data: { endsAt: windowUpdate.endsAt },
   });
   console.log(`P-105 serving window: ${windowUpdate.sourceTag} endsAt=${windowUpdate.endsAt.toISOString()} rows=${updated.count}`);
+}
+
+// P-158 / PT-557 (Ramone picked Option A replace, 2026-12-15): the
+// Fall slot's creative is replaced in place — same campaign, same
+// sourceTag, same CTA/destination/audience/status; headline/copy
+// become the locked-facts January creative and endsAt moves to
+// 2027-03-31 to match Refrigerator Repair. The linked Banner row
+// (what /promotions and the display feed serve) is updated to match.
+// updateMany/findFirst only — never creates a campaign or banner,
+// no-op on a fresh database where staff have not created it yet.
+{
+  const p158Headline = 'Refrigerator Not Cooling? Book a $99 Diagnostic';
+  const p158Copy = '$99 diagnostic credited toward your repair. Flat $210 labor, parts separate, 90-day parts & labor warranty. Mon–Fri 8am–7pm.';
+  const p158EndsAt = new Date('2027-03-31T23:59:59.000Z');
+  const p158Campaign = await prisma.adCampaign.findFirst({
+    where: { sourceTag: 'adstudio-fall-refrigerator-repair-push-2' },
+    select: { id: true, bannerId: true },
+  });
+  if (p158Campaign) {
+    const updated = await prisma.adCampaign.updateMany({
+      where: { sourceTag: 'adstudio-fall-refrigerator-repair-push-2' },
+      data: { name: p158Headline, headline: p158Headline, copy: p158Copy, endsAt: p158EndsAt },
+    });
+    let bannerRows = 0;
+    if (p158Campaign.bannerId) {
+      const bannerUpdated = await prisma.banner.updateMany({
+        where: { id: p158Campaign.bannerId },
+        data: { headline: p158Headline, copy: p158Copy },
+      });
+      bannerRows = bannerUpdated.count;
+    }
+    console.log(`P-158 Option A replace: campaign rows=${updated.count} banner rows=${bannerRows} endsAt=${p158EndsAt.toISOString()}`);
+  } else {
+    console.log('P-158 Option A replace: campaign not present, no-op');
+  }
 }
 
 const companyCount = await prisma.company.count();
