@@ -83,7 +83,16 @@ var css=[
 '.fp-panel.fp-active{display:block}',
 'body.fp-home .ts-header,body.fp-home header.site,body.fp-home .ribbon,body.fp-home [data-appliance-plus-snippet="header"],body.fp-home [data-livesphere-snippet="header"],body.fp-home [data-fly-stream-snippet="header"],body.fp-home [data-speedstation-snippet="header"],body.fp-home .flag-rail{display:none!important}',
 '@media(max-width:900px){#fpOverdriveBtn{display:none!important}}',
-'@media(max-width:640px){#fpBar .fp-brand small{display:none}#fpBar .fp-brand b{font-size:13px}#fpSpeedyBtn{display:none}#fpMenuBtn,#fpBookBtn{padding:8px 11px;font-size:13px}}'
+'@media(max-width:640px){#fpBar .fp-brand small{display:none}#fpBar .fp-brand b{font-size:13px}#fpSpeedyBtn{display:none}#fpMenuBtn,#fpBookBtn{padding:8px 11px;font-size:13px}}',
+/* Visible homepage-bottom footer (Ramone approve-all APR-20261215-025): compact clone of the
+   original footer (all 70 links) at the bottom of the Home panel; Menu > Footer & Platform
+   panel kept untouched. In-flow (not fixed) so it never overlaps pills/ad player/hero;
+   bottom padding clears the fixed pill stack + sticky bar. */
+'footer.fp-home-footer{margin-top:36px;padding:30px 0 170px!important;font-size:13.5px;line-height:1.55;clear:both}',
+'footer.fp-home-footer .foot-grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px 22px}',
+'footer.fp-home-footer h3{margin-bottom:8px!important}',
+'footer.fp-home-footer p{margin:6px 0}',
+'@media(max-width:760px){footer.fp-home-footer{padding:24px 0 220px!important}}'
 ].join('\n');
 var st=document.createElement('style');st.id='fpShellCss';st.textContent=css;document.head.appendChild(st);
 if(MENU_ONLY){document.body.classList.add('fp-menu-only');}else{document.documentElement.classList.add('fp-on');}
@@ -228,6 +237,23 @@ function collect(){
 var blocks=collect();
 blocks.forEach(function(b){getPanel(b.panel).appendChild(b.el);});
 document.body.appendChild(view);
+/* Visible homepage-bottom footer (APR-20261215-025): clone the original footer (70 links,
+   details + platform/workstation links) to the bottom of the Home panel so it is VISIBLE
+   on the homepage; the original stays in Menu > Footer & Platform, nothing removed.
+   Duplicate ids stripped in the clone so footer-ad/speedy scripts keep targeting originals. */
+if(isHome&&panelByName['Home']&&panelByName['Footer & Platform']){
+  var fpOrigFooter=panelByName['Footer & Platform'].querySelector('footer');
+  if(fpOrigFooter&&!panelByName['Home'].querySelector('[data-fp-home-footer]')){
+    var fpHomeFooter=fpOrigFooter.cloneNode(true);
+    fpHomeFooter.removeAttribute('id');
+    Array.prototype.forEach.call(fpHomeFooter.querySelectorAll('[id]'),function(n){n.removeAttribute('id');});
+    fpHomeFooter.classList.add('fp-home-footer');
+    fpHomeFooter.setAttribute('data-fp-home-footer','visible-homepage-bottom');
+    fpHomeFooter.setAttribute('aria-label','Footer and platform information');
+    panelByName['Home'].appendChild(fpHomeFooter);
+    window.__fpHomeFooterLinks=fpHomeFooter.querySelectorAll('a[href]').length;
+  }
+}
 /* Ad stream header (Ramone approved): 139 rotating ads pinned under menu bar on homepage, panels offset below, no overlap/clipping. */
 if(isHome){var pinAd=function(){var ad=document.getElementById('data-adstream-live-player');if(!ad)return;if(ad.parentNode!==document.body)document.body.appendChild(ad);var h=ad.offsetHeight||0;document.documentElement.style.setProperty('--fp-ad',h+'px');};pinAd();setInterval(pinAd,800);window.addEventListener('resize',pinAd);}
 /* More From Top Speed (Ramone approved 2026-12-15): move the promo cards
