@@ -26,24 +26,24 @@
 body{margin:0;font-family:"Inter",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 a{color:var(--blue)}
 .topbar{background:var(--navy);color:#fff}
-.topbar-in{max-width:860px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
+.topbar-in{max-width:980px;margin:0 auto;padding:7px 18px;display:flex;align-items:center;gap:12px}
 .topbar b{font-family:"Archivo";letter-spacing:.02em}
 .topbar nav{margin-left:auto;display:flex;gap:16px;font-size:14.5px;font-weight:700}
 .topbar nav a{color:#D7E5FA;text-decoration:none}
-.wrap{max-width:860px;margin:0 auto;padding:26px 18px 54px}
+.wrap{max-width:980px;margin:0 auto;padding:8px 18px 54px}
 h1{font-family:"Archivo";font-size:clamp(28px,5vw,40px);margin:6px 0 8px;color:var(--navy)}
 h1 .turbo{color:var(--red)}
-.lede{color:var(--body);font-size:16.5px;line-height:1.55;margin:0 0 20px;max-width:660px}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:18px}
+.lede{color:var(--body);font-size:16.5px;line-height:1.5;margin:0 0 8px;max-width:760px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:12px 18px}
 .ts-form{display:flex;gap:8px}
-.ts-form input{flex:1;min-width:0;padding:13px 15px;border:1.5px solid #A9BEE0;border-radius:12px;font:inherit;font-size:16px;background:#fff}
-.ts-form input::placeholder{color:#7186A6;opacity:1}
+.ts-form textarea{flex:1;min-width:0;padding:11px 15px;border:1.5px solid #A9BEE0;border-radius:12px;font:inherit;font-size:16px;background:#fff;resize:none;line-height:1.35;min-height:46px;box-sizing:border-box}
+.ts-form textarea::placeholder{color:#7186A6;opacity:1;font-size:13px}
 .ts-form button{border:none;border-radius:11px;padding:0 18px;font-weight:700;cursor:pointer;font-size:15px}
 #tsSearchBtn{background:var(--red);color:#fff}
 #tsAskBtn{background:var(--navy);color:#fff}
-@media(max-width:640px){.ts-form{flex-wrap:wrap}.ts-form input{flex:1 1 100%}.ts-form button{flex:1;padding:12px 10px}}
-.ts-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.ts-chips button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 11px;font-size:13.5px;font-weight:600;cursor:pointer}
+@media(max-width:640px){.ts-form{flex-wrap:wrap}.ts-form textarea{flex:1 1 100%;min-height:72px}.ts-form button{flex:1;padding:12px 10px}}
+.ts-chips{display:flex;gap:7px;flex-wrap:nowrap;overflow-x:auto;margin-top:10px;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.ts-chips button{flex:0 0 auto;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 11px;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
 .ts-status{color:var(--muted);font-size:13.5px;margin:14px 2px 0;min-height:18px}
 .ts-answer{display:none;background:var(--sky);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:16px;line-height:1.55;font-size:15.5px;white-space:pre-wrap}
 .ts-answer .ts-cites{margin-top:10px;display:flex;gap:7px;flex-wrap:wrap}
@@ -76,7 +76,7 @@ h1 .turbo{color:var(--red)}
   <p class="lede">Search the way you talk. Describe the problem — “fridge warm but freezer cold” — or ask a straight question, and Turbo finds the right Top Speed service, city page, or answer.</p>
   <div class="panel">
     <form class="ts-form" id="tsForm">
-      <input id="tsQ" type="search" autocomplete="off" placeholder="Try: dryer not heating · appliance repair in Sunrise · how much is the diagnostic" aria-label="Search Top Speed Appliance" />
+      <textarea id="tsQ" rows="1" autocomplete="off" placeholder="Try: dryer not heating · appliance repair in Sunrise · how much is the diagnostic" aria-label="Search Top Speed Appliance"></textarea>
       <button type="submit" id="tsSearchBtn">Search</button>
       <button type="button" id="tsAskBtn">Ask Turbo</button>
     </form>
@@ -188,6 +188,9 @@ function tsAsk(q) {
     })
     .catch(function () { tsStatus.textContent = 'Ask hit a problem — please try again.'; });
 }
+tsQ.addEventListener('keydown', function (ev) {
+  if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); tsSearch(tsQ.value.trim()); }
+});
 document.getElementById('tsForm').addEventListener('submit', function (ev) {
   ev.preventDefault();
   tsSearch(tsQ.value.trim());
@@ -223,6 +226,6 @@ fetch(TS_API + '/turbo-search/status')
 </script>
 <!-- Streaming ads APR-20261213-040: live streaming ads on every page -->
 <div data-fly-rotation></div><script async src="https://speed-flyers-flyos.vercel.app/rotation-embed.js"></script>
-<script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script><!-- Interface menu dropdown-only + micrhoma mono (Ramone 2026-12-15): Book OS /book-os and BookPOS /bookpos separate in Menu; page design otherwise kept -->
+<script src="/fullpkg-shell.js?v=152" data-fp-menu-only="1" defer></script><!-- Interface menu dropdown-only + micrhoma mono (Ramone 2026-12-15): Book OS /book-os and BookPOS /bookpos separate in Menu; page design otherwise kept -->
 </body>
 </html>

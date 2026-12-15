@@ -145,7 +145,13 @@ var css=[
 '.tsw-btn,#speedyBtn{bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}',
 '.tsq-btn{bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}',
 '@media(min-width:761px){.tsp-btn:not(.tsp-docked){bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}.sg-btn{bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}}',
-'@media(max-width:760px){.tsp-btn:not(.tsp-docked){bottom:calc(50px + env(safe-area-inset-bottom,0px))!important}.sg-btn{bottom:calc(87px + env(safe-area-inset-bottom,0px))!important}}'
+'@media(max-width:760px){.tsp-btn:not(.tsp-docked){bottom:calc(50px + env(safe-area-inset-bottom,0px))!important}.sg-btn{bottom:calc(87px + env(safe-area-inset-bottom,0px))!important}}',
+/* P-159 (APR-20261215-038): close the empty light-gray band under the top
+   nav on home. The player kept top:var(--fp-bar) from its old fixed rule
+   after P-157 made it in-flow relative, leaving a 52px empty offset band
+   above the ad player. top:auto rises player/strip/hero together;
+   P-157 hero row, strip, pills, menu, footer untouched. */
+'body.fp-home #data-adstream-live-player{top:auto!important}'
 ].join('\n');
 var st=document.createElement('style');st.id='fpShellCss';st.textContent=css;document.head.appendChild(st);
 if(MENU_ONLY){document.body.classList.add('fp-menu-only');}else{document.documentElement.classList.add('fp-on');}
@@ -164,8 +170,18 @@ if(isHome){document.body.classList.add('fp-home');document.documentElement.class
    page scroll. Menu bar, ad player, pills and all content stay. */
 if(/^\/(app|search)\/?$/.test(location.pathname)){
   document.documentElement.classList.add('fp-main-guard');
+  if(/^\/search\/?$/.test(location.pathname))document.documentElement.classList.add('fp-search-page');
   var fpGuardCss=document.createElement('style');fpGuardCss.id='fpMainGuardCss';
-  fpGuardCss.textContent='html.fp-main-guard,html.fp-main-guard body,html.fp-main-guard.ts-interface,html.fp-main-guard.ts-interface body{height:auto!important;max-height:none!important;overflow:visible!important}';
+  /* P-159 D-162 (/search only): the embed caps the ad player at 300px
+     with overflow:hidden, half-cutting the bottom ad-tile row against
+     the navy topbar below it. Size the player to its content on /search
+     so every tile row ends cleanly above the search panel. Ad content,
+     rotation, menu and pills unchanged; /app untouched. */
+  fpGuardCss.textContent='html.fp-main-guard,html.fp-main-guard body,html.fp-main-guard.ts-interface,html.fp-main-guard.ts-interface body{height:auto!important;max-height:none!important;overflow:visible!important}'
+  +'html.fp-search-page #data-adstream-live-player{height:auto!important;max-height:none!important;overflow:visible!important}'
+  +'html.fp-search-page #data-adstream-live-player .adstream-inner{height:auto!important;max-height:none!important;overflow:visible!important}'
+  +'html.fp-search-page #data-adstream-live-player .adstream-promo{overflow:visible!important}'
+  +'html.fp-search-page [data-fly-rotation]>div{max-height:none!important;overflow:visible!important}';
   document.head.appendChild(fpGuardCss);
   var fpGuarded=[];
   var fpMainGuard=function(){
