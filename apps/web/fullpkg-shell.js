@@ -49,6 +49,24 @@ var css=[
 '#fpList a span{color:#6b82a6;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46%}',
 '#fpView{position:fixed;top:calc(var(--fp-bar) + var(--fp-ad,0px));left:0;right:0;bottom:0;overflow:hidden}',
 'body.fp-home #data-adstream-live-player{display:block!important;visibility:visible!important;opacity:1!important;position:fixed!important;top:var(--fp-bar);left:0;right:0;z-index:1200;max-height:42dvh;overflow:hidden}',
+/* Compact ad stream (Ramone approved shrink): same player, all text/buttons/cards visible, smaller header footprint. */
+'body.fp-home #data-adstream-live-player{height:224px!important;max-height:32dvh!important}',
+'body.fp-home #data-adstream-live-player .adstream-inner{padding:8px 16px!important}',
+'body.fp-home #data-adstream-live-player .adstream-head{font-size:11px!important;margin:0!important}',
+'body.fp-home #data-adstream-live-player .adstream-headline{font-size:22px!important;line-height:1.05!important;margin:5px 0 3px!important}',
+'body.fp-home #data-adstream-live-player .adstream-offer{font-size:13px!important;line-height:1.3!important}',
+'body.fp-home #data-adstream-live-player .adstream-meta{margin-top:6px!important;font-size:11.5px!important}',
+'body.fp-home #data-adstream-live-player .adstream-actions{margin-top:8px!important}',
+'body.fp-home #data-adstream-live-player .adstream-actions a{padding:7px 16px!important;font-size:13.5px!important}',
+'body.fp-home #data-adstream-live-player .adstream-promo{margin-top:4px!important}',
+'body.fp-home #data-adstream-live-player .adstream-promo-cards{gap:6px!important}',
+'body.fp-home #data-adstream-live-player .adstream-promo-card{padding:5px 8px!important}',
+'body.fp-home #data-adstream-live-player .adstream-promo-card strong{font-size:12px!important}',
+'body.fp-home #data-adstream-live-player .adstream-promo-card span{font-size:10.5px!important;-webkit-line-clamp:1!important}',
+'@media(max-width:1023px){body.fp-home #data-adstream-live-player{height:244px!important;max-height:36dvh!important}body.fp-home #data-adstream-live-player .adstream-headline{font-size:20px!important}}',
+'@media(max-width:760px){body.fp-home #data-adstream-live-player{height:316px!important;max-height:44dvh!important}body.fp-home #data-adstream-live-player .adstream-headline{font-size:19px!important}body.fp-home #data-adstream-live-player .adstream-offer{font-size:12.5px!important}body.fp-home #data-adstream-live-player .adstream-promo-card{padding:5px!important}body.fp-home #data-adstream-live-player .adstream-promo-card strong{font-size:11px!important}}',
+/* Turbo Search / Ask Speedy: fixed slots, no jumping, no overlap. */
+'.tsq-btn,.tsw-btn,#speedyBtn{transition:none!important;animation:none!important;transform:none!important;height:44px!important;min-height:44px!important;box-sizing:border-box!important}',
 '#fpCur{flex:1;min-width:0;text-align:center;font-weight:800;font-size:13px;color:#bcd2f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
 '#fpList .fp-panels{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:4px 16px 6px}',
 '#fpList .fp-panels button{border:2px solid #123a7d;background:#fff;color:#071A3D;border-radius:12px;padding:11px 10px;font-weight:800;font-size:13.5px;cursor:pointer;text-align:left}',
@@ -203,7 +221,17 @@ var blocks=collect();
 blocks.forEach(function(b){getPanel(b.panel).appendChild(b.el);});
 document.body.appendChild(view);
 /* Ad stream header (Ramone approved): 139 rotating ads pinned under menu bar on homepage, panels offset below, no overlap/clipping. */
-if(isHome){var pinAd=function(){var ad=document.getElementById('data-adstream-live-player');if(!ad)return;if(ad.parentNode!==document.body)document.body.appendChild(ad);var h=Math.min(ad.offsetHeight||0,Math.round(window.innerHeight*0.42));document.documentElement.style.setProperty('--fp-ad',h+'px');};pinAd();setInterval(pinAd,800);window.addEventListener('resize',pinAd);}
+if(isHome){var pinAd=function(){var ad=document.getElementById('data-adstream-live-player');if(!ad)return;if(ad.parentNode!==document.body)document.body.appendChild(ad);var h=ad.offsetHeight||0;document.documentElement.style.setProperty('--fp-ad',h+'px');};pinAd();setInterval(pinAd,800);window.addEventListener('resize',pinAd);}
+/* Turbo Search / Ask Speedy stable slots (Ramone approved): assign each
+   right-side pill one fixed bottom slot once; never re-stack, never jump,
+   never overlap. Slot 0 = Ask Speedy at 16px, Turbo Search above it. */
+(function(){var pinPills=function(){var els=[];var seen=[];
+  ['#speedyBtn','.tsw-btn','.tsq-btn'].forEach(function(sel){Array.prototype.forEach.call(document.querySelectorAll(sel),function(el){if(seen.indexOf(el)<0){seen.push(el);els.push(el);}});});
+  els.forEach(function(el,i){if(!el.dataset.fpSlot)el.dataset.fpSlot=String(i);
+    var bottom=(16+parseInt(el.dataset.fpSlot,10)*58)+'px';
+    [['position','fixed'],['bottom',bottom],['right','16px'],['left','auto'],['top','auto'],['transition','none'],['transform','none'],['height','44px']].forEach(function(kv){
+      if(el.style.getPropertyValue(kv[0])!==kv[1])el.style.setProperty(kv[0],kv[1],'important');});});};
+  pinPills();setInterval(pinPills,600);window.addEventListener('resize',pinPills);})();
 /* tab order: Home, Book first (1-click booking), then appearance order */
 var PRIORITY=['Home','Overview','Book Service','Services','Diagnose','Speedy AI','Track My Tech','Options, Promotions & Ads'];
 panels.sort(function(a,b){
