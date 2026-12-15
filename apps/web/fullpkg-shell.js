@@ -151,6 +151,46 @@ var st=document.createElement('style');st.id='fpShellCss';st.textContent=css;doc
 if(MENU_ONLY){document.body.classList.add('fp-menu-only');}else{document.documentElement.classList.add('fp-on');}
 var isHome=(location.pathname==='/'||location.pathname==='/index.html');
 if(isHome){document.body.classList.add('fp-home');document.documentElement.classList.add('fp-home-html');}
+/* P-156 D-159 blank main panel (/app + /search only): the FlyOS rotation
+   embed's interface layer panelizes the host page (.ts-panel{display:none}
+   except one active panel, the rest inert + aria-hidden, active panel
+   height-locked to the viewport, html/body overflow hidden) and re-runs
+   at 600/1800ms, so on /search the topbar became the only visible panel
+   (search box hidden + inert) and on /app the phone page was height-
+   locked below the header with no page scroll — blank navy main.
+   Guard: on these two pages only, keep every embed panel rendered in
+   normal flow (strip the hiding classes, inert/aria-hidden and the
+   inline height lock whenever the embed re-applies them) and restore
+   page scroll. Menu bar, ad player, pills and all content stay. */
+if(/^\/(app|search)\/?$/.test(location.pathname)){
+  document.documentElement.classList.add('fp-main-guard');
+  var fpGuardCss=document.createElement('style');fpGuardCss.id='fpMainGuardCss';
+  fpGuardCss.textContent='html.fp-main-guard,html.fp-main-guard body,html.fp-main-guard.ts-interface,html.fp-main-guard.ts-interface body{height:auto!important;max-height:none!important;overflow:visible!important}';
+  document.head.appendChild(fpGuardCss);
+  var fpGuarded=[];
+  var fpMainGuard=function(){
+    Array.prototype.forEach.call(document.querySelectorAll('.ts-panel'),function(el){
+      if(fpGuarded.indexOf(el)<0)fpGuarded.push(el);
+      el.classList.remove('ts-panel','ts-panel-active');
+    });
+    /* The embed's sizer keeps re-setting the inline height lock on its
+       remembered active panel even after the class is stripped. */
+    fpGuarded.forEach(function(el){
+      el.removeAttribute('inert');el.removeAttribute('aria-hidden');
+      el.style.removeProperty('height');el.style.removeProperty('max-height');
+    });
+  };
+  fpMainGuard();
+  if(window.MutationObserver){
+    var fpGuardTimer=null;
+    new MutationObserver(function(){
+      if(fpGuardTimer)return;
+      fpGuardTimer=setTimeout(function(){fpGuardTimer=null;fpMainGuard();},60);
+    }).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','inert','aria-hidden'],subtree:true});
+  }
+  setInterval(fpMainGuard,800);
+  window.__fpMainGuard=true;
+}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
 /* ---- top bar + dropdown ---- */
 var bar=document.createElement('div');bar.id='fpBar';bar.setAttribute('data-fullpkg','bar');

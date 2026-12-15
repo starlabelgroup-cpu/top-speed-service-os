@@ -51,16 +51,18 @@
     'body:has(.tsw-panel.open) .tsq-btn{opacity:0;visibility:hidden;pointer-events:none}',
     '.tsq-panel{position:fixed;right:18px;bottom:150px;z-index:99991;width:min(430px,calc(100vw - 24px));max-height:min(72vh,640px);background:#fff;border:1px solid #D9E3F2;border-radius:18px;box-shadow:0 24px 60px rgba(10,38,92,.30);display:none;flex-direction:column;overflow:hidden;font-family:"Inter",system-ui,sans-serif;color:#0C1B33}',
     '.tsq-panel.tsq-open{display:flex}',
-    '.tsq-head{background:#0A265C;color:#fff;padding:13px 16px;display:flex;align-items:center;gap:9px}',
+    '.tsq-head{background:#0A265C;color:#fff;padding:13px 16px;display:flex;align-items:center;gap:9px;position:sticky;top:0;z-index:2;flex:none}',
     '.tsq-head b{font-size:16px;letter-spacing:.01em}',
     '.tsq-head b span{color:#FF5A5F}',
     '.tsq-head button{margin-left:auto;background:none;border:none;color:#fff;font-size:20px;cursor:pointer;line-height:1;padding:2px 6px}',
-    '.tsq-form{display:flex;gap:7px;padding:12px}',
+    '.tsq-form{display:flex;gap:7px;padding:12px;flex:none}',
     '.tsq-form input{flex:1;min-width:0;padding:11px 12px;border:1.5px solid #A9BEE0;border-radius:11px;font:inherit;font-size:15px}',
     '.tsq-form button{border:none;border-radius:10px;padding:0 14px;font-weight:700;cursor:pointer;font-size:14px}',
     '.tsq-go{background:#E31E24;color:#fff}',
     '.tsq-ask{background:#0A265C;color:#fff}',
-    '.tsq-body{overflow-y:auto;padding:0 12px 12px}',
+    '.tsq-body{overflow-y:auto;padding:0 12px 12px;min-height:0;flex:1 1 auto}',
+    /* P-156 D-160: panel can never grow past the viewport top, so the head + close X stay visible after results render. */
+    'body .tsq-panel{max-height:min(72vh,640px,calc(100dvh - 166px))!important}',
     '.tsq-status{color:#71809A;font-size:13px;min-height:16px;padding:0 2px}',
     '.tsq-recs{display:none;flex-direction:column;gap:6px;margin-bottom:10px}',
     '.tsq-rec-h{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#71809A}',
@@ -179,7 +181,7 @@
   var headSpan = el('span', null, ' AI');
   headTitle.appendChild(headSpan);
   headTitle.appendChild(document.createTextNode(' Powered Search'));
-  var closeBtn = el('button', null, '×');
+  var closeBtn = el('button', 'tsq-close', '×');
   closeBtn.setAttribute('aria-label', 'Close Turbo Search');
   head.appendChild(headTitle);
   head.appendChild(closeBtn);
@@ -456,6 +458,13 @@
     if (panel.classList.contains('tsq-open')) input.focus();
   });
   closeBtn.addEventListener('click', function () { panel.classList.remove('tsq-open'); });
+  /* P-156 D-160: Escape closes the Turbo Search panel. */
+  document.addEventListener('keydown', function (ev) {
+    if ((ev.key === 'Escape' || ev.keyCode === 27) && panel.classList.contains('tsq-open')) {
+      panel.classList.remove('tsq-open');
+      try { btn.focus(); } catch (e) {}
+    }
+  });
   form.addEventListener('submit', function (ev) { ev.preventDefault(); doSearch(input.value.trim()); });
   askBtn.addEventListener('click', function () { doAsk(input.value.trim()); });
 })();
