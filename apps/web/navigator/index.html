@@ -142,6 +142,13 @@ main{padding-bottom:190px}
 .sres:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .searchhint{font-size:12px;color:var(--mut);margin-top:8px}
 @media(max-width:640px){#searchPanel{max-height:calc(100dvh - 210px)}main{padding-bottom:210px}}
+/* Navigator search placement fix (Ramone 2026-12-15): console fully visible above pills at laptop height, results visible */
+#searchPanel{top:124px;scroll-margin-top:124px;max-height:calc(100dvh - 314px)}
+.navsearch{flex-wrap:wrap}
+.navsearch input{flex:1 1 240px}
+.navsearch .scount,.navsearch .searchhint{flex:1 1 100%}
+#mapResults{min-height:120px}
+@media(max-height:820px){#searchPanel{max-height:calc(100dvh - 314px)}#searchPanel .small.mut{display:none}}
 </style>
 <link rel="stylesheet" href="/fonts.css">
 </head>
@@ -723,6 +730,7 @@ function runMapSearch(){
   zone.innerHTML = html;
   wireSearchRows();
   if (document.querySelectorAll('#mapResults .sres').length) setSearchActive(0);
+  var sp=document.getElementById('searchPanel'); if(sp&&q){var r=sp.getBoundingClientRect(); if(r.bottom>window.innerHeight-190||r.top<60) sp.scrollIntoView({block:'start'});}
 }
 
 /* ── Boot ───────────────────────────────────────────────────── */
@@ -791,7 +799,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#catChips .catchip'), fu
 });
 document.getElementById('mapSearch').addEventListener('input', runMapSearch);
 document.getElementById('mapSearchClear').addEventListener('click', function(){ var i=document.getElementById('mapSearch'); i.value=''; runMapSearch(); i.focus(); });
-document.getElementById('mapSearch').addEventListener('focus', function(ev){ ev.target.scrollIntoView({block:'center', behavior:'smooth'}); });
+document.getElementById('mapSearch').addEventListener('focus', function(ev){ document.getElementById('searchPanel').scrollIntoView({block:'start', behavior:'smooth'}); });
 document.getElementById('mapSearch').addEventListener('keydown', function(ev){
   var rows = document.querySelectorAll('#mapResults .sres');
   if (ev.key === 'ArrowDown'){ ev.preventDefault(); if (rows.length) setSearchActive(searchActive + 1); }
@@ -829,5 +837,6 @@ boot();
 <script src="/shared/page-slider.js" defer></script>
 <!-- Streaming ads APR-20261213-040: live streaming ads on every page -->
 <div data-fly-rotation></div><script async src="https://speed-flyers-flyos.vercel.app/rotation-embed.js"></script>
+<script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script><!-- Interface menu dropdown-only + micrhoma mono (Ramone 2026-12-15): Book OS /book-os and BookPOS /bookpos separate in Menu; page design otherwise kept -->
 </body>
 </html>
