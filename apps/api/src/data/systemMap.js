@@ -1824,6 +1824,18 @@ export const SYSTEM_MAP_AREAS = [
     related: ['pulsestream', 'flyos-fly-stream', 'adstream-os'],
     keywords: ['pulsestream connect', 'corporate connect', 'pulsestreet corporate', 'publisher', 'area 134'],
   },
+  {
+    id: 'pepper-tasks',
+    name: 'Pepper Task System (Area 135)',
+    group: 'Operations',
+    location: 'topspeedserviceos.com/pepper-tasks — API /api/v1/pepper-tasks/entries staff gated',
+    url: '/pepper-tasks',
+    purpose: 'Ramone 2026-12-15: Create a tasks system for every tasks I give you so you can remember. Every Ramone task saved with exact wording, status, approval and evidence, seeded from PEPPER-TASKS ledger + approval log. Never dropped, never silently narrowed or marked done; only Ramone (COMPANY_OWNER) closes a task.',
+    access: 'Staff only; close owner-only',
+    actions: ['Open /pepper-tasks and search any task', 'Add every new Ramone task same turn', 'Update status/evidence, never delete'],
+    related: ['approval-log','applianceman'],
+    keywords: ['pepper tasks','task system','tasks','ledger','area 135'],
+  },
 ];
 
 
