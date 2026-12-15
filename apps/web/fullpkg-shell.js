@@ -271,6 +271,81 @@ if(false&&isHome&&panelByName['Home']&&panelByName['Footer & Platform']){
 }
 /* Ad stream header (Ramone approved): 139 rotating ads pinned under menu bar on homepage, panels offset below, no overlap/clipping. */
 if(isHome){var pinAd=function(){var ad=document.getElementById('data-adstream-live-player');if(!ad)return;var vw=document.getElementById('fpView');if(vw&&ad.nextSibling!==vw)document.body.insertBefore(ad,vw);document.documentElement.style.setProperty('--fp-ad','0px');};pinAd();setInterval(pinAd,800);window.addEventListener('resize',pinAd);}
+
+/* Advanced ad stream x PulseStream streaming network (Ramone approved 2026-12-15):
+   mixes the display ad player with live PulseStream network data in one in-flow
+   bar at the bottom of the header player. Static position, flex-wrap, no fixed
+   overlay, so it can never overlap menu, hero, buttons or pills. Data is real:
+   PulseStream rotation + connect APIs and FlyOS slot timing; no impressions or
+   partner serving claimed. Nothing else changed. */
+if(isHome){(function(){
+var ROT='https://top-speed-service-os.vercel.app/api/v1/pulsestream/rotation';
+var CON='https://top-speed-service-os.vercel.app/api/v1/pulsestream/connect';
+var FLY='https://speed-flyers-flyos.vercel.app/api/rotation';
+var state={mode:'mix',cur:null,next:null,total:139,secs:180,remain:null,channels:14,formats:18,block:'',live:false};
+function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function blockET(prog){try{var h=parseInt(new Intl.DateTimeFormat('en-US',{hour:'numeric',hour12:false,timeZone:'America/New_York'}).format(new Date()),10)%24;
+var ranges=[[0,6],[6,9],[9,12],[12,15],[15,18],[18,21],[21,24]];
+for(var i=0;i<ranges.length&&i<prog.length;i++){if(h>=ranges[i][0]&&h<ranges[i][1])return prog[i].name+' ('+prog[i].block+' ET)';}}catch(e){}return '';}
+function detail(){
+ if(state.mode==='display')return 'Display ads: 139 circulating creatives rotating every 3 minutes in the header player above.';
+ if(state.mode==='streaming')return 'PulseStream streaming network: '+state.channels+' channels, '+state.formats+' formats'+(state.block?', now '+state.block:'')+'. Publisher placements serve only after written consent + domain verification.';
+ var c=state.cur;
+ return c?('Now circulating: '+c.id+' \u00b7 '+(c.city||'Florida')+' \u00b7 '+(c.channel||'network')+(state.next?' \u00b7 Up next '+state.next.id:'')+(state.remain!=null?' \u00b7 Next in '+Math.floor(state.remain/60)+':'+('0'+(state.remain%60)).slice(-2):'')):'PulseStream network connected \u00b7 live rotation reconnecting.';
+}
+function render(bar){
+ var modes=[['mix','Mix'],['display','Display Ads'],['streaming','PulseStream']].map(function(m){
+  return '<button type="button" class="ts-pm-mode" data-ts-pm-mode="'+m[0]+'" aria-pressed="'+(state.mode===m[0])+'">'+m[1]+'</button>';}).join('');
+ bar.innerHTML='<span class="ts-pm-live" aria-hidden="true"></span>'
+  +'<strong class="ts-pm-title">Ad Stream \u00d7 PulseStream Streaming Network</strong>'
+  +'<span class="ts-pm-chip">'+(state.live?'LIVE':'CONNECTING')+'</span>'
+  +'<span class="ts-pm-chip">'+state.total+' circulating \u00b7 '+state.secs+'s rotation</span>'
+  +(state.block?'<span class="ts-pm-chip">'+esc(state.block)+'</span>':'')
+  +'<span class="ts-pm-modes" role="group" aria-label="Ad stream display mode">'+modes+'</span>'
+  +'<span class="ts-pm-detail">'+esc(detail())+'</span>'
+  +'<span class="ts-pm-links"><a href="/pulsestream">PulseStream</a><a href="/pulsestream-connect">Connect</a><a href="/fly">Fly Stream</a><a href="/book">Book Service</a></span>'
+  +'<span class="ts-pm-note">Florida only \u00b7 impressions not counted until analytics connected</span>';
+ Array.prototype.forEach.call(bar.querySelectorAll('[data-ts-pm-mode]'),function(b){
+  b.addEventListener('click',function(){state.mode=b.getAttribute('data-ts-pm-mode');render(bar);});});
+}
+function ensure(){
+ var ad=document.getElementById('data-adstream-live-player');if(!ad)return null;
+ if(!document.getElementById('ts-pulse-mix-style')){
+  var st=document.createElement('style');st.id='ts-pulse-mix-style';
+  st.textContent='#ts-pulse-mix{position:static!important;display:flex;flex-wrap:wrap;align-items:center;gap:8px;box-sizing:border-box;max-width:100%;margin:10px;padding:10px 12px;border:1px solid rgba(255,255,255,.35);border-radius:12px;background:rgba(6,13,29,.88);color:#fff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.45;clear:both}'
+  +'#ts-pulse-mix .ts-pm-live{width:9px;height:9px;border-radius:50%;background:#22c55e;flex:none}'
+  +'#ts-pulse-mix .ts-pm-title{font-size:13px;letter-spacing:.02em}'
+  +'#ts-pulse-mix .ts-pm-chip{border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:2px 9px;white-space:normal}'
+  +'#ts-pulse-mix .ts-pm-modes{display:inline-flex;flex-wrap:wrap;gap:6px}'
+  +'#ts-pulse-mix .ts-pm-mode{cursor:pointer;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:999px;padding:4px 11px;font:inherit}'
+  +'#ts-pulse-mix .ts-pm-mode[aria-pressed="true"]{background:#E5161A;border-color:#E5161A;font-weight:700}'
+  +'#ts-pulse-mix .ts-pm-detail{flex:1 1 260px;min-width:0;overflow-wrap:anywhere}'
+  +'#ts-pulse-mix .ts-pm-links{display:inline-flex;flex-wrap:wrap;gap:6px}'
+  +'#ts-pulse-mix .ts-pm-links a{color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:4px 11px;text-decoration:none}'
+  +'#ts-pulse-mix .ts-pm-note{opacity:.85;flex:1 1 100%}';
+  document.head.appendChild(st);}
+ var bar=document.getElementById('ts-pulse-mix');
+ if(!bar){bar=document.createElement('div');bar.id='ts-pulse-mix';bar.setAttribute('aria-label','Ad stream and PulseStream streaming network');render(bar);}
+ if(bar.parentNode!==ad)ad.appendChild(bar);
+ return bar;
+}
+function refresh(){
+ if(document.hidden)return;
+ var jobs=[fetch(ROT).then(function(r){return r.json();}),fetch(CON).then(function(r){return r.json();}),fetch(FLY).then(function(r){return r.json();})];
+ Promise.allSettled(jobs).then(function(res){
+  var rot=res[0].status==='fulfilled'?res[0].value:null;
+  var con=res[1].status==='fulfilled'?res[1].value:null;
+  var fly=res[2].status==='fulfilled'?res[2].value:null;
+  if(rot&&rot.ok){state.cur=rot.current;state.total=rot.total||state.total;state.secs=rot.rotation_seconds||state.secs;state.live=true;}
+  if(fly&&fly.ok){state.next=fly.next||null;state.remain=(typeof fly.seconds_remaining==='number')?fly.seconds_remaining:null;if(!state.cur)state.cur=fly.current;}
+  if(con&&con.ok){state.channels=(con.channels||[]).length||state.channels;state.formats=(con.formats||[]).length||state.formats;state.block=blockET(con.programming_et||[]);}
+  var bar=ensure();if(bar)render(bar);
+  window.__tsPulseMix={live:state.live,total:state.total,current:state.cur?state.cur.id:null,mode:state.mode};
+ }).catch(function(){var bar=ensure();if(bar)render(bar);});
+}
+ensure();refresh();setInterval(ensure,800);setInterval(refresh,30000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh();});
+})();}
 /* More From Top Speed (Ramone approved 2026-12-15): move the promo cards
    (Doorman, Laundry Pro, Cleanout Vents, PepperLists, LiveSphere,
    Appliance Plus, Speedy Video, SpeedStation, Web Apps) out of the ad

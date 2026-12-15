@@ -13,7 +13,7 @@
  * Bump CACHE_VERSION whenever the shell changes so old caches are purged
  * on activate.
  */
-const CACHE_VERSION = 'v146'; // Hero actions above stoplight dots (Ramone voice) // Pepper Task System Area 135 // More From Top Speed cards below hero, out of ad player // compact ad stream + stable Turbo/Ask pills // footer details + platform panel restored // APR-20261215-008 full-package interface shell (menu dropdown + no-scroll panels) // PulseStream Connect exact codex console // P-154 pill insets + PulseStream ApplianceMan card shell change // APR-20261215-001 player overlap/clip fix shell change // APR-20261215-025 visible homepage-bottom footer
+const CACHE_VERSION = 'v147'; // Hero actions above stoplight dots (Ramone voice) // Pepper Task System Area 135 // More From Top Speed cards below hero, out of ad player // compact ad stream + stable Turbo/Ask pills // footer details + platform panel restored // APR-20261215-008 full-package interface shell (menu dropdown + no-scroll panels) // PulseStream Connect exact codex console // P-154 pill insets + PulseStream ApplianceMan card shell change // APR-20261215-001 player overlap/clip fix shell change // APR-20261215-025 visible homepage-bottom footer
 const SHELL_CACHE = `top-speed-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `top-speed-runtime-${CACHE_VERSION}`;
 
