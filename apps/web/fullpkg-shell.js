@@ -32,10 +32,11 @@ var css=[
 '#fpBar .fp-brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:900;letter-spacing:.02em;white-space:nowrap;overflow:hidden}',
 '#fpBar .fp-brand img{height:36px;width:auto;border-radius:6px;background:#fff}',
 '#fpBar .fp-brand small{display:block;font-weight:700;color:#bcd2f5;font-size:10px;letter-spacing:.14em}',
-'#fpMenuBtn,#fpBookBtn,#fpSpeedyBtn{border:0;border-radius:999px;padding:9px 14px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;text-decoration:none}',
+'#fpMenuBtn,#fpBookBtn,#fpSpeedyBtn,#fpOverdriveBtn{border:0;border-radius:999px;padding:9px 14px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;text-decoration:none}',
 '#fpMenuBtn{background:#E5161A;color:#fff}',
 '#fpBookBtn{background:#fff;color:#071A3D;margin-left:auto}',
 '#fpSpeedyBtn{background:#123a7d;color:#fff}',
+'#fpOverdriveBtn{background:#E5161A;color:#fff}',
 '#fpDrop{position:fixed;top:calc(var(--fp-bar) + 4px);left:8px;z-index:1310;width:min(540px,96vw);max-height:calc(100dvh - var(--fp-bar) - 14px);background:#fff;color:#0b1b33;border:1px solid #c9d6ea;border-radius:16px;box-shadow:0 24px 60px rgba(3,12,30,.45);display:none;flex-direction:column;overflow:hidden}',
 '#fpDrop.open{display:flex}',
 '#fpDrop .fp-search{padding:12px;border-bottom:1px solid #e2eaf6;background:#f4f8ff}',
@@ -47,7 +48,7 @@ var css=[
 '#fpList a:hover,#fpList a:focus{background:#eef4ff}',
 '#fpList a span{color:#6b82a6;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46%}',
 '#fpView{position:fixed;top:calc(var(--fp-bar) + var(--fp-ad,0px));left:0;right:0;bottom:0;overflow:hidden}',
-'body.fp-home #data-adstream-live-player{position:fixed!important;top:var(--fp-bar);left:0;right:0;z-index:1200;max-height:42dvh;overflow:hidden}',
+'body.fp-home #data-adstream-live-player{display:block!important;visibility:visible!important;opacity:1!important;position:fixed!important;top:var(--fp-bar);left:0;right:0;z-index:1200;max-height:42dvh;overflow:hidden}',
 '#fpCur{flex:1;min-width:0;text-align:center;font-weight:800;font-size:13px;color:#bcd2f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
 '#fpList .fp-panels{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:4px 16px 6px}',
 '#fpList .fp-panels button{border:2px solid #123a7d;background:#fff;color:#071A3D;border-radius:12px;padding:11px 10px;font-weight:800;font-size:13.5px;cursor:pointer;text-align:left}',
@@ -55,6 +56,7 @@ var css=[
 '.fp-panel{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;display:none;padding-bottom:120px;box-sizing:border-box}',
 '.fp-panel.fp-active{display:block}',
 'body.fp-home .ts-header,body.fp-home header.site,body.fp-home .ribbon,body.fp-home [data-appliance-plus-snippet="header"],body.fp-home [data-livesphere-snippet="header"],body.fp-home [data-fly-stream-snippet="header"],body.fp-home [data-speedstation-snippet="header"],body.fp-home .flag-rail{display:none!important}',
+'@media(max-width:900px){#fpOverdriveBtn{display:none!important}}',
 '@media(max-width:640px){#fpBar .fp-brand small{display:none}#fpBar .fp-brand b{font-size:13px}#fpSpeedyBtn{display:none}#fpMenuBtn,#fpBookBtn{padding:8px 11px;font-size:13px}}'
 ].join('\n');
 var st=document.createElement('style');st.id='fpShellCss';st.textContent=css;document.head.appendChild(st);
@@ -67,6 +69,7 @@ var bar=document.createElement('div');bar.id='fpBar';bar.setAttribute('data-full
 bar.innerHTML='<button id="fpMenuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="fpDrop"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu ▾</button>'
 +'<a class="fp-brand" href="/"><img src="/logo-header.jpg" alt="Top Speed Appliance"><span><b>TOP SPEED</b><small>ALL PLATFORMS · SYSTEMS · APPS</small></span></a>'
 +'<span id="fpCur" aria-live="polite"></span>'
++'<a id="fpOverdriveBtn" href="/overdrive">Engage Overdrive</a>'
 +'<a id="fpBookBtn" href="/book">Book Service</a>'
 +'<button id="fpSpeedyBtn" type="button">Ask Speedy</button>';
 document.body.appendChild(bar);
