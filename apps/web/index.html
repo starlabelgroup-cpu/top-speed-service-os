@@ -748,6 +748,17 @@ html{scroll-padding-bottom:170px}
 #speedyBtn{margin-bottom:10px!important}
 @media(max-width:1180px){.tsp-btn:not(.tsp-docked),.sg-btn{margin-left:4px!important}.tsq-btn,.tsw-btn,#speedyBtn{margin-right:4px!important}}
 .flag-rail{top:calc(96px + var(--tsiq-h,0px))}
+</style><style data-p157="first-paint-hero-strip-clearance">/* P-157 D-161 APR-20261215-032 critical first-paint CSS: hero action row reserved + whole before deferred shell/embed run; player/strip/consent/pill clearance mirrored in fullpkg-shell.js. No copy/price/logo/menu/ad-content change. */
+#ts-hero-actions{order:-1;display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0 16px;min-height:46px;box-sizing:border-box;position:relative;z-index:2}
+#ts-hero-actions .adstream-actions{display:flex!important;gap:12px;flex-wrap:wrap;margin:0!important;position:static!important}
+#ts-hero-actions .adstream-actions a{white-space:nowrap}
+#ts-hero-actions .ts-track-btn{display:inline-flex;align-items:center;padding:10px 18px;border-radius:999px;background:#16a34a;color:#fff!important;border:2px solid #22c55e;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
+@media(max-width:1023px){#ts-hero-actions{min-height:104px}}
+#data-adstream-live-player{height:auto!important;max-height:none!important;overflow:visible!important;min-height:196px;box-sizing:border-box;clear:both}
+@media(max-width:1023px){#data-adstream-live-player{min-height:216px}}
+@media(max-width:760px){#data-adstream-live-player{min-height:252px}}
+.tsiq-bar{box-sizing:border-box!important;max-width:calc(100vw - 16px)!important;flex-wrap:wrap!important}
+.tsp-btn:not(.tsp-docked),.tsw-btn,#speedyBtn{box-sizing:border-box!important}
 </style></head>
 <body>
 <header class="ts-header"><div class="ts-top"><a class="ts-brand" href="/">TOP <span>SPEED</span><small>APPLIANCE</small></a><div class="ts-lights" aria-hidden="true"><i></i><i></i><i></i></div><div class="ts-gauge" aria-hidden="true"><svg viewBox="0 0 160 100"><path d="M15 80 A65 65 0 0 1 145 80" fill="none" stroke="#45474c" stroke-width="10"/><path d="M126 34 A65 65 0 0 1 145 80" fill="none" stroke="#ff3030" stroke-width="10"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(-90.0 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(-67.5 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(-45.0 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(-22.5 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(0.0 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(22.5 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(45.0 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(67.5 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(90.0 80 80)"/><g class="ts-needle"><path d="M80 80 L80 24" stroke="#ff3030" stroke-width="4"/><circle cx="80" cy="80" r="5" fill="white"/></g><g fill="white" font-size="10"><text x="12" y="96">0</text><text x="69" y="42">120</text><text x="132" y="96">240</text></g></svg><b>OVERDRIVE</b></div></div><div class="ts-road" aria-hidden="true"><div class="ts-lanes"></div><div class="ts-streak"></div><div class="ts-streak ts-second"></div></div><div class="ts-bottom"><span>GET TOP SPEED — SERVICE IN OVERDRIVE</span><span style="display:inline-flex;flex-direction:column;align-items:flex-start;gap:8px"><button type="button" class="ts-boost-btn" aria-pressed="false">ENGAGE OVERDRIVE</button><img src="/api/v1/app/brand-images/engage-logo" alt="Engage Overdrive TV" style="height:80px;width:auto;border-radius:8px"></span><a class="ts-book" href="/book">BOOK SERVICE</a></div></header>
@@ -855,6 +866,7 @@ html{scroll-padding-bottom:170px}
 <div class="hero" id="top">
   <div class="wrap">
     <div class="nh">
+<div id="ts-hero-actions" aria-label="Book service, create account, call, or track my tech"><div class="adstream-actions"><a href="https://topspeedserviceos.com/book?utm_source=streaming-ads&utm_medium=live-player&utm_campaign=book-service" style="background:#e5161a;color:#fff;font-weight:950;text-decoration:none;padding:12px 24px;border-radius:999px">Book service</a><a href="https://topspeedserviceos.com/signup?utm_source=streaming-ads&utm_medium=live-player&utm_campaign=create-account" style="background:#ffd23f;color:#111;font-weight:950;text-decoration:none;padding:12px 24px;border-radius:999px">Create Account</a><a href="tel:+18444607038" style="background:#fff;color:#111;font-weight:950;text-decoration:none;padding:12px 24px;border-radius:999px">Call (844) 460-7038</a></div><a class="ts-track-btn" href="/track">Track My Tech</a></div>
       <div class="rt-herorow"><span class="rt-lights" aria-hidden="true"><i></i><i></i><i class="on-r"></i><i class="on-g"></i></span><span class="rt-kicker">Fort Lauderdale · Tri-County Service</span></div>
       <div class="nh-top">
         <div class="nh-brand">
@@ -2718,5 +2730,5 @@ function spReceipt(channel){ var ref=window._spRef, d=window._spBook; if(!ref||!
 <script src="/shared/language-toggle.js" defer></script>
 <script src="/overdrive-band.js" defer></script>
 <script src="/turbo-search-embed.js" defer></script>
-<script src="/fullpkg-shell.js?v=148" defer data-fullpkg-shell="APR-20261215-008"></script></body>
+<script src="/fullpkg-shell.js?v=149" defer data-fullpkg-shell="APR-20261215-008"></script></body>
 </html>

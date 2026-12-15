@@ -121,7 +121,31 @@ var css=[
 'footer.fp-home-footer .foot-grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px 22px}',
 'footer.fp-home-footer h3{margin-bottom:8px!important}',
 'footer.fp-home-footer p{margin:6px 0}',
-'@media(max-width:760px){footer.fp-home-footer{padding:24px 0 220px!important}}'
+'@media(max-width:760px){footer.fp-home-footer{padding:24px 0 220px!important}}',
+/* P-157 D-161 (APR-20261215-032): player sizes to content (fixed 224px cap +
+   overflow:hidden clipped the Pulse strip appended inside it and spilled
+   over the central panel/footer GET TOP SPEED band); reserved min-height
+   so ad rotation never shifts the hero row. Strip is a sibling AFTER the
+   player (see ensure), in-flow, full readable width. Consent contained
+   inside viewport below menu bar with reserved body space. Offers/Ask
+   Speedy bottoms fully inside viewport incl. safe-area. */
+'body.fp-home #data-adstream-live-player{height:auto!important;max-height:none!important;overflow:visible!important;min-height:196px;box-sizing:border-box;clear:both;position:relative!important;z-index:1}',
+'@media(max-width:1023px){body.fp-home #data-adstream-live-player{min-height:216px}}',
+'@media(max-width:760px){body.fp-home #data-adstream-live-player{min-height:252px}}',
+'body.fp-home #ts-pulse-mix{position:relative!important;z-index:1;clear:both;box-sizing:border-box;width:auto;max-width:calc(100vw - 20px);margin:10px;min-height:86px}',
+'@media(max-width:760px){body.fp-home #ts-pulse-mix{min-height:132px}}',
+'body.fp-home #fpView{clear:both}',
+'body.fp-home .footer-ad{clear:both;position:relative;z-index:0}',
+'html.fp-on body.fp-home{padding-top:calc(var(--fp-bar) + var(--tsiq-h,0px))!important}',
+'body.fp-home .tsiq-bar{top:var(--fp-bar)!important;left:8px!important;right:8px!important;width:auto!important;max-width:calc(100vw - 16px)!important;box-sizing:border-box!important;flex-wrap:wrap!important;border-radius:0 0 12px 12px}',
+'body.fp-home .tsiq-bar p{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}',
+'#ts-hero-actions{order:-1;min-height:46px;box-sizing:border-box}',
+'@media(max-width:1023px){#ts-hero-actions{min-height:104px}}',
+'@media(max-width:760px){#ts-hero-actions{min-height:104px}}',
+'.tsw-btn,#speedyBtn{bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}',
+'.tsq-btn{bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}',
+'@media(min-width:761px){.tsp-btn:not(.tsp-docked){bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}.sg-btn{bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}}',
+'@media(max-width:760px){.tsp-btn:not(.tsp-docked){bottom:calc(50px + env(safe-area-inset-bottom,0px))!important}.sg-btn{bottom:calc(87px + env(safe-area-inset-bottom,0px))!important}}'
 ].join('\n');
 var st=document.createElement('style');st.id='fpShellCss';st.textContent=css;document.head.appendChild(st);
 if(MENU_ONLY){document.body.classList.add('fp-menu-only');}else{document.documentElement.classList.add('fp-on');}
@@ -284,7 +308,7 @@ if(isHome&&panelByName['Home']&&panelByName['Footer & Platform']){ /* P-155 D-15
   }
 }
 /* Ad stream header (Ramone approved): 139 rotating ads pinned under menu bar on homepage, panels offset below, no overlap/clipping. */
-if(isHome){var pinAd=function(){var ad=document.getElementById('data-adstream-live-player');if(!ad)return;var vw=document.getElementById('fpView');if(vw&&ad.nextSibling!==vw)document.body.insertBefore(ad,vw);document.documentElement.style.setProperty('--fp-ad','0px');};pinAd();setInterval(pinAd,800);window.addEventListener('resize',pinAd);}
+if(isHome){var pinAd=function(){var ad=document.getElementById('data-adstream-live-player');if(!ad)return;var vw=document.getElementById('fpView');if(vw&&ad.parentNode!==document.body)document.body.insertBefore(ad,vw);document.documentElement.style.setProperty('--fp-ad','0px');};pinAd();setInterval(pinAd,800);window.addEventListener('resize',pinAd);}
 
 /* Advanced ad stream x PulseStream streaming network (Ramone approved 2026-12-15):
    mixes the display ad player with live PulseStream network data in one in-flow
@@ -340,7 +364,7 @@ function ensure(){
   document.head.appendChild(st);}
  var bar=document.getElementById('ts-pulse-mix');
  if(!bar){bar=document.createElement('div');bar.id='ts-pulse-mix';bar.setAttribute('aria-label','Ad stream and PulseStream streaming network');render(bar);}
- if(bar.parentNode!==ad)ad.appendChild(bar);
+ if(bar.parentNode!==ad.parentNode||bar.previousSibling!==ad){if(ad.parentNode)ad.parentNode.insertBefore(bar,ad.nextSibling);else ad.appendChild(bar);}
  return bar;
 }
 function refresh(){
@@ -377,8 +401,8 @@ if(isHome){var ensureHeroBox=function(){var home=panelByName['Home'];var hero=ho
 /* Turbo Search / Ask Speedy stable slots (Ramone approved): assign each
    right-side pill one fixed bottom slot once; never re-stack, never jump,
    never overlap. Slot 0 = Ask Speedy at 16px, Turbo Search above it. */
-(function(){var SLOTS=[['.tsw-btn','16px'],['#speedyBtn','16px'],['.tsq-btn','74px']];var LEFTPILLS=['.sg-btn','.tsp-btn:not(.tsp-docked)'];
-var pinPills=function(){var both=document.querySelector('.tsw-btn')&&document.querySelector('#speedyBtn');SLOTS.forEach(function(pair){if(both&&pair[0]==='.tsw-btn')pair=['.tsw-btn','132px'];Array.prototype.forEach.call(document.querySelectorAll(pair[0]),function(el){
+(function(){var SLOTS=[['.tsw-btn','calc(16px + env(safe-area-inset-bottom,0px))'],['#speedyBtn','calc(16px + env(safe-area-inset-bottom,0px))'],['.tsq-btn','calc(74px + env(safe-area-inset-bottom,0px))']];var LEFTPILLS=['.sg-btn','.tsp-btn:not(.tsp-docked)'];
+var pinPills=function(){var both=document.querySelector('.tsw-btn')&&document.querySelector('#speedyBtn');SLOTS.forEach(function(pair){if(both&&pair[0]==='.tsw-btn')pair=['.tsw-btn','calc(132px + env(safe-area-inset-bottom,0px))'];Array.prototype.forEach.call(document.querySelectorAll(pair[0]),function(el){
   [['position','fixed'],['bottom',pair[1]],['right','16px'],['left','auto'],['top','auto'],['margin','0'],['transition','none'],['animation','none'],['transform','none'],['height','44px']].forEach(function(kv){
     if(el.style.getPropertyValue(kv[0])!==kv[1]||el.style.getPropertyPriority(kv[0])!=='important')el.style.setProperty(kv[0],kv[1],'important');});});});};
 var pinLeft=function(){LEFTPILLS.forEach(function(sel){Array.prototype.forEach.call(document.querySelectorAll(sel),function(el){[['position','fixed'],['left','16px'],['right','auto'],['margin','0'],['transition','none'],['animation','none'],['transform','none']].forEach(function(kv){if(el.style.getPropertyValue(kv[0])!==kv[1]||el.style.getPropertyPriority(kv[0])!=='important')el.style.setProperty(kv[0],kv[1],'important');});});});};
