@@ -81,6 +81,11 @@ var css=[
 '#fpList .fp-panels button[aria-selected="true"]{background:#E5161A;border-color:#E5161A;color:#fff}',
 '.fp-panel{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;display:none;padding-bottom:120px;box-sizing:border-box}',
 '.fp-panel.fp-active{display:block}',
+/* Original homepage restored (Ramone voice 2026-12-15): homepage body back like it was — all sections visible in normal flow; menu dropdown unchanged. Home only. */
+'html.fp-on body.fp-home{height:auto!important;overflow:visible!important;padding-top:var(--fp-bar)}',
+'body.fp-home #fpView{position:static;overflow:visible}',
+'body.fp-home .fp-panel{display:block;position:static;overflow:visible;padding-bottom:0}',
+'body.fp-home #data-adstream-live-player{position:static!important}',
 'body.fp-home .ts-header,body.fp-home header.site,body.fp-home .ribbon,body.fp-home [data-appliance-plus-snippet="header"],body.fp-home [data-livesphere-snippet="header"],body.fp-home [data-fly-stream-snippet="header"],body.fp-home [data-speedstation-snippet="header"],body.fp-home .flag-rail{display:none!important}',
 '@media(max-width:900px){#fpOverdriveBtn{display:none!important}}',
 '@media(max-width:640px){#fpBar .fp-brand small{display:none}#fpBar .fp-brand b{font-size:13px}#fpSpeedyBtn{display:none}#fpMenuBtn,#fpBookBtn{padding:8px 11px;font-size:13px}}',
@@ -241,7 +246,7 @@ document.body.appendChild(view);
    details + platform/workstation links) to the bottom of the Home panel so it is VISIBLE
    on the homepage; the original stays in Menu > Footer & Platform, nothing removed.
    Duplicate ids stripped in the clone so footer-ad/speedy scripts keep targeting originals. */
-if(isHome&&panelByName['Home']&&panelByName['Footer & Platform']){
+if(false&&isHome&&panelByName['Home']&&panelByName['Footer & Platform']){
   var fpOrigFooter=panelByName['Footer & Platform'].querySelector('footer');
   if(fpOrigFooter&&!panelByName['Home'].querySelector('[data-fp-home-footer]')){
     var fpHomeFooter=fpOrigFooter.cloneNode(true);
@@ -255,7 +260,7 @@ if(isHome&&panelByName['Home']&&panelByName['Footer & Platform']){
   }
 }
 /* Ad stream header (Ramone approved): 139 rotating ads pinned under menu bar on homepage, panels offset below, no overlap/clipping. */
-if(isHome){var pinAd=function(){var ad=document.getElementById('data-adstream-live-player');if(!ad)return;if(ad.parentNode!==document.body)document.body.appendChild(ad);var h=ad.offsetHeight||0;document.documentElement.style.setProperty('--fp-ad',h+'px');};pinAd();setInterval(pinAd,800);window.addEventListener('resize',pinAd);}
+if(isHome){var pinAd=function(){var ad=document.getElementById('data-adstream-live-player');if(!ad)return;var vw=document.getElementById('fpView');if(vw&&ad.nextSibling!==vw)document.body.insertBefore(ad,vw);document.documentElement.style.setProperty('--fp-ad','0px');};pinAd();setInterval(pinAd,800);window.addEventListener('resize',pinAd);}
 /* More From Top Speed (Ramone approved 2026-12-15): move the promo cards
    (Doorman, Laundry Pro, Cleanout Vents, PepperLists, LiveSphere,
    Appliance Plus, Speedy Video, SpeedStation, Web Apps) out of the ad
@@ -287,6 +292,7 @@ function activate(name,pushHash){
     p.el.classList.toggle('fp-active',p.name===name);
   });
   var cur=document.getElementById('fpCur');if(cur)cur.textContent=name;
+  if(isHome&&pushHash&&panelByName[name])setTimeout(function(){panelByName[name].scrollIntoView({block:'start'});window.scrollBy(0,-70);},30);
   if(pushHash){try{history.replaceState(null,'','#panel='+encodeURIComponent(name));}catch(e){}}
   window.__fpActivePanel=name;
 }
