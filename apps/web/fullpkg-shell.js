@@ -84,7 +84,7 @@ var css=[
 '.tsq-btn,.tsw-btn,#speedyBtn{transition:none!important;animation:none!important;transform:none!important;height:44px!important;min-height:44px!important;box-sizing:border-box!important;position:fixed!important;right:16px!important;left:auto!important;top:auto!important;margin:0!important}',
 '.tsw-btn,#speedyBtn{bottom:16px!important}',
 '.tsq-btn{bottom:74px!important}',
-'#ts-hero-actions .ts-track-btn{display:inline-flex;align-items:center;padding:10px 18px;border-radius:999px;background:#0A265C;color:#fff!important;border:2px solid #1280FF;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}',
+'#ts-hero-actions .ts-track-btn{display:inline-flex;align-items:center;padding:10px 18px;border-radius:999px;background:#16a34a;color:#fff!important;border:2px solid #22c55e;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}',
 '#fpCur{flex:1;min-width:0;text-align:center;font-weight:800;font-size:13px;color:#bcd2f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
 '#fpList .fp-panels{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:4px 16px 6px}',
 '#fpList .fp-panels button{border:2px solid #123a7d;background:#fff;color:#071A3D;border-radius:12px;padding:11px 10px;font-weight:800;font-size:13.5px;cursor:pointer;text-align:left}',
