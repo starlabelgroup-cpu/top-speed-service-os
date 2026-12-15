@@ -1800,6 +1800,18 @@ export const SYSTEM_MAP_AREAS = [
     related: ['speedboard', 'book', 'customer-os', 'flyos-fly-stream', 'adstream-os', 'speedstation'],
     keywords: ['speedboard os', 'speedboard', 'qr board', 'sb-01', 'scan', 'board requests', 'area 132', 'apr-20261214-045'],
   },
+  {
+    id: 'pulsestream',
+    name: 'PulseStream 5.0 — Publisher Distribution (Area 133)',
+    group: 'Marketing & Growth',
+    location: 'topspeedserviceos.com/pulsestream — Service OS API /api/v1/pulsestream/*, embed /pulsestream/player.js',
+    url: '/pulsestream',
+    purpose: 'PulseStream 5.0 (Ramone approved Build PulseStream full 2026-12-15; blueprint/code reference only, not run blindly): Florida-only distribution of the 139-flyer 180s FlyOS rotation to consenting publishers. 14 channels, 7-block Eastern programming guide, 18 formats, 16 publisher prospects with NO agreements, none connected, none serving; no impressions/revenue claimed, scheduled slots never impressions. GATED EXACTLY: PULSESTREAM_DATABASE_URL records, PULSESTREAM_ADMIN_KEY admin writes, FLYSTREAM_PROVIDER_KEY video/broadcast, written publisher consent + domain verification per placement, Stripe/paid inventory until viewability/fraud/reconciliation pass. Locked offer $99 diagnostic credited toward $210 labor, Mon-Fri 8am-7pm, (844) 460-7038. Advertising Center stays staff-only, hidden from customers.',
+    access: 'Public console/catalog/rotation; admin writes staff key gated, dashboard gated',
+    actions: ['Open /pulsestream and watch live FlyOS rotation', 'Review 16 prospects and onboarding gates', 'Configure database/admin/stream keys before any placement serves'],
+    related: ['flyos-fly-stream', 'adstream-os', 'speedboard', 'speedstation'],
+    keywords: ['pulsestream', 'pulse stream', 'publisher network', 'area 133'],
+  },
 ];
 
 /* ------------------------------- HOW-TO procedures -------------------------------
