@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ad Share Enterprise — Ad Share OS — Top Speed Service OS</title><meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#060d1d;color:#eef3ff}
+header{padding:18px;background:#0b1d33;border-bottom:3px solid #e5161a;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+h1{margin:0;font-size:26px;letter-spacing:.5px}h1 .red{color:#ff4d57}.sub{color:#b9c7e6;margin:4px 0 0}
+main{padding:16px;max-width:1180px;margin:auto}
+select,input,textarea,button{padding:11px;border-radius:10px;border:1px solid #345;background:#0e2242;color:#fff;font:inherit}
+button{background:#e5161a;border:0;font-weight:700;cursor:pointer}button.green{background:#16a34a}
+.card{background:#0e2242;border:1px solid #234;border-radius:14px;padding:14px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
+.kpi{font-size:30px;font-weight:800;color:#8fe388}.st{color:#8fe388;font-weight:700}.warn{color:#ffd166;font-weight:700}
+small{color:#b9c7e6}a{color:#8fe388}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #234;text-align:left;vertical-align:top}
+.panel{display:none}.panel.on{display:block}.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.pill{display:inline-block;border:1px solid #345;border-radius:999px;padding:3px 10px;margin:2px}
+[data-adport]{background:#101827;border:1px dashed #345;border-radius:10px;padding:14px;min-height:64px}
+</style></head>
+<body><header>
+<svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 38 L24 8 L42 38" fill="none" stroke="#8fe388" stroke-width="5" stroke-linecap="round"/><path d="M15 27 H33" stroke="#e5161a" stroke-width="5" stroke-linecap="round"/></svg>
+<div><h1>Ad <span class="red">Share</span> Enterprise</h1><p class="sub">Advertising Without Boundaries · AdStream Technologies · Area 138 · FlyStream text-only · PulseStream display/video · Founding network: Top Speed</p></div>
+</header>
+<main>
+<p id="msg">Loading Ad Share…</p>
+<div class="bar"><label for="cat"><b>Menu</b></label>
+<select id="cat">
+<option value="overview">Overview — Corporate Mandate</option>
+<option value="player">Live Player — Founding Placements</option>
+<option value="fly">FlyStream — Text Only</option>
+<option value="pulse">PulseStream — Display &amp; Video</option>
+<option value="exchange">Exchange, Turbo &amp; Credits</option>
+<option value="adstream">AdStream Grid &amp; Protocol</option>
+<option value="distribution">Distribution &amp; Retail Media</option>
+<option value="operations">Operations, Studio &amp; Apps</option>
+<option value="intelligence">Intelligence &amp; Automation</option>
+<option value="data">Data, Contracts &amp; Standards</option>
+<option value="pricing">Pricing — Illustrative</option>
+<option value="rollout">Rollout, Brand &amp; Gates</option>
+<option value="console">Staff Console &amp; Reports</option>
+</select></div>
+<section class="panel" id="p-overview"></section>
+<section class="panel" id="p-player">
+<div class="card"><h2>FlyStream — top-text</h2><div data-adport="top-text">Loading…</div></div>
+<div class="card"><h2>PulseStream — top-display</h2><div data-adport="top-display">Loading…</div></div>
+<div class="card"><h2>PulseStream — top-video</h2><div data-adport="top-video">Loading…</div></div>
+<div class="card"><small>Real selection: publisher agreement + format separation + schedule + budget + category block + publisher target. No eligible campaign shows honestly — no demo ads. Impression recorded once per delivery at 50% visibility; click redirects via opaque token. Playback is not proof of audience impressions. Embed: <b>/ad-share/player.js</b> with data-adport placements; external publishers need origin verification + dedicated iframe per approved publisher.</small></div>
+</section>
+<section class="panel" id="p-fly"></section>
+<section class="panel" id="p-pulse"></section>
+<section class="panel" id="p-exchange"></section>
+<section class="panel" id="p-adstream"></section>
+<section class="panel" id="p-distribution"></section>
+<section class="panel" id="p-operations"></section>
+<section class="panel" id="p-intelligence"></section>
+<section class="panel" id="p-data"></section>
+<section class="panel" id="p-pricing"></section>
+<section class="panel" id="p-rollout"></section>
+<section class="panel" id="p-console"></section>
+</main>
+<script>
+var API='https://top-speed-service-os.vercel.app/api/v1/ad-share';
+function tok(){return localStorage.getItem('tsos_token')||''}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function pills(a){return (a||[]).map(function(x){return '<span class="pill">'+esc(x)+'</span>'}).join('')}
+function card(t,body){return '<div class="card"><h2>'+esc(t)+'</h2>'+body+'</div>'}
+function list(a){return '<ul>'+(a||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'}
+function show(id){document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id==='p-'+id)})}
+document.getElementById('cat').addEventListener('change',function(e){show(e.target.value)});
+show('overview');
+fetch(API+'/catalog').then(function(r){return r.json()}).then(function(d){
+ var c=d.data; document.getElementById('msg').innerHTML='<span class="st">Live catalog v'+esc(c.version)+' · Area '+c.area+'</span> <small>'+esc(c.taglines.adShare)+' · FlyStream: '+esc(c.taglines.flyStream)+' · PulseStream: '+esc(c.taglines.pulseStream)+'</small>';
+ document.getElementById('p-overview').innerHTML=
+  card('Corporate mandate','<p>'+esc(c.mandate)+'</p><h3>Divisions</h3>'+pills(c.divisions))+
+  card('Original two-way system','<h3>Modes</h3>'+pills(c.twoWay.modes)+'<h3>Inventory</h3>'+pills(c.twoWay.inventory)+'<h3>Partners</h3>'+pills(c.twoWay.partners)+'<h3>Rules</h3>'+list(c.twoWay.rules));
+ document.getElementById('p-fly').innerHTML=
+  card('FlyStream — strictly text-only','<h3>Products ('+c.flyStream.products.length+')</h3>'+pills(c.flyStream.products)+'<h3>Lines</h3>'+pills(c.flyStream.lines)+'<h3>Text creative</h3>'+pills(c.flyStream.creative)+'<h3>Tracking</h3>'+pills(c.flyStream.tracking)+'<p><small>Example: '+esc(c.flyStream.example)+'</small></p>');
+ document.getElementById('p-pulse').innerHTML=
+  card('PulseStream — video and display','<h3>Products ('+c.pulseStream.products.length+')</h3>'+pills(c.pulseStream.products)+'<h3>Lines</h3>'+pills(c.pulseStream.lines)+'<h3>Durations (sec)</h3>'+pills(c.pulseStream.durationsSec)+'<h3>Dimensions</h3>'+pills(c.pulseStream.dimensions)+'<p class="warn">Playback is not proof of audience impressions.</p>');
+ var x=c.exchange;
+ document.getElementById('p-exchange').innerHTML=
+  card('Ad Share Exchange & Turbo','<h3>Agreements</h3>'+pills(x.agreements)+'<h3>Stack</h3>'+pills(x.stack)+'<h3>Inventory</h3>'+pills(x.inventory)+'<h3>Demand Exchange</h3>'+pills(x.demand)+'<h3>Opportunity Exchange</h3>'+pills(x.opportunity)+'<h3>Wholesale</h3>'+pills(x.wholesale)+'<h3>Syndication</h3>'+pills(x.syndication)+'<h3>Purchase modes</h3>'+pills(x.purchaseModes))+
+  card('Credits & Passport','<h3>Credits</h3>'+pills(x.credits)+'<p>'+esc(x.creditExample)+'</p><p>Passport: '+esc(x.passport)+'</p><h3>Publisher Cloud</h3>'+pills(x.publisherCloud)+'<p>Network Builder: '+esc(x.networkBuilder)+'</p>');
+ var a=c.adStream;
+ document.getElementById('p-adstream').innerHTML=
+  card('AdStream technology suite','<h3>Suite</h3>'+pills(a.suite)+'<h3>Grid</h3>'+pills(a.grid)+'<h3>Protocol</h3>'+pills(a.protocol)+'<p><small>Example address: '+esc(a.exampleAddress)+'</small></p><h3>Universal Connect</h3>'+pills(a.universalConnect)+'<h3>AdPort placements</h3>'+pills(a.adPort)+'<h3>Plug integrations (proposed)</h3>'+pills(a.plugsProposed));
+ document.getElementById('p-distribution').innerHTML=
+  card('Distribution & industry networks','<h3>Channels</h3>'+pills(c.distribution.channels)+'<h3>Industries</h3>'+pills(c.distribution.industries)+'<h3>Broadcast</h3>'+pills(c.distribution.broadcast)+'<p>'+esc(c.distribution.tv)+'</p><h3>Search</h3>'+pills(c.distribution.search)+'<h3>Storefront</h3>'+pills(c.distribution.storefront)+'<h3>Public library</h3>'+pills(c.distribution.library)+'<p><small>Private data restricted.</small></p>')+
+  card('Retail media & physical locations','<h3>Retail OS</h3>'+pills(c.retail.os)+'<h3>Stations</h3>'+pills(c.retail.stations)+'<h3>Hardware concepts</h3>'+pills(c.retail.hardware)+'<p>'+esc(c.retail.hardwareNote)+'</p><h3>Operator programs</h3>'+pills(c.retail.operators)+'<h3>Partner types</h3>'+pills(c.retail.partnerTypes)+list(c.retail.rules));
+ document.getElementById('p-operations').innerHTML=
+  card('Operations & creative suite','<h3>Ad Share OS</h3>'+pills(c.operations.os)+'<h3>Sales OS</h3>'+pills(c.operations.sales)+'<h3>Studio</h3>'+pills(c.operations.studio)+'<h3>Creative marketplace</h3>'+pills(c.operations.creativeMarketplace)+'<h3>Mobile apps</h3>'+pills(c.operations.apps));
+ var i=c.intelligence;
+ document.getElementById('p-intelligence').innerHTML=
+  card('Intelligence & automation','<h3>Pulses</h3>'+pills(i.pulses)+'<h3>AI agents</h3>'+pills(i.agents)+'<h3>Managers</h3>'+pills(i.managers)+'<h3>Watch</h3>'+pills(i.watch)+'<h3>Publisher discovery</h3>'+pills(i.discovery)+'<p><b>'+esc(i.score)+'</b></p><h3>Automation triggers</h3>'+pills(i.triggers)+'<h3>Live commerce actions</h3>'+pills(i.commerceActions)+'<p class="warn">Human authorization for spending, contracts and communications.</p>');
+ document.getElementById('p-data').innerHTML=
+  card('Data & reliability','<h3>Registries</h3>'+pills(c.data.registries)+'<h3>Fly tables</h3>'+pills(c.data.flyTables)+'<h3>AdData</h3>'+pills(c.data.cloud)+'<h3>Reliability</h3>'+pills(c.data.reliability)+'<h3>Traffic</h3>'+pills(c.data.traffic)+'<h3>Publisher quality</h3>'+pills(c.data.publisherQuality)+'<h3>Publisher controls</h3>'+pills(c.data.publisherControls)+'<p>No unrestricted personal tracking or data sale.</p>')+
+  card('Contracts & standards','<h3>Agreements</h3>'+pills(c.contracts)+'<h3>Standards</h3>'+pills(c.standards)+'<h3>Proposed stack</h3>'+pills(c.proposedStack)+'<h3>Developer</h3>'+pills(c.developer));
+ var p=c.pricingIllustrative;
+ function prices(o){return '<table>'+Object.keys(o).map(function(k){return '<tr><td>'+esc(k)+'</td><td>$'+esc(o[k])+'</td></tr>'}).join('')+'</table>'}
+ document.getElementById('p-pricing').innerHTML=
+  card('Pricing — illustrative only','<p class="warn">'+esc(p.note)+'</p><h3>Initial ads</h3>'+prices(p.initialAds)+'<h3>Software</h3>'+prices(p.software)+'<h3>Embedded</h3>'+prices(p.embedded)+'<h3>Subscriptions</h3>'+prices(p.subscriptions)+'<h3>Formulas</h3>'+list(p.formulas)+'<h3>Examples</h3>'+list(p.examples));
+ document.getElementById('p-rollout').innerHTML=
+  card('Rollout & brand','<h3>90-day pilot</h3>'+list(c.rollout.pilot90)+'<h3>Year roadmap</h3>'+list(c.rollout.year)+'<h3>Expansion</h3>'+pills(c.rollout.expansion)+'<h3>Targets (websites / locations)</h3>'+prices(c.rollout.targets)+'<h3>Proposed domains — availability unverified</h3>'+pills(c.rollout.domainsProposedUnverified))+
+  card('Honest gates — not claimed live',list(c.gates));
+}).catch(function(){document.getElementById('msg').innerHTML='<span class="warn">Catalog unavailable — API not reachable.</span>'});
+fetch(API+'/console',{headers:tok()?{Authorization:'Bearer '+tok()}:{}}).then(function(r){
+ if(!r.ok)throw new Error(r.status);return r.json();
+}).then(function(d){
+ var c=d.data;
+ document.getElementById('p-console').innerHTML=card('Staff console',
+  '<div class="grid">'+Object.keys(c.counts).map(function(k){return '<div><div class="kpi">'+c.counts[k]+'</div><small>'+esc(k)+'</small></div>'}).join('')+'</div>'+
+  '<p>Persistent store: <b>'+(c.persistent?'configured':'session only — ADSHARE_DATABASE_URL gate')+'</b></p>'+
+  '<h3>Publishers</h3>'+list(c.publishers.map(function(p){return p.id+' — '+p.name}))+
+  '<h3>Placements</h3>'+list(c.placements.map(function(p){return p.id+' · '+p.format+' · '+p.publisher+(p.blocked?' · blocked '+p.blocked:'')}))+
+  '<h3>Agreements</h3>'+(c.agreements.length?list(c.agreements.map(function(g){return g.publisher+' ↔ '+g.advertiser+(g.active?' active':' inactive')})):'<p><small>None yet — no external publisher serves without a signed agreement.</small></p>')+
+  '<h3>Campaigns</h3>'+(c.campaigns.length?list(c.campaigns.map(function(a){return a.id+' · '+a.format+' · spent '+a.spent+' / budget '+a.budget+' microdollars'})):'<p><small>None yet — player shows no eligible advertisement honestly.</small></p>')+
+  '<p><small>Staff writes: POST /api/v1/ad-share/publishers, /placements, /agreements, /campaigns (staff session). Amounts integer microdollars per impression. Reports: GET /api/v1/ad-share/reports — not billing-grade without verified viewability.</small></p>');
+}).catch(function(){
+ document.getElementById('p-console').innerHTML=card('Staff console','<p>Sign in as staff to open the console and reports.</p><p><a href="/login">Staff sign in</a> · <a href="/applianceman">ApplianceMan</a> · <a href="/navigator">System Navigator</a></p><p><small>Catalog and live player above are the business front door; publisher/campaign records stay staff-gated.</small></p>');
+});
+</script>
+<script src="/ad-share/player.js"></script>
+</body></html>
