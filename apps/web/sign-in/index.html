@@ -50,7 +50,7 @@ input.fi:focus{outline:none;border-color:#ed6372}
 <main class="wrap">
   <div class="card">
     <!-- REQUEST MODE: no token in the URL — ask for the account email. -->
-    <div id="requestState" hidden>
+    <div id="requestState">
       <h2><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Email me a sign-in link</h2>
       <p class="who">Enter the email address on your account. If an account with that email exists, a sign-in link is on its way — it works once and expires in 30 minutes.</p>
       <form id="reqForm" novalidate>
@@ -188,8 +188,9 @@ input.fi:focus{outline:none;border-color:#ed6372}
 </script>
 <script src="/shared/page-slider.js" defer></script>
 <script src="/shared/attribution-capture.js" defer></script><script src="/shared/intelligence-consent.js" defer></script>
-<!-- Streaming ads APR-20261213-040: live streaming ads on every page -->
-<div data-fly-rotation></div><script async src="https://speed-flyers-flyos.vercel.app/rotation-embed.js"></script>
-<script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script><!-- Interface menu dropdown-only + micrhoma mono (Ramone 2026-12-15): Book OS /book-os and BookPOS /bookpos separate in Menu; page design otherwise kept -->
+<!-- Staff sign-in exempt from FlyOS rotation embed + fullpkg shell (Ramone 2026-12-16):
+     the embed panelized this page and hid the email form (main.wrap became a
+     non-active .ts-panel, display:none) — Master/staff login went blank.
+     Auth pages must never be panelized or ad-covered. -->
 </body>
 </html>
