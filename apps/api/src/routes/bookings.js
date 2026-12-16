@@ -23,6 +23,7 @@ import { issueReferralForBooking } from '../services/flywheel.js';
 import { advanceReferralOnCompletion } from '../services/referrals.js';
 import { emitReport } from '../services/managementReports.js';
 import { attributionFields, normalizeAttribution } from '../services/attribution.js';
+import { recordAdEvent } from '../services/adTracking.js';
 import { displayCity } from '../services/cityDisplay.js';
 
 const router = Router();
@@ -225,6 +226,10 @@ router.post('/bookings', authenticate, requireCompany, async (req, res) => {
     notifyBookingConfirmation(booking, booking.source);
   }
   notifyNewBooking(booking, booking.source);
+  // Precise ad tracking: booking conversion against the ad token.
+  if (attribution?.adService && attribution?.adId) {
+    await recordAdEvent('booking', { service: attribution.adService, adId: attribution.adId, token: attribution.adToken }, { bookingRef: booking.referenceCode, appliance: booking.appliance, city: booking.city });
+  }
 
   return res.status(201).json({ data: publicBooking(booking) });
 });

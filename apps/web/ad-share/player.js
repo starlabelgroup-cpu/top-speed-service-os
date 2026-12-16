@@ -17,6 +17,18 @@
           a.rel = 'sponsored noopener';
           a.textContent = data.ad.headline + ' — ' + data.ad.body;
           el.append(document.createElement('br'), a);
+          // Precise tracking: hold token for booking form + Book/Call CTAs.
+          try { sessionStorage.setItem('ts_ad_ref', JSON.stringify({ adService: el.dataset.adport === 'top-text' ? 'flystream' : 'pulsestream', adId: data.ad.id || data.token, adToken: data.token })); } catch (e) {}
+          var svc = el.dataset.adport === 'top-text' ? 'flystream' : 'pulsestream';
+          var book = document.createElement('a');
+          book.href = API + '/track/click/' + encodeURIComponent(data.token) + '?service=' + svc + '&ad_id=' + encodeURIComponent(data.ad.id || data.token) + '&placement=' + encodeURIComponent(el.dataset.adport);
+          book.textContent = 'Book service'; book.style.marginLeft = '12px'; book.style.fontWeight = '800';
+          var call = document.createElement('a');
+          call.href = 'tel:+18444607038'; call.textContent = 'Call (844) 460-7038'; call.style.marginLeft = '12px'; call.style.fontWeight = '800';
+          call.addEventListener('click', function () {
+            try { navigator.sendBeacon(API + '/track/event', new Blob([JSON.stringify({ kind: 'call_click', service: svc, adId: data.ad.id || data.token, token: data.token, placement: el.dataset.adport, host: location.hostname })], { type: 'application/json' })); } catch (e) {}
+          });
+          el.append(book, call);
           if (data.ad.format !== 'text') {
             var m = document.createElement(data.ad.format === 'video' ? 'video' : 'img');
             m.src = data.ad.media;

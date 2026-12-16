@@ -26,7 +26,7 @@
     ['fbclid', 'fbclid'],
     ['msclkid', 'msclkid'],
   ];
-  var KEYS = ['page', 'utmSource', 'utmMedium', 'utmCampaign', 'utmTerm', 'utmContent', 'gclid', 'fbclid', 'msclkid'];
+  var KEYS = ['page', 'utmSource', 'utmMedium', 'utmCampaign', 'utmTerm', 'utmContent', 'gclid', 'fbclid', 'msclkid', 'adService', 'adId', 'adToken'];
 
   function read() {
     try {
@@ -52,12 +52,32 @@
     if (refCode && /^[A-Za-z0-9_-]{4,32}$/.test(refCode)) {
       try { sessionStorage.setItem('tsos_referral_code', refCode); } catch (e) { /* best-effort */ }
     }
+    // Precise ad tracking (2026-12-16): ad_service/ad_id/ad_token are
+    // LAST-touch — the exact ad clicked into booking is the one counted.
+    var adService = params.get('ad_service'), adId = params.get('ad_id'), adToken = params.get('ad_token');
+    if (adService && adId) {
+      try {
+        var prev = read() || {};
+        prev.adService = String(adService).slice(0, 40);
+        prev.adId = String(adId).slice(0, 120);
+        if (adToken) prev.adToken = String(adToken).slice(0, 200);
+        prev.utmSource = prev.adService; prev.utmCampaign = prev.adId;
+        if (adToken) prev.utmContent = prev.adToken;
+        prev.ts = Date.now();
+        localStorage.setItem(KEY, JSON.stringify(prev));
+      } catch (e) { /* best-effort */ }
+    }
     if (!any) return;
     var existing = read();
     if (existing && existing.ts && (Date.now() - existing.ts) < MAX_AGE) return; // first touch stands
     found.page = String(window.location.href || '').split('#')[0].slice(0, 1000);
     found.ts = Date.now();
-    try { localStorage.setItem(KEY, JSON.stringify(found)); } catch (e) { /* private mode: capture is best-effort */ }
+    try {
+      var held = read() || {};
+      ['adService','adId','adToken'].forEach(function (k) { if (held[k]) found[k] = held[k]; });
+      if (found.adService) { found.utmSource = found.adService; found.utmCampaign = found.adId; if (found.adToken) found.utmContent = found.adToken; }
+      localStorage.setItem(KEY, JSON.stringify(found));
+    } catch (e) { /* private mode: capture is best-effort */ }
   }
 
   window.TSOSAttribution = {

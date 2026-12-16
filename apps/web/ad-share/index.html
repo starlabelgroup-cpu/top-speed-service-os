@@ -112,7 +112,7 @@ fetch(API+'/console',{headers:tok()?{Authorization:'Bearer '+tok()}:{}}).then(fu
   '<h3>Placements</h3>'+list(c.placements.map(function(p){return p.id+' · '+p.format+' · '+p.publisher+(p.blocked?' · blocked '+p.blocked:'')}))+
   '<h3>Agreements</h3>'+(c.agreements.length?list(c.agreements.map(function(g){return g.publisher+' ↔ '+g.advertiser+(g.active?' active':' inactive')})):'<p><small>None yet — no external publisher serves without a signed agreement.</small></p>')+
   '<h3>Campaigns</h3>'+(c.campaigns.length?list(c.campaigns.map(function(a){return a.id+' · '+a.format+' · spent '+a.spent+' / budget '+a.budget+' microdollars'})):'<p><small>None yet — player shows no eligible advertisement honestly.</small></p>')+
-  '<p><small>Staff writes: POST /api/v1/ad-share/publishers, /placements, /agreements, /campaigns (staff session). Amounts integer microdollars per impression. Reports: GET /api/v1/ad-share/reports — not billing-grade without verified viewability.</small></p>');
+  '<p><small>Staff writes: POST /api/v1/ad-share/publishers, /placements, /agreements, /campaigns (staff session). Amounts integer microdollars per impression. Reports: GET /api/v1/ad-share/reports — precise per-ad tracking (impressions, book clicks, call clicks, Book OS bookings by attribution token); not billing-grade without verified viewability.</small></p>');
 }).catch(function(){
  document.getElementById('p-console').innerHTML=card('Staff console','<p>Sign in as staff to open the console and reports.</p><p><a href="/login">Staff sign in</a> · <a href="/applianceman">ApplianceMan</a> · <a href="/navigator">System Navigator</a></p><p><small>Catalog and live player above are the business front door; publisher/campaign records stay staff-gated.</small></p>');
 });

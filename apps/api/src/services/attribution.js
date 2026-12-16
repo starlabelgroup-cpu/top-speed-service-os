@@ -56,6 +56,14 @@ export const attributionFields = {
   gclid: clickId,
   fbclid: clickId,
   msclkid: clickId,
+  // Precise ad-service tracking (2026-12-16): service/ad/token issued
+  // per ad delivery; last ad click wins on the client.
+  adService: shortText(40),
+  ad_service: shortText(40),
+  adId: shortText(120),
+  ad_id: shortText(120),
+  adToken: shortText(200),
+  ad_token: shortText(200),
   utm: z
     .union([
       z.string().trim().max(1000),
@@ -102,6 +110,9 @@ function parseRawUtm(raw) {
     found.gclid = clean(params.get('gclid'));
     found.fbclid = clean(params.get('fbclid'));
     found.msclkid = clean(params.get('msclkid'));
+    found.adService = clean(params.get('ad_service'));
+    found.adId = clean(params.get('ad_id'));
+    found.adToken = clean(params.get('ad_token'));
   } catch {
     // An unparseable raw utm string is ignored, never an error.
   }
@@ -127,6 +138,9 @@ export function normalizeAttribution(data) {
   const gclid = clean(data.gclid) ?? fromRaw.gclid;
   const fbclid = clean(data.fbclid) ?? fromRaw.fbclid;
   const msclkid = clean(data.msclkid) ?? fromRaw.msclkid;
+  const adService = clean(data.adService ?? data.ad_service) ?? fromRaw.adService;
+  const adId = clean(data.adId ?? data.ad_id) ?? fromRaw.adId;
+  const adToken = clean(data.adToken ?? data.ad_token) ?? fromRaw.adToken;
   if (page) attribution.page = page;
   if (via) attribution.via = via;
   if (utmSource) attribution.utmSource = utmSource;
@@ -137,6 +151,9 @@ export function normalizeAttribution(data) {
   if (gclid) attribution.gclid = gclid;
   if (fbclid) attribution.fbclid = fbclid;
   if (msclkid) attribution.msclkid = msclkid;
+  if (adService) attribution.adService = adService.toLowerCase();
+  if (adId) attribution.adId = adId;
+  if (adToken) attribution.adToken = adToken;
   return Object.keys(attribution).length ? attribution : null;
 }
 
@@ -145,11 +162,11 @@ export function attributionToColumns(attribution) {
   return {
     sourcePage: attribution?.page ?? null,
     viaTag: attribution?.via ?? null,
-    utmSource: attribution?.utmSource ?? null,
+    utmSource: attribution?.adService ?? attribution?.utmSource ?? null,
     utmMedium: attribution?.utmMedium ?? null,
-    utmCampaign: attribution?.utmCampaign ?? null,
+    utmCampaign: attribution?.adId ?? attribution?.utmCampaign ?? null,
     utmTerm: attribution?.utmTerm ?? null,
-    utmContent: attribution?.utmContent ?? null,
+    utmContent: attribution?.adToken ?? attribution?.utmContent ?? null,
     gclid: attribution?.gclid ?? null,
     fbclid: attribution?.fbclid ?? null,
     msclkid: attribution?.msclkid ?? null,
@@ -170,5 +187,10 @@ export function attributionFromColumns(row) {
   if (row.gclid) attribution.gclid = row.gclid;
   if (row.fbclid) attribution.fbclid = row.fbclid;
   if (row.msclkid) attribution.msclkid = row.msclkid;
+  if (['flystream','pulsestream','adshare','adstream'].includes(row.utmSource)) {
+    attribution.adService = row.utmSource;
+    if (row.utmCampaign) attribution.adId = row.utmCampaign;
+    if (row.utmContent) attribution.adToken = row.utmContent;
+  }
   return Object.keys(attribution).length ? attribution : null;
 }

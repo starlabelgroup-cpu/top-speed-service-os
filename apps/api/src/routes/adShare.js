@@ -12,6 +12,7 @@ import { authenticate, requireCompany, requireRole } from '../middleware/auth.js
 import { STAFF_ROLES } from '../config/security.js';
 import { AD_SHARE } from '../data/adShare.js';
 import { newStore, selectAd, validateCampaign, recordImpression, recordClick } from '../data/adShareCore.js';
+import { recordAdEvent, adTrackingReport, cleanAdRef } from '../services/adTracking.js';
 
 const router = Router();
 const staffGate = [authenticate, requireCompany, requireRole(...STAFF_ROLES)];
@@ -41,9 +42,33 @@ router.get('/ad-share/console', ...staffGate, (req, res) => {
     agreements: [...store.agreements.values()],
     campaigns: [...store.campaigns.values()].map(({ destination, ...c }) => c) } });
 });
-router.get('/ad-share/reports', ...staffGate, (req, res) => {
+router.get('/ad-share/reports', ...staffGate, async (req, res) => {
   res.set('Cache-Control', 'no-store');
-  res.json({ data: { counts: counts(), billingGrade: false, note: 'Client impression events are not suitable for billing without independent verification.' } });
+  const tracking = await adTrackingReport();
+  res.json({ data: { counts: counts(), tracking, billingGrade: false, note: 'Precise per-ad tracking below (attribution tokens through Book OS/Super Booking/call click). Client impression events are not billing-grade without verified viewability.' } });
+});
+
+// Precise tracking (Ramone 2026-12-16): issue a token per ad delivery
+// (impression), record book/call clicks against it, and carry it into
+// Super Booking so the Book OS booking records the exact ad.
+router.post('/ad-share/track', async (req, res) => {
+  const token = await recordAdEvent('impression', req.body || {});
+  if (!token) return res.status(400).json({ error: 'service and adId required' });
+  res.json({ data: { token } });
+});
+router.post('/ad-share/track/event', async (req, res) => {
+  const kind = ['book_click', 'call_click', 'click'].includes(req.body?.kind) ? req.body.kind : null;
+  if (!kind) return res.status(400).json({ error: 'kind must be book_click, call_click or click' });
+  const token = await recordAdEvent(kind, req.body || {});
+  if (!token) return res.status(400).json({ error: 'service and adId required' });
+  res.json({ data: { recorded: true, token } });
+});
+router.get('/ad-share/track/click/:token', async (req, res) => {
+  const ref = cleanAdRef({ service: req.query.service, adId: req.query.ad_id, token: req.params.token, placement: req.query.placement });
+  if (!ref.service || !ref.adId) return res.status(400).json({ error: 'service and ad_id required' });
+  await recordAdEvent('book_click', ref);
+  const q = new URLSearchParams({ utm_source: ref.service, utm_medium: ref.placement || 'ad', utm_campaign: ref.adId, ad_service: ref.service, ad_id: ref.adId, ad_token: ref.token });
+  res.redirect(302, 'https://topspeedserviceos.com/super-booking?' + q.toString());
 });
 
 // Public ad request (Codex /v1/ads/request): eligible campaign or honest null.
@@ -53,6 +78,7 @@ router.post('/ad-share/ads/request', (req, res) => {
   if (!a) return res.json({ data: { ad: null, placement, note: 'No eligible advertisement — agreement, format, schedule, budget and category rules applied.' } });
   const token = randomBytes(24).toString('base64url');
   store.deliveries.set(token, { token, campaign: a.id, placement, created: now(), expires: now() + 3600 });
+  recordAdEvent('impression', { service: placement === 'top-text' ? 'flystream' : 'pulsestream', adId: a.id, token, placement, host: req.body?.host });
   res.json({ data: { ad: { format: a.format, headline: a.headline, body: a.body, media: a.media }, token, click: '/api/v1/ad-share/click/' + token } });
 });
 router.post('/ad-share/events/impression', (req, res) => {

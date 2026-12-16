@@ -11,6 +11,7 @@ import { addBookingEvent, appendEvent, createId, createReferenceCode, PLATFORM_C
 import { persistBooking, persistCustomer } from '../db/bookingsRepo.js';
 import { notifyBookingConfirmation, notifyBookingReceipt, notifyNewBooking, notifyPhotoDiagnosis } from '../services/notifications.js';
 import { attributionFields, normalizeAttribution } from '../services/attribution.js';
+import { recordAdEvent } from '../services/adTracking.js';
 import { attachReferralToBooking } from '../services/referrals.js';
 import { applyCarePriority } from '../services/carePlans.js';
 import { channelConfigured, twilioTrialState } from '../services/senders.js';
@@ -489,6 +490,10 @@ router.post('/speedy/book', intakeRateLimit('booking'), async (req, res) => {
     notifyBookingConfirmation(booking, booking.source);
   }
   notifyNewBooking(booking, booking.source);
+  // Precise ad tracking: booking conversion against the ad token.
+  if (attribution?.adService && attribution?.adId) {
+    await recordAdEvent('booking', { service: attribution.adService, adId: attribution.adId, token: attribution.adToken }, { bookingRef: booking.referenceCode, appliance: booking.appliance, city: booking.city });
+  }
   // ApplianceReferral attribution: tag the booking + open the reward
   // track. Wrapped so a referral problem can never fail a booking.
   if (parsed.data.referralCode) {
