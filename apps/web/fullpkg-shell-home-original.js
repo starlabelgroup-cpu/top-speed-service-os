@@ -87,7 +87,7 @@ var css=[
 'html.fp-on.fp-home-html{height:auto!important;overflow-y:scroll!important;overflow-x:hidden!important;scrollbar-width:auto!important}',
 'html.fp-on:has(>body.fp-home){height:auto!important;overflow-y:scroll!important;overflow-x:hidden!important;scrollbar-width:auto!important}',
 'html.fp-on.fp-home-html::-webkit-scrollbar{display:block!important}',
-'html.fp-on:has(>body.fp-home)::-webkit-scrollbar{display:block!important}',
+'html.fp-on:has(>body.fp-home)::-webkit-scrollbar{display:block!important}', /* PT-563: fast native bar exact back + hero row over stoplight, menu/header/ad stream kept. */ 'html.fp-on.fp-home-html,html.fp-on:has(>body.fp-home){scroll-behavior:auto!important}', 'html.fp-on body.fp-home{height:auto!important;overflow:visible!important;scroll-behavior:auto!important}', 'body.fp-home #fpView,body.fp-home .fp-panel{position:static!important;overflow:visible!important;height:auto!important}',
 'body.fp-home #fpView{position:static;overflow:visible}',
 'body.fp-home .fp-panel{display:block;position:static;overflow:visible;padding-bottom:0}',
 'body.fp-home #data-adstream-live-player{position:static!important}',

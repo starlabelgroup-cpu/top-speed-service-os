@@ -852,9 +852,24 @@ html{scroll-padding-bottom:170px}
 .nh-rating .stars{color:#FFC531;letter-spacing:2px}
 @media(max-width:560px){.nh-rating{margin-left:0}.nh-brand-name{font-size:26px}}
 </style>
+<style data-pt563="long-scroll-hero">/* PT-563/APR-20261215-042 Ramone 2026-12-15: long homepage, regular fast native scroll bar exact back, Book/Create/844/Track over stoplight. Menu/header/ad stream x PulseStream kept. */
+html,html.fp-on,html.fp-on.fp-home-html,html.fp-on:has(>body.fp-home){height:auto!important;overflow-y:scroll!important;overflow-x:hidden!important;scroll-behavior:auto!important;scrollbar-width:auto!important}
+html::-webkit-scrollbar,html.fp-on::-webkit-scrollbar,html.fp-on.fp-home-html::-webkit-scrollbar{display:block!important;width:auto!important;height:auto!important}
+body,html.fp-on body.fp-home{height:auto!important;overflow:visible!important;scroll-behavior:auto!important}
+body.fp-home #fpView{position:static!important;overflow:visible!important;height:auto!important}
+body.fp-home .fp-panel{display:block!important;position:static!important;overflow:visible!important;height:auto!important}
+#ts-hero-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:0 0 18px;position:relative;z-index:5;overflow:visible;filter:none;opacity:1}
+#ts-hero-actions a{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:12px 18px;border-radius:999px;font-weight:800;font-size:15.5px;line-height:1.2;text-decoration:none!important;white-space:nowrap;box-sizing:border-box;filter:none;opacity:1;transform:none}
+#ts-hero-actions .ts-ha-book{background:#E8322E;color:#fff!important;border:2px solid #E8322E}
+#ts-hero-actions .ts-ha-create{background:#fff;color:#0A265C!important;border:2px solid #fff}
+#ts-hero-actions .ts-ha-call{background:#0A265C;color:#fff!important;border:2px solid rgba(255,255,255,.65)}
+#ts-hero-actions .ts-ha-track{background:#16a34a;color:#fff!important;border:2px solid #16a34a}
+@media(max-width:640px){#ts-hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}#ts-hero-actions a{padding:12px 6px;font-size:14px;min-height:48px}}
+</style>
 <div class="hero" id="top">
   <div class="wrap">
     <div class="nh">
+      <nav id="ts-hero-actions" aria-label="Book, create account, call, or track"><a class="ts-ha-book" href="/book">Book Service</a><a class="ts-ha-create" href="/signup">Create Account</a><a class="ts-ha-call" href="tel:+18444607038">Call (844) 460-7038</a><a class="ts-ha-track" href="/track">Track My Tech</a></nav>
       <div class="rt-herorow"><span class="rt-lights" aria-hidden="true"><i></i><i></i><i class="on-r"></i><i class="on-g"></i></span><span class="rt-kicker">Fort Lauderdale · Tri-County Service</span></div>
       <div class="nh-top">
         <div class="nh-brand">
@@ -2718,5 +2733,5 @@ function spReceipt(channel){ var ref=window._spRef, d=window._spBook; if(!ref||!
 <script src="/shared/language-toggle.js" defer></script>
 <script src="/overdrive-band.js" defer></script>
 <script src="/turbo-search-embed.js" defer></script>
-<script src="/fullpkg-shell-home-original.js?v=155" defer data-fullpkg-shell="APR-20261215-008"></script></body>
+<script src="/fullpkg-shell-home-original.js?v=156" defer data-fullpkg-shell="APR-20261215-008"></script></body>
 </html>
