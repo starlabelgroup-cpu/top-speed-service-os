@@ -7,6 +7,7 @@ import { Router } from 'express';
 import { randomBytes } from 'node:crypto';
 import { authenticate, requireCompany, requireRole } from '../middleware/auth.js';
 import { STAFF_ROLES } from '../config/security.js';
+import { weeklyCampaigns, campaignById, campaignsSummary, isoWeekKey } from '../data/flyCampaigns1000.js';
 const router = Router();
 const staffGate = [authenticate, requireCompany, requireRole(...STAFF_ROLES)];
 const persistent = !!process.env.ADSTREAM_OS_DATABASE_URL;
@@ -16,10 +17,11 @@ const KINDS = ['impression','viewable','click','call','booking','referral','revi
 const counts = () => { const c = { total: events.length, byChannel: {}, byKind: {}, bookings: 0, calls: 0 };
   for (const e of events) { c.byChannel[e.channel] = (c.byChannel[e.channel]||0)+1; c.byKind[e.kind] = (c.byKind[e.kind]||0)+1;
     if (e.kind==='booking') c.bookings++; if (e.kind==='call') c.calls++; } return c; };
-const catalog = { name: 'AdStream OS by Ad Share', version: '1.0.0', area: 139, console: '/adstream-os',
+const catalog = { name: 'AdStream OS by Ad Share', version: '1.1.0', area: 139, console: '/adstream-os',
   channels: CHANNELS, kinds: KINDS,
   tracking: ['opaque attribution token per ad/service','impression + viewable dedup','click redirect','call-click + booking attribution into Book OS / Super Booking','Flywheel referral/review loop events','staff reports by channel/kind/service/city'],
   integrations: ['/ad-share','/pulsestream','/pulsestream-connect','/super-booking','/book-os'],
+  campaigns1000: campaignsSummary(),
   gates: ['ADSTREAM_OS_DATABASE_URL persistence','signed agreement + verified domain before partner serving','verified viewability/fraud before billing','call-recording/number provisioning for answered-call proof','Stripe/settlement before paid campaigns/payouts'],
   note: 'Playback/client events are not proof of audience impressions or revenue. No demo data.' };
 router.get('/adstream-os/health', (req,res)=>{ res.set('Cache-Control','no-store');
@@ -45,6 +47,29 @@ router.get('/adstream-os/attribution-link', (req,res)=>{
     service:String(req.query.service||''), city:String(req.query.city||'') });
   res.json({ data: { token, channel, booking:'https://topspeedserviceos.com/super-booking?'+q,
     call:'tel:+18444607038', note:'Call-click is tracked; answered-call proof needs number provisioning gate.' } }); });
+
+// 1,000 Google Search-style campaigns running weekly on Fly Stream (all platforms).
+router.get('/adstream-os/campaigns', (req,res)=>{ res.set('Cache-Control','no-store');
+  const week=/^\d{4}-W\d{2}$/.test(String(req.query.week||''))?String(req.query.week):isoWeekKey();
+  const w=weeklyCampaigns(week); let list=w.campaigns;
+  const q=String(req.query.q||'').toLowerCase(), svc=String(req.query.service||''), city=String(req.query.city||'');
+  if(svc) list=list.filter(c=>c.service===svc); if(city) list=list.filter(c=>c.city===city);
+  if(q) list=list.filter(c=>(c.id+' '+c.name+' '+c.keywords.map(k=>k.text).join(' ')).toLowerCase().includes(q));
+  const limit=Math.min(Math.max(Number(req.query.limit)||50,1),1000);
+  const offset=Math.max(Number(req.query.offset)||0,0);
+  res.json({ data:{ summary:campaignsSummary(week), total:list.length, limit, offset,
+    campaigns:list.slice(offset,offset+limit) } }); });
+// Rotation feed for the FlyOS embed on every platform: deterministic 30s slots.
+router.get('/adstream-os/campaigns/feed', (req,res)=>{ res.set('Cache-Control','no-store');
+  const w=weeklyCampaigns(); const n=Math.min(Math.max(Number(req.query.n)||12,1),50);
+  const slot=Math.floor(Date.now()/30000); const start=((slot*n)%w.campaigns.length+w.campaigns.length)%w.campaigns.length;
+  const ads=Array.from({length:n},(_,i)=>w.campaigns[(start+i)%w.campaigns.length]).map(c=>({
+    id:c.id, headline:c.headlines[0], headline2:c.headlines[2], description:c.descriptions[0],
+    service:c.service, city:c.city, finalUrl:c.finalUrl, call:c.call, callUrl:c.callUrl, week:c.week }));
+  res.json({ data:{ summary:campaignsSummary(w.week), slot, rotateSeconds:30, ads } }); });
+router.get('/adstream-os/campaigns/:id', (req,res)=>{ res.set('Cache-Control','no-store');
+  const c=campaignById(req.params.id); if(!c) return res.status(404).json({ error:'campaign not found' });
+  res.json({ data:c }); });
 router.get('/adstream-os/console', ...staffGate, (req,res)=>{ res.set('Cache-Control','no-store');
   res.json({ data: { ...catalog, persistent, counts: counts(), recent: events.slice(-100) } }); });
 router.get('/adstream-os/reports', ...staffGate, (req,res)=>{ res.set('Cache-Control','no-store');
