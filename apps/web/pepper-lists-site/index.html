@@ -4742,5 +4742,87 @@ html.ts-interface,html.ts-interface body{height:auto!important;max-height:none!i
 fix();setInterval(fix,800);
 if(window.MutationObserver&&document.body){new MutationObserver(function(){fix();}).observe(document.body,{attributes:true,attributeFilter:['inert','aria-hidden','class'],subtree:true});}})();
 </script>
+
+<!-- Pepper Lists only menu options (Ramone 2026-12-16): on THIS page the
+     Menu dropdown lists Pepper Lists options only, not all Top Speed
+     pages. Page-local override of the shared embed sheet; header/menu
+     bar, small ad snippet and original homepage untouched. -->
+<script>
+(function(){
+var GROUPS=[
+ ['Pepper Lists',[
+  ['Home','https://www.pepperlists.com/'],
+  ['Shop Listings','#listings'],
+  ['How It Works','#how'],
+  ['Channels','#channels'],
+  ['Platforms','#platforms'],
+  ['Catalog Regulars','#catalog'],
+  ['Pepper AI','#pepper-ai'],
+  ['FAQ','#faq'],
+  ['Safety & Security','#safety']
+ ]],
+ ['Pepper Lists Divisions',[
+  ['Pepperlists Shop','/pepper-lists-site/shop/'],
+  ['Pepperlists Local','/pepper-lists-site/local/'],
+  ['Pepperlists Pro','/pepper-lists-site/pro/'],
+  ['Pepperlists Wholesale','/pepper-lists-site/wholesale/'],
+  ['Pepperlists Stores','/pepper-lists-site/stores/'],
+  ['Pepperlists Express','/pepper-lists-site/express/'],
+  ['Pepperlists Pay','/pepper-lists-site/pay/'],
+  ['Pepperlists Ads','/pepper-lists-site/ads/'],
+  ['Pepperlists Live','/pepper-lists-site/live/'],
+  ['Pepperlists Deals','/pepper-lists-site/deals/'],
+  ['Pepperlists Auctions','/pepper-lists-site/auctions/'],
+  ['Pepperlists Services','/pepper-lists-site/services/'],
+  ['Pepperlists AI','/pepper-lists-site/ai/'],
+  ['Pepperlists Commerce OS','/pepper-lists-site/commerce-os/']
+ ]],
+ ['Your Pepper Lists Account',[
+  ['Log In','https://pepperlists.com/#sign-in'],
+  ['Create Account','https://pepperlists.com/#create-account'],
+  ['Open Super Pepper Lists','https://pepperlists.com/#sign-in'],
+  ['Privacy Policy','https://pepperlists.com/privacy'],
+  ['Data Deletion','https://pepperlists.com/data-deletion']
+ ]]
+];
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function menuHTML(){
+ var h='<div class="ts-sheet-head" data-pl-menu-only="1"><strong>Menu \u2014 Pepper Lists</strong>'
+  +'<input class="ts-sheet-search" type="search" placeholder="Search Pepper Lists\u2026" aria-label="Search Pepper Lists">'
+  +'<button type="button" class="ts-sheet-close" data-ts-close>Close</button></div>';
+ GROUPS.forEach(function(g){
+  h+='<div class="ts-sheet-group">'+esc(g[0])+'</div><div class="ts-sheet-grid">';
+  g[1].forEach(function(l){
+   h+='<a href="'+esc(l[1])+'" data-pl-menu-link="1" data-ts-search="'+esc((l[0]+' '+g[0]).toLowerCase())+'">'+esc(l[0])+'</a>';
+  });
+  h+='</div>';
+ });
+ return h;
+}
+function fix(){
+ var sheet=document.getElementById('ts-interface-sheet');
+ if(!sheet||sheet.querySelector('[data-pl-menu-only]'))return;
+ sheet.setAttribute('aria-label','Pepper Lists menu');
+ sheet.innerHTML=menuHTML();
+}
+fix();
+setInterval(fix,500);
+if(window.MutationObserver&&document.body){
+ var queued=false;
+ new MutationObserver(function(){
+  if(queued)return;queued=true;
+  requestAnimationFrame(function(){queued=false;fix();});
+ }).observe(document.body,{childList:true,subtree:true});
+}
+document.addEventListener('click',function(e){
+ var a=e.target&&e.target.closest?e.target.closest('[data-pl-menu-link]'):null;
+ if(!a)return;
+ var sheet=document.getElementById('ts-interface-sheet');
+ if(sheet)sheet.hidden=true;
+ var btn=document.querySelector('[data-ts-menu]');
+ if(btn)btn.setAttribute('aria-expanded','false');
+},true);
+})();
+</script>
 </body>
 </html>
