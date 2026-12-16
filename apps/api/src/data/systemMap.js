@@ -1896,6 +1896,18 @@ export const SYSTEM_MAP_AREAS = [
     related: ['adstream-os','ad-share','pulsestream','speed-indexnow','applianceman'],
     keywords: ['ad snippet','fly stream','pulsestream','schema','faq','seo','area 140'],
   },
+  {
+    id: 'pulsestreet-marketing',
+    name: 'PulseStreet Marketing OS — Top Connect (Area 141)',
+    group: 'Marketing & Growth',
+    location: 'topspeedserviceos.com/pulsestreet-marketing',
+    url: '/pulsestreet-marketing',
+    purpose: 'Ramone 2026-12-16: PulseStreet Marketing OS / Top Connect Services built exactly from the Marketing Blueprint v1.0-5.0 (84 sections) + Codex core. Physical advertising-to-transaction network: locations, stations, divisions, workforce, campaigns, exchange, inventory, packages (PROPOSED), models/calculators, 27 operational record domains with consent-linked leads and duplicate checks, eligibility serve check. Distinct from the existing PulseStreet delivery console at /pulsestreet, which is untouched. All prices/partnerships proposed, not verified; no demo data. Gates: PULSESTREET_MARKETING_DATABASE_URL persistence, written location permission, signed agreements, Stripe/settlement.',
+    access: 'Public console; records/reports staff sign-in',
+    actions: ['Open /pulsestreet-marketing and browse Menu categories','Run location score and advertiser economics calculators','Read all 84 blueprint sections','Staff: manage 27 record domains via API'],
+    related: ['pulsestreet','ad-share','adstream-os','applianceman'],
+    keywords: ['pulsestreet marketing','top connect','stations','workforce','exchange','area 141'],
+  },
 ];
 
 
