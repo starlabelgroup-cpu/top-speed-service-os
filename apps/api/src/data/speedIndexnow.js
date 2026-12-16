@@ -3,7 +3,8 @@
 // impressions, reviews, or traffic. Staff data stays behind the staff gate.
 export const SPEED_INDEXNOW = {
   name: 'Speed IndexNow',
-  version: '1.0.0',
+  version: '1.1.0',
+  updated: '2026-12-16',
   area: 136,
   mission: 'Manage all Top Speed SEO in one place: IndexNow submissions, sitemaps, robots, Search Console, Bing, Apple, Google Business Profile, city pages, rank tracking, audits and fixes. Florida only. SEO only until SEO is mastered.',
   rules: [
@@ -18,16 +19,16 @@ export const SPEED_INDEXNOW = {
     { host: 'topspeedserviceos.com', role: 'Flagship Service OS', sitemap: 'https://topspeedserviceos.com/sitemap.xml', sitemapUrls: 163, sitemapChecked: '2026-12-15', robots: 'https://topspeedserviceos.com/robots.txt', llms: 'https://topspeedserviceos.com/llms.txt', indexNowKeyFile: 'verified 200', indexNow: 'live' },
     { host: 'www.topspeedappliance.net', role: '.net city/service pages (orbit-haven)', sitemap: 'https://www.topspeedappliance.net/sitemap.xml', sitemapUrls: 238, sitemapChecked: '2026-12-15', robots: 'https://www.topspeedappliance.net/robots.txt', llms: 'https://www.topspeedappliance.net/llms.txt', indexNowKeyFile: 'verified 200', indexNow: 'key live, submissions via Speed IndexNow' },
     { host: 'topspeedrepairs.com', role: 'Repairs satellite', sitemap: 'https://topspeedrepairs.com/sitemap.xml', sitemapUrls: 81, sitemapChecked: '2026-12-15', robots: 'https://topspeedrepairs.com/robots.txt', llms: 'https://topspeedrepairs.com/llms.txt', indexNowKeyFile: 'verified 200', indexNow: 'key live, submissions via Speed IndexNow' },
-    { host: 'www.pepperlists.com', role: 'Pepper Lists marketplace', sitemap: 'https://www.pepperlists.com/sitemap.xml', sitemapUrls: null, sitemapChecked: '2026-12-15 apex redirects to www', robots: 'https://www.pepperlists.com/robots.txt', llms: 'https://www.pepperlists.com/llms.txt', indexNowKeyFile: 'verified 200', indexNow: 'live' },
+    { host: 'www.pepperlists.com', role: 'Pepper Lists marketplace', sitemap: 'https://www.pepperlists.com/sitemap.xml', sitemapUrls: 19, sitemapChecked: '2026-12-16', robots: 'https://www.pepperlists.com/robots.txt', llms: 'https://www.pepperlists.com/llms.txt', indexNowKeyFile: 'verified 200', indexNow: 'live' },
     { host: 'www.totalhomeappliance.com', role: 'Total Home Appliance', sitemap: 'https://www.totalhomeappliance.com/sitemap.xml', sitemapUrls: 16, sitemapChecked: '2026-12-15', robots: 'https://www.totalhomeappliance.com/robots.txt', llms: 'https://www.totalhomeappliance.com/llms.txt', indexNowKeyFile: 'verified 200', indexNow: 'live' },
     { host: 'www.cleanoutvents.com', role: 'Cleanout Vents partner (separate, 954-931-7997, no vent price on Top Speed surfaces)', sitemap: null, sitemapChecked: 'not counted 2026-12-15', robots: null, llms: 'https://www.cleanoutvents.com/llms.txt', indexNowKeyFile: 'not verified', indexNow: 'not submitted from here' },
-    { host: 'www.appliancepro.net', role: 'AppliancePro commercial (131 pages, surgical edits only)', sitemap: null, sitemapChecked: 'not counted 2026-12-15', robots: null, llms: 'https://www.appliancepro.net/llms.txt', indexNowKeyFile: 'not verified', indexNow: 'not submitted from here' },
+    { host: 'www.appliancepro.net', role: 'AppliancePro commercial (131 landing pages, surgical edits only)', sitemap: 'https://www.appliancepro.net/sitemap.xml', sitemapUrls: 135, sitemapChecked: '2026-12-16', robots: 'https://www.appliancepro.net/robots.txt', llms: 'https://www.appliancepro.net/llms.txt', indexNowKeyFile: 'verified 200', indexNow: 'live, submitted 2026-12-16' },
     { host: 'topspeedappliances.com', role: 'Shop', sitemap: null, sitemapChecked: 'not counted 2026-12-15', robots: null, llms: 'https://topspeedappliances.com/llms.txt', indexNowKeyFile: 'not verified', indexNow: 'not submitted from here' },
   ],
   engines: [
     { engine: 'Google Search Console — flagship', state: 'Validation started 2026-12-14: 52 pages pending, 0 failed (mostly API/admin 404s, robots-disallowed + staff noindex live). Submitted, not yet validated.', owner: 'Pepper monitors; Ramone account', next: 'Wait for validation result, then re-probe exact list before any new request.' },
     { engine: 'Google Search Console — .net', state: 'Last read 2026-12-14: 270 indexed / 286 not indexed; 404=11, soft 404=3, duplicate canonical=79, redirect=73. Canonical fix promoted live by Ramone 2026-12-14, self-canonical verified on sample routes. Validation not yet requested.', owner: 'Pepper', next: 'Re-probe canonical/404/soft/duplicate/redirect, then request validation only on proven fixes.' },
-    { engine: 'IndexNow (Bing + participating engines)', state: 'Live. Key file verified 200 on flagship, pepperlists, totalhome, .net, repairs. 2026-12-15: 11 promoted URLs accepted api.indexnow.org 200 + bing.com/indexnow 200 on 3 hosts. 2026-12-14 restart accepted 11 URLs across 3 hosts.', owner: 'Pepper', next: 'Submit changed URLs same day from this console; never claim indexed from acceptance.' },
+    { engine: 'IndexNow (Bing + participating engines)', state: 'Live. Key file verified 200 on flagship, .net, appliancepro.net, pepperlists, totalhome. 2026-12-16 full-coverage submission: 571 sitemap URLs (flagship 163 incl. 65 city locations + 12 matcher listings, .net 238, appliancepro 135, pepperlists 19, totalhome 16) accepted api.indexnow.org 200 + bing.com/indexnow 200 on all 5 hosts. Submitted, not indexed.', owner: 'Pepper', next: 'Submit changed URLs same day from this console; never claim indexed from acceptance.' },
     { engine: 'Bing Webmaster / Bing Places', state: 'Bing Places NOT_VERIFIED — mail PIN requested 2026-11-12, still outstanding.', owner: 'Ramone (postcard PIN)', next: 'Enter PIN when it arrives; keep citations identical everywhere.' },
     { engine: 'Apple Maps / Business Connect', state: 'NOT_CLAIMED. Blocked behind Apple organization verification (Managed Account, wrong expired license uploaded, support reset draft ready not submitted).', owner: 'Ramone', next: 'Current Top Speed documents + D-U-N-S/Articles verification, then claim.' },
     { engine: 'Google Business Profile + LSA', state: 'GBP recreated 2026-12-12 on Ramone authorization, verification required, not visible yet. LSA stopped 2026-12-14 (GBP could not be verified / data mismatch). Budget $390/week and toggle untouched — never change without Ramone.', owner: 'Ramone (Get verified, private mailing address)', next: 'Complete GBP verification; reconcile LSA data mismatch.' },
@@ -39,11 +40,33 @@ export const SPEED_INDEXNOW = {
     competitorsSeen20261213: 'Lauderhill appliance repair near me: Top Speed absent from Businesses pack and top organic; Gunn 4.9/209, Five Star 4.9/264, OJ 4.9/270 (screenshot 2026-12-13, stale — recheck before quoting).',
   },
   submissions: [
+    { date: '2026-12-16', what: 'Full coverage: 571 sitemap URLs across 5 hosts (flagship 163, .net 238, appliancepro 135, pepperlists 19, totalhome 16) — all 65 cities / 131 landing pages included', result: 'api.indexnow.org 200 + bing.com/indexnow 200, all 5 hosts', state: 'submitted, not indexed' },
     { date: '2026-12-15', what: '11 promoted URLs (flagship 9, pepperlists 1, totalhome 1)', result: 'api.indexnow.org 200 + bing.com/indexnow 200, all 3 hosts, attempt 1', state: 'submitted, not indexed' },
     { date: '2026-12-14', what: 'IndexNow restart: flagship 9, pepperlists 1, totalhome 1', result: 'both endpoints 200 all hosts', state: 'submitted, not indexed' },
     { date: '2026-12-14', what: 'Flagship GSC 404 validation request (52 pages)', result: 'validation started, 52 pending 0 failed', state: 'validating' },
     { date: '2026-12-14', what: '.net canonical fix promoted to production by Ramone', result: 'self-canonical verified sample routes', state: 'live, validation not requested' },
   ],
+  coverageAudit20261216: {
+    flagshipSitemapUrls: 163, cityLocationPages: 65, matcherListingPages: 12, landingPages: 131, cities: 65,
+    auditedCityPages: 77, http200: 77, canonicalSelf: 77, titleAndDescription: 77, lockedPriceAndPhone: 77,
+    jsonLdPresent: 77, faqPageSchema: 6, faqGap: '71 of 77 audited city pages lack FAQPage schema — next approved build adds city FAQ schema, no copy invention',
+    netSitemapUrls: 238, applianceProSitemapUrls: 135, pepperListsSitemapUrls: 19, totalHomeSitemapUrls: 16,
+    robotsAndLlms: 'flagship + .net robots.txt and llms.txt live 200, AI bots welcomed on public content, staff paths disallowed',
+    schemaHome: 'flagship 2 JSON-LD blocks incl. LocalBusiness, canonical + OpenGraph live; .net 3 JSON-LD blocks incl. LocalBusiness',
+  },
+  aiAnswers: {
+    state: 'llms.txt live flagship + .net with locked facts (65 cities, 131 pages, $99/$210, Mon-Fri 8am-7pm, (844) 460-7038, service-area, address hidden); robots welcome OAI-SearchBot/ChatGPT-User/Bingbot/Googlebot on public pages',
+    next: 'Add FAQPage schema to 71 city pages + keep llms-full synced; AI citation is earned, never claimed',
+  },
+  social: {
+    state: 'Drafts prepared 2026-12-16, approval-gated, nothing published. Facebook disconnected since 2026-12-05 lock; no Top Speed Instagram linked — Meta reconnect is Ramone gate.',
+    drafts: [
+      'Broward, Palm Beach & Miami-Dade: appliance repair across 65 cities. $99 diagnostic credited toward $210 flat labor, parts separate, 90-day parts+labor. Mon-Fri 8am-7pm. Book: topspeedserviceos.com/super-booking Call (844) 460-7038',
+      'Fridge warm? Washer down? Top Speed Appliance serves 65 South Florida cities. $99 diagnostic credited toward $210 labor. Book online or call (844) 460-7038, Mon-Fri 8am-7pm.',
+      'Property managers: $45 diagnostic / $185 labor program across the tri-county area. One system for booking, dispatch and tracking. topspeedserviceos.com/property-managers',
+    ],
+    rule: 'One post at a time behind Ramone approval; real reviews/photos only; no invented urgency or prices.',
+  },
   workQueue: [
     { item: 'GBP verification (Ramone) — unlocks map pack + LSA restart', priority: 'P0', owner: 'Ramone' },
     { item: 'Bing Places postcard PIN entry', priority: 'P0', owner: 'Ramone' },
