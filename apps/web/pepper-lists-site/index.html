@@ -4685,5 +4685,17 @@ function plNtUnsubscribe(){
 </style>
 <script>window.TSOS_IQ_PROPERTY='TS-WEB-007';</script>
 <script src="/shared/intelligence-consent.js" defer></script>
+<!-- Pepper Lists original homepage restore (Ramone 2026-12-16): header+menu kept,
+     original full homepage below; interface panel lock overridden on this page only. -->
+<style id="pl-original-home">
+html.ts-interface,html.ts-interface body{height:auto!important;max-height:none!important;overflow-y:scroll!important;overflow-x:clip!important;overscroll-behavior:auto!important}
+.ts-panel{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important;padding-bottom:0!important}
+.ts-panel-ancestor{height:auto!important;max-height:none!important;overflow:visible!important}
+</style>
+<script>
+(function(){function fix(){document.querySelectorAll('.ts-panel').forEach(function(el){el.removeAttribute('inert');el.removeAttribute('aria-hidden');});}
+fix();setInterval(fix,800);
+if(window.MutationObserver&&document.body){new MutationObserver(function(){fix();}).observe(document.body,{attributes:true,attributeFilter:['inert','aria-hidden','class'],subtree:true});}})();
+</script>
 </body>
 </html>

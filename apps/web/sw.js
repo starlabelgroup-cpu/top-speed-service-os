@@ -13,7 +13,7 @@
  * Bump CACHE_VERSION whenever the shell changes so old caches are purged
  * on activate.
  */
-const CACHE_VERSION = 'v167'; // PT-572 Cloud Player 139 display ads 30s + header text removal + pill overlap clearance (Ramone 2026-12-15), fresh cache purge
+const CACHE_VERSION = 'v168'; // Pepper Lists original homepage restore, header+menu kept (Ramone 2026-12-16), fresh cache purge
 const SHELL_CACHE = `top-speed-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `top-speed-runtime-${CACHE_VERSION}`;
 
