@@ -1908,6 +1908,18 @@ export const SYSTEM_MAP_AREAS = [
     related: ['pulsestreet','ad-share','adstream-os','applianceman'],
     keywords: ['pulsestreet marketing','top connect','stations','workforce','exchange','area 141'],
   },
+  {
+    id: 'pdf-full-package',
+    name: 'PDF Full Package — Everything With PDF (Area 142)',
+    group: 'Marketing & Growth',
+    location: 'topspeedserviceos.com/pdf-full-package',
+    url: '/pdf-full-package',
+    purpose: 'Ramone 2026-12-16: full package for everything with PDF received. All 58 uploaded PDFs catalogued, 1050 blueprint sections preserved each as its own page (staff-gated bodies), live platform link, status and honest gates per PDF, staff records console. Duplicates and non-platform docs flagged not built as platforms; wrong/expired Palm Aluminum tax doc body excluded, never submit. Existing platforms untouched, nothing removed. Separate ecosystems stay separate.',
+    access: 'Public catalog; section bodies and records staff sign-in',
+    actions: ['Open /pdf-full-package and search all 58 PDFs','Open a PDF full package and browse its sections','Open the live platform link','Staff: read section bodies and manage records'],
+    related: ['pulsestreet-marketing','ad-share','applianceman','navigator'],
+    keywords: ['pdf','full package','blueprint','all pdfs','area 142'],
+  },
 ];
 
 

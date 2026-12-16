@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flywheel AI Organic Search Master Plan — PDF Full Package | Top Speed</title>
+<meta name="description" content="Full package console for Flywheel AI Organic Search Master Plan: every blueprint section, live platform link, records and honest gates. $99 diagnostic credited, $210 flat labor, Mon-Fri 8am-7pm, (844) 460-7038.">
+<style>body{font:16px system-ui;margin:0;background:#15171b;color:#f3f4f6}header{padding:20px;background:#7f1d1d}h1{margin:0;font-size:28px}main{max-width:1100px;margin:auto;padding:16px}.card{background:#1f2430;border:1px solid #374151;border-radius:14px;padding:16px;margin:12px 0}a{color:#fca5a5}button,select,input,textarea{background:#111827;color:#fff;border:1px solid #4b5563;border-radius:9px;padding:10px;margin:4px}button{background:#b91c1c;border:0;cursor:pointer}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}pre{white-space:pre-wrap;word-break:break-word;background:#0b0f17;padding:14px;border-radius:10px;max-height:70vh;overflow:auto}.muted{color:#cbd5e1}</style></head>
+<body><header><h1>Flywheel AI Organic Search Master Plan</h1><p>PDF Full Package · Area 142 · Everything in the PDF, nothing removed</p>
+<nav><button onclick="show('overview')">Overview</button><button onclick="show('sections')">Blueprint Sections</button><button onclick="show('records')">Staff Records</button><button onclick="show('gates')">Gates</button><button onclick="location.href='/pdf-full-package'">All 58 PDFs</button><button onclick="location.href='/super-booking'">Book Service</button><a href="tel:+18444607038"><button>Call (844) 460-7038</button></a></nav></header>
+<main>
+<section id="overview" class="card"><h2>Overview</h2><div id="meta">Loading…</div>
+<p><b>Locked facts:</b> $99 diagnostic credited toward repair · $210 flat labor · 90-day parts + labor · Mon–Fri 8am–7pm · (844) 460-7038. Prices inside PDFs marked PROPOSED stay proposed until Ramone adopts them.</p>
+<p id="live"></p></section>
+<section id="sections" class="card" hidden><h2>Blueprint Sections — each its own page</h2>
+<input id="q" placeholder="Search sections" oninput="renderSecs()"><select id="sel" onchange="openSec(+this.value)"></select>
+<button onclick="step(-1)">Previous</button><button onclick="step(1)">Next</button><span id="count"></span>
+<div id="secList" class="grid"></div><h3 id="secTitle"></h3><pre id="secBody">Staff sign-in required to read section bodies. Titles above are the full table of contents.</pre></section>
+<section id="records" class="card" hidden><h2>Staff Records Console</h2><p class="muted">Notes, tasks, approvals, partners, campaigns, records. Staff sign-in gated; session-scoped until database URL configured. No demo data.</p>
+<select id="kind"><option>notes</option><option>tasks</option><option>approvals</option><option>partners</option><option>campaigns</option><option>records</option></select>
+<button onclick="loadRec()">Load</button><textarea id="recJson" rows="4" cols="60">{"title":""}</textarea><button onclick="createRec()">Create</button><pre id="recOut"></pre></section>
+<section id="gates" class="card" hidden><h2>Honest Gates</h2><div id="gateText"></div>
+<p>Existing live platform is untouched — this console completes the PDF package around it, removes nothing, and never claims proposed/gated work as live.</p></section>
+<section class="card"><h2>All PDFs</h2><input id="aq" placeholder="Search all 58 PDFs" oninput="renderAll()"><div id="all" class="grid"></div></section>
+</main><script>
+var SLUG='flywheel-ai',API='https://top-speed-service-os.vercel.app/api/v1/pdf-full-package',SECS=[],CUR=1,ALL=[];
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function tok(){try{return localStorage.getItem('tsos_token')||''}catch(e){return ''}}
+function hdr(){var h={'Content-Type':'application/json'};if(tok())h.Authorization='Bearer '+tok();return h}
+function show(id){['overview','sections','records','gates'].forEach(function(x){document.getElementById(x).hidden=x!==id})}
+fetch(API+'/catalog').then(function(r){return r.json()}).then(function(j){ALL=(j.data||{}).items||[];renderAll();
+ var it=ALL.find(function(x){return x.slug===SLUG});
+ if(it){document.getElementById('meta').innerHTML='<b>'+esc(it.name)+'</b><br>File: '+esc(it.file)+'<br>Status: '+esc(it.status)+'<br>Sections: '+it.sections;
+  document.getElementById('gateText').textContent=it.gates;
+  document.getElementById('live').innerHTML=it.live?('Live platform: <a href="'+esc(it.live)+'">'+esc(it.live)+'</a>'):'No live platform yet — gates below; this console is its full-package home.';}
+});
+if(SLUG){fetch(API+'/sections/'+SLUG).then(function(r){return r.json()}).then(function(j){SECS=(j.data||{}).sections||[];
+ document.getElementById('count').textContent=SECS.length+'/'+SECS.length+' sections loaded';
+ document.getElementById('sel').innerHTML=SECS.map(function(s){return '<option value="'+s.n+'">'+s.n+'. '+esc(s.title)+'</option>'}).join('');renderSecs();});}
+function renderSecs(){var q=(document.getElementById('q').value||'').toLowerCase();
+ document.getElementById('secList').innerHTML=SECS.filter(function(s){return !q||s.title.toLowerCase().includes(q)}).slice(0,120).map(function(s){
+ return '<div class="card"><b>'+s.n+'. '+esc(s.title)+'</b><br><button onclick="openSec('+s.n+')">Open section</button></div>'}).join('');}
+function openSec(n){CUR=n;document.getElementById('sel').value=n;var s=SECS.find(function(x){return x.n===n});
+ document.getElementById('secTitle').textContent=s?(s.n+'. '+s.title):'';
+ fetch(API+'/sections/'+SLUG+'/'+n,{headers:hdr()}).then(function(r){return r.json().then(function(j){return{s:r.status,j:j}})}).then(function(x){
+  document.getElementById('secBody').textContent=x.s===200?x.j.data.body:'Staff sign-in required ('+x.s+'). Sign in as staff/Master, then open this section again.';});}
+function step(d){var n=Math.min(SECS.length,Math.max(1,CUR+d));openSec(n)}
+function renderAll(){var q=(document.getElementById('aq').value||'').toLowerCase();
+ document.getElementById('all').innerHTML=ALL.filter(function(x){return !q||(x.name+x.file+x.status).toLowerCase().includes(q)}).map(function(x){
+ return '<div class="card"><b>'+esc(x.name)+'</b><br><span class="muted">'+esc(x.status)+' · '+x.sections+' sections</span><br><a href="/pdf-full-package/'+x.slug+'">Open full package</a>'+(x.live?' · <a href="'+esc(x.live)+'">Live platform</a>':'')+'</div>'}).join('');}
+function loadRec(){fetch(API+'/records/'+document.getElementById('kind').value,{headers:hdr()}).then(function(r){return r.text()}).then(function(t){document.getElementById('recOut').textContent=t})}
+function createRec(){fetch(API+'/records/'+document.getElementById('kind').value,{method:'POST',headers:hdr(),body:document.getElementById('recJson').value}).then(function(r){return r.text()}).then(function(t){document.getElementById('recOut').textContent=t})}
+</script><script src="/fullpkg-shell.js"></script></body></html>

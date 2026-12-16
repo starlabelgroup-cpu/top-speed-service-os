@@ -139,6 +139,7 @@ import pulsestreamConnectRouter from './routes/pulsestreamConnect.js';
 import adShareRouter from './routes/adShare.js';
 import adstreamOsRouter from './routes/adstreamOs.js';
 import pulsestreetMarketingRouter from './routes/pulsestreetMarketing.js';
+import pdfFullPackageRouter from './routes/pdfFullPackage.js';
 import { authRateLimit, generalRateLimit } from './middleware/rateLimit.js';
 import apiGatewayRouter from './routes/apiGateway.js';
 import { randomUUID } from 'node:crypto';
@@ -567,6 +568,7 @@ app.use('/api/v1', pulsestreamConnectRouter);
 app.use('/api/v1', adShareRouter);
 app.use('/api/v1', adstreamOsRouter);
 app.use('/api/v1', pulsestreetMarketingRouter);
+app.use('/api/v1', pdfFullPackageRouter);
 
 app.use((req, res) => {
   res.status(404).json({ error: 'Route not found' });
