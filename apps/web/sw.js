@@ -13,7 +13,7 @@
  * Bump CACHE_VERSION whenever the shell changes so old caches are purged
  * on activate.
  */
-const CACHE_VERSION = 'v161'; // PT-566 duplicate footer Workstation section removed, its 20 missing links added to bottom Workstation dropdown (38 total), Book Service panel in cleared space, homepage only (Ramone 2026-12-15), fresh cache purge
+const CACHE_VERSION = 'v162'; // PT-567 Guide middle + movable, booking-card text readable, homepage only (Ramone 2026-12-15), fresh cache purge
 const SHELL_CACHE = `top-speed-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `top-speed-runtime-${CACHE_VERSION}`;
 
