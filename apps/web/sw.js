@@ -13,7 +13,7 @@
  * Bump CACHE_VERSION whenever the shell changes so old caches are purged
  * on activate.
  */
-const CACHE_VERSION = 'v163'; // PT-568 PulseStream small streaming screen in hero blue checker blank area, homepage only (Ramone 2026-12-15), fresh cache purge
+const CACHE_VERSION = 'v164'; // PT-569 PulseStream cloud player screen Circuit right blank, homepage only (Ramone 2026-12-15), fresh cache purge
 const SHELL_CACHE = `top-speed-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `top-speed-runtime-${CACHE_VERSION}`;
 
