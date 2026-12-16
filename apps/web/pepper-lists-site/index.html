@@ -1297,6 +1297,51 @@ input[type=file].plb-file{margin-top:5px;color:var(--muted);font-size:14px}
 .plt-appicons button:hover{background:rgba(255,255,255,.08)}
 </style>
 
+<!-- Pepper Lists small ad snippet (Ramone 2026-12-16): replaces the huge
+     streaming player on THIS page only. Header + Menu bar stay; the embed
+     player and its footer card are hidden here, original homepage flows. -->
+<style id="pl-small-ad-style">
+#data-adstream-live-player,[data-fly-rotation]{display:none!important}
+.pl-small-ad{max-width:1020px;margin:14px auto 0;padding:0 16px;box-sizing:border-box}
+.pl-small-ad-in{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(120deg,#E5161A,#7A0A10 55%,#061F14);color:#fff;border-radius:14px;padding:12px 16px;box-sizing:border-box;max-width:100%}
+.pl-small-ad-txt{flex:1 1 260px;min-width:0}
+.pl-small-ad-label{font-size:11px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:#FFD23F}
+.pl-small-ad-head{font-size:17px;font-weight:900;line-height:1.25;margin-top:2px;overflow-wrap:break-word}
+.pl-small-ad-offer{font-size:13px;line-height:1.4;margin-top:2px;overflow-wrap:break-word}
+.pl-small-ad-btns{display:flex;gap:8px;flex-wrap:wrap;flex:none}
+.pl-small-ad-btns a{text-decoration:none;font-weight:900;font-size:14px;padding:9px 16px;border-radius:999px;white-space:nowrap}
+.pl-small-ad-book{background:#fff;color:#111}
+.pl-small-ad-call{background:#FFD23F;color:#111}
+</style>
+<section class="pl-small-ad" data-pl-small-ad-snippet="1" aria-label="Top Speed sponsored ad">
+  <div class="pl-small-ad-in">
+    <div class="pl-small-ad-txt">
+      <div class="pl-small-ad-label">Sponsored &middot; Top Speed Appliance</div>
+      <div class="pl-small-ad-head" data-pl-ad-head>Appliance repair in South Florida. Book today.</div>
+      <div class="pl-small-ad-offer" data-pl-ad-offer>$99 diagnostic credited toward $210 labor &middot; 90-day parts+labor &middot; Mon&ndash;Fri 8am&ndash;7pm</div>
+    </div>
+    <div class="pl-small-ad-btns">
+      <a class="pl-small-ad-book" href="https://topspeedserviceos.com/super-booking?utm_source=pepperlists.com&amp;utm_medium=small-ad-snippet&amp;utm_campaign=book-service">Book service</a>
+      <a class="pl-small-ad-call" href="tel:+18444607038">Call (844) 460-7038</a>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var head=document.querySelector('[data-pl-ad-head]'),offer=document.querySelector('[data-pl-ad-offer]');
+  if(!head||!offer||!window.fetch)return;
+  function load(){
+    fetch('https://speed-flyers-flyos.vercel.app/api/rotation').then(function(r){return r.json();}).then(function(d){
+      var c=d&&d.current; if(!c)return;
+      if(c.headline)head.textContent=c.headline;
+      if(c.offer)offer.textContent=c.offer;
+      var wait=(typeof d.seconds_remaining==='number'&&d.seconds_remaining>10)?d.seconds_remaining:180;
+      setTimeout(load,Math.min(wait,300)*1000);
+    }).catch(function(){setTimeout(load,180000);});
+  }
+  load();
+})();
+</script>
 <div class="hero">
   <div class="herocard plt-hero2">
     <span class="plg-herobadge plt-hbadge">SUPER PEPPER LISTS — TURBO SEARCH • AI DISCOVERY</span>

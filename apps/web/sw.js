@@ -13,7 +13,7 @@
  * Bump CACHE_VERSION whenever the shell changes so old caches are purged
  * on activate.
  */
-const CACHE_VERSION = 'v170'; // Ad Share Enterprise Area 138 full package (Ramone 2026-12-16)
+const CACHE_VERSION = 'v171'; // Pepper Lists small ad snippet replaces huge player (Ramone 2026-12-16)
 const SHELL_CACHE = `top-speed-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `top-speed-runtime-${CACHE_VERSION}`;
 
