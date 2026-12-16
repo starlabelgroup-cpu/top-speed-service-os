@@ -864,6 +864,9 @@ body.fp-home .fp-panel{display:block!important;position:static!important;overflo
 #ts-hero-actions .ts-ha-create{background:#fff;color:#0A265C!important;border:2px solid #fff}
 #ts-hero-actions .ts-ha-call{background:#0A265C;color:#fff!important;border:2px solid rgba(255,255,255,.65)}
 #ts-hero-actions .ts-ha-track{background:#16a34a;color:#fff!important;border:2px solid #16a34a}
+/* PT-563b Turbo Search pin steady: deterministic slots by class, no jump. */
+#speedyBtn,.tsw-btn{position:fixed!important;right:16px!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;left:auto!important;top:auto!important;margin:0!important;transform:none!important;transition:none!important;animation:none!important}
+.tsq-btn{position:fixed!important;right:16px!important;bottom:calc(74px + env(safe-area-inset-bottom,0px))!important;left:auto!important;top:auto!important;margin:0!important;transform:none!important;transition:none!important;animation:none!important}
 @media(max-width:640px){#ts-hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}#ts-hero-actions a{padding:12px 6px;font-size:14px;min-height:48px}}
 </style>
 <div class="hero" id="top">
@@ -2733,5 +2736,5 @@ function spReceipt(channel){ var ref=window._spRef, d=window._spBook; if(!ref||!
 <script src="/shared/language-toggle.js" defer></script>
 <script src="/overdrive-band.js" defer></script>
 <script src="/turbo-search-embed.js" defer></script>
-<script src="/fullpkg-shell-home-original.js?v=156" defer data-fullpkg-shell="APR-20261215-008"></script></body>
+<script src="/fullpkg-shell-home-original.js?v=157" defer data-fullpkg-shell="APR-20261215-008"></script></body>
 </html>

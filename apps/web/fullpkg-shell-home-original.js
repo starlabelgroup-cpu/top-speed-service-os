@@ -74,7 +74,7 @@ var css=[
 '#ts-more-from .adstream-promo-card strong{display:block;font-size:15px;line-height:1.25}',
 '#ts-more-from .adstream-promo-card span{display:block;font-size:13px;line-height:1.4;color:#43536b;margin-top:4px}',
 /* Turbo Search / Ask Speedy: fixed slots, no jumping, no overlap. */
-'.tsq-btn,.tsw-btn,#speedyBtn{transition:none!important;animation:none!important;transform:none!important;height:44px!important;min-height:44px!important;box-sizing:border-box!important}',
+'.tsq-btn,.tsw-btn,#speedyBtn{transition:none!important;animation:none!important;transform:none!important;height:44px!important;min-height:44px!important;box-sizing:border-box!important}', '#speedyBtn,.tsw-btn{position:fixed!important;right:16px!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;left:auto!important;top:auto!important;margin:0!important}', '.tsq-btn{position:fixed!important;right:16px!important;bottom:calc(74px + env(safe-area-inset-bottom,0px))!important;left:auto!important;top:auto!important;margin:0!important}',
 '#fpCur{flex:1;min-width:0;text-align:center;font-weight:800;font-size:13px;color:#bcd2f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
 '#fpList .fp-panels{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:4px 16px 6px}',
 '#fpList .fp-panels button{border:2px solid #123a7d;background:#fff;color:#071A3D;border-radius:12px;padding:11px 10px;font-weight:800;font-size:13.5px;cursor:pointer;text-align:left}',
@@ -351,13 +351,13 @@ if(isHome){var moveMore=function(){var ad=document.getElementById('data-adstream
 /* Turbo Search / Ask Speedy stable slots (Ramone approved): assign each
    right-side pill one fixed bottom slot once; never re-stack, never jump,
    never overlap. Slot 0 = Ask Speedy at 16px, Turbo Search above it. */
-(function(){var pinPills=function(){var els=[];var seen=[];
-  ['#speedyBtn','.tsw-btn','.tsq-btn'].forEach(function(sel){Array.prototype.forEach.call(document.querySelectorAll(sel),function(el){if(seen.indexOf(el)<0){seen.push(el);els.push(el);}});});
-  els.forEach(function(el,i){if(!el.dataset.fpSlot)el.dataset.fpSlot=String(i);
-    var bottom=(16+parseInt(el.dataset.fpSlot,10)*58)+'px';
-    [['position','fixed'],['bottom',bottom],['right','16px'],['left','auto'],['top','auto'],['transition','none'],['transform','none'],['height','44px']].forEach(function(kv){
-      if(el.style.getPropertyValue(kv[0])!==kv[1])el.style.setProperty(kv[0],kv[1],'important');});});};
-  pinPills();setInterval(pinPills,600);window.addEventListener('resize',pinPills);})();
+(function(){var pinPills=function(){
+  var slots=[['#speedyBtn,.tsw-btn','calc(16px + env(safe-area-inset-bottom, 0px))'],['.tsq-btn','calc(74px + env(safe-area-inset-bottom, 0px))']];
+  slots.forEach(function(slot){Array.prototype.forEach.call(document.querySelectorAll(slot[0]),function(el){
+    [['position','fixed'],['bottom',slot[1]],['right','16px'],['left','auto'],['top','auto'],['transform','none']].forEach(function(kv){
+      if(el.style.getPropertyValue(kv[0])!==kv[1]||el.style.getPropertyPriority(kv[0])!=='important')el.style.setProperty(kv[0],kv[1],'important');});});});};
+  pinPills();setInterval(pinPills,400);window.addEventListener('resize',pinPills);window.addEventListener('scroll',pinPills,{passive:true});
+  if(window.MutationObserver){var queued=false;var mo=new MutationObserver(function(){if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;pinPills();});});mo.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['style','class']});}})();
 /* tab order: Home, Book first (1-click booking), then appearance order */
 var PRIORITY=['Home','Overview','Book Service','Services','Diagnose','Speedy AI','Track My Tech','Options, Promotions & Ads'];
 panels.sort(function(a,b){
