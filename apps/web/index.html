@@ -748,6 +748,26 @@ html{scroll-padding-bottom:170px}
 #speedyBtn{margin-bottom:10px!important}
 @media(max-width:1180px){.tsp-btn:not(.tsp-docked),.sg-btn{margin-left:4px!important}.tsq-btn,.tsw-btn,#speedyBtn{margin-right:4px!important}}
 .flag-rail{top:calc(96px + var(--tsiq-h,0px))}
+</style><style data-pt564="ticker-steady-duplicate-actions-removed">/* PT-564 (Ramone 2026-12-15): ticker steady + duplicate Book/Create/Call
+   at Ad Stream x PulseStream top removed, bottom hero row kept.
+   Root cause of jumping: player height is content-sized, promo cards
+   re-render inside the player then get moved out every 800ms (height
+   collapse cycle), and per-ad headline/offer/meta lengths + countdown
+   digits rewrap the player and PulseStream strip, shifting everything
+   below. Fix homepage only: duplicate player actions hidden, promo
+   hidden while inside player (visible once moved below hero, same
+   cards), reserved row heights + tabular numbers so rotation/countdown
+   never moves the ticker strip, hero row, or page. Nothing else changed. */
+#data-adstream-live-player .adstream-actions{display:none!important}
+#data-adstream-live-player .adstream-promo{display:none!important}
+#data-adstream-live-player{transform:none!important;transition:none!important;animation:none!important;font-variant-numeric:tabular-nums}
+#data-adstream-live-player .adstream-headline{min-height:2.16em}
+#data-adstream-live-player .adstream-offer{min-height:2.8em}
+#data-adstream-live-player .adstream-meta{min-height:2.6em}
+#data-adstream-live-player .adstream-rotation-line{min-height:1.45em;font-variant-numeric:tabular-nums}
+#ts-pulse-mix{transform:none!important;transition:none!important;animation:none!important;font-variant-numeric:tabular-nums;contain:layout style}
+#ts-pulse-mix .ts-pm-detail{min-height:2.9em}
+@media(max-width:760px){#data-adstream-live-player .adstream-headline{min-height:3.24em}#ts-pulse-mix .ts-pm-detail{min-height:4.35em}}
 </style></head>
 <body>
 <header class="ts-header"><div class="ts-top"><a class="ts-brand" href="/">TOP <span>SPEED</span><small>APPLIANCE</small></a><div class="ts-lights" aria-hidden="true"><i></i><i></i><i></i></div><div class="ts-gauge" aria-hidden="true"><svg viewBox="0 0 160 100"><path d="M15 80 A65 65 0 0 1 145 80" fill="none" stroke="#45474c" stroke-width="10"/><path d="M126 34 A65 65 0 0 1 145 80" fill="none" stroke="#ff3030" stroke-width="10"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(-90.0 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(-67.5 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(-45.0 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(-22.5 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(0.0 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(22.5 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(45.0 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(67.5 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(90.0 80 80)"/><g class="ts-needle"><path d="M80 80 L80 24" stroke="#ff3030" stroke-width="4"/><circle cx="80" cy="80" r="5" fill="white"/></g><g fill="white" font-size="10"><text x="12" y="96">0</text><text x="69" y="42">120</text><text x="132" y="96">240</text></g></svg><b>OVERDRIVE</b></div></div><div class="ts-road" aria-hidden="true"><div class="ts-lanes"></div><div class="ts-streak"></div><div class="ts-streak ts-second"></div></div><div class="ts-bottom"><span>GET TOP SPEED — SERVICE IN OVERDRIVE</span><span style="display:inline-flex;flex-direction:column;align-items:flex-start;gap:8px"><button type="button" class="ts-boost-btn" aria-pressed="false">ENGAGE OVERDRIVE</button><img src="/api/v1/app/brand-images/engage-logo" alt="Engage Overdrive TV" style="height:80px;width:auto;border-radius:8px"></span><a class="ts-book" href="/book">BOOK SERVICE</a></div></header>
@@ -2736,5 +2756,5 @@ function spReceipt(channel){ var ref=window._spRef, d=window._spBook; if(!ref||!
 <script src="/shared/language-toggle.js" defer></script>
 <script src="/overdrive-band.js" defer></script>
 <script src="/turbo-search-embed.js" defer></script>
-<script src="/fullpkg-shell-home-original.js?v=157" defer data-fullpkg-shell="APR-20261215-008"></script></body>
+<script src="/fullpkg-shell-home-original.js?v=158" defer data-fullpkg-shell="APR-20261215-008"></script></body>
 </html>

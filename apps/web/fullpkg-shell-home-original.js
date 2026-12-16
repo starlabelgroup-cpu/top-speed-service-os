@@ -287,7 +287,19 @@ function detail(){
  var c=state.cur;
  return c?('Now circulating: '+c.id+' \u00b7 '+(c.city||'Florida')+' \u00b7 '+(c.channel||'network')+(state.next?' \u00b7 Up next '+state.next.id:'')+(state.remain!=null?' \u00b7 Next in '+Math.floor(state.remain/60)+':'+('0'+(state.remain%60)).slice(-2):'')):'PulseStream network connected \u00b7 live rotation reconnecting.';
 }
-function render(bar){
+function render(bar,force){
+ /* PT-564 ticker steady: refresh updates text in place only; a full
+    innerHTML rebuild every 30s (and on every ensure cycle after data
+    lands) flickered/re-wrapped the strip and shifted the page. Full
+    render only on first paint and explicit mode click (force). */
+ if(!force&&bar.querySelector&&bar.querySelector('.ts-pm-detail')&&(!state.block||bar.querySelectorAll('.ts-pm-chip').length>=3)){
+  var det=bar.querySelector('.ts-pm-detail');var dt=detail();
+  if(det.textContent!==dt)det.textContent=dt;
+  var chips=bar.querySelectorAll('.ts-pm-chip');
+  if(chips[0]){var lt=state.live?'LIVE':'CONNECTING';if(chips[0].textContent!==lt)chips[0].textContent=lt;}
+  if(chips[1]){var ct=state.total+' circulating \u00b7 '+state.secs+'s rotation';if(chips[1].textContent!==ct)chips[1].textContent=ct;}
+  return;
+ }
  var modes=[['mix','Mix'],['display','Display Ads'],['streaming','PulseStream']].map(function(m){
   return '<button type="button" class="ts-pm-mode" data-ts-pm-mode="'+m[0]+'" aria-pressed="'+(state.mode===m[0])+'">'+m[1]+'</button>';}).join('');
  bar.innerHTML='<span class="ts-pm-live" aria-hidden="true"></span>'
@@ -300,7 +312,7 @@ function render(bar){
   +'<span class="ts-pm-links"><a href="/pulsestream">PulseStream</a><a href="/pulsestream-connect">Connect</a><a href="/fly">Fly Stream</a><a href="/book">Book Service</a></span>'
   +'<span class="ts-pm-note">Florida only \u00b7 impressions not counted until analytics connected</span>';
  Array.prototype.forEach.call(bar.querySelectorAll('[data-ts-pm-mode]'),function(b){
-  b.addEventListener('click',function(){state.mode=b.getAttribute('data-ts-pm-mode');render(bar);});});
+  b.addEventListener('click',function(){state.mode=b.getAttribute('data-ts-pm-mode');render(bar,true);});});
 }
 function ensure(){
  var ad=document.getElementById('data-adstream-live-player');if(!ad)return null;

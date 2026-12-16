@@ -13,7 +13,7 @@
  * Bump CACHE_VERSION whenever the shell changes so old caches are purged
  * on activate.
  */
-const CACHE_VERSION = 'v157'; // Long homepage fast native scrollbar + Book/Create/844/Track over stoplight (Ramone 2026-12-15 PT-563 + Turbo Search pin steady), menu+header+ad stream kept, fresh cache purge
+const CACHE_VERSION = 'v158'; // Ticker steady + duplicate Book/Create/Call at Ad Stream top removed, bottom hero row kept (Ramone 2026-12-15 PT-564), long homepage/scrollbar/Turbo pin/menu/header/ad stream kept, fresh cache purge
 const SHELL_CACHE = `top-speed-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `top-speed-runtime-${CACHE_VERSION}`;
 
