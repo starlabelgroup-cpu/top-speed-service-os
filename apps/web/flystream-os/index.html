@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlyStream OS by AdStream — Text Ads | Top Speed Service OS</title>
+<meta name="description" content="FlyStream OS: continuously rotating clickable text advertisements. $99 diagnostic credited, $210 flat labor, Mon-Fri 8am-7pm, (844) 460-7038.">
+<link rel="canonical" href="https://topspeedserviceos.com/flystream-os">
+<style>body{font:16px system-ui;margin:0;background:#0b1220;color:#eef2f7}header{padding:18px;background:#101a2e;position:sticky;top:0}h1{margin:0;font-size:26px}.sub{color:#b9c6d8}main{max-width:1100px;margin:auto;padding:18px}.card{background:#141f36;border:1px solid #2a3a5c;border-radius:14px;padding:16px;margin:14px 0}button,select,input,textarea{background:#1d2c4a;color:#fff;border:1px solid #3b5480;border-radius:9px;padding:9px 12px;margin:4px}button{cursor:pointer}.chip{display:inline-block;background:#1d2c4a;border-radius:999px;padding:4px 10px;margin:3px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}a{color:#7dd3fc}.spon{color:#fbbf24;font-size:12px;letter-spacing:.1em}textarea{width:96%;min-height:70px}pre{white-space:pre-wrap;word-break:break-word}</style></head>
+<body><header><h1>FlyStream OS by AdStream</h1><div class="sub">Continuously rotating clickable <b>text</b> advertisements · PulseStream handles display/video · Area 143</div>
+<nav id="menu" aria-label="FlyStream menu"></nav></header><main>
+<section class="card" id="player"><div class="spon">SPONSORED · HOUSE TEXT AD</div><h2 id="adTitle">Ice Maker Repair in Lauderhill</h2><p id="adBody">Schedule professional appliance repair today. $99 diagnostic credited / $210 flat labor / 90-day parts+labor.</p>
+<p><a href="/super-booking">Book Service</a> · <a href="tel:+18444607038">Call (844) 460-7038</a> · Mon–Fri 8am–7pm</p>
+<label>Slot <select id="slot"><option>15</option><option selected>30</option><option>60</option><option>120</option></select> seconds</label>
+<button id="pause">Pause</button><button id="prev">Previous</button><button id="next">Next</button><span id="adCount"></span>
+<p class="sub">Live serve check: <span id="serve">checking…</span> Embed: <code>&lt;script src="https://topspeedserviceos.com/flystream-os/player.js" data-placement="PLACEMENT_ID"&gt;&lt;/script&gt;</code></p></section>
+<section class="card"><h2>Full package — Master Specification</h2><p id="secCount">Loading sections…</p>
+<input id="q" type="search" placeholder="Search 17 sections" aria-label="Search sections"><select id="secSel" aria-label="Section"></select>
+<button id="secPrev">Previous section</button><button id="secNext">Next section</button><div id="secBtns"></div>
+<article><h3 id="secTitle"></h3><p id="secBody"></p></article></section>
+<section class="card"><h2>Channels, formats, engines</h2><div id="catalog">Loading…</div></section>
+<section class="card"><h2>Pricing — PROPOSED, illustrative only</h2><div id="pricing" class="grid"></div>
+<p>All proposed prices/partnerships are not deployed or verified. No guaranteed results.</p></section>
+<section class="card"><h2>Economics calculators (examples, not forecasts)</h2>
+<label>Publishers <input id="pub" type="number" value="100"></label><label>Daily impressions each <input id="daily" type="number" value="1000"></label>
+<label>Fill % <input id="fill" type="number" value="100"></label><label>CPM $ <input id="cpm" type="number" value="3"></label>
+<label>Publisher share % <input id="share" type="number" value="60"></label><button id="calc">Calculate</button><pre id="calcOut"></pre>
+<button id="profit">Profitability example ($500 / $0.50 CPC)</button><pre id="profitOut"></pre></section>
+<section class="card"><h2>Staff Records Console</h2><p>Publishers, placements, campaigns, deliveries, ledger, conversions, audit, credits, receivers, partners. Staff sign-in required; signed-out returns 401.</p>
+<select id="kind"></select><button id="load">Load</button><textarea id="json" aria-label="Record JSON">{}</textarea><button id="create">Create</button><pre id="recOut"></pre></section>
+<section class="card"><h2>Gates — named, not claimed live</h2><ul id="gates"></ul>
+<p><a href="/fly-stream">Fly Stream page</a> · <a href="/adstream-os">AdStream OS</a> · <a href="/ad-share">Ad Share</a> · <a href="/pulsestream">PulseStream</a> · <a href="/pulsestreet-marketing">PulseStreet Marketing</a> · <a href="/super-booking">Super Booking</a></p></section>
+</main><script>
+var API='https://top-speed-service-os.vercel.app/api/v1/flystream-os';
+var cats=['Overview','Live Player','Digital Channels','Physical Channels','Formats & Actions','Broadcast Modes','City Stations','Technology','Receivers & Developers','Publishers','Exchange & Credits','Pricing PROPOSED','Pilot & Economics','Platforms & AI','Data & Attribution','Roadmap','Staff Console','Gates','Specification 17 Sections'];
+document.getElementById('menu').innerHTML='<select aria-label="Menu" onchange="document.querySelectorAll(\'section\')[Math.min(this.selectedIndex,5)].scrollIntoView()">'+cats.map(function(c){return '<option>'+c+'</option>'}).join('')+'</select>';
+var ads=[['Ice Maker Repair in Lauderhill','Schedule professional appliance repair today. $99 diagnostic credited / $210 flat labor.'],['Refrigerator Repair in Fort Lauderdale','Mon-Fri 8am-7pm. Call (844) 460-7038.'],['Washer Repair in Coral Springs','90-day parts+labor warranty. Book online.']],i=0,timer=null;
+function show(){adTitle.textContent=ads[i][0];adBody.textContent=ads[i][1];adCount.textContent=' '+(i+1)+' of '+ads.length}
+function play(){clearInterval(timer);timer=setInterval(function(){i=(i+1)%ads.length;show()},(+slot.value)*1000)}
+next.onclick=function(){i=(i+1)%ads.length;show()};prev.onclick=function(){i=(i+ads.length-1)%ads.length;show()};
+pause.onclick=function(){if(timer){clearInterval(timer);timer=null;pause.textContent='Play'}else{play();pause.textContent='Pause'}};
+slot.onchange=play;show();play();
+fetch(API+'/ads/serve').then(function(r){return r.json()}).then(function(d){serve.textContent=d.data.note});
+var secs=[],cur=0;
+function sec(n){cur=Math.max(0,Math.min(secs.length-1,n));secSel.value=cur;secTitle.textContent=secs[cur].title;secBody.textContent=secs[cur].body}
+fetch(API+'/sections').then(function(r){return r.json()}).then(function(d){secs=d.data.sections;secCount.textContent=secs.length+'/17 sections loaded — each section its own page';
+secSel.innerHTML=secs.map(function(s,j){return '<option value="'+j+'">'+s.title+'</option>'}).join('');
+secBtns.innerHTML=secs.map(function(s,j){return '<button onclick="sec('+j+')">'+s.n+'</button>'}).join('');sec(0)});
+secSel.onchange=function(){sec(+secSel.value)};secPrev.onclick=function(){sec(cur-1)};secNext.onclick=function(){sec(cur+1)};
+q.oninput=function(){var v=q.value.toLowerCase(),j=secs.findIndex(function(s){return (s.title+' '+s.body).toLowerCase().includes(v)});if(j>=0)sec(j)};
+fetch(API+'/catalog').then(function(r){return r.json()}).then(function(d){var c=d.data.catalog;
+catalog.innerHTML=Object.keys(c).filter(function(k){return Array.isArray(c[k])&&typeof c[k][0]==='string'}).map(function(k){return '<h3>'+k+'</h3>'+c[k].map(function(x){return '<span class="chip">'+x+'</span>'}).join('')}).join('');
+pricing.innerHTML=c.pricing.map(function(p){return '<div class="card"><b>'+p[0]+'</b><br>$'+p[1]+' / '+p[2].toLocaleString()+' impressions<br>PROPOSED</div>'}).join('')
++'<div class="card"><b>Subscriptions</b><br>'+c.subscriptions.map(function(s){return s[0]+' $'+s[1]+'/mo'}).join('<br>')+'<br>PROPOSED</div>'
++'<div class="card"><b>Placement examples</b><br>'+c.placementsPricing.map(function(s){return s[0]+' $'+s[1]+'/mo'}).join('<br>')+'<br>PROPOSED</div>'
++'<div class="card"><b>100-placement pilot</b><br>'+c.pilot.map(function(s){return s[0]+' '+s[1]}).join('<br>')+'</div>';
+gates.innerHTML=d.data.gates.map(function(g){return '<li>'+g+'</li>'}).join('');
+kind.innerHTML=d.data.modules.map(function(m){return '<option>'+m+'</option>'}).join('')});
+calc.onclick=function(){fetch(API+'/economics',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({publishers:+pub.value,dailyImpressions:+daily.value,fillRate:+fill.value,cpm:+cpm.value,publisherShare:+share.value})}).then(function(r){return r.json()}).then(function(d){calcOut.textContent=JSON.stringify(d.data,null,2)})};
+profit.onclick=function(){fetch(API+'/profitability',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.json()}).then(function(d){profitOut.textContent=JSON.stringify(d.data,null,2)})};
+function tok(){try{return localStorage.getItem('tsos_token')||''}catch(e){return ''}}
+load.onclick=function(){fetch(API+'/records/'+kind.value,{headers:{Authorization:'Bearer '+tok()}}).then(function(r){return r.text()}).then(function(t){recOut.textContent=t})};
+create.onclick=function(){fetch(API+'/records/'+kind.value,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok()},body:json.value}).then(function(r){return r.text()}).then(function(t){recOut.textContent=t})};
+</script></body></html>

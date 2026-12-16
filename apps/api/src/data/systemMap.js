@@ -1920,6 +1920,18 @@ export const SYSTEM_MAP_AREAS = [
     related: ['pulsestreet-marketing','ad-share','applianceman','navigator'],
     keywords: ['pdf','full package','blueprint','all pdfs','area 142'],
   },
+  {
+    id: 'flystream-os',
+    name: 'FlyStream OS by AdStream — Text Ads (Area 143)',
+    group: 'Marketing & Growth',
+    location: 'topspeedserviceos.com/flystream-os',
+    url: '/flystream-os',
+    purpose: 'Ramone 2026-12-16: FlyStream full package from Master Specification (15 sections + Appendix A/B) + Codex core. Continuously rotating clickable text ads only; PulseStream display/video separate. Digital/physical channels, formats, broadcast modes, city stations, engines, receivers, publisher controls, exchange/credits, proposed pricing, pilot/economics, platforms/AI, data/attribution, roadmap. Codex core ported: approved publishers only, blocked categories, integer-microdollar budgets, view dedup + ledger, HTTPS destinations. Existing /fly-stream page untouched. Proposed prices/partnerships not verified; no demo partners/revenue. Gates: FLYSTREAM_DATABASE_URL, signed agreement + verified origin, RBAC/signed devices, viewability/fraud, Stripe/settlement.',
+    access: 'Public console; records/reports staff sign-in',
+    actions: ['Open /flystream-os and browse Menu categories','Read all 17 specification sections','Run economics calculators','Staff: manage publishers/placements/campaigns via API'],
+    related: ['fly-stream','adstream-os','ad-share','pulsestream','applianceman'],
+    keywords: ['flystream','text ads','ticker','publisher','exchange','area 143'],
+  },
 ];
 
 
