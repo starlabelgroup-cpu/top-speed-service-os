@@ -336,5 +336,91 @@ footer h4{color:#ffb3ab;font-size:12px;letter-spacing:.24em;margin-bottom:14px;f
 <!-- Streaming ads APR-20261213-040: live streaming ads on every page -->
 <div data-fly-rotation></div><script async src="https://speed-flyers-flyos.vercel.app/rotation-embed.js"></script>
 <script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script><!-- Interface menu dropdown-only + micrhoma mono (Ramone 2026-12-15): Book OS /book-os and BookPOS /bookpos separate in Menu; page design otherwise kept -->
+<!-- Network-site homepage restore (approved 2026-12-16): original full homepage
+     scrolling below the header/menu, which stay exactly as they are. The FlyOS
+     rotation embed's ts-interface layer panel-locked this page (html/body
+     overflow hidden, one panel visible, the rest inert) and added a second
+     Menu bar with a panel counter next to the fullpkg Menu. Page-local guard,
+     same pattern as fullpkg-shell's fp-main-guard for /app and /search: strip
+     the panel lock whenever the embed re-applies it, hide/remove only the
+     duplicate ts-interface bar/sheet, and clip horizontal overflow so nothing
+     is cut off on the right. Header, Menu, ad rotation, Speedy and all
+     homepage sections/content are untouched. -->
+<style data-network-site-restore="1">
+html.ts-interface,html.ts-interface body{height:auto!important;max-height:none!important;overflow-y:visible!important;overflow-x:clip!important}
+html,body{overflow-x:clip!important;max-width:100%}
+#ts-interface-bar,#ts-interface-sheet{display:none!important}
+#fpBar,header,nav{max-width:100%;box-sizing:border-box}
+img,video,iframe{max-width:100%}
+</style>
+<script data-network-site-restore="1">
+(function(){
+  var guarded=[];
+  function restore(){
+    document.documentElement.classList.remove('ts-interface');
+    document.documentElement.removeAttribute('data-ts-interface');
+    ['ts-interface-bar','ts-interface-sheet'].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el&&el.parentNode)el.parentNode.removeChild(el);
+    });
+    Array.prototype.forEach.call(
+      document.querySelectorAll('.ts-panel,.ts-panel-active,.ts-panel-ancestor'),
+      function(el){
+        if(guarded.indexOf(el)<0)guarded.push(el);
+        el.classList.remove('ts-panel','ts-panel-active','ts-panel-ancestor');
+        el.removeAttribute('inert');
+        el.removeAttribute('aria-hidden');
+        if(el.getAttribute('role')==='tabpanel')el.removeAttribute('role');
+        el.style.removeProperty('height');
+        el.style.removeProperty('max-height');
+      });
+    /* The embed's sizer keeps re-setting the inline height lock on its
+       remembered active panel even after the classes are stripped. */
+    guarded.forEach(function(el){
+      if(!el.isConnected)return;
+      el.removeAttribute('inert');
+      el.removeAttribute('aria-hidden');
+      el.style.removeProperty('height');
+      el.style.removeProperty('max-height');
+    });
+  }
+  restore();
+  if(window.MutationObserver){
+    var timer=null;
+    new MutationObserver(function(){
+      if(timer)return;
+      timer=setTimeout(function(){timer=null;restore();},60);
+    }).observe(document.documentElement,{
+      attributes:true,
+      attributeFilter:['class','style','inert','aria-hidden'],
+      childList:true,
+      subtree:true
+    });
+  }
+  setInterval(restore,800);
+  /* Same-page anchors scroll the restored page natively instead of
+     switching embed panels; other links/handlers are untouched. */
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href*="#"]'):null;
+    if(!a||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    if(a.closest('#fpDrop'))return;
+    var url;
+    try{url=new URL(a.getAttribute('href'),location.href);}catch(err){return;}
+    if(url.origin!==location.origin||url.pathname!==location.pathname||!url.hash)return;
+    var id;
+    try{id=decodeURIComponent(url.hash.slice(1));}catch(err){id=url.hash.slice(1);}
+    if(!document.getElementById(id))return;
+    e.stopPropagation();
+  },true);
+  /* Arrow keys keep their normal page behaviour, not panel switching. */
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+    var t=e.target,tag=t&&t.tagName;
+    if(/INPUT|TEXTAREA|SELECT/.test(tag||'')||(t&&t.isContentEditable))return;
+    e.stopPropagation();
+  },true);
+  window.__networkSiteRestore=true;
+})();
+</script>
 </body>
 </html>
