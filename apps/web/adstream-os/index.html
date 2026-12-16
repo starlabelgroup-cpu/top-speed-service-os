@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AdStream OS by Ad Share — Top Speed Service OS</title><meta name="robots" content="noindex,nofollow">
+<style>*{box-sizing:border-box}body{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#060d1d;color:#eef3ff}
+header{padding:18px;background:#0b1d33;border-bottom:3px solid #e5161a}h1{margin:0;font-size:26px}h1 .red{color:#ff4d57}.sub{color:#b9c7e6}
+main{padding:16px;max-width:1180px;margin:auto}select,button{padding:11px;border-radius:10px;border:1px solid #345;background:#0e2242;color:#fff;font:inherit}
+button{background:#e5161a;border:0;font-weight:700;cursor:pointer}.card{background:#0e2242;border:1px solid #234;border-radius:14px;padding:14px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}.kpi{font-size:30px;font-weight:800;color:#8fe388}
+.panel{display:none}.panel.on{display:block}a{color:#8fe388}small{color:#b9c7e6}.warn{color:#ffd166;font-weight:700}</style></head>
+<body><header><h1>AdStream <span class="red">OS</span> by Ad Share</h1>
+<p class="sub">Super advanced advertising operating system — Fly Stream by AdStream (text) · PulseStream (display/video) · Flywheel AI Advertising. Top Speed Service OS + partners. Area 139.</p>
+<label>Menu <select id="menu" aria-label="AdStream OS categories"></select></label></header>
+<main id="main"></main>
+<script>
+var CATS=[
+["Overview","One OS over Ad Share: Fly Stream text ads, PulseStream display/video, Flywheel AI referral/review loop. Precise per-ad tracking by booking and call. Locked facts: $99 diagnostic credited toward $210 labor, 90-day parts+labor, Mon-Fri 8am-7pm, (844) 460-7038."],
+["Live Tracking","<div class=grid><div class=card>Events<div class=kpi id=kTotal>—</div></div><div class=card>Bookings attributed<div class=kpi id=kBook>—</div></div><div class=card>Call clicks<div class=kpi id=kCall>—</div></div></div><div class=card id=live>Loading live health…</div><p><small>Client events are not billing-grade. Playback is not proof of impressions. No demo data, no invented partners or revenue.</small></p>"],
+["Fly Stream by AdStream","Text-only sponsored ads on every embed surface via Ad Share top-text placement, 30-second rotation, opaque-token click, impression dedup. <a href='/ad-share'>Open Ad Share</a>"],
+["PulseStream","Display/video ads (6/15/30/60s) via Ad Share top-display + top-video. <a href='/pulsestream'>PulseStream</a> · <a href='/pulsestream-connect'>Connect</a> · <a href='/pulsestream-connect/corporate'>Corporate</a>"],
+["Flywheel AI Advertising","AI referral + review loop: every completed job feeds referral codes, review asks and rebooking, tracked as flywheel events into Book OS. Staff metrics sign-in gated."],
+["Attribution: Booking + Call","Every ad carries an opaque token. Booking door: <a href='/super-booking'>Super Booking</a> (Book OS single authority). Call door: <a href='tel:+18444607038'>(844) 460-7038</a>. Answered-call proof needs number-provisioning gate — call-click tracked honestly until then."],
+["Partners & Exchange","Top Speed founding publisher/advertiser. Partner serving only after signed agreement + verified domain + origin verification. Credits nontransferable, never cash."],
+["Staff Console","Sign-in gated: /api/v1/adstream-os/console + /reports. Public: /health, /catalog, /attribution-link, POST /events."],
+["Gates","<span class=warn>ADSTREAM_OS_DATABASE_URL</span> persistence · signed agreement + verified domain · verified viewability/fraud before billing · call number provisioning · Stripe/settlement before paid campaigns/payouts."]];
+var menu=document.getElementById('menu'),main=document.getElementById('main');
+CATS.forEach(function(c,i){var o=document.createElement('option');o.value=i;o.textContent=c[0];menu.appendChild(o);
+var d=document.createElement('section');d.className='panel'+(i?'':' on');d.innerHTML='<div class=card><h2>'+c[0]+'</h2><p>'+c[1]+'</p></div>';main.appendChild(d);});
+menu.onchange=function(){[].forEach.call(main.children,function(p,i){p.className='panel'+(+menu.value===i?' on':'');});};
+fetch('/api/v1/adstream-os/health').then(function(r){return r.json();}).then(function(j){var d=j.data||{};
+var set=function(id,v){var e=document.getElementById(id);if(e)e.textContent=v;};
+set('kTotal',d.counts?d.counts.total:'—');set('kBook',d.counts?d.counts.bookings:'—');set('kCall',d.counts?d.counts.calls:'—');
+var e=document.getElementById('live');if(e)e.innerHTML='<b>'+(d.name||'AdStream OS')+'</b> v'+(d.version||'')+' · persistent: '+d.persistent+'<br><small>'+(d.note||'')+'</small>';
+}).catch(function(){var e=document.getElementById('live');if(e)e.textContent='Health unavailable — retry.';});
+</script><script src="/fullpkg-shell.js" defer></script></body></html>

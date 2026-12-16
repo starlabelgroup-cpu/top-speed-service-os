@@ -1872,6 +1872,18 @@ export const SYSTEM_MAP_AREAS = [
     related: ['pulsestream','pulsestream-connect','flyos-fly-stream','adstream-os','applianceman'],
     keywords: ['ad share','adshare','flystream','pulsestream','adstream','exchange','reciprocal','turbo','credits','area 138'],
   },
+  {
+    id: 'adstream-os',
+    name: 'AdStream OS by Ad Share (Area 139)',
+    group: 'Marketing & Growth',
+    location: 'topspeedserviceos.com/adstream-os — API /api/v1/adstream-os/health + /catalog + /events + /attribution-link + /console staff gated',
+    url: '/adstream-os',
+    purpose: 'Ramone 2026-12-16: super advanced AdStream OS by Ad Share with super advanced tracking for Fly Stream by AdStream (text), PulseStream (display/video) and Flywheel AI Advertising. Precise per-ad attribution token, impression/viewable dedup, click, call-click and booking attribution into Super Booking/Book OS, Flywheel referral/review events, staff reports by channel/kind. Top Speed + partners; partner serving only after signed agreement + verified domain. Gates: ADSTREAM_OS_DATABASE_URL persistence, verified viewability/fraud before billing, call number provisioning for answered-call proof, Stripe/settlement. Client events not billing-grade; no demo/invented revenue.',
+    access: 'Console public noindex; console/reports staff only',
+    actions: ['Open /adstream-os and pick a category from the Menu dropdown','Check Live Tracking counts','Staff: read /api/v1/adstream-os/reports signed in','Never bill on client events'],
+    related: ['ad-share','pulsestream','flyos-fly-stream','applianceman'],
+    keywords: ['adstream os','ad share','fly stream','pulsestream','flywheel','tracking','attribution','area 139'],
+  },
 ];
 
 
