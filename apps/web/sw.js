@@ -13,7 +13,7 @@
  * Bump CACHE_VERSION whenever the shell changes so old caches are purged
  * on activate.
  */
-const CACHE_VERSION = 'v153'; // P-160 D-163/D-164 settled player reserve + pill clearance + menu spacing
+const CACHE_VERSION = 'v154'; // Restore original homepage (Ramone voice 2026-12-15), menu+header+ad stream kept
 const SHELL_CACHE = `top-speed-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `top-speed-runtime-${CACHE_VERSION}`;
 
@@ -21,6 +21,7 @@ const SHELL_ASSETS = [
   '/',
   '/index.html',
   '/fullpkg-shell.js',
+  '/fullpkg-shell-home-original.js',
   '/manifest.webmanifest',
   '/install.js',
   '/logo.jpg',
