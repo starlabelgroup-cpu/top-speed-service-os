@@ -721,7 +721,7 @@ html{scroll-padding-top:calc(112px + var(--tsiq-h,0px));scroll-padding-bottom:14
    every row static and fully visible at any width/zoom. */
 #data-adstream-live-player{height:auto!important;max-height:none!important;overflow:visible!important}
 #data-adstream-live-player .adstream-inner{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important;padding:14px 18px 16px!important}
-#data-adstream-live-player .adstream-headline{display:block!important;-webkit-line-clamp:unset!important;font-size:clamp(24px,3.2vw,36px)!important;line-height:1.08!important;margin:10px 0 6px!important;overflow:visible!important}
+#data-adstream-live-player .adstream-headline{display:block!important;-webkit-line-clamp:unset!important;font-size:clamp(24px,3.2vw,36px)!important;line-height:1.18!important;margin:10px 0 8px!important;padding-bottom:5px!important;overflow:visible!important}
 #data-adstream-live-player .adstream-offer{display:block!important;-webkit-line-clamp:unset!important;font-size:16px!important;line-height:1.4!important;overflow:visible!important}
 #data-adstream-live-player .adstream-meta{position:static!important;margin-top:12px!important;clear:both}
 #data-adstream-live-player .adstream-promo{position:static!important;margin-top:14px!important;overflow:visible!important}
@@ -754,9 +754,9 @@ html{scroll-padding-bottom:170px}
 #ts-hero-actions .adstream-actions a{white-space:nowrap}
 #ts-hero-actions .ts-track-btn{display:inline-flex;align-items:center;padding:10px 18px;border-radius:999px;background:#16a34a;color:#fff!important;border:2px solid #22c55e;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
 @media(max-width:1023px){#ts-hero-actions{min-height:104px}}
-#data-adstream-live-player{height:auto!important;max-height:none!important;overflow:visible!important;min-height:196px;box-sizing:border-box;clear:both}
-@media(max-width:1023px){#data-adstream-live-player{min-height:216px}}
-@media(max-width:760px){#data-adstream-live-player{min-height:252px}}
+/* P-160 D-163: settled-height reserve mirrored from fullpkg-shell.js so first paint already holds the settled player height; tall-ad transient clipped inside, hero row/pills never pushed or shifted. */
+#data-adstream-live-player{height:196px!important;max-height:196px!important;overflow:hidden!important;min-height:196px;padding-top:12px!important;padding-bottom:12px!important;box-sizing:border-box;clear:both}
+@media(max-width:760px){#data-adstream-live-player{height:368px!important;max-height:368px!important;min-height:368px}}
 .tsiq-bar{box-sizing:border-box!important;max-width:calc(100vw - 16px)!important;flex-wrap:wrap!important}
 .tsp-btn:not(.tsp-docked),.tsw-btn,#speedyBtn{box-sizing:border-box!important}
 </style></head>
@@ -877,7 +877,7 @@ html{scroll-padding-bottom:170px}
         <a class="nh-book" href="/book">BOOK SERVICE</a>
       </div>
       <div class="nh-photo"><img src="/banner-hero-web.jpg" alt="Top Speed Appliance — refrigerator, washer, dryer, oven and microwave service across Broward County"></div>
-      <h1 class="nh-h1">Appliance Repair.<br>Smarter. Faster.<br>Connected.</h1>
+      <h1 class="nh-h1">Appliance Repair. <br>Smarter. Faster. <br>Connected.</h1>
       <p class="nh-sub">Professional home and commercial appliance service, powered by Speedy AI and Top Speed Service OS.</p>
       <div class="nh-chips"><span class="nh-chip"><i><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.8l5 5L19.5 7"/></svg></i>$99 diagnostic credited toward repair</span><span class="nh-chip"><i><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.8l5 5L19.5 7"/></svg></i>Warranty-backed repairs</span><span class="nh-chip"><i><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.8l5 5L19.5 7"/></svg></i>Residential &amp; Commercial</span></div>
       <div class="nh-grid2">
@@ -2730,5 +2730,5 @@ function spReceipt(channel){ var ref=window._spRef, d=window._spBook; if(!ref||!
 <script src="/shared/language-toggle.js" defer></script>
 <script src="/overdrive-band.js" defer></script>
 <script src="/turbo-search-embed.js" defer></script>
-<script src="/fullpkg-shell.js?v=152" defer data-fullpkg-shell="APR-20261215-008"></script></body>
+<script src="/fullpkg-shell.js?v=153" defer data-fullpkg-shell="APR-20261215-008"></script></body>
 </html>

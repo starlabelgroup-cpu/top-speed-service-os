@@ -151,7 +151,30 @@ var css=[
    after P-157 made it in-flow relative, leaving a 52px empty offset band
    above the ad player. top:auto rises player/strip/hero together;
    P-157 hero row, strip, pills, menu, footer untouched. */
-'body.fp-home #data-adstream-live-player{top:auto!important}'
+'body.fp-home #data-adstream-live-player{top:auto!important}',
+/* P-160 (APR-20261215-039) D-163/D-164: reserve the SETTLED home player
+   height (196px desktop/tablet, 368px phone; settled content measured
+   162px/333px incl. 12px pads) with overflow hidden, so the tall-ad
+   transient (promo/actions still inside the player before the shell
+   moves them out) can never push Track My Tech out of the first
+   viewport, clip the pills, or shift layout on settle. The embed
+   panel's 72px top/bottom padding was the empty dark-red band under
+   the sticky nav; 12px pads close it. P-157 hero row/strip preserved.
+   Pill bottoms raised 16->24px (stack slots +8) so Offers/Ask Speedy
+   keep a visible margin at rest on flagship, /app and /search.
+   Headline line-height/padding clears the "today." descender overlap.
+   Interface bar stays in flow (never a sticky empty band). */
+'body.fp-home #data-adstream-live-player{height:196px!important;min-height:196px!important;max-height:196px!important;overflow:hidden!important;padding-top:12px!important;padding-bottom:12px!important;box-sizing:border-box}',
+'@media(max-width:760px){body.fp-home #data-adstream-live-player{height:368px!important;min-height:368px!important;max-height:368px!important}}',
+'body.fp-home #data-adstream-live-player .adstream-inner{margin-top:0!important}',
+'body.fp-home #data-adstream-live-player .adstream-headline,html.fp-main-guard #data-adstream-live-player .adstream-headline{line-height:1.18!important;padding-bottom:5px!important}',
+'body.fp-home #data-adstream-live-player .adstream-offer,html.fp-main-guard #data-adstream-live-player .adstream-offer{margin-top:4px!important}',
+'#ts-interface-bar{position:relative!important;top:auto!important}',
+'.tsw-btn,#speedyBtn{bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}',
+'.tsq-btn{bottom:calc(82px + env(safe-area-inset-bottom,0px))!important}',
+'.tsp-btn{bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}',
+'@media(min-width:761px){.sg-btn{bottom:calc(82px + env(safe-area-inset-bottom,0px))!important}}',
+'@media(max-width:760px){.tsp-btn{bottom:calc(58px + env(safe-area-inset-bottom,0px))!important}.sg-btn{bottom:calc(95px + env(safe-area-inset-bottom,0px))!important}}'
 ].join('\n');
 var st=document.createElement('style');st.id='fpShellCss';st.textContent=css;document.head.appendChild(st);
 if(MENU_ONLY){document.body.classList.add('fp-menu-only');}else{document.documentElement.classList.add('fp-on');}
@@ -207,6 +230,11 @@ if(/^\/(app|search)\/?$/.test(location.pathname)){
   setInterval(fpMainGuard,800);
   window.__fpMainGuard=true;
 }
+/* P-160 D-163: pill bottom pin runs on menu-only pages too (/app, /search
+   return early below, before the home pill-slot IIFE). Embed sets Offers
+   bottom inline !important at 16px flush; pin visible 24px margin
+   (stack +8, mobile dock offsets +8). Spacing only. */
+(function(){var fpPillPin160=function(){var m=window.innerWidth<=760;var map={'.tsp-btn':m?58:24,'.tsw-btn':24,'#speedyBtn':24,'.tsq-btn':82,'.sg-btn':m?95:82};Object.keys(map).forEach(function(sel){Array.prototype.forEach.call(document.querySelectorAll(sel),function(el){var v='calc('+map[sel]+'px + env(safe-area-inset-bottom,0px))';if(el.style.getPropertyValue('bottom')!==v||el.style.getPropertyPriority('bottom')!=='important')el.style.setProperty('bottom',v,'important');});});};fpPillPin160();setInterval(fpPillPin160,800);if(window.MutationObserver)new MutationObserver(fpPillPin160).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});})();
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
 /* ---- top bar + dropdown ---- */
 var bar=document.createElement('div');bar.id='fpBar';bar.setAttribute('data-fullpkg','bar');
@@ -363,6 +391,11 @@ if(isHome&&panelByName['Home']&&panelByName['Footer & Platform']){ /* P-155 D-15
     window.__fpHomeFooterLinks=fpHomeFooter.querySelectorAll('a[href]').length;
   }
 }
+/* P-160 D-164: "Analytics consent" link inside the visible navy home
+   footer. The consent script appends it to the first <footer>, which on
+   the homepage can be the panel footer outside the visible footer band;
+   relocate (and dedupe) into footer.fp-home-footer. Link/behaviour kept. */
+if(isHome){var fpConsentHome=function(){var foot=document.querySelector('footer.fp-home-footer');if(!foot)return;var links=document.querySelectorAll('.tsiq-footlink');Array.prototype.forEach.call(links,function(l,i){if(i===0){if(l.parentNode!==foot)foot.appendChild(l);}else if(l.parentNode!==foot){l.remove();}});};fpConsentHome();setInterval(fpConsentHome,1000);}
 /* Ad stream header (Ramone approved): 139 rotating ads pinned under menu bar on homepage, panels offset below, no overlap/clipping. */
 if(isHome){var pinAd=function(){var ad=document.getElementById('data-adstream-live-player');if(!ad)return;var vw=document.getElementById('fpView');if(vw&&ad.parentNode!==document.body)document.body.insertBefore(ad,vw);document.documentElement.style.setProperty('--fp-ad','0px');};pinAd();setInterval(pinAd,800);window.addEventListener('resize',pinAd);}
 
@@ -457,15 +490,15 @@ if(isHome){var ensureHeroBox=function(){var home=panelByName['Home'];var hero=ho
 /* Turbo Search / Ask Speedy stable slots (Ramone approved): assign each
    right-side pill one fixed bottom slot once; never re-stack, never jump,
    never overlap. Slot 0 = Ask Speedy at 16px, Turbo Search above it. */
-(function(){var SLOTS=[['.tsw-btn','calc(16px + env(safe-area-inset-bottom,0px))'],['#speedyBtn','calc(16px + env(safe-area-inset-bottom,0px))'],['.tsq-btn','calc(74px + env(safe-area-inset-bottom,0px))']];var LEFTPILLS=['.sg-btn','.tsp-btn:not(.tsp-docked)'];
-var pinPills=function(){var both=document.querySelector('.tsw-btn')&&document.querySelector('#speedyBtn');SLOTS.forEach(function(pair){if(both&&pair[0]==='.tsw-btn')pair=['.tsw-btn','calc(132px + env(safe-area-inset-bottom,0px))'];Array.prototype.forEach.call(document.querySelectorAll(pair[0]),function(el){
+(function(){var SLOTS=[['.tsw-btn','calc(24px + env(safe-area-inset-bottom,0px))'],['#speedyBtn','calc(24px + env(safe-area-inset-bottom,0px))'],['.tsq-btn','calc(82px + env(safe-area-inset-bottom,0px))']];var LEFTPILLS=['.sg-btn','.tsp-btn']; /* P-160: docked Offers pill also pinned to 24px bottom margin */
+var pinPills=function(){var both=document.querySelector('.tsw-btn')&&document.querySelector('#speedyBtn');SLOTS.forEach(function(pair){if(both&&pair[0]==='.tsw-btn')pair=['.tsw-btn','calc(140px + env(safe-area-inset-bottom,0px))'];Array.prototype.forEach.call(document.querySelectorAll(pair[0]),function(el){
   [['position','fixed'],['bottom',pair[1]],['right','16px'],['left','auto'],['top','auto'],['margin','0'],['transition','none'],['animation','none'],['transform','none'],['height','44px']].forEach(function(kv){
     if(el.style.getPropertyValue(kv[0])!==kv[1]||el.style.getPropertyPriority(kv[0])!=='important')el.style.setProperty(kv[0],kv[1],'important');});});});};
-var pinLeft=function(){LEFTPILLS.forEach(function(sel){Array.prototype.forEach.call(document.querySelectorAll(sel),function(el){[['position','fixed'],['left','16px'],['right','auto'],['margin','0'],['transition','none'],['animation','none'],['transform','none']].forEach(function(kv){if(el.style.getPropertyValue(kv[0])!==kv[1]||el.style.getPropertyPriority(kv[0])!=='important')el.style.setProperty(kv[0],kv[1],'important');});});});};
+var pinLeft=function(){LEFTPILLS.forEach(function(sel){Array.prototype.forEach.call(document.querySelectorAll(sel),function(el){var bot=sel.indexOf('sg-btn')>=0?(window.innerWidth<=760?'calc(95px + env(safe-area-inset-bottom,0px))':'calc(82px + env(safe-area-inset-bottom,0px))'):(window.innerWidth<=760?'calc(58px + env(safe-area-inset-bottom,0px))':'calc(24px + env(safe-area-inset-bottom,0px))');[['position','fixed'],['left','16px'],['right','auto'],['bottom',bot],['margin','0'],['transition','none'],['animation','none'],['transform','none']].forEach(function(kv){if(el.style.getPropertyValue(kv[0])!==kv[1]||el.style.getPropertyPriority(kv[0])!=='important')el.style.setProperty(kv[0],kv[1],'important');});});});};
 pinPills();pinLeft();
 if(window.MutationObserver){var mo=new MutationObserver(function(){pinPills();pinLeft();});
   var watch=function(){SLOTS.forEach(function(pair){Array.prototype.forEach.call(document.querySelectorAll(pair[0]),function(el){if(!el.__fpWatched){el.__fpWatched=true;mo.observe(el,{attributes:true,attributeFilter:['style','class']});}});});LEFTPILLS.forEach(function(sel){Array.prototype.forEach.call(document.querySelectorAll(sel),function(el){if(!el.__fpWatchedL){el.__fpWatchedL=true;mo.observe(el,{attributes:true,attributeFilter:['style','class']});}});});};
-  watch();new MutationObserver(watch).observe(document.body,{childList:true,subtree:true});}
+  watch();new MutationObserver(function(){watch();pinPills();pinLeft();}).observe(document.body,{childList:true,subtree:true});}
 setInterval(function(){pinPills();pinLeft();},2000);})();
 /* tab order: Home, Book first (1-click booking), then appearance order */
 var PRIORITY=['Home','Overview','Book Service','Services','Diagnose','Speedy AI','Track My Tech','Options, Promotions & Ads'];
