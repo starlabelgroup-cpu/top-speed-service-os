@@ -83,6 +83,11 @@ var css=[
 '.fp-panel.fp-active{display:block}',
 /* Original homepage restored (Ramone voice 2026-12-15): homepage body back like it was — all sections visible in normal flow; menu dropdown unchanged. Home only. */
 'html.fp-on body.fp-home{height:auto!important;overflow:visible!important;padding-top:var(--fp-bar)}',
+/* Scrollbar fix (Ramone yes 2026-12-15, PT-562/APR-20261215-041): base rule locks html.fp-on{height:100dvh;overflow:hidden} and only body was freed, so homepage had no regular native scrollbar. Free html on homepage only; menu/header/ad stream untouched. */
+'html.fp-on.fp-home-html{height:auto!important;overflow-y:scroll!important;overflow-x:hidden!important;scrollbar-width:auto!important}',
+'html.fp-on:has(>body.fp-home){height:auto!important;overflow-y:scroll!important;overflow-x:hidden!important;scrollbar-width:auto!important}',
+'html.fp-on.fp-home-html::-webkit-scrollbar{display:block!important}',
+'html.fp-on:has(>body.fp-home)::-webkit-scrollbar{display:block!important}',
 'body.fp-home #fpView{position:static;overflow:visible}',
 'body.fp-home .fp-panel{display:block;position:static;overflow:visible;padding-bottom:0}',
 'body.fp-home #data-adstream-live-player{position:static!important}',
@@ -102,7 +107,7 @@ var css=[
 var st=document.createElement('style');st.id='fpShellCss';st.textContent=css;document.head.appendChild(st);
 if(MENU_ONLY){document.body.classList.add('fp-menu-only');}else{document.documentElement.classList.add('fp-on');}
 var isHome=(location.pathname==='/'||location.pathname==='/index.html');
-if(isHome)document.body.classList.add('fp-home');
+if(isHome){document.body.classList.add('fp-home');document.documentElement.classList.add('fp-home-html');}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
 /* ---- top bar + dropdown ---- */
 var bar=document.createElement('div');bar.id='fpBar';bar.setAttribute('data-fullpkg','bar');
