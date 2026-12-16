@@ -854,6 +854,14 @@ body .sg-btn.pt567-dragging{cursor:grabbing}
 .pt568-links a{background:#e5161a;color:#fff;padding:11px 16px;border-radius:10px;font-weight:800;text-decoration:none;font-size:14px}
 .pt568-links a.alt{background:#fff;color:#071a40}
 .pt568-note{padding:0 14px 14px;background:#071a40;color:#bfd8ff;font-size:12.5px;line-height:1.5;margin:0}
+.pt572-display{position:relative;min-height:300px;background:#071a40}
+.pt572-display img{width:100%;height:190px;object-fit:cover;display:block}
+.pt572-copy{padding:16px 18px 8px;background:linear-gradient(135deg,#7f1d1d,#1e3a5f)}
+.pt572-progress{height:5px;background:rgba(255,255,255,.25)}
+.pt572-progress i{display:block;height:100%;width:0;background:#ff5a5a;transition:width 1s linear}
+.pt568-links{padding:14px 150px 14px 120px}
+.pt568-note{padding:0 150px 18px 120px}
+@media(max-width:640px){.pt568-links{padding:14px}.pt568-note{padding:0 14px 90px}}
 </style></head>
 <body>
 <header class="ts-header"><div class="ts-top"><a class="ts-brand" href="/">TOP <span>SPEED</span><small>APPLIANCE</small></a><div class="ts-lights" aria-hidden="true"><i></i><i></i><i></i></div><div class="ts-gauge" aria-hidden="true"><svg viewBox="0 0 160 100"><path d="M15 80 A65 65 0 0 1 145 80" fill="none" stroke="#45474c" stroke-width="10"/><path d="M126 34 A65 65 0 0 1 145 80" fill="none" stroke="#ff3030" stroke-width="10"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(-90.0 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(-67.5 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(-45.0 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(-22.5 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(0.0 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(22.5 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(45.0 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(67.5 80 80)"/><path d="M80 16 V26" stroke="white" stroke-width="2" transform="rotate(90.0 80 80)"/><g class="ts-needle"><path d="M80 80 L80 24" stroke="#ff3030" stroke-width="4"/><circle cx="80" cy="80" r="5" fill="white"/></g><g fill="white" font-size="10"><text x="12" y="96">0</text><text x="69" y="42">120</text><text x="132" y="96">240</text></g></svg><b>OVERDRIVE</b></div></div><div class="ts-road" aria-hidden="true"><div class="ts-lanes"></div><div class="ts-streak"></div><div class="ts-streak ts-second"></div></div><div class="ts-bottom"><span>GET TOP SPEED — SERVICE IN OVERDRIVE</span><span style="display:inline-flex;flex-direction:column;align-items:flex-start;gap:8px"><button type="button" class="ts-boost-btn" aria-pressed="false">ENGAGE OVERDRIVE</button><img src="/api/v1/app/brand-images/engage-logo" alt="Engage Overdrive TV" style="height:80px;width:auto;border-radius:8px"></span><a class="ts-book" href="/book">BOOK SERVICE</a></div></header>
@@ -1049,7 +1057,7 @@ function nhAsk(e){ e.preventDefault(); var t=(document.getElementById('nhAskInpu
     </div>
     <div class="pt568-screen" data-pt568="pulsestream-screen" aria-label="PulseStream cloud player, 24-hour video streaming provider network screen" data-pt569="circuit-right-cloud-player">
       <div class="pt568-bar"><span><span class="dot">●</span> PulseStream Cloud Player</span></div>
-      <div class="pt568-body"><h3 id="pt568Head">Loading current flyer…</h3><p id="pt568Offer"></p><p class="pt568-meta" id="pt568Meta">Showcasing Top Speed ads for providers, businesses &amp; companies.</p></div>
+      <div class="pt572-display"><img id="pt572Img" src="/photo-fridge-samsung.jpg" alt="Top Speed appliance repair display ad" loading="lazy"><div class="pt572-progress"><i id="pt572Bar"></i></div><div class="pt572-copy pt568-body" style="min-height:0"><h3 id="pt568Head">Loading display ad…</h3><p id="pt568Offer"></p><p class="pt568-meta" id="pt568Meta">Google Display style image ads · 30 seconds each</p></div></div>
       <div class="pt568-links"><a href="/pulsestream">Open PulseStream platform →</a><a class="alt" href="/pulsestream-connect">Providers &amp; businesses: connect →</a></div>
       <p class="pt568-note">Connected cloud player running the existing PulseStream 24-hour rotation for the video provider network. Partner serving is gated on written consent + domain verification — no impressions claimed.</p>
     </div>
@@ -2924,14 +2932,14 @@ function init(btn){if(!btn||btn.__pt570)return;btn.__pt570=1;
  window.addEventListener('resize',function(){if(pos)assertPos();});}
 var tries=0;(function find(){var b=document.querySelector('.sg-btn');
  if(b){init(b);return;}if(++tries<80)setTimeout(find,250);})();})();
-</script><script data-pt568="pulsestream-screen-feed">/* PT-568: current flyer from the existing PulseStream rotation API */
+</script><script data-pt572="cloud-player-display-ads-30s">/* PT-572: all 139 circulating display image ads, 30s each, this Cloud Player only */
 (function(){'use strict';var h=document.getElementById('pt568Head');if(!h)return;
-function load(){fetch('https://top-speed-service-os.vercel.app/api/v1/pulsestream/rotation')
- .then(function(r){return r.json();}).then(function(d){if(!d||!d.current)return;
-  h.textContent=d.current.headline||d.current.title||'Top Speed Appliance';
-  document.getElementById('pt568Offer').textContent=d.current.offer||'';
-  document.getElementById('pt568Meta').textContent=(d.current.id||'')+' · '+(d.total||139)+' flyers · rotates every '+Math.round((d.rotation_seconds||180)/60)+' min · showcasing ads for providers, businesses & companies.';})
- .catch(function(){h.textContent='PulseStream rotation — open the platform below.';});}
-load();setInterval(load,60000);})();
+var offer=document.getElementById('pt568Offer'),meta=document.getElementById('pt568Meta'),img=document.getElementById('pt572Img'),bar=document.getElementById('pt572Bar');
+var imgs={'Refrigerator':'/photo-fridge-samsung.jpg','Freezer':'/photo-fridge-builtin.jpg','Washer':'/photo-washer.jpg','Dryer':'/photo-dryer.jpg','Oven':'/photo-range.jpg','Range':'/photo-range.jpg','Dishwasher':'/photo-dishwasher.jpg','Microwave':'/photo-microwave-drawer.jpg','Disposal':'/photo-disposal.jpg','Ice':'/photo-ice-maker.jpg','Commercial':'/photo-commercial-kitchen.jpg'};
+function pick(a){var t=((a.service||'')+' '+(a.title||'')+' '+(a.headline||''));for(var k in imgs){if(t.indexOf(k)>-1)return imgs[k];}return '/banner-hero-web.jpg';}
+var ads=[],idx=0,sec=0;
+function show(){if(!ads.length)return;var a=ads[idx%ads.length];h.textContent=a.headline||a.title||'Top Speed Appliance Repair';offer.textContent=a.offer||'$99 diagnostic credited toward $210 labor · 90-day parts+labor · Mon-Fri 8am-7pm · (844) 460-7038';meta.textContent=(a.id||'')+' · '+((idx%ads.length)+1)+' of '+ads.length+' display ads · 30 seconds each · Book Service';img.src=pick(a);img.alt=(a.title||'Top Speed appliance repair')+' display ad';sec=0;if(bar)bar.style.width='0%';}
+fetch('https://speed-flyers-flyos.vercel.app/ads-139.json').then(function(r){return r.json();}).then(function(d){ads=(d.campaigns||[]).slice(0,139);idx=Math.floor(Date.now()/30000)%Math.max(ads.length,1);show();}).catch(function(){h.textContent='Top Speed Appliance Repair — Book Service';offer.textContent='$99 diagnostic credited toward $210 labor · Mon-Fri 8am-7pm · (844) 460-7038';});
+setInterval(function(){if(!ads.length)return;sec++;if(bar)bar.style.width=Math.min(100,sec/30*100)+'%';if(sec>=30){idx=(idx+1)%ads.length;show();}},1000);})();
 </script></body>
 </html>
