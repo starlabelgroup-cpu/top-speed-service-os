@@ -1884,6 +1884,18 @@ export const SYSTEM_MAP_AREAS = [
     related: ['ad-share','pulsestream','flyos-fly-stream','applianceman'],
     keywords: ['adstream os','ad share','fly stream','pulsestream','flywheel','tracking','attribution','area 139'],
   },
+  {
+    id: 'ad-snippet',
+    name: 'Ad Snippet — Fly + Pulse (Area 140)',
+    group: 'Marketing & Growth',
+    location: 'topspeedserviceos.com/ad-snippet + /fly-stream + /pulsestream schema/meta/FAQ',
+    url: '/ad-snippet',
+    purpose: 'Ramone 2026-12-16: super advanced customized ad snippet for Fly Stream by AdStream (text) and PulseStream (display/video) in search engines and AI answer engines. Title, meta description, canonical, robots, geo, Open Graph, Twitter card, JSON-LD Organization/WebPage/Service/Offer/FAQPage/Breadcrumb and visible FAQ matching schema, customized by channel/city/service, all coverage areas Florida only 65 cities/131 pages Broward/Palm Beach/Miami-Dade, core 12 matcher cities. Locked facts only, no invented reviews/ratings/partner claims. Search engines decide final snippet/ranking; submitted is not indexed. Sitemap includes /ad-snippet, /fly-stream, /pulsestream.',
+    access: 'Public indexable',
+    actions: ['Open /ad-snippet and customize channel/city/service','Copy the generated snippet','Open /fly-stream and /pulsestream','Submit via Speed IndexNow staff console'],
+    related: ['adstream-os','ad-share','pulsestream','speed-indexnow','applianceman'],
+    keywords: ['ad snippet','fly stream','pulsestream','schema','faq','seo','area 140'],
+  },
 ];
 
 

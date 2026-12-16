@@ -165,4 +165,7 @@
   <url><loc>https://topspeedserviceos.com/jobs/apply</loc></url>
   <url><loc>https://topspeedserviceos.com/speedboard</loc></url>
   <url><loc>https://topspeedserviceos.com/speedboard-os</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://topspeedserviceos.com/fly-stream</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://topspeedserviceos.com/ad-snippet</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://topspeedserviceos.com/pulsestream</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>
