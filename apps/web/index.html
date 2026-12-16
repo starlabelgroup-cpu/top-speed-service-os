@@ -2864,23 +2864,43 @@ document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)r
  setTimeout(function(){sweep();var a=document.querySelector('.ts-panel.ts-panel-active');
   if(a){a.scrollIntoView({block:'start',behavior:'auto'});window.scrollBy(0,-112);}},60);},true);
 })();</script>
-<script src="/fullpkg-shell-home-original.js?v=164" defer data-fullpkg-shell="APR-20261215-008"></script><script data-pt567="guide-drag">/* PT-567 homepage only: drag Guide by mouse/touch (pointer events),
-   clamped inside viewport on drag + resize; tap/click still opens
-   Guide exactly as before, click suppressed only after a real drag
-   (>6px). Inline !important left/top beats the stacker re-pin. */
-(function(){'use strict';if(window.__pt567Guide)return;window.__pt567Guide=1;
-function init(btn){if(!btn||btn.__pt567)return;btn.__pt567=1;
- btn.setAttribute('title','Guide — drag to move, tap to open');
- var sx=0,sy=0,ox=0,oy=0,drag=false,moved=false,pid=null;
+<script src="/fullpkg-shell-home-original.js?v=165" defer data-fullpkg-shell="APR-20261215-008"></script><script data-pt570="guide-drag-stay">/* PT-570 (Ramone 2026-12-15 20:37 EST): "when move Guide it goes
+   back right there" — Guide must STAY where dropped, no snap-back.
+   Root cause: the speedy-guide.js dock stacker rewrites
+   btn.style.left/bottom without !important, which strips the drag's
+   inline !important, so the PT-567 stylesheet middle-pin
+   (left:50%/top:50% !important) wins again. Fix: remember the
+   dropped position, re-assert it with !important from a
+   MutationObserver whenever the stacker rewrites the style, and
+   restore it from sessionStorage on load. Tap still opens Guide;
+   click suppressed only after a real drag (>6px). Nothing else. */
+(function(){'use strict';if(window.__pt570Guide)return;window.__pt570Guide=1;
+function init(btn){if(!btn||btn.__pt570)return;btn.__pt570=1;
+ btn.setAttribute('title','Guide \u2014 drag to move, tap to open');
+ var sx=0,sy=0,ox=0,oy=0,drag=false,moved=false,pid=null,pos=null,asserting=false;
  function clamp(x,y){var w=btn.offsetWidth||120,h=btn.offsetHeight||45;
   return[Math.max(8,Math.min(x,window.innerWidth-w-8)),Math.max(8,Math.min(y,window.innerHeight-h-8))];}
- function place(x,y){var c=clamp(x,y);
+ function assertPos(){if(!pos||asserting)return;asserting=true;
+  var c=clamp(pos[0],pos[1]);pos=c;
   btn.style.setProperty('left',c[0]+'px','important');
   btn.style.setProperty('top',c[1]+'px','important');
   btn.style.setProperty('bottom','auto','important');
   btn.style.setProperty('right','auto','important');
   btn.style.setProperty('transform','none','important');
-  btn.style.setProperty('margin','0','important');}
+  btn.style.setProperty('margin','0','important');
+  asserting=false;}
+ function place(x,y){pos=clamp(x,y);assertPos();
+  try{sessionStorage.setItem('pt570-guide-pos',pos[0]+','+pos[1]);}catch(_){}}
+ /* Stacker re-pin guard: any style rewrite that is not our own
+    re-assert gets corrected back to the dropped position. */
+ if(window.MutationObserver){new MutationObserver(function(){
+   if(asserting||!pos)return;
+   if(btn.style.getPropertyPriority('left')!=='important'||
+      btn.style.left!==pos[0]+'px'||btn.style.top!==pos[1]+'px')assertPos();
+  }).observe(btn,{attributes:true,attributeFilter:['style']});}
+ try{var saved=sessionStorage.getItem('pt570-guide-pos');
+  if(saved){var xy=saved.split(',');pos=[parseFloat(xy[0]),parseFloat(xy[1])];
+   if(isFinite(pos[0])&&isFinite(pos[1]))assertPos();else pos=null;}}catch(_){}
  btn.addEventListener('pointerdown',function(e){
   if(e.button!==undefined&&e.button!==0&&e.pointerType==='mouse')return;
   var r=btn.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;
@@ -2894,14 +2914,14 @@ function init(btn){if(!btn||btn.__pt567)return;btn.__pt567=1;
   if(e.cancelable)e.preventDefault();});
  function end(e){if(!drag||(e&&e.pointerId!==pid))return;drag=false;pid=null;
   btn.classList.remove('pt567-dragging');
-  if(moved)setTimeout(function(){moved=false;},350);}
+  if(moved){place(pos?pos[0]:btn.getBoundingClientRect().left,
+                   pos?pos[1]:btn.getBoundingClientRect().top);
+   setTimeout(function(){moved=false;},350);}}
  btn.addEventListener('pointerup',end);
  btn.addEventListener('pointercancel',end);
  btn.addEventListener('click',function(e){
   if(moved){e.preventDefault();e.stopImmediatePropagation();moved=false;}},true);
- window.addEventListener('resize',function(){
-  if(!btn.style.left||btn.style.left.indexOf('px')<0)return;
-  var r=btn.getBoundingClientRect();place(r.left,r.top);});}
+ window.addEventListener('resize',function(){if(pos)assertPos();});}
 var tries=0;(function find(){var b=document.querySelector('.sg-btn');
  if(b){init(b);return;}if(++tries<80)setTimeout(find,250);})();})();
 </script><script data-pt568="pulsestream-screen-feed">/* PT-568: current flyer from the existing PulseStream rotation API */

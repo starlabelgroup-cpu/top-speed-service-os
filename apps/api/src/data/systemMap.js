@@ -1848,6 +1848,18 @@ export const SYSTEM_MAP_AREAS = [
     related: ['rank-tracker', 'megamap-reviews', 'seo-command', 'applianceman'],
     keywords: ['speed indexnow', 'seo', 'indexnow', 'search console', 'bing', 'sitemap', 'city pages', 'rank', 'area 136'],
   },
+  {
+    id: 'super-booking',
+    name: 'Super Booking Platform (Area 137)',
+    group: 'Bookings, Dispatch & Customers',
+    location: 'topspeedserviceos.com/super-booking — classic form + Speedy post to existing Book OS endpoints; staff consoles linked, sign-in gated',
+    url: '/super-booking',
+    purpose: 'Ramone 2026-12-15: Build super advanced booking platform full. One full-package booking front door explicitly integrated with Book OS as the single authority (not a second booking system, no duplicate customer files): classic form first (same live zip-booking form as /book, same Book OS endpoint, intake-shield honeypot + attribution capture), Speedy AI booking below, services/pricing (locked residential $99 diagnostic credited / $210 flat labor, parts separate, 90-day warranty, Mon-Fri 8am-7pm, (844) 460-7038), Florida service areas (65 cities / 131 landing pages / 12 matcher cities honest), Track My Tech, dispatch to Field Pro / Network Pro, CRM/calendar/comms/finance console links, attribution/intake, honest work-queue gates (no public queue counts, no invented availability/reviews/prices), help/call. BookPOS remains separate. Staff data never baked public; staff consoles stay sign-in gated.',
+    access: 'Public booking page; linked staff consoles sign-in gated',
+    actions: ['Open /super-booking and pick a category from the Menu dropdown', 'Book via the classic form or Speedy — both land in Book OS', 'Dispatch from Book OS to Field Pro / Network Pro', 'Never treat this page as a second booking authority'],
+    related: ['book-os', 'bookpos', 'applianceman'],
+    keywords: ['super booking','booking platform','book service','book os','speedy booking','dispatch','field pro','network pro','area 137'],
+  },
 ];
 
 
