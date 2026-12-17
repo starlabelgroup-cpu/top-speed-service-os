@@ -1,4 +1,4 @@
-// Super Ads OS (Ramone 2026-12-17) — Zillow Elevate-style location campaign
+// Super Ads OS (Ramone 2026-12-17) — AI FlyStream API redeploy trigger 2026-12-17 (Ramone approved fix) — Zillow Elevate-style location campaign
 // manager: objectives + campaign types + location targeting + creative manager
 // + storefront deals + reports, unifying FlyStream text and PulseStream
 // display/video. Integrates Media Kit (placements/estimate/validation) and
