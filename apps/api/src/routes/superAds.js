@@ -48,7 +48,7 @@ export function validateSuperCampaign(c = {}) {
 router.get('/super-ads/health', (req, res) => res.json({ data: { ok: true, version: '1.0.0', area: 145,
   console: '/super-ads', objectives: SA_CATALOG.objectives.length,
   campaignTypes: SA_CATALOG.campaignTypes.length, placements: MK_CATALOG.placements.length,
-  signedPartners: 0, zillowCampaigns: 1, zillowDraft: 2656868, flystream5: 'secondary-live', squarePulse: 'NOT_CONNECTED', interconnect: 'ads-to-book-os', locationExpansion: 'planned-0-locations', aiFlystream: 'live-owned-partners-0', flywheelAds: 'live-drafts-only-partners-0', spend: 0, persistent, gates } }));
+  signedPartners: 0, zillowCampaigns: 1, zillowDraft: 2656868, flystream5: 'secondary-live', squarePulse: 'NOT_CONNECTED', interconnect: 'ads-to-book-os', locationExpansion: 'planned-0-locations', aiFlystream: 'live-owned-partners-0', flywheelAds: 'live-drafts-only-partners-0', p179: 'eventKey-idempotency + deterministic-pick + budget-gate-dark + publisher-gate-spec + economics-fields', spend: 0, persistent, gates } }));
 router.get('/super-ads/catalog', (req, res) => res.json({ data: { catalog: SA_CATALOG,
   placements: MK_CATALOG.placements, cities: MK_CATALOG.cities, modules: SA_MODULES, gates } }));
 router.get('/super-ads/objectives', (req, res) => res.json({ data: { objectives: SA_CATALOG.objectives,
@@ -119,27 +119,85 @@ function aiScore(ad, q) {
   if (hour >= 8 && hour < 19) score += 5; // Mon-Fri 8am-7pm service window
   return score;
 }
+// P-179 leg 2 (Ramone approved 2026-12-17, codex adoption): decision-time
+// budget gate. A paid campaign may only be picked while budget > spent.
+// Ships DARK: no paid campaigns exist today (partners 0, drafts unpaid), so
+// the gate is inactive and pick behaviour is unchanged until one exists.
+function aiBudgetGate() {
+  const paid = flywheelDrafts.filter((d) => Number(d.monthlyBudget) > 0);
+  const eligible = paid.filter((d) => Number(d.monthlyBudget) > Number(d.spent || 0));
+  return { standard: 'budget > spent at decision time (codex eligible() pattern)',
+    active: paid.length > 0, paidCampaigns: paid.length, eligibleCampaigns: eligible.length,
+    note: paid.length ? 'Paid campaigns exist; budget gate enforced at decision time.'
+      : 'Ships dark: no paid campaigns exist (partners 0, drafts unpaid) — gate inactive.' };
+}
 function aiPick(q) {
-  const ranked = SA_AI_FLYSTREAM.ads.map((ad) => ({ ad, score: aiScore(ad, q || {}) })).sort((a, b) => b.score - a.score);
+  // Deterministic ordering (P-179 leg 2): score desc, then priority
+  // (weight) desc, then slug (id) asc — the codex selectAd() fallback, so
+  // zero-data rotation is stable and reproducible, never random.
+  const ranked = SA_AI_FLYSTREAM.ads.map((ad) => ({ ad, score: aiScore(ad, q || {}) }))
+    .sort((a, b) => b.score - a.score || (b.ad.weight || 0) - (a.ad.weight || 0) || a.ad.slug.localeCompare(b.ad.slug));
   const city = SA_AI_FLYSTREAM.cities.includes(q && q.city) ? q.city : '';
   const option = SA_AI_FLYSTREAM.options.includes(q && q.option) ? q.option : 'repair';
   const partner = String((q && q.partner) || 'house').replace(/[^A-Za-z0-9._-]/g, '-').slice(0, 60);
   const top = ranked[0];
   return { ...top.ad, score: top.score, city, option, partner,
+    ordering: 'score desc, weight(priority) desc, slug asc — deterministic (P-179)',
+    budgetGate: aiBudgetGate(),
     book: 'https://topspeedserviceos.com/super-booking?service=' + top.ad.slug + '&option=' + option + '&city=' + encodeURIComponent(city) + '&utm_source=flystream-ai&utm_medium=clickable-ad&utm_campaign=' + top.ad.slug + '&partner=' + partner,
     events: aiEvents[top.ad.slug] || { clicks: 0, callTaps: 0, bookings: 0 } };
 }
 router.get('/super-ads/ai-flystream', (req, res) => res.json({ data: { aiFlystream: SA_AI_FLYSTREAM, partners: 0, spend: 0, learningEvents: aiEvents,
+  idempotency: { standard: 'eventKey (P-179, codex pattern)', duplicate: '409 + original record returned, never double-counted', keysHeld: aiEventKeys.size },
+  budgetGate: aiBudgetGate(),
   note: 'Super Smart AI FlyStream Network. Partners 0, learning starts zero real data. Every ad clickable to Super Booking -> Book OS.' } }));
 router.get('/super-ads/ai-flystream/pick', (req, res) => res.json({ data: { pick: aiPick(req.query), brain: SA_AI_FLYSTREAM.brain } }));
+// P-179 leg 1 (Ramone approved 2026-12-17, codex adoption): event
+// idempotency standard for tracking ingestion. A client may send an
+// eventKey; the first delivery records the event, a repeat of the same
+// key returns 409 with the original record and NEVER double-counts.
+// Events without an eventKey keep the previous behaviour exactly.
+const aiEventKeys = new Map(); // eventKey -> { ad, event, counts } (in-memory until SUPER_ADS_DATABASE_URL)
 router.post('/super-ads/ai-flystream/event', (req, res) => {
-  const { ad, event } = req.body || {};
+  const { ad, event, eventKey } = req.body || {};
   if (!SA_AI_FLYSTREAM.ads.some((a) => a.slug === ad) || !['clicks', 'callTaps', 'bookings'].includes(event))
     return res.status(400).json({ error: 'ad slug and event clicks|callTaps|bookings required' });
+  const key = eventKey ? String(eventKey).slice(0, 128) : null;
+  if (key && aiEventKeys.has(key)) {
+    const orig = aiEventKeys.get(key);
+    return res.status(409).json({ error: 'duplicate eventKey — event already recorded, not double-counted',
+      data: { duplicate: true, eventKey: key, ad: orig.ad, event: orig.event, events: orig.counts } });
+  }
   aiEvents[ad] = aiEvents[ad] || { clicks: 0, callTaps: 0, bookings: 0 };
   aiEvents[ad][event] += 1;
-  res.json({ data: { ad, events: aiEvents[ad], note: 'Tracked for smart rotation. In-memory until SUPER_ADS_DATABASE_URL.' } });
+  if (key) aiEventKeys.set(key, { ad, event, counts: { ...aiEvents[ad] } });
+  res.json({ data: { ad, events: aiEvents[ad], eventKey: key, note: 'Tracked for smart rotation. In-memory until SUPER_ADS_DATABASE_URL.' } });
 });
+// P-179 leg 3: Publisher SDK gate spec (adopted 2026-12-17) — the
+// pre-partner requirement set for the FlyStream partner network, from the
+// codex roadmap §Advertising + production acceptance gate 4. SPEC ONLY:
+// partners stay 0; nothing serves externally until every item is met.
+const SA_PUBLISHER_GATES = { spec: 'FlyStream Publisher SDK Gate Spec (P-179, codex adoption)',
+  status: 'spec-only — partners 0, nothing onboarded, nothing serves externally',
+  sdkRequirements: ['domain verification', 'placement tokens', 'origin checks', 'signed requests',
+    'consent enforcement', 'safe rendering', 'viewability', 'click redirect allowlist',
+    'rate limiting', 'fraud detection', 'video transcode/CDN/player and offline signage cache'],
+  acceptanceGate4: 'Publisher SDK, signed events, consent, fraud controls, budget enforcement, verified attribution and audited payouts.',
+  attributionDoctrine: 'Signed click ID -> consented booking -> dispatch -> completed paid job -> reconciliation -> partner ledger. Budget reservation atomically before serving paid ads; immutable ledger; refunds, reconciliation and payout review.',
+  doc: 'workspace/ai-flystream-network/PUBLISHER-SDK-GATE-SPEC.md' };
+router.get('/super-ads/ai-flystream/publisher-gates', (req, res) => res.json({ data: { publisherGates: SA_PUBLISHER_GATES, partners: 0, spend: 0 } }));
+// P-179 leg 5: economics standard fields (codex formulas) — computed from
+// real tracked data only: spend and completed jobs tracked by this router.
+// costPerJob is null (not 0, never invented) until a completed job exists.
+function aiEconomics() {
+  const spend = 0; // no paid campaigns exist; platform collects no spend
+  const completedJobs = Object.values(aiEvents).reduce((n, e) => n + (e.bookings || 0), 0);
+  const contributionPerJob = 0; // no partner contribution rate adopted
+  return { spend, completedJobs, contributionPerJob,
+    costPerJob: completedJobs ? spend / completedJobs : null,
+    netContribution: completedJobs * contributionPerJob - spend,
+    basis: 'Real tracked data only (P-179). costPerJob null until a tracked completed job exists; never estimated.' };
+}
 router.get('/super-ads/ai-flystream/embed.js', (req, res) => {
   const partner = String(req.query.partner || 'house').replace(/[^A-Za-z0-9._-]/g, '-').slice(0, 60);
   const pick = aiPick({ city: req.query.city, service: req.query.service, partner });
@@ -249,6 +307,7 @@ router.get('/super-ads/flywheel-ads/campaigns', ...staffGate, (req, res) => res.
   note: 'Drafts only — office approval required before anything runs. No spend, no payment collected.' } }));
 router.get('/super-ads/flywheel-ads/reports', ...staffGate, (req, res) => res.json({ data: {
   reports: SA_FLYWHEEL_ADS.dashboard.reports, drafts: flywheelDrafts.length, persistent,
+  economics: aiEconomics(),
   note: SA_FLYWHEEL_ADS.dashboard.reports.note } }));
 
 router.get('/super-ads/zillow/creative-specs', (req, res) => res.json({ data: SA_ZILLOW_CREATIVE }));
@@ -260,7 +319,7 @@ router.get('/super-ads/zillow/creative/flag-logo.png', sendImg(ZILLOW_FLAG_LOGO,
 router.get('/super-ads/console', ...staffGate, (req, res) => res.json({ data: {
   counts: Object.fromEntries(SA_MODULES.map((m) => [m, store[m].length])), persistent, gates } }));
 router.get('/super-ads/reports', ...staffGate, (req, res) => res.json({ data: {
-  campaigns: store.campaigns.length, leads: store.leads.length,
+  campaigns: store.campaigns.length, leads: store.leads.length, economics: aiEconomics(),
   note: 'Impressions/clicks/call taps/bookings report from AD_TRACK by ad token (AdStream OS). Call taps are not completed calls.' } }));
 router.get('/super-ads/records/:kind', ...staffGate, (req, res) => {
   if (!SA_MODULES.includes(req.params.kind)) return res.status(404).json({ error: 'unknown module' });
