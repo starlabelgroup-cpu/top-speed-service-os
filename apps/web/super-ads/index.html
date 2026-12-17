@@ -82,6 +82,11 @@
 <div id="interGrid" class="grid">Loading interconnect…</div>
 <p><a href="/book-os">Book OS</a> · <a href="/super-booking">Super Booking</a> · <a href="/adstream-os">AdStream OS</a></p></section>
 
+<section class="card" id="locations"><h2>Location Expansion — SpeedStations · GreaterZone · Street Pulse Market/Mall</h2>
+<p><b>Locations: 0</b> until real sites + written permission. Every location runs the same Square book kiosk, flyer display, PulseStream screen, QR/NFC, coupons and BookPOS point, tracked by source + station ID back to <b>Book OS — the single booking authority</b>. Square physical payments collect for any service; Stripe is online.</p>
+<div id="locGrid" class="grid">Loading location expansion…</div>
+<p><a href="/pulsestreet-marketing">PulseStreet Marketing</a> · <a href="/bookpos">BookPOS</a> · <a href="/book-os">Book OS</a></p></section>
+
 <section class="card" id="integrations"><h2>Integrations — Media Kit, AdStream, Zillow</h2><div class="grid" id="intGrid"></div>
 <p><b>How Zillow works:</b> sign in to the media manager, create a campaign by objective and type, target location/audience, set budget/schedule (pricing appears only after setup choices — the service@ account verified 2026-12-17 shows 0 campaigns, 0 creatives, 0 reports, no deals, no prices), upload creatives, launch, measure in Reports.</p>
 <p><b>How we integrate:</b> no proven Zillow Ads API and no streaming inside Zillow or search-engine databases. Integration is (1) Zillow campaigns only with Ramone-approved spend, pointing to tracked Super Booking pages with ad tokens, and (2) the same Zillow-style location model running here on owned Fly/Pulse inventory with Media Kit placements and AdStream tracking into Book OS.</p></section>
@@ -94,7 +99,7 @@
 </main>
 <script>
 var API='https://top-speed-service-os.vercel.app/api/v1';
-var sections=[['overview','Overview'],['manager','Campaign Manager'],['objectives','Objectives & Types'],['targeting','Location Targeting'],['creative','Creative Manager'],['storefront','Storefront Deals'],['flypulse','FlyStream + PulseStream'],['zillow','Zillow Management'],['flystream5','FlyStream 5.0 Secondary'],['squarepulse','Square Pulse Station'],['interconnect','Interconnect to Book OS'],['integrations','Integrations'],['reports','Reports & Tracking'],['gates','Honest State & Gates']];
+var sections=[['overview','Overview'],['manager','Campaign Manager'],['objectives','Objectives & Types'],['targeting','Location Targeting'],['creative','Creative Manager'],['storefront','Storefront Deals'],['flypulse','FlyStream + PulseStream'],['zillow','Zillow Management'],['flystream5','FlyStream 5.0 Secondary'],['squarepulse','Square Pulse Station'],['interconnect','Interconnect to Book OS'],['locations','Location Expansion'],['integrations','Integrations'],['reports','Reports & Tracking'],['gates','Honest State & Gates']];
 var sel=document.getElementById('menuSel');
 sections.forEach(function(s){var o=document.createElement('option');o.value=s[0];o.textContent=s[1];sel.appendChild(o);});
 sel.onchange=function(){var el=document.getElementById(sel.value);if(el)el.scrollIntoView({behavior:'smooth'});};
@@ -137,6 +142,10 @@ get('/super-ads/interconnect').then(function(j){var n=j.data.interconnect;
  document.getElementById('interGrid').innerHTML=n.nodes.map(function(x){return '<div class="tile"><b><a href="'+esc(x.url)+'">'+esc(x.name)+'</a></b><p>'+esc(x.role)+'<br>'+esc(x.chain)+'</p></div>';}).join('')
  +'<p>'+esc(n.rule)+'<br>'+esc(n.honestState)+'</p>';
 }).catch(function(){document.getElementById('interGrid').textContent='Interconnect loading failed — hard-refresh.';});
+get('/super-ads/location-expansion').then(function(j){var x=j.data.locationExpansion;
+ document.getElementById('locGrid').innerHTML=x.types.map(function(t){return '<div class="tile"><b>'+esc(t.name)+' — locations '+t.locations+'</b><p>'+esc(t.status)+'<br>Kit: '+esc(t.stationKit.join(', '))+'<br>Tracking: '+esc(t.tracking)+'<br>'+esc(t.payments)+'<br>Rollout: '+esc(t.rollout.join(' → '))+'<br>Gates: '+esc(t.gates.join('; '))+'</p></div>';}).join('')
+ +'<p>'+esc(x.offer)+'<br>'+esc(x.honestState)+'</p>';
+}).catch(function(){document.getElementById('locGrid').textContent='Location expansion loading failed — hard-refresh.';});
 document.getElementById('previewBtn').onclick=function(){
   var zip=document.getElementById('cZip').value.trim();
   var body={name:document.getElementById('cName').value,objective:document.getElementById('cObjective').value,
