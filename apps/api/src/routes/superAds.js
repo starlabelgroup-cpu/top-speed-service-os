@@ -1,0 +1,105 @@
+// Super Ads OS (Ramone 2026-12-17) — Zillow Elevate-style location campaign
+// manager: objectives + campaign types + location targeting + creative manager
+// + storefront deals + reports, unifying FlyStream text and PulseStream
+// display/video. Integrates Media Kit (placements/estimate/validation) and
+// AdStream OS tracking model. NO SPEND: preview/submit-for-approval only;
+// nothing serves externally until staff approval + signed agreement +
+// verified domain. Mounted at shared /api/v1 — per-route gates only.
+import { Router } from 'express';
+import { randomUUID } from 'node:crypto';
+import { authenticate, requireCompany, requireRole } from '../middleware/auth.js';
+import { STAFF_ROLES } from '../config/security.js';
+import { SA_CATALOG, SA_MODULES } from '../data/superAds.js';
+import { MK_CATALOG } from '../data/mediaKit.js';
+import { estimate, validateCampaign } from './mediaKit.js';
+const router = Router();
+const staffGate = [authenticate, requireCompany, requireRole(...STAFF_ROLES)];
+const persistent = !!process.env.SUPER_ADS_DATABASE_URL;
+const store = Object.fromEntries(SA_MODULES.map((m) => [m, []]));
+const gates = ['SUPER_ADS_DATABASE_URL persistence (records in memory until set)',
+  'Signed advertiser/publisher agreement + verified domain before external serving',
+  'No spend from this platform — Zillow/Google/partner spend is Ramone-only, per-campaign approval',
+  'No proven Zillow Ads API — integration is tracked landing pages + owned Fly/Pulse inventory, not streaming inside Zillow/search databases',
+  'Verified viewability + fraud prevention before impression billing; client events are measurement, not billing proof',
+  'Stripe/settlement before paid campaigns or payouts',
+  'Social ads gated: Facebook disconnected since 2026-12-05, per-post approval required',
+  'Call taps are taps, not completed calls; answered-call proof needs provisioned tracking numbers'];
+const GOAL = { awareness: 'awareness', consideration: 'awareness', 'website-traffic': 'bookings',
+  'promoted-listing': 'bookings', 'lead-ads': 'bookings' };
+export function validateSuperCampaign(c = {}) {
+  const errors = [];
+  const objective = SA_CATALOG.objectives.find((o) => o.id === c.objective);
+  if (!objective) errors.push('objective must be ' + SA_CATALOG.objectives.map((o) => o.id).join('|'));
+  const type = SA_CATALOG.campaignTypes.find((t) => t.id === c.campaignType);
+  if (!type) errors.push('campaignType must be ' + SA_CATALOG.campaignTypes.map((t) => t.id).join('|'));
+  if (objective && type && c.campaignType !== 'sponsored-city' && c.campaignType !== 'social'
+      && !objective.channels.includes(c.campaignType))
+    errors.push('campaignType ' + c.campaignType + ' does not serve objective ' + c.objective);
+  const creative = c.creative || {};
+  if (!creative.headline || String(creative.headline).trim().length < 5) errors.push('creative.headline required (min 5 chars)');
+  if (creative.headline && String(creative.headline).length > 90) errors.push('creative.headline max 90 chars');
+  // Reuse Media Kit validation for name/location/placements/budget/destination.
+  errors.push(...validateCampaign({ name: c.name, goal: GOAL[c.objective] || 'bookings',
+    location: c.location, placements: c.placements, monthlyBudget: c.monthlyBudget,
+    destination: c.destination || 'https://topspeedserviceos.com/super-booking' }));
+  return errors;
+}
+router.get('/super-ads/health', (req, res) => res.json({ data: { ok: true, version: '1.0.0', area: 145,
+  console: '/super-ads', objectives: SA_CATALOG.objectives.length,
+  campaignTypes: SA_CATALOG.campaignTypes.length, placements: MK_CATALOG.placements.length,
+  signedPartners: 0, zillowCampaigns: 0, spend: 0, persistent, gates } }));
+router.get('/super-ads/catalog', (req, res) => res.json({ data: { catalog: SA_CATALOG,
+  placements: MK_CATALOG.placements, cities: MK_CATALOG.cities, modules: SA_MODULES, gates } }));
+router.get('/super-ads/objectives', (req, res) => res.json({ data: { objectives: SA_CATALOG.objectives,
+  campaignTypes: SA_CATALOG.campaignTypes } }));
+router.get('/super-ads/targeting', (req, res) => res.json({ data: { targeting: SA_CATALOG.targeting,
+  cities: MK_CATALOG.cities } }));
+router.get('/super-ads/storefront', (req, res) => res.json({ data: { deals: SA_CATALOG.storefrontDeals,
+  note: 'Locked offers only. No invented discounts.' } }));
+router.get('/super-ads/integrations', (req, res) => res.json({ data: { integrations: SA_CATALOG.integrations } }));
+router.post('/super-ads/estimate', (req, res) => res.json({ data: estimate(req.body || {}) }));
+router.post('/super-ads/campaigns/preview', (req, res) => {
+  const errors = validateSuperCampaign(req.body || {});
+  if (errors.length) return res.status(400).json({ error: errors.join('; ') });
+  const c = req.body;
+  const city = (c.location && c.location.cities && c.location.cities[0]) || 'South Florida';
+  res.json({ data: { status: 'draft-preview', serves: false, spend: 0,
+    note: 'Preview only — no spend, nothing serves until staff approval + signed agreement + verified domain.',
+    campaign: c,
+    preview: {
+      flyTextBar: { label: 'SPONSORED', headline: c.creative.headline, city,
+        offer: SA_CATALOG.lockedFacts, book: 'https://topspeedserviceos.com/super-booking', call: '(844) 460-7038' },
+      pulseDisplayCard: { label: 'SPONSORED', headline: c.creative.headline, city,
+        spec: '1200x628 / 300x250', offer: SA_CATALOG.lockedFacts } },
+    estimate: estimate({ monthlyBudget: c.monthlyBudget, cities: c.location?.cities,
+      radiusMiles: c.location?.radiusMiles }) } });
+});
+router.get('/super-ads/serve', (req, res) => {
+  const channel = req.query.channel === 'pulse' ? 'pulse' : 'fly';
+  const city = MK_CATALOG.cities.includes(req.query.city) ? req.query.city : 'South Florida';
+  res.json({ data: { channel, city, houseFill: true, partnerCampaign: false, label: 'SPONSORED — Top Speed house ad',
+    headline: 'Appliance Repair in ' + city, offer: SA_CATALOG.lockedFacts,
+    book: 'https://topspeedserviceos.com/super-booking?utm_source=super-ads&utm_medium=' + channel,
+    call: '(844) 460-7038',
+    embed: '<script src="https://topspeedserviceos.com/flystream-os/player.js" data-placement="YOUR_PLACEMENT" async><\/script>',
+    note: 'House fill until a signed partner campaign serves. Tracking by click token via AdStream OS.' } });
+});
+router.get('/super-ads/console', ...staffGate, (req, res) => res.json({ data: {
+  counts: Object.fromEntries(SA_MODULES.map((m) => [m, store[m].length])), persistent, gates } }));
+router.get('/super-ads/reports', ...staffGate, (req, res) => res.json({ data: {
+  campaigns: store.campaigns.length, leads: store.leads.length,
+  note: 'Impressions/clicks/call taps/bookings report from AD_TRACK by ad token (AdStream OS). Call taps are not completed calls.' } }));
+router.get('/super-ads/records/:kind', ...staffGate, (req, res) => {
+  if (!SA_MODULES.includes(req.params.kind)) return res.status(404).json({ error: 'unknown module' });
+  res.json({ data: store[req.params.kind] }); });
+router.post('/super-ads/records/:kind', ...staffGate, (req, res) => {
+  const kind = req.params.kind;
+  if (!SA_MODULES.includes(kind)) return res.status(404).json({ error: 'unknown module' });
+  if (kind === 'campaigns') { const errors = validateSuperCampaign(req.body || {});
+    if (errors.length) return res.status(400).json({ error: errors.join('; ') }); }
+  const rec = { id: randomUUID(), status: kind === 'campaigns' ? 'draft-pending-approval' : 'recorded',
+    ...req.body, created: Date.now() };
+  store[kind].unshift(rec);
+  store.audit.unshift({ id: randomUUID(), action: 'create', entity: kind, created: Date.now() });
+  res.status(201).json({ data: rec }); });
+export default router;

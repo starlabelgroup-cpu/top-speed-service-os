@@ -1944,6 +1944,18 @@ export const SYSTEM_MAP_AREAS = [
     related: ['flystream-os','adstream-os','ad-share','pulsestream','applianceman'],
     keywords: ['media kit','placements','partner directory','campaign manager','location targeting','area 144'],
   },
+  {
+    id: 'super-ads',
+    name: 'Super Ads OS — FlyStream + PulseStream (Area 145)',
+    group: 'Marketing & Growth',
+    location: 'topspeedserviceos.com/super-ads',
+    url: '/super-ads',
+    purpose: 'Ramone 2026-12-17: super ads platform unifying FlyStream text + PulseStream display/video with a Zillow Elevate-style location campaign manager (objectives Awareness/Consideration/Website Traffic/Promoted Listing/Lead Ads; campaign types Fly text, Pulse display, Pulse video, sponsored city, lead form to Book OS, social gated), county/city/ZIP/radius targeting across 131 pages/65 Florida cities, creative manager with desktop+mobile Fly bar/Pulse card preview, storefront locked deals, reports by click token. Integrates Media Kit Area 144 placements/partners and AdStream OS Area 139 1,000 weekly campaigns/tracking; house fill until signed partners serve. Zillow external account verified 0 campaigns/prices; no spend, no proven Zillow API, nothing streams inside Zillow/search databases.',
+    access: 'Public console + preview/estimate/serve house-fill; staff records/reports gated',
+    actions: ['Open /super-ads and run campaign preview','Pick objective/type/location/placements/budget','Preview Fly text bar + Pulse display card','Staff: manage campaigns/creatives/leads via API'],
+    related: ['media-kit','adstream-os','flystream-os','pulsestream','ad-share','super-booking','applianceman'],
+    keywords: ['super ads','zillow style','campaign manager','location targeting','flystream','pulsestream','area 145'],
+  },
 ];
 
 
