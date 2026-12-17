@@ -71,6 +71,17 @@
 <p><b>Honest:</b> no ad code runs inside Zillow's own search pages — Zillow does not allow that. FlyStream 5.0 is the secondary system beside Zillow, on owned + signed partner surfaces. Zillow spend $0.</p>
 <p><a href="/flystream-os">Open FlyStream OS</a> · <a href="/super-ads">Super Ads</a> · <a href="https://mediamanager.zillow.com/campaign/create/draft/2656868">Zillow draft 2656868</a></p></section>
 
+<section class="card" id="squarepulse"><h2>Square × Pulse Market/Mall × Book OS</h2>
+<p><b>Status: NOT_CONNECTED.</b> Pulse Market/Mall kiosk with flyer display, PulseStream screen, QR/NFC and coupons, booked and paid at a Square Stand + iPad, reconciled into <b>Book OS — the single booking authority</b>. Square is the physical device/payment front end only.</p>
+<div id="squareInfo">Loading Square station…</div>
+<p><b>Honest:</b> no Square account, purchase, credentials or payment activation yet. No fake payments, no test bookings.</p>
+<p><a href="/pulsestreet-marketing">PulseStreet Marketing</a> · <a href="/bookpos">BookPOS</a> · <a href="/book-os">Book OS</a> · <a href="/super-booking">Super Booking</a></p></section>
+
+<section class="card" id="interconnect"><h2>Interconnect — All Ads Back to Book OS</h2>
+<p>FlyStream, PulseStream, PulseStreet, AdStream OS, Ad Share, Media Kit, Super Ads (Zillow + FlyStream 5.0), Super Booking, BookPOS and the Square station — every surface carries the attribution token chain <b>impression → click → call tap → booking in Book OS</b>. Call clicks are taps, not completed calls.</p>
+<div id="interGrid" class="grid">Loading interconnect…</div>
+<p><a href="/book-os">Book OS</a> · <a href="/super-booking">Super Booking</a> · <a href="/adstream-os">AdStream OS</a></p></section>
+
 <section class="card" id="integrations"><h2>Integrations — Media Kit, AdStream, Zillow</h2><div class="grid" id="intGrid"></div>
 <p><b>How Zillow works:</b> sign in to the media manager, create a campaign by objective and type, target location/audience, set budget/schedule (pricing appears only after setup choices — the service@ account verified 2026-12-17 shows 0 campaigns, 0 creatives, 0 reports, no deals, no prices), upload creatives, launch, measure in Reports.</p>
 <p><b>How we integrate:</b> no proven Zillow Ads API and no streaming inside Zillow or search-engine databases. Integration is (1) Zillow campaigns only with Ramone-approved spend, pointing to tracked Super Booking pages with ad tokens, and (2) the same Zillow-style location model running here on owned Fly/Pulse inventory with Media Kit placements and AdStream tracking into Book OS.</p></section>
@@ -83,7 +94,7 @@
 </main>
 <script>
 var API='https://top-speed-service-os.vercel.app/api/v1';
-var sections=[['overview','Overview'],['manager','Campaign Manager'],['objectives','Objectives & Types'],['targeting','Location Targeting'],['creative','Creative Manager'],['storefront','Storefront Deals'],['flypulse','FlyStream + PulseStream'],['zillow','Zillow Management'],['flystream5','FlyStream 5.0 Secondary'],['integrations','Integrations'],['reports','Reports & Tracking'],['gates','Honest State & Gates']];
+var sections=[['overview','Overview'],['manager','Campaign Manager'],['objectives','Objectives & Types'],['targeting','Location Targeting'],['creative','Creative Manager'],['storefront','Storefront Deals'],['flypulse','FlyStream + PulseStream'],['zillow','Zillow Management'],['flystream5','FlyStream 5.0 Secondary'],['squarepulse','Square Pulse Station'],['interconnect','Interconnect to Book OS'],['integrations','Integrations'],['reports','Reports & Tracking'],['gates','Honest State & Gates']];
 var sel=document.getElementById('menuSel');
 sections.forEach(function(s){var o=document.createElement('option');o.value=s[0];o.textContent=s[1];sel.appendChild(o);});
 sel.onchange=function(){var el=document.getElementById(sel.value);if(el)el.scrollIntoView({behavior:'smooth'});};
@@ -115,6 +126,17 @@ get('/super-ads/zillow').then(function(j){var z=j.data.zillow,d=z.draft;
 get('/super-ads/zillow/flystream5').then(function(j){var f=j.data.flystream5;
  document.getElementById('fly5Info').innerHTML='<div class="tile"><b>'+esc(f.name)+'</b><p>'+esc(f.secondary)+'<br>Stream source: '+esc(f.streamSource)+'<br>Placement: '+esc(f.placement)+' · rotate '+f.rotateSeconds+'s · clickable<br>Tracking: '+esc(f.tracking.join(' → '))+'<br>'+esc(f.offer)+'</p></div><h3>How Primary + Secondary Work</h3><ul>'+f.howItWorks.map(function(m){return '<li>'+esc(m)+'</li>';}).join('')+'</ul><p>'+esc(f.honestState)+'</p><p>Embed: <code>'+esc(f.embed)+'</code></p>';
 }).catch(function(){document.getElementById('fly5Info').textContent='FlyStream 5.0 loading failed — hard-refresh.';});
+get('/super-ads/square-pulse').then(function(j){var q=j.data.squarePulse;
+ document.getElementById('squareInfo').innerHTML='<div class="tile"><b>'+esc(q.station.name)+' — '+esc(q.status)+'</b><p>Lineup: '+esc(q.station.lineup.join(', '))+'<br>Workflow: '+esc(q.station.workflow.join(' → '))+'<br>'+esc(q.offer)+'</p></div>'
+ +q.bookposPresets.map(function(d){return '<div class="tile"><b>'+esc(d.device)+'</b><p>'+esc(d.use)+'</p></div>';}).join('')
+ +'<div class="tile"><b>'+esc(q.appointmentsAdapter.name)+' — '+esc(q.appointmentsAdapter.status)+'</b><p>'+esc(q.appointmentsAdapter.flow)+'<br>'+esc(q.appointmentsAdapter.bookOsAuthority)+'</p></div>'
+ +'<div class="tile"><b>'+esc(q.paymentAdapter.name)+' — '+esc(q.paymentAdapter.status)+'</b><p>'+esc(q.paymentAdapter.flow)+'<br>States: '+esc(q.paymentAdapter.states.join(', '))+'</p></div>'
+ +'<p>Tracking: '+esc(q.tracking.join(' → '))+'</p><h3>Gates</h3><ul>'+q.gates.map(function(g){return '<li>'+esc(g)+'</li>';}).join('')+'</ul><p>'+esc(q.honestState)+'</p>';
+}).catch(function(){document.getElementById('squareInfo').textContent='Square station loading failed — hard-refresh.';});
+get('/super-ads/interconnect').then(function(j){var n=j.data.interconnect;
+ document.getElementById('interGrid').innerHTML=n.nodes.map(function(x){return '<div class="tile"><b><a href="'+esc(x.url)+'">'+esc(x.name)+'</a></b><p>'+esc(x.role)+'<br>'+esc(x.chain)+'</p></div>';}).join('')
+ +'<p>'+esc(n.rule)+'<br>'+esc(n.honestState)+'</p>';
+}).catch(function(){document.getElementById('interGrid').textContent='Interconnect loading failed — hard-refresh.';});
 document.getElementById('previewBtn').onclick=function(){
   var zip=document.getElementById('cZip').value.trim();
   var body={name:document.getElementById('cName').value,objective:document.getElementById('cObjective').value,

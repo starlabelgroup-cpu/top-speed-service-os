@@ -9,7 +9,7 @@ import { Router } from 'express';
 import { randomUUID } from 'node:crypto';
 import { authenticate, requireCompany, requireRole } from '../middleware/auth.js';
 import { STAFF_ROLES } from '../config/security.js';
-import { SA_CATALOG, SA_MODULES, SA_ZILLOW, SA_ZILLOW_CREATIVE, SA_FLYSTREAM5 } from '../data/superAds.js';
+import { SA_CATALOG, SA_MODULES, SA_ZILLOW, SA_ZILLOW_CREATIVE, SA_FLYSTREAM5, SA_SQUARE_PULSE, SA_INTERCONNECT } from '../data/superAds.js';
 import { ZILLOW_FEATURED, ZILLOW_LOGO, ZILLOW_FLAG_LOGO } from '../assets/zillowCreative.js';
 import { MK_CATALOG } from '../data/mediaKit.js';
 import { estimate, validateCampaign } from './mediaKit.js';
@@ -48,7 +48,7 @@ export function validateSuperCampaign(c = {}) {
 router.get('/super-ads/health', (req, res) => res.json({ data: { ok: true, version: '1.0.0', area: 145,
   console: '/super-ads', objectives: SA_CATALOG.objectives.length,
   campaignTypes: SA_CATALOG.campaignTypes.length, placements: MK_CATALOG.placements.length,
-  signedPartners: 0, zillowCampaigns: 1, zillowDraft: 2656868, flystream5: 'secondary-live', spend: 0, persistent, gates } }));
+  signedPartners: 0, zillowCampaigns: 1, zillowDraft: 2656868, flystream5: 'secondary-live', squarePulse: 'NOT_CONNECTED', interconnect: 'ads-to-book-os', spend: 0, persistent, gates } }));
 router.get('/super-ads/catalog', (req, res) => res.json({ data: { catalog: SA_CATALOG,
   placements: MK_CATALOG.placements, cities: MK_CATALOG.cities, modules: SA_MODULES, gates } }));
 router.get('/super-ads/objectives', (req, res) => res.json({ data: { objectives: SA_CATALOG.objectives,
@@ -98,6 +98,10 @@ router.get('/super-ads/zillow/flystream5/stream', (req, res) => res.json({ data:
   player: SA_FLYSTREAM5.player, embed: SA_FLYSTREAM5.embed, tracking: SA_FLYSTREAM5.tracking,
   serve: 'https://top-speed-service-os.vercel.app/api/v1/flystream-os/ads/serve?placement=zillow-secondary',
   offer: SA_FLYSTREAM5.offer, destination: SA_FLYSTREAM5.destination } }));
+router.get('/super-ads/square-pulse', (req, res) => res.json({ data: { squarePulse: SA_SQUARE_PULSE, status: 'NOT_CONNECTED', spend: 0,
+  note: 'Square x Pulse Market/Mall x Book OS adapter model. No Square account/payment activation, no fake payments, no test bookings.' } }));
+router.get('/super-ads/interconnect', (req, res) => res.json({ data: { interconnect: SA_INTERCONNECT, spend: 0,
+  note: 'Every ad surface attribution token chain lands in Book OS, the single booking authority.' } }));
 router.get('/super-ads/zillow/creative-specs', (req, res) => res.json({ data: SA_ZILLOW_CREATIVE }));
 const sendImg = (buf, type) => (req, res) => { res.set({ 'Content-Type': type,
   'Cross-Origin-Resource-Policy': 'cross-origin', 'Cache-Control': 'public, max-age=86400' }); res.send(buf); };
