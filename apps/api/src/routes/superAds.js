@@ -9,7 +9,8 @@ import { Router } from 'express';
 import { randomUUID } from 'node:crypto';
 import { authenticate, requireCompany, requireRole } from '../middleware/auth.js';
 import { STAFF_ROLES } from '../config/security.js';
-import { SA_CATALOG, SA_MODULES, SA_ZILLOW } from '../data/superAds.js';
+import { SA_CATALOG, SA_MODULES, SA_ZILLOW, SA_ZILLOW_CREATIVE } from '../data/superAds.js';
+import { ZILLOW_FEATURED, ZILLOW_LOGO, ZILLOW_FLAG_LOGO } from '../assets/zillowCreative.js';
 import { MK_CATALOG } from '../data/mediaKit.js';
 import { estimate, validateCampaign } from './mediaKit.js';
 const router = Router();
@@ -87,7 +88,14 @@ router.get('/super-ads/serve', (req, res) => {
 router.get('/super-ads/zillow', (req, res) => res.json({ data: { zillow: SA_ZILLOW,
   note: 'Draft management record only. No Zillow API proven; pay/launch in Zillow is Ramone-only. Spend $0.' } }));
 router.get('/super-ads/zillow/creative-preview', (req, res) => res.json({ data: {
-  draftId: SA_ZILLOW.draft.id, status: SA_ZILLOW.draft.status, creative: SA_ZILLOW.creativePreview } }));
+  draftId: SA_ZILLOW.draft.id, status: SA_ZILLOW.draft.status, creative: SA_ZILLOW.creativePreview,
+  specs: SA_ZILLOW_CREATIVE } }));
+router.get('/super-ads/zillow/creative-specs', (req, res) => res.json({ data: SA_ZILLOW_CREATIVE }));
+const sendImg = (buf, type) => (req, res) => { res.set({ 'Content-Type': type,
+  'Cross-Origin-Resource-Policy': 'cross-origin', 'Cache-Control': 'public, max-age=86400' }); res.send(buf); };
+router.get('/super-ads/zillow/creative/featured.jpg', sendImg(ZILLOW_FEATURED, 'image/jpeg'));
+router.get('/super-ads/zillow/creative/logo.png', sendImg(ZILLOW_LOGO, 'image/png'));
+router.get('/super-ads/zillow/creative/flag-logo.png', sendImg(ZILLOW_FLAG_LOGO, 'image/png'));
 router.get('/super-ads/console', ...staffGate, (req, res) => res.json({ data: {
   counts: Object.fromEntries(SA_MODULES.map((m) => [m, store[m].length])), persistent, gates } }));
 router.get('/super-ads/reports', ...staffGate, (req, res) => res.json({ data: {
