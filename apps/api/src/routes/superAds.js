@@ -9,7 +9,7 @@ import { Router } from 'express';
 import { randomUUID } from 'node:crypto';
 import { authenticate, requireCompany, requireRole } from '../middleware/auth.js';
 import { STAFF_ROLES } from '../config/security.js';
-import { SA_CATALOG, SA_MODULES, SA_ZILLOW, SA_ZILLOW_CREATIVE, SA_FLYSTREAM5, SA_SQUARE_PULSE, SA_INTERCONNECT, SA_LOCATION_EXPANSION, SA_AI_FLYSTREAM } from '../data/superAds.js';
+import { SA_CATALOG, SA_MODULES, SA_ZILLOW, SA_ZILLOW_CREATIVE, SA_FLYSTREAM5, SA_SQUARE_PULSE, SA_INTERCONNECT, SA_LOCATION_EXPANSION, SA_AI_FLYSTREAM, SA_FLYWHEEL_ADS } from '../data/superAds.js';
 import { ZILLOW_FEATURED, ZILLOW_LOGO, ZILLOW_FLAG_LOGO } from '../assets/zillowCreative.js';
 import { MK_CATALOG } from '../data/mediaKit.js';
 import { estimate, validateCampaign } from './mediaKit.js';
@@ -48,7 +48,7 @@ export function validateSuperCampaign(c = {}) {
 router.get('/super-ads/health', (req, res) => res.json({ data: { ok: true, version: '1.0.0', area: 145,
   console: '/super-ads', objectives: SA_CATALOG.objectives.length,
   campaignTypes: SA_CATALOG.campaignTypes.length, placements: MK_CATALOG.placements.length,
-  signedPartners: 0, zillowCampaigns: 1, zillowDraft: 2656868, flystream5: 'secondary-live', squarePulse: 'NOT_CONNECTED', interconnect: 'ads-to-book-os', locationExpansion: 'planned-0-locations', aiFlystream: 'live-owned-partners-0', spend: 0, persistent, gates } }));
+  signedPartners: 0, zillowCampaigns: 1, zillowDraft: 2656868, flystream5: 'secondary-live', squarePulse: 'NOT_CONNECTED', interconnect: 'ads-to-book-os', locationExpansion: 'planned-0-locations', aiFlystream: 'live-owned-partners-0', flywheelAds: 'live-drafts-only-partners-0', spend: 0, persistent, gates } }));
 router.get('/super-ads/catalog', (req, res) => res.json({ data: { catalog: SA_CATALOG,
   placements: MK_CATALOG.placements, cities: MK_CATALOG.cities, modules: SA_MODULES, gates } }));
 router.get('/super-ads/objectives', (req, res) => res.json({ data: { objectives: SA_CATALOG.objectives,
@@ -153,6 +153,103 @@ router.get('/super-ads/ai-flystream/embed.js', (req, res) => {
     + 'var s=document.currentScript;if(s&&s.parentNode)s.parentNode.insertBefore(d,s.nextSibling);})();'
     + '// Partner embed: signed agreement + verified domain required before paid serving; 70% partner share PROPOSED. Partners currently 0.');
 });
+
+
+// --- Flywheel Advertiser Platform (Ramone 2026-12-17) ---
+// Elevate-style advertiser workflow on owned Fly/Pulse inventory: objective ->
+// placement -> location targeting -> budget/schedule -> creative library
+// (spec validation) -> 828x372 preview -> DRAFT -> office approval -> reports.
+// DRAFTS ONLY: no spend, no launch, no payment collected from this platform.
+const flywheelDrafts = []; // in-memory until SUPER_ADS_DATABASE_URL
+function flywheelUtm(dest, placement, slug) {
+  const sep = dest.includes('?') ? '&' : '?';
+  return dest + sep + 'utm_source=flywheel-ads&utm_medium=' + placement + '&utm_campaign=' + slug;
+}
+export function validateFlywheelCampaign(c = {}) {
+  const errors = [];
+  const F = SA_FLYWHEEL_ADS;
+  const objective = F.objectives.find((o) => o.id === c.objective);
+  if (!objective) errors.push('objective must be ' + F.objectives.map((o) => o.id).join('|'));
+  const placement = F.placements.find((p) => p.id === c.placement);
+  if (!placement) errors.push('placement must be ' + F.placements.map((p) => p.id).join('|'));
+  if (objective && placement && !objective.channels.includes(c.placement)
+      && !['native-card', 'fly-text'].includes(c.placement))
+    errors.push('placement ' + c.placement + ' does not serve objective ' + c.objective);
+  const creative = c.creative || {};
+  const headline = String(creative.headline || '').trim();
+  if (headline.length < 3) errors.push('creative.headline required (min 3 chars)');
+  if (headline.length > F.creativeSpecs.headline.maxChars)
+    errors.push('creative.headline max ' + F.creativeSpecs.headline.maxChars + ' chars');
+  if (creative.subheader && String(creative.subheader).length > F.creativeSpecs.subheader.maxChars)
+    errors.push('creative.subheader max ' + F.creativeSpecs.subheader.maxChars + ' chars');
+  if (creative.cta && !F.creativeSpecs.ctaOptions.includes(creative.cta))
+    errors.push('creative.cta must be ' + F.creativeSpecs.ctaOptions.join('|'));
+  if (creative.heroSize && !F.creativeSpecs.hero.some((h) => h.id === creative.heroSize))
+    errors.push('creative.heroSize must be ' + F.creativeSpecs.hero.map((h) => h.id).join('|'));
+  const dest = String(c.destination || '');
+  if (!/^https:\/\//i.test(dest)) errors.push('destination must be an HTTPS URL');
+  const loc = c.location || {};
+  if (loc.county && !F.targeting.counties.some((x) => x.name === loc.county))
+    errors.push('location.county must be Broward|Palm Beach|Miami-Dade');
+  if (Array.isArray(loc.cities)) for (const city of loc.cities)
+    if (!MK_CATALOG.cities.includes(city)) errors.push('location.cities: ' + city + ' is not a covered core city');
+  if (Array.isArray(loc.zips)) for (const z of loc.zips)
+    if (!/^3\d{4}$/.test(String(z))) errors.push('location.zips: ' + z + ' is not a Florida ZIP');
+  if (loc.radiusMiles !== undefined && ![5, 10, 15, 25].includes(Number(loc.radiusMiles)))
+    errors.push('location.radiusMiles must be 5|10|15|25');
+  const budget = Number(c.monthlyBudget);
+  if (!budget || budget < F.budget.minimumMonthly)
+    errors.push('monthlyBudget must be at least $' + F.budget.minimumMonthly + ' PROPOSED');
+  if (placement && budget && budget < placement.proposedMonthly)
+    errors.push('monthlyBudget must be at least the ' + placement.name + ' PROPOSED rate $' + placement.proposedMonthly + '/mo');
+  if (!c.name || String(c.name).trim().length < 3) errors.push('name required (min 3 chars)');
+  return errors;
+}
+function flywheelPreview(c) {
+  const slug = String(c.name || 'campaign').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'campaign';
+  const creative = c.creative || {};
+  return { label: 'SPONSORED', size: '828x372', format: 'Native card preview mock — not a live ad',
+    headline: creative.headline || '', subheader: creative.subheader || '',
+    cta: creative.cta || 'Book Service', logo: 'Logo slot — 220 width, cropped, no white logos',
+    hero: creative.heroSize || 'native-828x372',
+    city: (c.location && c.location.cities && c.location.cities[0]) || (c.location && c.location.county) || 'South Florida',
+    destination: flywheelUtm(String(c.destination || ''), c.placement || 'native-card', slug), slug };
+}
+router.get('/super-ads/flywheel-ads/health', (req, res) => res.json({ data: { ok: true, area: 145,
+  console: '/super-ads', publicPage: SA_FLYWHEEL_ADS.publicPage, objectives: SA_FLYWHEEL_ADS.objectives.length,
+  placements: SA_FLYWHEEL_ADS.placements.length, drafts: flywheelDrafts.length, advertisers: 0,
+  signedPartners: 0, serving: 0, spend: 0, persistent, pricingStatus: 'PROPOSED',
+  note: 'Draft-only advertiser platform. No spend, no launch, no payment collected. Office approval before anything runs.' } }));
+router.get('/super-ads/flywheel-ads/catalog', (req, res) => res.json({ data: { flywheel: SA_FLYWHEEL_ADS,
+  cities: MK_CATALOG.cities, storefront: SA_CATALOG.storefrontDeals, gates } }));
+router.get('/super-ads/flywheel-ads/objectives', (req, res) => res.json({ data: { objectives: SA_FLYWHEEL_ADS.objectives } }));
+router.get('/super-ads/flywheel-ads/placements', (req, res) => res.json({ data: { placements: SA_FLYWHEEL_ADS.placements,
+  budget: SA_FLYWHEEL_ADS.budget, note: 'All rates PROPOSED (Media Kit Area 144) until Ramone adopts the rate card.' } }));
+router.get('/super-ads/flywheel-ads/creative-specs', (req, res) => res.json({ data: { creativeSpecs: SA_FLYWHEEL_ADS.creativeSpecs } }));
+router.post('/super-ads/flywheel-ads/campaigns/preview', (req, res) => {
+  const errors = validateFlywheelCampaign(req.body || {});
+  if (errors.length) return res.status(400).json({ error: errors.join('; ') });
+  const c = req.body;
+  res.json({ data: { status: 'draft-preview', serves: false, spend: 0, paymentCollected: false,
+    submitState: 'DRAFT — ready to submit for office approval. The Top Speed office reviews every campaign before anything runs.',
+    campaign: c, preview: flywheelPreview(c),
+    estimate: estimate({ monthlyBudget: c.monthlyBudget, cities: c.location && c.location.cities,
+      radiusMiles: c.location && c.location.radiusMiles }),
+    note: 'Preview only — no spend, no launch, no payment. Nothing serves until office approval + signed agreement + verified domain.' } });
+});
+router.post('/super-ads/flywheel-ads/campaigns/draft', ...staffGate, (req, res) => {
+  const errors = validateFlywheelCampaign(req.body || {});
+  if (errors.length) return res.status(400).json({ error: errors.join('; ') });
+  const rec = { id: randomUUID(), status: 'draft-submitted-for-office-approval', spend: 0,
+    preview: flywheelPreview(req.body), ...req.body, created: Date.now() };
+  flywheelDrafts.unshift(rec);
+  res.status(201).json({ data: rec }); });
+router.get('/super-ads/flywheel-ads/campaigns', ...staffGate, (req, res) => res.json({ data: {
+  campaigns: flywheelDrafts, count: flywheelDrafts.length, persistent,
+  note: 'Drafts only — office approval required before anything runs. No spend, no payment collected.' } }));
+router.get('/super-ads/flywheel-ads/reports', ...staffGate, (req, res) => res.json({ data: {
+  reports: SA_FLYWHEEL_ADS.dashboard.reports, drafts: flywheelDrafts.length, persistent,
+  note: SA_FLYWHEEL_ADS.dashboard.reports.note } }));
 
 router.get('/super-ads/zillow/creative-specs', (req, res) => res.json({ data: SA_ZILLOW_CREATIVE }));
 const sendImg = (buf, type) => (req, res) => { res.set({ 'Content-Type': type,

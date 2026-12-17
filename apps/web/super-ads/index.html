@@ -94,6 +94,11 @@
 <p>Partner embed (one script, 70% partner share PROPOSED, agreement/domain gates): <code>&lt;script src="https://top-speed-service-os.vercel.app/api/v1/super-ads/ai-flystream/embed.js?partner=YOUR_ID"&gt;&lt;/script&gt;</code><br>
 Location screens fed by the same AI: SpeedStations · GreaterZone micro hubs · Street Pulse Market · Street Pulse Mall (locations 0). <a href="/flystream-ads">All FlyStream ad pages</a> · <a href="/flystream-os">FlyStream OS</a> · <a href="/super-booking">Super Booking</a></p></section>
 
+<section class="card" id="flywheelads"><h2>Flywheel Advertiser Platform — advertiser campaigns, Elevate-style workflow</h2>
+<p>Advertisers build a campaign the media-manager way: <b>objective → placement → Florida location targeting → budget + schedule → creative library with spec validation → live 828x372 preview → save as DRAFT → office approval → reports</b>. Drafts only — <b>no spend, no launch, no payment collected</b>. Every price is the Media Kit <b>PROPOSED</b> rate card. Public advertiser page: <a href="/flywheel-ads">/flywheel-ads</a>.</p>
+<div id="fwGrid" class="grid">Loading Flywheel Advertiser Platform…</div>
+<p><a href="/flywheel-ads">Open the advertiser page</a> · <a href="/media-kit">Media Kit</a> · <a href="/advertise">Advertise</a> · <a href="/super-booking">Super Booking</a></p></section>
+
 <section class="card" id="integrations"><h2>Integrations — Media Kit, AdStream, Zillow</h2><div class="grid" id="intGrid"></div>
 <p><b>How Zillow works:</b> sign in to the media manager, create a campaign by objective and type, target location/audience, set budget/schedule (pricing appears only after setup choices — the service@ account verified 2026-12-17 shows 0 campaigns, 0 creatives, 0 reports, no deals, no prices), upload creatives, launch, measure in Reports.</p>
 <p><b>How we integrate:</b> no proven Zillow Ads API and no streaming inside Zillow or search-engine databases. Integration is (1) Zillow campaigns only with Ramone-approved spend, pointing to tracked Super Booking pages with ad tokens, and (2) the same Zillow-style location model running here on owned Fly/Pulse inventory with Media Kit placements and AdStream tracking into Book OS.</p></section>
@@ -106,7 +111,7 @@ Location screens fed by the same AI: SpeedStations · GreaterZone micro hubs · 
 </main>
 <script>
 var API='https://top-speed-service-os.vercel.app/api/v1';
-var sections=[['overview','Overview'],['manager','Campaign Manager'],['objectives','Objectives & Types'],['targeting','Location Targeting'],['creative','Creative Manager'],['storefront','Storefront Deals'],['flypulse','FlyStream + PulseStream'],['zillow','Zillow Management'],['flystream5','FlyStream 5.0 Secondary'],['squarepulse','Square Pulse Station'],['interconnect','Interconnect to Book OS'],['locations','Location Expansion'],['aiflystream','AI FlyStream Network'],['integrations','Integrations'],['reports','Reports & Tracking'],['gates','Honest State & Gates']];
+var sections=[['overview','Overview'],['manager','Campaign Manager'],['objectives','Objectives & Types'],['targeting','Location Targeting'],['creative','Creative Manager'],['storefront','Storefront Deals'],['flypulse','FlyStream + PulseStream'],['zillow','Zillow Management'],['flystream5','FlyStream 5.0 Secondary'],['squarepulse','Square Pulse Station'],['interconnect','Interconnect to Book OS'],['locations','Location Expansion'],['aiflystream','AI FlyStream Network'],['flywheelads','Flywheel Advertiser Platform'],['integrations','Integrations'],['reports','Reports & Tracking'],['gates','Honest State & Gates']];
 var sel=document.getElementById('menuSel');
 sections.forEach(function(s){var o=document.createElement('option');o.value=s[0];o.textContent=s[1];sel.appendChild(o);});
 sel.onchange=function(){var el=document.getElementById(sel.value);if(el)el.scrollIntoView({behavior:'smooth'});};
@@ -154,6 +159,15 @@ get('/super-ads/location-expansion').then(function(j){var x=j.data.locationExpan
  +'<p>'+esc(x.offer)+'<br>'+esc(x.honestState)+'</p>';
 }).catch(function(){document.getElementById('locGrid').textContent='Location expansion loading failed — hard-refresh.';});
 
+get('/super-ads/flywheel-ads/catalog').then(function(j){var f=j.data.flywheel;
+ document.getElementById('fwGrid').innerHTML=
+ f.objectives.map(function(o){return '<div class="tile"><div class="spon">OBJECTIVE</div><b>'+esc(o.name)+'</b><p>'+esc(o.goal)+'<br>KPI: '+esc(o.kpi)+'</p></div>';}).join('')
+ +f.placements.map(function(p){return '<div class="tile"><div class="spon">'+esc(p.channel)+'</div><b>'+esc(p.name)+' — $'+p.proposedMonthly+'/mo PROPOSED</b><p>'+esc(p.spec)+'</p></div>';}).join('')
+ +'<div class="tile"><b>Creative specs</b><p>Hero: '+f.creativeSpecs.hero.map(function(h){return h.spec;}).join(', ')+' · Logo '+esc(f.creativeSpecs.logo.spec)+' (max 50k) · Headline '+f.creativeSpecs.headline.maxChars+' chars · Subheader '+f.creativeSpecs.subheader.maxChars+' chars · CTA: '+f.creativeSpecs.ctaOptions.join(', ')+'<br>'+esc(f.creativeSpecs.destination.rule)+'</p></div>'
+ +'<div class="tile"><b>Reports — real zeros</b><p>Impressions '+f.dashboard.reports.impressions+' · Clicks '+f.dashboard.reports.clicks+' · Call taps '+f.dashboard.reports.callTaps+' · Bookings '+f.dashboard.reports.bookings+' · Spend $'+f.dashboard.reports.spend+'<br>'+esc(f.dashboard.reports.note)+'</p></div>'
+ +'<div class="tile"><b>How an advertiser runs it</b><p>'+f.workflow.join('<br>')+'</p></div>'
+ +'<p>'+esc(f.honestState)+'</p>';
+}).catch(function(){document.getElementById('fwGrid').textContent='Flywheel Advertiser Platform loading failed — hard-refresh.';});
 get('/super-ads/ai-flystream').then(function(j){var x=j.data.aiFlystream;
  var cs=document.getElementById('aiCity');cs.innerHTML='<option value="">Any city</option>'+x.cities.map(function(c){return '<option>'+esc(c)+'</option>'}).join('');
  function render(){var city=cs.value,opt=document.getElementById('aiOption').value;
