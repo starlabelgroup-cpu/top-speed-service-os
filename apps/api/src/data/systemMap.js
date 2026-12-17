@@ -1932,6 +1932,18 @@ export const SYSTEM_MAP_AREAS = [
     related: ['fly-stream','adstream-os','ad-share','pulsestream','applianceman'],
     keywords: ['flystream','text ads','ticker','publisher','exchange','area 143'],
   },
+  {
+    id: 'media-kit',
+    name: 'Top Speed Media Kit — Placements & Partner Directory (Area 144)',
+    group: 'Marketing & Growth',
+    location: 'topspeedserviceos.com/media-kit',
+    url: '/media-kit',
+    purpose: 'Ramone 2026-12-17: media kit platform like Slickdeals/Allrecipes — frontpage above/below fold, announcement bar, featured deal, display banner, big deal tile, deal-details carousel, category promoted, mobile push/native/banner, daily/solo newsletters, shoppable/bookable units, Smart Code QR, seasonal calendar, full-service partner, partnership directory with prospect partners (publisher-published prices/analytics claims, none signed, no outreach). Zillow Elevate-style campaign manager with location targeting (county/city/ZIP/radius), placement/budget/schedule/creative, desktop+mobile preview, submit-for-approval flow. Honest analytics: owned inventory sourced (131 pages/65 cities), no invented reach/traffic/bookings, GA/GSC/Bing gates named. Proposed pricing illustrative. Gates: MEDIA_KIT_DATABASE_URL, signed agreement + verified domain, viewability/fraud, Stripe/settlement, consent/per-post approval.',
+    access: 'Public media kit; records/reports staff sign-in',
+    actions: ['Open /media-kit and browse placements','Run campaign manager location-targeting preview','Read honest analytics and partner directory','Staff: manage campaigns/partners via API'],
+    related: ['flystream-os','adstream-os','ad-share','pulsestream','applianceman'],
+    keywords: ['media kit','placements','partner directory','campaign manager','location targeting','area 144'],
+  },
 ];
 
 
