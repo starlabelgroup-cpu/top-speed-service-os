@@ -9,7 +9,7 @@ import { Router } from 'express';
 import { randomUUID } from 'node:crypto';
 import { authenticate, requireCompany, requireRole } from '../middleware/auth.js';
 import { STAFF_ROLES } from '../config/security.js';
-import { SA_CATALOG, SA_MODULES } from '../data/superAds.js';
+import { SA_CATALOG, SA_MODULES, SA_ZILLOW } from '../data/superAds.js';
 import { MK_CATALOG } from '../data/mediaKit.js';
 import { estimate, validateCampaign } from './mediaKit.js';
 const router = Router();
@@ -47,7 +47,7 @@ export function validateSuperCampaign(c = {}) {
 router.get('/super-ads/health', (req, res) => res.json({ data: { ok: true, version: '1.0.0', area: 145,
   console: '/super-ads', objectives: SA_CATALOG.objectives.length,
   campaignTypes: SA_CATALOG.campaignTypes.length, placements: MK_CATALOG.placements.length,
-  signedPartners: 0, zillowCampaigns: 0, spend: 0, persistent, gates } }));
+  signedPartners: 0, zillowCampaigns: 1, zillowDraft: 2656868, spend: 0, persistent, gates } }));
 router.get('/super-ads/catalog', (req, res) => res.json({ data: { catalog: SA_CATALOG,
   placements: MK_CATALOG.placements, cities: MK_CATALOG.cities, modules: SA_MODULES, gates } }));
 router.get('/super-ads/objectives', (req, res) => res.json({ data: { objectives: SA_CATALOG.objectives,
@@ -84,6 +84,10 @@ router.get('/super-ads/serve', (req, res) => {
     embed: '<script src="https://topspeedserviceos.com/flystream-os/player.js" data-placement="YOUR_PLACEMENT" async><\/script>',
     note: 'House fill until a signed partner campaign serves. Tracking by click token via AdStream OS.' } });
 });
+router.get('/super-ads/zillow', (req, res) => res.json({ data: { zillow: SA_ZILLOW,
+  note: 'Draft management record only. No Zillow API proven; pay/launch in Zillow is Ramone-only. Spend $0.' } }));
+router.get('/super-ads/zillow/creative-preview', (req, res) => res.json({ data: {
+  draftId: SA_ZILLOW.draft.id, status: SA_ZILLOW.draft.status, creative: SA_ZILLOW.creativePreview } }));
 router.get('/super-ads/console', ...staffGate, (req, res) => res.json({ data: {
   counts: Object.fromEntries(SA_MODULES.map((m) => [m, store[m].length])), persistent, gates } }));
 router.get('/super-ads/reports', ...staffGate, (req, res) => res.json({ data: {

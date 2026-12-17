@@ -42,6 +42,20 @@
 <p><b>PulseStream (display/video):</b> Google Display-style image/video rotation, 139-ad registry, 30-second spots. <a href="/pulsestream">Open PulseStream</a> · <a href="/pulsestream-connect">PulseStream Connect</a></p>
 <p><b>AdStream OS:</b> 1,000 weekly Google-style campaigns (25 services × 65 cities pool), attribution token per ad. <a href="/adstream-os">Open AdStream OS</a></p></section>
 
+<section class="card" id="zillow"><h2>Zillow Management System</h2>
+<p>Manage the Zillow Elevate campaign from Super Ads: draft record, creative preview, optimization checklist. <b>Draft only — $500 at payment screen, NOT paid, NOT launched.</b> Pay/launch stays Ramone-only inside Zillow; no Zillow API is proven, so this is the management record + tracking plan.</p>
+<div id="zillowDraft">Loading Zillow draft…</div>
+<h3>Creative Preview — 828x372 Native Search Card</h3>
+<div style="max-width:520px;background:#fff;color:#111;border-radius:14px;padding:16px;border:1px solid #ccc">
+<div style="color:#666;font-size:12px;letter-spacing:.08em">SPONSORED · ZILLOW NATIVE SEARCH AD</div>
+<div style="font-size:24px;font-weight:800;margin:6px 0">Top Speed Appliance Repair</div>
+<div style="font-size:17px"><b>$99</b> diagnostic credited toward <b>$210</b> flat labor</div>
+<div style="color:#444;margin:6px 0">Mon–Fri 8am–7pm · Broward County, FL</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><a href="/super-booking" style="background:#c8102e;color:#fff;padding:11px 18px;border-radius:9px;text-decoration:none;font-weight:700">Book Service</a><a href="tel:+18444607038" style="border:2px solid #0b2a5b;color:#0b2a5b;padding:9px 16px;border-radius:9px;text-decoration:none;font-weight:700">Call (844) 460-7038</a></div></div>
+<p>Preview mock — creative not yet uploaded in Zillow (“Add creative later” is ON). Upload this 828x372 creative in Zillow Creative Manager, then attach to draft 2656868.</p>
+<div id="zillowCheck"></div>
+<p><a href="https://mediamanager.zillow.com/advertiser/dashboard">Open Zillow Media Manager</a> · <a href="https://mediamanager.zillow.com/campaign/create/draft/2656868">Open draft 2656868</a></p></section>
+
 <section class="card" id="integrations"><h2>Integrations — Media Kit, AdStream, Zillow</h2><div class="grid" id="intGrid"></div>
 <p><b>How Zillow works:</b> sign in to the media manager, create a campaign by objective and type, target location/audience, set budget/schedule (pricing appears only after setup choices — the service@ account verified 2026-12-17 shows 0 campaigns, 0 creatives, 0 reports, no deals, no prices), upload creatives, launch, measure in Reports.</p>
 <p><b>How we integrate:</b> no proven Zillow Ads API and no streaming inside Zillow or search-engine databases. Integration is (1) Zillow campaigns only with Ramone-approved spend, pointing to tracked Super Booking pages with ad tokens, and (2) the same Zillow-style location model running here on owned Fly/Pulse inventory with Media Kit placements and AdStream tracking into Book OS.</p></section>
@@ -54,7 +68,7 @@
 </main>
 <script>
 var API='https://top-speed-service-os.vercel.app/api/v1';
-var sections=[['overview','Overview'],['manager','Campaign Manager'],['objectives','Objectives & Types'],['targeting','Location Targeting'],['creative','Creative Manager'],['storefront','Storefront Deals'],['flypulse','FlyStream + PulseStream'],['integrations','Integrations'],['reports','Reports & Tracking'],['gates','Honest State & Gates']];
+var sections=[['overview','Overview'],['manager','Campaign Manager'],['objectives','Objectives & Types'],['targeting','Location Targeting'],['creative','Creative Manager'],['storefront','Storefront Deals'],['flypulse','FlyStream + PulseStream'],['zillow','Zillow Management'],['integrations','Integrations'],['reports','Reports & Tracking'],['gates','Honest State & Gates']];
 var sel=document.getElementById('menuSel');
 sections.forEach(function(s){var o=document.createElement('option');o.value=s[0];o.textContent=s[1];sel.appendChild(o);});
 sel.onchange=function(){var el=document.getElementById(sel.value);if(el)el.scrollIntoView({behavior:'smooth'});};
@@ -79,6 +93,10 @@ get('/super-ads/catalog').then(function(j){
 Promise.all([get('/super-ads/health'),get('/media-kit/health'),get('/adstream-os/health'),get('/flystream-os/health')]).then(function(r){
   document.getElementById('liveState').innerHTML='Live: Super Ads Area '+r[0].data.area+' · Media Kit '+r[1].data.placements+' placements, signed partners '+r[1].data.signedPartners+' · AdStream '+r[2].data.campaigns1000.running+' weekly campaigns running (house/credit, no cash) · FlyStream partner embed clickable/trackable · Zillow campaigns 0, spend $0.';
 }).catch(function(){});
+get('/super-ads/zillow').then(function(j){var z=j.data.zillow,d=z.draft;
+ document.getElementById('zillowDraft').innerHTML='<div class="tile"><b>Draft '+d.id+' — '+esc(d.name)+'</b><p>Status: '+esc(d.status)+'<br>'+esc(d.targeting)+' · '+esc(d.product)+' '+esc(d.spec)+' · $'+d.cpm+' CPM<br>Budget $'+d.budget+' (minimum $'+d.minimumBudget+') · '+d.impressions.toLocaleString()+' impressions · $'+d.perDay+'/day<br>'+esc(d.schedule)+'<br>'+esc(d.inventory)+'<br>'+esc(d.checkout)+'<br>Creative: '+esc(d.creative)+'</p></div>';
+ document.getElementById('zillowCheck').innerHTML='<h3>Management Checklist</h3><ul>'+z.management.map(function(m){return '<li>'+esc(m)+'</li>';}).join('')+'</ul><p>'+esc(z.honestState)+'</p>';
+}).catch(function(){document.getElementById('zillowDraft').textContent='Zillow draft loading failed — hard-refresh.';});
 document.getElementById('previewBtn').onclick=function(){
   var zip=document.getElementById('cZip').value.trim();
   var body={name:document.getElementById('cName').value,objective:document.getElementById('cObjective').value,
