@@ -9,7 +9,7 @@ import { Router } from 'express';
 import { randomUUID } from 'node:crypto';
 import { authenticate, requireCompany, requireRole } from '../middleware/auth.js';
 import { STAFF_ROLES } from '../config/security.js';
-import { SA_CATALOG, SA_MODULES, SA_ZILLOW, SA_ZILLOW_CREATIVE } from '../data/superAds.js';
+import { SA_CATALOG, SA_MODULES, SA_ZILLOW, SA_ZILLOW_CREATIVE, SA_FLYSTREAM5 } from '../data/superAds.js';
 import { ZILLOW_FEATURED, ZILLOW_LOGO, ZILLOW_FLAG_LOGO } from '../assets/zillowCreative.js';
 import { MK_CATALOG } from '../data/mediaKit.js';
 import { estimate, validateCampaign } from './mediaKit.js';
@@ -48,7 +48,7 @@ export function validateSuperCampaign(c = {}) {
 router.get('/super-ads/health', (req, res) => res.json({ data: { ok: true, version: '1.0.0', area: 145,
   console: '/super-ads', objectives: SA_CATALOG.objectives.length,
   campaignTypes: SA_CATALOG.campaignTypes.length, placements: MK_CATALOG.placements.length,
-  signedPartners: 0, zillowCampaigns: 1, zillowDraft: 2656868, spend: 0, persistent, gates } }));
+  signedPartners: 0, zillowCampaigns: 1, zillowDraft: 2656868, flystream5: 'secondary-live', spend: 0, persistent, gates } }));
 router.get('/super-ads/catalog', (req, res) => res.json({ data: { catalog: SA_CATALOG,
   placements: MK_CATALOG.placements, cities: MK_CATALOG.cities, modules: SA_MODULES, gates } }));
 router.get('/super-ads/objectives', (req, res) => res.json({ data: { objectives: SA_CATALOG.objectives,
@@ -90,6 +90,14 @@ router.get('/super-ads/zillow', (req, res) => res.json({ data: { zillow: SA_ZILL
 router.get('/super-ads/zillow/creative-preview', (req, res) => res.json({ data: {
   draftId: SA_ZILLOW.draft.id, status: SA_ZILLOW.draft.status, creative: SA_ZILLOW.creativePreview,
   specs: SA_ZILLOW_CREATIVE } }));
+router.get('/super-ads/zillow/flystream5', (req, res) => res.json({ data: { flystream5: SA_FLYSTREAM5,
+  zillowDraft: SA_ZILLOW.draft.id, spend: 0,
+  note: 'Secondary ad system streaming from Top Speed Service OS beside the Zillow primary campaign. No ad code runs inside Zillow pages.' } }));
+router.get('/super-ads/zillow/flystream5/stream', (req, res) => res.json({ data: {
+  system: 'FlyStream 5.0', placement: 'zillow-secondary', rotateSeconds: 30, houseFill: true,
+  player: SA_FLYSTREAM5.player, embed: SA_FLYSTREAM5.embed, tracking: SA_FLYSTREAM5.tracking,
+  serve: 'https://top-speed-service-os.vercel.app/api/v1/flystream-os/ads/serve?placement=zillow-secondary',
+  offer: SA_FLYSTREAM5.offer, destination: SA_FLYSTREAM5.destination } }));
 router.get('/super-ads/zillow/creative-specs', (req, res) => res.json({ data: SA_ZILLOW_CREATIVE }));
 const sendImg = (buf, type) => (req, res) => { res.set({ 'Content-Type': type,
   'Cross-Origin-Resource-Policy': 'cross-origin', 'Cache-Control': 'public, max-age=86400' }); res.send(buf); };

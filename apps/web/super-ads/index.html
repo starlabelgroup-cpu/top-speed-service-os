@@ -61,6 +61,16 @@
 <div id="zillowCheck"></div>
 <p><a href="https://mediamanager.zillow.com/advertiser/dashboard">Open Zillow Media Manager</a> · <a href="https://mediamanager.zillow.com/campaign/create/draft/2656868">Open draft 2656868</a></p></section>
 
+<section class="card" id="flystream5"><h2>FlyStream 5.0 — Secondary Ad System in Zillow</h2>
+<p><b>Primary:</b> Zillow Elevate Native Search Ad (draft 2656868, $8 CPM, $500, not paid/launched). <b>Secondary:</b> FlyStream 5.0 streams rotating clickable Top Speed text ads <b>from Top Speed Service OS</b> beside the Zillow campaign, managed here in Super Ads. Both land on Super Booking with tracking, so Book OS shows which system made each booking.</p>
+<h3>Live FlyStream 5.0 Stream (from Service OS)</h3>
+<div id="fly5Live" style="border:1px solid #ccc;border-radius:12px;padding:12px;background:#fff"></div>
+<script src="https://topspeedserviceos.com/flystream-os/player.js" data-placement="zillow-secondary" data-rotate="30" async></script>
+<p>Live player above streams from Service OS (placement <b>zillow-secondary</b>, rotates every 30s, house fill labeled sponsored until a signed partner campaign serves). Clicks, book clicks, call taps and bookings track by ad token.</p>
+<div id="fly5Info">Loading FlyStream 5.0…</div>
+<p><b>Honest:</b> no ad code runs inside Zillow's own search pages — Zillow does not allow that. FlyStream 5.0 is the secondary system beside Zillow, on owned + signed partner surfaces. Zillow spend $0.</p>
+<p><a href="/flystream-os">Open FlyStream OS</a> · <a href="/super-ads">Super Ads</a> · <a href="https://mediamanager.zillow.com/campaign/create/draft/2656868">Zillow draft 2656868</a></p></section>
+
 <section class="card" id="integrations"><h2>Integrations — Media Kit, AdStream, Zillow</h2><div class="grid" id="intGrid"></div>
 <p><b>How Zillow works:</b> sign in to the media manager, create a campaign by objective and type, target location/audience, set budget/schedule (pricing appears only after setup choices — the service@ account verified 2026-12-17 shows 0 campaigns, 0 creatives, 0 reports, no deals, no prices), upload creatives, launch, measure in Reports.</p>
 <p><b>How we integrate:</b> no proven Zillow Ads API and no streaming inside Zillow or search-engine databases. Integration is (1) Zillow campaigns only with Ramone-approved spend, pointing to tracked Super Booking pages with ad tokens, and (2) the same Zillow-style location model running here on owned Fly/Pulse inventory with Media Kit placements and AdStream tracking into Book OS.</p></section>
@@ -73,7 +83,7 @@
 </main>
 <script>
 var API='https://top-speed-service-os.vercel.app/api/v1';
-var sections=[['overview','Overview'],['manager','Campaign Manager'],['objectives','Objectives & Types'],['targeting','Location Targeting'],['creative','Creative Manager'],['storefront','Storefront Deals'],['flypulse','FlyStream + PulseStream'],['zillow','Zillow Management'],['integrations','Integrations'],['reports','Reports & Tracking'],['gates','Honest State & Gates']];
+var sections=[['overview','Overview'],['manager','Campaign Manager'],['objectives','Objectives & Types'],['targeting','Location Targeting'],['creative','Creative Manager'],['storefront','Storefront Deals'],['flypulse','FlyStream + PulseStream'],['zillow','Zillow Management'],['flystream5','FlyStream 5.0 Secondary'],['integrations','Integrations'],['reports','Reports & Tracking'],['gates','Honest State & Gates']];
 var sel=document.getElementById('menuSel');
 sections.forEach(function(s){var o=document.createElement('option');o.value=s[0];o.textContent=s[1];sel.appendChild(o);});
 sel.onchange=function(){var el=document.getElementById(sel.value);if(el)el.scrollIntoView({behavior:'smooth'});};
@@ -102,6 +112,9 @@ get('/super-ads/zillow').then(function(j){var z=j.data.zillow,d=z.draft;
  document.getElementById('zillowDraft').innerHTML='<div class="tile"><b>Draft '+d.id+' — '+esc(d.name)+'</b><p>Status: '+esc(d.status)+'<br>'+esc(d.targeting)+' · '+esc(d.product)+' '+esc(d.spec)+' · $'+d.cpm+' CPM<br>Budget $'+d.budget+' (minimum $'+d.minimumBudget+') · '+d.impressions.toLocaleString()+' impressions · $'+d.perDay+'/day<br>'+esc(d.schedule)+'<br>'+esc(d.inventory)+'<br>'+esc(d.checkout)+'<br>Creative: '+esc(d.creative)+'</p></div>';
  document.getElementById('zillowCheck').innerHTML='<h3>Management Checklist</h3><ul>'+z.management.map(function(m){return '<li>'+esc(m)+'</li>';}).join('')+'</ul><p>'+esc(z.honestState)+'</p>';
 }).catch(function(){document.getElementById('zillowDraft').textContent='Zillow draft loading failed — hard-refresh.';});
+get('/super-ads/zillow/flystream5').then(function(j){var f=j.data.flystream5;
+ document.getElementById('fly5Info').innerHTML='<div class="tile"><b>'+esc(f.name)+'</b><p>'+esc(f.secondary)+'<br>Stream source: '+esc(f.streamSource)+'<br>Placement: '+esc(f.placement)+' · rotate '+f.rotateSeconds+'s · clickable<br>Tracking: '+esc(f.tracking.join(' → '))+'<br>'+esc(f.offer)+'</p></div><h3>How Primary + Secondary Work</h3><ul>'+f.howItWorks.map(function(m){return '<li>'+esc(m)+'</li>';}).join('')+'</ul><p>'+esc(f.honestState)+'</p><p>Embed: <code>'+esc(f.embed)+'</code></p>';
+}).catch(function(){document.getElementById('fly5Info').textContent='FlyStream 5.0 loading failed — hard-refresh.';});
 document.getElementById('previewBtn').onclick=function(){
   var zip=document.getElementById('cZip').value.trim();
   var body={name:document.getElementById('cName').value,objective:document.getElementById('cObjective').value,
