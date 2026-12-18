@@ -1,4 +1,4 @@
-// Speed King Uniforms x Top Speed Appliance brand system (Ramone's
+// Speed King Uniforms x Top Speed Appliance brand system (the Owner's
 // design package, 2026-11-30): the three marks + garment sheets,
 // embedded as base64 and served by GET /api/v1/app/brand-images/:name
 // in routes/app.js. The GitHub connector writes text only, so binaries
