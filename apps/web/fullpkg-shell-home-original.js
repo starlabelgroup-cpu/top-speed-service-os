@@ -28,16 +28,30 @@ var REG=[{"name":"InterConnect OS 5.0 \u2014 Shared Integration Layer (Area 146)
    accessLabel/accessRoles/access strings (apps/api/src/data/systemMap.js,
    isStaffOnlyArea), and the public-face staff consoles whose records,
    reports and actions are staff-gated. FP_STAFF_URLS is the generated
-   staff-only set for this 357-entry registry (125 staff / 232 customer);
+   staff-only set for this 357-entry registry (158 staff / 199 customer);
    FP_STAFF_PREFIXES carries the CONSOLE_ACCESS route prefixes so console
    sub-pages stay staff-only too. Staff viewers see the full registry
    exactly as before — nothing removed, renamed or re-ordered. The viewer
    role read uses the session the pages already keep: TSOSVault.active()
    (tsos_sessions_v1) user.roles, else the roles array inside the
-   tsos_token JWT — roles is always an ARRAY, never a singular .role. */
+   tsos_token JWT — roles is always an ARRAY, never a singular .role.
+   Clarification (the Owner, 2026-12-18): "Add only customer platforms,
+   apps, features, options and information in both menus" — "move others
+   to workstation console." The audience classification itself was
+   re-audited by true purpose: advertiser back-offices, the seller
+   back-office, the provider work app, developer tooling, the
+   account-system entries and the marketing/ops system pages that read
+   as public are staff-side in customer menus (FP_STAFF_URLS additions +
+   FP_STAFF_KEYS for the two entries that share a URL with a customer
+   entry). Their menu home is the workstation console (ApplianceMan
+   All Platform Links + the System Navigator staff directory).
+   FP_CUST_NAMES carries customer-view display names for genuinely
+   public faces whose registry name is console language (Fly Stream
+   by AdStream -> the FlyStream public ad-network page). Staff viewers
+   still see the full registry, original names, exactly as before. */
 var FP_STAFF_ROLES=['DISPATCHER','COMPANY_ADMIN','COMPANY_OWNER','PLATFORM_ADMIN','AD_SPECIALIST','MARKETING_MANAGER'];
 var FP_STAFF_PREFIXES=['/work-time-access','/turbo-boss','/navigator','/pepper','/interconnect','/crm','/book-os','/pro-booking','/applianceman','/oversight','/dispatch-dashboard','/service-setters-dispatch','/notifications','/link-center','/insights','/ad-studio','/manager','/finance','/sales-os','/os-updates','/approval-log'];
-var FP_STAFF_URLS={"/360-care":1,"/academy":1,"/ad-network":1,"/ad-share":1,"/ad-snippet":1,"/ad-studio":1,"/admin":1,"/ads-super-system":1,"/adstream-os":1,"/ai-calendar":1,"/ai-search-manager":1,"/applianceman":1,"/applianceman#sec-verify":1,"/approval-log":1,"/book-os":1,"/booknex":1,"/bookpos":1,"/call-center":1,"/campaigns":1,"/centers":1,"/chats":1,"/communications":1,"/crm":1,"/direct":1,"/discovery-os":1,"/dispatch-dashboard":1,"/dispatch-site":1,"/enterprise-one":1,"/everywhere":1,"/facebook-os":1,"/finance":1,"/fly":1,"/flystream-os":1,"/flywheel":1,"/gaming-os":1,"/innovation-os":1,"/insights":1,"/integrations":1,"/intelligence":1,"/interconnect":1,"/interconnect-os":1,"/jobs-os":1,"/laundry":1,"/lead-center":1,"/link-center":1,"/local":1,"/manager":1,"/marketing-os":1,"/marketing-os/google-accounts":1,"/marketing-os/seo":1,"/marketing-os/studio":1,"/media":1,"/media-kit":1,"/megamap-reviews":1,"/navigator":1,"/notifications":1,"/os-directory":1,"/os-updates":1,"/oversight":1,"/partner-network":1,"/parts":1,"/pdf-full-package":1,"/pepper":1,"/plus-select":1,"/pro-booking":1,"/pro-tech":1,"/publish-center":1,"/pulsestream-connect":1,"/pulsestreet":1,"/pulsestreet-marketing":1,"/rank-tracker":1,"/recovery":1,"/sales-os":1,"/sensor":1,"/seo-command":1,"/service-setters-dispatch":1,"/speed-indexnow":1,"/speed-local":1,"/speedboard-os":1,"/speedstock-pro":1,"/super-ads":1,"/tech":1,"/tech-network":1,"/technician":1,"/top-reviews-console":1,"/track-console":1,"/traffic-truth":1,"/turbo-boss":1,"/wave-growth":1,"/wave-ops":1,"/wave-platform":1,"/work-time-access":1,"/workstation-x":1,"https://ads.google.com":1,"https://business.facebook.com":1,"https://dashboard.stripe.com":1,"https://github.com/starlabelgroup-cpu":1,"https://porkbun.com":1,"https://resend.com":1,"https://speed-flyers-flyos.vercel.app":1,"https://speed-flyers-flyos.vercel.app/#playbook":1,"https://speedstation-os.vercel.app":1,"https://top-speed-adstream-os.vercel.app":1,"https://top-speed-adstream-os.vercel.app/advertising-center":1,"https://top-speed-service-os.vercel.app/api/v1/payments/status":1,"https://vercel.com":1,"https://www.networksolutions.com":1};
+var FP_STAFF_URLS={"/360-care":1,"/academy":1,"/ad-network":1,"/ad-share":1,"/ad-snippet":1,"/ad-specialist":1,"/ad-studio":1,"/add-account":1,"/admin":1,"/ads":1,"/ads-os-connect":1,"/ads-super-system":1,"/adstream":1,"/adstream-os":1,"/advertiser":1,"/advertiser-profile":1,"/ai-calendar":1,"/ai-search-manager":1,"/applianceman":1,"/applianceman#sec-verify":1,"/approval-log":1,"/book-os":1,"/booknex":1,"/bookpos":1,"/breakroom":1,"/call-center":1,"/campaigns":1,"/centers":1,"/chats":1,"/communications":1,"/creator-signup":1,"/crm":1,"/direct":1,"/discovery-os":1,"/dispatch-dashboard":1,"/dispatch-site":1,"/enterprise":1,"/enterprise-one":1,"/everywhere":1,"/facebook-os":1,"/finance":1,"/fly":1,"/flystream-os":1,"/flywheel":1,"/games":1,"/gaming-os":1,"/group":1,"/innovation-os":1,"/insights":1,"/integrations":1,"/intelligence":1,"/interconnect":1,"/interconnect-os":1,"/jobs-os":1,"/laundry":1,"/lead-center":1,"/link-center":1,"/local":1,"/login":1,"/manager":1,"/marketing-os":1,"/marketing-os/google-accounts":1,"/marketing-os/seo":1,"/marketing-os/studio":1,"/media":1,"/media-creator":1,"/media-kit":1,"/megamap-reviews":1,"/navigator":1,"/network":1,"/network-business":1,"/notifications":1,"/os-directory":1,"/os-hub":1,"/os-updates":1,"/oversight":1,"/partner-network":1,"/parts":1,"/pdf-full-package":1,"/pepper":1,"/plus-select":1,"/pro-booking":1,"/pro-tech":1,"/provider":1,"/publish-center":1,"/pulsestream":1,"/pulsestream-connect":1,"/pulsestreet":1,"/pulsestreet-marketing":1,"/rank-tracker":1,"/recovery":1,"/sales-os":1,"/sensor":1,"/seo-command":1,"/service":1,"/service-setters":1,"/service-setters-dispatch":1,"/social":1,"/software":1,"/speed-indexnow":1,"/speed-local":1,"/speedboard":1,"/speedboard-os":1,"/speedstock-pro":1,"/speedy-pro":1,"/super-ads":1,"/tech":1,"/tech-network":1,"/technician":1,"/top-reviews-console":1,"/top-speed-os":1,"/topspeedos":1,"/track-console":1,"/traffic-truth":1,"/turbo-boss":1,"/wave-growth":1,"/wave-ops":1,"/wave-platform":1,"/web-ads":1,"/work-time-access":1,"/workstation-x":1,"https://ads.google.com":1,"https://business.facebook.com":1,"https://dashboard.stripe.com":1,"https://github.com/starlabelgroup-cpu":1,"https://porkbun.com":1,"https://resend.com":1,"https://speed-flyers-flyos.vercel.app":1,"https://speed-flyers-flyos.vercel.app/#playbook":1,"https://speedstation-os.vercel.app":1,"https://top-speed-adstream-os.vercel.app":1,"https://top-speed-adstream-os.vercel.app/advertising-center":1,"https://top-speed-service-os.vercel.app/api/v1/docs":1,"https://top-speed-service-os.vercel.app/api/v1/payments/status":1,"https://vercel.com":1,"https://www.networksolutions.com":1};
 function fpViewerRoles(){
   try{
     if(window.TSOSVault&&typeof window.TSOSVault.active==='function'){
@@ -71,6 +85,11 @@ function fpStaffUrl(url){
     if(url===p||url.indexOf(p+'/')===0)return true;
   }
   return false;
+}
+var FP_STAFF_KEYS={"/|Display Ads Streaming \\u2014 Ads Library":1,"https://www.pepperlists.com|Pepper Lists Channel Connections":1};
+var FP_CUST_NAMES={"/fly-stream|Fly Stream by AdStream":"FlyStream \u2014 Digital Ad Network"};
+function fpStaffEntry(r){
+  return Object.prototype.hasOwnProperty.call(FP_STAFF_KEYS,r.url+'|'+r.name);
 }
 var css=[
 ':root{--fp-bar:60px}',
@@ -178,10 +197,12 @@ var listEl=drop.querySelector('#fpList'),qEl=drop.querySelector('#fpQ'),countEl=
 function renderList(q){
   q=(q||'').trim().toLowerCase();var groups={},order=[],shown=0;var fpStaffViewer=fpIsStaff();
   REG.forEach(function(r){
-    if(!fpStaffViewer&&fpStaffUrl(r.url))return;
-    if(q && (r.name+' '+r.group+' '+r.url).toLowerCase().indexOf(q)<0)return;
+    if(!fpStaffViewer&&(fpStaffUrl(r.url)||fpStaffEntry(r)))return;
+    var dn=r.name;
+    if(!fpStaffViewer){var ov=FP_CUST_NAMES[r.url+'|'+r.name];if(ov)dn=ov;}
+    if(q && (dn+' '+r.group+' '+r.url).toLowerCase().indexOf(q)<0)return;
     if(!groups[r.group]){groups[r.group]=[];order.push(r.group);}
-    groups[r.group].push(r);shown++;
+    groups[r.group].push(dn===r.name?r:{name:dn,group:r.group,url:r.url});shown++;
   });
   var html='';
   var pn=window.__fpPanels||[];

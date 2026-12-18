@@ -3507,8 +3507,28 @@ const STAFF_CONSOLE_URLS = new Set([
   'https://speedstation-os.vercel.app',
 ]);
 
+/* Customer-menu exclusions (the Owner, 2026-12-18): "Add only customer
+ * platforms, apps, features, options and information in both menus" —
+ * "move others to workstation console." These areas' access strings read
+ * public, but their true purpose is not customer content: advertiser
+ * back-offices (console, plans & billing), the ad-specialist accounts,
+ * the Pepper Lists seller back-office, the provider work app, developer
+ * tooling (API gateway docs), the SpeedBoard and PulseStream publisher
+ * systems, the display-ads library, and the account-system entries
+ * (Layer 2, multi-account sessions). In customer-facing directories they
+ * are staff-side; their menu home is the workstation console (ApplianceMan
+ * All Platform Links + the System Navigator staff directory above). The
+ * staff map and the staff directory payload are untouched. */
+const CUSTOMER_MENU_EXCLUDED_IDS = new Set([
+  'layer2', 'multi-account-sessions', 'ads-streaming',
+  'advertiser-console', 'advertiser-plans', 'ad-specialist',
+  'pepper-lists-channels', 'api-gateway', 'speedboard',
+  'pulsestream', 'speedy-pro',
+]);
+
 export function isStaffOnlyArea(area) {
   if (!area) return false;
+  if (area.id && CUSTOMER_MENU_EXCLUDED_IDS.has(area.id)) return true;
   if (area.accessLabel) {
     if (/^public/i.test(area.accessLabel)) return false;
     if (STAFF_MENU_LABELS.has(area.accessLabel)) return true;
