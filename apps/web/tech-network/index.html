@@ -940,7 +940,7 @@ function techSpeedyAsk(){
     techSpeedySay('I put your words in the first accepted job’s workspace and built the structured draft. Review it in the workspace Notes tab — nothing saves until you tap “Save to job”.');
     return;
   }
-  if(/certif|safe|refund|credential|compliance/.test(low)){ techSpeedySay('That is a human decision, not the assistant’s: refunds, repair-safety certification, credential overrides and compliance changes belong to a human professional, Service Setters, or Ramone — call dispatch at 844-460-7038.'); return; }
+  if(/certif|safe|refund|credential|compliance/.test(low)){ techSpeedySay('That is a human decision, not the assistant’s: refunds, repair-safety certification, credential overrides and compliance changes belong to a human professional, Service Setters, or the Owner — call dispatch at 844-460-7038.'); return; }
   if(/pay|payout|earn/.test(low)){ techSpeedySay('Payout amounts follow your provider agreement — the assistant does not state or change them. Your Week view shows job counts; the office can confirm anything about your statement.'); return; }
   askPepper(q);
   techSpeedySay('I opened Ask Pepper with your question — Pepper is the staff assistant on this workstation. Board questions (today’s jobs, open offers) also answer with the quick buttons above.');
@@ -996,7 +996,7 @@ function wsTabShow(name){
   $$('#wsRoot .ws-pane').forEach(function(p){ p.classList.toggle('on', p.getAttribute('data-pane')===name); });
 }
 /* ================= TECH PRO FIELD WORKFLOW (2026-11-17) =================
-   Built from Ramone's Top Speed Tech Pro product guide: the field
+   Built from the Owner's Top Speed Tech Pro product guide: the field
    journey stepper, structured diagnosis, before/during/after repair
    photos, the field estimate + authorization log, van stock, external
    receipts with a running balance, and the close-out quality gate.
@@ -2199,7 +2199,7 @@ function tpClaimStatus(claimId, jobId){
 
 <script>
 /* ================= APPLIANCE PLUG CAMERA + PARTS / COMPANY SCREENS ================= */
-/* The Plug opens straight into the camera (Ramone, 2026-11-19): the
+/* The Plug opens straight into the camera (the Owner, 2026-11-19): the
    PLCamera ladder — live viewfinder, capture input, file picker —
    in place, never a bounce to another page. Captures feed the real
    plate read; with a job they attach to that job's record, without
@@ -2415,9 +2415,9 @@ function claimAdvance(claimId){
 </script>
 <script src="/pepper-lists-site/pl-camera.js"></script>
 
-<!-- TOP SPEED TYPE SYSTEM (per Ramone font map 2026-11-10) -->
+<!-- TOP SPEED TYPE SYSTEM (per the Owner font map 2026-11-10) -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
-<style>/* TOP SPEED TYPE SYSTEM — Futuristic Font System (Ramone font collection 2026-11-16) */ body{font-family:'Plus Jakarta Sans','Inter',Arial,sans-serif} h1{font-family:'Orbitron','Rajdhani',sans-serif} h2,h3{font-family:'Plus Jakarta Sans','Inter',sans-serif} .stat b,.stat strong,.kpi b,.kpi strong,.metric b,.metric strong,[class*='stat'] .num{font-family:'Space Mono',monospace}</style>
+<style>/* TOP SPEED TYPE SYSTEM — Futuristic Font System (Owner font collection 2026-11-16) */ body{font-family:'Plus Jakarta Sans','Inter',Arial,sans-serif} h1{font-family:'Orbitron','Rajdhani',sans-serif} h2,h3{font-family:'Plus Jakarta Sans','Inter',sans-serif} .stat b,.stat strong,.kpi b,.kpi strong,.metric b,.metric strong,[class*='stat'] .num{font-family:'Space Mono',monospace}</style>
 <script>
 /* ================= DOOR BRANDING (2026-11-19, Directive 5) ================= */
 (function(){
@@ -2750,7 +2750,7 @@ function ppProvSend(){
    The Tech App web doors (Company Tech + Network Tech) brought to the
    platform workstation standard, following the Book OS pattern
    (1f4e5f1): prefs store -> Options panel -> CTA bar inside the
-   record view. INTEGRATE, DON'T CHANGE (Ramone, 2026-11-19):
+   record view. INTEGRATE, DON'T CHANGE (the Owner, 2026-11-19):
    everything here is additive — the dispatch board, bucket pages,
    job workspace, create flows, More sheet, movable Ask Pepper
    launcher and both sign-in pipelines are untouched. This section
@@ -2921,6 +2921,6 @@ twApplyAutoRefresh();
 <script src="/shared/page-slider.js" defer></script>
 <!-- Streaming ads APR-20261213-040: live streaming ads on every page -->
 <div data-fly-rotation></div><script async src="https://speed-flyers-flyos.vercel.app/rotation-embed.js"></script>
-<script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script><!-- Interface menu dropdown-only + micrhoma mono (Ramone 2026-12-15): Book OS /book-os and BookPOS /bookpos separate in Menu; page design otherwise kept -->
+<script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script><!-- Interface menu dropdown-only + micrhoma mono (the Owner 2026-12-15): Book OS /book-os and BookPOS /bookpos separate in Menu; page design otherwise kept -->
 </body>
 </html>

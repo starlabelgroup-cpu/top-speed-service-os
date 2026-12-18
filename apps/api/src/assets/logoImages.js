@@ -1,4 +1,4 @@
-// Top Speed Appliance logo lockup (Ramone's new brand lockup, 2026-11-16),
+// Top Speed Appliance logo lockup (the Owner's new brand lockup, 2026-11-16),
 // embedded as base64 and served by GET /api/v1/app/logo-images/:name in
 // routes/app.js.
 // The GitHub connector writes text only, so binaries cannot be pushed
