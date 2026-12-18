@@ -6,7 +6,7 @@ import { ROLES } from '../config/security.js';
 
 /**
  * AdStream Providers — Ad Studio provider connections (2026-11-18,
- * Phase 1). Directed by Ramone from his ad-serving research: "Upgrade
+ * Phase 1). Directed by the Owner from his ad-serving research: "Upgrade
  * ad studio … and connect to these providers" — Kevel, AdButler,
  * Google Ad Manager, SpringServe (Magnite) and FreeWheel.
  *

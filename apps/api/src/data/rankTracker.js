@@ -1,4 +1,4 @@
-// City Rank Tracker data (P-142 / D-122, Ramone approved 2026-12-13
+// City Rank Tracker data (P-142 / D-122, the Owner approved 2026-12-13
 // 17:21 EST, APR-20261213-009).
 // Staff-only data: served ONLY by the authenticated route in
 // routes/rankTracker.js. Never embed this baseline in public HTML —
@@ -6,7 +6,7 @@
 // Source of truth: ~/workspace/rank-tracker/data/rank-entries.json;
 // refresh via scripts/build_console.py (publishes shell + this module).
 export const RANK_TRACKER_DATA = {
- "approval": "APR-20261213-006 \u2014 Ramone approved rank tracker + Tier 1 audit 2026-12-13",
+ "approval": "APR-20261213-006 \u2014 the Owner approved rank tracker + Tier 1 audit 2026-12-13",
  "baselineDate": "2026-12-13",
  "baselineSummary": "2026-12-13 baseline: Lauderhill / Fort Lauderdale / Sunrise, query 'appliance repair <city> FL' \u2014 Top Speed not in the top returned organic results for any of the three cities. Google Business Profile unverified, so Top Speed is not in the map pack. Competitors seen ranking: Express Xpert, Berne, Oleg. Bing and Apple had not been checked at baseline.",
  "engines": [
@@ -188,17 +188,17 @@ export const RANK_TRACKER_DATA = {
   "blockers": [
    {
     "title": "Google \u2014 GBP unverified",
-    "chip": "RAMONE GATE",
-    "body": "Profile recreated 2026-12-12, verification required, not visible. Until Ramone completes \u201cGet verified\u201d, there is no map pack position to track and LSA stays blocked. Tracker records pack = \u2014 honestly until then."
+    "chip": "OWNER GATE",
+    "body": "Profile recreated 2026-12-12, verification required, not visible. Until the Owner completes \u201cGet verified\u201d, there is no map pack position to track and LSA stays blocked. Tracker records pack = \u2014 honestly until then."
    },
    {
     "title": "Bing \u2014 Places PIN pending",
-    "chip": "RAMONE GATE",
+    "chip": "OWNER GATE",
     "body": "Bing Places listing built; postcard PIN still to enter. Bing also feeds Yahoo, DuckDuckGo and Copilot, so the first Bing weekly check matters even before the PIN lands."
    },
    {
     "title": "Apple \u2014 Maps not claimed",
-    "chip": "RAMONE GATE",
+    "chip": "OWNER GATE",
     "body": "Apple Business Connect claim still open (Siri / Apple Maps searches). Tracker holds Apple rows as not-yet-checked until the first real observation."
    },
    {

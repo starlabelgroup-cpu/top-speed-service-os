@@ -5,7 +5,7 @@ import { persistCrmNote } from '../db/crmRepo.js';
 import { applyCustomerMergeToDatabase } from '../db/crmMergeRepo.js';
 
 /**
- * CRM depth D5 (2026-11-20, Ramone approved): duplicate-customer
+ * CRM depth D5 (2026-11-20, the Owner approved): duplicate-customer
  * merge — the guided staff tool behind POST /crm/customers/merge.
  *
  * The survivor keeps its identity (name / phone / email). Every

@@ -1,5 +1,5 @@
 /* Top Speed Service OS — Access badge + restricted screen (2026-11-18).
-   Ramone's customer-lockout audit: every flagship staff console shows
+   the Owner's customer-lockout audit: every flagship staff console shows
    WHO may enter (OWNER ONLY / MANAGER ONLY / STAFF ONLY), and a signed-in
    account without the gate role gets a clean restricted screen instead
    of a raw error or a half-rendered console.

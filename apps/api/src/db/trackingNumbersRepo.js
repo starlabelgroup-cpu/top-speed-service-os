@@ -316,7 +316,7 @@ export async function listContactEvents() {
 
 /**
  * Delete one tracking-number row (owner record-keeping, 2026-11-23 —
- * Ramone's directive superseded the retire-only design). The contact
+ * the Owner's directive superseded the retire-only design). The contact
  * LOG is history and is never deleted with the number: in database
  * mode the ContactEvent.trackingNumber relation is onDelete:SetNull,
  * and memory mode nulls the same field, so past calls/texts stay on

@@ -24,7 +24,7 @@ import {
  *   POST /academy/completions   record finishing a module (D12, 2026-11-20)
  *   GET  /academy/progress      own completions + derived certifications
  *
- * Access — the TRAINEE gate (widened 2026-11-16 at Ramone's direction:
+ * Access — the TRAINEE gate (widened 2026-11-16 at the Owner's direction:
  * Service Setters enter the Academy as trainees, "same thing with the
  * other roles"): every staff role (STAFF_ROLES) plus the provider roles
  * (PROVIDER_TECH / PROVIDER_OWNER), plus MARKETING_MANAGER, which the

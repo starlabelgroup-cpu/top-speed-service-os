@@ -2,7 +2,7 @@ import { createId, store } from '../data/store.js';
 import { deleteDepartmentReport, hydrateDepartmentReports, persistDepartmentReport } from '../db/managementReportsRepo.js';
 
 /**
- * Management department reporting (Ramone's directive, 2026-11-14):
+ * Management department reporting (the Owner's directive, 2026-11-14):
  * EVERY request any platform feature produces — booking, referral,
  * subscription/offer sign-up, account creation, job event, payment,
  * training, publish, campaign action — reports back to management with
@@ -130,7 +130,7 @@ export function emitReport({ department, type, title, detail = {}, source = null
  * so an acknowledgment written through instance A is invisible to
  * instance B's working set — B kept serving the report as NEW with a
  * live Acknowledge button even though the database row was ACKED
- * (Ramone's report, 2026-11-23: "when I acknowledged each campaign
+ * (the Owner's report, 2026-11-23: "when I acknowledged each campaign
  * they all go back to acknowledge again"). The management read + ack
  * paths therefore refresh before they read, so the feed every manager
  * sees reflects every acknowledgment, whichever instance serves it.
@@ -178,7 +178,7 @@ export function listReports({ department = null, status = null, limit = 100, off
  * The working set is refreshed from the durable table FIRST, so an
  * instance holding a stale NEW copy can never re-stamp over an
  * earlier acknowledgment: the first ack's date/time is the record of
- * the campaign (Ramone, 2026-11-23: "Each campaign must start
+ * the campaign (the Owner, 2026-11-23: "Each campaign must start
  * acknowledged date and time"), and it is preserved.
  *
  * The acknowledgment also covers the submission as the unit: any
@@ -222,7 +222,7 @@ export async function findReport(id) {
 }
 
 /**
- * Delete a report — the owner's record-keeping removal (Ramone's
+ * Delete a report — the owner's record-keeping removal (the Owner's
  * directive, 2026-11-23: delete options for everything in the master
  * workstation). The submission is the unit, exactly as with ack: the
  * target row AND every other row carrying the same eventKey are

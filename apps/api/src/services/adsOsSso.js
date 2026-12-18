@@ -6,7 +6,7 @@ import { isMasterAccount } from './speedyVerify.js';
 
 /**
  * Sign in with Top Speed Service OS — the Ads OS connect code
- * (2026-11-20, Ramone's direction: "Integrate it top speed service
+ * (2026-11-20, the Owner's direction: "Integrate it top speed service
  * os platform with service@topspeedappliance.net login" — he signs
  * into the Top Speed Ads OS console with his Service OS account
  * instead of the console's demo sign-in).
@@ -173,7 +173,7 @@ export async function mintAdsOsConnectCode(user) {
  * The identity the exchange hands the Ads OS console for the
  * account a code was minted for: email, display name, and the
  * account's role. The Master tier always reports COMPANY_OWNER —
- * it is the account's defining role (only Ramone Williams holds
+ * it is the account's defining role (only the Owner holds
  * decision authority in the console); every other account reports
  * its first role. Nothing else about the account crosses.
  */
@@ -237,7 +237,7 @@ export async function exchangeAdsOsConnectCode(code, { ip = null } = {}) {
 }
 
 // ---------------------------------------------------------------------------
-// Ads OS app token (2026-11-25, the Manager app rebuild Ramone
+// Ads OS app token (2026-11-25, the Manager app rebuild the Owner
 // directed after the service-key paste failed him twice): the
 // exchange above also mints the signed-in account a scoped app
 // token, and the read doors in routes/adsOsIntegration.js accept

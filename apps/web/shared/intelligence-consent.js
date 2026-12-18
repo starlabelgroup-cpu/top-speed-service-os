@@ -1,5 +1,5 @@
 /* Top Speed Intelligence 360 — flagship consent manager + SDK loader
-   (PT-401 follow-through; Ramone approval 2026-12-08 22:50 EST).
+   (PT-401 follow-through; Owner approval 2026-12-08 22:50 EST).
 
    The flagship property (TS-WEB-001) runs the Intelligence HQ
    browser SDK under the package's consent contract, enforced here
@@ -29,7 +29,7 @@
   if (window.TSOSIntelligenceConsent) return;
 
   var ENDPOINT = 'https://top-speed-service-os.vercel.app/api/v1';
-  /* Property parameterisation (fleet wiring, Ramone approval
+  /* Property parameterisation (fleet wiring, Owner approval
      2026-12-08 22:59 EST): a satellite page may set
      window.TSOS_IQ_PROPERTY before this file loads to run the same
      consent contract under its own Intelligence HQ property. The

@@ -9,7 +9,7 @@ import { LINK_CATALOG, LINK_TYPES, composeLinkMessage, findBookingByReference, r
 import { jobPlugUrl, qrSvg, referralUrl } from '../services/qrCodes.js';
 
 /**
- * Link Center API (Ramone, 2026-11-18: "send links to SMS, email for
+ * Link Center API (the Owner, 2026-11-18: "send links to SMS, email for
  * payment, booking, accounts, reviews") — the staff side of
  * topspeedserviceos.com/link-center.
  *
@@ -148,7 +148,7 @@ router.post('/link-center/send', ...staffOnly, async (req, res, next) => {
 });
 
 /**
- * Print QR codes (D15, 2026-11-20 — Ramone's approved recommendations:
+ * Print QR codes (D15, 2026-11-20 — the Owner's approved recommendations:
  * "QR generator in Link Center"). Staff generate a print-ready QR for
  * the links this console already stands behind:
  *  - BOOKING / ACCOUNT / REVIEW — the catalog URLs, resolved through

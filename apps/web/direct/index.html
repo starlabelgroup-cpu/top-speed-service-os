@@ -47,7 +47,7 @@
 <body>
 <div class="wrap">
   <header class="top"><h1>Top Speed <span>Direct</span></h1></header>
-  <p class="sub">PT-400 — consent-first direct marketing (email / SMS), <b>simulation only</b>. Contacts carry channel-specific consent with recorded evidence; campaigns move create → approve → queue → simulate. No real message is ever sent from here — both providers read NOT_CONNECTED for Direct until Ramone separately authorises live sending. Sits beside the <a href="/communications" style="color:var(--lime)">Communications Center</a> and the <a href="/campaigns" style="color:var(--lime)">Campaigns Console</a>, which keep their own surfaces.</p>
+  <p class="sub">PT-400 — consent-first direct marketing (email / SMS), <b>simulation only</b>. Contacts carry channel-specific consent with recorded evidence; campaigns move create → approve → queue → simulate. No real message is ever sent from here — both providers read NOT_CONNECTED for Direct until the Owner separately authorises live sending. Sits beside the <a href="/communications" style="color:var(--lime)">Communications Center</a> and the <a href="/campaigns" style="color:var(--lime)">Campaigns Console</a>, which keep their own surfaces.</p>
   <div id="err"></div>
   <div class="tiles" id="tiles"></div>
   <div id="main"></div>
@@ -121,7 +121,7 @@ function load(){ return api('/direct/console').then(function(d){
     '</div>' +
     '<div class="grid">' +
     '<div class="card"><h2>Delivery state &amp; go-live gates</h2>' + providers +
-      '<p class="meta">Live sending stays off until every gate below is satisfied <b>and</b> Ramone separately authorises it:</p><ul class="gates">' + gates + '</ul></div>' +
+      '<p class="meta">Live sending stays off until every gate below is satisfied <b>and</b> the Owner separately authorises it:</p><ul class="gates">' + gates + '</ul></div>' +
     '<div class="card"><h2>Suppressions (hash only)</h2>' + suppressions +
       '<h2 style="margin-top:16px">Records</h2>' + records +
       '<label>New partner name</label><input id="pt-name"><label>Category</label><input id="pt-cat"><label>Restrictions (stored, not enforced)</label><input id="pt-res"><button id="pt-add" class="ghost">Add partner</button></div>' +
@@ -138,6 +138,6 @@ if (!token()) { showErr('You are signed out — this console loads after staff s
 </script>
 <!-- Streaming ads APR-20261213-040: live streaming ads on every page -->
 <div data-fly-rotation></div><script async src="https://speed-flyers-flyos.vercel.app/rotation-embed.js"></script>
-<script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script><!-- Interface menu dropdown-only + micrhoma mono (Ramone 2026-12-15): Book OS /book-os and BookPOS /bookpos separate in Menu; page design otherwise kept -->
+<script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script><!-- Interface menu dropdown-only + micrhoma mono (the Owner 2026-12-15): Book OS /book-os and BookPOS /bookpos separate in Menu; page design otherwise kept -->
 </body>
 </html>

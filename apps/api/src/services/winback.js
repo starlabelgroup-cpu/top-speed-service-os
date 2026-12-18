@@ -1,5 +1,5 @@
 /**
- * Win-back campaigns (2026-11-20, D6 — Ramone approved all 55
+ * Win-back campaigns (2026-11-20, D6 — the Owner approved all 55
  * recommendations).
  *
  * A staff tool for bringing past customers back: pick a lapsed

@@ -5,7 +5,7 @@
 // conversion events. PUBLISHING HERE RECORDS WORKFLOW STATE ONLY — no ad
 // account is contacted, no money is spent, and nothing is enabled or
 // funded anywhere. Channel activation, budgets and funding in the ad
-// accounts are Ramone's tap, always.
+// accounts are the Owner's tap, always.
 
 import { adNetworkRepo } from '../db/adNetworkRepo.js';
 import { store } from '../data/store.js';
@@ -26,7 +26,7 @@ const CONSENT_REQUIRED_EVENT_TYPES = new Set([
   'LEAD_CREATED', 'LEAD_QUALIFIED', 'BOOKING_REQUESTED',
 ]);
 
-export const PUBLISH_STATE_ONLY_NOTE = 'Publishing records workflow state only — no ad account is contacted and no spend occurs. Channel activation, budgets and funding in the ad accounts are Ramone’s tap.';
+export const PUBLISH_STATE_ONLY_NOTE = 'Publishing records workflow state only — no ad account is contacted and no spend occurs. Channel activation, budgets and funding in the ad accounts are the Owner’s tap.';
 
 function fail(status, code, message, extra) {
   const err = new Error(message);
@@ -278,7 +278,7 @@ export async function adNetworkConsole() {
     generatedAt: new Date().toISOString(),
     campaigns: summaries,
     approvalRule: 'Campaigns are built and submitted by staff; approval is owner-only (COMPANY_OWNER / PLATFORM_ADMIN) and the approver is taken from the signed-in session, never the request body.',
-    spendRule: 'Publishing records workflow state only — no ad account is contacted and no money is spent. Channel activation, budgets and funding in the ad accounts are Ramone’s tap.',
+    spendRule: 'Publishing records workflow state only — no ad account is contacted and no money is spent. Channel activation, budgets and funding in the ad accounts are the Owner’s tap.',
     publishNote: PUBLISH_STATE_ONLY_NOTE,
   };
 }

@@ -1,4 +1,4 @@
-// AdStream OS by Ad Share (Ramone 2026-12-16). Super advanced tracking for
+// AdStream OS by Ad Share (the Owner 2026-12-16). Super advanced tracking for
 // Fly Stream by AdStream (text), PulseStream (display/video), Flywheel AI.
 // Mounted at shared /api/v1 — per-route gates only, NO unscoped auth.
 // Events are session-scoped until ADSTREAM_OS_DATABASE_URL is configured;
@@ -71,7 +71,7 @@ router.get('/adstream-os/campaigns/feed', (req,res)=>{ res.set('Cache-Control','
 router.get('/adstream-os/campaigns/:id', (req,res)=>{ res.set('Cache-Control','no-store');
   const c=campaignById(req.params.id); if(!c) return res.status(404).json({ error:'campaign not found' });
   res.json({ data:c }); });
-// Tops Updates interconnect (Area 153, Ramone 2026-12-18 00:30 EST:
+// Tops Updates interconnect (Area 153, the Owner 2026-12-18 00:30 EST:
 // "All interconnect with ad stream by ad share and flywheel
 // advertising"). AdStream is the delivery layer: Tops Updates house
 // promos are registered in AdStream's serving pattern here — the

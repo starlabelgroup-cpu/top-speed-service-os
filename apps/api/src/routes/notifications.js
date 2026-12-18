@@ -97,7 +97,7 @@ router.get('/notifications/summary', ...staffOnly, (req, res) => {
       gated: byStatus.GATED || 0,
       failedLast24h,
       emailFailedLast24h,
-      // Failure alarm (APR-20261214-014): the OPS sweep alerts Ramone
+      // Failure alarm (APR-20261214-014): the OPS sweep alerts the Owner
       // whenever this is true, so a broken email pipe never sits
       // silent for days again.
       alarm: emailFailedLast24h > 0,
@@ -143,7 +143,7 @@ router.get('/notifications/health', ...staffOnly, async (req, res) => {
         ...health.whatsapp,
         enabled: getNotificationSettings().whatsappEnabled === true,
         note: getNotificationSettings().whatsappEnabled !== true
-          ? 'WhatsApp is OFF — the owner flag (whatsappEnabled) is off, so no WhatsApp entries are queued at all. Activation is Ramone\u2019s: Meta WhatsApp Business setup (number + utility-template approval) first, then the owner flips the flag in these settings.'
+          ? 'WhatsApp is OFF — the owner flag (whatsappEnabled) is off, so no WhatsApp entries are queued at all. Activation is the Owner\u2019s: Meta WhatsApp Business setup (number + utility-template approval) first, then the owner flips the flag in these settings.'
           : health.whatsapp.configured
             ? 'WhatsApp is ON and the Meta Cloud API is configured: booking confirmations and appointment reminders also send as Meta utility templates, and office replies (POST /notifications/whatsapp/send) send as session texts — Meta delivers those only inside the 24-hour window after the customer\u2019s own message; rejections record FAILED with Meta\u2019s error.'
             : 'The owner flag is ON but WHATSAPP_PHONE_NUMBER_ID / WHATSAPP_ACCESS_TOKEN are not set in the API environment — WhatsApp entries queue and gate as WHATSAPP_NOT_CONFIGURED until the Meta setup lands.',

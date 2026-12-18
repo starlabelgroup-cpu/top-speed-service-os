@@ -5,7 +5,7 @@ import { fetchGoogleReviews, gbpConnectionState } from './googleReviews.js';
 import { mapsEnabled, mapsBrowserKey } from './googleMaps.js';
 
 /**
- * TOP REVIEWS AND REWARDS — the unified reviews system (Ramone's
+ * TOP REVIEWS AND REWARDS — the unified reviews system (the Owner's
  * directive, 2026-11-25): one system joining the pieces the platform
  * already runs into a single named product:
  *
@@ -13,7 +13,7 @@ import { mapsEnabled, mapsBrowserKey } from './googleMaps.js';
  *     completed job for a review, with one reminder — plus the
  *     private "tell the office first" feedback path alongside.
  *   - GOOGLE / MAP PACK: real Google Business Profile reviews via
- *     services/googleReviews.js (honest not_connected until Ramone's
+ *     services/googleReviews.js (honest not_connected until the Owner's
  *     GBP OAuth grant exists), the public Google review link, and
  *     Google Maps Platform state (services/googleMaps.js) — the map
  *     surfaces light up when the Maps keys land.
@@ -38,7 +38,7 @@ import { mapsEnabled, mapsBrowserKey } from './googleMaps.js';
  * and a disconnected Google surface reports its real state.
  */
 
-/** The standard review thank-you credit — the one number Ramone sets. */
+/** The standard review thank-you credit — the one number the Owner sets. */
 export const REVIEW_REWARD_CENTS = 2500;
 
 const REWARD_EVENT = 'REVIEW_REWARD_ISSUED';
@@ -195,7 +195,7 @@ export async function topReviewsConsole() {
         ok: summary.google.connected,
         note: summary.google.connected
           ? 'Real Google reviews flow into the Top Reviews displays.'
-          : "Ramone's GBP OAuth grant is the open step — until it lands, Google reviews honestly show as not connected.",
+          : "the Owner's GBP OAuth grant is the open step — until it lands, Google reviews honestly show as not connected.",
       },
       {
         key: 'google_review_link',
@@ -236,7 +236,7 @@ export async function topReviewsConsole() {
       note:
         lsaState().status === 'enrolled'
           ? 'Enrolled — Top Reviews keeps the review engine behind the LSA profile fed.'
-          : 'Not enrolled yet. Enrollment is Ramone-side at Google (business license, insurance, background checks); Top Reviews is built to feed it reviews the day it activates.',
+          : 'Not enrolled yet. Enrollment is the Owner-side at Google (business license, insurance, background checks); Top Reviews is built to feed it reviews the day it activates.',
     },
   };
 }

@@ -4,7 +4,7 @@ import { plusSelectRepo } from '../db/plusSelectRepo.js';
 
 /**
  * Plus Select partner feed (PT-381 flag F2, built 2026-12-08 on
- * Ramone's approval) — the connection between the Plus Select
+ * the Owner's approval) — the connection between the Plus Select
  * published price book and the Appliance Plus Parts Supply partner
  * storefront (applianceplus.vercel.app).
  *

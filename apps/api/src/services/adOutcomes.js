@@ -5,7 +5,7 @@ import { jobReceipts, latestEstimate } from './jobMoney.js';
 import { listReviews } from '../db/reviewsRepo.js';
 
 /**
- * Top Speed Ads — cost per WON job report (2026-11-20, Ramone
+ * Top Speed Ads — cost per WON job report (2026-11-20, the Owner
  * approved recommendation E1 from the 2026-11-20 feature list).
  *
  * The join this report makes, per campaign: attributed intake →

@@ -13,7 +13,7 @@ import { ensureGoogleAccountSeeds, persistGoogleAccountLink } from '../db/google
 /**
  * Marketing OS — multi-account Google manager registry.
  *
- * Ramone runs the Top Speed Google presence (Business Profile, Local
+ * the Owner runs the Top Speed Google presence (Business Profile, Local
  * Services Ads, Google Ads, Search Console) from more than one Gmail
  * account and directed a registry inside Marketing OS where more Gmail
  * accounts can be added — each with its business profiles and ads

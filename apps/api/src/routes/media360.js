@@ -5,7 +5,7 @@ import { timingSafeEqual } from 'node:crypto';
 /**
  * Top Speed 360 Media OS — Area 150 — EXACT package implementation.
  *
- * Ramone 2026-12-17 22:49 EST: "Build Top Speed 360 exactly as the
+ * the Owner 2026-12-17 22:49 EST: "Build Top Speed 360 exactly as the
  * code + spec say" / "Build full package no partially", under his
  * standing rule (2026-12-17 22:08 EST): code files + PDF given =
  * implement EXACTLY as the files specify, no exceptions.

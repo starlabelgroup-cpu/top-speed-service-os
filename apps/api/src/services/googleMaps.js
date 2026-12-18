@@ -1,6 +1,6 @@
 /**
  * Google Maps Platform — the server-side adapter (2026-11-23,
- * Ramone's directive: "Connect to Google map platform now and
+ * the Owner's directive: "Connect to Google map platform now and
  * integrate Top Speed service OS").
  *
  * DESIGN RULE (load-bearing): Google ENRICHES, the internal model

@@ -4,11 +4,11 @@ import { plDb } from '../db/plClient.js';
 import { isMasterAccount } from './speedyVerify.js';
 
 /**
- * Account removal (2026-11-20, Ramone's directive) — the ONE removal
+ * Account removal (2026-11-20, the Owner's directive) — the ONE removal
  * path in the Service OS, built for Work Time Account Access.
  *
  * Until today the platform deliberately had NO account delete anywhere
- * (Rule Zero design). Ramone ordered an owner-only removal tool so he
+ * (Rule Zero design). The Owner ordered an owner-only removal tool so he
  * can clear test and fake accounts himself. The tool lives behind the
  * Master gate in routes/accessControl.js (COMPANY_OWNER only — every
  * other role is refused by that router before this service runs), and
@@ -52,7 +52,7 @@ import { isMasterAccount } from './speedyVerify.js';
  * customer PII — but this event is an internal audit record written
  * by the Master's own console action, the feed is staff-read only,
  * and the removed account's email is exactly what the audit exists
- * to record (Ramone's design for this tool).
+ * to record (the Owner's design for this tool).
  */
 
 function removalError(status, code, message, extra = {}) {

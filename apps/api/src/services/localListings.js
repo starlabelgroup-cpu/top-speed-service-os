@@ -1,5 +1,5 @@
 /**
- * Turbo Search — local listings (Ramone directive 2026-12-01: "Keep what
+ * Turbo Search — local listings (Owner directive 2026-12-01: "Keep what
  * exists and build new tasks" — the existing corpus results stay; this
  * ADDS Google-listing-style nearby results for "repair near me" asks).
  *
@@ -96,7 +96,7 @@ export async function localListings(query, opts = {}) {
   };
   const d = { features: await fetchPois(center) };
 
-  // Trade gate (P-27 / PT-267, Ramone approved 2026-12-01): the Mapbox POI
+  // Trade gate (P-27 / PT-267, the Owner approved 2026-12-01): the Mapbox POI
   // pull is loose — past the Top 3 the tail drifted into handyman, marine
   // electronics, sliding-door and iPhone repair shops. Every kept listing
   // must match the trade the visitor asked for (name or POI categories),
@@ -140,8 +140,8 @@ export async function localListings(query, opts = {}) {
     }
   };
   collect(d.features);
-  // Wider second pass (P-33 / PT-273, Ramone approved 2026-12-01; Florida
-  // sweep P-34, Ramone approved 2026-12-01): at some centers (Miami) the
+  // Wider second pass (P-33 / PT-273, the Owner approved 2026-12-01; Florida
+  // sweep P-34, the Owner approved 2026-12-01): at some centers (Miami) the
   // first POI pool is entirely off-trade, so the gate above honestly
   // returns only the network pin; other Florida metros come back with a
   // single shop. When the first pass yields one or zero trade-true

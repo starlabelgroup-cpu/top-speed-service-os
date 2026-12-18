@@ -44,7 +44,7 @@
 <body>
 <div class="wrap">
   <header class="top"><h1>Pepper Book — <span>Separate Ecosystem Status</span></h1></header>
-  <p class="sub">PT-356 — Pepper Book (the Book AI ecosystem product, display name set by Ramone on Dec 8, 2026 — branded by Pepper) is a standalone booking product with its own tree, its own database and its own brand surface. It is deliberately NOT part of the Top Speed Service OS System Map; this page is its staff status record inside the workstation, and the only door the consoles keep for it.</p>
+  <p class="sub">PT-356 — Pepper Book (the Book AI ecosystem product, display name set by the Owner on Dec 8, 2026 — branded by Pepper) is a standalone booking product with its own tree, its own database and its own brand surface. It is deliberately NOT part of the Top Speed Service OS System Map; this page is its staff status record inside the workstation, and the only door the consoles keep for it.</p>
   <div class="banner" style="background:#122A08;border-color:var(--lime);color:var(--lime)">STAGE 3 COMPLETE — Pepper Book is live at <a href="https://book-ai-livid.vercel.app/" style="color:var(--lime)">book-ai-livid.vercel.app</a> (Dec 8, 2026): database connected, real Top Speed adapter, and the Pepper brain live on OpenAI. The live proof passed end-to-end — a real conversation gathered the details, read the summary back, the customer confirmed, and the booking landed as Service OS job <b>TS-3R2WGP</b> (TEST ONLY, do not dispatch), verified on the public tracker.</div>
 
   <div class="tiles">
@@ -59,7 +59,7 @@
   <div class="grid">
     <div class="card">
       <h3>A booking product on its own stack</h3>
-      <p class="meta">Book AI takes customer conversations and turns them into bookings. It runs as its own product (Next.js + Prisma on its own Postgres database, tree <b>~/workspace/book-ai/book-ai</b>) with its own customers, conversations and messages — <b>no shared tables with the Service OS</b> and no seat in the System Map, by Ramone's standing rule for separate ecosystems.</p>
+      <p class="meta">Book AI takes customer conversations and turns them into bookings. It runs as its own product (Next.js + Prisma on its own Postgres database, tree <b>~/workspace/book-ai/book-ai</b>) with its own customers, conversations and messages — <b>no shared tables with the Service OS</b> and no seat in the System Map, by the Owner's standing rule for separate ecosystems.</p>
     </div>
     <div class="card">
       <h3>One governed connection into Top Speed</h3>
@@ -106,7 +106,7 @@
         <td><b>Neon production database</b></td>
         <td><span class="chip ok">CONNECTED</span></td>
         <td>The Neon project (odd-bird-18355525, aws-us-east-2) provisioned as Book AI's production database, claimed into the Top Speed org (org-divine-hill-70084562) on Dec 8, 2026. The live deployment reads and writes it.</td>
-        <td>Claimed ahead of the Dec 10, 2026 deadline; the rotated DATABASE_URL was placed into the Vercel env during Ramone's Dec 8 walk-through session (console-to-env, value never in chat or files). Schema verified present by live probes Dec 8, 2026, and the <b>tenant seed rows</b> (top-speed-appliance organization + BOOK_AI_SERVICE user) are inserted — the live proof ran against this database the same day.</td>
+        <td>Claimed ahead of the Dec 10, 2026 deadline; the rotated DATABASE_URL was placed into the Vercel env during the Owner's Dec 8 walk-through session (console-to-env, value never in chat or files). Schema verified present by live probes Dec 8, 2026, and the <b>tenant seed rows</b> (top-speed-appliance organization + BOOK_AI_SERVICE user) are inserted — the live proof ran against this database the same day.</td>
       </tr>
       <tr>
         <td><b>GitHub repository</b></td>
@@ -118,7 +118,7 @@
         <td><b>Vercel deployment</b></td>
         <td><span class="chip ok">DEPLOYED</span></td>
         <td>Book AI's public home — live at <b>book-ai-livid.vercel.app</b> since Dec 8, 2026.</td>
-        <td>Created from the book-ai repo in Ramone's walk-through browser session Dec 8, 2026, with the production env set there (DATABASE_URL from the claimed Neon project, TOPSPEED_ADAPTER_MODE=real). Health verified live: status ok, database connected, adapter real.</td>
+        <td>Created from the book-ai repo in the Owner's walk-through browser session Dec 8, 2026, with the production env set there (DATABASE_URL from the claimed Neon project, TOPSPEED_ADAPTER_MODE=real). Health verified live: status ok, database connected, adapter real.</td>
       </tr>
       <tr>
         <td><b>Pepper brain (AI provider)</b></td>
@@ -138,7 +138,7 @@
   <h2 class="sec">Stage 3 — completion record</h2>
   <div class="card">
     <ol class="steps">
-      <li><b>Done Dec 8, 2026:</b> Neon project odd-bird-18355525 claimed into the Top Speed org; empty private <b>book-ai</b> repo created and added to the Muse GitHub App's selection; the full code tree pushed (commit 0287a837); the Vercel project created and deployed in Ramone's walk-through session — live at <b>book-ai-livid.vercel.app</b>, health verified (database connected, adapter real).</li>
+      <li><b>Done Dec 8, 2026:</b> Neon project odd-bird-18355525 claimed into the Top Speed org; empty private <b>book-ai</b> repo created and added to the Muse GitHub App's selection; the full code tree pushed (commit 0287a837); the Vercel project created and deployed in the Owner's walk-through session — live at <b>book-ai-livid.vercel.app</b>, health verified (database connected, adapter real).</li>
       <li><b>Schema verified Dec 8, 2026:</b> live probes prove the 14-table schema is on the claimed Neon project — the Organization table answers the tenant lookup and the Booking table accepts writes with a working idempotency upsert. The Dec 7 interrupted apply had in fact landed.</li>
       <li><b>Tenant seed inserted Dec 8, 2026:</b> the top-speed-appliance organization and the book-ai-service BOOK_AI_SERVICE user are in the production database; the schema probe's one disclosed test row was deleted in the same session.</li>
       <li><b>Brain live Dec 8, 2026:</b> the Pepper brain was wired (Pepper persona, locked price book, summarize-and-confirm, book_service_call as the only booking path) with OpenAI as the active provider; the "Pepper Book" key sits in the deployment env, placed console-to-env.</li>

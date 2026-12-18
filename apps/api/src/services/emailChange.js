@@ -9,7 +9,7 @@ import {
 import { drainEntries } from './senders.js';
 
 /**
- * Username (email) change (2026-11-20, Ramone's approval) — the
+ * Username (email) change (2026-11-20, the Owner's approval) — the
  * self-serve flow that was missing platform-wide: until now a
  * username change was office-assisted only, because the email IS
  * the sign-in name and nothing let a holder move it safely.

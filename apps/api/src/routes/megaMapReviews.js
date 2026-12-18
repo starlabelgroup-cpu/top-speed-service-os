@@ -1,5 +1,5 @@
 // Super MegaMap Pack Reviews — map-pack presence + honest review engine
-// (Ramone, 2026-12-11 16:53 EST: "I need interactions from users daily
+// (the Owner, 2026-12-11 16:53 EST: "I need interactions from users daily
 // with potential super megamap pack reviews system to build from this";
 // addendum 16:54 EST: integrate Google (GBP/Search Console/Maps), Bing
 // (Webmaster/Bing Places/Maps), Apple Maps (Apple Business Connect/MapKit)).
@@ -7,14 +7,14 @@
 // Staff only: GET /megamap-reviews/console — per-route gate ONLY (shared
 // /api/v1 prefix; never an unscoped router.use auth wall).
 // Honesty law: real reviews only, NO invented reviews/ratings ever.
-// Google review link RETIRED: GBP deleted by Ramone 2026-12-11.
+// Google review link RETIRED: GBP deleted by the Owner 2026-12-11.
 // Internal Top Reviews is the only review destination now.
 // $25 review credit = PRICE-06: any rating, once per completed job,
 // office-applied to next invoice, never tied to a good rating or to
 // posting on Google; separate from referrals (PRICE-05).
 // Direct sending is GATED: review requests use approved templates only,
 // consent/opt-in gated, no unsolicited SMS/email beyond approved gates.
-// Response drafts are DRAFTS ONLY — Ramone approval before posting.
+// Response drafts are DRAFTS ONLY — Owner approval before posting.
 // Public street address stays hidden on every listing (standing rule).
 import { Router } from 'express';
 import { authenticate, requireCompany, requireRole } from '../middleware/auth.js';
@@ -40,7 +40,7 @@ export const COMPETITOR_SEED = [
   { rank: 2, name: 'CRS Appliance', rating: 4.6, reviews: 265 },
   { rank: 3, name: 'Mega Appliance Pro', rating: 4.2, reviews: 99 },
 ];
-export const COMPETITOR_SOURCE = 'Ramone screenshot, Google Places pack, Lauderhill, 2026-12-11 — re-verify before use; counts go stale daily';
+export const COMPETITOR_SOURCE = 'Owner screenshot, Google Places pack, Lauderhill, 2026-12-11 — re-verify before use; counts go stale daily';
 
 function gapMath() {
   return COMPETITOR_SEED.map((c) => {
@@ -68,10 +68,10 @@ export const PLATFORMS = [
     reviewLinkState: 'RETIRED — GBP deleted 2026-12-11; internal Top Reviews only',
     presence: 'Organic top-4 for "top speed appliance near me" (Lauderhill screenshot 2026-12-11); NOT in the 3-pack yet.',
     gates: [
-      'GBP deleted by Ramone 2026-12-11 — do not recreate without his explicit new order.',
+      'GBP deleted by the Owner 2026-12-11 — do not recreate without his explicit new order.',
       'No Google profile exists to read reviews from (deleted 2026-12-11) — no placeholder stars, ever.',
-      'Search Console readable in daily brief, NOT API-connected; Ramone confirms property list + read access for automation.',
-      'Maps Platform APIs off, no billing linked — enabling is Ramone approval step (2026-11-16 record).',
+      'Search Console readable in daily brief, NOT API-connected; the Owner confirms property list + read access for automation.',
+      'Maps Platform APIs off, no billing linked — enabling is Owner approval step (2026-11-16 record).',
     ],
   },
   {
@@ -82,8 +82,8 @@ export const PLATFORMS = [
     reviewLinkState: 'NOT_VERIFIED — no Bing review link asserted until the Places listing is verified and the real link is read from it. Never invent a URL.',
     presence: 'Bing Places draft for "Top Speed Appliance Network" completed steps 1-2 and mail verification PIN requested 2026-11-12; no record of PIN entry since.',
     gates: [
-      'Bing Places claim state must be verified: Ramone hands Pepper the mailed PIN (or requests a fresh one) and Pepper enters it to complete verification.',
-      'Bing Webmaster: IndexNow key file live, Bingbot allowed; no Webmaster API feed verified — Ramone confirms property + API access.',
+      'Bing Places claim state must be verified: the Owner hands Pepper the mailed PIN (or requests a fresh one) and Pepper enters it to complete verification.',
+      'Bing Webmaster: IndexNow key file live, Bingbot allowed; no Webmaster API feed verified — the Owner confirms property + API access.',
     ],
   },
   {
@@ -94,14 +94,14 @@ export const PLATFORMS = [
     reviewLinkState: 'NOT_CLAIMED — Apple Maps has no asserted review link; ratings surface via Apple Business Connect once claimed. Never invent a URL.',
     presence: 'No claimed Apple Business Connect listing on record; business hours unpublished there (2026-11-16 record).',
     gates: [
-      'Apple Business Connect claim is a Ramone step: his personal Apple ID sign-in + organization verification, then Pepper completes the place card.',
-      'MapKit JS/API needs an Apple Developer account + token — Ramone decision; no token is fabricated or embedded without it.',
+      'Apple Business Connect claim is a the Owner step: his personal Apple ID sign-in + organization verification, then Pepper completes the place card.',
+      'MapKit JS/API needs an Apple Developer account + token — the Owner decision; no token is fabricated or embedded without it.',
     ],
   },
 ];
 
 export const LISTINGS_CONSISTENCY = {
-  displayName: 'Top Speed Appliance Network (all local listings, Ramone 2026-11-12); legal name Top Speed Appliance LLC where a portal asks for the legal entity',
+  displayName: 'Top Speed Appliance Network (all local listings, the Owner 2026-11-12); legal name Top Speed Appliance LLC where a portal asks for the legal entity',
   phone: '(844) 460-7038',
   hours: 'Mon-Fri 8am-7pm (Speedy states the same; Apple hours unpublished until claimed)',
   categories: 'Appliance repair service first; add only true services (refrigerator, washer, dryer, oven/range, dishwasher, AC where actually offered)',
@@ -126,7 +126,7 @@ export const REVIEW_REQUEST_FLOW = {
 };
 
 export const RESPONSE_DRAFTS = {
-  rule: 'DRAFTS ONLY — nothing posts to any platform without Ramone approval of that exact response. GBP owner-side read gate: new reviews are read from the profile/notification until owner access reconnects.',
+  rule: 'DRAFTS ONLY — nothing posts to any platform without Owner approval of that exact response. GBP owner-side read gate: new reviews are read from the profile/notification until owner access reconnects.',
   templates: [
     { kind: 'positive', draft: 'Thank you, {firstName} — glad the {appliance} is running right again. We appreciate you trusting a local Florida team. — Top Speed Appliance Network' },
     { kind: 'neutral', draft: 'Thanks for the honest feedback, {firstName}. If anything about the {appliance} repair still is not right, call us at (844) 460-7038 and we will make it right under warranty.' },
@@ -135,7 +135,7 @@ export const RESPONSE_DRAFTS = {
 };
 
 export const DAILY_FUNNEL = {
-  chain: ['Visit (Florida, real vs bot — Traffic Truth)', 'Speedy / PulseTalk / Pepper Assist interaction', 'Booking or call (Book OS, source-attributed)', 'Completed job (Field Pro / Network Pro)', 'Review ask (consent-gated, approved template)', 'Real review posted by customer choice', 'Draft response -> Ramone approval -> posted'],
+  chain: ['Visit (Florida, real vs bot — Traffic Truth)', 'Speedy / PulseTalk / Pepper Assist interaction', 'Booking or call (Book OS, source-attributed)', 'Completed job (Field Pro / Network Pro)', 'Review ask (consent-gated, approved template)', 'Real review posted by customer choice', 'Draft response -> Owner approval -> posted'],
   ties: [
     { surface: '/traffic-truth', role: 'Bot vs real visitor verification + Speedy funnel leaks' },
     { surface: '/seo-command', role: 'Search Console + Bing mastery, indexation, GBP/reviews routine' },
@@ -148,13 +148,13 @@ export const DAILY_FUNNEL = {
 export const GBP_FLYWHEEL = {
   job: 'gbp-flywheel-daily (~09:50 ET): daily rotation item from real material only, weekly Monday main post draft, monthly 1st profile refresh audit',
   rotationRule: '14-day no-repeat rotation, logged in the marketing goal hidden_files; unused approved photo / real service spotlight / draft response to a new real review',
-  approval: 'Nothing publishes to GBP (or Facebook/Instagram) without Ramone approval of that item; Facebook reconnect gate still open, Meta dark',
+  approval: 'Nothing publishes to GBP (or Facebook/Instagram) without Owner approval of that item; Facebook reconnect gate still open, Meta dark',
   megamapHook: 'Each rotation item ends with the canonical review link ask where appropriate; new real reviews feed RESPONSE_DRAFTS above the same day',
 };
 
 export const DAILY_REPORTING = {
   jobs: ['daily-user-monitor-seo-social (~10:12 ET)', 'daily-customer-acquisition (~10:12 ET)', 'gbp-flywheel-daily (~09:50 ET)'],
-  hook: 'Daily interaction report adds a MegaMap line: map-pack presence per engine (Google/Bing/Apple, source+date), verified review count change, review asks queued vs completed jobs, draft responses awaiting Ramone, listing-consistency defects. Real numbers only; unreadable = named gate, never estimated.',
+  hook: 'Daily interaction report adds a MegaMap line: map-pack presence per engine (Google/Bing/Apple, source+date), verified review count change, review asks queued vs completed jobs, draft responses awaiting the Owner, listing-consistency defects. Real numbers only; unreadable = named gate, never estimated.',
 };
 
 // P-142 / D-122: console content behind staff auth; the public page is
@@ -190,11 +190,11 @@ router.get('/megamap-reviews/console', ...staffGate, async (req, res) => {
       },
       gates: [
         'GBP name pending Google since 2026-12-04',
-        'GBP owner-side read / Facebook reconnect (Ramone tap)',
-        'Review response posting: Ramone approval per response',
+        'GBP owner-side read / Facebook reconnect (the Owner tap)',
+        'Review response posting: Owner approval per response',
         'Direct review-request sending: approved templates + consent/opt-in only',
-        'Bing Places PIN entry (Ramone hands over PIN)',
-        'Apple Business Connect claim (Ramone Apple ID + org verification)',
+        'Bing Places PIN entry (the Owner hands over PIN)',
+        'Apple Business Connect claim (the Owner Apple ID + org verification)',
       ],
       generatedAt: new Date().toISOString(),
     },

@@ -1,5 +1,5 @@
 /**
- * Top Speed Promotions + Ads — embed widget (Ramone directive
+ * Top Speed Promotions + Ads — embed widget (Owner directive
  * 2026-11-29: "Create apps display promotions and ads in all
  * platforms" — customer apps + all public sites, promos + approved
  * ads).
@@ -212,7 +212,7 @@
   else start();
 })();
 
-/* Web Apps launcher link (APR-20261214-028, Ramone 2026-12-14:
+/* Web Apps launcher link (APR-20261214-028, the Owner 2026-12-14:
    "every platforms systems apps websites landing city pages full
    package no demo"). Every surface that loads this fleet embed gets
    one honest footer link to the separate-web-apps launcher, unless

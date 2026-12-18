@@ -1,5 +1,5 @@
 /**
- * Pepper — Book OS system navigator (PT-256 slice 6, Ramone's design:
+ * Pepper — Book OS system navigator (PT-256 slice 6, the Owner's design:
  * "Pepper is the system navigator — present at all times inside each
  * platform as a pop-up guide, sensing where the employee is and
  * guiding them to the right place").

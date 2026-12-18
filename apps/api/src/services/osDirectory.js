@@ -1,5 +1,5 @@
 // ─── Network OS Directory (Top Speed Appliance Network Master Blueprint) ──
-// Ramone directed 2026-12-05: restructure all operating systems and build
+// the Owner directed 2026-12-05: restructure all operating systems and build
 // all others in organized columns, added in the workstation. This is the
 // blueprint's full directory — 8 foundational platforms and every named OS
 // in its blueprint column — each with its TRUE state in the ecosystem
@@ -68,7 +68,7 @@ const COLUMNS = [
   ]},
   { title: 'Finance and administration', items: [
     ['Finance OS', 'PARTIAL', null, 'Top Speed Finance — payments + QuickBooks under one name.'], ['Accounting OS', 'PARTIAL', null, 'QuickBooks connected; sync unverified.'],
-    ['Billing OS', 'LIVE', null, ''], ['Payments OS', 'PARTIAL', null, 'Card payments configured; Stripe stays NOT_CONNECTED until Ramone\u2019s bank step.'],
+    ['Billing OS', 'LIVE', null, ''], ['Payments OS', 'PARTIAL', null, 'Card payments configured; Stripe stays NOT_CONNECTED until the Owner\u2019s bank step.'],
     ['Invoicing OS', 'LIVE', null, ''], ['Tax OS', 'PLANNED', null, ''], ['Payroll OS', 'PARTIAL', null, 'Pro Tech payroll design — employee payroll separate from contractor settlements.'],
     ['Commission OS', 'PARTIAL', null, ''], ['Expense OS', 'PLANNED', null, ''], ['Budget OS', 'PLANNED', null, ''],
     ['Cash Flow OS', 'PLANNED', null, ''], ['Profitability OS', 'PLANNED', null, ''], ['Credit Workflow OS', 'PLANNED', null, ''],

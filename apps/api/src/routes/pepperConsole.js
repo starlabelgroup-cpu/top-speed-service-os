@@ -12,8 +12,8 @@ import { appendEvent } from '../data/store.js';
 /**
  * Pepper — Systems Manager console API (2026-11-18).
  *
- * Ramone's direction: "I need pepper/muze agent working inside work
- * station as systems manager reporting to me Ramone Williams." This
+ * the Owner's direction: "I need pepper/muze agent working inside work
+ * station as systems manager reporting to me the Owner." This
  * router is Pepper's duty post inside the Workstation:
  *
  *   GET  /pepper-console/status   the systems board — an aggregate of
@@ -21,7 +21,7 @@ import { appendEvent } from '../data/store.js';
  *                                 services/repos (services/
  *                                 pepperConsole.js), plus Pepper's
  *                                 identity block: name, title, the
- *                                 reporting line to Ramone Williams,
+ *                                 reporting line to the Owner,
  *                                 the 2026-11-10 authority limits and
  *                                 Rule Zero.
  *   GET  /pepper-console/reports  the report log, newest first.

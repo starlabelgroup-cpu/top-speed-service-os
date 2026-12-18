@@ -3,7 +3,7 @@ import { hashPassword, verifyPassword } from './passwords.js';
 
 /**
  * Authenticator-app 2-step codes (TOTP) — PT-229 (2026-11-29,
- * Ramone's directive: "same code system like others" — the standard
+ * the Owner's directive: "same code system like others" — the standard
  * 6-digit authenticator codes used by Vercel / Google / GitHub,
  * RFC 6238 TOTP over RFC 4226 HOTP, HMAC-SHA1, 30-second step).
  *

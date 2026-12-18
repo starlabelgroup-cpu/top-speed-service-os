@@ -1,5 +1,5 @@
 // ─── AI Search Database Manager (workstation, staff) ──────────────────────
-// Ramone directive 2026-12-03: "Create the super turbo AI powered search
+// Owner directive 2026-12-03: "Create the super turbo AI powered search
 // engine database manager integrated with turbo.ai powered search engine
 // and super speedy Ai database manager for all ai searches in Top Speed
 // service OS under workstation."

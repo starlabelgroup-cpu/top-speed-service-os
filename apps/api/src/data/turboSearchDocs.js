@@ -1,5 +1,5 @@
 /**
- * Turbo AI Powered Search — document corpus (Ramone directive 2026-11-28:
+ * Turbo AI Powered Search — document corpus (Owner directive 2026-11-28:
  * "build it", "Call it turbo ai powered search", "Add it to all my
  * platforms", integrate with all AI platforms).
  *
@@ -162,7 +162,7 @@ for (const part of CATALOG_PARTS) {
 }
 
 // ---- Pepper Lists: ALL products, services, businesses, information ------
-// Ramone directive 2026-12-03: every Pepper Lists catalog product, service,
+// Owner directive 2026-12-03: every Pepper Lists catalog product, service,
 // business and information record joins the Turbo AI Search engine database
 // for all sections, so Turbo Search on every platform, app, website,
 // landing page and city page finds them. Source of truth stays

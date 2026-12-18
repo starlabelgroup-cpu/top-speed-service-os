@@ -1,5 +1,5 @@
 // ─── Pepper Lists — API Connector Setup per Category ──────────────────────
-// Ramone directive 2026-12-03: "Add API connectors setup for each categories
+// Owner directive 2026-12-03: "Add API connectors setup for each categories
 // for future integration with providers."
 //
 // This is the connector REGISTRY: for every catalog category, the provider

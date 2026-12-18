@@ -27,10 +27,10 @@ export const GEOSEARCH_SERVICES = [
 export const GEOSEARCH_MODULES = [
   { key: 'GeoSearch', state: 'LIVE', note: 'Coverage search by city, ZIP or GPS coordinates over ACTIVE territories (POST /geosearch/search).' },
   { key: 'GeoDetect', state: 'LIVE', note: 'Location detection inside search: city name (case-insensitive), 5-digit ZIP against the territory ZIP list, or lat/lon point-in-polygon against a configured GeoJSON boundary. ZIP coverage is approximate; GPS requires a configured polygon (the package’s own rule).' },
-  { key: 'GeoPages', state: 'LIVE', note: 'Server-rendered area page per ACTIVE territory (GET /geosearch/areas/:slug). All 12 territories were activated 2026-12-09 under Ramone’s operationalization directive, so every one of the 12 slugs serves its area page. The indexed public city surface stays the flagship’s existing 131 landing pages; no duplicate doorway pages are created (the package’s own continuation rule).' },
+  { key: 'GeoPages', state: 'LIVE', note: 'Server-rendered area page per ACTIVE territory (GET /geosearch/areas/:slug). All 12 territories were activated 2026-12-09 under the Owner’s operationalization directive, so every one of the 12 slugs serves its area page. The indexed public city surface stays the flagship’s existing 131 landing pages; no duplicate doorway pages are created (the package’s own continuation rule).' },
   { key: 'GeoIndex', state: 'LIVE', note: 'The GeoSearch sitemap (GET /geosearch/sitemap.xml) lists area pages for ACTIVE territories only; since the 2026-12-09 activation it lists all 12 territories.' },
   { key: 'GeoRank', state: 'MANUAL', note: 'Manual metrics ingestion only (POST /geosearch/admin/metrics). No live search-engine rank data exists — Search Console / Bing read NOT_CONNECTED for GeoSearch, and rankings are never fabricated.' },
-  { key: 'GeoAds', state: 'MANUAL', note: 'Manual metrics ingestion only. No Google Ads connection and NO spend of any kind runs through GeoSearch; ad changes stay Ramone’s tap in the ad accounts.' },
+  { key: 'GeoAds', state: 'MANUAL', note: 'Manual metrics ingestion only. No Google Ads connection and NO spend of any kind runs through GeoSearch; ad changes stay the Owner’s tap in the ad accounts.' },
   { key: 'GeoMatch', state: 'LIVE', note: 'Admin match: available technicians holding the service skill with a position fresher than 15 minutes, ordered by straight-line (haversine) distance in meters. Straight-line distance, never an ETA (the package’s own wording). Scores sort only — matching never blocks a booking (the standing platform rule).' },
   { key: 'GeoDispatch', state: 'LIVE', note: 'Manual assignment only: a requested GeoSearch booking is assigned to an available, skill-matching technician. Known package limitation, carried honestly: dispatch does not prevent assigning multiple jobs to the same technician — scheduling-conflict prevention is a recorded production gate, not a built claim.' },
   { key: 'GeoTrack', state: 'LIVE', note: 'Admin technician location updates (lat/lon + availability, position timestamped). Technician coordinates are staff-only and are NEVER exposed on any public route (the package’s own rule). Customer coordinates are never persisted by search.' },
@@ -55,11 +55,11 @@ export const GEOSEARCH_BOOKING_STATES = ['requested', 'assigned'];
 // LOCKED 12. Coconut Creek and Deerfield Beach remain covered
 // cities in the 65-city registry — they are simply not in the
 // original-12 matcher set, and either can be added as a territory
-// by staff the moment Ramone directs it.
+// by staff the moment the Owner directs it.
 // Every territory started INACTIVE with an empty ZIP list and no
 // boundary — the package’s own activation rule: verify actual
 // coverage, ZIP codes and polygon boundaries BEFORE activating.
-// Ramone made the activation call for all 12 on 2026-12-09
+// the Owner made the activation call for all 12 on 2026-12-09
 // (operationalization directive): the city set is verified against
 // the canonical 65-city registry, so city-name search is live.
 // ZIP lists and boundaries remain UNSET — no verified source
@@ -119,4 +119,4 @@ export const GEOSEARCH_LIMITS = {
 };
 
 export const GEOSEARCH_NOTE =
-  'Top Speed GeoSearch (Codex 62) is the 12-module location platform ported into the Service OS: coverage search and detection over territories, server-rendered area pages and a sitemap for active territories, technician matching by straight-line distance, manual dispatch, location updates, search-event pulse counts, and manual metrics for the rank / ads / expansion modules. All 12 seeded territories are the locked original-12 matcher cities; they started inactive and were ACTIVATED on 2026-12-09 under Ramone’s operationalization directive — the city set is verified against the canonical 65-city registry, so city-name search, area pages and request records are live. ZIP lists and GeoJSON boundaries remain unset (no verified source exists), so ZIP and GPS search honestly return no coverage. A GeoSearch booking is a request record in the GeoSearch tables only, never a Book OS job. No provider is connected (Search Console, Bing, Business Profile, Ads, maps/routing and reverse geocoding all read NOT_CONNECTED), no rankings are fabricated, and no money is spent anywhere in this module.';
+  'Top Speed GeoSearch (Codex 62) is the 12-module location platform ported into the Service OS: coverage search and detection over territories, server-rendered area pages and a sitemap for active territories, technician matching by straight-line distance, manual dispatch, location updates, search-event pulse counts, and manual metrics for the rank / ads / expansion modules. All 12 seeded territories are the locked original-12 matcher cities; they started inactive and were ACTIVATED on 2026-12-09 under the Owner’s operationalization directive — the city set is verified against the canonical 65-city registry, so city-name search, area pages and request records are live. ZIP lists and GeoJSON boundaries remain unset (no verified source exists), so ZIP and GPS search honestly return no coverage. A GeoSearch booking is a request record in the GeoSearch tables only, never a Book OS job. No provider is connected (Search Console, Bing, Business Profile, Ads, maps/routing and reverse geocoding all read NOT_CONNECTED), no rankings are fabricated, and no money is spent anywhere in this module.';

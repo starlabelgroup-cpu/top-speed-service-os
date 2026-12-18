@@ -78,7 +78,7 @@ function rejectBadSignature(res) {
 function handleIncoming(req, res) {
   if (!signatureOk(req)) return rejectBadSignature(res);
   // After-hours AI message service (F8, 2026-11-20) — SHIPS DARK.
-  // shouldRouteToMessageService() is false unless Ramone activates
+  // shouldRouteToMessageService() is false unless the Owner activates
   // AFTER_HOURS_AI_ENABLED (and the moment is outside business
   // hours), so with the flag off this branch never runs and the
   // response below is byte-identical to the pre-existing flow. When

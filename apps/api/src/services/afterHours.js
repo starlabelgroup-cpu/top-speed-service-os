@@ -15,7 +15,7 @@ import { notifyStaffAlert } from './notifications.js';
  * AFTER_HOURS_MESSAGE in the staff Intake Records (GET /connections)
  * plus the standard staff alert (email + SMS + management report).
  *
- * HARD LIMITS (Ramone's authority rules, 2026-11-10 — they bind this
+ * HARD LIMITS (the Owner's authority rules, 2026-11-10 — they bind this
  * service exactly as they bind Speedy):
  *  - It NEVER books an appointment. No booking is created on any
  *    path: the intake record is a message, and createConnectionRecord
@@ -28,7 +28,7 @@ import { notifyStaffAlert } from './notifications.js';
  *    caller said into fields; it does not interpret the problem.
  * The greeting states all of this plainly before asking anything.
  *
- * Activation is Ramone's cost + policy decision, and it is OFF by
+ * Activation is the Owner's cost + policy decision, and it is OFF by
  * default: AFTER_HOURS_AI_ENABLED=1 in the API environment turns the
  * routing on (and only outside business hours — Mon–Fri 8am–7pm
  * America/New_York, the platform's published hours).

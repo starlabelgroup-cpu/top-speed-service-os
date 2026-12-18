@@ -24,7 +24,7 @@ import {
 import { publicUser } from './auth.js';
 
 /**
- * Media OS creator applications (2026-11-19, Ramone's order) —
+ * Media OS creator applications (2026-11-19, the Owner's order) —
  * POST /creator/signup.
  *
  * The public application door for Content Creator / Publisher

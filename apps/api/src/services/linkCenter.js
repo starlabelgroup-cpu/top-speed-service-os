@@ -7,7 +7,7 @@ import { ESTIMATE_APPROVAL_TTL_LABEL, issueEstimateApprovalLink } from './estima
 import { latestEstimate } from './jobMoney.js';
 
 /**
- * Link Center (Ramone's handwritten note, 2026-11-18: "Create a system
+ * Link Center (the Owner's handwritten note, 2026-11-18: "Create a system
  * to send links to SMS, email for payment, booking, accounts,
  * reviews").
  *

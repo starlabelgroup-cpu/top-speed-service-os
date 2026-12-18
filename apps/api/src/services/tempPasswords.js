@@ -5,7 +5,7 @@ import { hashPassword, verifyPassword } from './passwords.js';
 import { isMasterAccount } from './speedyVerify.js';
 
 /**
- * Temporary passwords (2026-11-17, Ramone's directive: "Create
+ * Temporary passwords (2026-11-17, the Owner's directive: "Create
  * temporary login and password system to verify and change passwords
  * assigned by office with accounts and App Tools" — office-side only,
  * monitored by the Master and the office, covering employees,

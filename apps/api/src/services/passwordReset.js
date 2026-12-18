@@ -6,7 +6,7 @@ import { notifyPasswordReset } from './notifications.js';
 import { drainEntries } from './senders.js';
 
 /**
- * Password reset (2026-11-18, Ramone's directive: the Master changes
+ * Password reset (2026-11-18, the Owner's directive: the Master changes
  * his own password privately — "a reset prompt to my email to reset
  * password in privacy"). Built as the platform's general
  * forgot-password flow for every account.

@@ -3,7 +3,7 @@ import { effectiveArea } from '../config/serviceAreas.js';
 import { distanceMatrix, mapsEnabled } from './googleMaps.js';
 
 /**
- * Dispatch map + distance ordering (2026-11-20, D7 — Ramone approved
+ * Dispatch map + distance ordering (2026-11-20, D7 — the Owner approved
  * all 55 recommendations).
  *
  * What positions the platform REALLY has, stated plainly:

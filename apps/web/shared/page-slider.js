@@ -1,5 +1,5 @@
 /* Top Speed — Page Slider (up/down fast-scroll rail, 2026-11-18).
-   Ordered by Ramone Williams: a slim up/down slider on every page of
+   Ordered by the Owner: a slim up/down slider on every page of
    the flagship and all satellite platforms so visitors can jump or
    fast-scroll long pages without hunting for the scrollbar.
 

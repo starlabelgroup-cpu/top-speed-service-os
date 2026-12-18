@@ -2,14 +2,14 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 
 /**
  * Stripe access for the built-in checkout (Route B of the payments
- * plan Ramone approved 2026-11-10, alongside Stripe Payment Links).
+ * plan the Owner approved 2026-11-10, alongside Stripe Payment Links).
  *
  * Direct REST calls (no SDK — this codebase integrates by fetch:
  * Resend, Twilio, OpenAI). Checkout Sessions for the $99 diagnostic;
  * webhook signature verification by hand (HMAC-SHA256 over
  * `${timestamp}.${rawBody}`, the documented Stripe scheme).
  *
- * Configuration is env-only, set by Ramone in Vercel:
+ * Configuration is env-only, set by the Owner in Vercel:
  *   STRIPE_SECRET_KEY     — the account's secret key
  *   STRIPE_WEBHOOK_SECRET — signing secret of the webhook endpoint
  *     pointing at POST /api/v1/payments/webhook
@@ -192,7 +192,7 @@ export async function retrieveStripeSubscription(id) {
 /* Tap-to-Pay-capable devices) with a connection token minted here;   */
 /* the job's PaymentIntent is created SERVER-side for the invoice's   */
 /* exact balance due — the app never names an amount. Activation is   */
-/* Ramone's: a Stripe Terminal location/readers setup in the Stripe   */
+/* the Owner's: a Stripe Terminal location/readers setup in the Stripe   */
 /* dashboard plus the Field Pro app build (see the change list); the  */
 /* endpoints below answer 503 with everything else when Stripe is     */
 /* not configured, and no money moves until a reader collects.        */

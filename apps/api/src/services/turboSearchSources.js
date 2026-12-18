@@ -1,6 +1,6 @@
 /**
  * Turbo AI Powered Search — Super Search federation
- * (Ramone directive 2026-11-28: "Create a super ai search that searches
+ * (Owner directive 2026-11-28: "Create a super ai search that searches
  * everything from everywhere").
  *
  * One search across every Top Speed source that can honestly be
@@ -108,7 +108,7 @@ export async function shopSearch(query, limit = 5) {
     };
   });
 
-  // Sales categories (Ramone directive, 2026-12-01): the appliance sales
+  // Sales categories (Owner directive, 2026-12-01): the appliance sales
   // categories themselves are searchable in Turbo Search, so a shopping
   // query lands on the shop category page even between inventory arrivals.
   const catResults = [];
@@ -210,7 +210,7 @@ export async function turboSuperSearch(query, opts = {}) {
   });
 
   let webCardCount = 0;
-  // Anything/anywhere (Ramone directive 2026-12-01): Turbo Search covers
+  // Anything/anywhere (Owner directive 2026-12-01): Turbo Search covers
   // ALL knowledge, not just the Top Speed corpus — the open web runs on
   // every super search and its pages ride along labeled as web results,
   // never blended in silently.
@@ -241,7 +241,7 @@ export async function turboSuperSearch(query, opts = {}) {
       sources.push({ id: 'web', status: 'ERROR', returned: 0, error: 'web source unavailable for this query' });
     }
   }
-  // Local listings (Ramone directive 2026-12-01): near-me asks also get
+  // Local listings (Owner directive 2026-12-01): near-me asks also get
   // Google-listing-style nearby businesses — Top Speed network pinned,
   // top 3 as recommendations, the rest paginated. A local failure never
   // breaks the search itself.

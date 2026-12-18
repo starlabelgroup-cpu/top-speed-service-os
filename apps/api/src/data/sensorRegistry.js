@@ -7,7 +7,7 @@
 // the package's PROPOSED targets: they are stored for reference, shown
 // under a PROPOSED banner, and used in NO computation — no sensor or
 // subscription is sold, billed or charged by this build (Stripe is
-// NOT_CONNECTED), and Ramone's locked price book governs all real
+// NOT_CONNECTED), and the Owner's locked price book governs all real
 // service pricing.
 
 export const SENSOR_DATA_STATUS = 'SPECIFICATION';
@@ -86,7 +86,7 @@ export const SENSOR_DEMO_RULE = {
 export const SENSOR_PROPOSED_PRICING = {
   status: 'PROPOSED',
   usedInComputation: false,
-  note: 'Super Pack §10 proposed targets, recorded as specification. No plan or device is sold or billed by this build; Ramone’s locked price book governs real service pricing.',
+  note: 'Super Pack §10 proposed targets, recorded as specification. No plan or device is sold or billed by this build; the Owner’s locked price book governs real service pricing.',
   subscriptions: [
     { name: 'Free', monthly: '$0', covers: '—' },
     { name: 'Basic', monthly: '$4.99', covers: 'one appliance' },

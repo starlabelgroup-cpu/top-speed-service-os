@@ -2,7 +2,7 @@
 // The FLY Master Blueprint's pricing tables, stored as data ONLY.
 // Every table is labeled PROPOSED: the blueprint states all prices are
 // hypothetical, that competing proposals require validation and final
-// selection, and that no value here has been selected by Ramone.
+// selection, and that no value here has been selected by the Owner.
 // NO value from this file is used in any computation — serving, ledger
 // and reconciliation math uses only the per-campaign inputs
 // (target / budgetCents / cpmCents) recorded on the campaign itself.

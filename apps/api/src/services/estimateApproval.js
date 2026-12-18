@@ -4,7 +4,7 @@ import { DATABASE_ENABLED, db } from '../db/client.js';
 import { estimateDecision, latestEstimate, recordEstimateDecisionForJob } from './jobMoney.js';
 
 /**
- * Estimate approval links (2026-11-20, Wave 1 D3 — Ramone approved
+ * Estimate approval links (2026-11-20, Wave 1 D3 — the Owner approved
  * the recommendations list) — the customer-facing half of the
  * estimate → decision chain that until now ended in person.
  *

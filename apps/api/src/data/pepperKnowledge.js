@@ -77,19 +77,19 @@ export const PEPPER_STAFF_PACK = [
     topic: 'Speedy Verify access codes',
     keywords: ['speedy verify', 'access code', 'verify code', 'unverified account', 'account waiting approval', '8-digit code'],
     answer:
-      'Speedy Verify is the Master\'s access-code layer, on top of the password. Codes are 8 digits, issued only by Ramone (Master) — staff and business/PM accounts created new start UNVERIFIED: sign-in is denied and the account waits in his ApplianceMan panel until he issues a code. Codes are shown once, stored hashed, and revocable; 5 wrong codes lock the code step for 15 minutes. The Master can never be locked out. If someone is stuck unverified, it goes to Ramone — nobody else can issue or reset a code.',
+      'Speedy Verify is the Master\'s access-code layer, on top of the password. Codes are 8 digits, issued only by the Owner (Master) — staff and business/PM accounts created new start UNVERIFIED: sign-in is denied and the account waits in his ApplianceMan panel until he issues a code. Codes are shown once, stored hashed, and revocable; 5 wrong codes lock the code step for 15 minutes. The Master can never be locked out. If someone is stuck unverified, it goes to the Owner — nobody else can issue or reset a code.',
   },
   {
     topic: 'Layer 2 — the 6-digit sign-in code',
     keywords: ['layer 2', 'two step', '2-step', 'six digit code', 'email code', 'sign-in code', 'second step'],
     answer:
-      'Layer 2 is the per-sign-in second step: after the password (and Speedy Verify where required), the system sends a 6-digit code — by email (via Resend) or by text (via Twilio) — that completes the sign-in. New accounts have Layer 2 on from day one; older accounts were grandfathered unless enrolled. Ramone upgraded the Twilio account on 2026-11-18, so text codes send for real; if a text send ever fails, the failure is reported honestly and the email code is offered instead — a send is never faked. The Master is exempt by construction (Rule Zero).',
+      'Layer 2 is the per-sign-in second step: after the password (and Speedy Verify where required), the system sends a 6-digit code — by email (via Resend) or by text (via Twilio) — that completes the sign-in. New accounts have Layer 2 on from day one; older accounts were grandfathered unless enrolled. The Owner upgraded the Twilio account on 2026-11-18, so text codes send for real; if a text send ever fails, the failure is reported honestly and the email code is offered instead — a send is never faked. The Master is exempt by construction (Rule Zero).',
   },
   {
     topic: 'Sign-in trouble — first checks',
     keywords: ['cannot sign in', 'cant log in', 'login problem', 'networkerror', 'forgot password', 'reset password', 'locked out'],
     answer:
-      'First checks for sign-in trouble: (1) A "NetworkError" means the request never reached the server — the password was never checked; retry on a stable connection. (2) Forgotten password: use the "Forgot password" link on the sign-in page — the reset link is single-use and good for 30 minutes (topspeedserviceos.com/reset-password). (3) If the account is new and unverified, it needs its Speedy Verify code from Ramone before sign-in can complete. (4) Layer 2 codes arrive by email — check spam, then ask for a resend. Anything beyond that goes to Ramone; Pepper cannot reset credentials or override an account.',
+      'First checks for sign-in trouble: (1) A "NetworkError" means the request never reached the server — the password was never checked; retry on a stable connection. (2) Forgotten password: use the "Forgot password" link on the sign-in page — the reset link is single-use and good for 30 minutes (topspeedserviceos.com/reset-password). (3) If the account is new and unverified, it needs its Speedy Verify code from the Owner before sign-in can complete. (4) Layer 2 codes arrive by email — check spam, then ask for a resend. Anything beyond that goes to the Owner; Pepper cannot reset credentials or override an account.',
   },
   {
     topic: 'Multiple accounts — the session vault',
@@ -101,13 +101,13 @@ export const PEPPER_STAFF_PACK = [
     topic: 'Who is who — Speedy, Pepper, Service Setters',
     keywords: ['who is speedy', 'who is pepper', 'speedy vs pepper', 'service setters who', 'assistant manager', 'systems manager'],
     answer:
-      'Two different assistants, two different audiences. Speedy is the customer-facing AI — the "Assistant Manager" brain customers talk to for questions, photo diagnosis and booking help. Pepper (me) is the operations side: Pepper Agent — System Operations Manager, the staff-facing agent who watches the systems and reports to Ramone Williams. Service Setters are the human dispatch team who work the booking queues and assign technicians.',
+      'Two different assistants, two different audiences. Speedy is the customer-facing AI — the "Assistant Manager" brain customers talk to for questions, photo diagnosis and booking help. Pepper (me) is the operations side: Pepper Agent — System Operations Manager, the staff-facing agent who watches the systems and reports to the Owner. Service Setters are the human dispatch team who work the booking queues and assign technicians.',
   },
   {
     topic: 'Reporting a problem — escalation to the owner',
     keywords: ['report a problem', 'something is broken', 'escalate', 'tell ramone', 'file a report', 'issue'],
     answer:
-      'Problems come to me first and go up, not sideways: tell me here in the Pepper chat bar (or file it in the Pepper console report log) and anything that is a problem or issue is forwarded to Ramone Williams — that is his standing directive of 2026-11-18. When you report a problem in this chat, I file a real NEEDS_OWNER report under your name and confirm it here with the report id.',
+      'Problems come to me first and go up, not sideways: tell me here in the Pepper chat bar (or file it in the Pepper console report log) and anything that is a problem or issue is forwarded to the Owner — that is his standing directive of 2026-11-18. When you report a problem in this chat, I file a real NEEDS_OWNER report under your name and confirm it here with the report id.',
   },
   {
     topic: 'Municipal database — all tri-county cities on record (2026-12-18)',
@@ -124,11 +124,11 @@ export const PEPPER_STAFF_PACK = [
  * public register refuses staff roles).
  */
 export const PEPPER_ONBOARDING_STEPS = [
-  'Your account is issued personally by Ramone Williams (the Master) through the Work Time Access console — there is no public sign-up for staff accounts, by rule.',
-  'You get your sign-in from Ramone directly: your work email and the password he sets for you. Employee accounts also receive an employee number (TS-1001, TS-1002, …).',
-  'First sign-in can have two extra steps, both normal: a Speedy Verify access code (8 digits, issued by Ramone — new staff accounts start unverified until he issues it) and the Layer 2 step, a 6-digit code sent to your email.',
+  'Your account is issued personally by the Owner (the Master) through the Work Time Access console — there is no public sign-up for staff accounts, by rule.',
+  'You get your sign-in from the Owner directly: your work email and the password he sets for you. Employee accounts also receive an employee number (TS-1001, TS-1002, …).',
+  'First sign-in can have two extra steps, both normal: a Speedy Verify access code (8 digits, issued by the Owner — new staff accounts start unverified until he issues it) and the Layer 2 step, a 6-digit code sent to your email.',
   'Once you are in, start with the Training Academy intro modules — they walk the platform, the consoles and the work rules at your post.',
-  'Questions about the platform or your work: ask me here in the Pepper chat bar. A problem or issue: tell me here too — it is forwarded to Ramone Williams under his standing directive.',
+  'Questions about the platform or your work: ask me here in the Pepper chat bar. A problem or issue: tell me here too — it is forwarded to the Owner under his standing directive.',
 ];
 
 export const PEPPER_ONBOARDING_ANSWER =

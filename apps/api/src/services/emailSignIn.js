@@ -6,7 +6,7 @@ import { drainEntries } from './senders.js';
 import { isMasterAccount } from './speedyVerify.js';
 
 /**
- * Email sign-in link (2026-11-20, Ramone's approved verification
+ * Email sign-in link (2026-11-20, the Owner's approved verification
  * method — he rejected tap-to-approve and the access-code pile-up
  * that locked him out of his own system that morning, and chose
  * this door himself: "Email sign-in link — no password").

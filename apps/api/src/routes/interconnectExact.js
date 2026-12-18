@@ -5,7 +5,7 @@ import { randomUUID, timingSafeEqual } from 'node:crypto';
 /**
  * InterConnect OS / Area 146 — EXACT package implementation.
  *
- * Ramone 2026-12-17 22:04 EST: "That's not the same as code files and
+ * the Owner 2026-12-17 22:04 EST: "That's not the same as code files and
  * pdf create exactly no exceptions." This router is the mechanical 1:1
  * port of the supplied package's server.py to the flagship stack —
  * same endpoints, same validation, same responses, same catalog —

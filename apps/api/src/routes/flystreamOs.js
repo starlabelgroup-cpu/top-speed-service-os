@@ -1,4 +1,4 @@
-// FlyStream OS full package (Ramone 2026-12-16) — Master Specification
+// FlyStream OS full package (the Owner 2026-12-16) — Master Specification
 // 15 sections + Appendix A/B + Codex core ported exact. Text-only;
 // PulseStream is display/video. Additive: /fly-stream page untouched.
 // Mounted at shared /api/v1 — per-route gates only, NO unscoped auth.
@@ -15,7 +15,7 @@ const persistent = !!process.env.FLYSTREAM_DATABASE_URL;
 const store = Object.fromEntries(FLY_MODULES.map((m) => [m, []]));
 const find = (k, id) => store[k].find((x) => x.id === id);
 const audit = (action, entity) => store.audit.unshift({ id: randomUUID(), action, entity, created: Date.now() });
-// Partner website network (Ramone 2026-12-16): public serve/event/click
+// Partner website network (the Owner 2026-12-16): public serve/event/click
 // endpoints are cross-origin by design so any partner site can embed
 // player.js. Scoped to /flystream-os only (shared-prefix trap); staff
 // routes still require the bearer session, no credentials are allowed.

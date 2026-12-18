@@ -4,7 +4,7 @@ import { createSign } from 'node:crypto';
  * Google SEO data access — Search Console + GA4 for Marketing OS.
  *
  * Built dark, like the rest of the platform's integrations: the API
- * holds no Google credentials until Ramone creates a read-only
+ * holds no Google credentials until the Owner creates a read-only
  * service account and pastes its email + key into the API's Vercel
  * environment:
  *   GOOGLE_SEO_CLIENT_EMAIL — the service account email

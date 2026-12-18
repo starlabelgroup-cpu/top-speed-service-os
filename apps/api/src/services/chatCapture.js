@@ -8,7 +8,7 @@ import {
 } from '../data/marketingTaxonomy.js';
 
 /**
- * Speedy chat capture (2026-11-12) — Ramone's direction: "Every
+ * Speedy chat capture (2026-11-12) — the Owner's direction: "Every
  * customer chat is valuable information for developing new features
  * and methods of operations." Every Speedy exchange is recorded into
  * the SpeedyChatSession / SpeedyChatMessage tables (via the in-memory

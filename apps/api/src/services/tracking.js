@@ -8,7 +8,7 @@ import { distanceMatrix, mapsEnabled } from './googleMaps.js';
  * customer's "my jobs" view, and the staff tracking console all compute
  * from here so every surface tells the customer the same story.
  *
- * The 8 stages (Ramone's spec, 2026-11-10):
+ * The 8 stages (the Owner's spec, 2026-11-10):
  *   0 Request received → 1 Appointment confirmed → 2 Technician assigned
  *   → 3 Technician en route → 4 Technician arrived → 5 Diagnosis in
  *   progress → 6 Estimate approved → 7 Repair completed
@@ -54,7 +54,7 @@ export function computeTracking(booking) {
   const activeAssignment = activeAssignmentFor(booking.id);
   const hasTech = Boolean(activeAssignment);
   // A SET appointment means the customer has a confirmed appointment, even
-  // before dispatch moves the booking status (Ramone directive 2026-11-30 —
+  // before dispatch moves the booking status (Owner directive 2026-11-30 —
   // the appointment and the tracker were disconnected; see PEPPER-TASKS).
   const apptSet = booking.appointment?.status === 'SET';
   let stage = 0;
@@ -142,7 +142,7 @@ export function computeTracking(booking) {
 }
 
 /**
- * Two-visit journey (Ramone's spec, 2026-12-01) — the customer-facing
+ * Two-visit journey (the Owner's spec, 2026-12-01) — the customer-facing
  * shape of a job: Visit 1 (booking day → en route → close by →
  * arriving → diagnostics), then either an onsite-repair finish or the
  * office parts flow (parts ordering → pickup/delivery → storage &

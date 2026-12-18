@@ -1,4 +1,4 @@
-// Speed IndexNow — super SEO platform registry (Ramone 2026-12-15).
+// Speed IndexNow — super SEO platform registry (the Owner 2026-12-15).
 // Real verified state only. Submitted is never indexed. No invented ranks,
 // impressions, reviews, or traffic. Staff data stays behind the staff gate.
 export const SPEED_INDEXNOW = {
@@ -13,7 +13,7 @@ export const SPEED_INDEXNOW = {
     'Real reviews only. Retired g.page review links are never promoted.',
     'Public street address stays hidden — service-area business framing everywhere.',
     'Locked facts only: $99 diagnostic credited toward $210 flat labor, parts separate, 90-day parts and labor warranty, Mon-Fri 8am-7pm, (844) 460-7038.',
-    'No test bookings, no unsolicited customer messaging, zero-spend organic until Ramone directs otherwise.',
+    'No test bookings, no unsolicited customer messaging, zero-spend organic until the Owner directs otherwise.',
   ],
   hosts: [
     { host: 'topspeedserviceos.com', role: 'Flagship Service OS', sitemap: 'https://topspeedserviceos.com/sitemap.xml', sitemapUrls: 163, sitemapChecked: '2026-12-15', robots: 'https://topspeedserviceos.com/robots.txt', llms: 'https://topspeedserviceos.com/llms.txt', indexNowKeyFile: 'verified 200', indexNow: 'live' },
@@ -26,12 +26,12 @@ export const SPEED_INDEXNOW = {
     { host: 'topspeedappliances.com', role: 'Shop', sitemap: null, sitemapChecked: 'not counted 2026-12-15', robots: null, llms: 'https://topspeedappliances.com/llms.txt', indexNowKeyFile: 'not verified', indexNow: 'not submitted from here' },
   ],
   engines: [
-    { engine: 'Google Search Console — flagship', state: 'Validation started 2026-12-14: 52 pages pending, 0 failed (mostly API/admin 404s, robots-disallowed + staff noindex live). Submitted, not yet validated.', owner: 'Pepper monitors; Ramone account', next: 'Wait for validation result, then re-probe exact list before any new request.' },
-    { engine: 'Google Search Console — .net', state: 'Last read 2026-12-14: 270 indexed / 286 not indexed; 404=11, soft 404=3, duplicate canonical=79, redirect=73. Canonical fix promoted live by Ramone 2026-12-14, self-canonical verified on sample routes. Validation not yet requested.', owner: 'Pepper', next: 'Re-probe canonical/404/soft/duplicate/redirect, then request validation only on proven fixes.' },
+    { engine: 'Google Search Console — flagship', state: 'Validation started 2026-12-14: 52 pages pending, 0 failed (mostly API/admin 404s, robots-disallowed + staff noindex live). Submitted, not yet validated.', owner: 'Pepper monitors; Owner account', next: 'Wait for validation result, then re-probe exact list before any new request.' },
+    { engine: 'Google Search Console — .net', state: 'Last read 2026-12-14: 270 indexed / 286 not indexed; 404=11, soft 404=3, duplicate canonical=79, redirect=73. Canonical fix promoted live by the Owner 2026-12-14, self-canonical verified on sample routes. Validation not yet requested.', owner: 'Pepper', next: 'Re-probe canonical/404/soft/duplicate/redirect, then request validation only on proven fixes.' },
     { engine: 'IndexNow (Bing + participating engines)', state: 'Live. Key file verified 200 on flagship, .net, appliancepro.net, pepperlists, totalhome. 2026-12-16 full-coverage submission: 571 sitemap URLs (flagship 163 incl. 65 city locations + 12 matcher listings, .net 238, appliancepro 135, pepperlists 19, totalhome 16) accepted api.indexnow.org 200 + bing.com/indexnow 200 on all 5 hosts. Submitted, not indexed.', owner: 'Pepper', next: 'Submit changed URLs same day from this console; never claim indexed from acceptance.' },
-    { engine: 'Bing Webmaster / Bing Places', state: 'Bing Places NOT_VERIFIED — mail PIN requested 2026-11-12, still outstanding.', owner: 'Ramone (postcard PIN)', next: 'Enter PIN when it arrives; keep citations identical everywhere.' },
-    { engine: 'Apple Maps / Business Connect', state: 'NOT_CLAIMED. Blocked behind Apple organization verification (Managed Account, wrong expired license uploaded, support reset draft ready not submitted).', owner: 'Ramone', next: 'Current Top Speed documents + D-U-N-S/Articles verification, then claim.' },
-    { engine: 'Google Business Profile + LSA', state: 'GBP recreated 2026-12-12 on Ramone authorization, verification required, not visible yet. LSA stopped 2026-12-14 (GBP could not be verified / data mismatch). Budget $390/week and toggle untouched — never change without Ramone.', owner: 'Ramone (Get verified, private mailing address)', next: 'Complete GBP verification; reconcile LSA data mismatch.' },
+    { engine: 'Bing Webmaster / Bing Places', state: 'Bing Places NOT_VERIFIED — mail PIN requested 2026-11-12, still outstanding.', owner: 'the Owner (postcard PIN)', next: 'Enter PIN when it arrives; keep citations identical everywhere.' },
+    { engine: 'Apple Maps / Business Connect', state: 'NOT_CLAIMED. Blocked behind Apple organization verification (Managed Account, wrong expired license uploaded, support reset draft ready not submitted).', owner: 'the Owner', next: 'Current Top Speed documents + D-U-N-S/Articles verification, then claim.' },
+    { engine: 'Google Business Profile + LSA', state: 'GBP recreated 2026-12-12 on the Owner authorization, verification required, not visible yet. LSA stopped 2026-12-14 (GBP could not be verified / data mismatch). Budget $390/week and toggle untouched — never change without the Owner.', owner: 'the Owner (Get verified, private mailing address)', next: 'Complete GBP verification; reconcile LSA data mismatch.' },
     { engine: 'AI search (llms.txt / llms-full.txt)', state: 'llms files live on flagship and fleet; dead-link guard 0/0/0 for retired g.page family on checked home/llms/llms-full 2026-12-15. Some satellite llms 404/401 probe-status unchanged.', owner: 'Pepper', next: 'Keep llms truthful, locked facts, Florida only.' },
   ],
   coverage: {
@@ -44,7 +44,7 @@ export const SPEED_INDEXNOW = {
     { date: '2026-12-15', what: '11 promoted URLs (flagship 9, pepperlists 1, totalhome 1)', result: 'api.indexnow.org 200 + bing.com/indexnow 200, all 3 hosts, attempt 1', state: 'submitted, not indexed' },
     { date: '2026-12-14', what: 'IndexNow restart: flagship 9, pepperlists 1, totalhome 1', result: 'both endpoints 200 all hosts', state: 'submitted, not indexed' },
     { date: '2026-12-14', what: 'Flagship GSC 404 validation request (52 pages)', result: 'validation started, 52 pending 0 failed', state: 'validating' },
-    { date: '2026-12-14', what: '.net canonical fix promoted to production by Ramone', result: 'self-canonical verified sample routes', state: 'live, validation not requested' },
+    { date: '2026-12-14', what: '.net canonical fix promoted to production by the Owner', result: 'self-canonical verified sample routes', state: 'live, validation not requested' },
   ],
   coverageAudit20261216: {
     flagshipSitemapUrls: 163, cityLocationPages: 65, matcherListingPages: 12, landingPages: 131, cities: 65,
@@ -59,29 +59,29 @@ export const SPEED_INDEXNOW = {
     next: 'Add FAQPage schema to 71 city pages + keep llms-full synced; AI citation is earned, never claimed',
   },
   social: {
-    state: 'Drafts prepared 2026-12-16, approval-gated, nothing published. Facebook disconnected since 2026-12-05 lock; no Top Speed Instagram linked — Meta reconnect is Ramone gate.',
+    state: 'Drafts prepared 2026-12-16, approval-gated, nothing published. Facebook disconnected since 2026-12-05 lock; no Top Speed Instagram linked — Meta reconnect is the Owner gate.',
     drafts: [
       'Broward, Palm Beach & Miami-Dade: appliance repair across 65 cities. $99 diagnostic credited toward $210 flat labor, parts separate, 90-day parts+labor. Mon-Fri 8am-7pm. Book: topspeedserviceos.com/super-booking Call (844) 460-7038',
       'Fridge warm? Washer down? Top Speed Appliance serves 65 South Florida cities. $99 diagnostic credited toward $210 labor. Book online or call (844) 460-7038, Mon-Fri 8am-7pm.',
       'Property managers: $45 diagnostic / $185 labor program across the tri-county area. One system for booking, dispatch and tracking. topspeedserviceos.com/property-managers',
     ],
-    rule: 'One post at a time behind Ramone approval; real reviews/photos only; no invented urgency or prices.',
+    rule: 'One post at a time behind Owner approval; real reviews/photos only; no invented urgency or prices.',
   },
   workQueue: [
-    { item: 'GBP verification (Ramone) — unlocks map pack + LSA restart', priority: 'P0', owner: 'Ramone' },
-    { item: 'Bing Places postcard PIN entry', priority: 'P0', owner: 'Ramone' },
-    { item: 'Apple Business Connect claim after org verification', priority: 'P1', owner: 'Ramone' },
+    { item: 'GBP verification (the Owner) — unlocks map pack + LSA restart', priority: 'P0', owner: 'the Owner' },
+    { item: 'Bing Places postcard PIN entry', priority: 'P0', owner: 'the Owner' },
+    { item: 'Apple Business Connect claim after org verification', priority: 'P1', owner: 'the Owner' },
     { item: '.net GSC re-probe then validation request', priority: 'P1', owner: 'Pepper' },
     { item: 'Tier 1 city page upgrades (matcher 12 first) + weekly rank tracker', priority: 'P1', owner: 'Pepper, approval per build' },
-    { item: 'Identical citations: GBP, Bing, Apple, Yelp, directories (name/phone/hours, address hidden)', priority: 'P1', owner: 'Pepper prepares, Ramone approves accounts' },
+    { item: 'Identical citations: GBP, Bing, Apple, Yelp, directories (name/phone/hours, address hidden)', priority: 'P1', owner: 'Pepper prepares, the Owner approves accounts' },
     { item: 'Review ask on every completed job (real reviews only, approved templates)', priority: 'P1', owner: 'Pepper + techs' },
     { item: 'Daily IndexNow submission of changed URLs + sitemap/robots/llms checks', priority: 'P2', owner: 'Pepper standing job' },
   ],
   gates: [
-    'Search Console / Bing Webmaster / GA reads are signed-out blocked in automation — numbers come from Ramone-account reads, never estimated.',
-    'GBP, Bing PIN, Apple claim and LSA are Ramone-only verifications.',
+    'Search Console / Bing Webmaster / GA reads are signed-out blocked in automation — numbers come from the Owner-account reads, never estimated.',
+    'GBP, Bing PIN, Apple claim and LSA are Owner-only verifications.',
     'IndexNow acceptance never proves indexation or ranking.',
-    'New city/service pages and copy changes need Ramone approval (Rule #1).',
+    'New city/service pages and copy changes need Owner approval (Rule #1).',
   ],
   links: [
     { name: 'City Rank Tracker (Area 120)', url: '/rank-tracker' },

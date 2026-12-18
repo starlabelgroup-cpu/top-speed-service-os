@@ -135,7 +135,7 @@ export const AD_CREATIVE_SEEDS = [
     formats: ['1200x628', '1080x1080', '1080x1920'], destinationUrl: REFER,
   },
 
-  // ── Accounts + rewards (2026-11-25 — Ramone: promote creating
+  // ── Accounts + rewards (2026-11-25 — the Owner: promote creating
   // accounts, the benefits, and earning rewards across platforms;
   // display pair generated for this push, text pair in the pack's
   // search format; referral figures are the approved 2026-11-12

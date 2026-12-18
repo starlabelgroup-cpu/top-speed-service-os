@@ -1,11 +1,11 @@
 /**
  * Plus Select — the parts price-book & inventory update system
- * (PT-381, 2026-12-08, Ramone's directive).
+ * (PT-381, 2026-12-08, the Owner's directive).
  *
- * Naming (Ramone, confirmed 2026-12-08): "Plus Select" is the name of
+ * Naming (the Owner, confirmed 2026-12-08): "Plus Select" is the name of
  * this UPDATE SYSTEM itself. It is not a distributor and never appears
  * in the distributor registry below. (An earlier "Part Select" /
- * distributor reading was a mishearing and was corrected by Ramone
+ * distributor reading was a mishearing and was corrected by the Owner
  * the same night.)
  *
  * What Plus Select does: distributor price/stock updates arrive the
@@ -18,7 +18,7 @@
  * kept (db/plusSelectRepo).
  *
  * Distributor honesty (standing rules, never violated here):
- *  - Distributor access is MANUAL (Ramone, 2026-12-01: Marcone /
+ *  - Distributor access is MANUAL (the Owner, 2026-12-01: Marcone /
  *    Encompass / appliance parts = manual access on the platform,
  *    no live API). No distributor in this registry has a live sync,
  *    and none is ever labelled as having one.
@@ -151,7 +151,7 @@ export function plusSelectDistributor(key) {
  *    live through GET /parts/price-book.
  *  - speedstock_pro: SpeedStock Pro Parts, the HOUSE parts division
  *    over the same 186-part catalog (data/distributors.js). Since
- *    PT-382 (2026-12-08, Ramone approved PT-381 flag F1) it has its
+ *    PT-382 (2026-12-08, the Owner approved PT-381 flag F1) it has its
  *    own standalone console at /speedstock-pro — a read-only
  *    consumer surface over this same published book; it holds no
  *    prices of its own and has no price-editing path.

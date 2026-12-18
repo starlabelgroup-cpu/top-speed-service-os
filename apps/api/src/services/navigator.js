@@ -164,7 +164,7 @@ function composeNavigatorFallback(message) {
 /* --------------------------- generative path --------------------------- */
 
 function openAiConfig() {
-  // Key precedence (Ramone, 2026-11-17): production runs on the V2 key
+  // Key precedence (the Owner, 2026-11-17): production runs on the V2 key
   // ("Speedy AI — New Version"); the original key is the fallback.
   const apiKey = process.env.OPENAI_API_KEY_V2 || process.env.OPENAI_API_KEY;
   return {

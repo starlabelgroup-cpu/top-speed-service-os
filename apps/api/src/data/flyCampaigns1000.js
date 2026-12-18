@@ -1,5 +1,5 @@
 // Fly Stream by AdStream — 1,000 Google Search-style appliance repair
-// campaigns running weekly (Ramone 2026-12-16), AdStream OS by Ad Share.
+// campaigns running weekly (the Owner 2026-12-16), AdStream OS by Ad Share.
 // Pool: 25 services x 65 coverage cities = 1,625 campaigns. Each ISO week a
 // deterministic rotation of exactly 1,000 runs on the Fly Stream network
 // (all embed platforms); the rest stand by and rotate in following weeks.

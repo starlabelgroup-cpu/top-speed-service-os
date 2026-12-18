@@ -1,6 +1,6 @@
 /**
  * Flywheel Streaming Pack (2026-11-17) — the 10 Google-style
- * streaming ads Ramone directed Flywheel AI Advertising to create:
+ * streaming ads the Owner directed Flywheel AI Advertising to create:
  * 5 text + 5 display, one per core theme, aimed at streaming TV
  * providers. The provider names are TARGET LABELS only — no
  * streaming provider ad account is connected to this system, and
@@ -14,7 +14,7 @@
  * NOTHING in the pack is ever auto-activated — the owner approves
  * each ad like every other campaign.
  *
- * Copy rules (Ramone's, enforced again in the loader test):
+ * Copy rules (the Owner's, enforced again in the loader test):
  * no reviews / ratings / star claims; the $99 diagnostic is framed
  * residential-only and credited toward repair, and never appears
  * in the commercial / property-manager ad; no dryer-vent prices or

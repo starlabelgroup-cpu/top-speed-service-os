@@ -3,7 +3,7 @@
 // ONLY — this router mounts at the shared /api/v1 prefix, so an
 // unscoped router.use auth would wall every router mounted after it
 // (house rule). Every route here is staff-only: there is NO public
-// endpoint in this slice (a public FlyTransmitter surface is Ramone's
+// endpoint in this slice (a public FlyTransmitter surface is the Owner's
 // decision, PT-376 flag F6). Messages created here are SIMULATED
 // records — the service contains no provider call and nothing is sent.
 import { Router } from 'express';

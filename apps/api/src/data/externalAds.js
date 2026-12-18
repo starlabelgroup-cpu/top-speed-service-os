@@ -14,9 +14,9 @@
  * - Every campaign below was created PAUSED or left as an
  *   unpublished DRAFT with $0 spend (verified 2026-11-17). Budgets
  *   are the PROPOSED daily amounts from the build sheets until
- *   Ramone approves each one in the platform.
+ *   the Owner approves each one in the platform.
  * - missingSteps are the concrete blockers between this campaign
- *   and going live; ownerOnly marks the steps only Ramone can do
+ *   and going live; ownerOnly marks the steps only the Owner can do
  *   (funding, terms, launch decisions, account identity calls).
  */
 
@@ -198,7 +198,7 @@ export const EXTERNAL_ADS = [
     status: 'PAUSED',
     dailyBudgetUsd: 20,
     destinationUrl: 'https://topspeedappliance.net',
-    note: 'Budget is a placeholder. The campaign was built in the only Microsoft Ads account found under Ramone\'s Microsoft sign-in.',
+    note: 'Budget is a placeholder. The campaign was built in the only Microsoft Ads account found under the Owner\'s Microsoft sign-in.',
     missingSteps: [
       { label: 'Account-name decision: the account is named "Appliance Plus Air, LLC" (a separate LLC) — decide whether this campaign stays there or is rebuilt under a Top Speed-named account', ownerOnly: true },
       { label: 'Funding: the account balance is zero / on hold — adding billing is done in Microsoft Ads', ownerOnly: true },
@@ -208,7 +208,7 @@ export const EXTERNAL_ADS = [
 ];
 
 // ── Ad-serving providers (AdStream layer) — added 2026-11-18 ─────
-// The five external ad-serving providers Ramone directed Ad Studio
+// The five external ad-serving providers the Owner directed Ad Studio
 // to connect (from his provider research): Kevel, AdButler, Google
 // Ad Manager, SpringServe (Magnite) and FreeWheel. These are NOT
 // campaigns and carry no budgets — they are the serving layer Top

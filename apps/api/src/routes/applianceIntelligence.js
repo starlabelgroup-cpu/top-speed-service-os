@@ -29,7 +29,7 @@
  * - Responses are serialized with Python json.dumps formatting
  *   (', ' / ': ' separators, ensure_ascii \uXXXX escaping).
  *
- * Ramone's standing safety locks are the package's own rules, carried
+ * the Owner's standing safety locks are the package's own rules, carried
  * verbatim: cases are created status 'unverified' with the package's
  * safety_notice (AI output is never a verified diagnosis); payments are
  * 'unverified_record_only' — this API executes no purchases, messages or
