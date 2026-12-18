@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speed Home — InterConnect Acquisition Layer | Top Speed Appliance</title>
+<meta name="description" content="Speed Home: the InterConnect residential acquisition layer inside Top Speed Service OS — 17 campaign plays, 14 physical channels, unique tracked QR on every piece, consent-first distribution across 65 South Florida cities. Mon-Fri 8am-7pm, (844) 460-7038.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Speed Home — InterConnect Acquisition Layer","description":"Residential acquisition and physical distribution for Top Speed Appliance: flyers, door hangers, welcome kits, NFC, signs and stations, every piece tracked by QR into Super Booking and Book OS, consent and solicitation rules enforced."}</script>
+<style>body{font:16px system-ui;margin:0;background:#0b1220;color:#eef2f7}header{padding:18px;background:#101a2e;position:sticky;top:0;z-index:5}h1{margin:0;font-size:26px}.sub{color:#b9c6d8}main{max-width:1100px;margin:auto;padding:18px}.card{background:#141f36;border:1px solid #2a3a5c;border-radius:14px;padding:16px;margin:14px 0}button,select,input,textarea{background:#1d2c4a;color:#fff;border:1px solid #3b5480;border-radius:9px;padding:9px 12px;margin:4px;max-width:100%}button{cursor:pointer}.chip{display:inline-block;background:#1d2c4a;border-radius:999px;padding:4px 10px;margin:3px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}a{color:#7dd3fc}.spon{color:#fbbf24;font-size:12px;letter-spacing:.1em}pre{white-space:pre-wrap;word-break:break-word}.bar{background:#b91c1c;color:#fff;padding:10px 14px;border-radius:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}.tile{background:#1d2c4a;border-radius:12px;padding:14px}.price{font-size:22px;font-weight:700}label{display:block;margin:8px 0 2px;color:#b9c6d8}.st{font-weight:700}.st-live{color:#4ade80}.st-partial{color:#fbbf24}.st-planned{color:#93c5fd}.st-conflict{color:#f87171}</style></head>
+<body><header><h1>Speed Home</h1><div class="sub">InterConnect Acquisition Layer inside Top Speed Service OS · Area 146</div>
+<nav aria-label="Speed Home menu"><select id="menuSel" aria-label="Menu"></select></nav></header><main>
+
+<section class="card" id="overview"><div class="bar"><span><b>TOP SPEED SERVICE OS</b> · $99 diagnostic credited / $210 flat labor · Mon–Fri 8am–7pm</span><span><a href="/super-booking" style="color:#fff">Book Service</a> · <a href="tel:+18444607038" style="color:#fff">Call (844) 460-7038</a></span></div>
+<h2>The neighbourhood is the network.</h2>
+<p><b>Speed Home</b> is the residential acquisition layer of <a href="/interconnect-os">InterConnect OS 5.0</a>: flyers, door hangers, welcome kits, cards, signs and stations in South Florida neighbourhoods — every piece carrying a <b>unique tracked QR</b>, every scan landing on <a href="/super-booking">Super Booking</a>, every booking attributed in <b>Book OS</b>, the single authority. Speed Home keeps no records of its own. Parent console: <a href="/interconnect-os#speed-home">InterConnect OS 5.0</a>.</p>
+<p id="liveState">Loading live state…</p>
+<p>Locked facts: residential <b>$99 diagnostic credited toward $210 flat labor</b>, parts separate, 90-day parts+labor warranty · property managers <b>$45 / $185</b> (Connect Pro door only) · commercial <b>written quote only</b> · Mon–Fri 8am–7pm · (844) 460-7038 · 65 Florida cities.</p>
+<p><b>Doors never mix.</b> Homeowner pieces carry residential facts only. Property-manager pieces run through <a href="/connect-pro">Appliance Connect Pro</a> with PM facts only. Commercial work is quoted in writing and never appears on homeowner pieces.</p></section>
+
+<section class="card" id="campaigns"><h2>The 17 Campaign Plays</h2>
+<p>Blueprint taxonomy, run as plays — each one names its channels and its audience before a single piece is printed. Status is honest: playbooks are ready; <b>nothing has launched, nothing is printed, nothing is distributed.</b></p>
+<div class="grid" id="campGrid">Loading campaigns…</div></section>
+
+<section class="card" id="channels"><h2>Physical Channels</h2>
+<div class="grid" id="chanGrid">Loading channels…</div></section>
+
+<section class="card" id="creative"><h2>Creative Inventory — Print-Ready, Not Printed</h2>
+<div id="creativeBox">Loading creative…</div></section>
+
+<section class="card" id="tracking"><h2>How Tracking Works</h2>
+<div id="trackBox">Loading tracking…</div></section>
+
+<section class="card" id="consent"><h2>Consent, Permission &amp; Solicitation — Mandatory Controls</h2>
+<div id="consentBox">Loading rules…</div></section>
+
+<section class="card" id="readiness"><h2>Readiness Checklist (Not a Launch)</h2>
+<div id="readyBox">Loading checklist…</div>
+<p><a href="/interconnect-os">InterConnect OS 5.0 (Area 146)</a> · <a href="/super-booking">Super Booking</a> · <a href="/app-download">Get the Apps</a> · <a href="/connect">Appliance Connect</a> · <a href="/connect-pro">Connect Pro</a> · <a href="/appliance-pro">Appliance Pro</a> · <a href="/applianceman">ApplianceMan</a></p></section>
+
+</main>
+<script>
+var API='https://top-speed-service-os.vercel.app/api/v1';
+var MENU=[['overview','Overview'],['campaigns','Campaign Plays'],['channels','Channels'],['creative','Creative Inventory'],['tracking','Tracking'],['consent','Consent & Rules'],['readiness','Readiness']];
+var menuSel=document.getElementById('menuSel');
+MENU.forEach(function(m){var o=document.createElement('option');o.value=m[0];o.textContent=m[1];menuSel.appendChild(o);});
+menuSel.addEventListener('change',function(){var el=document.getElementById(menuSel.value);if(el)el.scrollIntoView({behavior:'smooth'});});
+function esc(x){return String(x==null?'':x).replace(/</g,'&lt;');}
+function get(p){return fetch(API+p).then(function(r){return r.json();});}
+function list(items){return items&&items.length?'<p>'+items.map(esc).join('<br>')+'</p>':'';}
+get('/interconnect/os5/speed-home/console').then(function(j){var d=j.data;
+ document.getElementById('liveState').innerHTML='<b>Live state:</b> '+esc(d.status)+'<br>'+esc(d.doctrine);
+ document.getElementById('campGrid').innerHTML=d.campaigns.map(function(c){
+  return '<div class="tile"><div class="spon">'+esc(c.name.toUpperCase())+'</div><b>'+esc(c.name)+'</b><p>'+esc(c.play)+'</p><p><b>Channels:</b> '+c.channels.map(esc).join(', ')+'<br><b>Audience:</b> '+esc(c.audience)+'<br><b>Status:</b> '+esc(c.status)+'</p></div>';}).join('');
+ document.getElementById('chanGrid').innerHTML=d.channels.map(function(c){
+  return '<div class="tile"><div class="spon">CHANNEL</div><b>'+esc(c.name)+'</b><p>'+esc(c.state)+'</p></div>';}).join('');
+ document.getElementById('creativeBox').innerHTML=d.creative.map(function(c){
+  return '<p><b>'+esc(c.set)+'</b><br>'+esc(c.pieces)+'<br><b>State:</b> '+esc(c.state)+'</p>';}).join('');
+ var t=d.tracking;
+ document.getElementById('trackBox').innerHTML='<p><b>Model:</b> '+esc(t.model)+'</p><p><b>Landing:</b> '+esc(t.landing)+'</p><p><b>Chain:</b> '+esc(t.chain)+'</p><p><b>Per-piece:</b> '+esc(t.pieces)+'</p>';
+ document.getElementById('consentBox').innerHTML=list(d.consentRules)+'<p><b>Gates:</b> '+d.gates.map(esc).join(' · ')+'</p>';
+}).catch(function(){document.getElementById('liveState').textContent='Live state loading failed — hard-refresh.';});
+get('/interconnect/os5/speed-home').then(function(j){var d=j.data;
+ document.getElementById('readyBox').innerHTML='<p><b>'+esc(d.status)+'</b></p>'+d.checklist.map(function(c){return '<p><b>'+esc(c.item)+'</b> — '+esc(c.state)+'</p>';}).join('')+'<p>'+esc(d.rule)+'</p>';
+}).catch(function(){document.getElementById('readyBox').textContent='Checklist loading failed — hard-refresh.';});
+</script>
+</body></html>

@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { authenticate, requireCompany, requireRole } from '../middleware/auth.js';
 import { STAFF_ROLES } from '../config/security.js';
 import { buildInterconnectRegistry } from '../services/interconnectRegistry.js';
-import { IC_META, IC_SYSTEMS, IC_NODES, IC_EVENT_CONTRACT, IC_PARTNER_PASSPORT, IC_SPEED_HOME_READINESS, IC_REDLINES, IC_GATES, IC_HONEST_STATE } from '../data/interconnect.js';
+import { IC_META, IC_SYSTEMS, IC_NODES, IC_EVENT_CONTRACT, IC_PARTNER_PASSPORT, IC_SPEED_HOME_READINESS, IC_SPEED_HOME, IC_CATALOG, IC_ROADMAP, IC_CATALOG_NOTE, IC_REDLINES, IC_GATES, IC_HONEST_STATE } from '../data/interconnect.js';
 
 /**
  * Platform Interconnect console API (2026-11-19).
@@ -79,11 +79,14 @@ router.get('/interconnect/os5/nodes', (req, res) => res.json({ data: {
 router.get('/interconnect/os5/event-contract', (req, res) => res.json({ data: IC_EVENT_CONTRACT }));
 router.get('/interconnect/os5/partner-passport', (req, res) => res.json({ data: IC_PARTNER_PASSPORT }));
 router.get('/interconnect/os5/speed-home', (req, res) => res.json({ data: IC_SPEED_HOME_READINESS }));
+router.get('/interconnect/os5/speed-home/console', (req, res) => res.json({ data: IC_SPEED_HOME }));
+router.get('/interconnect/os5/catalog', (req, res) => res.json({ data: { entries: IC_CATALOG, count: IC_CATALOG.length, roadmap: IC_ROADMAP, note: IC_CATALOG_NOTE, status: 'PROPOSED roadmap vocabulary — the 19-system crosswalk governs live truth' } }));
 router.get('/interconnect/os5/redlines', (req, res) => res.json({ data: {
   redlines: IC_REDLINES, gates: IC_GATES,
   superExchange: IC_SYSTEMS.find((x) => x.id === 'superexchange') } }));
 router.get('/interconnect/os5/reports', ...staffGate, (req, res) => res.json({ data: {
   partners: 0, locations: 0, stations: 0, printed: 0, distributed: 0, spend: 0,
+  speedHome: { console: '/speed-home', campaigns: IC_SPEED_HOME.campaigns.length, channels: IC_SPEED_HOME.channels.length, counts: IC_SPEED_HOME.counts },
   systems: IC_SYSTEMS.length, statusCounts: icStatusCounts(),
   note: 'Real zeros. InterConnect is a registry + governance layer: it reports the state of the systems it coordinates and invents nothing.' } }));
 

@@ -123,8 +123,10 @@ export const IC_SYSTEMS = [
     gap: 'No unified incident model, status plane, circuit breakers, queue/retry visibility, durable DLQ/replay, backup/restore proof, reconciliation console or service-level history across all bridges and workflows.',
     gates: ['Reliability consolidation comes before federation or partner traffic increases'] },
   { id: 'speed-home', name: 'Speed Home', role: 'Residential acquisition and physical distribution', status: 'PARTIAL',
-    liveSurface: 'Speed Flyers / FlyOS + print set + QR attribution (ready, not launched)',
-    coordinates: ['Speed Flyer 8.5×11, door hanger 4.25×11, SpeedBoard 18×24, Speed Posters 11×17 + 18×24 — print-ready files, QRs verified to Super Booking with utm tracking', 'Fresh creative set in design (Fridge Down, $99 Comes Back, Property Manager, Holiday editions)', 'FlyOS 12 campaign playbooks; blueprint campaign taxonomy: Surround, Cluster, Repeat, Move-In, Community, Rescue, Seasonal, Referral, Reactivate, Membership, Route Fill, Group, Local, Direct, Protect, Smart, Express', 'Referral program live in Book OS (friend $25 off; referrer $25/$35/$50, $100 at 10, $250 at 25, 12-month expiry)'],
+    liveSurface: 'Speed Home console at /speed-home (Area 146 extension, Ramone 2026-12-17) + Speed Flyers / FlyOS + print sets + QR attribution (ready, not launched)',
+    coordinates: ['Speed Home console /speed-home + API /interconnect/os5/speed-home/console — campaign taxonomy, channels, creative inventory, QR tracking model, consent controls (this build)',
+      'Speed Flyer 8.5×11, door hanger 4.25×11, SpeedBoard 18×24, Speed Posters 11×17 + 18×24 — print-ready files, QRs verified to Super Booking with utm tracking',
+      'Dec 17 night creative: 3 Speed Hangers (missed-you, move-in, washer-dryer-pair), 3 Speed Flyers (move-in, refer-members, speed-home-station), 3 app flyers (Connect / Connect Pro / Appliance Pro, doors separate) — print-ready, QR-verified, NOT printed', 'Fresh creative set in design (Fridge Down, $99 Comes Back, Property Manager, Holiday editions)', 'FlyOS 12 campaign playbooks; blueprint campaign taxonomy: Surround, Cluster, Repeat, Move-In, Community, Rescue, Seasonal, Referral, Reactivate, Membership, Route Fill, Group, Local, Direct, Protect, Smart, Express', 'Referral program live in Book OS (friend $25 off; referrer $25/$35/$50, $100 at 10, $250 at 25, 12-month expiry)'],
     gap: 'The operating field system is not live: printed 0, distributed 0, physical locations 0. Speed Walk route execution, offline queue, stop verification, deduplication, inventory custody, incident reporting and BookPOS field handoff are not proven as one live system. NFC tags, welcome kits, magnets, bags and mail remain planned/gated.',
     gates: ['Readiness checklist in this console must pass before any launch', 'Property permission, solicitation rules, mailbox restrictions and marketing consent are mandatory controls — not optional metadata', 'No printing, distribution, spend or field-rep activity under this build'] },
 ];
@@ -175,7 +177,7 @@ export const IC_SPEED_HOME_READINESS = {
   status: 'READINESS CHECKLIST — NOT A LAUNCH. Printed 0, distributed 0, locations 0, spend 0.',
   counts: { printed: 0, distributed: 0, locations: 0, stations: 0, spend: 0 },
   checklist: [
-    { item: 'Creative + print files (flyer, door hanger, SpeedBoard, posters)', state: 'READY — print-ready files exist, QRs verified to Super Booking with utm tracking' },
+    { item: 'Creative + print files (flyer, door hanger, SpeedBoard, posters)', state: 'READY — print-ready files exist incl. the Dec 17 night hanger/flyer/app-flyer sets, QRs verified to Super Booking with utm tracking; Speed Home console live at /speed-home' },
     { item: 'Booking attribution (scan → booking → Book OS by token)', state: 'LIVE — ad token chain into Super Booking / Book OS' },
     { item: 'Property permission proof per route/stop', state: 'REQUIRED BEFORE LAUNCH — mandatory control' },
     { item: 'Solicitation + mailbox compliance per territory', state: 'REQUIRED BEFORE LAUNCH — mandatory control' },
@@ -191,6 +193,710 @@ export const IC_SPEED_HOME_READINESS = {
   campaigns: ['Surround', 'Cluster', 'Repeat', 'Move-In', 'Community', 'Rescue', 'Seasonal', 'Referral', 'Reactivate', 'Membership', 'Route Fill', 'Group', 'Local', 'Direct', 'Protect', 'Smart', 'Express'],
   rule: 'Technician neighborhood distribution must be authorized and never interfere with service work. Every physical or paid step remains Ramone-gated.',
 };
+
+
+export const IC_SPEED_HOME = {
+  status: 'CONSOLE LIVE (Area 146 extension, Ramone 2026-12-17) — ACQUISITION SYSTEM READY, NOT LAUNCHED. Printed 0, distributed 0, stations 0, locations 0, spend 0.',
+  counts: { printed: 0, distributed: 0, stations: 0, locations: 0, fieldReps: 0, spend: 0 },
+  console: '/speed-home',
+  api: '/interconnect/os5/speed-home/console',
+  doctrine: 'Speed Home is the residential acquisition layer of InterConnect: physical pieces in South Florida neighbourhoods, every piece carrying a unique opaque QR identity, every scan landing on Super Booking (classic form leads, Speedy below, English + Spanish), every booking attributed in Book OS. Doors never mix: homeowner pieces carry residential facts only; property-manager pieces live behind the Connect Pro door with PM facts only; commercial is written-quote only and never appears on homeowner pieces.',
+  campaigns: [
+    { id: 'surround', name: 'Surround', play: 'Ring one service neighbourhood on every side — flyers, hangers and signs around a single cluster so the name is seen from every street.', channels: ['Flyers', 'Door hangers', 'Signs'], audience: 'Homeowners', status: 'PLAYBOOK READY — NOT LAUNCHED' },
+    { id: 'cluster', name: 'Cluster', play: 'Concentrate pieces on one building or street cluster that shares a service day.', channels: ['Door hangers', 'Flyers'], audience: 'Homeowners', status: 'PLAYBOOK READY — NOT LAUNCHED' },
+    { id: 'repeat', name: 'Repeat', play: 'Second and third passes over the same streets on a set cadence — familiarity converts.', channels: ['Flyers', 'Door hangers', 'Mail'], audience: 'Homeowners', status: 'PLAYBOOK READY — NOT LAUNCHED' },
+    { id: 'move-in', name: 'Move-In', play: 'Welcome new homeowners in the first weeks after a move, when every appliance is a stranger: full-home appliance check offer.', channels: ['Door hangers', 'Flyers', 'Welcome kits'], audience: 'New homeowners', status: 'PLAYBOOK READY — NOT LAUNCHED' },
+    { id: 'community', name: 'Community', play: 'HOA and community-board placements and partner counters — only with written permission per location.', channels: ['Flyers', 'Signs', 'Cards'], audience: 'Communities / HOAs', status: 'PLAYBOOK READY — NOT LAUNCHED' },
+    { id: 'rescue', name: 'Rescue', play: 'Sorry-we-missed-you hangers where a visit or attempt already happened, plus breakdown-emergency pieces.', channels: ['Door hangers'], audience: 'Homeowners', status: 'PLAYBOOK READY — NOT LAUNCHED' },
+    { id: 'seasonal', name: 'Seasonal', play: 'Calendar-timed pushes: holiday oven + ice maker before guests arrive, summer refrigerator strain, hurricane-season readiness.', channels: ['Flyers', 'Door hangers'], audience: 'Homeowners', status: 'PLAYBOOK READY — NOT LAUNCHED' },
+    { id: 'referral', name: 'Referral', play: 'Members refer members: tracked referral cards and flyers on the live referral program (friend $25 off; referrer $25/$35/$50, $100 at 10, $250 at 25, 12-month expiry).', channels: ['Cards', 'Flyers', 'Coupons'], audience: 'Existing customers', status: 'PLAYBOOK READY — referral program LIVE in Book OS' },
+    { id: 'reactivate', name: 'Reactivate', play: 'Past customers whose appliances are due for a check — a reminder from their own service history, never a cold blast.', channels: ['Mail', 'Flyers'], audience: 'Past customers', status: 'PLAYBOOK READY — NOT LAUNCHED' },
+    { id: 'membership', name: 'Membership', play: 'Speed Home membership / care-plan invitations for households that book repeatedly.', channels: ['Flyers', 'Welcome kits', 'Mail'], audience: 'Homeowners', status: 'PLAYBOOK READY — NOT LAUNCHED' },
+    { id: 'route-fill', name: 'Route Fill', play: 'Fill open slots on a technician route that already exists, with nearby homes — distribution authorized by the office and never interfering with service work.', channels: ['Door hangers', 'Flyers'], audience: 'Homeowners near live routes', status: 'PLAYBOOK READY — NOT LAUNCHED' },
+    { id: 'group', name: 'Group', play: 'Group and association editions — HOAs, landlords and property managers, run through the Connect Pro door with PM facts only ($45 diagnostic / $185 flat labor).', channels: ['Flyers', 'Mail', 'Cards'], audience: 'HOAs / property managers (Connect Pro door)', status: 'PLAYBOOK READY — NOT LAUNCHED' },
+    { id: 'local', name: 'Local', play: 'City-by-city editions for the 65 South Florida cities — Core 12 matcher cities first, each with its own tracked QR.', channels: ['Flyers', 'Door hangers', 'Signs'], audience: 'Homeowners by city', status: 'PLAYBOOK READY — NOT LAUNCHED' },
+    { id: 'direct', name: 'Direct', play: 'Direct mail to a verified address list. Address hygiene and marketing consent are mandatory controls, not metadata.', channels: ['Mail'], audience: 'Verified households', status: 'GATED — consent + address hygiene required' },
+    { id: 'protect', name: 'Protect', play: 'Protection and warranty-reminder pieces keyed to equipment already on the customer record.', channels: ['Labels', 'Mail', 'Flyers'], audience: 'Existing customers', status: 'PLAYBOOK READY — NOT LAUNCHED' },
+    { id: 'smart', name: 'Smart', play: 'QR/NFC smart pieces that open Speedy with the campaign already attached, so the conversation starts where the piece left off.', channels: ['NFC tags', 'Flyers', 'Labels'], audience: 'Homeowners', status: 'QR LIVE on print files; NFC DESIGN ONLY' },
+    { id: 'express', name: 'Express', play: 'Urgent-breakdown pieces: scan, book, same-week service window — honest availability only, Mon–Fri 8am–7pm.', channels: ['Door hangers', 'Flyers'], audience: 'Homeowners with a breakdown', status: 'PLAYBOOK READY — NOT LAUNCHED' },
+  ],
+  channels: [
+    { name: 'Flyers', state: 'READY — print-ready sets exist, printing not approved' },
+    { name: 'Door hangers', state: 'READY — 4.25×11 print-ready, die-line-safe layouts, printing not approved' },
+    { name: 'Magnets', state: 'PLANNED' },
+    { name: 'Welcome kits', state: 'PLANNED' },
+    { name: 'NFC tags', state: 'DESIGN ONLY — no tags produced, no device identity yet' },
+    { name: 'Labels', state: 'PLANNED — equipment labels expose a public identifier only; private records require sign-in' },
+    { name: 'Cards', state: 'READY — referral / detachable card designs in the print sets' },
+    { name: 'Mail', state: 'GATED — consent + address hygiene + USPS rules before any mailing' },
+    { name: 'Bags', state: 'PLANNED' },
+    { name: 'Coupons', state: 'READY in print sets; digital offers live on /offers and the referral program' },
+    { name: 'Signs', state: 'READY — SpeedBoard 18×24 + Speed Posters print-ready; placement needs property permission' },
+    { name: 'Field reps', state: 'NOT ASSIGNED — Top Connect field reps, Ramone-gated; stations live 0' },
+    { name: 'Stations', state: 'DESIGN — SpeedStation / BookPOS handoff designed; 0 stations live, Square rail NOT_CONNECTED' },
+    { name: 'Print', state: 'FILES READY — printing, quantity and budget are Ramone approvals; spend $0' },
+  ],
+  creative: [
+    { set: 'Speed Flyer print set (Dec 17)', pieces: 'Flyer 8.5×11 · door hanger 4.25×11 · SpeedBoard 18×24 · Speed Posters 11×17 + 18×24', where: 'workspace/speed-flyer-print/', state: 'READY — not printed' },
+    { set: 'Super creative flyer set (Dec 17)', pieces: 'Fridge Down = Food Down · The $99 That Comes Back · Property Manager / HOA Edition · Guests Coming · QR-First', where: 'workspace/speed-flyers-creative-2026-12-17/', state: 'READY — not printed' },
+    { set: 'Speed Hangers (Dec 17 night)', pieces: 'Sorry We Missed You (missed-you) · Move-In Welcome (move-in) · Washer AND Dryer Pair (washer-dryer-pair) — 4.25×11, die-line-safe', where: 'workspace/speed-home-apps-build/print/', state: 'READY — not printed' },
+    { set: 'Speed Flyers (Dec 17 night)', pieces: 'Move-In / Welcome to the Neighborhood (move-in) · Members Refer Members (refer-members) · Speed Home Station (speed-home-station)', where: 'workspace/speed-home-apps-build/print/', state: 'READY — not printed' },
+    { set: 'App flyers (Dec 17 night)', pieces: 'Appliance Connect (app-connect) · Appliance Connect Pro (app-connect-pro) · Appliance Pro (app-pro) — one per door, doors never mix', where: 'workspace/speed-home-apps-build/print/', state: 'READY — not printed' },
+  ],
+  tracking: {
+    model: 'Every piece design carries a unique opaque campaign ID in its QR: utm_source (flyer/hanger) + utm_medium=print + utm_campaign=<piece slug>. No personal data in any code.',
+    landing: 'Scan → Super Booking (/super-booking) with the campaign attached: classic form leads, Speedy below, English + Spanish. App flyers land on /app-download for the matching door only.',
+    chain: 'scan → landing → booking → Book OS record with attribution (precise tracking live on the flagship since 2026-12-16). A scan is a scan and a call click is a tap — never reported as a completed call or a booking.',
+    pieces: 'Per-piece serialisation (unique code per physical piece) is a launch step, not built — campaign-level QR identity is what exists today, stated plainly.',
+  },
+  consentRules: [
+    'Property permission before any placement on private property, partner counters, HOA boards or signs — permission is a mandatory control, recorded per location.',
+    'Door hangers go on doors, never inside or on a mailbox — mailbox placement is restricted to USPS-delivered mail.',
+    'Local solicitation rules per city are checked per territory before a route runs.',
+    'Marketing consent is captured and honoured for mail, SMS and email; opt-outs stop the channel, not just the campaign.',
+    'Technician neighbourhood distribution must be authorized by the office and never interfere with service work.',
+    'No invented claims, reviews, prices or urgency on any piece — locked facts only, per door.',
+  ],
+  gates: ['Ramone approval before printing, distribution, spend, placement or field-rep activity', 'Readiness checklist (this console) must pass per campaign before launch', 'Speed Walk route execution, offline queue, stop verification, deduplication, inventory custody and incident reporting are NOT BUILT', 'Square connection (Ramone) before any station takes payment'],
+};
+
+export const IC_CATALOG = [
+ {
+  "group": "Experience",
+  "name": "Desktop",
+  "description": "Desktop: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Experience",
+  "name": "HyperGrid",
+  "description": "HyperGrid: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Experience",
+  "name": "Launchpad",
+  "description": "Launchpad: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Experience",
+  "name": "HyperStudio",
+  "description": "Dockable frontend, backend, API, data and deployment engineering workspace."
+ },
+ {
+  "group": "Experience",
+  "name": "Infrastructure Browser",
+  "description": "Infrastructure Browser: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Experience",
+  "name": "HyperPanel",
+  "description": "HyperPanel: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Experience",
+  "name": "HyperTabs",
+  "description": "HyperTabs: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Experience",
+  "name": "HyperDock",
+  "description": "HyperDock: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Experience",
+  "name": "HyperStack",
+  "description": "HyperStack: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Experience",
+  "name": "HyperTree",
+  "description": "HyperTree: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Experience",
+  "name": "HyperMap",
+  "description": "HyperMap: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Experience",
+  "name": "HyperLens",
+  "description": "HyperLens: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Experience",
+  "name": "HyperCompare",
+  "description": "HyperCompare: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Experience",
+  "name": "HyperTerminal",
+  "description": "HyperTerminal: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Experience",
+  "name": "HyperBoard",
+  "description": "HyperBoard: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Experience",
+  "name": "HyperTable",
+  "description": "HyperTable: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Experience",
+  "name": "HyperFlow",
+  "description": "HyperFlow: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Experience",
+  "name": "HyperTimeline",
+  "description": "HyperTimeline: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Experience",
+  "name": "HyperWall",
+  "description": "HyperWall: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Experience",
+  "name": "HyperSplit",
+  "description": "HyperSplit: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Experience",
+  "name": "HyperSearch",
+  "description": "HyperSearch: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Experience",
+  "name": "HyperNotebook",
+  "description": "HyperNotebook: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Experience",
+  "name": "HyperBlueprint",
+  "description": "HyperBlueprint: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Experience",
+  "name": "HyperConsole",
+  "description": "HyperConsole: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Experience",
+  "name": "HyperPortal",
+  "description": "HyperPortal: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Engineering",
+  "name": "API OS",
+  "description": "API OS: proposed engineering workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Engineering",
+  "name": "Backend OS",
+  "description": "Backend OS: proposed engineering workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Engineering",
+  "name": "Interface Forge",
+  "description": "Generate reviewed administration screens from OpenAPI and UI schemas; enforce field and operation permissions."
+ },
+ {
+  "group": "Engineering",
+  "name": "Backend Factory",
+  "description": "Generate service scaffolds, contracts, tests, migrations and deployment manifests."
+ },
+ {
+  "group": "Engineering",
+  "name": "Blueprint Engine",
+  "description": "Blueprint Engine: proposed engineering workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Engineering",
+  "name": "Interface SDK",
+  "description": "Interface SDK: proposed engineering workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Engineering",
+  "name": "Contract OS",
+  "description": "Contract OS: proposed engineering workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Engineering",
+  "name": "Testing OS",
+  "description": "Testing OS: proposed engineering workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Engineering",
+  "name": "Source Control",
+  "description": "Source Control: proposed engineering workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Engineering",
+  "name": "Developer Portal",
+  "description": "Developer Portal: proposed engineering workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Engineering",
+  "name": "Sandbox",
+  "description": "Sandbox: proposed engineering workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Engineering",
+  "name": "Infrastructure Lab",
+  "description": "Infrastructure Lab: proposed engineering workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Connectivity",
+  "name": "API Gateway",
+  "description": "Validate identity, authorization, quotas, schemas and routing; preserve Book OS authority."
+ },
+ {
+  "group": "Connectivity",
+  "name": "Request Router",
+  "description": "Request Router: proposed connectivity workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Connectivity",
+  "name": "API Circuit Board",
+  "description": "API Circuit Board: proposed connectivity workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Connectivity",
+  "name": "Service Mesh",
+  "description": "Service Mesh: proposed connectivity workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Connectivity",
+  "name": "Event OS",
+  "description": "Event OS: proposed connectivity workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Connectivity",
+  "name": "Queue OS",
+  "description": "Queue OS: proposed connectivity workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Connectivity",
+  "name": "Streams",
+  "description": "Streams: proposed connectivity workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Connectivity",
+  "name": "Webhooks",
+  "description": "Webhooks: proposed connectivity workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Connectivity",
+  "name": "Connector OS",
+  "description": "Connector OS: proposed connectivity workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Connectivity",
+  "name": "Protocol OS",
+  "description": "Protocol OS: proposed connectivity workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Connectivity",
+  "name": "Integration Studio",
+  "description": "Integration Studio: proposed connectivity workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Connectivity",
+  "name": "Integration Canvas",
+  "description": "Integration Canvas: proposed connectivity workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Connectivity",
+  "name": "Data Federation",
+  "description": "Governed read access, lineage, masking and ownership; no cross-domain direct writes."
+ },
+ {
+  "group": "Connectivity",
+  "name": "Backend Virtualization",
+  "description": "Backend Virtualization: proposed connectivity workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Data",
+  "name": "Data OS",
+  "description": "Data OS: proposed data workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Data",
+  "name": "Database Universe",
+  "description": "Database Universe: proposed data workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Data",
+  "name": "Schema Workbench",
+  "description": "Schema Workbench: proposed data workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Data",
+  "name": "DataFlow",
+  "description": "DataFlow: proposed data workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Data",
+  "name": "DataGraph",
+  "description": "DataGraph: proposed data workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Data",
+  "name": "Storage",
+  "description": "Storage: proposed data workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Data",
+  "name": "Cache",
+  "description": "Cache: proposed data workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Data",
+  "name": "Search Index",
+  "description": "Search Index: proposed data workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Data",
+  "name": "Data Passport",
+  "description": "Data Passport: proposed data workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Data",
+  "name": "Lineage",
+  "description": "Lineage: proposed data workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Intelligence",
+  "name": "SuperGraph",
+  "description": "Index resource dependencies and support impact analysis."
+ },
+ {
+  "group": "Intelligence",
+  "name": "Infrastructure Genome",
+  "description": "Versioned declarative platform manifest with capabilities, dependencies and policies."
+ },
+ {
+  "group": "Intelligence",
+  "name": "Agent OS",
+  "description": "Scoped AI tools, approvals, audit and execution budgets."
+ },
+ {
+  "group": "Intelligence",
+  "name": "AI Engineering Workstation",
+  "description": "AI Engineering Workstation: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Intelligence",
+  "name": "Chronos",
+  "description": "Compare versioned configuration and deployment history."
+ },
+ {
+  "group": "Intelligence",
+  "name": "Matrix",
+  "description": "Matrix: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Intelligence",
+  "name": "Universe",
+  "description": "Universe: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Intelligence",
+  "name": "Capacity Simulator",
+  "description": "Capacity Simulator: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Intelligence",
+  "name": "InfraMind",
+  "description": "InfraMind: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Intelligence",
+  "name": "ContractMind",
+  "description": "ContractMind: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Intelligence",
+  "name": "FlowMind",
+  "description": "FlowMind: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Intelligence",
+  "name": "TraceMind",
+  "description": "TraceMind: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Intelligence",
+  "name": "CostMind",
+  "description": "CostMind: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Intelligence",
+  "name": "SchemaMind",
+  "description": "SchemaMind: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Intelligence",
+  "name": "DeployMind",
+  "description": "DeployMind: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Intelligence",
+  "name": "SecureMind",
+  "description": "SecureMind: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Intelligence",
+  "name": "CapacityMind",
+  "description": "CapacityMind: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Intelligence",
+  "name": "ConnectMind",
+  "description": "ConnectMind: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Intelligence",
+  "name": "RecoveryMind",
+  "description": "RecoveryMind: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Intelligence",
+  "name": "CodeMind",
+  "description": "CodeMind: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Operations",
+  "name": "Telemetry OS",
+  "description": "Telemetry OS: proposed operations workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Operations",
+  "name": "Performance Observatory",
+  "description": "Performance Observatory: proposed operations workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Operations",
+  "name": "Transaction Explorer",
+  "description": "Transaction Explorer: proposed operations workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Operations",
+  "name": "Event Intelligence",
+  "description": "Event Intelligence: proposed operations workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Operations",
+  "name": "Deployment Flight Deck",
+  "description": "Deployment Flight Deck: proposed operations workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Operations",
+  "name": "Recovery OS",
+  "description": "Recovery OS: proposed operations workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Operations",
+  "name": "Cloud OS",
+  "description": "Cloud OS: proposed operations workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Operations",
+  "name": "Container OS",
+  "description": "Container OS: proposed operations workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Operations",
+  "name": "Runtime OS",
+  "description": "Runtime OS: proposed operations workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Operations",
+  "name": "Economics OS",
+  "description": "Economics OS: proposed operations workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Operations",
+  "name": "Control Rooms",
+  "description": "Control Rooms: proposed operations workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Operations",
+  "name": "Device Gateway",
+  "description": "Enroll devices, authenticate, queue offline actions and synchronize idempotently."
+ },
+ {
+  "group": "Operations",
+  "name": "Edge OS",
+  "description": "Edge OS: proposed operations workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Governance",
+  "name": "Identity OS",
+  "description": "Identity OS: proposed governance workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Governance",
+  "name": "Policy Engine",
+  "description": "Policy Engine: proposed governance workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Governance",
+  "name": "Passport Center",
+  "description": "Passport Center: proposed governance workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Governance",
+  "name": "Security OS",
+  "description": "Security OS: proposed governance workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Governance",
+  "name": "Secrets OS",
+  "description": "Secrets OS: proposed governance workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Governance",
+  "name": "Audit Center",
+  "description": "Audit Center: proposed governance workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Governance",
+  "name": "Permission Matrix",
+  "description": "Permission Matrix: proposed governance workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Governance",
+  "name": "Registry OS",
+  "description": "Registry OS: proposed governance workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Governance",
+  "name": "Configuration OS",
+  "description": "Configuration OS: proposed governance workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Ecosystem",
+  "name": "Capability Cloud",
+  "description": "Capability Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Ecosystem",
+  "name": "Integration Exchange",
+  "description": "Publish approved reusable components with versioned contracts and access controls."
+ },
+ {
+  "group": "Ecosystem",
+  "name": "API Exchange",
+  "description": "API Exchange: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Ecosystem",
+  "name": "Partner Portal",
+  "description": "Partner Portal: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Ecosystem",
+  "name": "Partner OS",
+  "description": "Partner OS: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Ecosystem",
+  "name": "Assembly Engine",
+  "description": "Assembly Engine: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Ecosystem",
+  "name": "Booking Cloud",
+  "description": "Booking Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Ecosystem",
+  "name": "Customer Cloud",
+  "description": "Customer Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Ecosystem",
+  "name": "Service Cloud",
+  "description": "Service Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Ecosystem",
+  "name": "Dispatch Cloud",
+  "description": "Dispatch Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Ecosystem",
+  "name": "Advertising Cloud",
+  "description": "Advertising Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Ecosystem",
+  "name": "Commerce Cloud",
+  "description": "Commerce Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Ecosystem",
+  "name": "Payment Cloud",
+  "description": "Payment Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Ecosystem",
+  "name": "Communication Cloud",
+  "description": "Communication Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Ecosystem",
+  "name": "Location Cloud",
+  "description": "Location Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Ecosystem",
+  "name": "Intelligence Cloud",
+  "description": "Intelligence Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Ecosystem",
+  "name": "Partner Cloud",
+  "description": "Partner Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Ecosystem",
+  "name": "Inventory Cloud",
+  "description": "Inventory Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Ecosystem",
+  "name": "Referral Cloud",
+  "description": "Referral Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Ecosystem",
+  "name": "Identity Cloud",
+  "description": "Identity Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Ecosystem",
+  "name": "Analytics Cloud",
+  "description": "Analytics Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+ },
+ {
+  "group": "Ecosystem",
+  "name": "Device Cloud",
+  "description": "Device Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+ }
+];
+
+export const IC_ROADMAP = [
+  { phase: 'P0', name: 'Registry, shell, identity, Book OS contract inventory', state: 'DONE in Service OS form — this console (registry + crosswalk + contract inventory) and the Area 146 shell are live; identity is the Service OS role system (Rule Zero tiers), not a new identity store' },
+  { phase: 'P1', name: 'API gateway, event engine, telemetry', state: 'PARTIAL — shared Pepper/API gateway live; Event Contract v1 adopted as the standard with P-179 eventKey dedupe as first implementation; durable outbox/DLQ/replay fabric NOT BUILT; telemetry = health endpoints + OPS sweeps, no unified plane' },
+  { phase: 'P2', name: 'Interface Forge, Backend Factory, partner onboarding and SDK', state: 'NOT BUILT — Publisher SDK gate spec adopted (P-179); Partner Passport spec adopted, enforcement not built; partners 0, no onboarding' },
+  { phase: 'P3', name: 'Device gateway, marketplace, digital twin', state: 'NOT BUILT — device identity/lifecycle is a named gate; Digital Twin stays PLANNED until Equipment Passport + event history are real' },
+  { phase: 'P4', name: 'Scoped AI and automation', state: 'PARTIAL — Speedy (customer) + Pepper (staff) run scoped today under the AI authority redlines; no autonomous production changes' },
+];
+
+export const IC_CATALOG_NOTE = 'The InterConnect architecture catalog (Ramone, 2026-12-17) names 125 proposed workspaces across 9 groups. They are roadmap vocabulary — PROPOSED, not live systems. The verified truth about what exists is the 19-system crosswalk and the 12-node registry above: where a catalog name resembles a live system, the crosswalk status governs. Resource addresses follow ic://top-speed/production/<owner>/<resource>/v1; the architecture ICP envelope (eventId, eventType, source, destination, tenantId, correlationId, schemaVersion, timestamp, payload) maps onto Event Contract v1 as adopted in this console.';
 
 export const IC_REDLINES = [
   'Single authority: InterConnect never stores its own customers, bookings, jobs, orders, referrals or notifications. Every record lives in its owning Service OS system.',
@@ -217,4 +923,4 @@ export const IC_GATES = [
   'Digital Twin stays PLANNED until Equipment Passport + event history are real',
 ];
 
-export const IC_HONEST_STATE = 'InterConnect OS 5.0 live as the registry + governance layer inside Service OS (Area 146): 19 named systems crosswalked with honest statuses (1 LIVE scope-limited, 16 PARTIAL, 1 PLANNED, 1 CONFLICT-GOVERNED), the canonical 12-node registry, Event Contract v1 adopted as the standard, Partner Passport + Consent Gate spec adopted, the SuperExchange redline written into the registry, and the Speed Home readiness checklist published. No parallel store, no new database, no spend, no printing, no partners (0), no locations (0). The Python/SQLite codex is reference-only.';
+export const IC_HONEST_STATE = 'InterConnect OS 5.0 live as the registry + governance layer inside Service OS (Area 146): 19 named systems crosswalked with honest statuses (1 LIVE scope-limited, 16 PARTIAL, 1 PLANNED, 1 CONFLICT-GOVERNED), the canonical 12-node registry, Event Contract v1 adopted as the standard, Partner Passport + Consent Gate spec adopted, the SuperExchange redline written into the registry, and the Speed Home readiness checklist published. Speed Home console live at /speed-home (2026-12-17 night): campaign taxonomy, channels, creative inventory, QR tracking model and consent controls as an operating surface — printed 0, distributed 0, stations 0. No parallel store, no new database, no spend, no printing, no partners (0), no locations (0). The Python/SQLite codex is reference-only.';
