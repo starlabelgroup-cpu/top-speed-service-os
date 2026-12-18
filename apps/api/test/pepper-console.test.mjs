@@ -1,15 +1,16 @@
 /**
  * Pepper — Systems Manager console drills (2026-11-18).
  *
- * Ramone: "I need pepper/muze agent working inside work station as
- * systems manager reporting to me Ramone Williams." This harness
+ * The Owner: "I need pepper/muze agent working inside work station as
+ * systems manager reporting to me." (Owner's name updated to
+ * "Top Speed Appliance team" per his 2026-12-18 directive.) This harness
  * exercises the duty post (routes/pepperConsole.js + services/
  * pepperConsole.js + the PepperReport log) end to end over HTTP:
  *  - the staff gate on all three endpoints: anonymous 401,
  *    customers 403, staff 200;
  *  - the status aggregate's shape and honesty: the identity block
- *    (Pepper, the Systems Manager title, reports to Ramone
- *    Williams, the 2026-11-10 authority limits, Rule Zero, and the
+ *    (Pepper, the Systems Manager title, reports to Top Speed
+ *    Appliance team, the 2026-11-10 authority limits, Rule Zero, and the
  *    owner's 2026-11-18 staff-authority directive with its exact
  *    escalation wording), and
  *    every section read from the real systems — payments config,
