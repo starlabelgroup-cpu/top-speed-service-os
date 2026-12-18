@@ -1,0 +1,249 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ad Updates OS — Top Speed Service OS</title><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/gloss.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#07070c;color:#f2f2f5}
+a{color:#ff5b64}
+header{padding:0 18px 16px;background:linear-gradient(180deg,#101016,#07070c);border-bottom:1px solid #2c2c34}
+.emblem{display:flex;align-items:center;gap:12px;background:#000;border-bottom:3px solid #e5161a;margin:0 -18px;padding:12px 18px}
+.emblem .band{background:#e5161a;color:#fff;font-weight:900;letter-spacing:.14em;padding:8px 16px;border-radius:8px;font-size:15px;border:1px solid #ff7a80}
+.emblem .sub{color:#b9b9c4;font-size:12px;letter-spacing:.08em}
+h1{margin:16px 0 4px;font-size:30px}h1 .red{color:#ff4d57}
+.sub2{color:#b9b9c4;margin:0 0 6px;font-size:13px;line-height:1.5}
+.pill{display:inline-block;border:1px solid #3a3a44;border-radius:999px;padding:3px 10px;font-size:11px;color:#d8d8e0;background:#14141c;margin:2px 4px 2px 0}
+.pill.ok{border-color:#2e7d32;color:#8fe388}.pill.warn{border-color:#8a6d1a;color:#ffd166}.pill.bad{border-color:#8a1a20;color:#ff8a90}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px 0}
+nav.tabs button{display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:12px;border:1px solid #3a3a44;background:#14141c;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+nav.tabs button.on{background:#e5161a;border-color:#e5161a}
+nav.tabs button svg{width:16px;height:16px;flex:none}
+main{padding:16px 18px;max-width:1240px;margin:auto}
+.panel{display:none}.panel.on{display:block}
+.card{background:#121218;border:1px solid #34343e;border-radius:14px;padding:14px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}
+.kpi{font-size:30px;font-weight:800;color:#fff}.kpi.red{color:#ff4d57}.kpi.green{color:#8fe388}
+.klabel{color:#b9b9c4;font-size:12px;letter-spacing:.06em}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{border-bottom:1px solid #26262e;padding:8px;vertical-align:top;text-align:left}
+th{color:#b9b9c4;letter-spacing:.05em;font-size:11px}
+.chip{display:inline-block;border:1px solid #3a3a44;border-radius:8px;padding:2px 8px;font-size:11px;margin:1px 3px 1px 0;background:#0c0c12}
+.chip.door{border-color:#5a1a1e;color:#ffb3b8}.chip.lay{border-color:#23405e;color:#a8cdf5}
+button.act{padding:8px 12px;border-radius:10px;border:1px solid #3a3a44;background:#1a1a22;color:#fff;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+button.act.red{background:#e5161a;border-color:#e5161a}
+button.act:disabled{opacity:.45;cursor:default}
+select,input[type=search]{padding:10px;border-radius:10px;border:1px solid #3a3a44;background:#0e0e14;color:#fff;font:inherit;font-size:12.5px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#555;margin-right:7px}
+.dot.g{background:#57d95e}.dot.a{background:#ffd166}.dot.r{background:#ff4d57}
+.stage{border:1px dashed #3a3a44;border-radius:12px;padding:10px;margin-top:10px;background:#0a0a10;overflow:hidden}
+.stage:empty{display:none}
+small{color:#b9b9c4;line-height:1.5}
+.warn{color:#ffd166;font-weight:700}.err{color:#ff8a90}
+.adcard h3{margin:0 0 4px;font-size:16px}
+.adcard .meta{font-size:12px;color:#b9b9c4;line-height:1.7}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+</style></head>
+<body>
+<header>
+  <div class="emblem"><span class="band">TOP SPEED APPLIANCE</span><span class="sub">AD UPDATES OS &middot; AREA 156 &middot; STAFF CONSOLE</span></div>
+  <h1>Ad Updates <span class="red">OS</span></h1>
+  <p class="sub2">The operating console for the whole Ad Updates system (Area 153) &mdash; the placements network, the live ad inventory, and the streaming feed, in one place. Registry data is read live from Area 153 at request time: new creatives appear here with no code change. Advertising stays off customer surfaces; this console is staff-side in the Appliance Manager workstation.</p>
+  <span class="pill" id="authPill">checking sign-in&hellip;</span>
+  <span class="pill" id="feedPill">feed: probing&hellip;</span>
+  <span class="pill">Rotation <span id="rotSecs">&mdash;</span>s</span>
+  <p style="margin:10px 0 0"><a href="/applianceman">&larr; Appliance Manager</a> &middot; <a href="/tops-updates">Tops Updates creative studio (Area 153)</a> &middot; <a href="/adstream-os">AdStream OS (Area 139)</a> &middot; <a href="/two-way-marketing">Two-Way Marketing (Area 154)</a></p>
+</header>
+<nav class="tabs" role="tablist">
+  <button class="on" data-tab="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10"/></svg>Overview</button>
+  <button data-tab="ads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Ads Manager</button>
+  <button data-tab="placements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Placements</button>
+  <button data-tab="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11a9 9 0 0 1 9-9M4 4a16 16 0 0 1 16 16" /><circle cx="5" cy="19" r="2" fill="currentColor"/></svg>Feed Health</button>
+</nav>
+<main>
+  <div class="card" id="signinCard" style="display:none"><b class="warn">Staff sign-in required.</b><br><small>The network overview and the full registry are staff-gated. Sign in through <a href="/applianceman">Appliance Manager</a>, then reload this page. Public feed probes below still run signed out.</small></div>
+
+  <section class="panel on" id="panel-overview">
+    <div class="grid">
+      <div class="card"><div class="klabel">STATIC PLACEMENTS (VERIFIED CENSUS)</div><div class="kpi red" id="kSlots">&mdash;</div><small id="kSlotsNote">production-byte census</small></div>
+      <div class="card"><div class="klabel">ACTIVE ADS STREAMING (LIVE REGISTRY)</div><div class="kpi green" id="kActive">&mdash;</div><small id="kActiveNote">read live from Area 153</small></div>
+      <div class="card"><div class="klabel">REGISTRY PLACEMENTS</div><div class="kpi" id="kPlacements">&mdash;</div><small>placement definitions in TU_PLACEMENTS</small></div>
+      <div class="card"><div class="klabel">RECORDED IMPRESSIONS / CLICKS</div><div class="kpi" id="kEvents">&mdash;</div><small>real recorded events only &mdash; no invented numbers</small></div>
+    </div>
+    <div class="card"><h2 style="margin-top:0">Placements by surface family</h2><div id="famTable">Loading the network overview&hellip;</div></div>
+    <div class="card"><h2 style="margin-top:0">Inventory shape (live)</h2><div id="invShape">Loading&hellip;</div></div>
+    <div class="card"><h2 style="margin-top:0">Platform coverage &mdash; where the ads land</h2><div id="landTable">Loading&hellip;</div><small>Grouped live by each creative&rsquo;s landing page. Per-platform app + portal ads (Appliance Connect, Connect Pro, Appliance Pro, Appliance X, Appliance Fix, Pepper Lists, the Flywheel/Ad Share set) appear here automatically as they land in the registry. <b>No promo creatives exist for the exclusion list</b> &mdash; Appliance Manager app, Top Speed Field Pro, Network Pro, Top Speed FieldOS, Turbo Vault (Owner, 2026-12-18).</small></div>
+  </section>
+
+  <section class="panel" id="panel-ads">
+    <div class="toolbar">
+      <input type="search" id="adSearch" placeholder="Search headline, key, landing&hellip;" size="30">
+      <select id="fStatus" aria-label="Status filter"></select>
+      <select id="fDoor" aria-label="Door filter"></select>
+      <select id="fLayout" aria-label="Layout filter"></select>
+      <select id="fPlacement" aria-label="Placement filter"></select>
+      <button class="act" id="adReload">Reload registry</button>
+      <span class="pill" id="adCount"></span>
+    </div>
+    <div id="adList">Loading the live registry&hellip;</div>
+  </section>
+
+  <section class="panel" id="panel-placements">
+    <div class="card"><h2 style="margin-top:0">Placement registry (live, Area 153)</h2><div id="plTable">Loading&hellip;</div></div>
+    <div class="card"><h2 style="margin-top:0">Layout set</h2><div id="layTable">Loading&hellip;</div></div>
+    <div class="card"><h2 style="margin-top:0">Delivery rules &amp; exclusions</h2><div id="exclList">Loading&hellip;</div></div>
+  </section>
+
+  <section class="panel" id="panel-feed">
+    <div class="toolbar"><button class="act red" id="probeBtn">Re-probe all feeds</button><span class="pill" id="probeWhen"></span></div>
+    <div class="card"><h2 style="margin-top:0">Live feed probes</h2><div id="probeTable">Probing&hellip;</div>
+    <small>Probes hit the real endpoints from this page: the AdStream delivery feed per placement, the Tops Updates fallback feed, the registry, both health endpoints, the door-isolation pair (PM rectangle with and without door=pm), and the partner feed, which must answer <b>serving: false</b> (fail dark) while the approved-partner registry is empty.</small></div>
+    <div class="card"><h2 style="margin-top:0">Live rotation &mdash; the real embed, streaming now</h2>
+    <div class="stage" id="liveStage"></div>
+    <small>This stage is a real Ad Updates footer slot filled by the production embed (tops-updates-embed.js) &mdash; the same code customers get. It rotates on the live cycle. If the feed were empty it would render nothing (fail dark).</small></div>
+  </section>
+</main>
+<script>
+function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function token(){try{return localStorage.getItem('tsos_token')||'';}catch(e){return '';}}
+function staffFetch(path,opts){var o=opts||{};o.headers=Object.assign({},o.headers||{},{'Authorization':'Bearer '+token()});return fetch(path,o);}
+var OVERVIEW=null, ADMIN=null;
+/* tabs */
+[].forEach.call(document.querySelectorAll('nav.tabs button'),function(b){b.onclick=function(){
+  [].forEach.call(document.querySelectorAll('nav.tabs button'),function(x){x.classList.toggle('on',x===b);});
+  [].forEach.call(document.querySelectorAll('.panel'),function(p){p.classList.toggle('on',p.id==='panel-'+b.getAttribute('data-tab'));});
+};});
+function pill(id,txt,cls){var e=document.getElementById(id);if(e){e.textContent=txt;e.className='pill '+(cls||'');}}
+function loadOverview(){
+  if(!token()){document.getElementById('signinCard').style.display='block';pill('authPill','signed out — staff data locked','warn');}
+  staffFetch('/api/v1/ad-updates-os/overview').then(function(r){
+    if(r.status===401){document.getElementById('signinCard').style.display='block';pill('authPill','signed out — staff data locked','warn');throw new Error('401');}
+    return r.json();
+  }).then(function(j){
+    OVERVIEW=j.data;pill('authPill','staff session active','ok');
+    document.getElementById('rotSecs').textContent=OVERVIEW.rotateSeconds;
+    var c=OVERVIEW.census,inv=OVERVIEW.inventory;
+    document.getElementById('kSlots').textContent=c.totalStaticSlots.toLocaleString('en-US');
+    document.getElementById('kSlotsNote').textContent=c.totalStaticSlotsLabel+' · verified '+c.verifiedAt+' · '+c.source;
+    document.getElementById('kActive').textContent=inv.active;
+    document.getElementById('kActiveNote').textContent='of '+inv.total+' creatives in the live registry';
+    document.getElementById('kPlacements').textContent=OVERVIEW.placements.length;
+    document.getElementById('kEvents').textContent=inv.impressions.toLocaleString('en-US')+' / '+inv.clicks.toLocaleString('en-US');
+    var rows=c.families.map(function(f){return '<tr><td><b>'+esc(f.name)+'</b><br><small>'+esc(f.note)+'</small></td><td>'+(f.pages==null?'—':f.pages)+'</td><td>'+(f.staticSlots==null?'—':f.staticSlots.toLocaleString('en-US'))+'</td><td>'+esc(f.delivery)+'</td><td>'+esc(f.state)+(f.countedIn?' (counted in '+esc(f.countedIn)+')':'')+'</td></tr>';}).join('');
+    document.getElementById('famTable').innerHTML='<table><tr><th>Surface family</th><th>Pages</th><th>Static slots</th><th>Delivery</th><th>State</th></tr>'+rows+'</table>';
+    var chips=function(obj){return Object.keys(obj||{}).map(function(k){return '<span class="chip">'+esc(k)+': <b>'+obj[k]+'</b></span>';}).join(' ')||'<small>none</small>';};
+    document.getElementById('invShape').innerHTML='<p><span class="klabel">BY STATUS</span><br>'+chips(inv.byStatus)+'</p><p><span class="klabel">BY DOOR</span><br>'+chips(inv.byDoor)+'</p><p><span class="klabel">BY LAYOUT</span><br>'+chips(inv.byLayout)+'</p>'+(inv.matrix?'<p><small>Matrix inventory (console/library only, never streams): '+esc(JSON.stringify(inv.matrix.counts))+'</small></p>':'');
+    document.getElementById('landTable').innerHTML='<table><tr><th>Landing</th><th>Creatives</th><th>Active</th></tr>'+inv.byLanding.map(function(l){return '<tr><td>'+esc(l.landing)+'</td><td>'+l.total+'</td><td>'+l.active+'</td></tr>';}).join('')+'</table>';
+    document.getElementById('plTable').innerHTML='<table><tr><th>Placement</th><th>Surface</th><th>Layouts</th><th>Status</th></tr>'+OVERVIEW.placements.map(function(p){return '<tr><td><b>'+esc(p.id)+'</b><br><small>'+esc(p.name)+'</small></td><td><small>'+esc(p.surface)+'</small></td><td>'+(p.layouts||[]).map(function(l){return '<span class="chip lay">'+esc(l)+'</span>';}).join('')+'</td><td>'+esc(p.status||'live')+'</td></tr>';}).join('')+'</table>';
+    document.getElementById('layTable').innerHTML='<table><tr><th>Layout</th><th>Spec</th></tr>'+OVERVIEW.layouts.map(function(l){return '<tr><td><b>'+esc(l.id)+'</b><br><small>'+esc(l.name)+'</small></td><td><small>'+esc(l.spec)+'</small></td></tr>';}).join('')+'</table>';
+    document.getElementById('exclList').innerHTML=(OVERVIEW.feed.exclusions||[]).map(function(x){return '<p><span class="dot a"></span>'+esc(x)+'</p>';}).join('')+'<p><small>'+esc(OVERVIEW.feed.doorIsolation)+' '+esc(OVERVIEW.feed.failDark)+'</small></p>';
+  }).catch(function(e){if(String(e.message)!=='401'){document.getElementById('famTable').innerHTML='<span class="err">Overview unavailable — retry.</span>';}});
+}
+/* ---------------- Ads Manager ---------------- */
+function promoDoors(p){if(Array.isArray(p.doors)&&p.doors.length)return p.doors;if(p.door)return [p.door];return ['customer'];}
+function fillFilters(){
+  if(!ADMIN)return;
+  var promos=ADMIN.promos||[];
+  var set=function(id,vals,all){var el=document.getElementById(id);var cur=el.value;el.innerHTML='<option value="">'+all+'</option>'+vals.map(function(v){return '<option value="'+esc(v)+'">'+esc(v)+'</option>';}).join('');el.value=cur;};
+  var uniq=function(fn){var m={};promos.forEach(function(p){fn(p).forEach(function(v){m[v]=1;});});return Object.keys(m).sort();};
+  set('fStatus',uniq(function(p){return [p.status||''];}),'All statuses');
+  set('fDoor',uniq(function(p){return promoDoors(p);}),'All doors');
+  set('fLayout',uniq(function(p){return p.layouts||[];}),'All layouts');
+  set('fPlacement',uniq(function(p){return p.placements||[];}),'All placements');
+}
+function renderAds(){
+  if(!ADMIN)return;
+  var q=(document.getElementById('adSearch').value||'').toLowerCase();
+  var fs=document.getElementById('fStatus').value,fd=document.getElementById('fDoor').value,fl=document.getElementById('fLayout').value,fp=document.getElementById('fPlacement').value;
+  var list=(ADMIN.promos||[]).filter(function(p){
+    if(fs&&p.status!==fs)return false;
+    if(fd&&promoDoors(p).indexOf(fd)<0)return false;
+    if(fl&&(p.layouts||[]).indexOf(fl)<0)return false;
+    if(fp&&(p.placements||[]).indexOf(fp)<0)return false;
+    if(q&&(String(p.headline||'')+' '+(p.key||'')+' '+(p.ctaUrl||'')).toLowerCase().indexOf(q)<0)return false;
+    return true;
+  });
+  document.getElementById('adCount').textContent=list.length+' of '+(ADMIN.promos||[]).length+' creatives';
+  document.getElementById('adList').innerHTML=list.map(function(p){
+    var doors=promoDoors(p);
+    var btns='';
+    if(p.status==='active')btns='<button class="act" data-status="paused" data-id="'+esc(p.id)+'">Pause</button>';
+    if(p.status==='paused'||p.status==='draft')btns='<button class="act red" data-status="active" data-id="'+esc(p.id)+'">Activate</button>';
+    if(p.status!=='archived')btns+=' <button class="act" data-status="archived" data-id="'+esc(p.id)+'">Archive</button>';
+    return '<div class="card adcard"><h3>'+esc(p.headline||'(no headline)')+'</h3>'
+      +'<div class="meta">key <b>'+esc(p.key||p.id)+'</b> · status <b>'+esc(p.status)+'</b> · priority '+esc(p.priority==null?'—':p.priority)+' · impressions '+esc(p.impressions||0)+' · clicks '+esc(p.clicks||0)+'<br>'
+      +(p.subline?'subline: '+esc(p.subline)+'<br>':'')
+      +'CTA: <b>'+esc(p.ctaText||'Learn More')+'</b> &rarr; <a href="'+esc(p.ctaUrl||'#')+'" target="_blank" rel="noopener">'+esc(p.ctaUrl||'')+'</a><br>'
+      +'doors: '+doors.map(function(d){return '<span class="chip door">'+esc(d)+'</span>';}).join('')
+      +' layouts: '+(p.layouts||[]).map(function(l){return '<span class="chip lay">'+esc(l)+'</span>';}).join('')
+      +' placements: '+(p.placements||[]).map(function(l){return '<span class="chip">'+esc(l)+'</span>';}).join('')
+      +'</div><div class="toolbar"><button class="act" data-preview="'+esc(p.id)+'">Live preview (real embed)</button>'+btns+'</div>'
+      +'<div class="stage" id="stage-'+esc(p.id)+'"></div></div>';
+  }).join('')||'<div class="card">No creatives match the filters.</div>';
+  [].forEach.call(document.querySelectorAll('[data-preview]'),function(b){b.onclick=function(){togglePreview(b.getAttribute('data-preview'));};});
+  [].forEach.call(document.querySelectorAll('[data-status]'),function(b){b.onclick=function(){setStatus(b.getAttribute('data-id'),b.getAttribute('data-status'),b);};});
+}
+function togglePreview(id){
+  var st=document.getElementById('stage-'+id);if(!st)return;
+  if(st.getAttribute('data-open')==='1'){st.innerHTML='';st.removeAttribute('data-open');return;}
+  var p=(ADMIN.promos||[]).filter(function(x){return x.id===id;})[0];if(!p)return;
+  var placement=(p.placements||['footer'])[0],layout=(p.layouts||['card'])[0],door=promoDoors(p)[0];
+  st.setAttribute('data-open','1');
+  st.innerHTML='<small>Live embed slot — placement <b>'+esc(placement)+'</b> · layout <b>'+esc(layout)+'</b> · door <b>'+esc(door)+'</b>. The production embed fills this slot with the real streaming set for that configuration (this creative is in the set while active); it rotates every '+(OVERVIEW?OVERVIEW.rotateSeconds:12)+'s.</small><div data-tu-slot style="margin-top:8px"></div>';
+  var slot=st.querySelector('[data-tu-slot]');
+  slot.setAttribute('data-tops-updates','');slot.setAttribute('data-placement',placement);slot.setAttribute('data-layout',layout);if(door)slot.setAttribute('data-door',door);
+}
+function setStatus(id,status,btn){
+  btn.disabled=true;
+  staffFetch('/api/v1/tops-updates/promos/'+encodeURIComponent(id)+'/status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:status})})
+  .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+  .then(function(res){if(!res.ok){alert('Status change failed: '+((res.j&&res.j.error)||'unknown'));btn.disabled=false;return;}loadAdmin();})
+  .catch(function(){alert('Status change failed — network.');btn.disabled=false;});
+}
+function loadAdmin(){
+  staffFetch('/api/v1/tops-updates/admin').then(function(r){if(!r.ok)throw new Error(String(r.status));return r.json();})
+  .then(function(j){ADMIN=j.data;fillFilters();renderAds();})
+  .catch(function(){document.getElementById('adList').innerHTML='<div class="card"><span class="err">Registry unavailable signed out.</span> <small>Sign in through Appliance Manager, then reload.</small></div>';});
+}
+['adSearch','fStatus','fDoor','fLayout','fPlacement'].forEach(function(id){document.getElementById(id).addEventListener('input',renderAds);document.getElementById(id).addEventListener('change',renderAds);});
+document.getElementById('adReload').onclick=function(){loadAdmin();};
+/* ---------------- Feed Health probes ---------------- */
+var PROBES=[
+ ['Tops Updates health','/api/v1/tops-updates/health',function(d){return d&&d.status==='ok'?'ok — '+d.active+' active of '+d.promos+' promos':'unexpected';}],
+ ['AdStream OS health','/api/v1/adstream-os/health',function(d){return d?'ok — '+(d.name||'AdStream OS'):'unexpected';}],
+ ['Delivery feed · footer','/api/v1/adstream-os/tops-updates/feed?placement=footer',function(d){return d?d.count+' promos · rotate '+d.rotateSeconds+'s':'unexpected';}],
+ ['Delivery feed · home card','/api/v1/adstream-os/tops-updates/feed?placement=home&layout=card',function(d){return d?d.count+' promos':'unexpected';}],
+ ['Delivery feed · home leaderboard','/api/v1/adstream-os/tops-updates/feed?placement=home&layout=leaderboard',function(d){return d?d.count+' promos':'unexpected';}],
+ ['Door isolation · PM door','/api/v1/adstream-os/tops-updates/feed?placement=home&layout=medium-rectangle&door=pm',function(d){if(!d)return 'unexpected';var bad=(d.promos||[]).filter(function(p){return (p.doors||[]).indexOf('pm')<0;});return d.count+' promos · '+(bad.length?('LEAK: '+bad.length+' non-PM promos'):'all PM-door');}],
+ ['Door isolation · no door (PM price leak check)','/api/v1/adstream-os/tops-updates/feed?placement=home&layout=medium-rectangle',function(d){if(!d)return 'unexpected';var leak=(d.promos||[]).filter(function(p){var ds=p.doors||[];return ds.length===1&&ds[0]==='pm';});return d.count+' promos · '+(leak.length?('LEAK: '+leak.length+' PM-only promos served without the PM door'):'no PM-only creative leaks');}],
+ ['Fallback feed · PulseStream video','/api/v1/tops-updates/active?placement=pulsestream-video&layout=video',function(d){return d?d.count+' promos':'unexpected';}],
+ ['Placement registry','/api/v1/tops-updates/registry',function(d){return d?(d.placements||[]).length+' placements · '+(d.targeting&&d.targeting.cities?d.targeting.cities.length:0)+' city targets':'unexpected';}],
+ ['Partner feed · fail-dark check','/api/v1/tops-updates/partner-feed',function(d){return d?('serving: '+d.serving+' · partners live '+d.partnersLive+(d.serving===false?' · FAIL DARK OK':' · UNEXPECTED — PARTNER SERVING LIVE')):'unexpected';}],
+ ['Embed script','https://topspeedserviceos.com/tops-updates-embed.js',function(d){return 'served';}]
+];
+function runProbes(){
+  var tbl=document.getElementById('probeTable');tbl.innerHTML='Probing&hellip;';
+  var results=[];
+  var chain=Promise.resolve();
+  PROBES.forEach(function(pr){
+    chain=chain.then(function(){
+      var t0=performance.now();
+      return fetch(pr[1],{cache:'no-store'}).then(function(r){
+        var ms=Math.round(performance.now()-t0);
+        if(pr[1].indexOf('embed.js')>0){results.push([pr[0],pr[1],r.status,ms,r.ok?'served':'NOT SERVED',r.ok?'g':'r']);return null;}
+        return r.json().then(function(j){var d=j.data||{};var verdict=pr[2](d);var bad=/LEAK|UNEXPECTED/.test(verdict);results.push([pr[0],pr[1],r.status,ms,verdict,bad?'r':(r.ok?'g':'a')]);});
+      }).catch(function(){results.push([pr[0],pr[1],'—',Math.round(performance.now()-t0),'unreachable','r']);});
+    });
+  });
+  chain.then(function(){
+    tbl.innerHTML='<table><tr><th>Probe</th><th>HTTP</th><th>ms</th><th>Result</th></tr>'+results.map(function(r){return '<tr><td><span class="dot '+r[5]+'"></span><b>'+esc(r[0])+'</b><br><small>'+esc(r[1])+'</small></td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td><td>'+esc(r[4])+'</td></tr>';}).join('')+'</table>';
+    var bad=results.filter(function(r){return r[5]==='r';}).length;
+    pill('feedPill',bad?('feed: '+bad+' probe(s) failing'):'feed: all probes green',bad?'bad':'ok');
+    document.getElementById('probeWhen').textContent='probed '+new Date().toLocaleTimeString('en-US');
+  });
+}
+document.getElementById('probeBtn').onclick=runProbes;
+/* live rotation stage: a real footer slot for the production embed */
+(function(){var st=document.getElementById('liveStage');var d=document.createElement('div');d.setAttribute('data-tops-updates','');d.setAttribute('data-placement','footer');d.setAttribute('data-layout','footer-banner');st.appendChild(d);})();
+loadOverview();loadAdmin();runProbes();
+</script>
+<script async src="https://topspeedserviceos.com/tops-updates-embed.js" data-footer="off"></script>
+</body></html>

@@ -2076,6 +2076,18 @@ export const SYSTEM_MAP_AREAS = [
     related: ['tops-updates','two-way-marketing','super-ads','applianceman'],
     keywords: ['appliance express','shops','stores','shop directory','appliance plus store','connected shops','area 155'],
   },
+  {
+    id: 'ad-updates-os',
+    name: 'Ad Updates OS (Area 156)',
+    group: 'Marketing & Growth',
+    location: 'topspeedserviceos.com/ad-updates-os',
+    url: '/ad-updates-os',
+    purpose: 'the Owner 2026-12-18 15:53 EST: "Create a ads updates os." The operating console for the whole Ad Updates system (Area 153) \u2014 the snippet/publishing system the Owner named Ad Updates (2026-12-18 13:06 EST) that streams the approved house ads through static placements on every customer surface. One staff console shows the whole network: total placements by surface family from the verified placement census (PT-651, 2026-12-18 \u2014 185 flagship pages with 541 static slots incl. all 65 city pages at 3 slots each, 11 satellite repos with ~273 slots, .net 366 routes with 1,098 template slots on orbit-haven \u2014 branch-only until the Owner promotes, 13 Expo codebases feed-driven; ~1,900 static placements total), the streaming feed status per surface probed live from the console, and the FULL live ad inventory read from the Area 153 registry at request time \u2014 the original six approved ads plus every platform/app/product creative as it lands (Appliance Connect, Connect Pro, Appliance Pro, Appliance X, Appliance Fix, Pepper Lists app + portal ads and the Flywheel/Ad Share advertiser set); nothing is hardcoded, so new registry creatives appear with no code change. NO promo creatives for the Owner exclusion list (2026-12-18 15:59 + 16:00 EST) \u2014 Appliance Manager app, Top Speed Field Pro, Network Pro, Top Speed FieldOS, Turbo Vault \u2014 staff, provider and internal surfaces are never ad surfaces. Ads Manager: every creative with its layout, door targeting, CTA and landing page, a rendered preview through the REAL embed (the same tops-updates-embed.js that serves customers, loaded with data-footer off) and pause/activate through the Area 153 status endpoint. Placements Manager: the live placement registry (TU_PLACEMENTS / TU_REGISTRY) with accepted layouts and specs, static-vs-runtime delivery, and the census verification state per surface family. Feed Health: live probes of the AdStream/Tops Updates feed per placement, the fallback feed, door isolation (the PM rectangle serves door=pm only \u2014 no price leak), the 12-second rotation, and the partner network fail-dark state (partners 0, serving false). Staff-only \u2014 advertising stays hidden from customer surfaces (Dec-14 rule). Endpoints: GET /api/v1/ad-updates-os/overview (staff) + /health (public); this console adds no second registry and invents no counts.',
+    access: 'Staff only \u2014 workstation console in Appliance Manager; page requires staff sign-in for all data (API 401 signed out)',
+    actions: ['Open /ad-updates-os signed in as staff and read the network overview (placements by surface family, active inventory, recorded impressions/clicks)','In Ads Manager, review every live creative with its layout, door, CTA and landing page, preview it through the real embed, and pause or activate it','In Placements, read the placement registry and the verified census state per surface family','In Feed Health, re-probe the streaming feeds per placement and confirm rotation, door isolation and partner fail-dark'],
+    related: ['tops-updates','adstream-os-by-ad-share','two-way-marketing','flystream-os','applianceman'],
+    keywords: ['ad updates os','ad updates console','ads manager','placements manager','placement census','feed health','streaming ads','area 156'],
+  },
 ];
 
 
@@ -3500,7 +3512,7 @@ const STAFF_CONSOLE_URLS = new Set([
   '/interconnect-os', '/super-ads', '/media-kit', '/flystream-os',
   '/pdf-full-package', '/pulsestreet-marketing', '/ad-snippet',
   '/fly-book', '/appliance-intelligence', '/circle-flyers',
-  '/two-way-marketing', '/speedboard-os',
+  '/two-way-marketing', '/speedboard-os', '/ad-updates-os',
   'https://speed-flyers-flyos.vercel.app',
   'https://speed-flyers-flyos.vercel.app/#playbook',
   'https://top-speed-adstream-os.vercel.app',
