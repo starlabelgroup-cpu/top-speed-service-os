@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { timingSafeEqual } from 'node:crypto';
 
 /**
- * Top Speed 360 Media OS — Area 148 — EXACT package implementation.
+ * Top Speed 360 Media OS — Area 150 — EXACT package implementation.
  *
  * Ramone 2026-12-17 22:49 EST: "Build Top Speed 360 exactly as the
  * code + spec say" / "Build full package no partially", under his
