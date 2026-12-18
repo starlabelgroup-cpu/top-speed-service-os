@@ -115,8 +115,8 @@ import navigatorRouter from './routes/navigator.js';
 import pepperConsoleRouter from './routes/pepperConsole.js';
 import interconnectRouter from './routes/interconnect.js';
 import interconnectExactRouter from './routes/interconnectExact.js';
+import adPartnershipsRouter from './routes/adPartnerships.js';
 import media360Router from './routes/media360.js';
-import applianceIntelligenceRouter from './routes/applianceIntelligence.js';
 import managementRouter from './routes/management.js';
 import marketingSeoRouter from './routes/marketingSeo.js';
 import marketingGoogleAccountsRouter from './routes/marketingGoogleAccounts.js';
@@ -321,11 +321,6 @@ app.use('/api/v1/provider/assignments', express.json({ limit: '14mb' }));
 app.use('/api/v1/pepper/photo', express.json({ limit: '14mb' }));
 app.use('/api/v1/vault', express.json({ limit: '6mb' }));
 app.use('/api/v1/guided-sessions', express.json({ limit: '1mb' }));
-// Appliance Intelligence (Area 148): the package's app.py reads the raw
-// request bytes itself (the declared Content-Length governs and the
-// Content-Type is ignored), so these paths get a raw parser before the
-// global JSON parser — same pattern as the Stripe/Resend webhooks above.
-app.use('/api/v1/appliance-intelligence/api', express.raw({ type: () => true, limit: '2mb' }));
 // Twilio voice webhooks post application/x-www-form-urlencoded, which the
 // JSON parsers below would leave unparsed; give that path its own parser.
 app.use('/api/v1/twilio', express.urlencoded({ extended: false, limit: '16kb' }));
@@ -563,8 +558,10 @@ app.use('/api/v1', navigatorRouter);
 app.use('/api/v1', pepperConsoleRouter);
 app.use('/api/v1', interconnectRouter);
 app.use('/api/v1', interconnectExactRouter);
+// Ad Partnerships V5 (Area 149): private staff workspace; every route
+// is staff-gated inside the router (per-route gate only).
+app.use('/api/v1', adPartnershipsRouter);
 app.use('/api/v1', media360Router);
-app.use('/api/v1', applianceIntelligenceRouter);
 app.use('/api/v1', managementRouter);
 app.use('/api/v1', marketingSeoRouter);
 app.use('/api/v1', marketingGoogleAccountsRouter);
