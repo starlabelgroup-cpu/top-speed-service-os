@@ -1,7 +1,7 @@
 // Figma-redesigned /service page images (Figma file "Top Speed — Service Page Photos"),
 // embedded as base64 and served by GET /api/v1/app/service-images/:name in routes/app.js.
 // The GitHub connector writes text only, so binaries cannot be pushed as files —
-// this is the same pattern as src/assets/appIcons.js. Source photos: Ramone's uploads,
+// this is the same pattern as src/assets/appIcons.js. Source photos: the Owner's uploads,
 // redesigned in Figma (branded treatment) and exported as web-optimized WebP.
 
 export const SERVICE_HERO_WEBP = Buffer.from(
@@ -4828,9 +4828,9 @@ export const SERVICE_VAN_WEBP = Buffer.from(
   'Ys5blB5ocbgbBkjE9tzYUcazlebCiovaEJT/u86ReV8KF1MWGaBa8rRgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==',
   'base64');
 
-// Property Managers page visit graphic (Ramone's branded "Appliance Installation"
+// Property Managers page visit graphic (the Owner's branded "Appliance Installation"
 // photo-report graphic, Figma pass in "Top Speed — Service Page Photos" frame
-// "Property Managers — Visit Photo (Ramone graphic)"), served as pm-visit.webp.
+// "Property Managers — Visit Photo (the Owner graphic)"), served as pm-visit.webp.
 export const PM_VISIT_WEBP = Buffer.from(
   'UklGRjyWAgBXRUJQVlA4IDCWAgBwqAqdASqvBCAFPm0ylEekIqauplM8KdANiWNtnQRme6c9X4PYA/1vLQ9AU+wPTY3f+3q1eF/+' +
   '30CPS55Vc7eHehKjh4ZSXkZ1qbJ/WfMh0b4i/4Ph6dov+17g/hu98WgR4RfOP9pOoP/3PTU/S/9/6O3nY/YPjuYQXse9/vJZV+wf' +
@@ -7095,7 +7095,7 @@ export const PM_VISIT_WEBP = Buffer.from(
   'lW/dw1fNnH0lIH9wASSD4BXB3CAAawAAUzungKmwAAAaCUjy0AAAAA==',
   'base64');
 
-// Homepage Symptom Guides card banner ("Fridge Not Cooling?" — Ramone's graphic,
+// Homepage Symptom Guides card banner ("Fridge Not Cooling?" — the Owner's graphic,
 // banner portion cropped in Figma file "Top Speed — Service Page Photos", frame 11:2),
 // served as guide-fridge.webp by GET /api/v1/app/service-images/:name in routes/app.js.
 export const GUIDE_FRIDGE_WEBP = Buffer.from(
