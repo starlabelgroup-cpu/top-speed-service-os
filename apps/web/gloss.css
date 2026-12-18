@@ -1,0 +1,80 @@
+/* ==========================================================================
+   TOP SPEED — BOLD GLOSSY THEME LAYER (2026-12-18)
+   One glossy finish system over the deepened palette: gloss gradients and
+   sheen on headers, buttons, pills, badges and cards, plus fluid BIG sizing
+   tokens (clamp-based, so the big look fits 320px phones to widescreen).
+   Finish + sizing only. No layout, content or behaviour changes.
+   ========================================================================== */
+:root{
+  --ts-sheen:linear-gradient(180deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.07) 46%,rgba(255,255,255,0) 54%,rgba(0,0,0,.10) 100%);
+  --ts-gloss-red:linear-gradient(180deg,#f2493f 0%,#d61f26 52%,#ab0d14 100%);
+  --ts-gloss-navy:linear-gradient(180deg,#16376f 0%,#071d47 54%,#030f27 100%);
+  --ts-gloss-blue:linear-gradient(180deg,#3380f4 0%,#0a5fe0 54%,#0749ae 100%);
+  --ts-gloss-gold:linear-gradient(180deg,#ffc95e 0%,#eaa91f 54%,#bd7d08 100%);
+  --ts-gloss-green:linear-gradient(180deg,#12b981 0%,#0a7d57 56%,#065c40 100%);
+  --ts-gloss-white:linear-gradient(180deg,#ffffff 0%,#e8eff9 55%,#cfdef2 100%);
+  --ts-gloss-dark:linear-gradient(180deg,#2b3038 0%,#12151a 55%,#060708 100%);
+  --ts-btn-shadow:0 10px 22px rgba(90,4,10,.28),inset 0 1px 0 rgba(255,255,255,.38),inset 0 -2px 5px rgba(0,0,0,.20);
+  --ts-btn-shadow-navy:0 10px 22px rgba(3,13,34,.34),inset 0 1px 0 rgba(255,255,255,.30),inset 0 -2px 5px rgba(0,0,0,.25);
+  --ts-card-shadow:0 16px 38px rgba(4,18,44,.16),0 3px 10px rgba(4,18,44,.10),inset 0 1px 0 rgba(255,255,255,.65);
+}
+
+/* ---- Glossy primary actions (class-based CTAs) ---- */
+.btn-red{background-image:var(--ts-gloss-red)!important;box-shadow:var(--ts-btn-shadow)}
+.btn-navy{background-image:var(--ts-gloss-navy)!important;box-shadow:var(--ts-btn-shadow-navy)}
+.btn.blue,.btn-blue{background-image:var(--ts-gloss-blue)!important;box-shadow:var(--ts-btn-shadow-navy)}
+.btn.gold,.btn-gold{background-image:var(--ts-gloss-gold)!important;box-shadow:0 10px 22px rgba(140,90,0,.30),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 5px rgba(0,0,0,.16)}
+.btn.green,.btn-green{background-image:var(--ts-gloss-green)!important;box-shadow:0 10px 22px rgba(3,60,40,.30),inset 0 1px 0 rgba(255,255,255,.32),inset 0 -2px 5px rgba(0,0,0,.18)}
+.btn{background-image:var(--ts-sheen)}
+.btn.ghost{background-image:var(--ts-gloss-white)}
+
+/* ---- Glossy inline-styled CTAs / bars (attribute-matched, sheen only) ---- */
+[style*="background:#d61f26" i],[style*="background: #d61f26" i],
+[style*="background-color:#d61f26" i],[style*="background-color: #d61f26" i],
+[style*="background:#c8111a" i],[style*="background: #c8111a" i],
+[style*="background:#c81119" i],[style*="background: #c81119" i],
+[style*="background:#071d47" i],[style*="background: #071d47" i],
+[style*="background-color:#071d47" i],[style*="background-color: #071d47" i],
+[style*="background:#0a5fe0" i],[style*="background: #0a5fe0" i],
+[style*="background:#eaa91f" i],[style*="background: #eaa91f" i],
+[style*="background:#0a7d57" i],[style*="background: #0a7d57" i]{
+  background-image:var(--ts-sheen)!important;
+}
+
+/* ---- Glossy cards, tiles, pills, chips, badges ---- */
+.card,.tile{box-shadow:var(--ts-card-shadow)}
+.pill,.chip,.badge,.tag{background-image:var(--ts-sheen)}
+
+/* ---- BIG fluid sizing: confident scale that fits every screen ---- */
+.btn,.btn-red,.btn-navy,.btn-blue{
+  font-size:clamp(15px,1.35vw,17px);
+  padding:.82em 1.7em;
+  min-height:52px;
+}
+header .btn,.topbar .btn,nav .btn,.tse-head .btn{
+  font-size:14.5px;padding:.55em 1.15em;min-height:44px;
+}
+.pill,.chip,.badge,.tag{
+  font-size:clamp(12.5px,.95vw,14px);
+  padding:.42em 1.05em;
+  font-weight:700;
+}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08}
+.ts-brand{font-size:clamp(22px,4.4vw,48px)}
+
+/* ---- Shell bar brand fit on small screens: logo + wordmark scale fluidly
+        and ellipsize cleanly instead of clipping mid-letter ---- */
+@media(max-width:560px){
+  #fpBar .fp-brand{font-size:13.5px;letter-spacing:0;min-width:0}
+  #fpBar .fp-brand img{height:34px;max-width:108px;object-fit:contain}
+  #fpBar .fp-brand>*{min-width:0}
+  #fpBar .fp-brand b{overflow:hidden;text-overflow:ellipsis}
+}
+
+/* ---- Header clearance: homepage floating pill cluster (top:62px + 44px)
+        must never cover the overdrive header brand. Spacing-only fix,
+        scoped to the home shell (body.fp-home) + its header component. ---- */
+body.fp-float .ts-header,body.fp-home .ts-header{padding-top:118px}
+@media(max-width:760px){
+  body.fp-float .ts-header,body.fp-home .ts-header{padding-top:112px}
+}

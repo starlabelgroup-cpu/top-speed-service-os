@@ -19,22 +19,22 @@
   var css = document.createElement('style');
   css.textContent = [
     '.gsc{font-family:Inter,system-ui,sans-serif;color:#0C1B33}',
-    '.gsc h3{margin:0 0 6px;font-size:17px;color:#0A265C}',
-    '.gsc p{font-size:13.5px;color:#5A6B87;line-height:1.5;margin:0 0 10px}',
-    '.gsc-btn{background:#E31E24;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:800;font-size:14px;cursor:pointer}',
-    '.gsc-btn.navy{background:#0A265C}.gsc-btn.ghost{background:#EEF3FB;color:#0A265C}',
-    '.gsc-code{font-size:42px;font-weight:800;letter-spacing:.3em;color:#0A265C;background:#F2F7FF;border:1.5px dashed #9DB9E8;border-radius:14px;text-align:center;padding:14px;margin:10px 0}',
-    '.gsc-status{font-size:13.5px;font-weight:700;color:#5A6B87}',
+    '.gsc h3{margin:0 0 6px;font-size:17px;color:#071d47}',
+    '.gsc p{font-size:13.5px;color:#455671;line-height:1.5;margin:0 0 10px}',
+    '.gsc-btn{background:#c81119;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:800;font-size:14px;cursor:pointer}',
+    '.gsc-btn.navy{background:#071d47}.gsc-btn.ghost{background:#dbe6f4;color:#071d47}',
+    '.gsc-code{font-size:42px;font-weight:800;letter-spacing:.3em;color:#071d47;background:#F2F7FF;border:1.5px dashed #9DB9E8;border-radius:14px;text-align:center;padding:14px;margin:10px 0}',
+    '.gsc-status{font-size:13.5px;font-weight:700;color:#455671}',
     '.gsc-status.live{color:#128A43}',
-    '.gsc-mirrorwrap{position:relative;border:1.5px solid #D9E3F2;border-radius:14px;overflow:hidden;background:#fff;margin-top:10px}',
+    '.gsc-mirrorwrap{position:relative;border:1.5px solid #bfd4ee;border-radius:14px;overflow:hidden;background:#fff;margin-top:10px}',
     '.gsc-mirror{display:block;border:0;width:100%;height:560px;background:#fff}',
     '.gsc-capture{position:absolute;inset:0;cursor:crosshair;background:transparent}',
     '.gsc-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}',
     '.gsc-bar input{flex:1;min-width:140px;padding:9px 12px;border:1.5px solid #C9D6EE;border-radius:10px;font-size:14px}',
     '.gsc-list{margin-top:16px;border-top:1px solid #E3EAF5;padding-top:12px}',
-    '.gsc-row{display:flex;gap:10px;font-size:13px;padding:7px 0;border-bottom:1px solid #EEF3FB;flex-wrap:wrap}',
-    '.gsc-row b{color:#0A265C}',
-    '.gsc-pill{font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;background:#EEF3FB;color:#0A265C}',
+    '.gsc-row{display:flex;gap:10px;font-size:13px;padding:7px 0;border-bottom:1px solid #dbe6f4;flex-wrap:wrap}',
+    '.gsc-row b{color:#071d47}',
+    '.gsc-pill{font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;background:#dbe6f4;color:#071d47}',
     '.gsc-pill.live{background:#E2F7E9;color:#128A43}.gsc-pill.ended{background:#FDECEC;color:#B3261E}',
   ].join('\n');
   document.head.appendChild(css);
@@ -102,13 +102,13 @@
         var card = el('div');
         card.style.cssText = 'padding:16px;font-size:14px;line-height:1.55;min-height:300px';
         var scr = el('b', null, appState.screen || 'App screen');
-        scr.style.cssText = 'display:block;font-size:16px;color:#0A265C;margin-bottom:10px';
+        scr.style.cssText = 'display:block;font-size:16px;color:#071d47;margin-bottom:10px';
         card.appendChild(scr);
         (appState.fields || []).forEach(function (f) {
           var rowEl = el('div');
-          rowEl.style.cssText = 'display:flex;gap:10px;padding:6px 0;border-bottom:1px solid #EEF3FB';
+          rowEl.style.cssText = 'display:flex;gap:10px;padding:6px 0;border-bottom:1px solid #dbe6f4';
           var lab = el('span', null, f.label + ':');
-          lab.style.cssText = 'font-weight:700;color:#5A6B87;min-width:130px';
+          lab.style.cssText = 'font-weight:700;color:#455671;min-width:130px';
           rowEl.appendChild(lab);
           rowEl.appendChild(el('span', null, f.value == null ? '' : String(f.value)));
           card.appendChild(rowEl);

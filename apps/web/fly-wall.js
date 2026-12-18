@@ -35,11 +35,11 @@
     var creative = d.creative || {};
 
     var card = document.createElement('div');
-    card.setAttribute('style', 'border:1px solid #d8b13a;border-radius:12px;padding:14px 16px;max-width:420px;font-family:system-ui,sans-serif;background:#0B1B33;color:#F5F7FB;cursor:pointer;margin:12px 0;');
+    card.setAttribute('style', 'border:1px solid #d8b13a;border-radius:12px;padding:14px 16px;max-width:420px;font-family:system-ui,sans-serif;background:#0B1B33;color:#e6edf7;cursor:pointer;margin:12px 0;');
 
     var label = document.createElement('div');
     label.textContent = d.label || 'Sponsored';
-    label.setAttribute('style', 'font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#F5B942;font-weight:700;');
+    label.setAttribute('style', 'font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#eaa91f;font-weight:700;');
     card.appendChild(label);
 
     var headline = document.createElement('div');
@@ -55,7 +55,7 @@
     if (d.simulation) {
       var sim = document.createElement('div');
       sim.textContent = 'Simulation — nonbillable';
-      sim.setAttribute('style', 'display:inline-block;margin-top:8px;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid #F5B942;color:#F5B942;');
+      sim.setAttribute('style', 'display:inline-block;margin-top:8px;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid #eaa91f;color:#eaa91f;');
       card.appendChild(sim);
     }
 
