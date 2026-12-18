@@ -28,13 +28,13 @@
 //  - the package's repair-side examples ($89 fee, $79/$95 offers)
 //    and performance figures are never used — the locked repair
 //    price book governs repairs; the network RATE CARD is separate
-//    Ramone-approved advertiser/publisher pricing for advertising
+//    Owner-approved advertiser/publisher pricing for advertising
 //    services (2026-12-08), carried as data only — nothing bills
 //    against it in this build;
 //  - channels are records: nothing here enables, funds or spends in
 //    any ad account (Slice 3).
 // PT-396 (2026-12-08) organises the network into the two-part model
-// Ramone named Ad Share: Part 1 is the PT-395 inbound network above;
+// the Owner named Ad Share: Part 1 is the PT-395 inbound network above;
 // Part 2 (below) is outbound — Top Speed campaigns on partner
 // surfaces through the embed kit. Part 2 rules:
 //  - a campaign serves through a partner's embed ONLY while the
@@ -244,7 +244,7 @@ export async function reviewPartner(id, input, actorId) {
   // Automatic credit award (PT-398): approving a partner who was
   // referred by another partner fires the adopted schedule's
   // approved-publisher-referral award to the referrer — once, by
-  // ledger reference. The schedule is ADOPTED (Ramone, 2026-12-08).
+  // ledger reference. The schedule is ADOPTED (the Owner, 2026-12-08).
   if (status === 'APPROVED' && partner.status !== 'APPROVED' && partner.referredByPartnerId) {
     await autoAwardCredits(partner.referredByPartnerId, 'approved_publisher_referral', `auto:pub-ref:${id}`, actorId)
       .catch(() => null);
@@ -378,7 +378,7 @@ export async function pointsBalance(partnerId) {
 
 // ─── Credits: the ADOPTED award schedule on the same ledger ───────
 // Codex 54 §5 (PT-397/398). The mechanics are live and the NUMBERS
-// are adopted policy — Ramone adopted the package schedule as
+// are adopted policy — the Owner adopted the package schedule as
 // final on 2026-12-08 (separate from that day's rate-card
 // approval), so every award carries scheduleStatus ADOPTED.
 // Credits are nontransferable promotional units — never cash,
@@ -398,7 +398,7 @@ export async function autoAwardCredits(partnerId, eventId, reference, actorId) {
     partnerId,
     points: schedule.credits,
     reference,
-    reason: `Ad Share credit (${schedule.label}) — schedule ADOPTED (Ramone, 2026-12-08)`,
+    reason: `Ad Share credit (${schedule.label}) — schedule ADOPTED (the Owner, 2026-12-08)`,
     awardedById: actorId ?? null,
   });
   if (!entry) return null;
@@ -423,7 +423,7 @@ export async function awardScheduledCredits(input, actorId) {
     partnerId: partner.id,
     points: schedule.credits,
     reference,
-    reason: optionalClean(input?.reason, 500) || `Ad Share credit (${schedule.label}) — schedule ADOPTED (Ramone, 2026-12-08)`,
+    reason: optionalClean(input?.reason, 500) || `Ad Share credit (${schedule.label}) — schedule ADOPTED (the Owner, 2026-12-08)`,
     awardedById: actorId ?? null,
   });
   const balance = await everywhereRepo.pointsBalance(partner.id);
@@ -457,7 +457,7 @@ export async function redeemCredits(input, actorId) {
     partnerId: partner.id,
     points: -cost,
     reference,
-    reason: `Ad Share redemption: ${impressions} impressions at the adopted rate — schedule ADOPTED (Ramone, 2026-12-08)`,
+    reason: `Ad Share redemption: ${impressions} impressions at the adopted rate — schedule ADOPTED (the Owner, 2026-12-08)`,
     awardedById: actorId ?? null,
   });
   if (!entry) {
@@ -937,7 +937,7 @@ export async function serveEmbedForPartner(sourceCode, viewerKey = null) {
       // owner, idempotent by the delivery token.
       await everywhereRepo.createPointsEntry({
         partnerId: exchange.owner.id, points: -1, reference: `serve:${token}`,
-        reason: 'Ad Share Exchange serve debit (starter rule) — credits on the ADOPTED schedule (Ramone, 2026-12-08)',
+        reason: 'Ad Share Exchange serve debit (starter rule) — credits on the ADOPTED schedule (the Owner, 2026-12-08)',
         awardedById: null,
       }).catch(() => null);
     }
@@ -1406,7 +1406,7 @@ export async function partnerStatement(partnerId) {
     credits: {
       balance: await everywhereRepo.pointsBalance(partner.id),
       scheduleStatus: EVERYWHERE_CREDITS.status,
-      note: 'Credits are nontransferable promotional units — never cash. The award schedule is ADOPTED (Ramone, 2026-12-08).',
+      note: 'Credits are nontransferable promotional units — never cash. The award schedule is ADOPTED (the Owner, 2026-12-08).',
     },
     referrals: { total: referrals.length, byState, recent: referrals.slice(0, 25) },
     settlements,
@@ -1454,7 +1454,7 @@ export async function everywhereChannels() {
     adNetwork = null;
   }
   return {
-    note: 'Channel connections are records. Nothing here enables, funds or spends in any ad account — enabling and funding stay Ramone’s tap in the accounts themselves.',
+    note: 'Channel connections are records. Nothing here enables, funds or spends in any ad account — enabling and funding stay the Owner’s tap in the accounts themselves.',
     channels: EVERYWHERE_CHANNELS.map((c) => ({
       ...c,
       ...(c.id === 'google_ads' || c.id === 'meta_facebook'

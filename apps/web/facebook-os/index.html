@@ -81,7 +81,7 @@ footer strong{color:#fff}
 
 <div class="wrap">
   <h1>Top Speed Facebook OS Manager</h1>
-  <p class="sub">The official Top Speed Appliance Facebook Page, integrated with the Service OS: a daily stream of posts queued here, published by Pepper through the owner's connected account behind Ramone's approval card, and recorded back with their real Facebook URLs. Facebook Ads live here as drafts and recorded figures — Meta has API writes disabled, so nothing on this page can enable, fund, or launch an ad.</p>
+  <p class="sub">The official Top Speed Appliance Facebook Page, integrated with the Service OS: a daily stream of posts queued here, published by Pepper through the owner's connected account behind the Owner's approval card, and recorded back with their real Facebook URLs. Facebook Ads live here as drafts and recorded figures — Meta has API writes disabled, so nothing on this page can enable, fund, or launch an ad.</p>
 
   <div class="panel" id="gatePanel" style="display:none;">
     <h2>Staff sign-in</h2>
@@ -133,7 +133,7 @@ footer strong{color:#fff}
 
     <div class="panel">
       <h2>City Spotlight — one post per city page</h2>
-      <p class="note">The City Posts engine holds one ready-made City Spotlight draft for every verified published landing page — each post links to its own page (Rule 1), rotates service and angle so no two neighbours repeat, and carries its designed-graphic spec (service icon, rate-card number element, the written-quote shield, racing symbols). Loading is idempotent: re-running adds nothing. Drafts only — each post still publishes through the normal lifecycle behind Ramone's approval.</p>
+      <p class="note">The City Posts engine holds one ready-made City Spotlight draft for every verified published landing page — each post links to its own page (Rule 1), rotates service and angle so no two neighbours repeat, and carries its designed-graphic spec (service icon, rate-card number element, the written-quote shield, racing symbols). Loading is idempotent: re-running adds nothing. Drafts only — each post still publishes through the normal lifecycle behind the Owner's approval.</p>
       <div>
         <button class="btn" id="loadCityBtn" type="button">Load city posts</button>
         <span class="note" id="cityCounts" style="margin-left:10px;"></span>
@@ -169,7 +169,7 @@ footer strong{color:#fff}
     <div class="grid2">
       <div class="panel">
         <h2>Top Speed Posts by Pepper — series installments</h2>
-        <p class="note">Each week's production (3 series posts + the daily formats) registers here as drafts. Nothing publishes without Ramone's approval card.</p>
+        <p class="note">Each week's production (3 series posts + the daily formats) registers here as drafts. Nothing publishes without the Owner's approval card.</p>
         <div id="seriesBody"></div>
       </div>
       <div class="panel">
@@ -368,7 +368,7 @@ function loadSummary(){
     if(t.posted && t.posted.length){
       tb.innerHTML=t.posted.map(function(x){ return '<p class="note"><span class="tag green">POSTED TODAY</span> &nbsp;<b>'+esc(x.title)+'</b> — <a href="'+esc(x.facebookUrl)+'" target="_blank" rel="noopener">view on Facebook</a></p>'; }).join('');
     }else if(t.scheduled && t.scheduled.length){
-      tb.innerHTML=t.scheduled.map(function(x){ return '<p class="note"><span class="tag">SCHEDULED TODAY</span> &nbsp;<b>'+esc(x.title)+'</b> · '+esc(fmtLabel(x.format))+' · '+esc(when(x.scheduledFor))+' — publishes behind Ramone\'s approval card.</p>'; }).join('');
+      tb.innerHTML=t.scheduled.map(function(x){ return '<p class="note"><span class="tag">SCHEDULED TODAY</span> &nbsp;<b>'+esc(x.title)+'</b> · '+esc(fmtLabel(x.format))+' · '+esc(when(x.scheduledFor))+' — publishes behind the Owner\'s approval card.</p>'; }).join('');
     }else{
       tb.innerHTML='<p class="note">Nothing is scheduled or posted for today yet. The queue runs 7 slots a week — add a draft below or let the weekly Posts by Pepper production fill the slots.</p>';
     }
@@ -387,12 +387,12 @@ function loadMeta(){
     var page=c.page||{};
     var html='';
     if(c.connected){
-      html='<p class="note"><span class="tag green">CONNECTED</span> &nbsp;<b>'+esc(page.name||'Top Speed Appliance — Repair & Installation')+'</b> via '+esc((c.account&&c.account.name)||'the owner account')+' — posts publish through this connection behind Ramone\'s approval card. <a href="'+esc(page.url||'')+'" target="_blank" rel="noopener">Open the Page</a></p>';
+      html='<p class="note"><span class="tag green">CONNECTED</span> &nbsp;<b>'+esc(page.name||'Top Speed Appliance — Repair & Installation')+'</b> via '+esc((c.account&&c.account.name)||'the owner account')+' — posts publish through this connection behind the Owner\'s approval card. <a href="'+esc(page.url||'')+'" target="_blank" rel="noopener">Open the Page</a></p>';
     }else{
       html='<p class="note"><span class="tag red">NOT CONNECTED</span> &nbsp;The platform Facebook connection is not attested right now — the queue still works, but nothing can present Facebook as connected until it is.</p>';
     }
     document.getElementById('connBody').innerHTML=html;
-    document.getElementById('adsBoundary').innerHTML='<p class="note"><span class="tag amber">ADS: DRAFTS ONLY</span> &nbsp;Ad account <b>'+esc(ads.adAccountId||'')+'</b> — Meta has API writes <b>disabled</b> on this account, so campaigns are planned here as drafts with recorded-only figures and created/enabled by Ramone in Ads Manager. <a class="btn blue small" href="'+esc(ads.adsManagerUrl||'#')+'" target="_blank" rel="noopener">Open Ads Manager</a></p>';
+    document.getElementById('adsBoundary').innerHTML='<p class="note"><span class="tag amber">ADS: DRAFTS ONLY</span> &nbsp;Ad account <b>'+esc(ads.adAccountId||'')+'</b> — Meta has API writes <b>disabled</b> on this account, so campaigns are planned here as drafts with recorded-only figures and created/enabled by the Owner in Ads Manager. <a class="btn blue small" href="'+esc(ads.adsManagerUrl||'#')+'" target="_blank" rel="noopener">Open Ads Manager</a></p>';
   }).catch(function(){ document.getElementById('connBody').innerHTML='<p class="note">Connection state could not be loaded right now.</p>'; });
 }
 
@@ -424,7 +424,7 @@ function loadActivity(){
   apiFetch('/facebook-os/page-activity?limit=20').then(function(j){
     var d=j.data||{}; var posts=d.posts||[];
     var el=document.getElementById('activityBody');
-    if(!posts.length){ el.innerHTML='<div class="empty">No posts recorded yet. When Pepper publishes a queued post behind Ramone\'s approval and its real URL is recorded, it appears here — this list is never filled any other way.</div>'; return; }
+    if(!posts.length){ el.innerHTML='<div class="empty">No posts recorded yet. When Pepper publishes a queued post behind the Owner\'s approval and its real URL is recorded, it appears here — this list is never filled any other way.</div>'; return; }
     el.innerHTML=posts.map(function(p){ return '<p class="note" style="margin:4px 0;"><b>'+esc(p.title)+'</b><br><span style="font-size:13px;">'+esc(fmtLabel(p.format))+' · '+esc(when(p.postedAt))+' · <a href="'+esc(p.facebookUrl)+'" target="_blank" rel="noopener">view on Facebook</a></span></p>'; }).join('');
   }).catch(function(e){ document.getElementById('activityBody').innerHTML='<div class="empty">Could not load Page activity: '+esc(e.message)+'</div>'; });
 }
@@ -437,7 +437,7 @@ function loadAds(){
   apiFetch('/facebook-os/ads?limit=200').then(function(j){
     var rows=j.data||[];
     var el=document.getElementById('adsBody');
-    if(!rows.length){ el.innerHTML='<div class="empty">No ad drafts yet. Drafts are planning records — the real campaign is created by Ramone in Ads Manager, and its link is recorded on the draft.</div>'; return; }
+    if(!rows.length){ el.innerHTML='<div class="empty">No ad drafts yet. Drafts are planning records — the real campaign is created by the Owner in Ads Manager, and its link is recorded on the draft.</div>'; return; }
     el.innerHTML='<table><thead><tr><th>Draft</th><th>Status</th><th>Planned budget</th><th>Recorded spend</th><th>Meta</th><th></th></tr></thead><tbody>'+rows.map(adRow).join('')+'</tbody></table>';
   }).catch(function(e){ document.getElementById('adsBody').innerHTML='<div class="empty">Could not load ad drafts: '+esc(e.message)+'</div>'; });
 }
@@ -481,7 +481,7 @@ document.getElementById('newAdForm').addEventListener('submit',function(ev){
   var budget=document.getElementById('naBudget').value;
   var body={ name:document.getElementById('naName').value.trim(), objective:document.getElementById('naObjective').value.trim(), headline:document.getElementById('naHeadline').value.trim()||null, destinationUrl:document.getElementById('naDest').value.trim()||null, copy:document.getElementById('naCopy').value||null, budgetCents:budget===''?null:Number(budget) };
   apiFetch('/facebook-os/ads',{method:'POST',body:JSON.stringify(body)}).then(function(){
-    var m=document.getElementById('newAdMsg'); m.className='msg'; m.textContent='Ad draft saved. It stays a draft here — Ramone creates the real campaign in Ads Manager.';
+    var m=document.getElementById('newAdMsg'); m.className='msg'; m.textContent='Ad draft saved. It stays a draft here — the Owner creates the real campaign in Ads Manager.';
     document.getElementById('newAdForm').reset(); loadAll();
   }).catch(function(e){ var m=document.getElementById('newAdMsg'); m.className='msg err'; m.textContent='Could not save the draft: '+e.message; });
 });
@@ -553,12 +553,12 @@ function openAd(id){
   document.getElementById('amMeta').innerHTML='<b>Objective:</b> '+esc(a.objective||'')+' &nbsp; <b>Status:</b> '+esc(a.status)+'<br><b>Planned budget (recorded):</b> '+(a.budgetCents!=null?money(a.budgetCents):'—')+' &nbsp; <b>Recorded spend:</b> '+(a.recordedSpendCents!=null?money(a.recordedSpendCents):'no spend recorded')+(a.audience?'<br><b>Audience:</b> '+esc(a.audience):'')+(a.destinationUrl?'<br><b>Destination:</b> '+esc(a.destinationUrl):'')+(a.metaCampaignId?'<br><b>Meta campaign id (recorded):</b> '+esc(a.metaCampaignId):'')+(a.metaDeepLink?'<br><b>Ads Manager:</b> <a href="'+esc(a.metaDeepLink)+'" target="_blank" rel="noopener">open</a>':'');
   document.getElementById('amCopy').textContent=(a.headline?a.headline+'\n\n':'')+(a.copy||'');
   document.getElementById('amActions').innerHTML='<div style="margin:10px 0;"><label for="amSpend">Recorded spend (cents) — staff-recorded only, never imported</label><input id="amSpend" type="number" min="0" step="1" value="'+(a.recordedSpendCents!=null?a.recordedSpendCents:'')+'"></div>'
-    +'<div style="margin:10px 0;"><label for="amMetaLink">Ads Manager deep link (recorded when Ramone creates it)</label><input id="amMetaLink" value="'+esc(a.metaDeepLink||'')+'"></div>'
+    +'<div style="margin:10px 0;"><label for="amMetaLink">Ads Manager deep link (recorded when the Owner creates it)</label><input id="amMetaLink" value="'+esc(a.metaDeepLink||'')+'"></div>'
     +'<button class="btn blue small" type="button" onclick="amSave(\''+id+'\')">Save recorded figures</button> '
     +(a.status==='DRAFT'?'<button class="btn ghost small" type="button" onclick="amStatus(\''+id+'\',\'PAUSED\')">Mark paused</button> ':'')
     +(a.status==='PAUSED'?'<button class="btn ghost small" type="button" onclick="amStatus(\''+id+'\',\'DRAFT\')">Back to draft</button> ':'')
     +'<button class="btn ghost small" type="button" onclick="amStatus(\''+id+'\',\'ARCHIVED\')">Archive</button>'
-    +'<p class="note" style="margin-top:10px;">This draft can never be enabled here — Meta has API writes disabled; Ramone creates and enables the real campaign in Ads Manager.</p>';
+    +'<p class="note" style="margin-top:10px;">This draft can never be enabled here — Meta has API writes disabled; the Owner creates and enables the real campaign in Ads Manager.</p>';
   document.getElementById('amMsg').textContent='';
   openModal('adModalBack');
 }
@@ -644,6 +644,6 @@ if(tok()){
 </script>
 <!-- Streaming ads APR-20261213-040: live streaming ads on every page -->
 <div data-fly-rotation></div><script async src="https://speed-flyers-flyos.vercel.app/rotation-embed.js"></script>
-<script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script><!-- Interface menu dropdown-only + micrhoma mono (Ramone 2026-12-15): Book OS /book-os and BookPOS /bookpos separate in Menu; page design otherwise kept -->
+<script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script><!-- Interface menu dropdown-only + micrhoma mono (the Owner 2026-12-15): Book OS /book-os and BookPOS /bookpos separate in Menu; page design otherwise kept -->
 </body>
 </html>

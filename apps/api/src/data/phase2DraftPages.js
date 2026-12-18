@@ -13,7 +13,7 @@
  *     onto a taxonomy service + symptom, nested under their service:
  *     /services/<service>/<symptom>/
  *
- * Deliberately NOT here (Ramone decisions, per the map §5/§6):
+ * Deliberately NOT here (the Owner decisions, per the map §5/§6):
  * dryer-vent-cleaning and appliance-delivery (not platform services),
  * oven-overheating (not a taxonomy symptom), all 21 out-of-area cities,
  * and the 3 expansion cities (publish guard refuses them regardless).

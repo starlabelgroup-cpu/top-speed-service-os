@@ -11,10 +11,10 @@
 // and no package figure is used in any computation or customer copy.
 
 export const EVERYWHERE_NOTE =
-  'Top Speed Everywhere (PT-395): the owned advertising network layer. Nothing publishes without staff approval, no channel spends from here, and every customer-facing placement is labeled Sponsored. The network rate card below is Ramone-approved advertiser/publisher pricing for advertising services; the package’s repair-side examples and performance figures stay illustrative, and the locked repair price book governs every repair price. Its two-part advertising model is named Ad Share (Ramone, 2026-12-08): Part 1 — partners advertising on Top Speed platforms; Part 2 — Top Speed advertising on partner platforms and setups, served through the partner embed kit and tracked back into the Service OS (PT-396).';
+  'Top Speed Everywhere (PT-395): the owned advertising network layer. Nothing publishes without staff approval, no channel spends from here, and every customer-facing placement is labeled Sponsored. The network rate card below is Owner-approved advertiser/publisher pricing for advertising services; the package’s repair-side examples and performance figures stay illustrative, and the locked repair price book governs every repair price. Its two-part advertising model is named Ad Share (the Owner, 2026-12-08): Part 1 — partners advertising on Top Speed platforms; Part 2 — Top Speed advertising on partner platforms and setups, served through the partner embed kit and tracked back into the Service OS (PT-396).';
 
 // ─── Ad Share — the two-part model (PT-396) ────────────────────────
-// Named by Ramone 2026-12-08 21:56 EST (final name, by option tap;
+// Named by the Owner 2026-12-08 21:56 EST (final name, by option tap;
 // it supersedes the "Shared Advertising" wording used minutes
 // earlier). Part 1 is the PT-395 inbound network organised under
 // this name; Part 2 is the outbound build: Top Speed campaigns on
@@ -23,7 +23,7 @@ export const EVERYWHERE_NOTE =
 // Part 1 changed when the name landed.
 export const EVERYWHERE_AD_SHARE = {
   name: 'Ad Share',
-  namedBy: 'Ramone',
+  namedBy: 'the Owner',
   namedAt: '2026-12-08',
   tagline: 'Your audience. Our audience. Shared exposure.',
   // Reconciled with the authoritative Codex 54 Ad Share spec
@@ -106,7 +106,7 @@ export const EVERYWHERE_BUSINESS_MODELS = [
 ];
 
 // ─── Ad Share membership tiers (Codex 54 §8) ───────────────────────
-// The tier names and prices map onto Ramone's APPROVED rate card
+// The tier names and prices map onto the Owner's APPROVED rate card
 // (2026-12-08): Connect $19 is the card's Listing tier, Local $49
 // its Sponsored profile / City wall tier, Business $99 its
 // Geographic tier, Pro $199 its White label entry, Publisher $299
@@ -124,10 +124,10 @@ export const EVERYWHERE_MEMBERSHIP_TIERS = [
   { name: 'White Label', price: null, unit: '', note: 'Custom — priced per agreement on the approved card’s white-label basis ($199+).', rateCardItem: 'White label' },
 ];
 
-// ─── Ad Share credits schedule — ADOPTED (Ramone, 2026-12-08) ──────
+// ─── Ad Share credits schedule — ADOPTED (the Owner, 2026-12-08) ──────
 // Codex 54 §5. This award schedule was labelled PROPOSED in the
-// package and was NOT part of Ramone's 2026-12-08 rate-card
-// approval; Ramone adopted it as final the same evening
+// package and was NOT part of the Owner's 2026-12-08 rate-card
+// approval; the Owner adopted it as final the same evening
 // (2026-12-08 22:37 EST, explicit option tap). The numbers below
 // are adopted policy, unchanged from the package. The mechanics
 // run on the existing idempotent points ledger (award by unique
@@ -138,8 +138,8 @@ export const EVERYWHERE_MEMBERSHIP_TIERS = [
 export const EVERYWHERE_CREDITS = {
   status: 'ADOPTED',
   adopted: true,
-  decidedBy: 'Ramone',
-  note: 'ADOPTED schedule from the Ad Share package — Ramone adopted these numbers as final on 2026-12-08 (explicit option tap, 22:37 EST), a separate decision from that day’s advertising rate-card approval. The amounts are policy; the mechanics on the idempotent ledger carry them unchanged.',
+  decidedBy: 'the Owner',
+  note: 'ADOPTED schedule from the Ad Share package — the Owner adopted these numbers as final on 2026-12-08 (explicit option tap, 22:37 EST), a separate decision from that day’s advertising rate-card approval. The amounts are policy; the mechanics on the idempotent ledger carry them unchanged.',
   unit: 'Nontransferable promotional credits. Not cash, not crypto, no redemption for money — the network’s payout gate stands.',
   awards: [
     { event: 'standard_impressions_1000', label: '1,000 standard impressions', credits: 100 },
@@ -281,7 +281,7 @@ export const EVERYWHERE_SURFACE_TYPES = [
 // refused everywhere else on the network.
 export const EVERYWHERE_CAMPAIGN_FORBIDDEN_PRICE_PATTERNS = [/\$\s?89\b/, /\$\s?79\b/, /\$\s?95\b/];
 
-// ─── Rate card — APPROVED by Ramone 2026-12-08 21:30 EST ──────────
+// ─── Rate card — APPROVED by the Owner 2026-12-08 21:30 EST ──────────
 // The package's revenue tiers, adopted as the network's
 // advertiser/publisher prices (advertising services sold to
 // businesses — NOT repair prices). The repair price book is
@@ -293,7 +293,7 @@ export const EVERYWHERE_CAMPAIGN_FORBIDDEN_PRICE_PATTERNS = [/\$\s?89\b/, /\$\s?
 // nothing charges, invoices or collects against it from here.
 export const EVERYWHERE_RATE_CARD = {
   status: 'APPROVED',
-  approvedBy: 'Ramone',
+  approvedBy: 'the Owner',
   approvedAt: '2026-12-08',
   scope: 'Advertising services sold to businesses (advertisers and publishers). Not repair pricing — the repair price book is unchanged.',
   monthly: [
@@ -387,7 +387,7 @@ export const EVERYWHERE_PLACEMENT_FORMATS = [
   { id: 'pulse_route', name: 'PulseRoute', surface: '—', state: 'specification', note: 'General-area route openings only — never exact technician or customer locations (the package’s own rule). Not built in this slice.' },
   { id: 'fly_wall', name: 'FlyWall', surface: 'FLY Network (/fly)', state: 'reference', note: 'City ad walls ride the FLY serving layer (PT-375/376). Reference only — not rebuilt here.' },
   {"id": "fly_stream", "name": "FlyStream", "group": "Media and entertainment advertising", "surface": "FLY Network (/fly) + Overdrive TV", "state": "reference", "note": "Already present and confirmed, not duplicated. Continuous commercial broadcasting rides the FLY layer and Overdrive TV by reference at its true state; no live broadcast claim beyond proof.", "gate": "Connected stream/screen inventory, rights and proof of play.", "href": "/fly"},
-  // PT-431 (2026-12-10): Ramone's missing-types catalog. Placement
+  // PT-431 (2026-12-10): the Owner's missing-types catalog. Placement
   // records may carry these formats under moderation, but code serves
   // by format only on the proven PulseTalk/PulseSearch/PulseReserve
   // rails; mapped/reference/specification/adapter-gated entries never
@@ -407,14 +407,14 @@ export const EVERYWHERE_PLACEMENT_FORMATS = [
   {"id": "sequence_pulse", "name": "SequencePulse", "group": "Pulse placements — added 2026-12-10", "surface": "PulseStreet previous-campaign gate", "state": "partial", "note": "Sequence is device-level: a campaign can require a previous campaign in device history. Coordinated cross-platform sequencing is not proven.", "gate": "Cross-platform identity/consent, event reconciliation and sequence tests.", "href": "/pulsestreet"},
   {"id": "speed_embed", "name": "SpeedEmbed", "group": "Speed, screen, subscription and micro-app advertising", "surface": "Ad Share embed kit / widget / embed JSON", "state": "live", "note": "Embedded advertising on partner websites. Serves only an approved partner with a live placement and live campaign; otherwise an honest empty state, labelled Sponsored.", "gate": "Approved partner, live campaign/placement and partner installation.", "href": "/everywhere"},
   {"id": "speed_tag", "name": "SpeedTag", "group": "Speed, screen, subscription and micro-app advertising", "surface": "Source codes, QR and go/scan links", "state": "mapped", "note": "Physical and digital advertising tags: digital codes, QR and tracked links are live rails; NFC/physical tag programming is not built.", "gate": "NFC/physical production and placement for physical tags.", "href": "/everywhere"},
-  {"id": "speed_text", "name": "SpeedText", "group": "Speed, screen, subscription and micro-app advertising", "surface": "Opt-in SMS — not connected here", "state": "specification", "note": "Opt-in SMS advertising specification only. Nothing sends from Everywhere.", "gate": "Documented consent, approved templates, Twilio, TCPA/DNC/opt-out review and Ramone approval."},
+  {"id": "speed_text", "name": "SpeedText", "group": "Speed, screen, subscription and micro-app advertising", "surface": "Opt-in SMS — not connected here", "state": "specification", "note": "Opt-in SMS advertising specification only. Nothing sends from Everywhere.", "gate": "Documented consent, approved templates, Twilio, TCPA/DNC/opt-out review and Owner approval."},
   {"id": "speed_voice", "name": "SpeedVoice", "group": "Speed, screen, subscription and micro-app advertising", "surface": "Voice advertising — specification", "state": "specification", "note": "Voice-based advertising specification only; Speedy/Pepper conversation is not an ad network.", "gate": "Voice ad rail, consent/legal review, approved scripts and delivery proof."},
   {"id": "speed_link", "name": "SpeedLink", "group": "Speed, screen, subscription and micro-app advertising", "surface": "Everywhere go-links", "state": "live", "note": "Shareable promotional links for approved partners, carrying source and standard UTM attribution into the existing booking contract.", "gate": "Approved partner and moderated destination/campaign.", "href": "/everywhere"},
   {"id": "screen_net", "name": "ScreenNet", "group": "Speed, screen, subscription and micro-app advertising", "surface": "PulseStreet Cast/player + FLY", "state": "reference", "note": "Connected digital display network by reference only, at the proven browser/player and demo state; partner screens are records today.", "gate": "Enrolled screens, device management, partner agreements and proof of play.", "href": "/pulsestreet-player"},
   {"id": "fly_subscribe", "name": "FlySubscribe", "group": "Speed, screen, subscription and micro-app advertising", "surface": "Everywhere subscription records + approved rate card", "state": "specification", "note": "Subscription-based advertising distribution records and approved prices only; no billing, charges or subscription delivery are wired.", "gate": "Billing/subscription rail, terms, delivery and cancellation tests.", "href": "/fly"},
   {"id": "micro_apps", "name": "Micro-Apps", "group": "Speed, screen, subscription and micro-app advertising", "surface": "Widget/embed + existing service and booking doors", "state": "mapped", "note": "Embedded service and booking applications mapped to the existing widget/embed and Speedy/Pepper Assist/BookPOS doors by reference. Book OS remains booking authority; no new app SDK or unmoderated booking path.", "gate": "Partner approval and a separately approved SDK/app build for anything beyond existing doors.", "href": "/everywhere"},
-  {"id": "fly_transit", "name": "FlyTransit", "group": "Public and transportation advertising", "surface": "External transit inventory", "state": "specification", "note": "Public and transportation advertising format. No transit inventory, contract or media buy exists here.", "gate": "Transit partner/contract, real inventory, creative approval and Ramone spend approval.", "href": "/fly"},
-  {"id": "fly_billboard", "name": "FlyBillboard", "group": "Public and transportation advertising", "surface": "FLY registry — external billboard inventory", "state": "specification", "note": "Already present in the FLY specification registry; confirmed here without duplication. No billboard inventory or media buy is claimed.", "gate": "Media owner contract, real location/inventory and Ramone spend approval.", "href": "/fly"},
+  {"id": "fly_transit", "name": "FlyTransit", "group": "Public and transportation advertising", "surface": "External transit inventory", "state": "specification", "note": "Public and transportation advertising format. No transit inventory, contract or media buy exists here.", "gate": "Transit partner/contract, real inventory, creative approval and the Owner spend approval.", "href": "/fly"},
+  {"id": "fly_billboard", "name": "FlyBillboard", "group": "Public and transportation advertising", "surface": "FLY registry — external billboard inventory", "state": "specification", "note": "Already present in the FLY specification registry; confirmed here without duplication. No billboard inventory or media buy is claimed.", "gate": "Media owner contract, real location/inventory and the Owner spend approval.", "href": "/fly"},
   {"id": "fly_wrap", "name": "FlyWrap", "group": "Public and transportation advertising", "surface": "Vehicle/venue wrap inventory", "state": "specification", "note": "Wrap advertising format only; no vehicle, venue, installer or contract is recorded as live inventory.", "gate": "Vehicle/venue permission, production/installation and spend approval.", "href": "/fly"},
   {"id": "fly_tunnel", "name": "FlyTunnel", "group": "Public and transportation advertising", "surface": "Venue/tunnel inventory", "state": "specification", "note": "Tunnel advertising format only; no venue inventory or contract exists here.", "gate": "Venue/media contract, safety/creative approval and spend approval.", "href": "/fly"},
   {"id": "fly_radio", "name": "FlyRadio", "group": "Media and entertainment advertising", "surface": "FLY registry — radio distribution", "state": "specification", "note": "Already present in the FLY specification registry; confirmed here. No radio station, spot or broadcast rail is connected.", "gate": "Station/partner contract, approved audio and broadcast proof.", "href": "/fly"},
@@ -425,14 +425,14 @@ export const EVERYWHERE_PLACEMENT_FORMATS = [
   {"id": "fly_everywhere", "name": "FlyEverywhere", "group": "Interactive and transactional advertising", "surface": "Top Speed Everywhere umbrella", "state": "mapped", "note": "Umbrella name for the existing Everywhere network and its moderated rails; not a duplicate system.", "gate": "Each underlying format keeps its own gate.", "href": "/everywhere"},
   {"id": "fly_boost", "name": "FlyBoost", "group": "Interactive and transactional advertising", "surface": "FLY registry — sponsored boost", "state": "specification", "note": "Already present in the FLY specification registry. No separate paid or algorithmic boost is proven; moderated sponsored placements remain the live rail.", "gate": "Approved boost rules, pricing/billing decision and ranking disclosure.", "href": "/fly"},
   {"id": "fly_track", "name": "FlyTrack", "group": "Interactive and transactional advertising", "surface": "Attribution, go-links and signed delivery events", "state": "mapped", "note": "Already present in FLY registries; mapped to live source/UTM attribution, go-links, signed embed tokens and deduplicated events where those rails apply.", "gate": "Real campaign/events; clicks never become verified bookings without booking records.", "href": "/everywhere"},
-  {"id": "fly_dash", "name": "FlyDash", "group": "Other previously discussed FLY formats", "surface": "Racing-themed FLY format", "state": "specification", "note": "FlyDash is a racing-themed FLY advertising format entry. No serving format, inventory or delivery rail is proven in existing code.", "gate": "Ramone-approved format definition, real surface/inventory and delivery test.", "href": "/fly"},
-  {"id": "fly_gauge", "name": "FlyGauge", "group": "Other previously discussed FLY formats", "surface": "Racing-themed FLY format", "state": "specification", "note": "FlyGauge is a racing-themed FLY advertising format entry. No serving format, inventory or delivery rail is proven in existing code.", "gate": "Ramone-approved format definition, real surface/inventory and delivery test.", "href": "/fly"},
-  {"id": "fly_flag", "name": "FlyFlag", "group": "Other previously discussed FLY formats", "surface": "Racing-themed FLY format", "state": "specification", "note": "FlyFlag is a racing-themed FLY advertising format entry. No serving format, inventory or delivery rail is proven in existing code.", "gate": "Ramone-approved format definition, real surface/inventory and delivery test.", "href": "/fly"},
-  {"id": "fly_pit", "name": "FlyPit", "group": "Other previously discussed FLY formats", "surface": "Racing-themed FLY format", "state": "specification", "note": "FlyPit is a racing-themed FLY advertising format entry. No serving format, inventory or delivery rail is proven in existing code.", "gate": "Ramone-approved format definition, real surface/inventory and delivery test.", "href": "/fly"},
+  {"id": "fly_dash", "name": "FlyDash", "group": "Other previously discussed FLY formats", "surface": "Racing-themed FLY format", "state": "specification", "note": "FlyDash is a racing-themed FLY advertising format entry. No serving format, inventory or delivery rail is proven in existing code.", "gate": "Owner-approved format definition, real surface/inventory and delivery test.", "href": "/fly"},
+  {"id": "fly_gauge", "name": "FlyGauge", "group": "Other previously discussed FLY formats", "surface": "Racing-themed FLY format", "state": "specification", "note": "FlyGauge is a racing-themed FLY advertising format entry. No serving format, inventory or delivery rail is proven in existing code.", "gate": "Owner-approved format definition, real surface/inventory and delivery test.", "href": "/fly"},
+  {"id": "fly_flag", "name": "FlyFlag", "group": "Other previously discussed FLY formats", "surface": "Racing-themed FLY format", "state": "specification", "note": "FlyFlag is a racing-themed FLY advertising format entry. No serving format, inventory or delivery rail is proven in existing code.", "gate": "Owner-approved format definition, real surface/inventory and delivery test.", "href": "/fly"},
+  {"id": "fly_pit", "name": "FlyPit", "group": "Other previously discussed FLY formats", "surface": "Racing-themed FLY format", "state": "specification", "note": "FlyPit is a racing-themed FLY advertising format entry. No serving format, inventory or delivery rail is proven in existing code.", "gate": "Owner-approved format definition, real surface/inventory and delivery test.", "href": "/fly"},
   {"id": "fly_grid", "name": "FlyGrid", "group": "Other previously discussed FLY formats", "surface": "FLY registry — racing-themed format", "state": "specification", "note": "Already present in FLY registries as specification; confirmed here. No separate serving format is proven.", "gate": "Approved definition, real surface/inventory and delivery test.", "href": "/fly"},
   {"id": "fly_circuit", "name": "FlyCircuit", "group": "Other previously discussed FLY formats", "surface": "FLY registry — racing-themed format", "state": "specification", "note": "Already present in the FLY specification registry; confirmed here. No separate serving format is proven.", "gate": "Approved definition, real surface/inventory and delivery test.", "href": "/fly"},
   {"id": "fly_ticker", "name": "FlyTicker", "group": "Other previously discussed FLY formats", "surface": "FLY registry — racing-themed format", "state": "specification", "note": "Already present in the FLY specification registry; confirmed here. No separate ticker serving format is proven.", "gate": "Approved definition, real display surface and delivery test.", "href": "/fly"},
-  {"id": "fly_lap", "name": "FlyLap", "group": "Other previously discussed FLY formats", "surface": "Racing-themed FLY format", "state": "specification", "note": "FlyLap is a racing-themed FLY advertising format entry. No serving format, inventory or delivery rail is proven in existing code.", "gate": "Ramone-approved format definition, real surface/inventory and delivery test.", "href": "/fly"},
+  {"id": "fly_lap", "name": "FlyLap", "group": "Other previously discussed FLY formats", "surface": "Racing-themed FLY format", "state": "specification", "note": "FlyLap is a racing-themed FLY advertising format entry. No serving format, inventory or delivery rail is proven in existing code.", "gate": "Owner-approved format definition, real surface/inventory and delivery test.", "href": "/fly"},
   {"id": "live_ads", "name": "Live Ads", "group": "Ads formats", "surface": "Moderated Everywhere records", "state": "specification", "note": "Real-time offers may use real, current records only; no separate real-time offer rail or invented offer is claimed.", "gate": "Real offer source, expiry/freshness rules and moderation.", "href": "/everywhere"},
   {"id": "action_ads", "name": "Action Ads", "group": "Ads formats", "surface": "Real booking/call doors", "state": "mapped", "note": "Immediate customer actions route to the real booking or call doors, with Book OS as booking authority. No fake checkout, payment or completed transaction claim.", "gate": "Approved campaign and real destination; payment remains its own rail.", "href": "/book"},
   {"id": "route_ads", "name": "Route Ads", "group": "Ads formats", "surface": "General-area service openings", "state": "specification", "note": "Available service routes are general-area openings only — never exact technician/customer locations, addresses or live coordinates. Not built as a serving rail.", "gate": "Privacy-safe real route-opening records and moderation.", "href": "/book-os"},
@@ -448,7 +448,7 @@ export const EVERYWHERE_PLACEMENT_FORMATS = [
 ];
 
 
-// PT-431 architecture stack (Ramone, 2026-12-10). Umbrella and
+// PT-431 architecture stack (the Owner, 2026-12-10). Umbrella and
 // reference layers only where code proves no separate system.
 export const EVERYWHERE_ARCHITECTURE_STACK = [
   {"name": "PulseStreet Kiosks", "state": "adapter-gated", "role": "Physical kiosk surface", "note": "Mapped to PulseStreet devices/player and BookPOS kiosk device records; no deployed physical kiosk fleet is claimed.", "gate": "Real hardware, venue/partner agreement, device enrollment and physical test.", "links": [{"label": "PulseStreet", "href": "/pulsestreet"}, {"label": "BookPOS", "href": "/bookpos"}]},
@@ -460,7 +460,7 @@ export const EVERYWHERE_ARCHITECTURE_STACK = [
   {"name": "Top Speed Ads • Flywheel AI • Ad Share", "state": "mapped", "role": "Campaign management and advertising exchange", "note": "Real existing consoles and moderated Ad Share exchange; no spend or billing is enabled from this stack.", "gate": "Each console keeps its own approval, spend and billing gates.", "links": [{"label": "Top Speed Ads", "href": "/ad-studio"}, {"label": "Flywheel AI", "href": "/flywheel"}, {"label": "Ad Share", "href": "/everywhere"}]},
   {"name": "Pulse Network", "state": "mapped", "role": "Intelligent placements", "note": "Umbrella over Everywhere Pulse formats and proven contextual rules; no trained ML or personal-data targeting claim.", "gate": "Real records and each format gate.", "links": [{"label": "Everywhere", "href": "/everywhere"}]},
   {"name": "PulseStreet", "state": "reference", "role": "Physical advertising", "note": "Existing PulseStreet campaigns, devices, player and scan links at true demo/browser state.", "gate": "Real devices/partners and proof of play.", "links": [{"label": "PulseStreet", "href": "/pulsestreet"}]},
-  {"name": "FLY Network", "state": "reference", "role": "Media distribution", "note": "Existing FLY layer by reference; demo/nonbillable rules remain.", "gate": "Real placements, inventory and Ramone approvals.", "links": [{"label": "FLY", "href": "/fly"}]},
+  {"name": "FLY Network", "state": "reference", "role": "Media distribution", "note": "Existing FLY layer by reference; demo/nonbillable rules remain.", "gate": "Real placements, inventory and Owner approvals.", "links": [{"label": "FLY", "href": "/fly"}]},
   {"name": "Speed Distribution", "state": "mapped", "role": "Partner channels", "note": "Partner-channel layer over Ad Share Out, Publishing OS, PulseStreet and FLY; not a duplicate system.", "gate": "Approved partners/channels and moderation.", "links": [{"label": "Everywhere", "href": "/everywhere"}]},
   {"name": "Media OS", "state": "live", "role": "Video, audio and publishing", "note": "Existing Media OS console in the System Map.", "gate": "Its own publishing and approval gates.", "links": [{"label": "Media OS", "href": "/media"}]},
   {"name": "Speed Local", "state": "live", "role": "Local discovery", "note": "Existing Speed Local merchant lead center; Local OS remains its related system.", "gate": "Actual coverage only.", "links": [{"label": "Speed Local", "href": "/speed-local"}, {"label": "Local OS", "href": "/local"}]},
@@ -470,7 +470,7 @@ export const EVERYWHERE_ARCHITECTURE_STACK = [
 ];
 
 
-// PT-431 management/network layers (Ramone, 2026-12-10).
+// PT-431 management/network layers (the Owner, 2026-12-10).
 export const EVERYWHERE_MANAGEMENT_LAYERS = [
   {"name": "Pulse Digital Advertising", "state": "mapped", "role": "Digital Pulse umbrella", "note": "PulseTalk, PulseSearch, PulseReserve and PulseMap at their moderated true state; empty until published records exist.", "gate": "Published records and each format gate.", "links": [{"label": "Everywhere", "href": "/everywhere"}]},
   {"name": "Pulse Intelligent Advertising", "state": "mapped", "role": "Contextual rules layer", "note": "Smart, Geo, Time, manual Weather and device Sequence rules only; no trained ML or personal-data targeting claim.", "gate": "Real records; ML/personal data needs separate approval and proof.", "links": [{"label": "PulseStreet", "href": "/pulsestreet"}, {"label": "GeoSearch", "href": "/geosearch"}]},
@@ -496,7 +496,7 @@ export const EVERYWHERE_SPONSORED_KINDS = ['campaign', 'offer'];
 // them (Ads Super System brand records, the Ad Network PT-371
 // campaigns, the read-only Google Ads connector, Facebook OS).
 // NOTHING here can enable, fund or spend — enabling and funding are
-// Ramone's tap in the ad accounts themselves, exactly as PT-371 left
+// the Owner's tap in the ad accounts themselves, exactly as PT-371 left
 // them. Owned channels point at the surfaces this build lights up.
 export const EVERYWHERE_CHANNELS = [
   {
@@ -556,9 +556,9 @@ export const EVERYWHERE_CHANNELS = [
 // module to a product.
 export const EVERYWHERE_MODULES = [
   { name: 'Top Speed Ads', status: 'live', url: '/ads-super-system', note: 'Advertiser management — the Ads Super System brand records.' },
-  { name: 'Ad Network', status: 'live', url: '/ad-network', note: 'Paid network campaigns with channel budgets and owner approval (PT-371). Campaigns stay DRAFT until Ramone enables them.' },
+  { name: 'Ad Network', status: 'live', url: '/ad-network', note: 'Paid network campaigns with channel budgets and owner approval (PT-371). Campaigns stay DRAFT until the Owner enables them.' },
   { name: 'Everywhere Network', status: 'live', url: '/everywhere', note: 'This console — partners, moderated records, points, Pulse placements, channels.' },
-  { name: 'Ad Share', status: 'live', url: '/everywhere', note: 'The two-part model (named by Ramone, 2026-12-08): Part 1 — partners advertising on Top Speed platforms; Part 2 — Top Speed advertising on partner platforms and setups through the embed kit.' },
+  { name: 'Ad Share', status: 'live', url: '/everywhere', note: 'The two-part model (named by the Owner, 2026-12-08): Part 1 — partners advertising on Top Speed platforms; Part 2 — Top Speed advertising on partner platforms and setups through the embed kit.' },
   { name: 'FlyCast (Ad Share embed kit)', status: 'live', url: '/everywhere', note: 'The package’s third-party widget pattern, built as the Ad Share Part 2 embed kit: a per-partner embed that serves only approved live Top Speed campaigns and tracks every action through the existing attribution contract. Partners place it themselves; nothing is published onto a partner’s property from here.' },
   { name: 'IntentPulse', status: 'partial', url: '/everywhere', note: 'Intent-driven placements live as the Pulse formats here; the package’s reverse-advertising demand exchange is specification beyond the demand/proposal records.' },
   { name: 'Flywheel AI', status: 'mapped', url: '/fly', note: 'Observe → recommend → distribute approved content: the FLY console and flywheel surfaces carry this today.' },
@@ -659,4 +659,4 @@ export const EVERYWHERE_REFERRAL_TRANSITIONS = {
   cancelled: [],
 };
 export const EVERYWHERE_SETTLEMENT_STATES = ['open', 'closed_payable'];
-export const EVERYWHERE_SETTLEMENT_NOTE = 'Settlements close as PAYABLE records. Cash payouts are NOT executed — Stripe is not connected (Ramone’s step) — so a closed settlement is honestly labelled unpaid, on the NOT_CONNECTED rail, until a payout rail connects.';
+export const EVERYWHERE_SETTLEMENT_NOTE = 'Settlements close as PAYABLE records. Cash payouts are NOT executed — Stripe is not connected (the Owner’s step) — so a closed settlement is honestly labelled unpaid, on the NOT_CONNECTED rail, until a payout rail connects.';

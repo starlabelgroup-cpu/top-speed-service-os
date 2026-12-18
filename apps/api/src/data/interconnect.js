@@ -1,4 +1,4 @@
-// Top Speed InterConnect OS 5.0 (Ramone 2026-12-17, Area 146) — the shared
+// Top Speed InterConnect OS 5.0 (the Owner 2026-12-17, Area 146) — the shared
 // integration layer INSIDE Service OS. Service OS stays the single business
 // authority (CRM, booking, dispatch, calendar, finance, comms — same live
 // records). InterConnect is registry + contracts + governance only: it holds
@@ -15,7 +15,7 @@ export const IC_META = {
   console: '/interconnect-os',
   mission: 'Top Speed Service OS is the business operating system; InterConnect is the shared integration infrastructure — not another isolated customer app. It coordinates the systems that already exist; it never replaces them and never keeps its own copy of their records.',
   authority: 'Service OS / Book OS is the single authority for customers, bookings, jobs, dispatch, calendar, finance and communications. InterConnect surfaces link to the owning system for every record.',
-  codex: 'The InterConnect Python/SQLite codex package Ramone supplied on 2026-12-17 was analyzed the same day and is frozen as reference only: no deployment, no schema import, no sidecar, no generic console. Its blueprint vocabulary and governance (canonical registry, Event Contract v1, partner passport, consent discipline, public/private equipment boundary) are adopted here inside Service OS.',
+  codex: 'The InterConnect Python/SQLite codex package the Owner supplied on 2026-12-17 was analyzed the same day and is frozen as reference only: no deployment, no schema import, no sidecar, no generic console. Its blueprint vocabulary and governance (canonical registry, Event Contract v1, partner passport, consent discipline, public/private equipment boundary) are adopted here inside Service OS.',
   lockedFacts: {
     residential: '$99 diagnostic credited toward $210 flat labor; parts separate; 90-day parts+labor warranty',
     propertyManager: '$45 diagnostic / $185 labor',
@@ -24,8 +24,8 @@ export const IC_META = {
     phone: '(844) 460-7038',
     coverage: '131 landing pages / 65 Florida cities (Broward 31 / Palm Beach 16 / Miami-Dade 18); matcher Core 12',
   },
-  excludedEcosystems: ['SalonExpress', 'FreshRoute / CocoCane', 'Book AI / Pepper Book (standalone)', 'Appliance Plus Air LLC', 'Jade Group', 'GreaterZone (separate; a SuperGrid neighbour only when Ramone directs)', 'Top Connect'],
-  excludedNote: 'Separate ecosystems are NOT InterConnect nodes and are not in the Top Speed System Map unless Ramone directs it. Pepper Lists is an independent partner of Service OS (own menu; Service OS reached by promotional link/page only).',
+  excludedEcosystems: ['SalonExpress', 'FreshRoute / CocoCane', 'Book AI / Pepper Book (standalone)', 'Appliance Plus Air LLC', 'Jade Group', 'GreaterZone (separate; a SuperGrid neighbour only when the Owner directs)', 'Top Connect'],
+  excludedNote: 'Separate ecosystems are NOT InterConnect nodes and are not in the Top Speed System Map unless the Owner directs it. Pepper Lists is an independent partner of Service OS (own menu; Service OS reached by promotional link/page only).',
 };
 
 export const IC_SYSTEMS = [
@@ -38,14 +38,14 @@ export const IC_SYSTEMS = [
     liveSurface: 'InterConnect node registry (this console, Area 146) + the 12-node Interconnect map in Super Ads (Area 145)',
     coordinates: ['12-node registry: FlyStream, PulseStream, PulseStreet, Flyers, AdStream OS, Ad Share, Media Kit, Super Ads, Super Booking, BookPOS, Square Station, Book OS', 'Fleet sites connected through the shared Pepper/API gateway', 'GreaterZone microhub network — separate ecosystem, locations 0, custom-domain DNS gate open'],
     gap: 'The registry is a management view, not a runtime federation fabric: no live node health subscriptions, capability exchange, or cross-node event routing yet. Event Contract v1 (this console) is the adopted standard the fabric will be built on.',
-    gates: ['GreaterZone DNS fix (Name.com records) is Ramone-gated', 'Separate ecosystems join the grid only when Ramone names them'] },
+    gates: ['GreaterZone DNS fix (Name.com records) is the Owner-gated', 'Separate ecosystems join the grid only when the Owner names them'] },
   { id: 'superbridge', name: 'SuperBridge', role: 'Connects external systems', status: 'PARTIAL',
     liveSurface: 'Service OS API gateway + named point integrations',
     coordinates: ['OpenAI (Speedy / Pepper / Turbo Search)', 'Resend (email sending + receiving)', 'Twilio (SMS/voice paths)', 'QuickBooks (in the locked job flow)', 'Google services (Search Console / Ads read-only reporting)', 'Meta/Facebook gateway work for Pepper Lists'],
     gap: 'Point integrations are real but there is no single bridge registry with versioned contracts, credential/health state, replay and error isolation. Square is NOT_CONNECTED. Stripe state must be verified before relying on any summary.',
     unconfirmedTargets: ['Shopify', 'WooCommerce', 'WordPress', 'Housecall Pro', 'ServiceTitan', 'Manufacturer APIs'],
     unconfirmedNote: 'Blueprint external targets are UNCONFIRMED — a name in a list is not a connection. QuickBooks, Stripe and Twilio have live point paths above; the rest have none.',
-    gates: ['Square account/banking/hardware/credentials are Ramone gates', 'No external target is claimed connected without a live verified call'] },
+    gates: ['Square account/banking/hardware/credentials are the Owner gates', 'No external target is claimed connected without a live verified call'] },
   { id: 'superrouter', name: 'SuperRouter', role: 'Routes opportunities', status: 'PARTIAL',
     liveSurface: 'Service OS lead routing + Speedy routing rules + ad token chain',
     coordinates: ['Customer/provider leads → Service Setters → dispatch (humans decide)', 'Speedy routes dryer-vent questions to Cleanout Vents at 954-931-7997 — never booked as an appliance service, no vent price on Top Speed surfaces', 'FlyStream/PulseStream ad token chain: impression → click → call tap → booking into Super Booking / Book OS', 'Pepper Lists routes Facebook actions through Pepper — sellers never direct'],
@@ -55,12 +55,12 @@ export const IC_SYSTEMS = [
     liveSurface: 'Tracked QR/link system + SpeedBoard scan doors + partner embed + print-set QRs',
     coordinates: ['Print set QRs → Super Booking with utm tracking (flyer, door hanger, SpeedBoard, Speed Posters — designed, verified, unprinted)', 'SpeedBoard scan doors on customer surfaces', 'FlyStream one-script partner embed', 'Location Expansion designs: SpeedStation kiosk, GreaterZone hub, Street Pulse Market/Mall — each with QR/NFC, flyer display, PulseStream screen, BookPOS point, tracking to Book OS'],
     gap: 'The physical estate is not operating: locations 0, Square NOT_CONNECTED, nothing from the Dec 17 print set has been printed or placed, NFC is a design element, not a deployed device network.',
-    gates: ['Printing, placement and station installation are Ramone-approved spend/permission steps', 'Location permission required before any physical placement'] },
+    gates: ['Printing, placement and station installation are Owner-approved spend/permission steps', 'Location permission required before any physical placement'] },
   { id: 'supercart', name: 'SuperCart', role: 'Coordinates checkout', status: 'PARTIAL',
     liveSurface: 'Super Booking (service booking) + BookPOS (physical point of sale) + payment doctrine',
     coordinates: ['Super Booking → Book OS (single booking authority)', 'BookPOS — physical book-kiosk point', 'Square = physical / main book-kiosk collection rail for any service; Stripe = online; both reconcile to Book OS', 'PlusCart 360 / Commerce OS commerce surfaces'],
     gap: 'No unified multi-seller cart coordinating service, parts, appliance, delivery, installation, removal, maintenance, refunds and tax across sellers. Pepper Lists payments are built but OFF (dark). Square is NOT_CONNECTED.',
-    gates: ['Square connection is a Ramone gate (account/banking/hardware)', 'Pepper Lists payments stay dark until Ramone flips them', 'Seller-of-record / ledger / refund-tax contract must be settled before any multi-seller cart'] },
+    gates: ['Square connection is a the Owner gate (account/banking/hardware)', 'Pepper Lists payments stay dark until the Owner flips them', 'Seller-of-record / ledger / refund-tax contract must be settled before any multi-seller cart'] },
   { id: 'supersearch', name: 'SuperSearch', role: 'Discovers authorized resources', status: 'LIVE',
     liveSurface: 'Turbo AI Powered Search — live across customer surfaces',
     coordinates: ['Turbo AI Powered Search (OpenAI connected, 437/437 embedded documents at last full check)', 'Routes searchers to booking/call — never a dead end'],
@@ -96,7 +96,7 @@ export const IC_SYSTEMS = [
     coordinates: ['Coverage: Broward 31 / Palm Beach 16 / Miami-Dade 18 = 65 cities, 131 landing pages', 'GeoGrid pilot = the original Core 12 matcher cities', 'PulseStreet (Area 141) + Location Expansion territory/location concepts'],
     core12: ['Lauderdale Lakes', 'Lauderhill', 'Sunrise', 'Fort Lauderdale', 'Coral Springs', 'Margate', 'Pompano Beach', 'Tamarac', 'Plantation', 'Deerfield Beach', 'Oakland Park', 'North Lauderdale'],
     gap: 'No operational grid nodes yet: verified coverage/licensing by node, partner/station density, territory permissions, route performance and expansion controls are not live. Blueprint pilot targets (1,000 residential accounts, 100 commercial, 10,000 flyers, 3 stations…) are PROPOSED targets, not results — never shown as achieved.',
-    gates: ['Florida-only until Ramone directs expansion', 'Pilot targets never surface as real numbers'] },
+    gates: ['Florida-only until the Owner directs expansion', 'Pilot targets never surface as real numbers'] },
   { id: 'digital-twin', name: 'Digital Twin', role: 'Synchronized digital representation of equipment, households, businesses, locations and the network', status: 'PLANNED',
     liveSurface: 'Nothing built — named only',
     coordinates: ['Depends on: Equipment Passport (canonical equipment ID, model/serial, install/location, warranty, photos, service history, parts, recalls) + event history from Event Contract v1'],
@@ -106,7 +106,7 @@ export const IC_SYSTEMS = [
     liveSurface: 'Device endpoints and station designs (no device cloud)',
     coordinates: ['BookPOS terminals', 'Square Pulse Station design (Stand + iPad / Handheld-Terminal presets)', 'SpeedStation kiosk + PulseStream screens', 'Field Pro / Network Pro apps (technician devices)', 'Station/source IDs in the Location Expansion design'],
     gap: 'No enrollment, cryptographic device identity, scoped credentials, health, remote revocation, configuration/version control or lifecycle audit for POS terminals, screens, kiosks, NFC tags, sensors, printers and mobile devices. Square hardware is not connected.',
-    gates: ['Square hardware connection is a Ramone gate', 'No physical device fleet ships before identity + revocation exist'] },
+    gates: ['Square hardware connection is a the Owner gate', 'No physical device fleet ships before identity + revocation exist'] },
   { id: 'partner-cloud', name: 'Partner Cloud', role: 'Partner-facing cloud', status: 'PARTIAL',
     liveSurface: 'Partner-facing surfaces (operating cloud not live)',
     coordinates: ['PulseStream Connect', 'PulseStreet Corporate Connect', 'Flywheel Advertiser Platform (Area 145, drafts only)', 'Partner-network pages + FlyStream embed', 'Pepper Lists gateway controls'],
@@ -123,7 +123,7 @@ export const IC_SYSTEMS = [
     gap: 'No unified incident model, status plane, circuit breakers, queue/retry visibility, durable DLQ/replay, backup/restore proof, reconciliation console or service-level history across all bridges and workflows.',
     gates: ['Reliability consolidation comes before federation or partner traffic increases'] },
   { id: 'speed-home', name: 'Speed Home', role: 'Residential acquisition and physical distribution', status: 'PARTIAL',
-    liveSurface: 'Speed Home console at /speed-home (Area 146 extension, Ramone 2026-12-17) + Speed Flyers / FlyOS + print sets + QR attribution (ready, not launched)',
+    liveSurface: 'Speed Home console at /speed-home (Area 146 extension, the Owner 2026-12-17) + Speed Flyers / FlyOS + print sets + QR attribution (ready, not launched)',
     coordinates: ['Speed Home console /speed-home + API /interconnect/os5/speed-home/console — campaign taxonomy, channels, creative inventory, QR tracking model, consent controls (this build)',
       'Speed Flyer 8.5×11, door hanger 4.25×11, SpeedBoard 18×24, Speed Posters 11×17 + 18×24 — print-ready files, QRs verified to Super Booking with utm tracking',
       'Dec 17 night creative: 3 Speed Hangers (missed-you, move-in, washer-dryer-pair), 3 Speed Flyers (move-in, refer-members, speed-home-station), 3 app flyers (Connect / Connect Pro / Appliance Pro, doors separate) — print-ready, QR-verified, NOT printed', 'Fresh creative set in design (Fridge Down, $99 Comes Back, Property Manager, Holiday editions)', 'FlyOS 12 campaign playbooks; blueprint campaign taxonomy: Surround, Cluster, Repeat, Move-In, Community, Rescue, Seasonal, Referral, Reactivate, Membership, Route Fill, Group, Local, Direct, Protect, Smart, Express', 'Referral program live in Book OS (friend $25 off; referrer $25/$35/$50, $100 at 10, $250 at 25, 12-month expiry)'],
@@ -135,14 +135,14 @@ export const IC_NODES = [
   { id: 'flystream', name: 'FlyStream', area: 143, url: '/flystream-os', owner: 'FlyStream OS (Area 143)', authority: 'Ad rotation + click tokens on owned inventory', door: 'Public stream; staff management', health: '/super-ads/ai-flystream', status: 'LIVE — owned inventory; partners 0', gates: ['Signed partner agreement + verified domain before partner serving'] },
   { id: 'pulsestream', name: 'PulseStream', area: 133, url: '/pulsestream', owner: 'PulseStream (Area 133)', authority: 'Display/video ad registry (139 ads)', door: 'Public stream; staff management', health: '/super-ads/health', status: 'LIVE — owned inventory', gates: [] },
   { id: 'pulsestreet', name: 'PulseStreet', area: 141, url: '/pulsestreet-marketing', owner: 'PulseStreet Marketing OS (Area 141)', authority: 'Physical-location marketing sections (84) + location expansion registry', door: 'Staff console', health: '/super-ads/health', status: 'LIVE console — partners 0, locations 0', gates: ['Location permission before any placement'] },
-  { id: 'flyers', name: 'Flyers (Speed Flyers / FlyOS)', area: null, url: '/flystream', owner: 'FlyOS / Speed Flyers', authority: 'Flyer campaigns + tracked QR attribution — Fly Book (Area 147) is the piece registry + playbook, Speed Print (Area 151) the production department, Circle Flyers (Area 152) the field distribution division', door: 'Public hub', health: '/super-ads/health', status: 'LIVE surfaces — print set ready, printed 0, distributed 0', gates: ['No printing/distribution without Ramone approval'] },
+  { id: 'flyers', name: 'Flyers (Speed Flyers / FlyOS)', area: null, url: '/flystream', owner: 'FlyOS / Speed Flyers', authority: 'Flyer campaigns + tracked QR attribution — Fly Book (Area 147) is the piece registry + playbook, Speed Print (Area 151) the production department, Circle Flyers (Area 152) the field distribution division', door: 'Public hub', health: '/super-ads/health', status: 'LIVE surfaces — print set ready, printed 0, distributed 0', gates: ['No printing/distribution without Owner approval'] },
   { id: 'adstream-os-by-ad-share', name: 'AdStream OS', area: 139, url: '/adstream-os', owner: 'AdStream OS (Area 139)', authority: '1,000 weekly campaign pool + attribution tokens', door: 'Staff console', health: '/super-ads/health', status: 'LIVE', gates: [] },
   { id: 'ad-share', name: 'Ad Share', area: null, url: '/adshare', owner: 'Ad Share (Everywhere rate card)', authority: 'Reciprocal partner publishing + promotional credits (never cash)', door: 'Public page', health: '/super-ads/health', status: 'LIVE page — partners 0', gates: ['Credits are promotional only, never cash'] },
-  { id: 'media-kit', name: 'Media Kit', area: 144, url: '/media-kit', owner: 'Media Kit (Area 144)', authority: 'Placement catalog + PROPOSED rate card + partner directory', door: 'Public kit; staff records gated', health: '/media-kit/health', status: 'LIVE — 20 placements, prices PROPOSED, partners 0', gates: ['All rates PROPOSED until Ramone adopts the rate card'] },
+  { id: 'media-kit', name: 'Media Kit', area: 144, url: '/media-kit', owner: 'Media Kit (Area 144)', authority: 'Placement catalog + PROPOSED rate card + partner directory', door: 'Public kit; staff records gated', health: '/media-kit/health', status: 'LIVE — 20 placements, prices PROPOSED, partners 0', gates: ['All rates PROPOSED until the Owner adopts the rate card'] },
   { id: 'super-ads', name: 'Super Ads', area: 145, url: '/super-ads', owner: 'Super Ads OS (Area 145)', authority: 'Campaign manager, Flywheel advertiser drafts, Zillow management record, AI FlyStream network, Square Pulse + Interconnect map', door: 'Public console + previews; staff records/reports gated', health: '/super-ads/health', status: 'LIVE — drafts only, spend 0, partners 0', gates: ['No spend, no launch, no payment collected', 'SUPER_ADS_DATABASE_URL persistence'] },
-  { id: 'super-booking', name: 'Super Booking', area: null, url: '/super-booking', owner: 'Super Booking', authority: 'Customer booking entry (classic form leads, Speedy below) — writes into Book OS', door: 'Public customer door', health: '/health', status: 'LIVE', gates: ['No test bookings until Ramone lifts the rule'] },
-  { id: 'bookpos', name: 'BookPOS', area: null, url: '/bookpos', owner: 'BookPOS', authority: 'Physical point of sale at the book kiosk — reconciles to Book OS', door: 'Staff/physical', health: '/super-ads/health', status: 'LIVE surface — Square rail NOT_CONNECTED', gates: ['Square connection is a Ramone gate'] },
-  { id: 'square-station', name: 'Square Station', area: 145, url: '/super-ads', owner: 'Square Pulse Station (inside Super Ads, Area 145)', authority: 'Physical collection rail for any service — pending/paid/refunded/cancelled/failed states reconcile to Book OS/BookPOS', door: 'Physical device', health: '/super-ads/square-pulse', status: 'NOT_CONNECTED', gates: ['Square account, banking, Appointments plan, hardware/iPad, credentials, location, live tests — all Ramone gates'] },
+  { id: 'super-booking', name: 'Super Booking', area: null, url: '/super-booking', owner: 'Super Booking', authority: 'Customer booking entry (classic form leads, Speedy below) — writes into Book OS', door: 'Public customer door', health: '/health', status: 'LIVE', gates: ['No test bookings until the Owner lifts the rule'] },
+  { id: 'bookpos', name: 'BookPOS', area: null, url: '/bookpos', owner: 'BookPOS', authority: 'Physical point of sale at the book kiosk — reconciles to Book OS', door: 'Staff/physical', health: '/super-ads/health', status: 'LIVE surface — Square rail NOT_CONNECTED', gates: ['Square connection is a the Owner gate'] },
+  { id: 'square-station', name: 'Square Station', area: 145, url: '/super-ads', owner: 'Square Pulse Station (inside Super Ads, Area 145)', authority: 'Physical collection rail for any service — pending/paid/refunded/cancelled/failed states reconcile to Book OS/BookPOS', door: 'Physical device', health: '/super-ads/square-pulse', status: 'NOT_CONNECTED', gates: ['Square account, banking, Appointments plan, hardware/iPad, credentials, location, live tests — all the Owner gates'] },
   { id: 'book-os', name: 'Book OS', area: null, url: '/book-os', owner: 'Book OS / Service OS', authority: 'THE single authority: CRM, bookings, jobs, dispatch (sort-only), calendar, finance, communications', door: 'Staff workstation (signed-out = customer front door only)', health: '/health', status: 'LIVE — single authority', gates: ['Closed jobs locked', 'Dispatch ranking sort-only — humans/Service Setters assign'] },
 ];
 
@@ -191,12 +191,12 @@ export const IC_SPEED_HOME_READINESS = {
     { item: 'BookPOS field handoff', state: 'DESIGN — BookPOS live surface, Square rail NOT_CONNECTED' },
   ],
   campaigns: ['Surround', 'Cluster', 'Repeat', 'Move-In', 'Community', 'Rescue', 'Seasonal', 'Referral', 'Reactivate', 'Membership', 'Route Fill', 'Group', 'Local', 'Direct', 'Protect', 'Smart', 'Express'],
-  rule: 'Technician neighborhood distribution must be authorized and never interfere with service work. Every physical or paid step remains Ramone-gated.',
+  rule: 'Technician neighborhood distribution must be authorized and never interfere with service work. Every physical or paid step remains the Owner-gated.',
 };
 
 
 export const IC_SPEED_HOME = {
-  status: 'CONSOLE LIVE (Area 146 extension, Ramone 2026-12-17) — ACQUISITION SYSTEM READY, NOT LAUNCHED. Printed 0, distributed 0, stations 0, locations 0, spend 0.',
+  status: 'CONSOLE LIVE (Area 146 extension, the Owner 2026-12-17) — ACQUISITION SYSTEM READY, NOT LAUNCHED. Printed 0, distributed 0, stations 0, locations 0, spend 0.',
   counts: { printed: 0, distributed: 0, stations: 0, locations: 0, fieldReps: 0, spend: 0 },
   console: '/speed-home',
   api: '/interconnect/os5/speed-home/console',
@@ -232,9 +232,9 @@ export const IC_SPEED_HOME = {
     { name: 'Bags', state: 'PLANNED' },
     { name: 'Coupons', state: 'READY in print sets; digital offers live on /offers and the referral program' },
     { name: 'Signs', state: 'READY — SpeedBoard 18×24 + Speed Posters print-ready; placement needs property permission' },
-    { name: 'Field reps', state: 'NOT ASSIGNED — Top Connect field reps, Ramone-gated; stations live 0' },
+    { name: 'Field reps', state: 'NOT ASSIGNED — Top Connect field reps, the Owner-gated; stations live 0' },
     { name: 'Stations', state: 'DESIGN — SpeedStation / BookPOS handoff designed; 0 stations live, Square rail NOT_CONNECTED' },
-    { name: 'Print', state: 'FILES READY — printing, quantity and budget are Ramone approvals; spend $0' },
+    { name: 'Print', state: 'FILES READY — printing, quantity and budget are Owner approvals; spend $0' },
   ],
   creative: [
     { set: 'Speed Flyer print set (Dec 17)', pieces: 'Flyer 8.5×11 · door hanger 4.25×11 · SpeedBoard 18×24 · Speed Posters 11×17 + 18×24', where: 'workspace/speed-flyer-print/', state: 'READY — not printed' },
@@ -257,7 +257,7 @@ export const IC_SPEED_HOME = {
     'Technician neighbourhood distribution must be authorized by the office and never interfere with service work.',
     'No invented claims, reviews, prices or urgency on any piece — locked facts only, per door.',
   ],
-  gates: ['Ramone approval before printing, distribution, spend, placement or field-rep activity', 'Readiness checklist (this console) must pass per campaign before launch', 'Speed Walk route execution, offline queue, stop verification, deduplication, inventory custody and incident reporting are NOT BUILT', 'Square connection (Ramone) before any station takes payment'],
+  gates: ['Owner approval before printing, distribution, spend, placement or field-rep activity', 'Readiness checklist (this console) must pass per campaign before launch', 'Speed Walk route execution, offline queue, stop verification, deduplication, inventory custody and incident reporting are NOT BUILT', 'Square connection (the Owner) before any station takes payment'],
 };
 
 export const IC_CATALOG = [
@@ -896,33 +896,33 @@ export const IC_ROADMAP = [
   { phase: 'P4', name: 'Scoped AI and automation', state: 'PARTIAL — Speedy (customer) + Pepper (staff) run scoped today under the AI authority redlines; no autonomous production changes' },
 ];
 
-export const IC_CATALOG_NOTE = 'The InterConnect architecture catalog (Ramone, 2026-12-17) names 125 proposed workspaces across 9 groups. They are roadmap vocabulary — PROPOSED, not live systems. The verified truth about what exists is the 19-system crosswalk and the 12-node registry above: where a catalog name resembles a live system, the crosswalk status governs. Resource addresses follow ic://top-speed/production/<owner>/<resource>/v1; the architecture ICP envelope (eventId, eventType, source, destination, tenantId, correlationId, schemaVersion, timestamp, payload) maps onto Event Contract v1 as adopted in this console.';
+export const IC_CATALOG_NOTE = 'The InterConnect architecture catalog (the Owner, 2026-12-17) names 125 proposed workspaces across 9 groups. They are roadmap vocabulary — PROPOSED, not live systems. The verified truth about what exists is the 19-system crosswalk and the 12-node registry above: where a catalog name resembles a live system, the crosswalk status governs. Resource addresses follow ic://top-speed/production/<owner>/<resource>/v1; the architecture ICP envelope (eventId, eventType, source, destination, tenantId, correlationId, schemaVersion, timestamp, payload) maps onto Event Contract v1 as adopted in this console.';
 
 export const IC_REDLINES = [
   'Single authority: InterConnect never stores its own customers, bookings, jobs, orders, referrals or notifications. Every record lives in its owning Service OS system.',
   'SuperExchange redline: advertising capacity may be displayed and human-managed; job demand may be listed and sorted; automated matching, eligibility suppression, assignment or dispatch is forbidden. Dispatch ranking is sort-only.',
   'Doors stay separated: Appliance Connect = customers; Connect Pro = homeowners/property managers (business login); Appliance Pro = commercial only; ApplianceReferral = rewards; providers in the Tech App only. Signed-out workstations show only the customer front door.',
-  'Rule Zero: Ramone alone is Master / COMPANY_OWNER. No InterConnect system may override, outrank or lock out the Master account.',
+  'Rule Zero: the Owner alone is Master / COMPANY_OWNER. No InterConnect system may override, outrank or lock out the Master account.',
   'AI authority: no AI releases payments, approves contracts, discloses records, certifies safety, overrides technician credentials, or assigns dispatch.',
   'Consent: property permission, solicitation rules, mailbox restrictions and marketing consent are mandatory controls for all physical distribution.',
   'Equipment privacy: equipment QR labels expose only a public identifier; private records require authentication.',
   'Honesty: blueprint pilot targets and illustrative economics are proposals, never results. Partners 0, locations 0, spend 0 wherever true — stated, never rounded up.',
   'External targets named in the blueprint (Shopify, WooCommerce, WordPress, Housecall Pro, ServiceTitan, manufacturer APIs) are UNCONFIRMED until a live verified connection exists.',
-  'Separate ecosystems (SalonExpress, FreshRoute/CocoCane, Book AI, Appliance Plus Air, Jade Group, GreaterZone, Top Connect) are not InterConnect nodes unless Ramone directs it. Pepper Lists is an independent partner, reached by promotional link/page only.',
+  'Separate ecosystems (SalonExpress, FreshRoute/CocoCane, Book AI, Appliance Plus Air, Jade Group, GreaterZone, Top Connect) are not InterConnect nodes unless the Owner directs it. Pepper Lists is an independent partner, reached by promotional link/page only.',
 ];
 
 export const IC_GATES = [
   'SUPER_ADS_DATABASE_URL persistence (event dedupe + drafts in memory until set)',
-  'Square connection: account, banking, Appointments plan, hardware/iPad, credentials, location, live tests (Ramone)',
+  'Square connection: account, banking, Appointments plan, hardware/iPad, credentials, location, live tests (the Owner)',
   'Stripe state: verify before relying (conflicting Nov/Dec notes on file)',
   'Partner Passport + Consent Gate enforcement build (spec adopted here; partners 0, no outreach)',
   'Durable event fabric build (outbox / DLQ / replay) — Event Contract v1 is the standard, fabric is not built',
   'Device identity + lifecycle build before any physical device fleet',
-  'Speed Home: readiness checklist must pass + Ramone approval before printing, distribution, spend or placement',
-  'GreaterZone DNS fix at Name.com (Ramone login) before GreaterZone counts as a grid neighbour',
+  'Speed Home: readiness checklist must pass + Owner approval before printing, distribution, spend or placement',
+  'GreaterZone DNS fix at Name.com (the Owner login) before GreaterZone counts as a grid neighbour',
   'Digital Twin stays PLANNED until Equipment Passport + event history are real',
-  'IC_TOKEN activation for the exact InterConnect package API — Ramone sets it on the API project; the gated /interconnect/ic routes answer the package own 401 until then',
-  'Production API promotion stall: the API project still serves a pre-stall build for the newest Dec 17 routes (Speed Print routes 404; Appliance Intelligence mount restored on main; Circle Flyers area correction pending promotion) until a current deployment promotes — remedy is the API project deployment log in Vercel (Ramone)',
+  'IC_TOKEN activation for the exact InterConnect package API — the Owner sets it on the API project; the gated /interconnect/ic routes answer the package own 401 until then',
+  'Production API promotion stall: the API project still serves a pre-stall build for the newest Dec 17 routes (Speed Print routes 404; Appliance Intelligence mount restored on main; Circle Flyers area correction pending promotion) until a current deployment promotes — remedy is the API project deployment log in Vercel (the Owner)',
 ];
 
-export const IC_HONEST_STATE = 'InterConnect OS 5.0 live as the registry + governance layer inside Service OS (Area 146): 19 named systems crosswalked with honest statuses (1 LIVE scope-limited, 16 PARTIAL, 1 PLANNED, 1 CONFLICT-GOVERNED), the canonical 12-node registry, Event Contract v1 adopted as the standard, Partner Passport + Consent Gate spec adopted, the SuperExchange redline written into the registry, and the Speed Home readiness checklist published. Speed Home console live at /speed-home (2026-12-17 night): campaign taxonomy, channels, creative inventory, QR tracking model and consent controls as an operating surface — printed 0, distributed 0, stations 0. No parallel store, no new database, no spend, no printing, no partners (0), no locations (0). The exact InterConnect package surface is also live (Ramone 2026-12-17 22:04 EST): the package console page at /interconnect-os and its API ported 1:1 at /api/v1/interconnect/ic/* (package tests 4/4, contract proof 19/19) — gated routes answer 401 until Ramone sets IC_TOKEN, and the store is in-memory (serverless) in place of the package SQLite file. The os5 layer above remains the registry + governance record.';
+export const IC_HONEST_STATE = 'InterConnect OS 5.0 live as the registry + governance layer inside Service OS (Area 146): 19 named systems crosswalked with honest statuses (1 LIVE scope-limited, 16 PARTIAL, 1 PLANNED, 1 CONFLICT-GOVERNED), the canonical 12-node registry, Event Contract v1 adopted as the standard, Partner Passport + Consent Gate spec adopted, the SuperExchange redline written into the registry, and the Speed Home readiness checklist published. Speed Home console live at /speed-home (2026-12-17 night): campaign taxonomy, channels, creative inventory, QR tracking model and consent controls as an operating surface — printed 0, distributed 0, stations 0. No parallel store, no new database, no spend, no printing, no partners (0), no locations (0). The exact InterConnect package surface is also live (the Owner 2026-12-17 22:04 EST): the package console page at /interconnect-os and its API ported 1:1 at /api/v1/interconnect/ic/* (package tests 4/4, contract proof 19/19) — gated routes answer 401 until the Owner sets IC_TOKEN, and the store is in-memory (serverless) in place of the package SQLite file. The os5 layer above remains the registry + governance record.';

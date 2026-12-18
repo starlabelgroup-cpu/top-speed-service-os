@@ -833,7 +833,7 @@ router.post('/bookos/bookings/:id/resolve-area', ...staffOnly, async (req, res) 
 });
 
 /**
- * Edit a booking's core details in place (PT-256 slice 1, Ramone
+ * Edit a booking's core details in place (PT-256 slice 1, the Owner
  * 2026-11-30): the record stays exactly where it is — same booking,
  * same status, same place in every list — only the fields the setter
  * submits change. Customer contact fields live on the customer
@@ -1381,7 +1381,7 @@ router.put('/bookos/capacity-settings', ...staffOnly, async (req, res) => {
 
 
 /* =====================================================================
- * Service Book 2.0 (Ramone, 2026-11-29): ONE book, two systems.
+ * Service Book 2.0 (the Owner, 2026-11-29): ONE book, two systems.
  * This overview is the shared record both systems work from — the
  * same store.bookings the setter queue, the appointments, the
  * dispatch board and the ops queues already read. System 1

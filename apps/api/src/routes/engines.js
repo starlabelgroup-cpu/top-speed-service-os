@@ -12,7 +12,7 @@ import { store } from '../data/store.js';
 import { allKnowledgeEntries, matchSafetyEntry } from '../knowledge/index.js';
 
 /**
- * The four customer ENGINES (Ramone, 2026-11-16) — one router behind
+ * The four customer ENGINES (the Owner, 2026-11-16) — one router behind
  * the /explore page:
  *
  *   GET  /engines/search?q=        Speedy Search — ranked results over

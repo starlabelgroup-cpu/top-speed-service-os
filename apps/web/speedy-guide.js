@@ -1,7 +1,7 @@
 /* Speedy Guide — pop-notification tour guide / inner-linking system.
    NOT chat: no input, no messages. Small Speedy pops + a sitelink panel.
    Chat opens ONLY from the explicit "Talk to Speedy — chat" tap in the panel.
-   Behavioral rules (Ramone): no waste customers, and respect their space —
+   Behavioral rules (the Owner): no waste customers, and respect their space —
    any dismissal silences ALL pops for the session; pops wait for a natural
    pause; max 1 standard pop per page context, max 3 pops per session;
    one calm "still lost" insight pop per session at most. Friendly, no pressure. */
@@ -64,7 +64,7 @@
     CALL
   ];
 
-  /* ---- Full catalog: EVERY customer option in the ecosystem (Ramone,
+  /* ---- Full catalog: EVERY customer option in the ecosystem (the Owner,
      2026-11-17) — every platform door, app, website, and key page,
      grouped the way a customer thinks. Staff/internal surfaces are
      excluded by design (the team has the Navigator). Absolute URLs so
@@ -411,7 +411,7 @@
      hard-coded its own bottom offset: the chip rendered on top of the
      Guide in the same corner, both rendered over the bars, and pages
      reserved little or no end-of-scroll space, so the stack hid page
-     content (Ramone's tablet screenshots, 2026-11-24). Now the left
+     content (the Owner's tablet screenshots, 2026-11-24). Now the left
      column stacks bar -> chip -> Guide, the Speedy button docks above
      the bar on the right, and the page (or the app shell's .screens
      scroller) receives exactly the end clearance the measured stack
@@ -628,7 +628,7 @@
        tap (the panel path never consults silenced()). The satellites'
        inline sg-quiet presets (P-78/P-70) stay in place and remain
        harmless.
-       P-87 / PT-227 D-23 (2026-12-08, on Ramone's explicit approval for
+       P-87 / PT-227 D-23 (2026-12-08, on the Owner's explicit approval for
        the flagship surface): the same stay-closed restraint now covers
        the flagship host itself — the last surface where the arrival pop
        still auto-opened over the hero. The pops therefore never auto-open
