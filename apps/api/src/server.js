@@ -116,6 +116,7 @@ import pepperConsoleRouter from './routes/pepperConsole.js';
 import interconnectRouter from './routes/interconnect.js';
 import interconnectExactRouter from './routes/interconnectExact.js';
 import adPartnershipsRouter from './routes/adPartnerships.js';
+import speedPrintRouter from './routes/speedPrint.js';
 import applianceXRouter from './routes/applianceX.js';
 import media360Router from './routes/media360.js';
 import managementRouter from './routes/management.js';
@@ -145,7 +146,6 @@ import adstreamOsRouter from './routes/adstreamOs.js';
 import pulsestreetMarketingRouter from './routes/pulsestreetMarketing.js';
 import pdfFullPackageRouter from './routes/pdfFullPackage.js';
 import flyBookRouter from './routes/flyBook.js';
-import circleFlyersRouter from './routes/circleFlyers.js';
 import flystreamOsRouter from './routes/flystreamOs.js';
 import mediaKitRouter from './routes/mediaKit.js';
 import superAdsRouter from './routes/superAds.js';
@@ -563,6 +563,9 @@ app.use('/api/v1', interconnectExactRouter);
 // Ad Partnerships V5 (Area 149): private staff workspace; every route
 // is staff-gated inside the router (per-route gate only).
 app.use('/api/v1', adPartnershipsRouter);
+// Speed Print (Area 151): internal branding & print production; every
+// route is staff-gated inside the router (per-route gate only).
+app.use('/api/v1', speedPrintRouter);
 // Appliance X (Area 148 record system) in the Connect + Connect Pro
 // doors: read-only record views folded from Service OS / Book OS;
 // every route carries its own per-route gate inside the router.
@@ -595,7 +598,6 @@ app.use('/api/v1', adstreamOsRouter);
 app.use('/api/v1', pulsestreetMarketingRouter);
 app.use('/api/v1', pdfFullPackageRouter);
 app.use('/api/v1', flyBookRouter);
-app.use('/api/v1', circleFlyersRouter);
 app.use('/api/v1', flystreamOsRouter);
 app.use('/api/v1', mediaKitRouter);
 app.use('/api/v1', superAdsRouter);
