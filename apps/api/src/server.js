@@ -153,6 +153,7 @@ import flystreamOsRouter from './routes/flystreamOs.js';
 import mediaKitRouter from './routes/mediaKit.js';
 import superAdsRouter from './routes/superAds.js';
 import twoWayMarketingRouter from './routes/twoWayMarketing.js';
+import applianceExpressRouter from './routes/applianceExpress.js';
 import { authRateLimit, generalRateLimit } from './middleware/rateLimit.js';
 import apiGatewayRouter from './routes/apiGateway.js';
 import { randomUUID } from 'node:crypto';
@@ -622,6 +623,9 @@ app.use('/api/v1', flystreamOsRouter);
 app.use('/api/v1', mediaKitRouter);
 app.use('/api/v1', superAdsRouter);
 app.use('/api/v1', twoWayMarketingRouter);
+// Appliance Express (Area 155): shops & stores directory; public
+// register reads inside the router, no router-level gate.
+app.use('/api/v1', applianceExpressRouter);
 
 app.use((req, res) => {
   res.status(404).json({ error: 'Route not found' });

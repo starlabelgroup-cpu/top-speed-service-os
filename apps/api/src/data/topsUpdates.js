@@ -118,6 +118,7 @@ export const TU_PLACEMENTS = [
   { id: 'pulsestream-display', name: 'PulseStream Display', surface: 'PulseStream (Area 133) display placements, served through the stream', layouts: ['card', 'leaderboard', 'medium-rectangle', 'mobile-banner', 'footer-banner'] },
   { id: 'pulsestream-video', name: 'PulseStream Video', surface: 'PulseStream video surfaces — pre-roll / in-stream style slots', layouts: ['video'] },
   { id: 'app-footer', name: 'Expo app footer banner', surface: 'Foot of the app home screens (Appliance Connect, Connect Pro, Appliance Pro) fed by the same API', layouts: ['footer-banner', 'mobile-banner'] },
+  { id: 'appliance-express', name: 'Appliance Express storefront', surface: 'Appliance Express shops directory (Area 155) explicit slots (data-tops-updates data-placement="appliance-express")', layouts: ['card', 'leaderboard', 'medium-rectangle'] },
 ];
 
 /* Registry placements in the shared shape: placement id + name +

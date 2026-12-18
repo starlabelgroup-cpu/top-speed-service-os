@@ -2064,6 +2064,18 @@ export const SYSTEM_MAP_AREAS = [
     related: ['flystream-os','super-ads','ad-partnerships','pulsestream','fly-book','media-kit','applianceman'],
     keywords: ['tops updates','inner promotions','house promos','footer banner','banner layouts','streaming promos','pulsestream display','pulsestream video','area 153'],
   },
+  {
+    id: 'appliance-express',
+    name: 'Appliance Express — Shops & Stores (Area 155)',
+    group: 'Customer Surfaces',
+    location: 'topspeedserviceos.com/appliance-express',
+    url: '/appliance-express',
+    purpose: 'the Owner 2026-12-18 02:31-02:32 EST \u2014 decision: BOTH (connect all shops to the existing Appliance Plus store AND create Appliance Express by Top Speed Appliances; expansions: all apps, all websites, all platforms, all landing pages and city pages). Appliance Express is the Top Speed storefront that connects EVERY real shop in the ecosystem into one directory, and every connected shop is also listed in the Connected Shops directory inside the Appliance Plus store (appliance-plus-app.vercel.app). The registry (apps/api/src/data/shopsDirectory.js) was verified shop-by-shop against live surfaces on 2026-12-18: Appliance Plus \u2014 Store + Parts Supply (anchor store; catalog empty until real verified stock loads, in the store\u2019s own published words; rollout cities named by the store: Lauderhill, Lauderdale Lakes, Coral Springs, Pompano Beach), LiveSphere live shopping (livesphere-bay.vercel.app), Pepper Lists marketplace (pepperlists.com \u2014 connected by directory listing + promotional links only; its independence rule stands), Speedy Video Shop (catalogue empty by design), Appliance Marketplace TV (catalogue empty), SpeedStation hubs (locations open 0), PulseStreet partner shops (partners live 0), FlyStream partner shops (partners live 0). Every card lands on the shop\u2019s OWN page (deep-link rule); checkout stays wherever it already lives \u2014 this is a connection + storefront layer, not a checkout migration, and no product, price, stock or review is invented. Appliance Plus Air LLC stays a separate company: the connection is at the shop/store level only. One Shops entry point everywhere: the flagship menu registry (both shells, customer-visible), the Connect + Connect Pro portal hubs, the /app Shops screen, the Expo apps\u2019 Shops screens (code; carried on the queued rebuild), satellite website footer links, and the .net template on orbit-haven (rides the Owner\u2019s promote). HONEST STATE: shops with live inventory 0, partner shops live 0, hub locations open 0, spend $0.',
+    access: 'Public — customer directory (public reads; no sign-in)',
+    actions: ['Open /appliance-express and browse every connected shop','Search shops or filter by category (Appliances & Parts, Marketplace, Live Shopping, Video Shopping, Local Hubs, Partner Shops)','Open the Appliance Plus anchor store (appliance-plus-app.vercel.app) and its Connected Shops directory','Read the live directory state from GET /api/v1/appliance-express (health at /appliance-express/health)'],
+    related: ['tops-updates','two-way-marketing','super-ads','applianceman'],
+    keywords: ['appliance express','shops','stores','shop directory','appliance plus store','connected shops','area 155'],
+  },
 ];
 
 
@@ -2294,6 +2306,18 @@ export function navigatorEntries() {
  * Areas with no records endpoint (the 8 external dashboards) carry
  * no entry — no invented records, no fake counts. */
 export const AREA_RECORDS = {
+  "appliance-express": [
+    {
+      "label": "Appliance Express directory records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/appliance-express",
+      "gate": "Live \u2014 public read (200)"
+    },
+    {
+      "label": "Appliance Express health records",
+      "url": "https://top-speed-service-os.vercel.app/api/v1/appliance-express/health",
+      "gate": "Live \u2014 public read (200)"
+    }
+  ],
   "applianceman": [
     {
       "label": "Navigator Map records",
