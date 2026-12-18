@@ -63,12 +63,12 @@ header .btn,.topbar .btn,nav .btn,.tse-head .btn{
 .ts-brand{font-size:clamp(22px,4.4vw,48px)}
 
 /* ---- Shell bar brand fit on small screens: logo + wordmark scale fluidly
-        and ellipsize cleanly instead of clipping mid-letter ---- */
+        and wrap cleanly instead of clipping mid-letter ---- */
 @media(max-width:560px){
   #fpBar .fp-brand{font-size:13.5px;letter-spacing:0;min-width:0}
   #fpBar .fp-brand img{height:34px;max-width:108px;object-fit:contain}
   #fpBar .fp-brand>*{min-width:0}
-  #fpBar .fp-brand b{overflow:hidden;text-overflow:ellipsis}
+  #fpBar .fp-brand b{overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:break-word;line-height:1.1}
 }
 
 /* ---- Header clearance: homepage floating pill cluster (top:62px + 44px)
@@ -81,3 +81,9 @@ body.fp-float .ts-header,body.fp-home .ts-header{padding-top:118px}
 
 /* P-183 (2026-12-18): structural fix — the city-page pricing table (.ts-price) has an auto-layout min-content width of 338px (long words + 16px cell padding), which forces page overflow on viewports below ~377px. Letting cell text soft-wrap shrinks the table min-content so width:100% binds again. Active only in the overflow range; no effect at >=381px. */
 @media (max-width:380px){.ts-price th,.ts-price td{overflow-wrap:anywhere}}
+
+/* ---- Label fit at enlarged system font sizes: the shell bar's
+        current-page label and the menu descriptions wrap to full words
+        instead of ellipsizing (label-clipping family, 2026-12-18) ---- */
+#fpBar #fpCur{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:break-word!important;line-height:1.15!important}
+#fpDrop #fpList a span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:break-word!important}

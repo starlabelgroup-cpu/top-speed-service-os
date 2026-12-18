@@ -130,7 +130,8 @@ h3.sec:first-child{margin-top:0;}
 .jobcard .jc-top b{font-size:15px;}
 .jobcard .jc-top .ref{margin-left:auto; font-size:12px; font-weight:700; background:rgba(255,255,255,.16); padding:4px 8px; border-radius:99px;}
 .jobcard .jc-body{padding:13px 14px;}
-.pill{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:800; padding:4px 9px; border-radius:99px;}
+#xTypes .xtype{display:inline-block; background:var(--bg2,#F2F5F9); border:1px solid var(--line); border-radius:99px; padding:4px 10px; margin:0 6px 6px 0; font-size:12.5px; max-width:100%; white-space:normal; overflow-wrap:break-word; vertical-align:top; line-height:1.3;}
+.pill{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:800; padding:4px 9px; border-radius:99px; max-width:100%; white-space:normal; text-align:center; line-height:1.25; overflow-wrap:break-word;}
 .pill.blue{background:var(--soft); color:var(--blue-d);}
 .pill.green{background:var(--green-bg); color:var(--green);}
 .pill.amber{background:var(--amber-bg); color:var(--amber);}
@@ -167,7 +168,7 @@ textarea:focus, input[type=text]:focus{outline:2px solid var(--blue); border-col
 .ai-note{display:none; margin-top:10px; background:var(--soft); border:1px solid #C9DEFF; border-radius:12px; padding:11px 12px; font-size:13px; line-height:1.5; color:#173A6E;}
 .ai-note b{color:var(--navy);}
 .chips{display:flex; flex-wrap:wrap; gap:8px;}
-.chip{border:1.5px solid var(--line); background:#fff; border-radius:99px; padding:9px 14px; font:inherit; font-size:14px; font-weight:700; cursor:pointer; color:var(--ink);}
+.chip{border:1.5px solid var(--line); background:#fff; border-radius:99px; padding:9px 14px; font:inherit; font-size:14px; font-weight:700; cursor:pointer; color:var(--ink); max-width:100%; white-space:normal; overflow-wrap:break-word; text-align:center; line-height:1.25;}
 .chip small{display:block; font-size:11px; font-weight:600; color:var(--mut);}
 .chip.on{border-color:var(--red); background:#FDECEC; color:var(--navy);}
 .chip.on small{color:var(--blue-d);}
@@ -238,7 +239,8 @@ textarea:focus, input[type=text]:focus{outline:2px solid var(--blue); border-col
 
 /* bottom nav */
 .bnav{flex:none; background:#fff; border-top:1px solid var(--line); display:flex; padding:8px 6px calc(10px + env(safe-area-inset-bottom)); position:relative; z-index:5;}
-.bnav button{flex:1; background:none; border:none; font:inherit; cursor:pointer; color:#8496B3; font-size:11px; font-weight:700; display:flex; flex-direction:column; align-items:center; gap:3px; padding:4px 0; border-radius:10px;}
+.bnav button{flex:1; min-width:0; background:none; border:none; font:inherit; cursor:pointer; color:#8496B3; font-size:clamp(9.5px,2.9vw,11px); font-weight:700; display:flex; flex-direction:column; align-items:center; gap:3px; padding:4px 0; border-radius:10px; white-space:normal; text-align:center; line-height:1.15; overflow-wrap:break-word;}
+.bnav button svg{flex:none;}
 .bnav button.on{color:var(--red);}
 .bnav button.on svg{color:var(--red);filter:drop-shadow(0 0 5px rgba(233,78,92,.55));}
 .bnav .bookfab{width:52px; height:52px; border-radius:50%; background:var(--red); color:#fff !important; display:grid; place-items:center; margin-top:-26px; box-shadow:0 10px 20px -6px rgba(232,50,46,.6); border:3.5px solid #fff;}
@@ -1792,7 +1794,7 @@ function loadXRecords(){
       if(types){
         types.innerHTML='<p class="sub" style="margin:6px 0 8px;">The 25 Appliance X record types, and where yours stand:</p>'+ts.map(function(t){
           var label=t.state==='records'?(t.count+' on your record'):(t.state==='elsewhere'?('Lives at '+escC(t.surface||'')): 'No records yet');
-          return '<span style="display:inline-block; background:var(--bg2,#F2F5F9); border:1px solid var(--line); border-radius:99px; padding:4px 10px; margin:0 6px 6px 0; font-size:12.5px;"><b>'+escC(t.type)+'</b> · '+label+'</span>';
+          return '<span class="xtype"><b>'+escC(t.type)+'</b> · '+label+'</span>';
         }).join('');
       }
     })
