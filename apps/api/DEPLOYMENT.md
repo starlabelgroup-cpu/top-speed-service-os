@@ -3,7 +3,7 @@
 This deploys the real API (accounts + bookings on PostgreSQL/Supabase) as its
 own Vercel project from this repo.
 
-## 1. Import the project (Ramone — Pepper's Vercel access is team-blocked)
+## 1. Import the project (the Owner — Pepper's Vercel access is team-blocked)
 
 1. Vercel → **Add New → Project** → import **starlabelgroup-cpu/top-speed-service-os**
 2. **Root Directory: `apps/api`** ← the one setting that matters
@@ -82,13 +82,13 @@ queued messages survive instance recycling.
 
 ## Payments (Stripe — built 2026-11-10, activates when keys are set)
 
-Ramone approved both routes: Stripe Payment Links (created in the
+The Owner approved both routes: Stripe Payment Links (created in the
 Stripe dashboard / via the connected Stripe account) and this built-in
 checkout. The API ships dark: without keys, GET /payments/status
 reports configured:false, the apps hide their Pay buttons, and
 checkout attempts answer 503 payments_not_configured.
 
-To activate, set in the API project's Vercel env (Ramone pastes these
+To activate, set in the API project's Vercel env (the Owner pastes these
 himself — they never pass through chat or the vault):
 
 - `STRIPE_SECRET_KEY` — the Stripe account's secret key.

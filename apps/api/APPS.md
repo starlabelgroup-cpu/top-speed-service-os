@@ -209,7 +209,7 @@ refer stages. The response shape is otherwise unchanged.
 Nothing customer-facing may claim store availability, ratings, or
 download numbers until a listing is actually live.
 
-### What publishing later requires (gates — Ramone's accounts to open)
+### What publishing later requires (gates — the Owner's accounts to open)
 
 1. **Apple Developer Program** account held by Top Speed Appliance LLC
    (Apple charges an annual fee; identity/D-U-N-S verification can take
@@ -223,6 +223,6 @@ download numbers until a listing is actually live.
    and review responses — prepared at submission time, with **real**
    numbers only.
 
-Until gates 1–2 are done by Ramone, the correct customer message is the
+Until gates 1–2 are done by the Owner, the correct customer message is the
 one the download page already shows: **"Coming soon — install the web app
 today."**
