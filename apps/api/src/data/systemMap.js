@@ -1956,6 +1956,18 @@ export const SYSTEM_MAP_AREAS = [
     related: ['media-kit','adstream-os','flystream-os','pulsestream','ad-share','super-booking','applianceman'],
     keywords: ['super ads','zillow style','campaign manager','location targeting','flystream','pulsestream','area 145'],
   },
+  {
+    id: 'interconnect-os',
+    name: 'InterConnect OS 5.0 — Shared Integration Layer (Area 146)',
+    group: 'Platform & Systems',
+    location: 'topspeedserviceos.com/interconnect-os',
+    url: '/interconnect-os',
+    purpose: 'Ramone 2026-12-17: InterConnect OS 5.0 built inside Service OS per his blueprint — Service OS stays the single business authority; InterConnect is the shared integration layer, never a parallel platform. Canonical registry of the 12 nodes (FlyStream, PulseStream, PulseStreet, Flyers, AdStream OS, Ad Share, Media Kit, Super Ads, Super Booking, BookPOS, Square Station NOT_CONNECTED, Book OS) with owner system, authoritative data, door, health route, honest status and gates per node; honest crosswalk of the 19 blueprint systems (Nexus, SuperGrid, SuperBridge, SuperRouter, SuperLink, SuperCart, SuperSearch LIVE scope-limited via Turbo Search, SuperExchange CONFLICT-GOVERNED, SuperFlow, SuperAI, SuperCloud, SuperCommand, GeoGrid, Digital Twin PLANNED, Device OS, Partner Cloud, Developer OS, Reliability OS, Speed Home) labelled LIVE/PARTIAL/PLANNED/CONFLICT-GOVERNED only; Event Contract v1 adopted as the standard (eventId, type, schemaVersion, source, org/customer ref, correlationId, timestamp, data; outbox/idempotent/retry/DLQ/replay/audit; first implementation P-179 FlyStream eventKey dedupe); Partner Passport + Consent Gate spec adopted (partners 0, no reward payable without eligibility+completion+payment+refund verification); SuperExchange redline written into the registry (advertising capacity + human-managed opportunities only — never match/assign/dispatch; dispatch stays sort-only); Speed Home readiness checklist (printed 0, distributed 0, locations 0; property permission, solicitation, mailbox and consent controls mandatory). API under /interconnect/os5/* extends the existing Platform Interconnect router without touching its staff-gated /interconnect/registry. The supplied Python/SQLite codex is reference-only per the 2026-12-17 analysis — never deployed, no schema import, no parallel store, no second identity or booking path. Separate ecosystems are not nodes unless Ramone directs.',
+    access: 'Public registry/console reads; staff reports gated (signed-out API 401)',
+    actions: ['Open /interconnect-os and read the live state + 19-system crosswalk','Read the 12-node registry with owner/authority/status/gates','Read Event Contract v1 + Partner Passport spec + SuperExchange redline','Check the Speed Home readiness checklist before any launch step'],
+    related: ['platform-interconnect','super-ads','media-kit','flystream-os','ad-share','super-booking','applianceman'],
+    keywords: ['interconnect os','interconnect 5.0','integration layer','node registry','event contract','partner passport','superexchange redline','speed home','area 146'],
+  },
 ];
 
 

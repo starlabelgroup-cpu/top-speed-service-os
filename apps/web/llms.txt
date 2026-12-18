@@ -132,6 +132,7 @@ Also in the advertising family: **FLY** (the owned-network ad-serving layer), **
 ## FlyStream AI ad pages (clickable offers)
 
 - **FlyStream Ads hub** (https://topspeedserviceos.com/flystream-ads) — Super Smart AI FlyStream Network clickable offers.
+- **InterConnect OS 5.0** (https://topspeedserviceos.com/interconnect-os) — shared integration layer inside Service OS: 12-node registry, 19-system honest status crosswalk, Event Contract v1, Partner Passport spec, SuperExchange redline (dispatch stays sort-only), Speed Home readiness. Service OS / Book OS is the single authority; partners 0, locations 0, no spend.
 - **Flywheel Advertiser Platform** (https://topspeedserviceos.com/flywheel-ads) — advertiser self-serve: objective, placements, Florida targeting, creative specs, 828x372 preview, draft + office approval. Drafts only, no spend; prices PROPOSED.
 - **Refrigerator Repair** (https://topspeedserviceos.com/flystream-ads/refrigerator-repair) — $99 diagnostic credited toward $210 flat labor, Mon-Fri 8am-7pm, book online or call (844) 460-7038.
 - **Washer Repair** (https://topspeedserviceos.com/flystream-ads/washer-repair) — $99 diagnostic credited toward $210 flat labor, Mon-Fri 8am-7pm, book online or call (844) 460-7038.

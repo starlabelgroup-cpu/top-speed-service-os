@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { authenticate, requireCompany, requireRole } from '../middleware/auth.js';
 import { STAFF_ROLES } from '../config/security.js';
 import { buildInterconnectRegistry } from '../services/interconnectRegistry.js';
+import { IC_META, IC_SYSTEMS, IC_NODES, IC_EVENT_CONTRACT, IC_PARTNER_PASSPORT, IC_SPEED_HOME_READINESS, IC_REDLINES, IC_GATES, IC_HONEST_STATE } from '../data/interconnect.js';
 
 /**
  * Platform Interconnect console API (2026-11-19).
@@ -41,5 +42,49 @@ router.get('/interconnect/registry', ...staffGate, async (req, res) => {
   const registry = await buildInterconnectRegistry();
   return res.json({ data: registry });
 });
+
+
+// --- InterConnect OS 5.0 registry + governance (Ramone 2026-12-17, Area 146) ---
+// Added beside the Platform Interconnect registry above (untouched): the
+// OS 5.0 canonical node registry, 19-system honest crosswalk, Event
+// Contract v1, Partner Passport + Consent Gate spec, SuperExchange
+// redline and Speed Home readiness. Governance/registry ONLY — no
+// parallel records store, no second identity, no second booking path.
+// Console page: /interconnect-os. All counts honest: partners 0,
+// locations 0, spend 0; Square Station NOT_CONNECTED.
+function icStatusCounts() {
+  const counts = { LIVE: 0, PARTIAL: 0, PLANNED: 0, 'CONFLICT-GOVERNED': 0 };
+  for (const s of IC_SYSTEMS) counts[s.status] = (counts[s.status] || 0) + 1;
+  return counts;
+}
+router.get('/interconnect/os5/health', (req, res) => res.json({ data: {
+  ok: true, area: 146, console: '/interconnect-os', systems: IC_SYSTEMS.length,
+  nodes: IC_NODES.length, statusCounts: icStatusCounts(),
+  partners: 0, locations: 0, spend: 0,
+  square: 'NOT_CONNECTED', authority: 'Service OS / Book OS — single authority',
+  codex: 'reference-only — never deployed',
+  note: IC_HONEST_STATE } }));
+router.get('/interconnect/os5/crosswalk', (req, res) => res.json({ data: {
+  meta: IC_META, systems: IC_SYSTEMS, statusCounts: icStatusCounts(),
+  redlines: IC_REDLINES, gates: IC_GATES, honestState: IC_HONEST_STATE } }));
+router.get('/interconnect/os5/systems/:id', (req, res) => {
+  const s = IC_SYSTEMS.find((x) => x.id === req.params.id);
+  if (!s) return res.status(404).json({ error: 'unknown system' });
+  res.json({ data: s });
+});
+router.get('/interconnect/os5/nodes', (req, res) => res.json({ data: {
+  nodes: IC_NODES, count: IC_NODES.length,
+  chain: 'impression → click → call tap → booking (Book OS)',
+  note: 'Canonical node registry: owner system, authoritative data, door, health route, honest status and gates per node. Square Station is NOT_CONNECTED; partners 0; locations 0.' } }));
+router.get('/interconnect/os5/event-contract', (req, res) => res.json({ data: IC_EVENT_CONTRACT }));
+router.get('/interconnect/os5/partner-passport', (req, res) => res.json({ data: IC_PARTNER_PASSPORT }));
+router.get('/interconnect/os5/speed-home', (req, res) => res.json({ data: IC_SPEED_HOME_READINESS }));
+router.get('/interconnect/os5/redlines', (req, res) => res.json({ data: {
+  redlines: IC_REDLINES, gates: IC_GATES,
+  superExchange: IC_SYSTEMS.find((x) => x.id === 'superexchange') } }));
+router.get('/interconnect/os5/reports', ...staffGate, (req, res) => res.json({ data: {
+  partners: 0, locations: 0, stations: 0, printed: 0, distributed: 0, spend: 0,
+  systems: IC_SYSTEMS.length, statusCounts: icStatusCounts(),
+  note: 'Real zeros. InterConnect is a registry + governance layer: it reports the state of the systems it coordinates and invents nothing.' } }));
 
 export default router;
