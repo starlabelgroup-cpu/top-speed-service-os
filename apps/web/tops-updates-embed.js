@@ -1,8 +1,10 @@
-/* Tops Updates — fleet embed v2 (Area 153, advanced upgrade
-   2026-12-18). Top Speed's OWN inner promotions, streamed
-   Google-style: every slot rotates the active house promos on a
-   timed cycle with a clean crossfade, FlyStream pattern. One script
-   tag:
+/* Ad Updates system — the snippet system to publish ads (Area 153;
+   formerly the Tops Updates fleet embed v2, advanced upgrade
+   2026-12-18; renamed "Ad Updates" by the Owner 2026-12-18 13:06
+   EST: "Call it ad updates system to publish ads"). Top Speed's OWN
+   inner promotions, streamed Google-style: every slot rotates the
+   active house promos on a timed cycle with a clean crossfade,
+   FlyStream pattern. One script tag:
      <script src="https://topspeedserviceos.com/tops-updates-embed.js" defer></script>
    gives the surface:
      - the FOOTER placement: a full-width footer banner inserted
@@ -12,7 +14,10 @@
        data-layout="card"></div> (placements: home, footer,
        portal-side, pulsestream-display, pulsestream-video, app-footer;
        layouts: card, footer-banner, leaderboard, mobile-banner,
-       medium-rectangle, skyscraper, video).
+       medium-rectangle, skyscraper, video). A slot (or the script
+       tag) may carry data-door="customer|pm|commercial" — the feed
+       honours it, so PM/commercial surfaces never receive another
+       door's copy (added 2026-12-18, Ad Updates everywhere run).
    DESIGN STANDARD (the Owner 2026-12-18, "muse agent design exactly
    like in photos" + "Big big size to fit all screens"): the layouts
    follow the approved compositions — image-forward Zillow-style
@@ -305,8 +310,10 @@
     var layout = host.getAttribute('data-layout') || (placement === 'footer' ? 'footer-banner' : 'card');
     var city = host.getAttribute('data-city') || pageCity();
     var county = host.getAttribute('data-county') || '';
+    var door = host.getAttribute('data-door') || (script && script.getAttribute('data-door')) || '';
     var qs = 'placement=' + encodeURIComponent(placement) + '&surface=' + encodeURIComponent(SURFACE) + '&layout=' + encodeURIComponent(layout)
-      + (city ? '&city=' + encodeURIComponent(city) : '') + (county ? '&county=' + encodeURIComponent(county) : '');
+      + (city ? '&city=' + encodeURIComponent(city) : '') + (county ? '&county=' + encodeURIComponent(county) : '')
+      + (door ? '&door=' + encodeURIComponent(door) : '');
     /* Delivery reads through the AdStream/Tops Updates path (AdStream
        OS is the delivery layer, Area 139 x 153); the Tops Updates
        active endpoint is the fallback if that path is unavailable. */
@@ -371,6 +378,9 @@
 
   /* Console preview API: render one promo in one layout — the console
      previews are this exact renderer, so preview == live. */
+  /* Ad Updates system (Owner naming, 2026-12-18): the publishing
+     snippet answers to AdUpdates; TopsUpdates remains as the
+     Area 153 console alias. */
   window.TopsUpdates = {
     preview: function (host, promo, layout) {
       if (!document.querySelector('style[data-tu]')) { var st = el('style'); st.setAttribute('data-tu', '1'); st.textContent = css; document.head.appendChild(st); }
@@ -379,8 +389,9 @@
       var single = Object.assign({}, promo, { clickUrl: promo.ctaUrl || '#' });
       mountStage(host, 'preview', layout || 'card', [single], 0, true);
     },
-    version: 2,
+    version: 2, /* Ad Updates everywhere run 2026-12-18: static fleet slots + data-door honoured */
   };
+  window.AdUpdates = window.TopsUpdates;
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();

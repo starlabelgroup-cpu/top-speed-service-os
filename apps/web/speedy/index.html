@@ -82,6 +82,7 @@ h1{font-family:"Archivo";font-size:clamp(28px,5vw,40px);margin:6px 0 8px;color:v
     </nav>
   </div>
 </header>
+<!-- Ad Updates slot (top leaderboard) --><div data-tops-updates data-placement="home" data-layout="leaderboard" style="max-width:1060px;margin:14px auto;padding:0 16px"></div>
 
 <main class="wrap">
   <h1>Talk to Speedy <svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15.5l1.6-4.4A2 2 0 0 1 6.5 9.7h3.1l1.8-2.4h5.4l2.6 3.4 1.6 4.8M3 15.5h18M3 15.5a2.4 2.4 0 0 0 2.4 2.4h1M21 15.5a2.4 2.4 0 0 1-2.4 2.4h-1"/><circle cx="7.6" cy="17.9" r="1.8"/><circle cx="16.4" cy="17.9" r="1.8"/><path d="M11.3 9.7h6" stroke="#d61f26"/></svg></h1>
@@ -484,5 +485,8 @@ function spReceipt(channel){ var ref=window._spRef, d=window._spBook; if(!ref||!
 <!-- Streaming ads APR-20261213-040: live streaming ads on every page -->
 <div data-fly-rotation></div><script async src="https://speed-flyers-flyos.vercel.app/rotation-embed.js"></script>
 <script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script><!-- Interface menu dropdown-only + micrhoma mono (the Owner 2026-12-15): Book OS /book-os and BookPOS /bookpos separate in Menu; page design otherwise kept -->
+<script src="/tops-updates-embed.js" defer></script>
+<!-- Ad Updates slot (in-content rectangle) --><div data-tops-updates data-placement="home" data-layout="medium-rectangle" style="margin:18px auto;padding:0 16px"></div>
+<!-- Ad Updates slot (footer stream) --><div data-tops-updates data-placement="footer" data-layout="footer-banner"></div>
 </body>
 </html>

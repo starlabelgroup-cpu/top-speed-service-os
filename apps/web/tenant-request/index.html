@@ -43,6 +43,7 @@ input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);bor
 <link rel="stylesheet" href="/gloss.css">
 </head>
 <body>
+<!-- Ad Updates slot (top leaderboard) --><div data-tops-updates data-placement="home" data-layout="leaderboard" data-door="pm" style="max-width:1060px;margin:14px auto;padding:0 16px"></div>
 <div class="topbar">
   <img src="/logo-header.jpg" alt="Top Speed Appliance Repair — The Faster, The Better." width="500" height="217">
   <span class="lock"><b>Top Speed Appliance Repair</b><small>Serving South Florida</small></span>
@@ -193,5 +194,8 @@ else { showBad(); }
 <!-- Streaming ads APR-20261213-040: live streaming ads on every page -->
 <div data-fly-rotation></div><script async src="https://speed-flyers-flyos.vercel.app/rotation-embed.js"></script>
 <script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script><!-- Interface menu dropdown-only + micrhoma mono (the Owner 2026-12-15): Book OS /book-os and BookPOS /bookpos separate in Menu; page design otherwise kept -->
+<script src="/tops-updates-embed.js" defer></script>
+<!-- Ad Updates slot (in-content rectangle) --><div data-tops-updates data-placement="home" data-layout="medium-rectangle" data-door="pm" style="margin:18px auto;padding:0 16px"></div>
+<!-- Ad Updates slot (footer stream) --><div data-tops-updates data-placement="footer" data-layout="footer-banner" data-door="pm"></div>
 </body>
 </html>

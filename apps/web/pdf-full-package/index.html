@@ -5,10 +5,12 @@
 </head>
 <body><header><h1>PDF Full Package — All 58 PDFs</h1><p>PDF Full Package · Area 142 · Everything in the PDF, nothing removed</p>
 <nav><button onclick="show('overview')">Overview</button><button onclick="show('sections')">Blueprint Sections</button><button onclick="show('records')">Staff Records</button><button onclick="show('gates')">Gates</button><button onclick="location.href='/pdf-full-package'">All 58 PDFs</button><button onclick="location.href='/super-booking'">Book Service</button><a href="tel:+18444607038"><button>Call (844) 460-7038</button></a></nav></header>
+<!-- Ad Updates slot (top leaderboard) --><div data-tops-updates data-placement="home" data-layout="leaderboard" style="max-width:1060px;margin:14px auto;padding:0 16px"></div>
 <main>
 <section id="overview" class="card"><h2>Overview</h2><div id="meta">Loading…</div>
 <p><b>Locked facts:</b> $99 diagnostic credited toward repair · $210 flat labor · 90-day parts + labor · Mon–Fri 8am–7pm · (844) 460-7038. Prices inside PDFs marked PROPOSED stay proposed until the Owner adopts them.</p>
 <p id="live"></p></section>
+<!-- Ad Updates slot (in-content rectangle) --><div data-tops-updates data-placement="home" data-layout="medium-rectangle" style="margin:18px auto;padding:0 16px"></div>
 <section id="sections" class="card" hidden><h2>Blueprint Sections — each its own page</h2>
 <input id="q" placeholder="Search sections" oninput="renderSecs()"><select id="sel" onchange="openSec(+this.value)"></select>
 <button onclick="step(-1)">Previous</button><button onclick="step(1)">Next</button><span id="count"></span>
@@ -48,4 +50,6 @@ function renderAll(){var q=(document.getElementById('aq').value||'').toLowerCase
  return '<div class="card"><b>'+esc(x.name)+'</b><br><span class="muted">'+esc(x.status)+' · '+x.sections+' sections</span><br><a href="/pdf-full-package/'+x.slug+'">Open full package</a>'+(x.live?' · <a href="'+esc(x.live)+'">Live platform</a>':'')+'</div>'}).join('');}
 function loadRec(){fetch(API+'/records/'+document.getElementById('kind').value,{headers:hdr()}).then(function(r){return r.text()}).then(function(t){document.getElementById('recOut').textContent=t})}
 function createRec(){fetch(API+'/records/'+document.getElementById('kind').value,{method:'POST',headers:hdr(),body:document.getElementById('recJson').value}).then(function(r){return r.text()}).then(function(t){document.getElementById('recOut').textContent=t})}
-</script><script src="/fullpkg-shell.js"></script></body></html>
+</script><script src="/fullpkg-shell.js"></script><script src="/tops-updates-embed.js" defer></script>
+<!-- Ad Updates slot (footer stream) --><div data-tops-updates data-placement="footer" data-layout="footer-banner"></div>
+</body></html>

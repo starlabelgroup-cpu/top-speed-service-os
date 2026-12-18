@@ -76,7 +76,7 @@ export function tuCountyFor(city) {
 export const TU_REGISTRY = {
   system: 'tops-updates',
   area: 153,
-  name: 'Tops Updates — Inner Promotions',
+  name: 'Ad Updates — Inner Promotions', /* Snippet/publishing system renamed 'Ad Updates' by the Owner 2026-12-18 13:06 EST; Area 153 console name unchanged. */
   kind: 'house-promotions',
   version: '1.0.0',
   embed: 'https://topspeedserviceos.com/tops-updates-embed.js',
@@ -465,8 +465,8 @@ function seed() {
       id: 'seed-turbo-search', key: 'seed-turbo-search',
       title: 'Turbo AI Powered Search — Pepper card (system seed)',
       eyebrow: 'TOP SPEED OFFER', brand: 'PEPPER',
-      headline: 'Turbo AI Powered Search — Ask for Anything',
-      subline: 'Repairs, parts, services, how-tos and straight answers — one search across Top Speed and the web, in plain words. Free to use, no account needed.',
+      headline: 'Turbo AI Search — Ask Anything',
+      subline: 'Repairs, parts, services & straight answers in one search.',
       ctaText: 'Try Turbo Search', ctaUrl: 'https://turbo-ai-powered-search.vercel.app/',
       image: null, // renders the designed Pepper brand-mark tile
       video: null,
@@ -486,14 +486,14 @@ function seed() {
       id: 'seed-diagnostic-99', key: 'seed-diagnostic-99',
       title: '$99 diagnostic credit offer (system seed)',
       eyebrow: 'TOP SPEED OFFER', brand: 'TOP SPEED APPLIANCE',
-      headline: '$99 Diagnostic — Credited Toward Your Repair',
-      subline: 'Residential diagnostic $99, credited toward the $210 flat labor when you repair with us. 90-day parts + labor warranty. Mon–Fri 8am–7pm.',
+      headline: 'The $99 that comes back',
+      subline: 'Diagnostic credited toward your repair. Same-week service.',
       ctaText: 'Book Service', ctaUrl: 'https://topspeedserviceos.com/super-booking',
       image: { url: 'https://topspeedserviceos.com/graphic-services.jpg', alt: 'Top Speed appliance services', source: 'library' },
       video: null,
       doors: ['customer'], // RESIDENTIAL copy ($99 / $210) — customer door ONLY, never pm/commercial
       placements: ['home', 'footer', 'pulsestream-display', 'booking-confirmation', 'track-tech', 'get-apps', 'speedy-video-empty', 'speedy-video-shop', 'pdf-hub', 'flyer-twin'],
-      layouts: ['card', 'footer-banner', 'leaderboard', 'mobile-banner', 'medium-rectangle'],
+      layouts: ['card'],
       surfaces: [],
       // Price-bearing copy never renders on the price-free Broward
       // surfaces or the vent-only Cleanout Vents surface (the same
@@ -506,6 +506,88 @@ function seed() {
       impressions: 0, clicks: 0, createdBy: 'system-seed', updatedBy: 'system-seed',
       createdAt: now(), updatedAt: now(),
     });
+  }
+  /* AD UPDATES PUBLISHED SET (Owner, 2026-12-18 13:07 EST: "Only
+     these ads on platform" — the exact ads from his approved layout
+     screenshots, and nothing else, stream on the platforms. Copy is
+     verbatim from those approved designs; no invented ads. The
+     generative matrix remains console inventory (see tuActivePromos)
+     and does not join platform serving. */
+  const AU_CTA_BOOK = 'https://topspeedserviceos.com/super-booking';
+  const auSeeds = [
+    {
+      id: 'au-fridge-down', key: 'au-fridge-down',
+      title: 'Ad Updates — Fridge down? Food down. (leaderboard)',
+      eyebrow: 'TOP SPEED OFFER', brand: 'TOP SPEED APPLIANCE',
+      headline: 'Fridge down? Food down.',
+      subline: 'Book in 60 seconds — (844) 460-7038',
+      ctaText: 'Book Now', ctaUrl: AU_CTA_BOOK,
+      image: { url: 'https://topspeedserviceos.com/visual-fridge-not-cooling.jpg', alt: 'Refrigerator repair', source: 'library' },
+      video: null,
+      doors: ['customer', 'pm', 'commercial'],
+      placements: ['home', 'footer', 'pulsestream-display'],
+      layouts: ['leaderboard'],
+      surfaces: [], excludeSurfaces: [], cities: [], counties: [],
+      priority: 95, status: 'active', startsAt: null, endsAt: null,
+      seed: true, house: true, flywheelDraftId: null,
+      seedNote: 'Ad Updates set (2026-12-18): approved leaderboard creative, verbatim from the Owner layout screenshots.',
+    },
+    {
+      id: 'au-pair-deals', key: 'au-pair-deals',
+      title: 'Ad Updates — Washer & dryer pair deals (mobile banner)',
+      eyebrow: 'TOP SPEED OFFER', brand: 'TOP SPEED APPLIANCE',
+      headline: 'Washer & dryer pair deals',
+      subline: '',
+      ctaText: 'See Offers', ctaUrl: 'https://topspeedserviceos.com/offers',
+      image: { url: 'https://topspeedserviceos.com/visual-washer-dryer.jpg', alt: 'Washer and dryer pair', source: 'library' },
+      video: null,
+      doors: ['customer', 'pm', 'commercial'],
+      placements: ['home', 'footer', 'pulsestream-display'],
+      layouts: ['mobile-banner'],
+      surfaces: [], excludeSurfaces: [], cities: [], counties: [],
+      priority: 85, status: 'active', startsAt: null, endsAt: null,
+      seed: true, house: true, flywheelDraftId: null,
+      seedNote: 'Ad Updates set (2026-12-18): approved mobile-banner creative, verbatim from the Owner layout screenshots.',
+    },
+    {
+      id: 'au-pm-rectangle', key: 'au-pm-rectangle',
+      title: 'Ad Updates — Property Managers (medium rectangle, PM door)',
+      eyebrow: 'PROPERTY MANAGERS', brand: 'TOP SPEED APPLIANCE',
+      headline: '$45 diagnostic for PMs',
+      subline: '$185 flat labor · portfolio dashboard',
+      ctaText: 'Connect Pro', ctaUrl: 'https://topspeedserviceos.com/connect-pro',
+      image: { url: 'https://topspeedserviceos.com/graphic-commercial.jpg', alt: 'Property manager appliance service', source: 'library' },
+      video: null,
+      doors: ['pm'],
+      placements: ['home', 'portal-side', 'pulsestream-display', 'appliance-express'],
+      layouts: ['medium-rectangle'],
+      surfaces: [], excludeSurfaces: ['browardapplianceservice.com', 'browardappliancepros.com', 'cleanoutvents.com'], cities: [], counties: [],
+      priority: 95, status: 'active', startsAt: null, endsAt: null,
+      seed: true, house: true, flywheelDraftId: null,
+      seedNote: 'Ad Updates set (2026-12-18): approved PM medium-rectangle creative, PM door ONLY (adopted $45/$185 PM rate card).',
+    },
+    {
+      id: 'au-video-spot', key: 'au-video-spot',
+      title: 'Ad Updates — Top Speed video spot (PulseStream video slot)',
+      eyebrow: 'TOP SPEED OFFER', brand: 'TOP SPEED APPLIANCE',
+      headline: 'Top Speed video spot',
+      subline: 'Click-through to booking',
+      ctaText: 'Book Service', ctaUrl: AU_CTA_BOOK,
+      image: { url: 'https://topspeedserviceos.com/visual-hero.jpg', alt: 'Top Speed appliance repair', source: 'library' },
+      video: null,
+      doors: ['customer', 'pm', 'commercial'],
+      placements: ['pulsestream-video'],
+      layouts: ['video'],
+      surfaces: [], excludeSurfaces: [], cities: [], counties: [],
+      priority: 95, status: 'active', startsAt: null, endsAt: null,
+      seed: true, house: true, flywheelDraftId: null,
+      seedNote: 'Ad Updates set (2026-12-18): approved video-slot composition from the Owner screenshots. No MP4 exists in the library yet, so the slot renders the approved spot composition as an image slide in the 16:9 stage until a real video file is added (video.url stays null — nothing invented).',
+    },
+  ];
+  for (const a of auSeeds) {
+    if (!tuDb.promos.some((p) => p.key === a.key)) {
+      tuDb.promos.push({ ...a, impressions: 0, clicks: 0, createdBy: 'system-seed', updatedBy: 'system-seed', createdAt: now(), updatedAt: now() });
+    }
   }
 }
 seed();
@@ -661,14 +743,13 @@ export function tuActivePromos({ placement, surface, layout, city, county, door 
     .filter((p) => surfaceOk(p, surface))
     .filter((p) => geoOk(p, city, county))
     .sort((a, b) => (b.priority - a.priority) || String(a.id).localeCompare(String(b.id)));
-  /* Matrix inventory joins real serving requests only (a placement,
-   * layout or city context) — unfiltered registry-style calls (e.g.
-   * the FlyStream house feed) keep the curated set alone. Inventory
-   * records already passed the knowledge DB honesty locks at build. */
-  if (!placement && !layout && !city) return curated;
-  const inv = tuInventoryServe({ placement, layout, city, county, surface, door: effDoor });
-  const seen = new Set(curated.map((p) => p.id));
-  return [...curated, ...inv.filter((a) => !seen.has(a.id))];
+  /* AD UPDATES PLATFORM SET (Owner, 2026-12-18 13:07 EST: "Only
+   * these ads on platform"): platform serving returns the curated
+   * Ad Updates set ALONE. The generative matrix (33,255 records)
+   * remains library/console inventory — it no longer joins platform
+   * serving. Reversible: restore the tuInventoryServe join below
+   * this note to return the matrix to rotation. */
+  return curated;
 }
 
 /** Public shape: absolute URLs, click routed through the counted
@@ -678,7 +759,7 @@ export function tuPublic(p, { placement, surface } = {}) {
     + '?placement=' + encodeURIComponent(placement || '')
     + (surface ? '&surface=' + encodeURIComponent(surface) : '');
   return {
-    id: p.id, key: p.key, house: true, label: 'HOUSE PROMO — TOPS UPDATES',
+    id: p.id, key: p.key, house: true, label: 'HOUSE PROMO — AD UPDATES',
     eyebrow: p.eyebrow || 'TOP SPEED OFFER', brand: p.brand || 'TOP SPEED',
     headline: p.headline, subline: p.subline || '',
     ctaText: p.ctaText || 'Learn More', ctaUrl: p.ctaUrl, clickUrl: click,

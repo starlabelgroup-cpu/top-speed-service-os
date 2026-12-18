@@ -6,7 +6,8 @@
 <style>body{font:16px system-ui;margin:0;background:#0b1220;color:#eef2f7}header{padding:18px;background:#101a2e;position:sticky;top:0;z-index:5}h1{margin:0;font-size:26px}.sub{color:#b9c6d8}main{max-width:1100px;margin:auto;padding:18px}.card{background:#141f36;border:1px solid #2a3a5c;border-radius:14px;padding:16px;margin:14px 0}button,select,input,textarea{background:#1d2c4a;color:#fff;border:1px solid #3b5480;border-radius:9px;padding:9px 12px;margin:4px;max-width:100%}button{cursor:pointer}.chip{display:inline-block;background:#1d2c4a;border-radius:999px;padding:4px 10px;margin:3px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}a{color:#7dd3fc}.spon{color:#fbbf24;font-size:12px;letter-spacing:.1em}pre{white-space:pre-wrap;word-break:break-word}.bar{background:#b91c1c;color:#fff;padding:10px 14px;border-radius:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}.tile{background:#1d2c4a;border-radius:12px;padding:14px}.price{font-size:22px;font-weight:700}label{display:block;margin:8px 0 2px;color:#b9c6d8}.st{font-weight:700}.st-live{color:#4ade80}.st-partial{color:#fbbf24}.st-planned{color:#93c5fd}.st-conflict{color:#f87171}</style><link rel="stylesheet" href="/gloss.css">
 </head>
 <body><header><h1>Speed Home</h1><div class="sub">InterConnect Acquisition Layer inside Top Speed Service OS · Area 146</div>
-<nav aria-label="Speed Home menu"><select id="menuSel" aria-label="Menu"></select></nav></header><main>
+<nav aria-label="Speed Home menu"><select id="menuSel" aria-label="Menu"></select></nav></header>
+<!-- Ad Updates slot (top leaderboard) --><div data-tops-updates data-placement="home" data-layout="leaderboard" style="max-width:1060px;margin:14px auto;padding:0 16px"></div><main>
 
 <section class="card" id="overview"><div class="bar"><span><b>TOP SPEED SERVICE OS</b> · $99 diagnostic credited / $210 flat labor · Mon–Fri 8am–7pm</span><span><a href="/super-booking" style="color:#fff">Book Service</a> · <a href="tel:+18444607038" style="color:#fff">Call (844) 460-7038</a></span></div>
 <h2>The neighbourhood is the network.</h2>
@@ -14,6 +15,7 @@
 <p id="liveState">Loading live state…</p>
 <p>Locked facts: residential <b>$99 diagnostic credited toward $210 flat labor</b>, parts separate, 90-day parts+labor warranty · property managers <b>$45 / $185</b> (Connect Pro door only) · commercial <b>written quote only</b> · Mon–Fri 8am–7pm · (844) 460-7038 · 65 Florida cities.</p>
 <p><b>Doors never mix.</b> Homeowner pieces carry residential facts only. Property-manager pieces run through <a href="/connect-pro">Appliance Connect Pro</a> with PM facts only. Commercial work is quoted in writing and never appears on homeowner pieces.</p></section>
+<!-- Ad Updates slot (in-content rectangle) --><div data-tops-updates data-placement="home" data-layout="medium-rectangle" style="margin:18px auto;padding:0 16px"></div>
 
 <section class="card" id="campaigns"><h2>The 17 Campaign Plays</h2>
 <p>Blueprint taxonomy, run as plays — each one names its channels and its audience before a single piece is printed. Status is honest: playbooks are ready; <b>nothing has launched, nothing is printed, nothing is distributed.</b></p>
@@ -62,4 +64,5 @@ get('/interconnect/os5/speed-home').then(function(j){var d=j.data;
  document.getElementById('readyBox').innerHTML='<p><b>'+esc(d.status)+'</b></p>'+d.checklist.map(function(c){return '<p><b>'+esc(c.item)+'</b> — '+esc(c.state)+'</p>';}).join('')+'<p>'+esc(d.rule)+'</p>';
 }).catch(function(){document.getElementById('readyBox').textContent='Checklist loading failed — hard-refresh.';});
 </script>
-<script src="/tops-updates-embed.js" defer></script></body></html>
+<script src="/tops-updates-embed.js" defer></script><!-- Ad Updates slot (footer stream) --><div data-tops-updates data-placement="footer" data-layout="footer-banner"></div>
+</body></html>

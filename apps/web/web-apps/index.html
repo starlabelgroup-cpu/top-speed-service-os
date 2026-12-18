@@ -29,6 +29,7 @@ footer{margin-top:36px;font-size:13.5px;color:#8aa3c7;line-height:1.7}</style><l
 </head><body>
 <header class="top"><img src="/icon-192.png" alt="Top Speed logo"><b>TOP SPEED <span style="color:#FF4D52">WEB APPS</span></b>
 <nav><a href="/web-apps">All Web Apps</a><a href="/book">Book</a><a href="/signup">Create Account</a><a href="tel:+18444607038">Call (844) 460-7038</a></nav></header>
+<!-- Ad Updates slot (top leaderboard) --><div data-tops-updates data-placement="home" data-layout="leaderboard" style="max-width:1060px;margin:14px auto;padding:0 16px"></div>
 <div class="wrap">
 <h1>Top Speed Web Apps — Every Platform, Its Own App</h1>
 <p>Full package, no demo: <b>140 separate installable web apps</b> — every flagship platform and module, every external Top Speed platform, and every satellite website. Each app has its own address (<b>/apps/&lt;name&gt;/</b>), its own web app manifest, and opens the real module. Install any of them to your home screen; gated modules keep their real sign-in and access rules.</p>
@@ -598,6 +599,8 @@ footer{margin-top:36px;font-size:13.5px;color:#8aa3c7;line-height:1.7}</style><l
 <div class="row"><a class="btn" href="/apps/topspeed-appliance-repair/">Open App</a><a class="btn ghost" href="https://topspeedappliancerepair.com">Open Module</a></div></div></div></div>
 <p class="meta" id="none" style="display:none">No web app matches that search. Clear the search to see all 140 apps.</p>
 <div data-fly-rotation></div><script async src="https://speed-flyers-flyos.vercel.app/rotation-embed.js"></script>
+<!-- Ad Updates slot (in-content rectangle) --><div data-tops-updates data-placement="home" data-layout="medium-rectangle" style="margin:18px auto;padding:0 16px"></div>
+<!-- Ad Updates slot (footer stream) --><div data-tops-updates data-placement="footer" data-layout="footer-banner"></div>
 <footer>Top Speed Appliance LLC — appliance repair, service and installation across Broward, Palm Beach &amp; Miami-Dade, Florida. Mon–Fri 8am–7pm · <a href="tel:+18444607038">(844) 460-7038</a> · $99 diagnostic credited toward your approved repair.<br>
 <a href="/web-apps">All Web Apps</a> · <a href="/book">Book a Repair</a> · <a href="/signup">Create Account</a> · <a href="/navigator">System Navigator</a> · <a href="/">Flagship Home</a></footer>
 </div><script>
@@ -611,4 +614,5 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();def
 function installApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(function(){deferredPrompt=null;});}else{alert('To install: open your browser menu and choose "Add to Home screen" or "Install app".');}}
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){});}
 </script><script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script><!-- Interface menu dropdown-only + micrhoma mono (the Owner 2026-12-15): Book OS /book-os and BookPOS /bookpos separate in Menu; page design otherwise kept -->
+<script src="/tops-updates-embed.js" defer></script>
 </body></html>
