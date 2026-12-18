@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="/google-tag.js"></script>
 <style>
-:root{--bg:#060B18;--panel:#0B1428;--panel2:#0E1A36;--line:#1C2C52;--txt:#EAF0FF;--mut:#93A5CC;--red:#E8322E;--red2:#D10817;--blue:#1280FF;--grn:#22C55E;--yel:#EAB308;--rad:16px}
+:root{--bg:#060B18;--panel:#0B1428;--panel2:#0E1A36;--line:#1C2C52;--txt:#EAF0FF;--mut:#93A5CC;--red:#d61f26;--red2:#D10817;--blue:#0a68d8;--grn:#22C55E;--yel:#EAB308;--rad:16px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -125,6 +125,7 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
 .lib-off{opacity:.55}
 </style>
 <link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/gloss.css">
 </head>
 <body>
 <header>
@@ -149,11 +150,11 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
 
   <div class="roles">
     <div class="role">
-      <h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.8L4.8 13.4h5.4L9.4 21.2l8.4-10.8h-5.5z"/><circle cx="18.6" cy="18.8" r="1" fill="#E8322E" stroke="none"/></svg>Pepper Agent — System Operations Manager <span class="badge mgr">Manager</span></h3>
+      <h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.8L4.8 13.4h5.4L9.4 21.2l8.4-10.8h-5.5z"/><circle cx="18.6" cy="18.8" r="1" fill="#d61f26" stroke="none"/></svg>Pepper Agent — System Operations Manager <span class="badge mgr">Manager</span></h3>
       <p>Pepper Agent (Muse AI) runs the studio day to day: builds campaigns from the creative library, wires the placements, tracks the source-tag results, and queues everything for approval. Pepper never launches a campaign and never spends a dollar — there is no outside spend in this system at all.</p>
     </div>
     <div class="role">
-      <h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8 1 5.4-4.9-2.6-4.9 2.6 1-5.4L4.2 8.7l5.4-.8z" stroke="#E8322E"/></svg>Ramone — Owner <span class="badge master">Master</span></h3>
+      <h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8 1 5.4-4.9-2.6-4.9 2.6 1-5.4L4.2 8.7l5.4-.8z" stroke="#d61f26"/></svg>Ramone — Owner <span class="badge master">Master</span></h3>
       <p>Ramone owns every account and every approval. A campaign moves from draft to live only when the owner account approves it here — the approve button exists only on the owner (MASTER) session. Pausing, ending and resuming follow the same rule.</p>
     </div>
   </div>
@@ -177,18 +178,18 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
   </div>
 
   <div id="staffZone" style="display:none">
-    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12.5l2.2 2.2L15.5 10"/><circle cx="12" cy="12" r="8.6"/><path d="M12 3.4v-1M12 21.6v-1M3.4 12h-1M21.6 12h-1" stroke="#E8322E"/></svg>Owner approval queue</h2>
+    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12.5l2.2 2.2L15.5 10"/><circle cx="12" cy="12" r="8.6"/><path d="M12 3.4v-1M12 21.6v-1M3.4 12h-1M21.6 12h-1" stroke="#d61f26"/></svg>Owner approval queue</h2>
     <p class="sub">Campaigns waiting for the MASTER decision. Approving a campaign with a banner placement puts its creative into the flagship footer rotation immediately; approving a link-only campaign activates its tracked link; approving a streaming campaign activates it in Ad Studio only — placing it on the streaming providers themselves needs their ad accounts and budget, a separate step.</p>
     <div class="console">
       <div class="rows" id="queueRows"><span class="mut small"><span class="spin"></span> Loading the queue…</span></div>
       <div class="msg" id="queueMsg"></div>
     </div>
 
-    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 9.5h18" stroke="#E8322E"/><circle cx="6.6" cy="7.2" r=".9" fill="currentColor" stroke="none"/></svg>Creative library</h2>
+    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 9.5h18" stroke="#d61f26"/><circle cx="6.6" cy="7.2" r=".9" fill="currentColor" stroke="none"/></svg>Creative library</h2>
     <p class="sub">The Media OS library — the Flywheel ad set and everything else the platform holds. Creatives with a public image show it; the rest render as designed title cards, exactly as honest as the library itself. Pick one to build a campaign around it.</p>
     <div id="creativeGrid"><div class="empty"><span class="spin"></span> Loading the creative library…</div></div>
 
-    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="2.5"/><path d="M10 9.3l4.5 2.7L10 14.7z" fill="#E8322E" stroke="none"/></svg>Flywheel Streaming Pack</h2>
+    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="2.5"/><path d="M10 9.3l4.5 2.7L10 14.7z" fill="#d61f26" stroke="none"/></svg>Flywheel Streaming Pack</h2>
     <p class="sub">Ten Google-style streaming ads by Flywheel AI Advertising — five text, five display — one per core theme, targeted at streaming TV providers (Roku, YouTube TV, Hulu, Peacock, Paramount+, Pluto TV, Samsung TV Plus). Loading the pack creates them as house campaigns in the owner approval queue above; nothing is activated by loading, and placing the ads on the providers themselves needs their ad accounts and budget — a separate activation, not part of this system.</p>
     <div class="console">
       <div class="small mut" id="packStatus">Loading pack status…</div>
@@ -198,7 +199,7 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
       <div class="msg" id="packMsg"></div>
     </div>
 
-    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5V5.5" stroke="#E8322E"/><path d="M20 18H6.5A2.5 2.5 0 0 0 4 20.5" /></svg>Ads Library — streaming creatives</h2>
+    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5V5.5" stroke="#d61f26"/><path d="M20 18H6.5A2.5 2.5 0 0 0 4 20.5" /></svg>Ads Library — streaming creatives</h2>
     <div class="card">
       <p class="small">The one managed library of Top Speed image + text ads — Pepper's real-image batch, the Flywheel display + text pack, and the standing offer cards. Every Top Speed surface (flagship pages, the /app, topspeedrepairs.com, the satellite sites) streams from this library through the slot system: service/city matched, fairly rotated, impressions and clicks counted on each creative. Pausing a creative here stops it on every surface at once. Copy is claim-gated — nothing with an unapproved claim can serve.</p>
       <div id="libStats" class="small" style="margin:8px 0"></div>
@@ -206,7 +207,7 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
       <div style="margin-top:10px"><button class="btn ghost" id="libRefresh">↻ Refresh library</button></div>
     </div>
 
-    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#E8322E"/><rect x="3.5" y="3.5" width="17" height="17" rx="3"/></svg>Campaign builder</h2>
+    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#d61f26"/><rect x="3.5" y="3.5" width="17" height="17" rx="3"/></svg>Campaign builder</h2>
     <p class="sub">Build a draft. The destination list is the platform's real published landing pages, fetched live — plus the platform's own doors. The source tag is generated by the server from the campaign name, so two campaigns can never share one.</p>
     <div class="console">
       <form class="cform" id="buildForm">
@@ -256,7 +257,7 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
       </div>
     </div>
 
-    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V10M12 19.5V4.5M20 19.5v-8" stroke="#E8322E"/><path d="M2.5 19.5h19"/></svg>Campaigns &amp; results</h2>
+    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V10M12 19.5V4.5M20 19.5v-8" stroke="#d61f26"/><path d="M2.5 19.5h19"/></svg>Campaigns &amp; results</h2>
     <p class="sub">Every campaign with its live status and its real attributed results — bookings and leads whose intake carried the campaign's source tag. Zero is an honest number here: a campaign with no attributed bookings shows zero.</p>
     <div class="console">
       <div class="small mut" id="campCounts">Loading…</div>
@@ -264,7 +265,7 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
       <div class="msg" id="campMsg"></div>
     </div>
 
-    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 13.5L3 21M14 4l6 6M8.5 6.5l3-3 6 6-3 3M5 11l3-3 5 5-3 3" stroke="#E8322E"/></svg>Attribution — where bookings came from</h2>
+    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 13.5L3 21M14 4l6 6M8.5 6.5l3-3 6 6-3 3M5 11l3-3 5 5-3 3" stroke="#d61f26"/></svg>Attribution — where bookings came from</h2>
     <p class="sub">First-touch attribution, captured on the landing page and attached to the booking: UTM source, medium and campaign, plus the platform click IDs (Google gclid, Meta fbclid, Microsoft msclkid). Counts below are real bookings in the window — nothing is estimated.</p>
     <div class="console">
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
@@ -276,7 +277,7 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
       <div class="msg" id="attrMsg"></div>
     </div>
 
-    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M15 9.2c-.6-1-1.7-1.4-3-1.4-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.2 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5" stroke="#E8322E"/></svg>Cost per won job</h2>
+    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M15 9.2c-.6-1-1.7-1.4-3-1.4-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.2 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5" stroke="#d61f26"/></svg>Cost per won job</h2>
     <p class="sub">Every campaign joined to what it actually produced: attributed leads carried through the CRM pipeline to won jobs, and the real money collected on those jobs — card payments plus recorded receipts, never an estimate dressed up as revenue. Impressions and clicks are the in-house banner counters, all time (they are running counters, not a windowed log). <b style="color:var(--txt)">Cost per won job divides only the spend a person records on the campaign</b> — record or correct it in the campaign's detail view (open the campaign, use Recorded spend). It is never estimated and never imported: Google / Meta / Microsoft spend lives in those platforms. A campaign with no recorded spend says "No cost recorded"; a campaign with recorded spend but no won jobs yet shows the spend with the per-won figure as —.</p>
     <div class="console">
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
@@ -288,14 +289,14 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
       <div class="msg" id="cpwMsg"></div>
     </div>
 
-    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1" stroke="#E8322E"/><path d="M21 3.5v4h-4"/></svg>The Flywheel loop</h2>
+    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1" stroke="#d61f26"/><path d="M21 3.5v4h-4"/></svg>The Flywheel loop</h2>
     <p class="sub">The loop this system turns: placements served, clicks, attributed bookings — then completed jobs, reviews and referrals, every stage counted from the same records with the same campaign-tag join as cost per won job. A stage with nothing behind it reads 0 instead of inventing a number.</p>
     <div class="console">
       <div id="loopBody"><span class="mut small"><span class="spin"></span> Loading the loop…</span></div>
       <div class="msg" id="loopMsg"></div>
     </div>
 
-    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="13" rx="2.5"/><path d="M8 21h8" stroke="#E8322E"/></svg>External platforms — readiness board</h2>
+    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="13" rx="2.5"/><path d="M8 21h8" stroke="#d61f26"/></svg>External platforms — readiness board</h2>
     <p class="sub">Mirror of campaigns built in each platform — status as last verified <b>2026-11-17</b>; manage budgets and launch inside the platform. Nothing here spends money. Each campaign also lists the concrete steps still missing before it can go live — the ones marked Ramone-only are the owner's calls alone.</p>
     <div class="console">
       <div id="extBody"><span class="mut small"><span class="spin"></span> Loading the external board…</span></div>
@@ -303,7 +304,7 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
 
     </div>
 
-    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4L3.5 12 8 20M16 4l4.5 8L16 20" stroke="#E8322E"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>Ad serving — provider connections</h2>
+    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4L3.5 12 8 20M16 4l4.5 8L16 20" stroke="#d61f26"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>Ad serving — provider connections</h2>
     <p class="sub">The AdStream layer: the external ad-serving providers Top Speed Ads can serve through, next to the in-house display feed that serves our own surfaces today. This is Phase 1 — a connection registry, not a serving switch: filing a request records the provider and its account reference so the office can complete the link once the real provider account exists. <b style="color:var(--txt)">No provider is connected and no provider serves a live ad until its account exists and its key is added (Phase 2).</b> Opening the accounts — and signing the SpringServe and FreeWheel enterprise agreements — is the owner's step alone; each card says exactly what its first step is.</p>
     <div class="console">
       <div id="provBody"><span class="mut small"><span class="spin"></span> Loading providers…</span></div>
@@ -314,7 +315,7 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
       <div class="rows" id="provAuditRows" style="margin-top:4px"><span class="mut small">No connection activity yet.</span></div>
     </div>
 
-    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18" stroke="#E8322E"/><path d="M7 15h4"/></svg>Advertiser plans</h2>
+    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18" stroke="#d61f26"/><path d="M7 15h4"/></svg>Advertiser plans</h2>
     <p class="sub">The Flywheel plan tiers advertisers subscribe to — Starter, Growth, Pro. Plans ship as structure: <b style="color:var(--txt)">a price exists only when the owner sets it here</b>, and setting one creates that plan's Stripe Product &amp; Price with exactly that amount. An unpriced plan shows "Pricing launching soon" in the Advertiser Console and cannot be checked out. Existing advertiser accounts are grandfathered on the baseline — plans only gate features above it. Price and structure changes are owner-only.</p>
     <div class="console">
       <div class="small mut" id="plansAdminStatus">Loading plans…</div>
@@ -326,7 +327,7 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
       <div class="msg" id="plansAdminMsg"></div>
     </div>
 
-    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5" /><path d="M16 8.5h5M18.5 6v5" stroke="#E8322E"/></svg>Advertiser subscriptions</h2>
+    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5" /><path d="M16 8.5h5M18.5 6v5" stroke="#d61f26"/></svg>Advertiser subscriptions</h2>
     <p class="sub">Every advertiser's plan state. The owner can grant any plan without payment (office grant — audited, for house accounts and deals closed offline) or revoke a grant; a revoked account falls back to its own baseline. Past-due accounts sit in the grace window, then go read-only (SUSPENDED) until the plan is reactivated.</p>
     <div class="console">
       <div class="small mut" id="subsStatus">Loading subscriptions…</div>
@@ -346,7 +347,7 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
       <div class="msg" id="sellerSubsMsg"></div>
     </div>
 
-    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 1 1-3.4-6.6L21 5.5l-.6 3.3A8.4 8.4 0 0 1 21 12z"/><path d="M8.5 10.8h7M8.5 13.8h4.5" stroke="#E8322E"/></svg>Ask Pepper</h2>
+    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 1 1-3.4-6.6L21 5.5l-.6 3.3A8.4 8.4 0 0 1 21 12z"/><path d="M8.5 10.8h7M8.5 13.8h4.5" stroke="#d61f26"/></svg>Ask Pepper</h2>
     <p class="sub">Campaign advice from Pepper Agent, the System Operations Manager — which creative fits which page, what a source tag is telling you, what to build next. Pepper advises and drafts; the launch decision stays with the owner.</p>
     <div class="console">
       <div class="chatlog" id="chatLog">
@@ -955,11 +956,11 @@ function loadExternal(){
 
 /* ── AdStream providers (Ad serving connections, Phase 1) ── */
 var PROVIDER_ICON = {
-  KEVEL: '<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4L3.5 12 8 20M16 4l4.5 8L16 20" stroke="#E8322E"/></svg>',
-  ADBUTLER: '<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l9 5-9 5-9-5z"/><path d="M3.5 13.5l8.5 4.7 8.5-4.7" stroke="#E8322E"/></svg>',
-  GOOGLE_AD_MANAGER: '<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="13" rx="2.5"/><path d="M8 14.5v-3M12 14.5V8.8M16 14.5v-5" stroke="#E8322E"/><path d="M8.5 20.5h7"/></svg>',
-  SPRINGSERVE: '<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M10.2 8.8l5 3.2-5 3.2z" fill="#E8322E" stroke="none"/></svg>',
-  FREEWHEEL: '<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="2.6"/><path d="M12 3.4v6M12 14.6v6M3.4 12h6M14.6 12h6" stroke="#E8322E"/></svg>'
+  KEVEL: '<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4L3.5 12 8 20M16 4l4.5 8L16 20" stroke="#d61f26"/></svg>',
+  ADBUTLER: '<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l9 5-9 5-9-5z"/><path d="M3.5 13.5l8.5 4.7 8.5-4.7" stroke="#d61f26"/></svg>',
+  GOOGLE_AD_MANAGER: '<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="13" rx="2.5"/><path d="M8 14.5v-3M12 14.5V8.8M16 14.5v-5" stroke="#d61f26"/><path d="M8.5 20.5h7"/></svg>',
+  SPRINGSERVE: '<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M10.2 8.8l5 3.2-5 3.2z" fill="#d61f26" stroke="none"/></svg>',
+  FREEWHEEL: '<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="2.6"/><path d="M12 3.4v6M12 14.6v6M3.4 12h6M14.6 12h6" stroke="#d61f26"/></svg>'
 };
 var PROVIDER_STATUS_LABEL = { NOT_CONNECTED: 'Not connected', PENDING: 'Request pending', CONNECTED: 'Connected', ERROR: 'Error', REVOKED: 'Revoked' };
 function providerPill(s){
@@ -1511,7 +1512,7 @@ var asWsPrefs={campSort:'server',campStatus:'ALL',autoRefresh:false};
 (function(){ try{ var p=JSON.parse(localStorage.getItem(AS_WS_PREFS_KEY)||'{}'); if(p&&typeof p==='object'){ if(p.campSort==='name'||p.campSort==='newest'||p.campSort==='oldest') asWsPrefs.campSort=p.campSort; if(['DRAFT','PENDING_APPROVAL','ACTIVE','PAUSED','ENDED'].indexOf(p.campStatus)>-1) asWsPrefs.campStatus=p.campStatus; asWsPrefs.autoRefresh=!!p.autoRefresh; } }catch(e){} })();
 function asWsSavePrefs(){ try{ localStorage.setItem(AS_WS_PREFS_KEY,JSON.stringify(asWsPrefs)); }catch(e){} }
 function asWsById(id){ return document.getElementById(id); }
-var AS_WS_SLIDERS_SVG='<svg class="asws-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h3M13 16h7"/><circle cx="16" cy="8" r="2.2" stroke="#E8322E"/><circle cx="10" cy="16" r="2.2" stroke="#E8322E"/></svg>';
+var AS_WS_SLIDERS_SVG='<svg class="asws-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h3M13 16h7"/><circle cx="16" cy="8" r="2.2" stroke="#d61f26"/><circle cx="10" cy="16" r="2.2" stroke="#d61f26"/></svg>';
 function asWsRecord(id){ for(var i=0;i<campaigns.length;i++){ if(campaigns[i].id===id) return campaigns[i]; } return null; }
 function asWsWhen(ts){ return ts ? String(ts).slice(0,16).replace('T',' ') : '\u2014'; }
 
