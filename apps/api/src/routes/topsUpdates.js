@@ -26,21 +26,28 @@ import { authenticate, requireCompany, requireRole } from '../middleware/auth.js
 import { STAFF_ROLES } from '../config/security.js';
 import {
   TU_AREA, TU_LAYOUTS, TU_PLACEMENTS, TU_PULSESTREAM_REGISTRY, TU_IMAGE_LIBRARY,
-  TU_ROTATE_SECONDS, TU_REGISTRY, TU_CITIES, TU_COUNTIES, tuDb, tuAudit, tuTrack, tuActivePromos, tuPublic, tuDestination, tuId, tuNow,
+  TU_ROTATE_SECONDS, TU_REGISTRY, TU_CITIES, TU_ALL_CITIES, TU_CITY_DB, TU_COUNTIES, tuDb, tuAudit, tuTrack, tuActivePromos, tuPublic, tuDestination, tuId, tuNow, tuFindAd,
 } from '../data/topsUpdates.js';
+import {
+  TL_CREATIVE_ASSETS, TL_RULE_IMAGES, tlAdEligible, tlLibrarySummary, tlSearchLibrary, tlSearchFacts,
+} from '../data/topsLibrary.js';
+import { tkGenerate, tkKnowledgeSearch, tkKnowledgeSummary, tkScanCopy, tkBuildMatrix, tkBuildCampaigns } from '../data/topsKnowledge.js';
 
 const router = Router();
 const staffGate = [authenticate, requireCompany, requireRole(...STAFF_ROLES)];
 const actor = (req) => (req.user && (req.user.email || req.user.id)) || 'staff';
 
-const STATUSES = ['active', 'paused', 'archived'];
+const STATUSES = ['active', 'paused', 'archived', 'draft'];
 const LAYOUT_IDS = TU_LAYOUTS.map((l) => l.id);
 const PLACEMENT_IDS = TU_PLACEMENTS.map((p) => p.id);
 
 // ------------------------------------------------------------- public
 router.get('/tops-updates/health', (req, res) => {
   res.set('Cache-Control', 'no-store');
-  res.json({ data: { status: 'ok', system: 'tops-updates', area: TU_AREA, promos: tuDb.promos.length, active: tuDb.promos.filter((p) => p.status === 'active').length, placements: PLACEMENT_IDS, layouts: LAYOUT_IDS, rotateSeconds: TU_ROTATE_SECONDS } });
+  res.json({ data: { status: 'ok', system: 'tops-updates', area: TU_AREA, promos: tuDb.promos.length, active: tuDb.promos.filter((p) => p.status === 'active').length, placements: PLACEMENT_IDS, layouts: LAYOUT_IDS, rotateSeconds: TU_ROTATE_SECONDS,
+    inventory: tuDb.inventory ? tuDb.inventory.counts : null,
+    cityDatabase: { total: TU_CITY_DB.total, published: TU_CITY_DB.published, databaseOnly: TU_CITY_DB.databaseOnly, byCounty: TU_CITY_DB.byCounty },
+    library: tlLibrarySummary(), campaigns: tuDb.campaigns ? tuDb.campaigns.counts : null } });
 });
 
 /** Active promos for a placement — the streaming set the embed rotates. */
@@ -86,7 +93,7 @@ router.get('/tops-updates/pulsestream-registry', (req, res) => {
 router.post('/tops-updates/track', (req, res) => {
   const { promoId, type, placement, surface, cycle } = req.body || {};
   if (!['impression', 'click'].includes(type)) return res.status(400).json({ error: 'type must be impression|click' });
-  const promo = tuDb.promos.find((p) => p.id === promoId);
+  const promo = tuFindAd(promoId);
   if (!promo) return res.status(404).json({ error: 'Promo not found' });
   tuTrack(promo, type, placement, surface, cycle);
   res.json({ data: { ok: true } });
@@ -95,7 +102,7 @@ router.post('/tops-updates/track', (req, res) => {
 /** Counted click-through: counts the click, then 302s to the promo's
  * own destination page (deep-link rule) with UTM appended. */
 router.get('/tops-updates/click/:id', (req, res) => {
-  const promo = tuDb.promos.find((p) => p.id === req.params.id);
+  const promo = tuFindAd(req.params.id);
   if (!promo) return res.status(404).json({ error: 'Promo not found' });
   tuTrack(promo, 'click', String(req.query.placement || ''), String(req.query.surface || ''), null);
   return res.redirect(302, tuDestination(promo));
@@ -132,10 +139,136 @@ router.get('/tops-updates/admin', ...staffGate, (req, res) => {
       flywheel: { role: 'campaign engine', promotePath: 'POST /api/v1/super-ads/flywheel-ads/campaigns/draft', note: 'Promote via Flywheel creates a DRAFT in the Flywheel Advertiser Platform (Area 145) — office approval still required before anything runs; no spend, no launch from Tops Updates.' },
     },
     audit: tuDb.audit.slice(0, 100),
+    advancedLibrary: { summary: tlLibrarySummary(), imagesRule: TL_RULE_IMAGES, assets: TL_CREATIVE_ASSETS.length },
+    knowledge: tkKnowledgeSummary(),
+    inventory: tuDb.inventory ? { counts: tuDb.inventory.counts, builtAt: tuDb.inventory.builtAt, partnersLive: 0, note: 'Matrix inventory generated from the knowledge DB (verified facts only). House records are active-eligible; partner-format records are ready-outbound stock — partners 0, nothing sent or launched.' } : null,
+    cityDatabase: TU_CITY_DB,
+    campaignsDb: tuDb.campaigns ? { counts: tuDb.campaigns.counts, builtAt: tuDb.campaigns.builtAt, note: 'Campaigns group the generated matrix (Fly Book plays, service lines, city clusters, placements). House campaigns READY in the always-on rotation; partner campaigns DRAFT — partners 0, nothing external launched.' } : null,
   } });
 });
 
-router.get('/tops-updates/library', ...staffGate, (req, res) => res.json({ data: { library: TU_IMAGE_LIBRARY } }));
+router.get('/tops-updates/library', ...staffGate, (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  const uploads = [...tuDb.uploads.keys()].map((id) => {
+    const c = tuDb.libraryClassifications.get(id) || { classification: 'unclassified', adEligible: false };
+    return { id: 'upload-' + id, uploadId: id, name: 'Staff upload ' + id.slice(0, 8), url: 'https://top-speed-service-os.vercel.app/api/v1/tops-updates/img/' + id, kind: 'staff-upload', sizes: [], doors: ['customer', 'pm', 'commercial'], audiences: ['staff-classified'], rights: 'Pending classification', version: '1.0', provenance: 'Staff upload via the Tops Updates console', served: true, ...c };
+  });
+  const assets = [...TL_CREATIVE_ASSETS, ...uploads].map((a) => {
+    const usedBy = tuDb.promos.filter((p) => p.image && a.url && p.image.url === a.url);
+    return { ...a, adEligibleResolved: tlAdEligible(a), performance: { promosUsing: usedBy.length, impressions: usedBy.reduce((s, p) => s + p.impressions, 0), clicks: usedBy.reduce((s, p) => s + p.clicks, 0) } };
+  });
+  res.json({ data: { library: { assets, summary: tlLibrarySummary(), imagesRule: TL_RULE_IMAGES }, imageLibrary: TU_IMAGE_LIBRARY } });
+});
+
+router.get('/tops-updates/library/search', ...staffGate, (req, res) => {
+  const q = String(req.query.q || '');
+  const assets = tlSearchLibrary(q, { kind: String(req.query.kind || '') || undefined, door: String(req.query.door || '') || undefined, eligibleOnly: req.query.eligible === '1' });
+  const facts = tlSearchFacts(q, { kind: String(req.query.kind || '') || undefined, door: String(req.query.door || '') || undefined });
+  res.json({ data: { q, assets, facts } });
+});
+
+/** Classify a staff upload (IMAGES RULE enforcement): uploads are
+ * unclassified + ad-ineligible until a staff member classifies them
+ * as designed business creative with the attestation. Personal
+ * photos / chat uploads must be classified personal-excluded (or
+ * left unclassified) — they can never become ad creative. */
+router.post('/tops-updates/library/classify', ...staffGate, (req, res) => {
+  const body = req.body || {};
+  const uploadId = String(body.uploadId || '');
+  if (!tuDb.uploads.has(uploadId)) return res.status(404).json({ error: 'Upload not found' });
+  const classification = String(body.classification || '');
+  if (!['business-creative', 'personal-excluded', 'unclassified'].includes(classification)) return res.status(400).json({ error: 'classification must be business-creative|personal-excluded|unclassified' });
+  if (classification === 'business-creative' && body.attestation !== true) return res.status(400).json({ error: 'Classifying as business-creative requires the attestation that this is designed Top Speed business creative and NOT a personal photo or chat upload (Ramone images rule).' });
+  const record = { classification, adEligible: classification === 'business-creative', by: actor(req), at: tuNow(), attestation: body.attestation === true };
+  tuDb.libraryClassifications.set(uploadId, record);
+  tuAudit(actor(req), 'LIBRARY_CLASSIFIED', uploadId, { classification, adEligible: record.adEligible });
+  return res.json({ data: { uploadId, ...record } });
+});
+
+/** Upload-image activation guard (IMAGES RULE): a promo whose image
+ * is a staff upload may not go ACTIVE until that upload is classified
+ * business-creative. Designed library images and brand tiles are
+ * unaffected. */
+function uploadGuard(promoLike) {
+  const img = promoLike && promoLike.image;
+  if (!img || img.source !== 'upload') return null;
+  const uploadId = img.uploadId || String(img.url || '').split('/img/')[1];
+  const c = uploadId ? tuDb.libraryClassifications.get(uploadId) : null;
+  if (c && c.classification === 'business-creative' && c.adEligible) return null;
+  return 'This promo uses a staff-uploaded image that is not classified as business creative. Classify it in the Library first (Ramone images rule: personal photos and chat uploads are never ad creative).';
+}
+
+// ------------------------------------------------- knowledge studio
+router.get('/tops-updates/knowledge', ...staffGate, (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.json({ data: { knowledge: tkKnowledgeSummary(), inventory: tuDb.inventory ? tuDb.inventory.counts : null } });
+});
+
+router.get('/tops-updates/knowledge/search', ...staffGate, (req, res) => {
+  const hits = tkKnowledgeSearch(String(req.query.q || ''), { door: String(req.query.door || '') || undefined, kind: String(req.query.kind || '') || undefined });
+  res.json({ data: { hits: hits.slice(0, 200), total: hits.length } });
+});
+
+/** Generate ONE ad from the knowledge DB -> DRAFT promo (staff
+ * approval required; drafts never serve). Every line traces to
+ * library fact ids, returned in the response and stored on the draft. */
+router.post('/tops-updates/knowledge/generate', ...staffGate, (req, res) => {
+  const body = req.body || {};
+  let gen;
+  try {
+    gen = tkGenerate({ door: String(body.door || 'customer'), serviceId: String(body.serviceId || ''), citySlug: body.citySlug ? String(body.citySlug) : undefined, county: body.county ? String(body.county) : undefined, offerId: String(body.offerId || ''), layout: String(body.layout || 'card') });
+  } catch (e) { return res.status(400).json({ error: String(e.message || e) }); }
+  const layout = TU_LAYOUTS.some((l) => l.id === gen.layout) ? gen.layout : 'card';
+  const placementFor = { 'card': ['home', 'pulsestream-display'], 'footer-banner': ['footer'], 'leaderboard': ['home', 'pulsestream-display'], 'mobile-banner': ['footer', 'app-footer'], 'medium-rectangle': ['home', 'portal-side', 'pulsestream-display'], 'skyscraper': ['portal-side'], 'video': ['pulsestream-video'] };
+  const promo = {
+    id: tuId(), key: 'gen-' + tuId().slice(1, 9),
+    title: 'Generated draft — ' + gen.headline + ' (' + gen.geo.name + ')',
+    eyebrow: gen.eyebrow, brand: gen.brand, headline: gen.headline, subline: gen.subline,
+    ctaText: gen.ctaText, ctaUrl: gen.ctaUrl, image: gen.image, video: null,
+    placements: placementFor[layout] || ['home'], layouts: [layout],
+    surfaces: [], excludeSurfaces: [], cities: gen.geo.type === 'city' ? [gen.geo.name] : [], counties: gen.geo.type === 'county' ? [gen.geo.name] : [],
+    priority: 50, status: 'draft', startsAt: null, endsAt: null,
+    seed: false, house: true, seedNote: null, flywheelDraftId: null,
+    generatedFrom: { door: gen.door, serviceId: gen.serviceId, offerId: gen.offerId, geo: gen.geo, sources: gen.sources, allSources: gen.allSources },
+    impressions: 0, clicks: 0, createdBy: actor(req), updatedBy: actor(req), createdAt: tuNow(), updatedAt: tuNow(),
+  };
+  tuDb.promos.push(promo);
+  tuAudit(actor(req), 'KNOWLEDGE_GENERATED_DRAFT', promo.id, { door: gen.door, serviceId: gen.serviceId, offerId: gen.offerId, geo: gen.geo.slug, sources: gen.allSources });
+  return res.status(201).json({ data: { promo, sources: gen.sources, allSources: gen.allSources, lockCheck: tkScanCopy(gen.headline + ' ' + gen.subline, gen.door) } });
+});
+
+// ------------------------------------------------- matrix inventory
+router.get('/tops-updates/inventory/stats', (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.json({ data: { counts: tuDb.inventory ? tuDb.inventory.counts : null, builtAt: tuDb.inventory ? tuDb.inventory.builtAt : null, storage: 'In-memory compact records on the API (flagship serverless pattern); materialized only on the serve path — the request path never scans the full set (geo/door/layout pre-filtered windows).', partnersLive: 0, note: 'Partner-format records are ready-outbound stock. Nothing is sent or launched; partners 0.' } });
+});
+
+router.post('/tops-updates/inventory/rebuild', ...staffGate, (req, res) => {
+  tuDb.inventory = tkBuildMatrix();
+  tuDb.campaigns = tkBuildCampaigns(tuDb.inventory.ads);
+  tuAudit(actor(req), 'INVENTORY_REBUILT', 'matrix', { total: tuDb.inventory.counts.total, campaigns: tuDb.campaigns.counts.total });
+  return res.json({ data: { counts: tuDb.inventory.counts, builtAt: tuDb.inventory.builtAt, campaigns: tuDb.campaigns.counts } });
+});
+
+// ------------------------------------------------- campaigns
+/** Public campaign summary: exact counts + breakdown. The full ad
+ * sets stay staff-side; names/objectives/targeting are house data. */
+router.get('/tops-updates/campaigns', (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  const db = tuDb.campaigns || { campaigns: [], counts: null };
+  const door = String(req.query.door || '');
+  const theme = String(req.query.theme || '');
+  const list = db.campaigns.filter((c) => (!door || c.door === door) && (!theme || c.theme === theme));
+  const page = Math.max(1, Number(req.query.page) || 1);
+  const per = Math.min(100, Math.max(1, Number(req.query.per) || 50));
+  res.json({ data: { counts: db.counts, builtAt: db.builtAt, partnersLive: 0, total: list.length, page, campaigns: list.slice((page - 1) * per, page * per).map((c) => ({ id: c.id, name: c.name, door: c.door, channel: c.channel, theme: c.theme, play: c.play, objective: c.objective, status: c.status, schedule: c.schedule, placements: c.placements, targeting: c.targeting, adCount: c.adCount })) } });
+});
+
+router.get('/tops-updates/campaigns/:id', ...staffGate, (req, res) => {
+  const c = (tuDb.campaigns ? tuDb.campaigns.campaigns : []).find((x) => x.id === req.params.id);
+  if (!c) return res.status(404).json({ error: 'Campaign not found' });
+  return res.json({ data: { campaign: c } });
+});
 router.get('/tops-updates/audit', ...staffGate, (req, res) => res.json({ data: { audit: tuDb.audit.slice(0, 200) } }));
 
 function specWarnings(body) {
@@ -162,7 +295,7 @@ function cleanPromo(body, existing) {
   let image = existing ? existing.image : null;
   if (body.image !== undefined) {
     if (body.image === null) image = null;
-    else if (body.image && typeof body.image.url === 'string' && /^https:\/\//i.test(body.image.url)) image = { url: body.image.url, alt: String(body.image.alt || headline).slice(0, 200), source: body.image.source || 'url' };
+    else if (body.image && typeof body.image.url === 'string' && /^https:\/\//i.test(body.image.url)) image = { url: body.image.url, alt: String(body.image.alt || headline).slice(0, 200), source: body.image.source || 'url', ...(body.image.uploadId ? { uploadId: String(body.image.uploadId) } : {}) };
     else return bad('image.url must be an HTTPS URL (or use imageDataUrl to upload)');
   }
   let video = existing ? existing.video : null;
@@ -184,7 +317,7 @@ function cleanPromo(body, existing) {
     image, video, placements, layouts,
     surfaces: Array.isArray(body.surfaces) ? body.surfaces.map(String).slice(0, 50) : (existing ? existing.surfaces : []),
     excludeSurfaces: Array.isArray(body.excludeSurfaces) ? body.excludeSurfaces.map(String).slice(0, 50) : (existing ? existing.excludeSurfaces : []),
-    cities: Array.isArray(body.cities) ? body.cities.map(String).filter((c) => TU_CITIES.some((x) => x.name === c || x.slug === c)).slice(0, 65) : (existing ? (existing.cities || []) : []),
+    cities: Array.isArray(body.cities) ? body.cities.map(String).filter((c) => TU_ALL_CITIES.some((x) => x.name === c || x.slug === c)).slice(0, 104) : (existing ? (existing.cities || []) : []),
     counties: Array.isArray(body.counties) ? body.counties.map(String).filter((c) => TU_COUNTIES.includes(c)) : (existing ? (existing.counties || []) : []),
     priority: Number.isFinite(Number(body.priority)) ? Math.max(0, Math.min(1000, Number(body.priority))) : (existing ? existing.priority : 50),
     startsAt: startsAt ? startsAt.toISOString() : null, endsAt: endsAt ? endsAt.toISOString() : null,
@@ -208,10 +341,12 @@ router.post('/tops-updates/promos', ...staffGate, (req, res) => {
   if (up && up.error) return res.status(400).json({ error: up.error });
   const cleaned = cleanPromo(up && up.image ? { ...body, image: up.image } : body, null);
   if (cleaned.error) return res.status(400).json({ error: cleaned.error });
+  const wantedStatus = STATUSES.includes(body.status) ? body.status : 'active';
+  if (wantedStatus === 'active') { const g = uploadGuard(cleaned.value); if (g) return res.status(400).json({ error: g }); }
   const promo = {
     id: tuId(), key: 'tu-' + tuId().slice(1, 9),
     ...cleaned.value,
-    status: STATUSES.includes(body.status) ? body.status : 'active',
+    status: wantedStatus,
     seed: false, house: true, seedNote: null, flywheelDraftId: null,
     impressions: 0, clicks: 0,
     createdBy: actor(req), updatedBy: actor(req), createdAt: tuNow(), updatedAt: tuNow(),
@@ -252,7 +387,8 @@ router.post('/tops-updates/promos/:id/status', ...staffGate, (req, res) => {
   const promo = tuDb.promos.find((p) => p.id === req.params.id);
   if (!promo) return res.status(404).json({ error: 'Promo not found' });
   const status = String((req.body || {}).status || '');
-  if (!STATUSES.includes(status)) return res.status(400).json({ error: 'status must be active|paused|archived' });
+  if (!STATUSES.includes(status)) return res.status(400).json({ error: 'status must be active|paused|archived|draft' });
+  if (status === 'active') { const g = uploadGuard(promo); if (g) return res.status(400).json({ error: g }); }
   const prev = promo.status;
   promo.status = status; promo.updatedBy = actor(req); promo.updatedAt = tuNow();
   tuAudit(actor(req), 'PROMO_STATUS_CHANGED', promo.id, { previousStatus: prev, newStatus: status });

@@ -40,7 +40,8 @@
 import { randomUUID } from 'node:crypto';
 
 export const TU_AREA = 153;
-import { PUBLISHED_CITIES } from '../config/serviceAreas.js';
+import { PUBLISHED_CITIES, ALL_CITIES, DATABASE_ONLY_CITIES, cityDbSummary } from '../config/serviceAreas.js';
+import { tkBuildMatrix, tkBuildCampaigns, tkCampaignsForAd } from './topsKnowledge.js';
 
 export const TU_API_ORIGIN = 'https://top-speed-service-os.vercel.app';
 export const TU_ROTATE_SECONDS = 12;
@@ -48,9 +49,17 @@ export const TU_ROTATE_SECONDS = 12;
 /** City/county targeting source: the platform's own published-city
  * table (65 cities: Broward 31, Palm Beach 16, Miami-Dade 18). */
 export const TU_CITIES = PUBLISHED_CITIES;
-export const TU_COUNTIES = [...new Set(PUBLISHED_CITIES.map((c) => c.county))];
+/** FULL municipal city database (Ramone 2026-12-18 00:57 EST): all
+ * 104 municipalities — Broward 31, Palm Beach 39, Miami-Dade 34.
+ * The 65 published cities have landing pages; the other 39 are
+ * database-only targeting/service records (hasPage false) — database
+ * presence is NOT landing-page coverage. Targeting resolves against
+ * the full database. */
+export const TU_ALL_CITIES = ALL_CITIES;
+export const TU_CITY_DB = cityDbSummary();
+export const TU_COUNTIES = [...new Set(ALL_CITIES.map((c) => c.county))];
 export const TU_CITY_COUNTY = {};
-for (const c of PUBLISHED_CITIES) { TU_CITY_COUNTY[c.slug] = c.county; TU_CITY_COUNTY[c.name.toLowerCase()] = c.county; }
+for (const c of ALL_CITIES) { TU_CITY_COUNTY[c.slug] = c.county; TU_CITY_COUNTY[c.name.toLowerCase()] = c.county; }
 export function tuCountyFor(city) {
   if (!city) return null;
   return TU_CITY_COUNTY[String(city).toLowerCase()] || null;
@@ -80,9 +89,14 @@ export const TU_REGISTRY = {
   },
   targetingKeys: ['placement', 'surface', 'layout', 'city', 'county'],
   targeting: {
-    cities: PUBLISHED_CITIES.map((c) => ({ name: c.name, slug: c.slug, county: c.county })),
+    cities: ALL_CITIES.map((c) => ({ name: c.name, slug: c.slug, county: c.county, hasPage: c.hasPage, status: c.status })),
     counties: TU_COUNTIES,
     surfaces: 'per-hostname include/exclude on each promo',
+  },
+  cityDatabase: {
+    total: TU_CITY_DB.total, published: TU_CITY_DB.published, databaseOnly: TU_CITY_DB.databaseOnly,
+    byCounty: TU_CITY_DB.byCounty, sources: TU_CITY_DB.sources,
+    note: 'Full municipal database (Ramone 2026-12-18): 104 municipalities. Database-only cities are targeting/service records — they have NO landing page; the 131 pages / 65 cities coverage claim is unchanged.',
   },
   placements: [],
 };
@@ -163,7 +177,27 @@ export const tuDb = {
   uploads: new Map(), // uploadId -> { type, data: Buffer }
   audit: [],         // mutation audit log (platform pattern)
   events: [],        // impression/click events (capped tail)
+  // Library classification store for staff uploads (IMAGES RULE,
+  // Ramone 2026-12-18: "Do not add my images in ads."). Uploads enter
+  // UNCLASSIFIED and ad-ineligible; only a staff classification as
+  // business-creative (with attestation) makes one usable in an
+  // active promo. uploadId -> { classification, adEligible, by, at, attestation }
+  libraryClassifications: new Map(),
+  // Ready-to-serve matrix inventory (Generative Knowledge DB batch,
+  // data/topsKnowledge.js) — built once at module load; compact
+  // records, materialized on the serve path only.
+  inventory: null,
 };
+try {
+  tuDb.inventory = tkBuildMatrix();
+} catch (e) {
+  tuDb.inventory = { ads: [], counts: { total: 0, house: 0, partner: 0, byDoor: {}, byLayout: {}, byChannelDoor: {} }, builtAt: null, error: String(e && e.message || e) };
+}
+try {
+  tuDb.campaigns = tkBuildCampaigns(tuDb.inventory.ads);
+} catch (e) {
+  tuDb.campaigns = { campaigns: [], counts: { total: 0, byDoor: {}, byTheme: {}, byChannel: {}, ready: 0, draft: 0 }, builtAt: null, error: String(e && e.message || e) };
+}
 
 export function tuAudit(actor, action, entityId, metadata) {
   tuDb.audit.unshift({ id: cuid(), actor: actor || null, action, entityType: 'TopsUpdatePromo', entityId, metadata: metadata || null, createdAt: now() });
@@ -248,17 +282,102 @@ function geoOk(p, city, county) {
   if (Array.isArray(p.counties) && p.counties.length && wantCounty && !p.counties.includes(wantCounty)) return false;
   if (Array.isArray(p.cities) && p.cities.length && city) {
     const c = String(city).toLowerCase();
-    const hit = p.cities.some((x) => { const v = String(x).toLowerCase(); const entry = PUBLISHED_CITIES.find((pc) => pc.name === x || pc.slug === x); return v === c || (entry && (entry.slug === c || entry.name.toLowerCase() === c)); });
+    const hit = p.cities.some((x) => { const v = String(x).toLowerCase(); const entry = ALL_CITIES.find((pc) => pc.name === x || pc.slug === x); return v === c || (entry && (entry.slug === c || entry.name.toLowerCase() === c)); });
     if (!hit) return false;
   }
   return true;
+}
+
+/** Surfaces where price-bearing copy never renders (the fleet
+ * audience discipline promos-embed.js applies: price-free Broward
+ * satellites + vent-only Cleanout Vents). Matrix inventory is
+ * price/quote-led, so it serves nothing on these hosts; curated
+ * non-price promos (e.g. the Turbo Search seed) still serve. */
+const TU_PRICE_FREE_SURFACES = ['browardapplianceservice.com', 'browardappliancepros.com', 'cleanoutvents.com'];
+
+/** Door for a serving request, from the surface (doors separated):
+ * Connect Pro surfaces -> pm; commercial surfaces -> commercial;
+ * everything else -> customer. */
+export function tuDoorForSurface(surface) {
+  const s = String(surface || '').toLowerCase();
+  if (s.includes('connect-pro')) return 'pm';
+  if (s.includes('appliancepro') || s.includes('commercial')) return 'commercial';
+  return 'customer';
+}
+
+function dayHash(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return Math.abs(h);
+}
+
+/**
+ * Ready inventory for a serving request (house channel only —
+ * partner-format records are outbound stock, never served on house
+ * placements while partners are 0). Geo preference: exact city,
+ * then the city's county, then county records. The returned window
+ * rotates deterministically by day so the whole matrix cycles
+ * through slots over time. Records are materialized to promo shape;
+ * counters live on the stored inventory record.
+ */
+export function tuInventoryServe({ placement, layout, city, county, surface } = {}) {
+  const inv = tuDb.inventory;
+  if (!inv || !inv.ads.length) return [];
+  const s = String(surface || '').toLowerCase();
+  if (TU_PRICE_FREE_SURFACES.some((x) => s.includes(x))) return [];
+  const door = tuDoorForSurface(surface);
+  const wantCounty = county || tuCountyFor(city) || null;
+  const citySlug = city ? String(city).toLowerCase() : null;
+  const matches = inv.ads.filter((a) => {
+    if (a.channel !== 'house') return false;
+    if (a.door !== door) return false;
+    if (placement && !(a.placements || []).includes(placement)) return false;
+    if (layout && a.layout !== layout) return false;
+    return true;
+  });
+  const tier = (a) => {
+    if (citySlug && a.geo.type === 'city' && a.geo.slug === citySlug) return 0;
+    if (wantCounty && a.geo.type === 'county' && a.geo.name === wantCounty) return 1;
+    if (wantCounty && a.geo.type === 'city' && a.geo.county === wantCounty) return 2;
+    if (a.geo.type === 'county') return 3;
+    return 4;
+  };
+  matches.sort((x, y) => (tier(x) - tier(y)) || String(x.id).localeCompare(String(y.id)));
+  const topTier = matches.length ? tier(matches[0]) : 0;
+  const pool = matches.filter((a) => tier(a) <= Math.max(topTier, 1));
+  if (!pool.length) return [];
+  const offset = dayHash(new Date().toISOString().slice(0, 10) + '|' + (placement || '') + '|' + (layout || '') + '|' + (citySlug || wantCounty || '')) % pool.length;
+  const windowed = [];
+  for (let i = 0; i < Math.min(12, pool.length); i++) windowed.push(pool[(offset + i) % pool.length]);
+  return windowed.map((a) => ({
+    id: a.id, key: a.id, title: 'Matrix — ' + a.headline + ' (' + a.geo.name + ')',
+    eyebrow: a.eyebrow, brand: a.brand, headline: a.headline, subline: a.subline,
+    ctaText: a.ctaText, ctaUrl: a.ctaUrl, image: a.image, video: null,
+    placements: a.placements, layouts: [a.layout], surfaces: [], excludeSurfaces: [],
+    cities: a.geo.type === 'city' ? [a.geo.name] : [], counties: [a.county],
+    priority: 40, status: 'ready', startsAt: null, endsAt: null,
+    seed: false, house: true, matrix: true, door: a.door, sources: a.sources, campaigns: tkCampaignsForAd(a),
+    impressions: a.impressions, clicks: a.clicks,
+    _inv: a,
+  }));
+}
+
+/** Find a servable record by id — curated promos first, then matrix
+ * inventory (returns the stored inventory record so counters and
+ * destinations resolve). */
+export function tuFindAd(id) {
+  const promo = tuDb.promos.find((p) => p.id === id);
+  if (promo) return promo;
+  const inv = tuDb.inventory;
+  if (inv && inv.ads) return inv.ads.find((a) => a.id === id) || null;
+  return null;
 }
 
 /** Active, in-schedule promos for a placement (+ optional surface /
  * layout / city / county filters), priority-weighted rotation order
  * (highest priority first; ties rotate by id for determinism). */
 export function tuActivePromos({ placement, surface, layout, city, county } = {}) {
-  return tuDb.promos
+  const curated = tuDb.promos
     .filter((p) => p.status === 'active')
     .filter((p) => !placement || (p.placements || []).includes(placement))
     .filter((p) => !layout || (p.layouts || []).includes(layout))
@@ -266,6 +385,14 @@ export function tuActivePromos({ placement, surface, layout, city, county } = {}
     .filter((p) => surfaceOk(p, surface))
     .filter((p) => geoOk(p, city, county))
     .sort((a, b) => (b.priority - a.priority) || String(a.id).localeCompare(String(b.id)));
+  /* Matrix inventory joins real serving requests only (a placement,
+   * layout or city context) — unfiltered registry-style calls (e.g.
+   * the FlyStream house feed) keep the curated set alone. Inventory
+   * records already passed the knowledge DB honesty locks at build. */
+  if (!placement && !layout && !city) return curated;
+  const inv = tuInventoryServe({ placement, layout, city, county, surface });
+  const seen = new Set(curated.map((p) => p.id));
+  return [...curated, ...inv.filter((a) => !seen.has(a.id))];
 }
 
 /** Public shape: absolute URLs, click routed through the counted
@@ -282,12 +409,13 @@ export function tuPublic(p, { placement, surface } = {}) {
     image: p.image ? { url: p.image.url, alt: p.image.alt || p.headline } : null,
     video: p.video ? { url: p.video.url, poster: p.video.poster || null, aspect: p.video.aspect || '16:9' } : null,
     layouts: p.layouts || [], priority: p.priority,
+    ...(Array.isArray(p.campaigns) && p.campaigns.length ? { campaigns: p.campaigns } : {}),
   };
 }
 
 export function tuDestination(p) {
   const sep = p.ctaUrl.includes('?') ? '&' : '?';
-  return p.ctaUrl + sep + 'utm_source=tops-updates&utm_medium=house-promo&utm_campaign=' + encodeURIComponent(p.key);
+  return p.ctaUrl + sep + 'utm_source=tops-updates&utm_medium=house-promo&utm_campaign=' + encodeURIComponent(p.key || p.id);
 }
 
 export { cuid as tuId, now as tuNow };

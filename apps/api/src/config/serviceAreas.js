@@ -202,3 +202,107 @@ export function effectiveAreaStatus(booking) {
   if (booking?.areaStatus) return booking.areaStatus;
   return effectiveArea(booking) ? 'IN_AREA' : 'OUT_OF_AREA';
 }
+
+/**
+ * FULL MUNICIPAL CITY DATABASE (Ramone directive 2026-12-18 00:57 EST:
+ * "Add all palm beach county, Broward county, Miami Dade county cities
+ * in databases every where."). Every database/registry in the ecosystem
+ * carries the COMPLETE municipal lists for the three counties — not
+ * just the 65 landing-page cities:
+ *   Broward    31 municipalities (== PUBLISHED_CITIES, complete)
+ *   Palm Beach 39 municipalities (16 published + 23 database-only)
+ *   Miami-Dade 34 municipalities (18 published + 16 database-only)
+ * Total database: 104 municipalities; 65 with landing pages, 39
+ * database-only. HONESTY BOUNDARY: database presence is NOT landing
+ * pages — the 131 landing pages / 65 cities coverage claim is
+ * unchanged. Database-only cities are targeting/service/territory
+ * records (ads can target them, Speedy knows them, FieldOS
+ * territories can be created for them) and are labelled
+ * status 'database-only', hasPage false wherever a surface
+ * distinguishes. ZIPs: no ZIP table is published for the
+ * database-only cities (the core ZIP table above covers the 12 core
+ * crew cities); zips are therefore empty here rather than invented.
+ *
+ * Official sources (verified 2026-12-18):
+ *   Broward    — Broward County municipal directory (broward.org), 31.
+ *   Palm Beach — Palm Beach County municipalities page
+ *                (discover.pbc.gov) + Palm Beach County Property
+ *                Appraiser municipal directory, 39.
+ *   Miami-Dade — Miami-Dade County municipalities page
+ *                (miamidade.gov/global/management/municipalities.page), 34.
+ */
+export const CITY_DB_SOURCES = {
+  Broward: { count: 31, source: 'Broward County municipal directory (broward.org)', verified: '2026-12-18' },
+  'Palm Beach': { count: 39, source: 'Palm Beach County municipalities page (discover.pbc.gov) + Palm Beach County Property Appraiser municipal directory', verified: '2026-12-18' },
+  'Miami-Dade': { count: 34, source: 'Miami-Dade County municipalities page (miamidade.gov/global/management/municipalities.page)', verified: '2026-12-18' },
+};
+
+export const DATABASE_ONLY_CITIES = [
+  // Palm Beach (+23 of 39) — municipalities without a Top Speed landing page.
+  { name: 'Atlantis', slug: 'atlantis', county: 'Palm Beach' },
+  { name: 'Briny Breezes', slug: 'briny-breezes', county: 'Palm Beach' },
+  { name: 'Cloud Lake', slug: 'cloud-lake', county: 'Palm Beach' },
+  { name: 'Glen Ridge', slug: 'glen-ridge', county: 'Palm Beach' },
+  { name: 'Golf', slug: 'golf', county: 'Palm Beach' },
+  { name: 'Gulf Stream', slug: 'gulf-stream', county: 'Palm Beach' },
+  { name: 'Haverhill', slug: 'haverhill', county: 'Palm Beach' },
+  { name: 'Highland Beach', slug: 'highland-beach', county: 'Palm Beach' },
+  { name: 'Hypoluxo', slug: 'hypoluxo', county: 'Palm Beach' },
+  { name: 'Juno Beach', slug: 'juno-beach', county: 'Palm Beach' },
+  { name: 'Jupiter Inlet Colony', slug: 'jupiter-inlet-colony', county: 'Palm Beach' },
+  { name: 'Lake Clarke Shores', slug: 'lake-clarke-shores', county: 'Palm Beach' },
+  { name: 'Lantana', slug: 'lantana', county: 'Palm Beach' },
+  { name: 'Loxahatchee Groves', slug: 'loxahatchee-groves', county: 'Palm Beach' },
+  { name: 'Manalapan', slug: 'manalapan', county: 'Palm Beach' },
+  { name: 'Mangonia Park', slug: 'mangonia-park', county: 'Palm Beach' },
+  { name: 'Ocean Ridge', slug: 'ocean-ridge', county: 'Palm Beach' },
+  { name: 'Pahokee', slug: 'pahokee', county: 'Palm Beach' },
+  { name: 'Palm Beach Shores', slug: 'palm-beach-shores', county: 'Palm Beach' },
+  { name: 'South Bay', slug: 'south-bay', county: 'Palm Beach' },
+  { name: 'South Palm Beach', slug: 'south-palm-beach', county: 'Palm Beach' },
+  { name: 'Tequesta', slug: 'tequesta', county: 'Palm Beach' },
+  { name: 'Westlake', slug: 'westlake', county: 'Palm Beach' },
+  // Miami-Dade (+16 of 34) — municipalities without a Top Speed landing page.
+  { name: 'Bay Harbor Islands', slug: 'bay-harbor-islands', county: 'Miami-Dade' },
+  { name: 'Biscayne Park', slug: 'biscayne-park', county: 'Miami-Dade' },
+  { name: 'El Portal', slug: 'el-portal', county: 'Miami-Dade' },
+  { name: 'Golden Beach', slug: 'golden-beach', county: 'Miami-Dade' },
+  { name: 'Indian Creek', slug: 'indian-creek', county: 'Miami-Dade' },
+  { name: 'Medley', slug: 'medley', county: 'Miami-Dade' },
+  { name: 'Miami Lakes', slug: 'miami-lakes', county: 'Miami-Dade' },
+  { name: 'Miami Shores', slug: 'miami-shores', county: 'Miami-Dade' },
+  { name: 'Miami Springs', slug: 'miami-springs', county: 'Miami-Dade' },
+  { name: 'North Bay Village', slug: 'north-bay-village', county: 'Miami-Dade' },
+  { name: 'Opa-locka', slug: 'opa-locka', county: 'Miami-Dade' },
+  { name: 'Palmetto Bay', slug: 'palmetto-bay', county: 'Miami-Dade' },
+  { name: 'Pinecrest', slug: 'pinecrest', county: 'Miami-Dade' },
+  { name: 'South Miami', slug: 'south-miami', county: 'Miami-Dade' },
+  { name: 'Virginia Gardens', slug: 'virginia-gardens', county: 'Miami-Dade' },
+  { name: 'West Miami', slug: 'west-miami', county: 'Miami-Dade' },
+].map((c) => ({ ...c, status: 'database-only', hasPage: false, zips: [] }));
+
+/** The complete city database: 104 municipalities. Published entries
+ * keep their shape and gain hasPage true / status 'published'. */
+export const ALL_CITIES = [
+  ...PUBLISHED_CITIES.map((c) => ({ ...c, status: 'published', hasPage: true })),
+  ...DATABASE_ONLY_CITIES,
+];
+
+export const ALL_CITY_NAMES = ALL_CITIES.map(({ name }) => name);
+
+/** Case/space-insensitive match against the FULL 104-city database. */
+export function normalizeAnyCityName(city) {
+  const wanted = String(city || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  if (!wanted) return null;
+  return ALL_CITY_NAMES.find((c) => c.toLowerCase() === wanted) || null;
+}
+
+export function cityDbSummary() {
+  const byCounty = {};
+  for (const c of ALL_CITIES) {
+    byCounty[c.county] = byCounty[c.county] || { total: 0, published: 0, databaseOnly: 0 };
+    byCounty[c.county].total += 1;
+    if (c.hasPage) byCounty[c.county].published += 1; else byCounty[c.county].databaseOnly += 1;
+  }
+  return { total: ALL_CITIES.length, published: PUBLISHED_CITIES.length, databaseOnly: DATABASE_ONLY_CITIES.length, byCounty, sources: CITY_DB_SOURCES };
+}

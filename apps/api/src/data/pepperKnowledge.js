@@ -109,6 +109,12 @@ export const PEPPER_STAFF_PACK = [
     answer:
       'Problems come to me first and go up, not sideways: tell me here in the Pepper chat bar (or file it in the Pepper console report log) and anything that is a problem or issue is forwarded to Ramone Williams — that is his standing directive of 2026-11-18. When you report a problem in this chat, I file a real NEEDS_OWNER report under your name and confirm it here with the report id.',
   },
+  {
+    topic: 'Municipal database — all tri-county cities on record (2026-12-18)',
+    keywords: ['municipal database', 'all cities database', 'database-only cities', '104 municipalities', 'which cities are in the database', 'tequesta', 'pahokee', 'medley', 'indian creek'],
+    answer:
+      'The service-area DATABASE now carries every municipality in the three counties — 104 in total: Broward 31, Palm Beach 39, Miami-Dade 34 (official county municipal lists, added 2026-12-18). 65 of them have published Top Speed landing pages; the other 39 (for example Tequesta, Pahokee, Medley, Indian Creek, Westlake, South Bay) are database-only records — they exist for ad targeting, territories and service records, and they do NOT have landing pages, so never quote a page URL for them and never present database presence as published coverage. The published coverage stays 131 landing pages across the 65 cities. A customer in any tri-county municipality can still call or book — bookings outside the 12 auto-match cities go to the Service Setters area-review queue for a human decision, exactly as before.',
+  },
 ];
 
 /**
