@@ -20,7 +20,7 @@ import {
  * Marketing OS — SEO dashboard API (Search Console + GA4).
  *
  * Staff-gated with the same roles as the rest of Marketing OS admin.
- * Built dark: until Ramone's read-only Google service account is
+ * Built dark: until the Owner's read-only Google service account is
  * configured on the API (GOOGLE_SEO_CLIENT_EMAIL /
  * GOOGLE_SEO_PRIVATE_KEY) and granted on the Google side, /status
  * answers configured:false with the grant steps, and the data routes

@@ -1,4 +1,4 @@
-// Ad Share Enterprise door (Ramone 2026-12-16: "Build Ad Share full", OPS-14
+// Ad Share Enterprise door (the Owner 2026-12-16: "Build Ad Share full", OPS-14
 // exact Master + Codex). Mounted at shared /api/v1 — per-route gates only,
 // NO unscoped router.use(auth) (2026-11-17 trap).
 // Core per Codex: selection, agreements, format separation (FlyStream text
@@ -48,7 +48,7 @@ router.get('/ad-share/reports', ...staffGate, async (req, res) => {
   res.json({ data: { counts: counts(), tracking, billingGrade: false, note: 'Precise per-ad tracking below (attribution tokens through Book OS/Super Booking/call click). Client impression events are not billing-grade without verified viewability.' } });
 });
 
-// Precise tracking (Ramone 2026-12-16): issue a token per ad delivery
+// Precise tracking (the Owner 2026-12-16): issue a token per ad delivery
 // (impression), record book/call clicks against it, and carry it into
 // Super Booking so the Book OS booking records the exact ad.
 router.post('/ad-share/track', async (req, res) => {

@@ -1,5 +1,5 @@
 /**
- * Top Speed — Customer Front Door (PT-244, Ramone directive
+ * Top Speed — Customer Front Door (PT-244, Owner directive
  * 2026-11-29/30: "Create a customer Pages before all workstation
  * homepages so user don't access workspace pages by hiding from
  * customer due to being a public platform. Also hide status at for

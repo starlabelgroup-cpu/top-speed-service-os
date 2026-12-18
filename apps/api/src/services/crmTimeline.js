@@ -4,7 +4,7 @@ import { listReviews } from '../db/reviewsRepo.js';
 import { jobReceipts } from './jobMoney.js';
 
 /**
- * CRM depth D4 (2026-11-20, Ramone approved): ONE timeline per
+ * CRM depth D4 (2026-11-20, the Owner approved): ONE timeline per
  * customer — every record the platform actually holds about them, in
  * a single chronological feed on the CRM customer detail:
  *

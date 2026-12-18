@@ -964,7 +964,7 @@ function diagnosisComplete(booking) {
 
 
 /* ------------- Tech dispatch package read models (2026-11-19) -------------
- * Ramone's full-package rebuild, shaped by the enterprise blueprint's
+ * the Owner's full-package rebuild, shaped by the enterprise blueprint's
  * consolidated work-order view: the estimate DECISION (approved /
  * declined, recorded against a specific estimate version), the
  * approved-estimate INVOICE (the Invoice table finally has a creation
@@ -1748,7 +1748,7 @@ router.get('/provider/parts-supply/distributors', ...providerBoard, (req, res) =
 });
 
 /* ================= Tech Pro field workflow (2026-11-17) =================
- * Built from Ramone's Top Speed Tech Pro product guide: structured
+ * Built from the Owner's Top Speed Tech Pro product guide: structured
  * diagnosis, the field estimate + authorization log, categorized
  * repair photos, van stock, external receipts, and the close-out
  * quality gate. Everything writes onto the booking's audited history
@@ -2111,7 +2111,7 @@ router.post('/provider/assignments/:id/receipts', ...providerOnly, async (req, r
  * Settlement lands through services/terminalPayments.js, shared with
  * the Stripe webhook; the status endpoint below reconciles inline so
  * a missed webhook never leaves a collected payment unrecorded.
- * Activation is Ramone's: Stripe Terminal setup in the Stripe
+ * Activation is the Owner's: Stripe Terminal setup in the Stripe
  * dashboard + the Field Pro app build (change list in
  * ~/workspace/wave4-channels/fieldpro-taptopay-changes.md). With
  * Stripe unconfigured every endpoint answers 503, like the rest of
@@ -2543,7 +2543,7 @@ router.get('/provider/assignments/:id/full', ...providerBoard, (req, res) => {
 });
 
 /* ---------------- Earnings — job-value statements (D9, 2026-11-20) ----
- * Ramone's approved recommendations: a per-tech earnings view in the
+ * the Owner's approved recommendations: a per-tech earnings view in the
  * Tech App. GROUNDED LIMIT: the platform records what each JOB billed
  * and collected (invoice / estimate / receipts / Stripe payments) but
  * it records NO tech pay rate, split, or commission anywhere — so this
@@ -3233,7 +3233,7 @@ router.post('/provider/ideas', ...providerBoard, async (req, res) => {
 });
 
 /* ---------------- Unified job-details editing (NO SILO) ----------------
- * Ramone (2026-11-19): full data-entry fields across the lifecycle,
+ * the Owner (2026-11-19): full data-entry fields across the lifecycle,
  * and every field reads/writes the SAME ServiceRequest + CRM
  * customer record the booking platform and Book OS use. An edit here
  * is the office's record the moment it saves — booking fields land on
@@ -3447,7 +3447,7 @@ router.post('/provider/assignments/:id/review-request', ...providerOnly, async (
 });
 
 /* ---------------- AI-fill: diagnosis form draft (never persists) ----------
- * Ramone's interaction model (2026-11-19): forms complete two ways —
+ * the Owner's interaction model (2026-11-19): forms complete two ways —
  * typing, and AI filling. This preview is the AI-fill leg for the
  * diagnosis form: Speedy drafts the fields from the tech's own
  * description/dictation and the app drops them into the form as a

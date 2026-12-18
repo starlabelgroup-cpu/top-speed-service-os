@@ -3,7 +3,7 @@
  *
  * Private staff workspace for managing appliance-repair advertising
  * across partner websites, apps, physical locations and ad channels,
- * built from Ramone's supplied Ad Partnerships package (codex handoff
+ * built from the Owner's supplied Ad Partnerships package (codex handoff
  * + Operating Guide V1–V5, 2026-12-17 22:58 EST "Build full super
  * systems"). The guide governs behaviour section by section:
  *

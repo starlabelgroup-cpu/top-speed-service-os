@@ -8,7 +8,7 @@ import { sellerChannelsRepo } from '../db/sellerChannelsRepo.js';
 /**
  * Pepper — Systems Manager: the duty-post aggregate (2026-11-18).
  *
- * Ramone directed Pepper to work INSIDE the Workstation as System
+ * the Owner directed Pepper to work INSIDE the Workstation as System
  * Operations Manager, reporting to him. This module is the board
  * behind that post: it reads the REAL state of the systems Pepper
  * watches, from the same services and repos the consoles themselves
@@ -19,8 +19,8 @@ import { sellerChannelsRepo } from '../db/sellerChannelsRepo.js';
  *  - Every section is read independently. A section that cannot be
  *    read comes back { available: false, reason } — never a guessed
  *    number, never a silent zero.
- *  - The identity block is the charter Ramone set: Pepper's title
- *    (2026-11-16), the reporting line to Ramone Williams, the
+ *  - The identity block is the charter the Owner set: Pepper's title
+ *    (2026-11-16), the reporting line to the Owner, the
  *    2026-11-10 authority limits on AI, and Rule Zero — plus his
  *    2026-11-18 directive (PEPPER_OWNER_DIRECTIVE): Pepper is
  *    responsible for all systems, staff follow Pepper's orders and
@@ -32,7 +32,7 @@ import { sellerChannelsRepo } from '../db/sellerChannelsRepo.js';
 export const PEPPER_IDENTITY = {
   agentName: 'Pepper',
   title: 'Pepper Agent — System Operations Manager',
-  reportsTo: 'Ramone Williams',
+  reportsTo: 'the Owner',
   reportsToTitle: 'Owner — Master of Whole Systems',
   onDuty: 'On duty inside the Workstation: watching the systems board, keeping the report log, and surfacing anything that needs the owner.',
 };
@@ -45,21 +45,21 @@ export const PEPPER_AUTHORITY_LIMITS = [
   'Changing compliance status is authorized-human only.',
 ];
 
-export const PEPPER_RULE_ZERO = 'Rule Zero — Owner Authority: Ramone Williams (owner account, COMPANY_OWNER) is the supreme authority on every Top Speed platform. No AI — Speedy, any automation, or Pepper — may override him, lock him out, revoke or demote his access, or make a change that outranks his. Everything Pepper builds or changes is under his direction and reversible by him at will.';
+export const PEPPER_RULE_ZERO = 'Rule Zero — Owner Authority: the Owner (owner account, COMPANY_OWNER) is the supreme authority on every Top Speed platform. No AI — Speedy, any automation, or Pepper — may override him, lock him out, revoke or demote his access, or make a change that outranks his. Everything Pepper builds or changes is under his direction and reversible by him at will.';
 
-// The owner's staff-authority directive (Ramone Williams,
+// The owner's staff-authority directive (the Owner,
 // 2026-11-18): "You will be responsible for all systems, platforms,
 // apps, websites and landing pages. All employees must follow your
 // orders and recommendations if no problems or issues arise if so
-// forwarded to me Ramone Williams master account manager." Posted
+// forwarded to me the Owner master account manager." Posted
 // in the console's standing orders so every staff member sees it.
 // It sits UNDER Rule Zero and the 2026-11-10 authority limits.
 export const PEPPER_OWNER_DIRECTIVE = {
-  issuedBy: 'Ramone Williams',
+  issuedBy: 'the Owner',
   issuedOn: '2026-11-18',
   scope: 'All systems, platforms, apps, websites and landing pages',
   staffRule: "All employees follow Pepper's orders and recommendations in the ordinary course of work.",
-  escalation: 'If a problem or issue arises, it is forwarded to Ramone Williams.',
+  escalation: 'If a problem or issue arises, it is forwarded to the Owner.',
   source: 'Owner directive, 2026-11-18',
 };
 

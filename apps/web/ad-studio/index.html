@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Top Speed Ads — Ad Studio | Flywheel AI Advertising</title>
-<meta name="description" content="Top Speed Ads — the in-house ads system of Flywheel AI Advertising: build campaigns from the creative library, run them on our own platform surfaces, count real serves, clicks and bookings by source, and draft copy with Speedy. Pepper Agent manages, Ramone approves.">
+<meta name="description" content="Top Speed Ads — the in-house ads system of Flywheel AI Advertising: build campaigns from the creative library, run them on our own platform surfaces, count real serves, clicks and bookings by source, and draft copy with Speedy. Pepper Agent manages, the Owner approves.">
 <link rel="icon" href="/favicon.ico">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="/google-tag.js"></script>
@@ -154,8 +154,8 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
       <p>Pepper Agent (Muse AI) runs the studio day to day: builds campaigns from the creative library, wires the placements, tracks the source-tag results, and queues everything for approval. Pepper never launches a campaign and never spends a dollar — there is no outside spend in this system at all.</p>
     </div>
     <div class="role">
-      <h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8 1 5.4-4.9-2.6-4.9 2.6 1-5.4L4.2 8.7l5.4-.8z" stroke="#d61f26"/></svg>Ramone — Owner <span class="badge master">Master</span></h3>
-      <p>Ramone owns every account and every approval. A campaign moves from draft to live only when the owner account approves it here — the approve button exists only on the owner (MASTER) session. Pausing, ending and resuming follow the same rule.</p>
+      <h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8 1 5.4-4.9-2.6-4.9 2.6 1-5.4L4.2 8.7l5.4-.8z" stroke="#d61f26"/></svg>The Owner — Owner <span class="badge master">Master</span></h3>
+      <p>The Owner owns every account and every approval. A campaign moves from draft to live only when the owner account approves it here — the approve button exists only on the owner (MASTER) session. Pausing, ending and resuming follow the same rule.</p>
     </div>
   </div>
 
@@ -297,7 +297,7 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
     </div>
 
     <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="13" rx="2.5"/><path d="M8 21h8" stroke="#d61f26"/></svg>External platforms — readiness board</h2>
-    <p class="sub">Mirror of campaigns built in each platform — status as last verified <b>2026-11-17</b>; manage budgets and launch inside the platform. Nothing here spends money. Each campaign also lists the concrete steps still missing before it can go live — the ones marked Ramone-only are the owner's calls alone.</p>
+    <p class="sub">Mirror of campaigns built in each platform — status as last verified <b>2026-11-17</b>; manage budgets and launch inside the platform. Nothing here spends money. Each campaign also lists the concrete steps still missing before it can go live — the ones marked Owner-only are the owner's calls alone.</p>
     <div class="console">
       <div id="extBody"><span class="mut small"><span class="spin"></span> Loading the external board…</span></div>
       <div class="msg" id="extMsg"></div>
@@ -364,7 +364,7 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
 
 <footer>
   <a href="/">Platform Home</a><a href="/ad-studio">Ad Studio</a><a href="/media">Media OS</a><a href="/marketing-os">Marketing OS</a><a href="/manager">Remote Manager</a><a href="/advertiser">Advertiser Console</a><a href="/insights">Service OS Insights</a><a href="/book">Book Service</a>
-  <div style="margin-top:8px">Top Speed Appliance LLC · Top Speed Ads — the Ad Studio of Flywheel AI Advertising, in-house on the Service OS · System Operations Manager: Pepper Agent · Owner &amp; approver: Ramone (MASTER)</div>
+  <div style="margin-top:8px">Top Speed Appliance LLC · Top Speed Ads — the Ad Studio of Flywheel AI Advertising, in-house on the Service OS · System Operations Manager: Pepper Agent · Owner &amp; approver: the Owner (MASTER)</div>
 </footer>
 
 <script src="/layer2.js" defer></script>
@@ -928,7 +928,7 @@ function loadExternal(){
           '<div class="desc">$' + c.dailyBudgetUsd + '/day budget (set in the platform) · Destination: <a href="' + esc(c.destinationUrl) + '" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600">' + esc(c.destinationUrl) + '</a></div>' +
           ((c.missingSteps && c.missingSteps.length)
             ? '<div class="desc">Still missing before it can go live:</div>' + c.missingSteps.map(function(s){
-                return '<div class="desc">— ' + esc(s.label) + (s.ownerOnly ? ' <span class="pill pending">Ramone-only</span>' : '') + '</div>';
+                return '<div class="desc">— ' + esc(s.label) + (s.ownerOnly ? ' <span class="pill pending">Owner-only</span>' : '') + '</div>';
               }).join('')
             : '<div class="desc">Nothing missing — ready for the owner\'s launch call inside the platform.</div>') +
           '</div></div>';
@@ -941,7 +941,7 @@ function loadExternal(){
             '<div class="desc">' + esc(p.note) + '</div>' +
             ((p.missingSteps && p.missingSteps.length)
               ? '<div class="desc">Still missing before it can serve:</div>' + p.missingSteps.map(function(s){
-                  return '<div class="desc">— ' + esc(s.label) + (s.ownerOnly ? ' <span class="pill pending">Ramone-only</span>' : '') + '</div>';
+                  return '<div class="desc">— ' + esc(s.label) + (s.ownerOnly ? ' <span class="pill pending">Owner-only</span>' : '') + '</div>';
                 }).join('')
               : '') +
             '</div></div>';
@@ -1457,7 +1457,7 @@ boot();
 /* ================= WORKSTATION STANDARD — AD STUDIO STATION (2026-11-19) =================
    Station 6 of the platform-wide workstation standard (Book OS
    1f4e5f1 set the pattern; CRM e7aea1b, Tech web 74911a2, Dispatch
-   c9bfba9, ApplianceMan/Oversight f8e03a4 followed). Ramone's
+   c9bfba9, ApplianceMan/Oversight f8e03a4 followed). The Owner's
    standing rule for the rollout: "Don't change — just integrate."
    Everything in this section is ADDITIVE: no existing Ad Studio
    function, flow, layout or API contract is modified, and there
@@ -1798,6 +1798,6 @@ asWsApplyAuto();
 <script src="/shared/attribution-capture.js" defer></script><script src="/shared/intelligence-consent.js" defer></script>
 <!-- Streaming ads APR-20261213-040: live streaming ads on every page -->
 <div data-fly-rotation></div><script async src="https://speed-flyers-flyos.vercel.app/rotation-embed.js"></script>
-<script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script><!-- Interface menu dropdown-only + micrhoma mono (Ramone 2026-12-15): Book OS /book-os and BookPOS /bookpos separate in Menu; page design otherwise kept -->
+<script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script><!-- Interface menu dropdown-only + micrhoma mono (the Owner 2026-12-15): Book OS /book-os and BookPOS /bookpos separate in Menu; page design otherwise kept -->
 </body>
 </html>
