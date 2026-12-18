@@ -57,8 +57,8 @@
 <body>
 <div class="wrap">
   <header class="top"><h1>Top Speed <span>Everywhere</span></h1></header>
-  <p class="sub">PT-395 / PT-396 / PT-397 / PT-398 — the owned advertising network: partners under approval, moderated records, an idempotent points ledger, and the Pulse placements (PulseTalk · PulseSearch · PulseReserve · PulseMap · PulseStreet). Its two-part advertising model is <b>Ad Share</b> (named by Ramone, 2026-12-08), reconciled with his authoritative Codex 54 package: <b>Ad Share In</b> (Part 1 — partners advertising on Top Speed platforms), <b>Ad Share Out</b> (Part 2 — Top Speed advertising on partner platforms and setups, through the embed kit), and the <b>Ad Share Exchange</b> connecting them. Google Ads and Meta are registered as DRAFT channel records only.</p>
-  <div class="banner">NO SPEND FROM HERE — nothing on this page enables, funds or publishes to any ad account. Nothing publishes without staff approval, and every customer-facing placement is labelled Sponsored. The rate card below is the network’s APPROVED advertiser pricing (Ramone, 2026-12-08); repair pricing stays the locked book ($99 diagnostic credited / $210 labor) and the package’s repair-side examples stay illustrative. The <b>credits award schedule is ADOPTED</b> (Codex 54) — Ramone adopted it as final on 2026-12-08, a separate decision from the rate-card approval, and it is flagged ADOPTED everywhere it appears.</div>
+  <p class="sub">PT-395 / PT-396 / PT-397 / PT-398 — the owned advertising network: partners under approval, moderated records, an idempotent points ledger, and the Pulse placements (PulseTalk · PulseSearch · PulseReserve · PulseMap · PulseStreet). Its two-part advertising model is <b>Ad Share</b> (named by the Owner, 2026-12-08), reconciled with his authoritative Codex 54 package: <b>Ad Share In</b> (Part 1 — partners advertising on Top Speed platforms), <b>Ad Share Out</b> (Part 2 — Top Speed advertising on partner platforms and setups, through the embed kit), and the <b>Ad Share Exchange</b> connecting them. Google Ads and Meta are registered as DRAFT channel records only.</p>
+  <div class="banner">NO SPEND FROM HERE — nothing on this page enables, funds or publishes to any ad account. Nothing publishes without staff approval, and every customer-facing placement is labelled Sponsored. The rate card below is the network’s APPROVED advertiser pricing (the Owner, 2026-12-08); repair pricing stays the locked book ($99 diagnostic credited / $210 labor) and the package’s repair-side examples stay illustrative. The <b>credits award schedule is ADOPTED</b> (Codex 54) — the Owner adopted it as final on 2026-12-08, a separate decision from the rate-card approval, and it is flagged ADOPTED everywhere it appears.</div>
   <div id="err"></div>
   <div class="tiles" id="tiles"></div>
 
@@ -261,7 +261,7 @@
 
   <h2 class="sec">Credits — the ADOPTED award schedule</h2>
   <div class="card">
-    <p class="meta"><span class="chip ok">ADOPTED — Ramone, 2026-12-08</span> <span id="credits-note"></span></p>
+    <p class="meta"><span class="chip ok">ADOPTED — the Owner, 2026-12-08</span> <span id="credits-note"></span></p>
     <div class="mods" id="credits-schedule"></div>
     <p class="note" id="credits-redemption"></p>
     <div class="grid" style="margin-top:10px">
@@ -586,7 +586,7 @@ function renderChannels(){
 
 function renderRateCard(){
   var rc = DATA.rateCard || {};
-  document.getElementById('rate-scope').innerHTML = '<span class="chip ok">APPROVED — Ramone, ' + esc(rc.approvedAt || '') + '</span> ' + esc(rc.scope || '');
+  document.getElementById('rate-scope').innerHTML = '<span class="chip ok">APPROVED — the Owner, ' + esc(rc.approvedAt || '') + '</span> ' + esc(rc.scope || '');
   document.getElementById('rate-monthly').innerHTML = (rc.monthly || []).map(function(t){
     return '<div class="modtile"><h4>' + esc(t.item) + '</h4><p class="meta"><b>$' + esc(t.price) + '</b>' + esc(t.unit) + '</p></div>';
   }).join('');
@@ -1293,6 +1293,6 @@ loadPublishing();
 </script>
 <!-- Streaming ads APR-20261213-040: live streaming ads on every page -->
 <div data-fly-rotation></div><script async src="https://speed-flyers-flyos.vercel.app/rotation-embed.js"></script>
-<script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script><!-- Interface menu dropdown-only + micrhoma mono (Ramone 2026-12-15): Book OS /book-os and BookPOS /bookpos separate in Menu; page design otherwise kept -->
+<script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script><!-- Interface menu dropdown-only + micrhoma mono (the Owner 2026-12-15): Book OS /book-os and BookPOS /bookpos separate in Menu; page design otherwise kept -->
 </body>
 </html>

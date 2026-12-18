@@ -65,7 +65,7 @@ function campaignCopyFields(data) {
  * platforms readiness board, the flywheel loop view, the Speedy
  * copy drafter and the house creative picker).
  *
- * Ramone asked for the real version of a prototype he saw elsewhere:
+ * the Owner asked for the real version of a prototype he saw elsewhere:
  * an ad system that lives on the Service OS, spends nothing outside,
  * and runs only on his own surfaces. Campaigns are built from Media
  * OS creatives, point at his own published landing pages, and — when
@@ -115,7 +115,7 @@ const PLACEMENTS = ['BANNER', 'NONE', 'STREAMING'];
 export const RESIDENTIAL_PRICE_PATTERN = /\$99\s*diagnostic/i;
 export const carriesResidentialPrice = (text) => RESIDENTIAL_PRICE_PATTERN.test(String(text || ''));
 
-// Promotions date-guard (P-105 / PT-435, Ramone approved 2026-12-10):
+// Promotions date-guard (P-105 / PT-435, the Owner approved 2026-12-10):
 // startsAt/endsAt are UTC instants; null/absent means unbounded on
 // that side. An item serves only while startsAt <= now <= endsAt.
 // An unparseable bound fails closed (never serves) rather than
@@ -652,7 +652,7 @@ router.post('/ad-studio/draft-copy', ...staffOnly, async (req, res) => {
   // auto-named from the topic below — so a blank string must count
   // as "not given"; otherwise it fails min(3) and the click dies
   // with a bare "Invalid draft request" on a legitimate draft
-  // (Ramone incident, 2026-11-20: creative picked, name left blank).
+  // (the Owner incident, 2026-11-20: creative picked, name left blank).
   const body = { ...(req.body || {}) };
   for (const key of ['name', 'topic']) {
     if (typeof body[key] === 'string' && body[key].trim() === '') delete body[key];
@@ -1188,7 +1188,7 @@ router.get('/ad-studio/display', (req, res) => {
 // ─── Promotions feed (public, 2026-11-29) ────────────────────────────
 /**
  * The unified promotions + ads feed behind the cross-platform promo
- * display (Ramone directive 2026-11-29: customer apps + all public
+ * display (Owner directive 2026-11-29: customer apps + all public
  * sites show promotions and ads). House promotions (the standing real
  * offers in data/promotions.js) ride FIRST, then the same ACTIVE +
  * BANNER campaigns the Flywheel display feed serves — house campaigns
@@ -1235,7 +1235,7 @@ router.get('/promotions', (req, res) => {
  * an arbitrary URL (the destination comes from the campaign record,
  * never from the request).
  *
- * Advertiser campaigns (2026-11-24, Ramone's directive): for an
+ * Advertiser campaigns (2026-11-24, the Owner's directive): for an
  * EXTERNAL campaign the click ALSO records on the campaign's own
  * tracked link, and the visitor lands on the advertiser's page on
  * the platform — business details, links, and the counted onward

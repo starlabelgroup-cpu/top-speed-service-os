@@ -1,4 +1,4 @@
-// Zillow creative assets built to spec PDFs (Ramone 2026-12-17). Binary embedded base64; GitHub connector is text-only.
+// Zillow creative assets built to spec PDFs (the Owner 2026-12-17). Binary embedded base64; GitHub connector is text-only.
 export const ZILLOW_FEATURED = Buffer.from(
   '/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcY' +
   'GRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgY' +

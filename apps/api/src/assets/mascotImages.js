@@ -1,4 +1,4 @@
-// Top Speed racing horse mascot (generated 2026-11-16; Ramone: "racing
+// Top Speed racing horse mascot (generated 2026-11-16; the Owner: "racing
 // horse as mascot for Top Speed network"), embedded as base64 and served
 // by GET /api/v1/app/mascot-images/:name in routes/app.js.
 // The GitHub connector writes text only, so binaries cannot be pushed

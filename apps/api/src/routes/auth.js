@@ -308,7 +308,7 @@ router.post('/auth/register', optionalAuthenticate, intakeRateLimit('register'),
     // an automated form-filler. Answer with the same success shape a
     // real signup of the same kind gets (201, user envelope, no
     // token), but persist NOTHING and queue NO notification.
-    // Shape parity (2026-11-21, Ramone's approval-free customer
+    // Shape parity (2026-11-21, the Owner's approval-free customer
     // signup directive): covered accounts (staff / business /
     // provider / advertiser / creator) genuinely answer with the
     // Speedy Verify pending shape, so their discards mimic it; a
@@ -660,7 +660,7 @@ router.post('/auth/register', optionalAuthenticate, intakeRateLimit('register'),
 });
 
 // ---------------------------------------------------------------------------
-// Ad Specialist application (2026-11-19, Ramone's directive).
+// Ad Specialist application (2026-11-19, the Owner's directive).
 //
 // The public door for Top Speed's own ad specialists — the people who
 // RUN the advertising (Google Search/Display/retargeting, Facebook
@@ -1063,7 +1063,7 @@ router.get('/auth/me', authenticate, async (req, res, next) => {
       if (verifyGateApplies(user)) {
         // Email sign-in link sessions (2026-11-20): the holder proved
         // control of the account's mailbox through the one-time link
-        // — the verification method Ramone approved to replace the
+        // — the verification method the Owner approved to replace the
         // code step — so the el claim satisfies this gate on its own.
         // Every other session still needs the code-step claim AND a
         // live code, exactly as before.
@@ -1242,7 +1242,7 @@ router.post('/auth/reset-password', async (req, res, next) => {
 });
 
 // ---------------------------------------------------------------------------
-// Email sign-in link (2026-11-20, Ramone's approved verification
+// Email sign-in link (2026-11-20, the Owner's approved verification
 // method): the passwordless door. The request answers generically
 // whether or not the account exists; the consume exchanges the
 // one-time token for a full device session — 30-day trusted-device
@@ -1704,7 +1704,7 @@ router.get('/auth/google/callback', async (req, res, next) => {
 /*                                                                    */
 /* Inert until configured: APPLE_CLIENT_ID (the Services ID),        */
 /* APPLE_TEAM_ID, APPLE_KEY_ID and APPLE_PRIVATE_KEY (the .p8        */
-/* contents) must ALL be present — Ramone's Apple Developer          */
+/* contents) must ALL be present — the Owner's Apple Developer          */
 /* enrollment is what unblocks them. While unconfigured the status   */
 /* endpoint says so, the portal buttons stay hidden, and the start   */
 /* route answers the same 501 as an unconfigured Google.             */

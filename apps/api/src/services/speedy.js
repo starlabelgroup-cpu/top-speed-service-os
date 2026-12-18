@@ -59,7 +59,7 @@ const SERVICES = [
 ];
 
 function openAiConfig() {
-  // Key precedence (Ramone, 2026-11-17): production runs on the V2 key
+  // Key precedence (the Owner, 2026-11-17): production runs on the V2 key
   // ("Speedy AI — New Version"); the original key is the fallback.
   const apiKey = process.env.OPENAI_API_KEY_V2 || process.env.OPENAI_API_KEY;
   return {
@@ -929,7 +929,7 @@ export async function speedyDiagnose({ imageUrl, note = '', source = null }) {
 }
 
 /* -------------------- Structured extraction (conversation-first) --------------------
- * Ramone's rule (2026-11-10): conversation is the front door on every
+ * the Owner's rule (2026-11-10): conversation is the front door on every
  * surface; forms are the fallback. These extractors turn free talk/text
  * into structured records the customer confirms BEFORE anything is
  * created — Speedy structures, the human confirms, the system records.
@@ -1061,7 +1061,7 @@ const DIAGNOSIS_DRAFT_FORMAT = {
 };
 
 /**
- * AI-fill for the Field Pro diagnosis form (Ramone, 2026-11-19): the
+ * AI-fill for the Field Pro diagnosis form (the Owner, 2026-11-19): the
  * tech describes the job in their own words and Speedy drafts the
  * form fields. The result is a DRAFT only — nothing persists until
  * the tech reviews, edits and taps Save in the app (the same

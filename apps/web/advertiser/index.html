@@ -975,14 +975,14 @@ refreshEdPreview();
 if(tok()){ api('/auth/me').then(function(x){ if(x.status===200){ if(!TSOSLegal.termsComplete(x.j.terms||x.j.termsStatus)){ TSOSLegal.showTermsGate({api:API,token:tok(),onSignOut:advLogout,onAccepted:function(){ showConsole(x.j.user||x.j.data); }}); return; } showConsole(x.j.user||x.j.data); } else setTok(''); }); }
 </script>
 
-<!-- TOP SPEED TYPE SYSTEM (per Ramone font map 2026-11-10) -->
+<!-- TOP SPEED TYPE SYSTEM (per the Owner font map 2026-11-10) -->
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>/* TOP SPEED TYPE SYSTEM */ body{font-family:'Inter',Inter,Arial,sans-serif} .stat b,.stat strong,.kpi b,.kpi strong,.metric b,.metric strong,[class*='stat'] .num{font-family:'Roboto Mono',monospace}</style>
 <script src="/speedy-widget.js" defer></script><script src="/layer2.js" defer></script><script src="/temp-password.js" defer></script>
 <script src="/shared/session-vault.js" defer></script><script src="/shared/account-switcher.js" defer></script><script src="/shared/attribution-capture.js" defer></script><script src="/shared/intelligence-consent.js" defer></script>
 <script>window.PEPPER_MASTER_TOKEN_KEYS=['tsos_adv_token','tsos_token','tsos_cust_token'];</script><script src="/shared/pepper-master-gate.js" defer></script>
 <script>
-/* MASTER PEPPER PRESENCE (2026-11-20, Ramone's directive: "every time
+/* MASTER PEPPER PRESENCE (2026-11-20, the Owner's directive: "every time
    I'm logged in app you must be there to assist me always"): this
    console's signed-in users are advertisers — they keep exactly what
    they have today — so the Ask Pepper bar mounts here ONLY for a
@@ -1000,6 +1000,6 @@ if(window.showConsole){
 <script src="/shared/page-slider.js" defer></script>
 <!-- Streaming ads APR-20261213-040: live streaming ads on every page -->
 <div data-fly-rotation></div><script async src="https://speed-flyers-flyos.vercel.app/rotation-embed.js"></script>
-<script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script><!-- Interface menu dropdown-only + micrhoma mono (Ramone 2026-12-15): Book OS /book-os and BookPOS /bookpos separate in Menu; page design otherwise kept -->
+<script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script><!-- Interface menu dropdown-only + micrhoma mono (the Owner 2026-12-15): Book OS /book-os and BookPOS /bookpos separate in Menu; page design otherwise kept -->
 </body>
 </html>

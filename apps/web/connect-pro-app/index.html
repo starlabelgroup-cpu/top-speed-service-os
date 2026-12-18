@@ -408,7 +408,7 @@ function appleGo(){
   }).catch(function(){ var m=document.getElementById('gateMsg'); m.textContent='Could not check Apple sign-in just now \u2014 email works.'; m.className='msg'; });
 }
 // Sign in with Apple appears only when the API reports it configured
-// (Ramone's Apple Developer setup) — hidden otherwise, never a dead button.
+// (the Owner's Apple Developer setup) — hidden otherwise, never a dead button.
 fetch(API+'/auth/apple/status').then(function(r){return r.json();}).then(function(j){ if(j.configured){ var b=document.getElementById('appleBtn'); if(b) b.style.display=''; } }).catch(function(){});
 function signOut(){ try{ localStorage.removeItem('tsos_token'); localStorage.removeItem('cp_biz_login'); sessionStorage.removeItem('cp_fresh_login'); }catch(e){} location.reload(); }
 function boot(){
@@ -486,9 +486,9 @@ function loadActivity(){
 function onAppReady(){ loadEquip(); loadActivity(); if(window.pmBoot) pmBoot(); }
 </script>
 
-<!-- TOP SPEED TYPE SYSTEM (per Ramone font map 2026-11-10) -->
+<!-- TOP SPEED TYPE SYSTEM (per the Owner font map 2026-11-10) -->
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>/* TOP SPEED TYPE SYSTEM — Futuristic Font System (Ramone font collection 2026-11-16) */ body{font-family:'Plus Jakarta Sans','Inter',Arial,sans-serif} h1{font-family:'Orbitron','Rajdhani',sans-serif} h2,h3{font-family:'Plus Jakarta Sans','Inter',sans-serif} .stat b,.stat strong,.kpi b,.kpi strong,.metric b,.metric strong,[class*='stat'] .num{font-family:'Space Mono',monospace}</style>
+<style>/* TOP SPEED TYPE SYSTEM — Futuristic Font System (Owner font collection 2026-11-16) */ body{font-family:'Plus Jakarta Sans','Inter',Arial,sans-serif} h1{font-family:'Orbitron','Rajdhani',sans-serif} h2,h3{font-family:'Plus Jakarta Sans','Inter',sans-serif} .stat b,.stat strong,.kpi b,.kpi strong,.metric b,.metric strong,[class*='stat'] .num{font-family:'Space Mono',monospace}</style>
 
 <!-- TYPE SYSTEM V2 — POSTER GUIDELINES + MICHROMA HOME -->
 <style>/* TYPE SYSTEM V2 */ body{font-weight:500} h1,h2,h3{font-weight:800}</style>
@@ -1247,7 +1247,7 @@ function pmBulkSubmit(){
     pmLoadQueue(); pmLoadProps();
   }).catch(function(e){ m.textContent=''+e.message; m.className='msg err'; });
 }
-/* Appliance X — portfolio records (Ramone 2026-12-17). Folds the
+/* Appliance X — portfolio records (the Owner 2026-12-17). Folds the
    PM's OWN portfolio from GET /appliance-x/portfolio: properties,
    equipment passports per unit, job records with the invoice of
    record, warranty state and totals. PM door only — the API answers
@@ -1315,5 +1315,5 @@ window.pmBoot=pmBoot;
 <!-- Streaming ads APR-20261213-040: live streaming ads on every page -->
 <div data-fly-rotation></div><script async src="https://speed-flyers-flyos.vercel.app/rotation-embed.js"></script>
 <script src="/turbo-search-embed.js" defer></script>
-<script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script><!-- Interface menu dropdown-only + micrhoma mono (Ramone 2026-12-15): Book OS /book-os and BookPOS /bookpos separate in Menu; page design otherwise kept -->
+<script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script><!-- Interface menu dropdown-only + micrhoma mono (the Owner 2026-12-15): Book OS /book-os and BookPOS /bookpos separate in Menu; page design otherwise kept -->
 </body></html>

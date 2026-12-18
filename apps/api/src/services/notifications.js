@@ -14,7 +14,7 @@ import { appointmentReminderWhatsApp, bookingConfirmationWhatsApp } from './what
 
 /**
  * Notification pipeline — ONE system for every email/SMS alert and
- * update on the network and platform (Ramone's directive, 2026-11-11:
+ * update on the network and platform (the Owner's directive, 2026-11-11:
  * "a system for Top Speed service OS email and sms messages alerts and
  * updates following any submissions from network and platform").
  *
@@ -91,7 +91,7 @@ export const NOTIFICATION_TEMPLATES = {
 };
 
 /* ------------------------------------------------------------------ */
-/* Customer reach — universal-reach rule (Ramone, 2026-11-15): from   */
+/* Customer reach — universal-reach rule (the Owner, 2026-11-15): from   */
 /* every direct-marketing touch (email or text), a customer reaches   */
 /* Top Speed Service OS in ONE click — Book, Call, or Tell Speedy.    */
 /*                                                                    */
@@ -177,7 +177,7 @@ function withCustomerReachFooter(channel, template, payload) {
 /* The one exception is whatsappEnabled: the WhatsApp channel's       */
 /* OWNER flag (2026-11-20, F7) — default OFF, owner-only to change    */
 /* (routes/notifications.js enforces the role), and even ON it sends  */
-/* only once Ramone's Meta WhatsApp config exists in the environment. */
+/* only once the Owner's Meta WhatsApp config exists in the environment. */
 /* ------------------------------------------------------------------ */
 export const NOTIFICATION_SETTING_DEFAULTS = {
   staffEmailAlerts: true,
@@ -843,7 +843,7 @@ export function notifyPasswordReset(user, { tokenId, resetUrl, expiresAt }, sour
 }
 
 /**
- * The email sign-in link message (2026-11-20, Ramone's approved
+ * The email sign-in link message (2026-11-20, the Owner's approved
  * verification method). The link carries the one-time token;
  * tapping it signs the holder in — no password, no access code.
  * Mirrors notifyPasswordReset exactly: the outbox entry is the
@@ -1162,7 +1162,7 @@ export function notifyBookingConfirmation(booking, source = null) {
   });
   // WhatsApp (F7, 2026-11-20): a third customer channel on the same
   // event, ONLY when the owner flag is on — flag off queues nothing,
-  // so the channel's absence is total until Ramone activates it. The
+  // so the channel's absence is total until the Owner activates it. The
   // payload carries the Meta utility-template shape plus the rendered
   // text twin the console shows.
   if (whatsappEnabled() && booking.customer?.phone) {
@@ -1299,7 +1299,7 @@ export function notifyEmailTest({ to, source = null }) {
     payload: {
       kind: 'EMAIL_TEST',
       subject: 'Top Speed email test — notification pipe check',
-      message: 'This is the controlled email test Ramone approved on 2026-12-14. If you received it, the production email pipe (Resend, verified domain) is delivering. No action needed.',
+      message: 'This is the controlled email test the Owner approved on 2026-12-14. If you received it, the production email pipe (Resend, verified domain) is delivering. No action needed.',
     },
   });
 }
@@ -1802,7 +1802,7 @@ function mintEnRouteTrackToken(booking, issuedBy = 'EN_ROUTE_ALERT') {
   return raw;
 }
 
-/** RULE 1 (Ramone, 2026-11-22): a link about one booking must land on
+/** RULE 1 (the Owner, 2026-11-22): a link about one booking must land on
  * THAT booking's own page. Every customer message that says "track"
  * carries a dedicated /track?t= link that loads this booking's live
  * job — never the bare /track homepage-style entry. Mints a fresh
