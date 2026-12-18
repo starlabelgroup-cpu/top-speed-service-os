@@ -3,13 +3,17 @@
  * owner's personal name never displays on any platform screen.
  * Historical records (approval log, task ledger, rule book) keep their
  * factual content untouched in their data modules; anything RENDERED
- * from those records passes through this mask first, so displays use
- * manager role titles (the Owner / the Master) instead of the name.
+ * from those records passes through this mask first.
+ * Refinement (Owner directive, 2026-12-18 03:19 EST): the full name
+ * renders as "Top Speed Appliance team". Bare first-name mentions keep
+ * the PT-630 manager-role treatment (the Owner / the Master).
  */
 export function maskOwnerName(value) {
   if (typeof value === 'string') {
     let t = value;
-    t = t.replace(/Ramone Williams/g, 'the Owner');
+    t = t.replace(/Ramone Williams's/g, "Top Speed Appliance team's");
+    t = t.replace(/Ramone Williams\u2019s/g, 'Top Speed Appliance team\u2019s');
+    t = t.replace(/Ramone Williams/g, 'Top Speed Appliance team');
     t = t.replace(/Ramone's/g, "the Owner's");
     t = t.replace(/Ramone\u2019s/g, 'the Owner\u2019s');
     t = t.replace(/Ramone/g, 'the Owner');
