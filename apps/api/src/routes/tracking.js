@@ -18,7 +18,7 @@ import { advanceReferralOnCompletion } from '../services/referrals.js';
 
 /**
  * Track My Tech — account access + the staff back door (added 2026-11-11
- * at Ramone's direction).
+ * at the Owner's direction).
  *
  * Customers sign in with the same Service OS account they use everywhere
  * else and see their own jobs' live tracking — no reference + phone
@@ -167,7 +167,7 @@ router.post('/tracking/console/:reference/assign', ...staffOnly, async (req, res
       // setter repeating the same assignment. Reuse the existing
       // assignment. Minting a fresh one here also minted a SECOND
       // DISPATCH_APPROVED management report under a new eventKey
-      // (the duplicate cards Ramone photographed on 2026-11-23), and
+      // (the duplicate cards the Owner photographed on 2026-11-23), and
       // left booking.dispatch pointing at an assignment the board did
       // not show. With reuse, the notifications below dedupe on their
       // eventKeys and the repeat call is a true no-op.
@@ -425,7 +425,7 @@ router.post('/tracking/console/:reference/notify', ...staffOnly, async (req, res
 
 /**
  * Secure per-job tracking links (2026-11-11, pattern ported from the
- * tracking starter Ramone supplied): staff issue a link whose raw token
+ * tracking starter the Owner supplied): staff issue a link whose raw token
  * exists only in the customer's copy — the database stores its SHA-256
  * hash. Issuing a new link revokes the booking's previous links; links
  * expire after 7 days, and 24 hours after the job completes.

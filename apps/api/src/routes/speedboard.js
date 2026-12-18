@@ -7,7 +7,7 @@ import { qrPngBuffer } from '../services/qrPng.js';
 
 /**
  * SpeedBoard OS — production integrated module (Leg D, 2026-12-14,
- * APR-20261214-045 "Ramone approved SpeedBoard full").
+ * APR-20261214-045 "the Owner approved SpeedBoard full").
  *
  * Built from the pilot spec (README + reference zip, reference only —
  * no pilot code run or copied) and coordinated with the Leg A/B
@@ -81,10 +81,10 @@ const CATALOG = [
 const catalogById = new Map(CATALOG.map((c) => [c.id, c]));
 
 const GATES = {
-  dispatch: 'SpeedBoard requests are not auto-dispatched. Staff review each request and create/schedule the real booking in Book OS; Field Pro/Network Pro dispatch unlocks only when Ramone approves the SpeedBoard-to-Book-OS adapter with idempotency and reconciliation.',
-  'parts-checkout': 'No parts checkout inside SpeedBoard. SB-03 links to the existing Appliance Plus parts store; in-board cart/checkout unlocks only with a confirmed Appliance Plus commerce contract approved by Ramone.',
-  'membership-enrollment': 'SB-12 Service Membership is PROPOSED interest-only: not offered, sold, priced or promised. Enrollment unlocks only after Ramone adopts membership terms and pricing.',
-  payments: 'SpeedBoard takes no payments and stores no card data. Payment unlocks only through the existing Service OS payments flow on a confirmed booking, approved by Ramone.',
+  dispatch: 'SpeedBoard requests are not auto-dispatched. Staff review each request and create/schedule the real booking in Book OS; Field Pro/Network Pro dispatch unlocks only when the Owner approves the SpeedBoard-to-Book-OS adapter with idempotency and reconciliation.',
+  'parts-checkout': 'No parts checkout inside SpeedBoard. SB-03 links to the existing Appliance Plus parts store; in-board cart/checkout unlocks only with a confirmed Appliance Plus commerce contract approved by the Owner.',
+  'membership-enrollment': 'SB-12 Service Membership is PROPOSED interest-only: not offered, sold, priced or promised. Enrollment unlocks only after the Owner adopts membership terms and pricing.',
+  payments: 'SpeedBoard takes no payments and stores no card data. Payment unlocks only through the existing Service OS payments flow on a confirmed booking, approved by the Owner.',
   notifications: 'No external email/SMS is sent by SpeedBoard intake. Staff contact requesters directly; automated notifications unlock only on an approved sender template/flow.',
 };
 

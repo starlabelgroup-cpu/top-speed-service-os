@@ -1,7 +1,7 @@
 import { osUpdatesRepo } from '../db/osUpdatesRepo.js';
 
 /**
- * OS Systems Updating System — the service (2026-11-23, Ramone's
+ * OS Systems Updating System — the service (2026-11-23, the Owner's
  * directive). A registry of every OS platform and the tech packs
  * each one runs, plus the 6-MONTH UPDATE CYCLE that keeps the whole
  * ecosystem current:
@@ -355,7 +355,7 @@ export async function osUpdatesSummary() {
 // here; the Appliance Plus APP below is the parts-supply Expo app,
 // a different thing that does exist.
 
-// The corporate division structure (Ramone, 2026-11-23): Top Speed
+// The corporate division structure (the Owner, 2026-11-23): Top Speed
 // OS is the MAIN division — the parent for everything, including
 // all new platforms. Top Speed Service OS is the SERVICE side of
 // the business (repair / installation services). Top Speed Sales OS

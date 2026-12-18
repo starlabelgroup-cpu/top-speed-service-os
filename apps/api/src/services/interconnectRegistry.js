@@ -5,7 +5,7 @@ import { platformEventsRepo } from '../db/platformEventsRepo.js';
  * whole Top Speed ecosystem, behind the /interconnect console in the
  * Workstation.
  *
- * Ramone's direction: "Write a super advanced software that
+ * the Owner's direction: "Write a super advanced software that
  * interconnect every platforms" — built as a layer ON the one Service
  * OS backend every surface already shares, not as a second system.
  * This registry is the honest inventory of that wiring:

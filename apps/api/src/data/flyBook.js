@@ -1,4 +1,4 @@
-// Fly Book — Flyer Campaigns Playbook (Area 147) — Ramone 2026-12-17.
+// Fly Book — Flyer Campaigns Playbook (Area 147) — the Owner 2026-12-17.
 // The register of the 14 print pieces created 2026-12-17 (5 creative Speed
 // Flyers + 3 Speed Home Speed Flyers + 3 Speed Hangers + 3 app flyers), each
 // mapped to its Speed Home campaign play, its door, its QR destination and
@@ -16,17 +16,17 @@ export const FLY_BOOK_META = {
   name: 'Fly Book — Flyer Campaigns Playbook',
   area: 147,
   version: '2026-12-17',
-  directive: 'Ramone 2026-12-17 22:22 EST: "Add them fly book flyer campaigns playbook" + "And update in flyos" + "And pulse street".',
+  directive: 'the Owner 2026-12-17 22:22 EST: "Add them fly book flyer campaigns playbook" + "And update in flyos" + "And pulse street".',
   status: 'REGISTERED — READY TO PRINT, NOT PRINTED, NOT DISTRIBUTED, NOT LAUNCHED',
   counts: { pieces: 14, flyers: 11, hangers: 3, doors: 3, plays: 10, printed: 0, distributed: 0, placementsLive: 0, partners: 0, spend: 0 },
   trackingModel: 'Every piece carries a unique QR to Super Booking (app flyers to Get Apps /app-download) with utm_source + utm_medium=print + a per-piece utm_campaign slug. Scans land on Super Booking, bookings attribute in Book OS — the single authority. The Fly Book keeps no records of its own.',
-  killScaleRule: 'Judge every play on tracked calls and bookings only (call clicks are taps, not completed calls). A play with zero tracked calls/bookings after its approved test window stops — no scale, no reprint. A play with tracked bookings scales only on Ramone approval.',
+  killScaleRule: 'Judge every play on tracked calls and bookings only (call clicks are taps, not completed calls). A play with zero tracked calls/bookings after its approved test window stops — no scale, no reprint. A play with tracked bookings scales only on Owner approval.',
   printGates: [
     'Bleed + crop marks if the printer requires them (files are trim-size CMYK PDFs)',
     'CMYK proof check before any run',
     'Physical phone-scan test of a printed proof (every QR was decode-verified from the digital previews on 2026-12-17)',
     'Hanger die-line confirmation against the reserved top 1.75in die-cut zone',
-    'Quantity, budget, paper stock and distribution areas — Ramone approval, none given yet',
+    'Quantity, budget, paper stock and distribution areas — Owner approval, none given yet',
   ],
   consentRules: [
     'Verify city solicitation rules + permits before any door route',
@@ -199,7 +199,7 @@ export const FLY_BOOK_PIECES = [
 // this book. The other 7 plays (Surround, Community, Reactivate, Protect,
 // Smart, Express as a standalone, Route Fill) have no print pieces yet.
 export const FLY_BOOK_PLAYS = [
-  { play: 'Rescue', pieces: ['FB-01'], objective: 'Turn an active appliance failure into a booked diagnostic this week.', audience: 'Homeowners with a failing refrigerator', distribution: 'Hand-out on service routes + station display', tracking: 'QR utm_campaign=fridge-down → Super Booking → Book OS attribution; judge on tracked calls/bookings', killScale: 'Zero tracked calls/bookings in the test window = stop; tracked bookings = scale on Ramone approval only', consent: 'Hand out in person or at serviced doors only; no mailbox placement' },
+  { play: 'Rescue', pieces: ['FB-01'], objective: 'Turn an active appliance failure into a booked diagnostic this week.', audience: 'Homeowners with a failing refrigerator', distribution: 'Hand-out on service routes + station display', tracking: 'QR utm_campaign=fridge-down → Super Booking → Book OS attribution; judge on tracked calls/bookings', killScale: 'Zero tracked calls/bookings in the test window = stop; tracked bookings = scale on Owner approval only', consent: 'Hand out in person or at serviced doors only; no mailbox placement' },
   { play: 'Direct', pieces: ['FB-02', 'FB-13', 'FB-14'], objective: 'One clear offer, one direct response — scan or call now.', audience: 'Quote-comparing homeowners (FB-02); property managers (FB-13); commercial facilities (FB-14) — each piece stays on its own door', distribution: 'Hand-out; FB-02 also stamped mail', tracking: 'Per-piece utm_campaign (99-comes-back / app-connect-pro / app-pro) → Book OS attribution', killScale: 'Zero tracked response in the test window = stop that piece; doors are judged separately, never pooled', consent: 'Mail only when stamped; business pieces delivered to businesses only' },
   { play: 'Group', pieces: ['FB-03'], objective: 'Win multi-unit accounts: one call covers every property.', audience: 'Property managers, landlords, HOAs', distribution: 'Field-rep delivery to property management offices', tracking: 'QR utm_campaign=property-manager → Super Booking → Book OS; account sign-ups tracked per office visit log', killScale: 'No account conversations from a route of office visits = rework the route, not the price', consent: 'Business visits only; never on residential doors; PM facts never appear on residential pieces' },
   { play: 'Seasonal', pieces: ['FB-04'], objective: 'Book pre-gathering checks before ovens and ice makers fail under load.', audience: 'Homeowners hosting gatherings', distribution: 'Station displays + market/mall seasonal placements (permission first)', tracking: 'QR utm_campaign=guests-coming → Super Booking → Book OS', killScale: 'Season-bound: the play ends with the season; results decide next season, no evergreen reprint', consent: 'Market/mall placement only with written location permission' },

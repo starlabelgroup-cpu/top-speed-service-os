@@ -341,7 +341,7 @@ app.use('/api/v1/csp-report', express.json({ type: ['application/json','applicat
 // (Mount restored 2026-12-18: a concurrent push had wiped the import,
 // this parser and the mount from server.js after the build went live.)
 app.use('/api/v1/appliance-intelligence/api', express.raw({ type: () => true, limit: '2mb' }));
-// Top Speed 360 Media OS (Area 150, Ramone 2026-12-17): the supplied
+// Top Speed 360 Media OS (Area 150, the Owner 2026-12-17): the supplied
 // package's app.py reads request bodies with Flask
 // request.get_json(silent=True) semantics (unparseable body -> {}),
 // which the global JSON parser would reject first — so this namespace

@@ -13,7 +13,7 @@
        portal-side, pulsestream-display, pulsestream-video, app-footer;
        layouts: card, footer-banner, leaderboard, mobile-banner,
        medium-rectangle, skyscraper, video).
-   DESIGN STANDARD (Ramone 2026-12-18, "muse agent design exactly
+   DESIGN STANDARD (the Owner 2026-12-18, "muse agent design exactly
    like in photos" + "Big big size to fit all screens"): the layouts
    follow the approved compositions — image-forward Zillow-style
    tile, red TOP SPEED APPLIANCE banner block, one headline, one

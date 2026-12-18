@@ -30,7 +30,7 @@ import {
 } from '../services/vaultTotp.js';
 
 /**
- * Turbo Vault — the owner's business asset database (Ramone directive
+ * Turbo Vault — the owner's business asset database (Owner directive
  * 2026-11-28, "highest security layers").
  *
  * Security layers, in the order a request meets them:

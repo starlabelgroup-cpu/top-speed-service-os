@@ -2,7 +2,7 @@ import { store } from '../data/store.js';
 import { chatAnswer } from './turboSearchProviders.js';
 
 /**
- * Engage Overdrive TV — smart video catalog (Ramone directive 2026-11-30:
+ * Engage Overdrive TV — smart video catalog (Owner directive 2026-11-30:
  * "Create video catalogs and video categories by speedy/open ai brain").
  *
  * One catalog for every video surface: the Overdrive TV channel programs
@@ -62,7 +62,7 @@ const CATEGORY_RULES = [
   { name: 'Live Q&A', blurb: 'Live shows and repair questions answered on air.', words: ['live', 'shop talk'] },
 ];
 
-/* Appliance repair video categories (Ramone directive, 2026-12-01): the six
+/* Appliance repair video categories (Owner directive, 2026-12-01): the six
  * channel categories from the Videos page. They ALWAYS exist in the catalog
  * (even at zero videos, so every channel link lands on a real category), and
  * appliance tagging is deterministic: a video whose title or sub names an
@@ -95,7 +95,7 @@ function applianceTags(v) {
   return ruleTags(v, APPLIANCE_CATEGORIES);
 }
 
-/* Appliance Pro TV categories (Ramone directive, 2026-12-01): the same
+/* Appliance Pro TV categories (Owner directive, 2026-12-01): the same
  * treatment for the commercial channel. The Pro categories always exist in
  * the catalog, and a video joins one only with a real commercial signal, so
  * residential videos never leak into the Pro lineup. */
@@ -123,7 +123,7 @@ function proTags(v) {
   return tags;
 }
 
-/* Speed Local Business TV categories (Ramone directive, 2026-12-01): the
+/* Speed Local Business TV categories (Owner directive, 2026-12-01): the
  * business categories for the Speed Local channel. They always exist in the
  * catalog, and tagging is deterministic from the video's own title and sub,
  * the same pattern as the appliance and Pro categories. */
@@ -144,7 +144,7 @@ function businessTags(v) {
   return ruleTags(v, BUSINESS_CATEGORIES);
 }
 
-/* Smart Home TV categories (Ramone directive, 2026-12-01): all categories
+/* Smart Home TV categories (Owner directive, 2026-12-01): all categories
  * of smart home technology for the Smart Home TV reality series. Always in
  * the catalog; deterministic tagging, same pattern as the other lineups. */
 const SMART_CATEGORIES = [
@@ -164,7 +164,7 @@ function smartTags(v) {
   return ruleTags(v, SMART_CATEGORIES);
 }
 
-/* Appliance Master news categories (Ramone directive, 2026-12-01):
+/* Appliance Master news categories (Owner directive, 2026-12-01):
  * appliance news and business news for the Appliance Master TV news
  * channel. Always in the catalog; deterministic tagging, same pattern. */
 const NEWS_CATEGORIES = [

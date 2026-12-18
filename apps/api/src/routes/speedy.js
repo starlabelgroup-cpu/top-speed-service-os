@@ -213,7 +213,7 @@ router.post('/speedy/diagnose', optionalAuthenticate, async (req, res) => {
         reply: result.reply,
       }),
     );
-    // Automated alerts (Ramone's matrix): staff alert + the customer's
+    // Automated alerts (the Owner's matrix): staff alert + the customer's
     // own copy of the diagnosis result. Contact details come from the
     // payload (signed-in / booking-linked contexts) or the caller's
     // account token; absent details record as NO_RECIPIENT. Alert

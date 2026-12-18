@@ -1,4 +1,4 @@
-// Two-Way Marketing System (Area 154) — Ramone directives 2026-12-18
+// Two-Way Marketing System (Area 154) — Owner directives 2026-12-18
 // 00:29 EST (create the 2-way marketing system), 00:30 EST (all
 // interconnect with AdStream by Ad Share and Flywheel Advertising) and
 // 00:34 EST (universal placement set across every Top Speed surface).
@@ -132,13 +132,13 @@ export function twInboundInventory() {
 }
 
 // ---------------------------------------------------------------------
-// UNIVERSAL PLACEMENT SET (Ramone 2026-12-18 00:34 EST) — one registry
+// UNIVERSAL PLACEMENT SET (the Owner 2026-12-18 00:34 EST) — one registry
 // entry per surface class, all access. Layouts reference the Tops
 // Updates banner/Zillow set + PulseStream video/display where the
 // surface carries them. Door separation is a targeting rule, enforced
 // in the registry: PM inventory never appears in customer doors,
 // commercial inventory never in residential doors, and staff
-// workstations carry NO third-party advertising (Ramone standing rule:
+// workstations carry NO third-party advertising (the Owner standing rule:
 // ads only where they attract customers, never staff workstations).
 // ---------------------------------------------------------------------
 const L = {
@@ -183,7 +183,7 @@ export const TW_PLACEMENTS = [
   placement('app-connect-feed', 'Appliance Connect App — Feed Native', 'app-customer', 'Expo: Appliance Connect', [L.feedNative], 'pulse', 'customer', 'all', 'In-app slot fed by the Two-Way API', 'REGISTERED — app slot coded against this API; fresh EAS build is a separate gate'),
   placement('app-connectpro-footer', 'Connect Pro App — Home Footer Banner', 'app-pm', 'Expo: Appliance Connect Pro', [L.footerBanner, L.mobileBanner], 'pulse', 'property-manager', 'all', 'In-app slot fed by the Two-Way API — PM session only', 'REGISTERED — PM inventory only; app build pending (storage gate noted in Area 153 build)'),
   placement('app-pro-footer', 'Appliance Pro App — Home Footer Banner', 'app-commercial', 'Expo: Appliance Pro', [L.footerBanner, L.mobileBanner], 'pulse', 'commercial', 'all', 'In-app slot fed by the Two-Way API — commercial session only', 'REGISTERED'),
-  placement('app-staff-none', 'Staff Apps — No Advertising', 'app-staff', 'Expo: Field Pro / Network Pro + staff workstations', [], 'none', 'staff', 'n/a', 'No install — excluded by policy', 'EXCLUDED BY POLICY — ads never run on staff workstations (Ramone standing rule)'),
+  placement('app-staff-none', 'Staff Apps — No Advertising', 'app-staff', 'Expo: Field Pro / Network Pro + staff workstations', [], 'none', 'staff', 'n/a', 'No install — excluded by policy', 'EXCLUDED BY POLICY — ads never run on staff workstations (the Owner standing rule)'),
   // Satellite websites — fleet embed per domain.
   ...[
     ['topspeedappliance.com', 'flagship satellite'], ['topspeedappliances.com', 'satellite'], ['topspeedappliance.net', 'satellite (.net)'],
@@ -207,14 +207,14 @@ export const TW_PLACEMENTS = [
 // ---------------------------------------------------------------------
 export const TW_OUTBOUND = [
   { id: 'flystream-partner-embeds', name: 'FlyStream Partner Embed Network', kind: 'Partner websites (embed)', status: 'MECHANISM LIVE — PARTNERS 0', detail: 'One-script FlyStream embed carries Top Speed text promos in rotation on partner sites; 70/30 revenue share (70% partner) accounted in Ad Share credits. Signed agreement + verified domain required before any site serves. Partner sites live: 0.', creative: 'FlyStream rotation (139 house campaigns) + Tops Updates house promos', utm: 'utm_source=<partner>&utm_medium=flystream + ad_token (AdStream opaque token)', tracking: 'AdStream OS events; bookings proven in Book OS only', spend: 0 },
-  { id: 'zillow-elevate', name: 'Zillow Elevate', kind: 'Partner platform (paid display)', status: 'DRAFT — UNPAID, NOT LAUNCHED', detail: 'Draft 2656868 (Broward Native Search $8 CPM, $500 minimum / 62,500 impressions, Dec 21 2026 – Jan 20 2027), checkout order 996469 reached — not paid. Second draft 2656869 untouched. Funding/launch is Ramone-only.', creative: 'Zillow-spec creative (flag + native) from Media Kit/Flywheel specs', utm: 'Destination Super Booking (UTM to be appended at launch)', tracking: 'Zillow reports impressions/clicks; bookings proven our side via UTM into Book OS', spend: 0 },
-  { id: 'realtor-com', name: 'Realtor.com', kind: 'Partner platform (paid display)', status: 'REPLY SENT — AWAITING INVENTORY RESPONSE', detail: 'Inquiry sent 2026-12-17; Realtor replied (paid display only, county/DMA targeting, Tile $6 CPM / Premium $8 CPM, $5,000 one-time test possible). Our inventory-check reply was SENT 2026-12-18 00:33 EST exactly as Ramone approved (APR-20261218-002, delivered) — inventory check only, no commitment, no spend authorized.', creative: 'Tile/native per Realtor specs (from Flywheel creative specs)', utm: 'utm_source=realtor&utm_medium=display + campaign key', tracking: 'Realtor reports impressions/clicks/CTR; bookings proven via UTM into Book OS', spend: 0 },
-  { id: 'slickdeals', name: 'Slickdeals', kind: 'Partner platform (deals)', status: 'PARKED — NEEDS AFFILIATE NETWORK FIRST', detail: 'Slickdeals replied 2026-12-17: partnering requires a live affiliate program in a major network (CJ, Rakuten, Impact, Awin). No prices, no Florida data. Parked unless Ramone approves an affiliate program.', creative: 'Deal creative from Media Kit storefront deals', utm: 'utm_source=slickdeals&utm_medium=affiliate', tracking: 'Affiliate network + Book OS', spend: 0 },
-  { id: 'publisher-outreach', name: 'Local Publisher Partners (FlyStream research)', kind: 'Local publishers / community sites', status: 'HELD BY RAMONE — NOT SENT', detail: 'Embed offer (70% share) drafted and approved 2026-12-17 for Our City, Broward Mom, Sun Times, Fort Lauderdale Journal, Today in Fort Lauderdale, SEFAA, Master Landlord; send failed on Gmail reauthorization and Ramone then held it. No resend without new direction.', creative: 'FlyStream embed + Media Kit partner one-pager', utm: 'utm_source=<publisher>&utm_medium=flystream', tracking: 'AdStream OS events; Book OS bookings', spend: 0 },
+  { id: 'zillow-elevate', name: 'Zillow Elevate', kind: 'Partner platform (paid display)', status: 'DRAFT — UNPAID, NOT LAUNCHED', detail: 'Draft 2656868 (Broward Native Search $8 CPM, $500 minimum / 62,500 impressions, Dec 21 2026 – Jan 20 2027), checkout order 996469 reached — not paid. Second draft 2656869 untouched. Funding/launch is Owner-only.', creative: 'Zillow-spec creative (flag + native) from Media Kit/Flywheel specs', utm: 'Destination Super Booking (UTM to be appended at launch)', tracking: 'Zillow reports impressions/clicks; bookings proven our side via UTM into Book OS', spend: 0 },
+  { id: 'realtor-com', name: 'Realtor.com', kind: 'Partner platform (paid display)', status: 'REPLY SENT — AWAITING INVENTORY RESPONSE', detail: 'Inquiry sent 2026-12-17; Realtor replied (paid display only, county/DMA targeting, Tile $6 CPM / Premium $8 CPM, $5,000 one-time test possible). Our inventory-check reply was SENT 2026-12-18 00:33 EST exactly as the Owner approved (APR-20261218-002, delivered) — inventory check only, no commitment, no spend authorized.', creative: 'Tile/native per Realtor specs (from Flywheel creative specs)', utm: 'utm_source=realtor&utm_medium=display + campaign key', tracking: 'Realtor reports impressions/clicks/CTR; bookings proven via UTM into Book OS', spend: 0 },
+  { id: 'slickdeals', name: 'Slickdeals', kind: 'Partner platform (deals)', status: 'PARKED — NEEDS AFFILIATE NETWORK FIRST', detail: 'Slickdeals replied 2026-12-17: partnering requires a live affiliate program in a major network (CJ, Rakuten, Impact, Awin). No prices, no Florida data. Parked unless the Owner approves an affiliate program.', creative: 'Deal creative from Media Kit storefront deals', utm: 'utm_source=slickdeals&utm_medium=affiliate', tracking: 'Affiliate network + Book OS', spend: 0 },
+  { id: 'publisher-outreach', name: 'Local Publisher Partners (FlyStream research)', kind: 'Local publishers / community sites', status: 'HELD BY THE OWNER — NOT SENT', detail: 'Embed offer (70% share) drafted and approved 2026-12-17 for Our City, Broward Mom, Sun Times, Fort Lauderdale Journal, Today in Fort Lauderdale, SEFAA, Master Landlord; send failed on Gmail reauthorization and the Owner then held it. No resend without new direction.', creative: 'FlyStream embed + Media Kit partner one-pager', utm: 'utm_source=<publisher>&utm_medium=flystream', tracking: 'AdStream OS events; Book OS bookings', spend: 0 },
   { id: 'hoa-outreach', name: 'HOA / Community Partners', kind: 'HOA + community websites', status: 'OUTREACH SENT 2026-12-17 — REPLIES UNKNOWN', detail: 'FlyStream 70%-share embed offer sent from starlabelgroup@gmail.com to Royale Management, Folio, A-Smart CAM, MMT, SEFAA, Master Landlord. No follow-up without approval.', creative: 'FlyStream embed + Fly Book PM/HOA flyer (FB piece, $45/$185 door)', utm: 'utm_source=<hoa>&utm_medium=flystream', tracking: 'AdStream OS events; Book OS bookings', spend: 0 },
   { id: 'pulsestreet-physical', name: 'PulseStreet / Street Pulse Physical Placements', kind: 'Physical stations + locations', status: 'REGISTERED — LOCATIONS 0', detail: 'SpeedStations, Street Pulse Market/Mall and partner counters registered in PulseStreet (Area 141) + Super Ads Location Expansion. Real sites/permissions: 0. Nothing placed.', creative: 'Fly Book print pieces (ready to print — not printed) + PulseStream screens', utm: 'Per-piece QR with utm_campaign (Fly Book registry)', tracking: 'QR scans -> Super Booking -> Book OS', spend: 0 },
   { id: 'circle-flyers-field', name: 'Circle Flyers Field Distribution', kind: 'Field workforce distribution', status: 'BUILT — NOT OPERATING', detail: 'Circle Flyers (Area 152) distributes Fly Book pieces door-to-door under the permission-record rule. Reps assigned 0, territories approved 0, pieces distributed 0.', creative: 'Fly Book 14 pieces (FB-01..FB-14)', utm: 'Per-piece QR utm_campaign', tracking: 'FieldOS milestone chain: receipt -> assignment -> distribution -> reconciliation -> QR lead -> Book OS reference', spend: 0 },
-  { id: 'search-organic', name: 'Search + AI Visibility (organic)', kind: 'Google / Bing / AI answers', status: 'SUBMITTED — NOT INDEXED (no ranking claimed)', detail: 'SEO-only per Ramone (2026-12-11): 194 sitemap URLs submitted via IndexNow + Bing; FAQ schema 77/77. Submitted is not indexed; Pepper controls no search database.', creative: '131 landing pages / 65 city pages + FAQ schema', utm: 'Organic — page-level attribution', tracking: 'Search Console / Bing (when readable) + Book OS', spend: 0 },
+  { id: 'search-organic', name: 'Search + AI Visibility (organic)', kind: 'Google / Bing / AI answers', status: 'SUBMITTED — NOT INDEXED (no ranking claimed)', detail: 'SEO-only per the Owner (2026-12-11): 194 sitemap URLs submitted via IndexNow + Bing; FAQ schema 77/77. Submitted is not indexed; Pepper controls no search database.', creative: '131 landing pages / 65 city pages + FAQ schema', utm: 'Organic — page-level attribution', tracking: 'Search Console / Bing (when readable) + Book OS', spend: 0 },
 ];
 
 // ---------------------------------------------------------------------
@@ -238,7 +238,7 @@ export const TW_CREDITS = {
 };
 export const TW_BRIDGE = {
   loop: [
-    'OUTBOUND: Top Speed promos ride partner channels (FlyStream embeds, partner platforms, field/print) at $0 spend until Ramone approves per placement',
+    'OUTBOUND: Top Speed promos ride partner channels (FlyStream embeds, partner platforms, field/print) at $0 spend until the Owner approves per placement',
     'TRACKED RESPONSE: every click/call/QR carries UTM + an AdStream opaque token into Super Booking',
     'BOOKINGS: real jobs land in Book OS — the single authority and the only booking proof either direction counts',
     'FLYWHEEL LOOP: completed jobs feed reviews + referral codes (Flywheel), growing the owned audience',
@@ -251,12 +251,12 @@ export const TW_BRIDGE = {
   bookingProofRule: 'Bookings are proven ONLY from Book OS records. Playback, impressions and partner reports are measurement, never booking proof.',
 };
 export const TW_GATES = [
-  'Ramone approval per outbound placement before any spend, launch, outreach or send — the console tracks and reports only',
+  'Owner approval per outbound placement before any spend, launch, outreach or send — the console tracks and reports only',
   'Signed advertiser/partner agreement + verified domain before external serving (Ad Share / Ad Partnerships rule)',
   'Office approval on every Flywheel campaign before anything runs',
   'SUPER_ADS_DATABASE_URL / ADSTREAM_OS_DATABASE_URL / TWO_WAY_MARKETING_DATABASE_URL persistence — records are in-memory until set (stated, not hidden)',
   'Verified viewability + fraud prevention before impression billing; Stripe/settlement before paid campaigns or payouts',
-  'All rates PROPOSED (Media Kit Area 144) until Ramone adopts them',
+  'All rates PROPOSED (Media Kit Area 144) until the Owner adopts them',
   'Facebook disconnected since 2026-12-05 — social placements gated',
   'Tops Updates (Area 153) build in flight — footer embed + layout set land with that build; this registry is live ahead of it',
 ];

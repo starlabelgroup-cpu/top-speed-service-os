@@ -31,7 +31,7 @@ import {
 import { failTerminalPayment, settleTerminalPayment } from '../services/terminalPayments.js';
 
 /**
- * Payments — the built-in checkout (Route B, approved by Ramone
+ * Payments — the built-in checkout (Route B, approved by the Owner
  * 2026-11-10 alongside Stripe Payment Links).
  *
  * Flow: a booking exists → the customer (from the app) or a Service

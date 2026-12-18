@@ -8,7 +8,7 @@ import { consumeEmailVerification, issueEmailVerification } from './emailVerific
 /**
  * Speedy Verify — the Master's access-code system (Phase 1, 2026-11-16).
  *
- * Ramone's model: an access code verifies WHO you are, in addition to a
+ * the Owner's model: an access code verifies WHO you are, in addition to a
  * password; the Master's permission decides WHAT may run. No valid code →
  * access denied. Only the Master (COMPANY_OWNER) can issue, revoke, or
  * reset a code, or flip an account's requirement switch.
@@ -18,7 +18,7 @@ import { consumeEmailVerification, issueEmailVerification } from './emailVerific
  * accounts (ADVERTISER role) are business accounts and are covered the
  * same way (2026-11-16). Customers are unchanged.
  *
- * Phase 3 (2026-11-19, Ramone's order — "Switch on phase 3 now"):
+ * Phase 3 (2026-11-19, the Owner's order — "Switch on phase 3 now"):
  * PROVIDER / TECHNICIAN accounts are covered too. A flagged tech's
  * sign-in now stops at the same code step — at the Company Tech door
  * (/tech), the Network Tech door (/tech-network), and /portal —
@@ -27,7 +27,7 @@ import { consumeEmailVerification, issueEmailVerification } from './emailVerific
  * the gate changed: per-account activation, Master exemption, the
  * 5-wrong-codes → 15-minute lock, and Layer 2 after the code step.
  *
- * Ad Specialist accounts (2026-11-19, Ramone's directive) are covered
+ * Ad Specialist accounts (2026-11-19, the Owner's directive) are covered
  * the same way: never self-serve, so coverage is outright — an
  * office-issued or application-created specialist starts unverified
  * and cannot sign in until the Master issues their code.
@@ -107,7 +107,7 @@ export function isSpeedyVerifyCovered(user) {
   // and signs in only after he issues their access code, exactly like
   // a business account.
   if (roles.includes(ROLES.CONTENT_CREATOR)) return true;
-  // Phase 3 (2026-11-19, Ramone's order): provider / technician
+  // Phase 3 (2026-11-19, the Owner's order): provider / technician
   // accounts are covered — a flagged tech's sign-in stops at the code
   // step at both tech doors and at /portal, exactly like staff and
   // business accounts. Safe to cover outright (unlike
@@ -116,7 +116,7 @@ export function isSpeedyVerifyCovered(user) {
   // refuses them for anyone but an administrator — so coverage here
   // cannot flip a public sign-up door.
   if (roles.some((role) => PROVIDER_ACCOUNT_ROLES.includes(role))) return true;
-  // Ad Specialist (2026-11-19, Ramone's directive): AD_SPECIALIST is
+  // Ad Specialist (2026-11-19, the Owner's directive): AD_SPECIALIST is
   // covered outright, on the same reasoning as the provider roles
   // above — it is never self-serve (PUBLIC_SELF_SERVE_ROLES excludes
   // it and POST /auth/register refuses it for anyone but an

@@ -1,4 +1,4 @@
-// TurboFind — discovery layer over the one Service OS (Ramone, 2026-12-11:
+// TurboFind — discovery layer over the one Service OS (the Owner, 2026-12-11:
 // "build all ... If I search I should find what I want").
 // Public: GET /turbofind/search — read-only aggregator over EXISTING
 //   sources only (Turbo Search corpus, live listings catalog, city/service
@@ -63,12 +63,12 @@ export const TURBOFIND_VIEWS = [
 export const TURBOFIND_GATES = [
   'Public web crawling: TurboShield restricted-egress isolation + SSRF/rebinding defense + malware screening + privacy-removal workflow',
   'Common Crawl adapter: build + terms/robots review, evidence per record',
-  'Licensed search APIs: Ramone-approved vendor + contract + budget (owner)',
+  'Licensed search APIs: Owner-approved vendor + contract + budget (owner)',
   'ICANN CZDS zone files: ICANN approval per TLD (owner application)',
   'Certificate-transparency/registry/directory adapters: build + source terms review',
   'AI classification/query expansion at scale: provider cost approval, evidence-backed labels',
   'TurboGraph edges: evidence per edge, none inferred as fact',
-  'Billing: Stripe NOT_CONNECTED (bank details owner step) + Ramone adopts PROPOSED prices',
+  'Billing: Stripe NOT_CONNECTED (bank details owner step) + the Owner adopts PROPOSED prices',
   'turbofind.com/.ai domains: availability + trademark check + purchase approval (owner)',
   'Partner outreach: lawyer review + city business tax receipt + written contract',
 ];

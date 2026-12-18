@@ -38,7 +38,7 @@ const router = Router();
 
 /**
  * Connect Pro — PM Portfolio + Tenant Request Links (2026-11-20,
- * Ramone's approved recommendations B5 + B6).
+ * the Owner's approved recommendations B5 + B6).
  *
  * B5 — the property-manager console behind the Connect Pro business
  * door: the PM's properties and units, per-unit service history, a

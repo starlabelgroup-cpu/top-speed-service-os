@@ -6,7 +6,7 @@
 // Pipeline: stage (file import or manual entry) → computed diff →
 // validation → staff review → APPROVE + publish (owner-level at the
 // route; the approver's identity comes from the session) → rollback
-// to the exact prior values. Prices are Ramone's policy domain: the
+// to the exact prior values. Prices are the Owner's policy domain: the
 // system stages, humans publish — nothing here ever auto-publishes.
 //
 // Money/inventory semantics, kept distinct on purpose:

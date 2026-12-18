@@ -1,6 +1,6 @@
 /**
  * Tops Knowledge — the Generative Knowledge Database for the Tops
- * Updates ad platform (Area 153). Ramone directives 2026-12-18:
+ * Updates ad platform (Area 153). Owner directives 2026-12-18:
  * 00:54 EST "create generative knowledge database. No cheap stuff" ·
  * 00:56 EST "Add thousands of ads ready to serve all platforms and
  * partners platforms" · 00:57 EST full municipal city database
@@ -21,7 +21,7 @@
  *    (blocklist scan). The review-CREDIT offer is a credit fact,
  *    never a review claim.
  *  - Imagery only from ad-eligible business creative (library rule:
- *    Ramone's personal images / chat uploads are never creative).
+ *    the Owner's personal images / chat uploads are never creative).
  *  - Doors are strictly separated corpora: a door's generator can
  *    only select that door's offers and rate card.
  * Generated singles land as DRAFT promos for staff approval — nothing
@@ -174,14 +174,14 @@ export function tkKnowledgeSummary() {
     doors: TK_DOORS.map((d) => ({ door: d, services: tkServicesForDoor(d).length, offers: tkOffersForDoor(d).map((o) => o.id), rateCard: TL_RATE_CARDS[d].id })),
     geos: { cities: ALL_CITIES.length, publishedCities: PUBLISHED_CITIES.length, databaseOnlyCities: ALL_CITIES.length - PUBLISHED_CITIES.length, counties: TK_COUNTIES.length },
     houseLayouts: TK_HOUSE_LAYOUTS, partnerFormats: TK_PARTNER_FORMATS.map((f) => f.id),
-    locks: ['prices verbatim from the door rate card / adopted offers only (tkScanCopy)', 'commercial = quote-only, no prices', 'PM rates only in PM-door ads', 'no reviews/ratings/urgency/invented discounts (blocklist)', 'imagery only from ad-eligible business creative — Ramone personal images/chat uploads never used', 'generated singles land as DRAFTS for staff approval — nothing auto-publishes'],
+    locks: ['prices verbatim from the door rate card / adopted offers only (tkScanCopy)', 'commercial = quote-only, no prices', 'PM rates only in PM-door ads', 'no reviews/ratings/urgency/invented discounts (blocklist)', 'imagery only from ad-eligible business creative — the Owner personal images/chat uploads never used', 'generated singles land as DRAFTS for staff approval — nothing auto-publishes'],
   };
 }
 
 // ------------------------------------------------------------ matrix
 /**
  * The full ready-to-serve matrix, built deterministically from the
- * knowledge DB (batch generation — Ramone 2026-12-18 00:56 EST).
+ * knowledge DB (batch generation — the Owner 2026-12-18 00:56 EST).
  * Dimensions: door x service x geo (104 cities + 3 counties) x the
  * door's adopted offers x layouts. House channel uses the 5 display
  * layouts; partner channel uses the 3 outbound formats over the 65
@@ -242,7 +242,7 @@ export function tkBuildMatrix() {
 
 // ============================================================
 // CAMPAIGNS — hundreds of servable campaigns grouping the matrix
-// (Ramone 2026-12-18 01:21 EST: "hundreds of ad campaigns in house
+// (the Owner 2026-12-18 01:21 EST: "hundreds of ad campaigns in house
 // promo database by tops updates"). Campaigns are deterministic
 // groupings over the generated inventory: Fly Book plays/themes,
 // service lines, counties/city clusters and placements. House

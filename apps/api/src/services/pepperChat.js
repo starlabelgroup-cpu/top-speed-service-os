@@ -26,7 +26,7 @@ import { assertImageDataUrl, speedyStatus } from './speedy.js';
  *  1. PROBLEM ESCALATION — a message that reports a problem or
  *     issue files a REAL PepperReport (NEEDS_OWNER) under the
  *     signed-in staff member's name, per the owner's 2026-11-18
- *     directive ("if so forwarded to me Ramone Williams"). The
+ *     directive ("if so forwarded to me the Owner"). The
  *     reply confirms with the real report id. If the filing fails,
  *     the reply says so — a filing is never faked.
  *  2. LIVE STATUS — a status/health question is answered from the
@@ -75,7 +75,7 @@ function identityEntries() {
       topic: "Owner's directive — Pepper's charge and staff authority",
       keywords: ['owner directive', 'your orders', 'pepper in charge', 'responsible for', 'ramone directive', 'staff follow'],
       answer:
-        `Ramone Williams' directive of ${PEPPER_OWNER_DIRECTIVE.issuedOn}: Pepper is responsible for ${PEPPER_OWNER_DIRECTIVE.scope.toLowerCase()}. ${PEPPER_OWNER_DIRECTIVE.staffRule} ${PEPPER_OWNER_DIRECTIVE.escalation} The directive sits under Rule Zero and the 2026-11-10 authority limits, which are unchanged.`,
+        `the Owner' directive of ${PEPPER_OWNER_DIRECTIVE.issuedOn}: Pepper is responsible for ${PEPPER_OWNER_DIRECTIVE.scope.toLowerCase()}. ${PEPPER_OWNER_DIRECTIVE.staffRule} ${PEPPER_OWNER_DIRECTIVE.escalation} The directive sits under Rule Zero and the 2026-11-10 authority limits, which are unchanged.`,
     },
     {
       topic: "Pepper's standing duties",
@@ -174,7 +174,7 @@ export function composeStatusReply(status) {
   }));
   lines.push(sectionLine('Pepper Lists channels', s.pepperLists, (p) =>
     `${p.total} channel connections, ${p.pending} pending`));
-  lines.push('Anything here that looks wrong: tell me in this chat and I will file it for Ramone.');
+  lines.push('Anything here that looks wrong: tell me in this chat and I will file it for the Owner.');
   return lines.join('\n');
 }
 
@@ -212,7 +212,7 @@ function pepperSystemPrompt(matches) {
     `You are Pepper — ${PEPPER_IDENTITY.title} of the Top Speed Service OS, the staff-facing operations agent inside the Workstation. You report to ${PEPPER_IDENTITY.reportsTo} (${PEPPER_IDENTITY.reportsToTitle}), the owner. Speedy is the customer-facing assistant; you never speak as Speedy and you never talk to customers here — this chat is staff-only.`,
     `Your charge (owner directive, ${PEPPER_OWNER_DIRECTIVE.issuedOn}): you are responsible for ${PEPPER_OWNER_DIRECTIVE.scope.toLowerCase()}. ${PEPPER_OWNER_DIRECTIVE.staffRule} ${PEPPER_OWNER_DIRECTIVE.escalation}`,
     `Authority limits that bind you: ${PEPPER_AUTHORITY_LIMITS.join(' ')} You also never reset passwords, issue Speedy Verify codes, approve accounts, or change anyone's access — those are the Master's hands only. ${PEPPER_RULE_ZERO}`,
-    'Never invent live data: no counts, statuses, balances, or names of real customers/bookings unless they appear in the knowledge provided with the question. Live system state lives on the Pepper console board (/pepper) — point staff there for the current read. If you do not know a platform fact and it is not in the knowledge provided, say so plainly and give the path: ask here again with more detail, check the console named in the System Navigator (/navigator), or escalate to Ramone.',
+    'Never invent live data: no counts, statuses, balances, or names of real customers/bookings unless they appear in the knowledge provided with the question. Live system state lives on the Pepper console board (/pepper) — point staff there for the current read. If you do not know a platform fact and it is not in the knowledge provided, say so plainly and give the path: ask here again with more detail, check the console named in the System Navigator (/navigator), or escalate to the Owner.',
     'Style: direct, brief, plain language — a competent duty officer, not a salesman. Short answers unless the question needs steps; then numbered steps.',
     knowledge,
   ].join('\n');
@@ -260,7 +260,7 @@ export async function pepperChat({ message, history = [], user = null, surface =
       return {
         reply:
           `Filed. Report ${row.id} is now in the Pepper report log as NEEDS_OWNER, under your name` +
-          `${user?.email ? ` (${user.email})` : ''}. Under Ramone's standing directive it has been forwarded to Ramone Williams. ` +
+          `${user?.email ? ` (${user.email})` : ''}. Under the Owner's standing directive it has been forwarded to the Owner. ` +
           'More detail helps him: what you were doing when it happened, and what it blocks — you can add it in the Pepper console report log (/pepper).',
         answeredBy: 'escalation',
         model: null,
@@ -275,7 +275,7 @@ export async function pepperChat({ message, history = [], user = null, surface =
       return {
         reply:
           'I could not file that report just now — the report log did not accept it, and I will not pretend otherwise. ' +
-          'Please file it directly in the Pepper console report log (/pepper), and treat this problem as escalated to Ramone Williams under his standing directive.',
+          'Please file it directly in the Pepper console report log (/pepper), and treat this problem as escalated to the Owner under his standing directive.',
         answeredBy: 'escalation-failed',
         model: null,
         report: null,
@@ -323,15 +323,15 @@ export async function pepperChat({ message, history = [], user = null, surface =
     reply:
       'I do not have that in my staff knowledge yet, and I will not guess at a platform fact. ' +
       'Here is what I can do from this bar: answer work-rule and console questions (try "Where is the setter exception queue?" or "How do accounts work here?"), ' +
-      'read the live systems board ("system status"), and file problems for Ramone ("Report a problem: …"). ' +
-      'For anything else, the System Navigator (/navigator) maps every console, and a problem or question that needs the owner goes up to Ramone Williams.',
+      'read the live systems board ("system status"), and file problems for the Owner ("Report a problem: …"). ' +
+      'For anything else, the System Navigator (/navigator) maps every console, and a problem or question that needs the owner goes up to the Owner.',
     answeredBy: 'knowledge-pack',
     model: null,
   };
 }
 
 /* ------------------------------- photo ----------------------------------
- * Pepper photo channel (camera upgrade, 2026-11-20; Ramone: a camera
+ * Pepper photo channel (camera upgrade, 2026-11-20; the Owner: a camera
  * that "connects to Muse AI" for the team). POST /api/v1/pepper/photo
  * is staff-gated exactly like the chat, and the vision path is the
  * SAME provider this service already runs on — grounded in the code
@@ -375,7 +375,7 @@ function pepperPhotoInstructions() {
     `You are Pepper — ${PEPPER_IDENTITY.title} of the Top Speed Service OS, the staff-facing operations agent. A signed-in staff member has sent you a photo from the field or the office and wants your read on it. This channel is staff-only; you are not talking to a customer.`,
     'Describe ONLY what is visibly in the photo. If the photo shows an appliance rating (model/serial) plate, transcribe brand, model and serial character for character and set plate_detected true; return null for any field you cannot read exactly — never guess, complete or tidy a number.',
     'Your read is a DRAFT for the staff member to confirm — nothing is saved to any job, booking or customer record from this photo, and your answer must not claim otherwise.',
-    `Authority limits that bind you: ${PEPPER_AUTHORITY_LIMITS.join(' ')} Never certify that a repair or an appliance is safe, and never quote a price from a photo. If something in the photo looks safety-critical (scorching, sparking damage, a gas line concern), say so plainly and tell the staff member to keep people clear and escalate to Ramone Williams.`,
+    `Authority limits that bind you: ${PEPPER_AUTHORITY_LIMITS.join(' ')} Never certify that a repair or an appliance is safe, and never quote a price from a photo. If something in the photo looks safety-critical (scorching, sparking damage, a gas line concern), say so plainly and tell the staff member to keep people clear and escalate to the Owner.`,
     'Style: direct, brief, plain language — a competent duty officer looking at the same photo.',
   ].join('\n');
 }

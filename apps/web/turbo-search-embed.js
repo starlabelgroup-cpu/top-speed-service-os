@@ -1,5 +1,5 @@
 /**
- * Turbo AI Powered Search — embed widget (Ramone directive 2026-11-28:
+ * Turbo AI Powered Search — embed widget (Owner directive 2026-11-28:
  * "Add turbo search to all platforms, apps, websites, landing pages and
  * city pages").
  *

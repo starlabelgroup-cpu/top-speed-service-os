@@ -1,5 +1,5 @@
 /* Top Speed — Pepper Chat bar (staff consoles, 2026-11-18).
-   Ramone's directive: "create a pepper chat bar for me and all
+   the Owner's directive: "create a pepper chat bar for me and all
    workstations for new employees with account sign up."
 
    Speedy is the customer-facing chat; Pepper is the staff-facing
@@ -8,10 +8,10 @@
    platform, their work and onboarding at POST /api/v1/pepper/chat
    (staff-gated on the server), live status answers come from the
    real systems board, and a reported problem files a real
-   NEEDS_OWNER report forwarded to Ramone Williams.
+   NEEDS_OWNER report forwarded to the Owner.
 
    Signed out there is NO chat — the bar shows the new-employee
-   card instead: staff accounts are issued personally by Ramone
+   card instead: staff accounts are issued personally by the Owner
    (Master) through Work Time Access; there is no public staff
    self-signup by rule.
 
@@ -95,7 +95,7 @@
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-label', 'Ask Pepper — Systems Manager chat');
   panel.innerHTML =
-    '<div class="pcb-head">' + ICON_CHAT + '<span><b>Pepper</b><small>System Operations Manager · reports to Ramone Williams</small></span>' +
+    '<div class="pcb-head">' + ICON_CHAT + '<span><b>Pepper</b><small>System Operations Manager · reports to the Owner</small></span>' +
     '<button class="x" type="button" aria-label="Close chat">×</button></div>' +
     '<div class="pcb-body"></div>' +
     '<div class="pcb-quick" style="display:none">' +
@@ -105,12 +105,12 @@
     '<button type="button" data-q="__report__">Report a problem</button>' +
     '</div>' +
     '<div class="pcb-input" style="display:none"><input type="text" placeholder="Ask Pepper about the platform or your work" aria-label="Message Pepper" maxlength="2000"><button class="cam" type="button" aria-label="Ask Pepper with a photo" title="Ask Pepper with a photo">' + ICON_CAM + '</button><button class="send" type="button" aria-label="Send message">' + ICON_SEND + '</button></div>' +
-    '<p class="pcb-fine">Staff only. Problems reported here are filed to Ramone Williams.</p>';
+    '<p class="pcb-fine">Staff only. Problems reported here are filed to the Owner.</p>';
 
   document.body.appendChild(bar);
   document.body.appendChild(panel);
 
-  /* Movable launcher (Ramone, 2026-11-19, from his Tech App photo:
+  /* Movable launcher (the Owner, 2026-11-19, from his Tech App photo:
      the assistant bubble covered the bottom tab bar). Press-and-drag
      moves the pill anywhere on screen; a tap without real movement
      still opens the chat. Default dock sits CLEAR of any fixed
@@ -225,11 +225,11 @@
     intro.textContent = 'This chat is for signed-in staff. Staff accounts are not self-serve — here is how yours works:';
     card.appendChild(intro);
     var steps = [
-      'Your account is issued personally by Ramone Williams (the Master) through Work Time Access. You get your sign-in from him directly — there is no public sign-up for staff accounts.',
+      'Your account is issued personally by the Owner (the Master) through Work Time Access. You get your sign-in from him directly — there is no public sign-up for staff accounts.',
       'Employee accounts also carry an employee number (TS-1001, TS-1002, …).',
-      'First sign-in may ask for two extra steps, both normal: a Speedy Verify access code (8 digits, issued by Ramone) and the Layer 2 step — a 6-digit code sent to your email.',
+      'First sign-in may ask for two extra steps, both normal: a Speedy Verify access code (8 digits, issued by the Owner) and the Layer 2 step — a 6-digit code sent to your email.',
       'Once you are in, the Training Academy intro modules walk you through the platform and your post.',
-      'Problems at any step go to Ramone Williams — he is the one who issues and fixes accounts.'
+      'Problems at any step go to the Owner — he is the one who issues and fixes accounts.'
     ];
     var ol = document.createElement('ol');
     steps.forEach(function (s) {
@@ -273,7 +273,7 @@
     if (camBtn) camBtn.style.display = (window.PLCamera && typeof window.PLCamera.open === 'function') ? 'flex' : 'none';
     if (!greeted) {
       greeted = true;
-      addLine('On duty. Ask me about the platform, the work rules, where a console lives, or how accounts work — or say "system status" for the live board. If something is a problem, report it here and I will file it for Ramone.', false);
+      addLine('On duty. Ask me about the platform, the work rules, where a console lives, or how accounts work — or say "system status" for the live board. If something is a problem, report it here and I will file it for the Owner.', false);
     }
     setTimeout(function () { input.focus(); }, 60);
   }
@@ -304,7 +304,7 @@
         return null;
       }
       if (res.status === 403) {
-        pending.textContent = 'This chat is for staff accounts (Service Setters, managers, the Master). This sign-in does not carry a staff role — if that is wrong, it goes to Ramone Williams.';
+        pending.textContent = 'This chat is for staff accounts (Service Setters, managers, the Master). This sign-in does not carry a staff role — if that is wrong, it goes to the Owner.';
         return null;
       }
       return res.json().catch(function () { return null; });
@@ -342,7 +342,7 @@
         return null;
       }
       if (res.status === 403) {
-        pending.textContent = 'Photo reads are for staff accounts (Service Setters, managers, the Master). This sign-in does not carry a staff role — if that is wrong, it goes to Ramone Williams.';
+        pending.textContent = 'Photo reads are for staff accounts (Service Setters, managers, the Master). This sign-in does not carry a staff role — if that is wrong, it goes to the Owner.';
         return null;
       }
       return res.json().catch(function () { return null; });

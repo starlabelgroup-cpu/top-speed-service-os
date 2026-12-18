@@ -103,7 +103,7 @@ function bookingBelongsToUser(booking, user) {
 
 /**
  * Who may read a full booking (contact details included): staff
- * (STAFF_ROLES) or the booking's own customer. Decided by Ramone
+ * (STAFF_ROLES) or the booking's own customer. Decided by the Owner
  * 2026-11-16 — before this, any signed-in account presenting the
  * booking's ID received the full record.
  */

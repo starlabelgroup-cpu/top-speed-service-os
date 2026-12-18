@@ -3,7 +3,7 @@ import { DATABASE_ENABLED, db } from '../db/client.js';
 import { ASSIGNED_NANP_AREA_CODES } from './nanpAreaCodes.js';
 
 /**
- * Intake shield (2026-11-19, Ramone's directive: "Stop all of them
+ * Intake shield (2026-11-19, the Owner's directive: "Stop all of them
  * fake emails"). Layered, additive protection for the public intake
  * endpoints — account registration, /connections, the PM bulk
  * requests that share the connection pipeline, the guest booking
@@ -14,7 +14,7 @@ import { ASSIGNED_NANP_AREA_CODES } from './nanpAreaCodes.js';
  *     A submission with it filled is an automated form-filler: the
  *     routes answer with the SAME success shape a real submission
  *     gets, but persist NOTHING and queue NO notification. (The
- *     owner-notification emails are the pain Ramone named — they
+ *     owner-notification emails are the pain the Owner named — they
  *     only ever fire for submissions that are actually persisted.)
  *  2. Phone plausibility — register + connections (+ PM bulk): a
  *     supplied phone must normalize to a 10-digit NANP number whose
@@ -177,7 +177,7 @@ export async function consumeIntakeAttempt(family, ip) {
 }
 
 // ---------------------------------------------------------------------------
-// Intake Shield Phase 2 (2026-11-20, Ramone's directive after the
+// Intake Shield Phase 2 (2026-11-20, the Owner's directive after the
 // morning's slow-single fake signups — "Xdaurllj" / haydn_philipp@
 // web.de, "Pruihue" / a heavily dotted gmail, two more — slipped the
 // Phase 1 layers: one at a time, valid-format NANP phones, honeypot
@@ -212,7 +212,7 @@ export async function consumeIntakeAttempt(family, ip) {
 //     discards. A siteverify TRANSPORT error fails OPEN with an
 //     error log — the Phase 1 rule: a public form must never die
 //     because a protection service hiccuped.
-//     CREDENTIAL errors are NOT bot signals (2026-11-21, Ramone's
+//     CREDENTIAL errors are NOT bot signals (2026-11-21, the Owner's
 //     approval-free customer signup directive): when siteverify
 //     answers success:false with a secret-side error code
 //     (invalid-input-secret / missing-input-secret), Cloudflare is

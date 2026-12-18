@@ -18,7 +18,7 @@ import { photoReportOf } from '../services/tracking.js';
 /**
  * Appliance X — the record system of the Appliance Intelligence
  * Network (Area 148), wired into the two doors it belongs to
- * (Ramone, 2026-12-17: "Integrate appliance x with appliance connect
+ * (the Owner, 2026-12-17: "Integrate appliance x with appliance connect
  * and appliance connect pro").
  *
  * X is a VIEW over the one authority, never a second one: every

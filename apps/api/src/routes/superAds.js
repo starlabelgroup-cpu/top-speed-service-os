@@ -1,4 +1,4 @@
-// Super Ads OS (Ramone 2026-12-17) — AI FlyStream API redeploy trigger 2026-12-17 (Ramone approved fix) — Zillow Elevate-style location campaign
+// Super Ads OS (the Owner 2026-12-17) — AI FlyStream API redeploy trigger 2026-12-17 (the Owner approved fix) — Zillow Elevate-style location campaign
 // manager: objectives + campaign types + location targeting + creative manager
 // + storefront deals + reports, unifying FlyStream text and PulseStream
 // display/video. Integrates Media Kit (placements/estimate/validation) and
@@ -19,7 +19,7 @@ const persistent = !!process.env.SUPER_ADS_DATABASE_URL;
 const store = Object.fromEntries(SA_MODULES.map((m) => [m, []]));
 const gates = ['SUPER_ADS_DATABASE_URL persistence (records in memory until set)',
   'Signed advertiser/publisher agreement + verified domain before external serving',
-  'No spend from this platform — Zillow/Google/partner spend is Ramone-only, per-campaign approval',
+  'No spend from this platform — Zillow/Google/partner spend is Owner-only, per-campaign approval',
   'No proven Zillow Ads API — integration is tracked landing pages + owned Fly/Pulse inventory, not streaming inside Zillow/search databases',
   'Verified viewability + fraud prevention before impression billing; client events are measurement, not billing proof',
   'Stripe/settlement before paid campaigns or payouts',
@@ -86,7 +86,7 @@ router.get('/super-ads/serve', (req, res) => {
     note: 'House fill until a signed partner campaign serves. Tracking by click token via AdStream OS.' } });
 });
 router.get('/super-ads/zillow', (req, res) => res.json({ data: { zillow: SA_ZILLOW,
-  note: 'Draft management record only. No Zillow API proven; pay/launch in Zillow is Ramone-only. Spend $0.' } }));
+  note: 'Draft management record only. No Zillow API proven; pay/launch in Zillow is Owner-only. Spend $0.' } }));
 router.get('/super-ads/zillow/creative-preview', (req, res) => res.json({ data: {
   draftId: SA_ZILLOW.draft.id, status: SA_ZILLOW.draft.status, creative: SA_ZILLOW.creativePreview,
   specs: SA_ZILLOW_CREATIVE } }));
@@ -105,7 +105,7 @@ router.get('/super-ads/interconnect', (req, res) => res.json({ data: { interconn
 router.get('/super-ads/location-expansion', (req, res) => res.json({ data: { locationExpansion: SA_LOCATION_EXPANSION, locations: 0, spend: 0,
   note: 'SpeedStations at Appliance Plus, GreaterZone micro hubs, Street Pulse Market/Mall. Locations 0 until real sites + written permission. Square physical / Stripe online, Book OS single authority.' } }));
 
-// --- Super Smart AI FlyStream Network (Ramone 2026-12-17) ---
+// --- Super Smart AI FlyStream Network (the Owner 2026-12-17) ---
 const aiEvents = {}; // in-memory until SUPER_ADS_DATABASE_URL; starts zero real data
 function aiScore(ad, q) {
   const e = aiEvents[ad.slug] || { clicks: 0, callTaps: 0, bookings: 0 };
@@ -119,7 +119,7 @@ function aiScore(ad, q) {
   if (hour >= 8 && hour < 19) score += 5; // Mon-Fri 8am-7pm service window
   return score;
 }
-// P-179 leg 2 (Ramone approved 2026-12-17, codex adoption): decision-time
+// P-179 leg 2 (the Owner approved 2026-12-17, codex adoption): decision-time
 // budget gate. A paid campaign may only be picked while budget > spent.
 // Ships DARK: no paid campaigns exist today (partners 0, drafts unpaid), so
 // the gate is inactive and pick behaviour is unchanged until one exists.
@@ -152,7 +152,7 @@ router.get('/super-ads/ai-flystream', (req, res) => res.json({ data: { aiFlystre
   budgetGate: aiBudgetGate(),
   note: 'Super Smart AI FlyStream Network. Partners 0, learning starts zero real data. Every ad clickable to Super Booking -> Book OS.' } }));
 router.get('/super-ads/ai-flystream/pick', (req, res) => res.json({ data: { pick: aiPick(req.query), brain: SA_AI_FLYSTREAM.brain } }));
-// P-179 leg 1 (Ramone approved 2026-12-17, codex adoption): event
+// P-179 leg 1 (the Owner approved 2026-12-17, codex adoption): event
 // idempotency standard for tracking ingestion. A client may send an
 // eventKey; the first delivery records the event, a repeat of the same
 // key returns 409 with the original record and NEVER double-counts.
@@ -213,7 +213,7 @@ router.get('/super-ads/ai-flystream/embed.js', (req, res) => {
 });
 
 
-// --- Flywheel Advertiser Platform (Ramone 2026-12-17) ---
+// --- Flywheel Advertiser Platform (the Owner 2026-12-17) ---
 // Elevate-style advertiser workflow on owned Fly/Pulse inventory: objective ->
 // placement -> location targeting -> budget/schedule -> creative library
 // (spec validation) -> 828x372 preview -> DRAFT -> office approval -> reports.
@@ -282,7 +282,7 @@ router.get('/super-ads/flywheel-ads/catalog', (req, res) => res.json({ data: { f
   cities: MK_CATALOG.cities, storefront: SA_CATALOG.storefrontDeals, gates } }));
 router.get('/super-ads/flywheel-ads/objectives', (req, res) => res.json({ data: { objectives: SA_FLYWHEEL_ADS.objectives } }));
 router.get('/super-ads/flywheel-ads/placements', (req, res) => res.json({ data: { placements: SA_FLYWHEEL_ADS.placements,
-  budget: SA_FLYWHEEL_ADS.budget, note: 'All rates PROPOSED (Media Kit Area 144) until Ramone adopts the rate card.' } }));
+  budget: SA_FLYWHEEL_ADS.budget, note: 'All rates PROPOSED (Media Kit Area 144) until the Owner adopts the rate card.' } }));
 router.get('/super-ads/flywheel-ads/creative-specs', (req, res) => res.json({ data: { creativeSpecs: SA_FLYWHEEL_ADS.creativeSpecs } }));
 router.post('/super-ads/flywheel-ads/campaigns/preview', (req, res) => {
   const errors = validateFlywheelCampaign(req.body || {});

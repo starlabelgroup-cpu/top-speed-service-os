@@ -25,7 +25,7 @@ import { publicUser } from './auth.js';
 /**
  * Work Time Account Access (2026-11-17) — the Master's account console.
  *
- * One place where Ramone, signed in as COMPANY_OWNER, creates accounts
+ * One place where the Owner, signed in as COMPANY_OWNER, creates accounts
  * for every Service OS access point with passwords HE chooses, resets
  * any account's password, and sees each account's employee number and
  * 2-step state (Speedy Verify + Layer 2 — the existing systems,
@@ -36,13 +36,13 @@ import { publicUser } from './auth.js';
  *
  * Hard rules (Rule Zero):
  * - COMPANY_OWNER can never be created here — the Master tier is
- *   single-holder (Ramone alone), so no surface maps to it and an
+ *   single-holder (the Owner alone), so no surface maps to it and an
  *   explicit role request is refused with 403.
  * - The owner account can never be deactivated, demoted, or deleted
  *   through these endpoints. The only owner-affecting action is
  *   resetting the Master's OWN password, which additionally requires
  *   his current password in the request.
- * - Account REMOVAL (added 2026-11-20, Ramone's directive) is the one
+ * - Account REMOVAL (added 2026-11-20, the Owner's directive) is the one
  *   delete in the platform, and it is Master-only like everything
  *   here. Its hard locks live in services/accountRemoval.js: a
  *   COMPANY_OWNER account can never be removed (checked on the
@@ -129,7 +129,7 @@ export const ACCESS_SURFACES = [
   },
   {
     // Flywheel AI Advertising (2026-11-17): the marketing agency's own
-    // staff surface. Ramone directed Flywheel into Work Time "with same
+    // staff surface. The Owner directed Flywheel into Work Time "with same
     // ability" — a marketing manager account is office-issued here like
     // every other workforce account, with the same 2-step defaults
     // (Speedy Verify starts unverified, Layer 2 on) computed by the same
@@ -145,7 +145,7 @@ export const ACCESS_SURFACES = [
     signupAudience: null,
   },
   {
-    // Ad Specialist (2026-11-19, Ramone's directive): Top Speed's own
+    // Ad Specialist (2026-11-19, the Owner's directive): Top Speed's own
     // ad specialists — a staff-class account fully separate from the
     // advertiser marketplace (advertisers and self-serve marketing
     // roles are a different population). Office-issued here like every
@@ -165,7 +165,7 @@ export const ACCESS_SURFACES = [
     signupAudience: null,
   },
   {
-    // Media OS Content Creator / Publisher (2026-11-19, Ramone's
+    // Media OS Content Creator / Publisher (2026-11-19, the Owner's
     // order): an EXTERNAL account — the creator works in the Media OS
     // creator workspace on their own content only, and publishing
     // stays with the Media OS admin flow. Like the advertiser surface
@@ -276,7 +276,7 @@ function isoOrNull(value) {
   return Number.isNaN(date.getTime()) ? null : date.toISOString();
 }
 
-// PT-444 (2026-12-10, Ramone: "more information on each"): read-only
+// PT-444 (2026-12-10, the Owner: "more information on each"): read-only
 // per-account extras for the expandable user cards — last activity
 // (latest device-session lastSeenAt; there is no last-login column, so
 // this is labelled honestly as last activity, never as a login),
@@ -372,7 +372,7 @@ async function accountRow(user, extras = null) {
 
 // ---------------------------------------------------------------------------
 // The surface catalog + the 2-step policy defaults that will apply, so
-// the create form shows Ramone exactly what a new account starts with.
+// the create form shows the Owner exactly what a new account starts with.
 // ---------------------------------------------------------------------------
 router.get('/access-control/surfaces', async (req, res) => {
   const surfaces = ACCESS_SURFACES.map((surface) => {
@@ -549,7 +549,7 @@ router.post('/access-control/accounts', async (req, res, next) => {
 });
 
 // ---------------------------------------------------------------------------
-// Remove an account permanently (2026-11-20, Ramone's directive) —
+// Remove an account permanently (2026-11-20, the Owner's directive) —
 // the removal tool he asked for so test and fake accounts can be
 // cleared the same way he clears test bookings. Master-only (the
 // router gate above), hard locks + blocker rules in

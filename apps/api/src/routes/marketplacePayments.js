@@ -45,7 +45,7 @@ import {
  *  - Connect ships OFF (PaymentsSetting.connectEnabled, default
  *    false). While off, onboarding and checkout answer an honest
  *    503 protected_payments_coming — activation on the live Stripe
- *    account is Ramone's dashboard step, and the flag is his to
+ *    account is the Owner's dashboard step, and the flag is his to
  *    flip from the owner settings once that is done.
  *  - No owner-set fee (connectFeeBps NULL) → checkout refuses with
  *    422 pricing_not_set, the advertiser-plans idiom. No owner-set

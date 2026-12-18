@@ -1,7 +1,7 @@
 /**
  * Tops Updates — Top Speed's OWN inner promotion system (Area 153).
  *
- * Ramone directives 2026-12-18: "Create a new inner promotion system
+ * Owner directives 2026-12-18: "Create a new inner promotion system
  * called tops updates with images" (00:19 EST) · "Showing at footer
  * for all platforms, apps, websites, landing pages and city pages"
  * (00:20 EST) · "Create banner style ad layouts for ad placements"
@@ -49,7 +49,7 @@ export const TU_ROTATE_SECONDS = 12;
 /** City/county targeting source: the platform's own published-city
  * table (65 cities: Broward 31, Palm Beach 16, Miami-Dade 18). */
 export const TU_CITIES = PUBLISHED_CITIES;
-/** FULL municipal city database (Ramone 2026-12-18 00:57 EST): all
+/** FULL municipal city database (the Owner 2026-12-18 00:57 EST): all
  * 104 municipalities — Broward 31, Palm Beach 39, Miami-Dade 34.
  * The 65 published cities have landing pages; the other 39 are
  * database-only targeting/service records (hasPage false) — database
@@ -65,7 +65,7 @@ export function tuCountyFor(city) {
   return TU_CITY_COUNTY[String(city).toLowerCase()] || null;
 }
 
-/** Universal placement registry export (Ramone 2026-12-18 00:34 EST:
+/** Universal placement registry export (the Owner 2026-12-18 00:34 EST:
  * "Create ad placements all access Top Speed service platforms, apps,
  * websites, landing pages and city pages"). Tops Updates exposes its
  * placements/layouts in the shared registry shape — placement IDs,
@@ -96,7 +96,7 @@ export const TU_REGISTRY = {
   cityDatabase: {
     total: TU_CITY_DB.total, published: TU_CITY_DB.published, databaseOnly: TU_CITY_DB.databaseOnly,
     byCounty: TU_CITY_DB.byCounty, sources: TU_CITY_DB.sources,
-    note: 'Full municipal database (Ramone 2026-12-18): 104 municipalities. Database-only cities are targeting/service records — they have NO landing page; the 131 pages / 65 cities coverage claim is unchanged.',
+    note: 'Full municipal database (the Owner 2026-12-18): 104 municipalities. Database-only cities are targeting/service records — they have NO landing page; the 131 pages / 65 cities coverage claim is unchanged.',
   },
   placements: [],
 };
@@ -178,7 +178,7 @@ export const tuDb = {
   audit: [],         // mutation audit log (platform pattern)
   events: [],        // impression/click events (capped tail)
   // Library classification store for staff uploads (IMAGES RULE,
-  // Ramone 2026-12-18: "Do not add my images in ads."). Uploads enter
+  // the Owner 2026-12-18: "Do not add my images in ads."). Uploads enter
   // UNCLASSIFIED and ad-ineligible; only a staff classification as
   // business-creative (with attestation) makes one usable in an
   // active promo. uploadId -> { classification, adEligible, by, at, attestation }

@@ -619,7 +619,7 @@ export function rankAssignmentCandidates(booking, { limit = 8 } = {}) {
       // the others. A division that serves this booking's segment adds
       // points and a pro reason; a different division is labeled for
       // the setter with NO score change; an unregistered provider is
-      // simply unlabeled. Per Ramone's 2026-11-30 ruling the score
+      // simply unlabeled. Per the Owner's 2026-11-30 ruling the score
       // only ever SORTS — nothing here removes a candidate or blocks
       // an assignment.
       const seg = segmentOf(booking);

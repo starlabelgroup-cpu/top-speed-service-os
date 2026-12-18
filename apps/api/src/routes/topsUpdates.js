@@ -1,7 +1,7 @@
 /**
  * Tops Updates — inner promotion system API (Area 153).
  *
- * Ramone directives 2026-12-18 00:19–00:24 EST (see data/topsUpdates.js
+ * Owner directives 2026-12-18 00:19–00:24 EST (see data/topsUpdates.js
  * header). Staff create/manage Top Speed's OWN promotional cards and
  * banners WITH IMAGES; the fleet streams them Google-style (timed
  * rotation, FlyStream pattern) through the homepage offer slot, the
@@ -135,7 +135,7 @@ router.get('/tops-updates/admin', ...staffGate, (req, res) => {
     },
     interconnect: {
       adstream: { role: 'delivery layer', feed: '/api/v1/adstream-os/tops-updates/feed', events: 'POST /api/v1/adstream-os/events (channel tops)', note: 'Tops Updates placements are registered in AdStream OS (Area 139) serving pattern; the fleet embed reads through the AdStream/Tops Updates path.' },
-      adShareCredits: { unit: 'Ad Share credits — promotional, never cash', houseImpressions: tuDb.promos.reduce((s, p) => s + p.impressions, 0), houseClicks: tuDb.promos.reduce((s, p) => s + p.clicks, 0), partnerEvents: 0, creditRate: null, creditsAccrued: 0, note: 'House/partner value is accounted in Ad Share credits. No credit rate has been adopted for house impressions/clicks, so events are counted and credits accrued stay 0 until Ramone adopts a rate — nothing is invented.' },
+      adShareCredits: { unit: 'Ad Share credits — promotional, never cash', houseImpressions: tuDb.promos.reduce((s, p) => s + p.impressions, 0), houseClicks: tuDb.promos.reduce((s, p) => s + p.clicks, 0), partnerEvents: 0, creditRate: null, creditsAccrued: 0, note: 'House/partner value is accounted in Ad Share credits. No credit rate has been adopted for house impressions/clicks, so events are counted and credits accrued stay 0 until the Owner adopts a rate — nothing is invented.' },
       flywheel: { role: 'campaign engine', promotePath: 'POST /api/v1/super-ads/flywheel-ads/campaigns/draft', note: 'Promote via Flywheel creates a DRAFT in the Flywheel Advertiser Platform (Area 145) — office approval still required before anything runs; no spend, no launch from Tops Updates.' },
     },
     audit: tuDb.audit.slice(0, 100),
@@ -178,7 +178,7 @@ router.post('/tops-updates/library/classify', ...staffGate, (req, res) => {
   if (!tuDb.uploads.has(uploadId)) return res.status(404).json({ error: 'Upload not found' });
   const classification = String(body.classification || '');
   if (!['business-creative', 'personal-excluded', 'unclassified'].includes(classification)) return res.status(400).json({ error: 'classification must be business-creative|personal-excluded|unclassified' });
-  if (classification === 'business-creative' && body.attestation !== true) return res.status(400).json({ error: 'Classifying as business-creative requires the attestation that this is designed Top Speed business creative and NOT a personal photo or chat upload (Ramone images rule).' });
+  if (classification === 'business-creative' && body.attestation !== true) return res.status(400).json({ error: 'Classifying as business-creative requires the attestation that this is designed Top Speed business creative and NOT a personal photo or chat upload (the Owner images rule).' });
   const record = { classification, adEligible: classification === 'business-creative', by: actor(req), at: tuNow(), attestation: body.attestation === true };
   tuDb.libraryClassifications.set(uploadId, record);
   tuAudit(actor(req), 'LIBRARY_CLASSIFIED', uploadId, { classification, adEligible: record.adEligible });
@@ -195,7 +195,7 @@ function uploadGuard(promoLike) {
   const uploadId = img.uploadId || String(img.url || '').split('/img/')[1];
   const c = uploadId ? tuDb.libraryClassifications.get(uploadId) : null;
   if (c && c.classification === 'business-creative' && c.adEligible) return null;
-  return 'This promo uses a staff-uploaded image that is not classified as business creative. Classify it in the Library first (Ramone images rule: personal photos and chat uploads are never ad creative).';
+  return 'This promo uses a staff-uploaded image that is not classified as business creative. Classify it in the Library first (the Owner images rule: personal photos and chat uploads are never ad creative).';
 }
 
 // ------------------------------------------------- knowledge studio

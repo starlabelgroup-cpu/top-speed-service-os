@@ -130,7 +130,7 @@ export const store = {
   commercialQuoteTokens: new Map(),
   // App distribution: PWA install + download-page attribution events
   // recorded by POST /app/track-download. Feeds the flywheel metrics
-  // (appInstalls) so Ramone can see which surface (src=flyer, src=qr-…)
+  // (appInstalls) so the Owner can see which surface (src=flyer, src=qr-…)
   // produced an install. Store listings are NOT tracked here — the app
   // is not published to Apple/Google yet (see routes/app.js).
   appInstalls: [],
@@ -278,7 +278,7 @@ export const store = {
   events: [],
   providers: [
     {
-      // Score reset (Ramone, 2026-11-16): ratings are never seeded.
+      // Score reset (the Owner, 2026-11-16): ratings are never seeded.
       // Every provider starts at null ("no rating yet") and earns a
       // rating only from real reviews of real completed jobs — the
       // same honest state Cleanout Vents below has always had.

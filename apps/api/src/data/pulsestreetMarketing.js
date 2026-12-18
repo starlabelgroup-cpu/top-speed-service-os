@@ -1,4 +1,4 @@
-// PulseStreet Marketing OS / Top Connect Services (Ramone 2026-12-16).
+// PulseStreet Marketing OS / Top Connect Services (the Owner 2026-12-16).
 // Built exactly from PulseStreet Marketing Blueprint v1.0-5.0 (84 sections)
 // + Codex starter (reference only, nothing run blindly). OPS-14.
 // All figures illustrative/proposed; partnerships unverified. No demo data.

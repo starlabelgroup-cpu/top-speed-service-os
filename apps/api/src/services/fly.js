@@ -15,7 +15,7 @@
 //  - FlyPay is LEDGER-ONLY: integer-cent ledger records, no payment
 //    rails, no charges, no payouts (Stripe stays NOT_CONNECTED);
 //  - the publisher/network split is UNSET — split columns stay null
-//    until Ramone sets the split (blueprint offers competing examples);
+//    until the Owner sets the split (blueprint offers competing examples);
 //  - the FLY rate card is PROPOSED data only and is used in NO
 //    computation here; activation of real placements is owner-only.
 
@@ -285,7 +285,7 @@ export async function listFlyLedger(id) {
     flyRef: campaign.flyRef,
     entries,
     totals,
-    split: { publisherShareCents: null, networkShareCents: null, note: 'Publisher/network split is unset — split fields stay null until Ramone sets the split.' },
+    split: { publisherShareCents: null, networkShareCents: null, note: 'Publisher/network split is unset — split fields stay null until the Owner sets the split.' },
   };
 }
 

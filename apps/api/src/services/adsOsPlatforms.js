@@ -12,7 +12,7 @@ import { campaignEngineSummary } from './campaignEngine.js';
 
 /**
  * Top Speed Ads OS — the UNIFIED advertising feed (2026-11-22,
- * Ramone: "integrate it with all advertising platforms in Top
+ * the Owner: "integrate it with all advertising platforms in Top
  * Speed Service OS — Top Speed Ads, Ads Console, Top Speed Local
  * OS, Marketing OS and Flywheel Advertising, all in one").
  *

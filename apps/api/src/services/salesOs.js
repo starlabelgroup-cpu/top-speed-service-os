@@ -43,7 +43,7 @@ export const PRODUCT_CATEGORIES = [
   'FREEZER_ICE_MAKER', 'MICROWAVE', 'GARBAGE_DISPOSAL', 'COMMERCIAL', 'OTHER',
 ];
 
-/* Appliance sales category info (Ramone directive, 2026-12-01): the label,
+/* Appliance sales category info (Owner directive, 2026-12-01): the label,
  * blurb and search words for every sales category. Turbo AI Powered Search
  * reads this table so the sales categories themselves are searchable and
  * land on the shop category pages at topspeedappliances.com. */

@@ -9,7 +9,7 @@ import { offerVisualKey, pepperVisualUrl, postVisualKey } from './pepperVisualUr
 
 /**
  * Top Speed Facebook OS Manager (2026-11-23) — the streaming posts +
- * advertisements system Ramone directed: a database-backed stream of
+ * advertisements system the Owner directed: a database-backed stream of
  * posts and ad drafts for the official Top Speed Appliance Facebook
  * Page, integrated with Top Speed Posts by Pepper, with Facebook Ads
  * (as drafts + reads), and with every Service OS surface.
@@ -17,7 +17,7 @@ import { offerVisualKey, pepperVisualUrl, postVisualKey } from './pepperVisualUr
  * THE HONEST PIPELINE (the MediaFacebookPost model, extended):
  * there is NO server-side Facebook write anywhere in this system and
  * this service creates none. The stream PREPARES and QUEUES; Pepper
- * publishes through Ramone's connected Facebook account behind his
+ * publishes through the Owner's connected Facebook account behind his
  * per-post approval card; staff record the real outcome here. A post
  * reaches POSTED only with its real facebook.com URL.
  *
@@ -33,7 +33,7 @@ import { offerVisualKey, pepperVisualUrl, postVisualKey } from './pepperVisualUr
  * connected ad account (834084027055828). Ad drafts here are
  * planning records (DRAFT/PAUSED, recorded-only spend). Nothing in
  * this service enables, funds, or launches an ad; that happens only
- * by Ramone in Ads Manager. Zero-spend organic stands.
+ * by the Owner in Ads Manager. Zero-spend organic stands.
  */
 
 // The Page's canonical public URL (established via the Facebook
@@ -75,7 +75,7 @@ export const SYNDICATION_SURFACES = [
 ];
 
 /**
- * The 7-slot weekly cadence (Ramone, 2026-11-23: "I must see posts
+ * The 7-slot weekly cadence (the Owner, 2026-11-23: "I must see posts
  * everyday"). The 3 series posts from the Top Speed Posts by Pepper
  * bible plus the 4 rotating daily formats. dayOffset is days after
  * the week's Monday. This is the queue's planning shape — the weekly
@@ -312,7 +312,7 @@ export async function queueSummary(now = new Date()) {
 /**
  * The official Page's real published activity as Service OS knows
  * it: the POSTED stream records, each carrying the real facebook.com
- * URL recorded when Pepper published it behind Ramone's approval.
+ * URL recorded when Pepper published it behind the Owner's approval.
  * This is a registry of recorded outcomes — never a fabricated feed.
  */
 export async function pageActivity(limit = 20) {
@@ -320,7 +320,7 @@ export async function pageActivity(limit = 20) {
   return {
     page: { id: FACEBOOK_OS_PAGE.id, name: FACEBOOK_OS_PAGE.name, url: FACEBOOK_OS_PAGE.url },
     source: 'recorded-posts-registry',
-    note: 'Every entry is a post Pepper published through the connected Facebook account behind Ramone\'s approval, recorded with its real URL. The API server holds no Facebook credential, so Page activity is served from these records — never invented.',
+    note: 'Every entry is a post Pepper published through the connected Facebook account behind the Owner\'s approval, recorded with its real URL. The API server holds no Facebook credential, so Page activity is served from these records — never invented.',
     posts: rows.map((row) => ({
       id: row.id,
       title: row.title,
@@ -428,7 +428,7 @@ export const ADS_STREAM_FORMATS = ['AD_IDEA', 'CUSTOM'];
  * The public advertising stream (Top Speed Ads, 2026-11-23): the
  * POSTED stream posts in the ad formats (see ADS_STREAM_FORMATS) —
  * the ads-style posts Pepper published on the official Page behind
- * Ramone's approval, each carrying its real facebook.com URL
+ * the Owner's approval, each carrying its real facebook.com URL
  * (Rule 1) — plus the standing offer cards above. POSTED only,
  * exactly like the feed: drafts and queued posts never appear
  * here, and when no ad post has been posted yet the posts list is
@@ -501,7 +501,7 @@ export const META_ADS_BOUNDARY = {
   adAccountId: '834084027055828',
   apiWrites: 'DISABLED_BY_META',
   adsManagerUrl: 'https://business.facebook.com/adsmanager/manage/campaigns?act=834084027055828',
-  note: 'Meta has API writes disabled on this ad account: campaigns cannot be created, enabled, or funded from Service OS. Drafts here are planning records with recorded-only spend; Ramone creates and enables the real campaigns in Ads Manager. Zero-spend organic stands.',
+  note: 'Meta has API writes disabled on this ad account: campaigns cannot be created, enabled, or funded from Service OS. Drafts here are planning records with recorded-only spend; the Owner creates and enables the real campaigns in Ads Manager. Zero-spend organic stands.',
 };
 
 export function metaAdsState() {

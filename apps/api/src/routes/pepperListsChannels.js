@@ -62,7 +62,7 @@ import { platformFacebookConnection } from '../services/facebookConnector.js';
  *    real completed self-serve connect flow; the seller's card names
  *    ACTIVE as office-completed and shows the evidence link.
  *  - FACEBOOK is never office-fulfilled: "Muse is the gateway to
- *    Facebook" (Ramone, 2026-11-21) — sellers never connect their
+ *    Facebook" (the Owner, 2026-11-21) — sellers never connect their
  *    own Facebook; Facebook runs through the cross-post gateway
  *    (grant → office outcome → post via Top Speed's connected
  *    account → real URL → logged). A fulfill attempt on FACEBOOK is

@@ -314,7 +314,7 @@ async function main() {
   const ownerFb = ownerChannels.json.data.channels.find((c) => c.key === 'FACEBOOK');
   check('owner FACEBOOK presents CONNECTED', ownerFb.connection.status, 'CONNECTED');
   check('owner FACEBOOK platformManaged', ownerFb.connection.platformManaged, true);
-  check('owner FACEBOOK label is the verified account', ownerFb.connection.externalAccountLabel, 'Ramone Williams');
+  check('owner FACEBOOK label is the verified account (role label, no personal name)', ownerFb.connection.externalAccountLabel, 'the Owner');
   check('platformFacebook reports connected', ownerChannels.json.data.platformFacebook.connected, true);
 
   const sellerChannels = await api(BASE, '/pepper-lists/channels', { token: a });

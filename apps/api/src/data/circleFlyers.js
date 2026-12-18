@@ -1,6 +1,6 @@
 /**
  * Circle Flyers — Field Marketing & Flyer Distribution Division
- * (Area 152, Ramone 2026-12-17: "Build Circle Flyers from the blueprint — full package")
+ * (Area 152, the Owner 2026-12-17: "Build Circle Flyers from the blueprint — full package")
  *
  * Operator: Top Connect Services Marketing. Flagship campaign client:
  * Top Speed Appliance. Source of truth for this register: the Circle Flyers
@@ -140,7 +140,7 @@ export const CIRCLE_FLYERS = {
       { item: 'SpeedPrint Mobile', spec: 'Mobile print and material preparation configuration.' },
     ],
     registryNote:
-      'Equipment registry state: 0 units issued, 0 units assigned. The catalog above is the blueprint field equipment catalog implemented as data; no equipment has been purchased — purchasing is Ramone\u2019s call and any spend needs his approval.',
+      'Equipment registry state: 0 units issued, 0 units assigned. The catalog above is the blueprint field equipment catalog implemented as data; no equipment has been purchased — purchasing is the Owner\u2019s call and any spend needs his approval.',
   },
 
   /* Blueprint §8 — Software Platform modules */
@@ -263,7 +263,7 @@ export const CIRCLE_FLYERS = {
     distributionInventory:
       'Circle Flyers\u2019 distribution inventory is the Fly Book (Area 147): 14 print-ready pieces, byte-exact files served at /api/v1/fly-book/files/:name, every piece READY TO PRINT — NOT PRINTED. Printed 0, distributed 0.',
     speedPrint:
-      'Production reference: Speed Print (internal branding & print production system, built from Ramone\u2019s supplied Speed Print codex + specification) is the production department for Circle Flyers materials — print requests, jobs, batches and quality control live there; Circle Flyers does not duplicate production records.',
+      'Production reference: Speed Print (internal branding & print production system, built from the Owner\u2019s supplied Speed Print codex + specification) is the production department for Circle Flyers materials — print requests, jobs, batches and quality control live there; Circle Flyers does not duplicate production records.',
     pulseStreet:
       'Street-level campaign entries for the same 14 pieces are registered in PulseStreet Marketing (Area 141) — station displays, field-rep routes, market/mall placements. Circle Flyers is the field workforce that would execute those street plays; placements live 0, partners 0.',
     speedHome:
