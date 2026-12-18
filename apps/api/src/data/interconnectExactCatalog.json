@@ -1,0 +1,627 @@
+[
+  {
+    "group": "Experience",
+    "name": "Desktop",
+    "description": "Desktop: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Experience",
+    "name": "HyperGrid",
+    "description": "HyperGrid: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Experience",
+    "name": "Launchpad",
+    "description": "Launchpad: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Experience",
+    "name": "HyperStudio",
+    "description": "Dockable frontend, backend, API, data and deployment engineering workspace."
+  },
+  {
+    "group": "Experience",
+    "name": "Infrastructure Browser",
+    "description": "Infrastructure Browser: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Experience",
+    "name": "HyperPanel",
+    "description": "HyperPanel: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Experience",
+    "name": "HyperTabs",
+    "description": "HyperTabs: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Experience",
+    "name": "HyperDock",
+    "description": "HyperDock: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Experience",
+    "name": "HyperStack",
+    "description": "HyperStack: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Experience",
+    "name": "HyperTree",
+    "description": "HyperTree: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Experience",
+    "name": "HyperMap",
+    "description": "HyperMap: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Experience",
+    "name": "HyperLens",
+    "description": "HyperLens: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Experience",
+    "name": "HyperCompare",
+    "description": "HyperCompare: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Experience",
+    "name": "HyperTerminal",
+    "description": "HyperTerminal: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Experience",
+    "name": "HyperBoard",
+    "description": "HyperBoard: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Experience",
+    "name": "HyperTable",
+    "description": "HyperTable: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Experience",
+    "name": "HyperFlow",
+    "description": "HyperFlow: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Experience",
+    "name": "HyperTimeline",
+    "description": "HyperTimeline: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Experience",
+    "name": "HyperWall",
+    "description": "HyperWall: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Experience",
+    "name": "HyperSplit",
+    "description": "HyperSplit: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Experience",
+    "name": "HyperSearch",
+    "description": "HyperSearch: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Experience",
+    "name": "HyperNotebook",
+    "description": "HyperNotebook: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Experience",
+    "name": "HyperBlueprint",
+    "description": "HyperBlueprint: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Experience",
+    "name": "HyperConsole",
+    "description": "HyperConsole: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Experience",
+    "name": "HyperPortal",
+    "description": "HyperPortal: proposed experience workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Engineering",
+    "name": "API OS",
+    "description": "API OS: proposed engineering workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Engineering",
+    "name": "Backend OS",
+    "description": "Backend OS: proposed engineering workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Engineering",
+    "name": "Interface Forge",
+    "description": "Generate reviewed administration screens from OpenAPI and UI schemas; enforce field and operation permissions."
+  },
+  {
+    "group": "Engineering",
+    "name": "Backend Factory",
+    "description": "Generate service scaffolds, contracts, tests, migrations and deployment manifests."
+  },
+  {
+    "group": "Engineering",
+    "name": "Blueprint Engine",
+    "description": "Blueprint Engine: proposed engineering workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Engineering",
+    "name": "Interface SDK",
+    "description": "Interface SDK: proposed engineering workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Engineering",
+    "name": "Contract OS",
+    "description": "Contract OS: proposed engineering workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Engineering",
+    "name": "Testing OS",
+    "description": "Testing OS: proposed engineering workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Engineering",
+    "name": "Source Control",
+    "description": "Source Control: proposed engineering workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Engineering",
+    "name": "Developer Portal",
+    "description": "Developer Portal: proposed engineering workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Engineering",
+    "name": "Sandbox",
+    "description": "Sandbox: proposed engineering workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Engineering",
+    "name": "Infrastructure Lab",
+    "description": "Infrastructure Lab: proposed engineering workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Connectivity",
+    "name": "API Gateway",
+    "description": "Validate identity, authorization, quotas, schemas and routing; preserve Book OS authority."
+  },
+  {
+    "group": "Connectivity",
+    "name": "Request Router",
+    "description": "Request Router: proposed connectivity workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Connectivity",
+    "name": "API Circuit Board",
+    "description": "API Circuit Board: proposed connectivity workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Connectivity",
+    "name": "Service Mesh",
+    "description": "Service Mesh: proposed connectivity workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Connectivity",
+    "name": "Event OS",
+    "description": "Event OS: proposed connectivity workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Connectivity",
+    "name": "Queue OS",
+    "description": "Queue OS: proposed connectivity workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Connectivity",
+    "name": "Streams",
+    "description": "Streams: proposed connectivity workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Connectivity",
+    "name": "Webhooks",
+    "description": "Webhooks: proposed connectivity workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Connectivity",
+    "name": "Connector OS",
+    "description": "Connector OS: proposed connectivity workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Connectivity",
+    "name": "Protocol OS",
+    "description": "Protocol OS: proposed connectivity workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Connectivity",
+    "name": "Integration Studio",
+    "description": "Integration Studio: proposed connectivity workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Connectivity",
+    "name": "Integration Canvas",
+    "description": "Integration Canvas: proposed connectivity workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Connectivity",
+    "name": "Data Federation",
+    "description": "Governed read access, lineage, masking and ownership; no cross-domain direct writes."
+  },
+  {
+    "group": "Connectivity",
+    "name": "Backend Virtualization",
+    "description": "Backend Virtualization: proposed connectivity workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Data",
+    "name": "Data OS",
+    "description": "Data OS: proposed data workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Data",
+    "name": "Database Universe",
+    "description": "Database Universe: proposed data workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Data",
+    "name": "Schema Workbench",
+    "description": "Schema Workbench: proposed data workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Data",
+    "name": "DataFlow",
+    "description": "DataFlow: proposed data workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Data",
+    "name": "DataGraph",
+    "description": "DataGraph: proposed data workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Data",
+    "name": "Storage",
+    "description": "Storage: proposed data workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Data",
+    "name": "Cache",
+    "description": "Cache: proposed data workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Data",
+    "name": "Search Index",
+    "description": "Search Index: proposed data workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Data",
+    "name": "Data Passport",
+    "description": "Data Passport: proposed data workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Data",
+    "name": "Lineage",
+    "description": "Lineage: proposed data workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Intelligence",
+    "name": "SuperGraph",
+    "description": "Index resource dependencies and support impact analysis."
+  },
+  {
+    "group": "Intelligence",
+    "name": "Infrastructure Genome",
+    "description": "Versioned declarative platform manifest with capabilities, dependencies and policies."
+  },
+  {
+    "group": "Intelligence",
+    "name": "Agent OS",
+    "description": "Scoped AI tools, approvals, audit and execution budgets."
+  },
+  {
+    "group": "Intelligence",
+    "name": "AI Engineering Workstation",
+    "description": "AI Engineering Workstation: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Intelligence",
+    "name": "Chronos",
+    "description": "Compare versioned configuration and deployment history."
+  },
+  {
+    "group": "Intelligence",
+    "name": "Matrix",
+    "description": "Matrix: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Intelligence",
+    "name": "Universe",
+    "description": "Universe: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Intelligence",
+    "name": "Capacity Simulator",
+    "description": "Capacity Simulator: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Intelligence",
+    "name": "InfraMind",
+    "description": "InfraMind: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Intelligence",
+    "name": "ContractMind",
+    "description": "ContractMind: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Intelligence",
+    "name": "FlowMind",
+    "description": "FlowMind: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Intelligence",
+    "name": "TraceMind",
+    "description": "TraceMind: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Intelligence",
+    "name": "CostMind",
+    "description": "CostMind: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Intelligence",
+    "name": "SchemaMind",
+    "description": "SchemaMind: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Intelligence",
+    "name": "DeployMind",
+    "description": "DeployMind: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Intelligence",
+    "name": "SecureMind",
+    "description": "SecureMind: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Intelligence",
+    "name": "CapacityMind",
+    "description": "CapacityMind: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Intelligence",
+    "name": "ConnectMind",
+    "description": "ConnectMind: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Intelligence",
+    "name": "RecoveryMind",
+    "description": "RecoveryMind: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Intelligence",
+    "name": "CodeMind",
+    "description": "CodeMind: proposed intelligence workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Operations",
+    "name": "Telemetry OS",
+    "description": "Telemetry OS: proposed operations workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Operations",
+    "name": "Performance Observatory",
+    "description": "Performance Observatory: proposed operations workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Operations",
+    "name": "Transaction Explorer",
+    "description": "Transaction Explorer: proposed operations workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Operations",
+    "name": "Event Intelligence",
+    "description": "Event Intelligence: proposed operations workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Operations",
+    "name": "Deployment Flight Deck",
+    "description": "Deployment Flight Deck: proposed operations workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Operations",
+    "name": "Recovery OS",
+    "description": "Recovery OS: proposed operations workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Operations",
+    "name": "Cloud OS",
+    "description": "Cloud OS: proposed operations workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Operations",
+    "name": "Container OS",
+    "description": "Container OS: proposed operations workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Operations",
+    "name": "Runtime OS",
+    "description": "Runtime OS: proposed operations workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Operations",
+    "name": "Economics OS",
+    "description": "Economics OS: proposed operations workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Operations",
+    "name": "Control Rooms",
+    "description": "Control Rooms: proposed operations workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Operations",
+    "name": "Device Gateway",
+    "description": "Enroll devices, authenticate, queue offline actions and synchronize idempotently."
+  },
+  {
+    "group": "Operations",
+    "name": "Edge OS",
+    "description": "Edge OS: proposed operations workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Governance",
+    "name": "Identity OS",
+    "description": "Identity OS: proposed governance workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Governance",
+    "name": "Policy Engine",
+    "description": "Policy Engine: proposed governance workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Governance",
+    "name": "Passport Center",
+    "description": "Passport Center: proposed governance workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Governance",
+    "name": "Security OS",
+    "description": "Security OS: proposed governance workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Governance",
+    "name": "Secrets OS",
+    "description": "Secrets OS: proposed governance workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Governance",
+    "name": "Audit Center",
+    "description": "Audit Center: proposed governance workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Governance",
+    "name": "Permission Matrix",
+    "description": "Permission Matrix: proposed governance workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Governance",
+    "name": "Registry OS",
+    "description": "Registry OS: proposed governance workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Governance",
+    "name": "Configuration OS",
+    "description": "Configuration OS: proposed governance workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Ecosystem",
+    "name": "Capability Cloud",
+    "description": "Capability Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Ecosystem",
+    "name": "Integration Exchange",
+    "description": "Publish approved reusable components with versioned contracts and access controls."
+  },
+  {
+    "group": "Ecosystem",
+    "name": "API Exchange",
+    "description": "API Exchange: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Ecosystem",
+    "name": "Partner Portal",
+    "description": "Partner Portal: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Ecosystem",
+    "name": "Partner OS",
+    "description": "Partner OS: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Ecosystem",
+    "name": "Assembly Engine",
+    "description": "Assembly Engine: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Ecosystem",
+    "name": "Booking Cloud",
+    "description": "Booking Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Ecosystem",
+    "name": "Customer Cloud",
+    "description": "Customer Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Ecosystem",
+    "name": "Service Cloud",
+    "description": "Service Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Ecosystem",
+    "name": "Dispatch Cloud",
+    "description": "Dispatch Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Ecosystem",
+    "name": "Advertising Cloud",
+    "description": "Advertising Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Ecosystem",
+    "name": "Commerce Cloud",
+    "description": "Commerce Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Ecosystem",
+    "name": "Payment Cloud",
+    "description": "Payment Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Ecosystem",
+    "name": "Communication Cloud",
+    "description": "Communication Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Ecosystem",
+    "name": "Location Cloud",
+    "description": "Location Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Ecosystem",
+    "name": "Intelligence Cloud",
+    "description": "Intelligence Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Ecosystem",
+    "name": "Partner Cloud",
+    "description": "Partner Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Ecosystem",
+    "name": "Inventory Cloud",
+    "description": "Inventory Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Ecosystem",
+    "name": "Referral Cloud",
+    "description": "Referral Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Ecosystem",
+    "name": "Identity Cloud",
+    "description": "Identity Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Ecosystem",
+    "name": "Analytics Cloud",
+    "description": "Analytics Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+  },
+  {
+    "group": "Ecosystem",
+    "name": "Device Cloud",
+    "description": "Device Cloud: proposed ecosystem workspace with resource inspection, permissions, configuration, documentation and activity history."
+  }
+]
