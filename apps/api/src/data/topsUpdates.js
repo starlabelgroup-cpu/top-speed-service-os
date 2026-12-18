@@ -1129,6 +1129,10 @@ function seed() {
   // flagship's live CocoCane page as the public reference — repoint
   // when the Owner publishes the shop or buys a domain.
   const COCO = TS + '/cococane-site';
+  // CocoCane Express (Owner directive 2026-12-18 17:13 EST): the
+  // express order-ahead front door, live on FreshRoute — CocoCane's
+  // own ecosystem — at /express/. Its creative lands there.
+  const COCO_EXPRESS = 'https://freshroute-three.vercel.app/express/';
   const au3Seeds = [
     {
       id: 'au-coco-shop', key: 'au-coco-shop',
@@ -1210,6 +1214,23 @@ function seed() {
       priority: 68, status: 'active', startsAt: null, endsAt: null,
       seed: true, house: true, flywheelDraftId: null,
       seedNote: 'Ad Updates CocoCane set (2026-12-18): sugarcane sticks ($7/bundle) and coconut meat ($7/container) at the Owner published prices. No stock or availability claim.',
+    },
+    {
+      id: 'au-coco-express', key: 'au-coco-express',
+      title: 'Ad Updates — CocoCane Express order-ahead (separate business set)',
+      eyebrow: 'COCOCANE EXPRESS', brand: 'COCOCANE',
+      headline: 'Order ahead, skip the wait',
+      subline: 'Coconut water & cane juice for pickup or delivery — the desk confirms every request.',
+      ctaText: 'Order on Express', ctaUrl: COCO_EXPRESS,
+      image: { url: 'https://top-speed-service-os.vercel.app/api/v1/app/platform-images/cococane-juice.webp', alt: 'CocoCane coconut and sugarcane juice', source: 'library' },
+      video: null,
+      doors: ['customer'],
+      placements: ['home', 'footer', 'pulsestream-display'],
+      layouts: ALL_LAYOUTS,
+      surfaces: ['cococane'], excludeSurfaces: [], cities: [], counties: [],
+      priority: 68, status: 'active', startsAt: null, endsAt: null,
+      seed: true, house: true, flywheelDraftId: null,
+      seedNote: 'Ad Updates CocoCane set (2026-12-18): CocoCane Express, the order-ahead front door live on FreshRoute at /express/ (Owner directive 17:13 EST). Separate business; CocoCane colours via the embed tu-coco treatment. Lands on the Express page itself. Surface-gated to cococane hostnames like the rest of the set — registry-ready. No prices in copy, no stock or availability claim.',
     },
   ];
   for (const a of au3Seeds) {
