@@ -7,9 +7,9 @@
 <link rel="icon" href="data:,">
 <link rel="apple-touch-icon" href="https://top-speed-service-os.vercel.app/api/v1/app/icons/speedy-192.png">
 <link rel="manifest" href="/tech/manifest.webmanifest">
-<meta name="theme-color" content="#0A265C">
+<meta name="theme-color" content="#071d47">
 <style>
-:root{--navy:#0A265C;--navy2:#04122e;--red:#E8112D;--green:#1F9D55;--ink:#12233d;--soft:#5b6b82;--line:#dbe4f0;--bg:#eef3fa;--card:#fff}
+:root{--navy:#071d47;--navy2:#04122e;--red:#E8112D;--green:#1F9D55;--ink:#12233d;--soft:#5b6b82;--line:#c6d6e9;--bg:#eef3fa;--card:#fff}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 .phone{max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg);display:flex;flex-direction:column;box-shadow:0 0 40px rgba(4,18,46,.18)}
@@ -38,7 +38,7 @@ h2.sec{font-size:15px;margin:4px 0 10px;color:var(--navy)}
 .btn.go{background:var(--green);color:#fff}.btn.no{background:#eef1f6;color:var(--ink)}.btn.navy{background:var(--navy);color:#fff}.btn.red{background:var(--red);color:#fff}
 .steps{display:flex;gap:4px;margin:12px 0}
 .steps div{flex:1;text-align:center;font-size:10px;color:var(--soft)}
-.steps i{display:block;height:6px;border-radius:3px;background:#dbe4f0;margin-bottom:5px}
+.steps i{display:block;height:6px;border-radius:3px;background:#c6d6e9;margin-bottom:5px}
 .steps div.done i{background:var(--green)}.steps div.done{color:var(--ink);font-weight:700}
 .kv{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px dashed var(--line)}
 .kv b{color:var(--navy)}
@@ -77,7 +77,7 @@ nav.tabs .bdg{position:absolute;top:0;right:calc(50% - 16px);background:var(--re
 .ws-tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .ws-pane{display:none}.ws-pane.on{display:block}
 .tp-in{width:100%;padding:9px;border:1.5px solid #D5E2F4;border-radius:9px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
-.tp-lab{font-size:12px;font-weight:800;color:#5A6E94;text-transform:uppercase;letter-spacing:.05em;display:block;margin:12px 0 4px}
+.tp-lab{font-size:12px;font-weight:800;color:#41587c;text-transform:uppercase;letter-spacing:.05em;display:block;margin:12px 0 4px}
 .tp-row{display:flex;gap:6px;flex-wrap:wrap}.tp-row>*{flex:1;min-width:0}
 .tp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:9px;margin:4px 0 8px}
 .tp-grid figure{margin:0}.tp-grid img{width:100%;height:92px;object-fit:cover;border-radius:8px;display:block}
@@ -131,12 +131,12 @@ select.tp-in{appearance:auto}
 .sheet.on{transform:translateY(0)}
 @media(min-width:760px){.sheet{left:50%;right:auto;width:520px;margin-left:-260px;border-radius:18px;bottom:18px}}
 .sheet-grab{width:44px;height:5px;border-radius:3px;background:var(--line,#d7dee9);margin:2px auto 8px}
-.sheet-sec{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--soft,#5A6E94);margin:14px 2px 6px;text-transform:uppercase}
+.sheet-sec{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--soft,#41587c);margin:14px 2px 6px;text-transform:uppercase}
 .sheet-item{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line,#e3e9f2);padding:11px 2px;font:inherit;cursor:pointer;color:var(--ink,#12233f)}
 .sheet-item:last-child{border-bottom:0}
 .sheet-item .grow{flex:1}
-.sheet-item small{display:block;color:var(--soft,#5A6E94);font-size:12px;margin-top:1px}
-.sheet-item .chev{color:var(--soft,#5A6E94);font-weight:700}
+.sheet-item small{display:block;color:var(--soft,#41587c);font-size:12px;margin-top:1px}
+.sheet-item .chev{color:var(--soft,#41587c);font-weight:700}
 .tile.tap{cursor:pointer;text-align:left;font:inherit;width:100%}
 button.tile.tap{background:var(--card,#fff);border:1px solid var(--line,#e3e9f2)}
 .kv.tap{cursor:pointer;width:100%;background:none;border:0;border-bottom:1px solid var(--line,#e3e9f2);font:inherit;text-align:left}
@@ -155,6 +155,7 @@ button.tile.tap{background:var(--card,#fff);border:1px solid var(--line,#e3e9f2)
 .set-check input{width:18px;height:18px}
 </style>
 <script src="/google-tag.js"></script><script src="/legal-gate.js"></script><link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/gloss.css">
 </head>
 <body class="signedout">
 <div class="phone">
@@ -185,7 +186,7 @@ button.tile.tap{background:var(--card,#fff);border:1px solid var(--line,#e3e9f2)
     <div class="tch-sec">ACCOUNT</div>
     <button class="tch-item" type="button" onclick="tchAvail()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span class="grow">Availability<small>Uses the Available / Offline switch in the header</small></span></button>
     <button class="tch-item" type="button" onclick="tchSettings()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><circle cx="12" cy="12" r="3.1"/><path d="M12 2.8l1.4 2.5M12 21.2l-1.4-2.5M2.8 12l2.5-1.4M21.2 12l-2.5 1.4M5.2 5.2l2.3 1M18.8 18.8l-2.3-1M18.8 5.2l-2.3 1M5.2 18.8l2.3-1"/></svg><span class="grow">Settings</span></button>
-    <a class="tch-item" href="/academy"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 8l8-4.5L20 8v8l-8 4.5L4 16z"/><path d="M4 8l8 4.5L20 8M12 12.5v8" stroke="#E8322E"/></svg><span class="grow">Training Academy<small>Your courses — you enter as a trainee</small></span></a>
+    <a class="tch-item" href="/academy"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 8l8-4.5L20 8v8l-8 4.5L4 16z"/><path d="M4 8l8 4.5L20 8M12 12.5v8" stroke="#d61f26"/></svg><span class="grow">Training Academy<small>Your courses — you enter as a trainee</small></span></a>
     <a class="tch-item" href="tel:+18444607038"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M5 3.8h3.6l1.3 4.1-2 1.7a13.8 13.8 0 0 0 6.5 6.5l1.7-2 4.1 1.3v3.6l-2 1.9A17 17 0 0 1 3.1 5.9z"/></svg><span class="grow">Support — Call dispatch<small>844-460-7038 · Mon–Fri 8am–7pm</small></span></a>
     <button class="tch-item" type="button" onclick="techSignOut()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M14 4h5.5v16H14M10.5 8L5 12l5.5 4M5 12h11"/></svg><span class="grow">Sign out</span></button>
   </aside>
@@ -334,12 +335,12 @@ button.tile.tap{background:var(--card,#fff);border:1px solid var(--line,#e3e9f2)
     </section>
   </main>
   <nav class="tabs">
-    <button class="on" data-tab="today" type="button"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M7.5 4.5h9l2 2v15h-13v-15z"/><path d="M9.5 4.5l1-1.8h3l1 1.8" stroke="#E8322E"/><path d="M9 10.5h6M9 14h6M9 17.5h3.6"/></svg> Today</button>
-    <button data-tab="offers" type="button"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 4.5h16V15l-2.6 4.5H6.6L4 15z"/><path d="M12 7v6.4M9 10.6l3 3 3-3M4 15h5l1.2 1.8h3.6L15 15h5" stroke="#E8322E"/><circle cx="12" cy="13.4" r="1.2" fill="currentColor" stroke="none"/></svg> Offers<span class="bdg" id="offerBdg">2</span></button>
+    <button class="on" data-tab="today" type="button"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M7.5 4.5h9l2 2v15h-13v-15z"/><path d="M9.5 4.5l1-1.8h3l1 1.8" stroke="#d61f26"/><path d="M9 10.5h6M9 14h6M9 17.5h3.6"/></svg> Today</button>
+    <button data-tab="offers" type="button"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 4.5h16V15l-2.6 4.5H6.6L4 15z"/><path d="M12 7v6.4M9 10.6l3 3 3-3M4 15h5l1.2 1.8h3.6L15 15h5" stroke="#d61f26"/><circle cx="12" cy="13.4" r="1.2" fill="currentColor" stroke="none"/></svg> Offers<span class="bdg" id="offerBdg">2</span></button>
     <button data-tab="job" type="button"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M14.7 6.3a4.4 4.4 0 0 1 5.9-4L18 4.9l2.3 2.3 2.7-2.6a4.4 4.4 0 0 1-5.9 5.2L8 18.9a2 2 0 0 1-2.9 0l-1.2-1.2a2 2 0 0 1 0-2.9z" transform="translate(-1.2 .6) scale(.94)"/></svg> Job</button>
-    <button data-tab="plug" type="button"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M9 2.8v5M15 2.8v5" stroke="#E8322E"/><path d="M6.5 7.8h11V13a5.5 5.5 0 0 1-11 0z"/><path d="M12 18.5V21"/></svg> Plug</button>
-    <button data-tab="parts" type="button"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 3.5l7.5 4.2v8.6L12 20.5l-7.5-4.2V7.7z"/><path d="M4.5 7.7L12 12l7.5-4.3M12 12v8.5" stroke="#E8322E"/></svg> Parts</button>
-    <button data-tab="more" type="button"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/><path d="M18.2 5.4l1.1 1.1-1.1 1.1-1.1-1.1z" fill="#E8322E" stroke="none"/><path d="M5.8 16.4l1.1 1.1-1.1 1.1-1.1-1.1z" fill="#E8322E" stroke="none"/></svg> More</button>
+    <button data-tab="plug" type="button"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M9 2.8v5M15 2.8v5" stroke="#d61f26"/><path d="M6.5 7.8h11V13a5.5 5.5 0 0 1-11 0z"/><path d="M12 18.5V21"/></svg> Plug</button>
+    <button data-tab="parts" type="button"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 3.5l7.5 4.2v8.6L12 20.5l-7.5-4.2V7.7z"/><path d="M4.5 7.7L12 12l7.5-4.3M12 12v8.5" stroke="#d61f26"/></svg> Parts</button>
+    <button data-tab="more" type="button"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/><path d="M18.2 5.4l1.1 1.1-1.1 1.1-1.1-1.1z" fill="#d61f26" stroke="none"/><path d="M5.8 16.4l1.1 1.1-1.1 1.1-1.1-1.1z" fill="#d61f26" stroke="none"/></svg> More</button>
   </nav>
 </div>
 <div class="sheet-back" id="moreBack" onclick="moreSheetClose()"></div>
@@ -515,7 +516,7 @@ function setSave(){
     _setProfile=j.data||_setProfile;
     if(m){ m.innerHTML=''; var ic=document.createElement('span'); ic.innerHTML=ICO_CHECK; m.appendChild(ic); m.appendChild(document.createTextNode(' Settings saved — the office sees the same record.')); m.style.color='#0f7a3d'; }
     toast('Settings saved', ICO_CHECK);
-  }).catch(function(e){ if(m){ m.textContent='Could not save: '+(e.message||'error'); m.style.color='#c2262e'; } });
+  }).catch(function(e){ if(m){ m.textContent='Could not save: '+(e.message||'error'); m.style.color='#ab1f28'; } });
 }
 </script>
 <script>
@@ -523,7 +524,7 @@ const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 /* Toast discipline: msg is ALWAYS inserted as a text node, so job/customer data can never
    become markup. Icons travel only via the optional 2nd argument and must be one of this
    file's own static ICO_* SVG strings, parsed as markup inside a wrapper span. */
-const ICO_ACCEPT='<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 12.4l2.8 2.8L16.4 9.4" stroke="#E8322E"/></svg>';
+const ICO_ACCEPT='<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 12.4l2.8 2.8L16.4 9.4" stroke="#d61f26"/></svg>';
 function toast(m,icon){const t=$('#toast');t.innerHTML='';if(icon){const ic=document.createElement('span');ic.innerHTML=icon;t.appendChild(ic);t.appendChild(document.createTextNode(' '))}t.appendChild(document.createTextNode(m));t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
 function go(tab){
   if(tab==='more'){ moreSheetOpen(); return; }
@@ -552,7 +553,7 @@ $$('#offerList .offer').forEach(card=>{
   });
   card.querySelector('[data-decline]').addEventListener('click',()=>{card.remove();offers--;syncOffers();toast('Offer declined — dispatch will re-match it')});
 });
-const stages=['I\'ve arrived','Start work','Complete job','Completed <svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.8l5.2 5.2L20 6.8"/><circle cx="19" cy="17.5" r="1.15" fill="#E8322E" stroke="none"/></svg>'];let stage=0;
+const stages=['I\'ve arrived','Start work','Complete job','Completed <svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.8l5.2 5.2L20 6.8"/><circle cx="19" cy="17.5" r="1.15" fill="#d61f26" stroke="none"/></svg>'];let stage=0;
 let avail=true;
 $('#availBtn').addEventListener('click',()=>{avail=!avail;$('#availDot').style.background=avail?'#37d67a':'#e8112d';$('#availTxt').textContent=avail?'Available for offers':'Offline — offers paused';$('#availBtn').textContent=avail?'Go offline':'Go available';toast(avail?'You are available for offers':'You are offline')});
 </script>
@@ -795,7 +796,7 @@ function jobStatus(id, action){
   if(action==='EN_ROUTE'){ var eta=document.getElementById('eta-'+id).value; if(eta) payload.etaMinutes=parseInt(eta,10); }
   tFetch('/provider/assignments/'+id+'/job-status',{method:'POST',body:JSON.stringify(payload)})
     .then(function(){ if(m){ m.textContent=({'EN_ROUTE':'Customer tracking updated \u2014 technician en route','ARRIVED':'Customer tracking updated \u2014 arrived on site','DIAGNOSIS_STARTED':'Customer tracking updated \u2014 diagnosis started','ESTIMATE_APPROVED':'Customer tracking updated \u2014 estimate approved','WORK_STARTED':'Job marked in progress \u2014 repair underway.','AWAITING_PARTS':'Job marked awaiting parts \u2014 saved to the job record.','AWAITING_DIAGNOSIS':'Job marked awaiting diagnosis \u2014 saved to the job record.'}[action]||'Job updated.'); m.style.color='#0f7a3d'; } })
-    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Could not update tracking'); m.style.color='#c2262e'; } });
+    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Could not update tracking'); m.style.color='#ab1f28'; } });
 }
 var locWatch = {};
 function locShare(id, btn){
@@ -804,19 +805,19 @@ function locShare(id, btn){
     try{ navigator.geolocation.clearWatch(locWatch[id]); }catch(e){}
     locWatch[id]=null;
     btn.innerHTML=ICO_NAV+' Share live location';
-    if(m){ m.textContent='Location sharing off.'; m.style.color='#5A6E94'; }
+    if(m){ m.textContent='Location sharing off.'; m.style.color='#41587c'; }
     return;
   }
-  if(!navigator.geolocation){ if(m){ m.innerHTML=ICO_WARN+' This device cannot share location.'; m.style.color='#c2262e'; } return; }
+  if(!navigator.geolocation){ if(m){ m.innerHTML=ICO_WARN+' This device cannot share location.'; m.style.color='#ab1f28'; } return; }
   var last=0;
   locWatch[id]=navigator.geolocation.watchPosition(function(pos){
     var now=Date.now(); if(now-last<20000) return; last=now;
     tFetch('/provider/assignments/'+id+'/location',{method:'POST',body:JSON.stringify({lat:pos.coords.latitude,lng:pos.coords.longitude,accuracy:pos.coords.accuracy})})
       .then(function(){ if(m){ m.innerHTML=ICO_CHECK+' Live location on \u2014 your customer can see you in Track My Tech while you are en route.'; m.style.color='#0f7a3d'; } })
-      .catch(function(e){ if(m){ m.textContent=''+(e.message||'Location update failed'); m.style.color='#c2262e'; } });
-  }, function(){ if(m){ m.innerHTML=ICO_WARN+' Location permission is needed to share.'; m.style.color='#c2262e'; } }, {enableHighAccuracy:true, maximumAge:15000});
+      .catch(function(e){ if(m){ m.textContent=''+(e.message||'Location update failed'); m.style.color='#ab1f28'; } });
+  }, function(){ if(m){ m.innerHTML=ICO_WARN+' Location permission is needed to share.'; m.style.color='#ab1f28'; } }, {enableHighAccuracy:true, maximumAge:15000});
   btn.innerHTML=ICO_STOP+' Stop sharing location';
-  if(m){ m.textContent='Sharing live location for this job\u2026'; m.style.color='#5A6E94'; }
+  if(m){ m.textContent='Sharing live location for this job\u2026'; m.style.color='#41587c'; }
 }
 function aiNotePreview(id){
   var raw=document.getElementById('ainote-'+id).value.trim();
@@ -830,7 +831,7 @@ function aiNotePreview(id){
         '<b>Job note:</b> '+escT(st.note) +
         (st.parts_used&&st.parts_used.length?'<br><b>Parts used:</b> '+st.parts_used.map(escT).join(', '):'') +
         (st.next_step?'<br><b>Next step:</b> '+escT(st.next_step):'') +
-        '<br><b>Status suggestion:</b> '+escT(st.status_suggestion)+' <span style="color:#5A6E94">(advisory \u2014 the status buttons still rule)</span>' +
+        '<br><b>Status suggestion:</b> '+escT(st.status_suggestion)+' <span style="color:#41587c">(advisory \u2014 the status buttons still rule)</span>' +
         '<div class="btnrow" style="margin-top:8px;"><button class="btn go" type="button" onclick="aiNoteSave(\''+id+'\')">Save to job</button></div></div>';
     })
     .catch(function(e){ slot.innerHTML='<p class="note">'+ICO_WARN+' '+(e.message||'The draft could not be built')+' \u2014 your words are still in the box above.</p>'; });
@@ -901,17 +902,17 @@ function techSpeedyAsk(){
 var _wsView=null, _wsId=null, _wsTab='details';
 var WS_STAGES=['Received','Confirmed','Assigned','En route','Arrived','Diagnosis','Quote OK','Completed'];
 var WS_STAGE_LABELS=['Request received','Appointment confirmed','Technician assigned','Technician en route','Technician arrived','Diagnosis in progress','Estimate approved','Repair completed'];
-var ICO_CALL='<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5 3.8h3.6l1.3 4.1-2 1.7a13.8 13.8 0 0 0 6.5 6.5l1.7-2 4.1 1.3v3.6l-2 1.9A17 17 0 0 1 3.1 5.9z"/><path d="M15.8 3.6l4.8 4.8M15.8 7.2l2.2 2.2" stroke="#E8322E"/></svg>';
-var ICO_TEXT='<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M6 3.5h12l2 2v7l-2 2h-5l-4.6 3.9v-3.9H6l-2-2v-7z"/><path d="M7.6 9.3h.01M12 9.3h.01M16.4 9.3h.01" stroke-width="2.6" stroke="#E8322E"/></svg>';
-var ICO_NAV='<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.4" r="1.2" fill="#E8322E" stroke="none"/></svg>';
-var ICO_BOLT='<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M13 2.5L4.5 13.5H11l-1.2 8L19 10h-6.5z" stroke="#E8322E"/></svg>';
-var ICO_SPARK='<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9z"/><circle cx="12" cy="11" r="1" fill="#E8322E" stroke="none"/></svg>';
-var ICO_VAN='<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3 15.5l1.6-4.4A2 2 0 0 1 6.5 9.7h3.1l1.8-2.4h5.4l2.6 3.4 1.6 4.8M3 15.5h18M3 15.5a2.4 2.4 0 0 0 2.4 2.4h1M21 15.5a2.4 2.4 0 0 1-2.4 2.4h-1"/><circle cx="7.6" cy="17.9" r="1.8"/><circle cx="16.4" cy="17.9" r="1.8"/><path d="M11.3 9.7h6" stroke="#E8322E"/></svg>';
-var ICO_SEARCH='<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M15.8 15.8L20.5 20.5" stroke="#E8322E"/></svg>';
-var ICO_CHECK='<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 12.8l5.2 5.2L20 6.8"/><circle cx="19" cy="17.5" r="1.15" fill="#E8322E" stroke="none"/></svg>';
-var ICO_CLOCK='<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.8V12l3 2" stroke="#E8322E"/></svg>';
+var ICO_CALL='<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5 3.8h3.6l1.3 4.1-2 1.7a13.8 13.8 0 0 0 6.5 6.5l1.7-2 4.1 1.3v3.6l-2 1.9A17 17 0 0 1 3.1 5.9z"/><path d="M15.8 3.6l4.8 4.8M15.8 7.2l2.2 2.2" stroke="#d61f26"/></svg>';
+var ICO_TEXT='<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M6 3.5h12l2 2v7l-2 2h-5l-4.6 3.9v-3.9H6l-2-2v-7z"/><path d="M7.6 9.3h.01M12 9.3h.01M16.4 9.3h.01" stroke-width="2.6" stroke="#d61f26"/></svg>';
+var ICO_NAV='<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.4" r="1.2" fill="#d61f26" stroke="none"/></svg>';
+var ICO_BOLT='<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M13 2.5L4.5 13.5H11l-1.2 8L19 10h-6.5z" stroke="#d61f26"/></svg>';
+var ICO_SPARK='<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9z"/><circle cx="12" cy="11" r="1" fill="#d61f26" stroke="none"/></svg>';
+var ICO_VAN='<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3 15.5l1.6-4.4A2 2 0 0 1 6.5 9.7h3.1l1.8-2.4h5.4l2.6 3.4 1.6 4.8M3 15.5h18M3 15.5a2.4 2.4 0 0 0 2.4 2.4h1M21 15.5a2.4 2.4 0 0 1-2.4 2.4h-1"/><circle cx="7.6" cy="17.9" r="1.8"/><circle cx="16.4" cy="17.9" r="1.8"/><path d="M11.3 9.7h6" stroke="#d61f26"/></svg>';
+var ICO_SEARCH='<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M15.8 15.8L20.5 20.5" stroke="#d61f26"/></svg>';
+var ICO_CHECK='<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 12.8l5.2 5.2L20 6.8"/><circle cx="19" cy="17.5" r="1.15" fill="#d61f26" stroke="none"/></svg>';
+var ICO_CLOCK='<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.8V12l3 2" stroke="#d61f26"/></svg>';
 var ICO_CAM='<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5.5 8h13v10.5h-13z"/><path d="M9.5 8L11 5.8h2L14.5 8"/><circle cx="12" cy="13.2" r="2.8"/></svg>';
-var ICO_WARN='<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 4L21 19.5H3z"/><path d="M12 10v4.2" stroke="#E8322E"/><circle cx="12" cy="16.8" r="1.05" fill="#E8322E" stroke="none"/></svg>';
+var ICO_WARN='<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 4L21 19.5H3z"/><path d="M12 10v4.2" stroke="#d61f26"/><circle cx="12" cy="16.8" r="1.05" fill="#d61f26" stroke="none"/></svg>';
 var ICO_STOP='<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11"/></svg>';
 function wsTime(at){ try{ return new Date(at).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}); }catch(e){ return ''; } }
 function openWorkspace(id){
@@ -1037,11 +1038,11 @@ function tpDiagSave(id){
     safetyConfirmed:document.getElementById('dg-safety').checked
   };
   if(body.symptoms.length<3||body.confirmedFault.length<3||body.recommendedRepair.length<3){
-    if(m){ m.textContent='Symptoms, the confirmed fault, and the recommended repair are all required.'; m.style.color='#c2262e'; } return;
+    if(m){ m.textContent='Symptoms, the confirmed fault, and the recommended repair are all required.'; m.style.color='#ab1f28'; } return;
   }
   tFetch('/provider/assignments/'+id+'/diagnosis',{method:'POST',body:JSON.stringify(body)})
     .then(function(){ toast('Diagnosis saved to the job record', ICO_CHECK); wsReload(id,'diagnosis'); })
-    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Could not save the diagnosis'); m.style.color='#c2262e'; } });
+    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Could not save the diagnosis'); m.style.color='#ab1f28'; } });
 }
 function tpPhotosPane(view, id){
   var cats=[['BEFORE','Before'],['DURING','During'],['AFTER','After']];
@@ -1074,7 +1075,7 @@ function tpJobQr(id){
     window._jobQr={ svg:d.svg||'', ref:d.referenceCode||'', url:d.url||'' };
     box.innerHTML='<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:10px"><div style="width:150px;height:150px;background:#fff;border:1px solid #D5E2F4;border-radius:10px;padding:6px;box-sizing:border-box">'+(d.svg||'')+'</div><div><div style="font-weight:800;font-size:17px">'+escT(d.referenceCode||'')+'</div><p class="note" style="margin:4px 0 8px">Scan with Appliance Plug to attach<br>photos to this job.</p><button class="btn red" type="button" onclick="tpJobQrPrint()">Print this QR</button></div></div>';
     var svgEl=box.querySelector('svg'); if(svgEl){ svgEl.style.width='100%'; svgEl.style.height='100%'; svgEl.style.display='block'; }
-  }).catch(function(e){ box.innerHTML='<p class="note" style="margin:8px 0 0;color:#C2262E">'+escT(e.message||'Could not load the job QR')+'</p>'; });
+  }).catch(function(e){ box.innerHTML='<p class="note" style="margin:8px 0 0;color:#ab1f28">'+escT(e.message||'Could not load the job QR')+'</p>'; });
 }
 function tpJobQrPrint(){
   var q=window._jobQr||{}; if(!q.svg){ return; }
@@ -1109,7 +1110,7 @@ function tpPhotoCam(){
 }
 function tpPhotoSave(id){
   var m=document.getElementById('ph-msg');
-  if(!window._tpPhotoData){ if(m){ m.textContent='Choose a photo first.'; m.style.color='#c2262e'; } return; }
+  if(!window._tpPhotoData){ if(m){ m.textContent='Choose a photo first.'; m.style.color='#ab1f28'; } return; }
   var body={ category:document.getElementById('ph-cat').value, dataUrl:window._tpPhotoData, caption:document.getElementById('ph-cap').value.trim()||null };
   tFetch('/provider/assignments/'+id+'/photos',{method:'POST',body:JSON.stringify(body)})
     .then(function(){ window._tpPhotoData=null; toast('Photo saved to the job record', ICO_CHECK); wsReload(id,'photos'); })
@@ -1123,13 +1124,13 @@ function tpPhotoSave(id){
             m.textContent = r.queued
               ? 'You are offline — this photo is in the upload queue and will be saved to the job when you reconnect.'
               : 'Could not save the photo, and the upload queue is full — keep this screen open and retry when you reconnect.';
-            m.style.color = r.queued ? '#0f7a3d' : '#c2262e';
+            m.style.color = r.queued ? '#0f7a3d' : '#ab1f28';
           }
           if(r.queued){ window._tpPhotoData=null; }
         });
         return;
       }
-      if(m){ m.textContent=''+(e.message||'Could not save the photo'); m.style.color='#c2262e'; }
+      if(m){ m.textContent=''+(e.message||'Could not save the photo'); m.style.color='#ab1f28'; }
     });
 }
 function tpPhotoRemove(id, photoId){
@@ -1251,7 +1252,7 @@ function tpEstSave(id){
   if(laborEl) body.laborCents=Math.round(parseFloat(laborEl.value||'0')*100)||0;
   tFetch('/provider/assignments/'+id+'/estimate',{method:'POST',body:JSON.stringify(body)})
     .then(function(j){ toast('Estimate saved — total '+tpMoney(j.data.estimate.totalCents), ICO_CHECK); wsReload(id,'estimate'); })
-    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Could not save the estimate'); m.style.color='#c2262e'; } });
+    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Could not save the estimate'); m.style.color='#ab1f28'; } });
 }
 function tpAuthSave(id){
   var m=document.getElementById('auth-msg');
@@ -1262,7 +1263,7 @@ function tpAuthSave(id){
   };
   tFetch('/provider/assignments/'+id+'/estimate/authorize',{method:'POST',body:JSON.stringify(body)})
     .then(function(){ toast('Authorization recorded — the customer tracking shows Quote OK', ICO_CHECK); wsReload(id,'estimate'); })
-    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Could not record the authorization'); m.style.color='#c2262e'; } });
+    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Could not record the authorization'); m.style.color='#ab1f28'; } });
 }
 function tpVanPane(id){
   return '<div class="card"><h3 style="font-size:14px;color:var(--navy)">Van stock — parts on your truck</h3>'+
@@ -1290,7 +1291,7 @@ function wsVanLoad(id){
   }).catch(function(e){ body.innerHTML='<p class="note" style="margin:0">Van stock unavailable: '+escT(e.message)+'</p>'; });
 }
 function tpVanMsg(text, ok){
-  var m=document.getElementById('van-msg'); if(m){ m.textContent=text; m.style.color=ok?'#0f7a3d':'#c2262e'; }
+  var m=document.getElementById('van-msg'); if(m){ m.textContent=text; m.style.color=ok?'#0f7a3d':'#ab1f28'; }
 }
 function tpVanSet(partId){
   var q=parseInt(document.getElementById('van-qty-'+partId).value,10);
@@ -1372,17 +1373,17 @@ function tpPayPane(view, id){
 function tpReceiptSave(id){
   var m=document.getElementById('rc-msg');
   var amt=Math.round(parseFloat(document.getElementById('rc-amt').value||'0')*100);
-  if(!amt||amt<1){ if(m){ m.textContent='Enter the amount received.'; m.style.color='#c2262e'; } return; }
+  if(!amt||amt<1){ if(m){ m.textContent='Enter the amount received.'; m.style.color='#ab1f28'; } return; }
   var body={ method:document.getElementById('rc-method').value, amountCents:amt, note:document.getElementById('rc-note').value.trim()||null };
   tFetch('/provider/assignments/'+id+'/receipts',{method:'POST',body:JSON.stringify(body)})
     .then(function(j){ toast('Receipt recorded — balance due '+tpMoney(j.data.payments.balanceDueCents), ICO_CHECK); wsReload(id,'pay'); })
-    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Could not record the receipt'); m.style.color='#c2262e'; } });
+    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Could not record the receipt'); m.style.color='#ab1f28'; } });
 }
 function tpComplete(id){
   var m=document.getElementById('cp-msg');
   tFetch('/provider/assignments/'+id+'/complete',{method:'POST',body:JSON.stringify({})})
     .then(function(){ toast('Job completed — quality gate passed', ICO_CHECK); if(window.loadTech) loadTech(); wsReload(id,'pay'); })
-    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Could not complete the job'); m.style.color='#c2262e'; } });
+    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Could not complete the job'); m.style.color='#ab1f28'; } });
 }
 /* Today-list fast filtering (guide module 1): chips + search over the
    live assignments already on the device — no extra requests. */
@@ -1456,7 +1457,7 @@ function wsRender(){
       '<p class="note">Parts and materials are extra, on the written quote. No work starts without the customer\u2019s approved written quote — once they approve it, record it with the “Estimate approved” button above. This app does not build or send estimates; the quote is prepared after diagnosis.</p>';
   }
   var speedyBox='<div style="border-top:1px dashed #D5E2F4; padding-top:10px; margin-top:4px;">' +
-    '<label style="font-size:12px; font-weight:800; color:#5A6E94; text-transform:uppercase; letter-spacing:.05em;">AI job update — dictate it, review the draft, save it</label>' +
+    '<label style="font-size:12px; font-weight:800; color:#41587c; text-transform:uppercase; letter-spacing:.05em;">AI job update — dictate it, review the draft, save it</label>' +
     '<textarea id="ainote-'+id+'" rows="2" placeholder="e.g. Replaced the drain pump, tested two cycles, running fine." style="width:100%; margin-top:6px; border:1.5px solid #D5E2F4; border-radius:10px; padding:9px; font:inherit; font-size:14px;"></textarea>' +
     '<div class="btnrow" style="margin-top:7px;"><button class="btn" type="button" onclick="aiNotePreview(\''+id+'\')">'+ICO_SPARK+' Structure the draft</button></div>' +
     '<div id="ainote-prev-'+id+'" style="margin-top:8px;"></div></div>';
@@ -1469,7 +1470,7 @@ function wsRender(){
     '<button class="ws-act primary" type="button" onclick="wsAskPepper(\''+id+'\')">'+ICO_BOLT+'Ask Pepper</button></div>';
   html+='<div class="card"><p class="demo">Job progress — customer tracking</p>'+stepsHtml+'</div>';
   html+='<div class="card"><p class="demo">Field journey \u2014 Tech Pro workflow</p>'+tpJourneyHtml(view)+'</div>';
-  html+='<div class="card"><label style="font-size:12px; font-weight:800; color:#5A6E94; text-transform:uppercase; letter-spacing:.05em;">Track My Tech — update the customer</label>'+
+  html+='<div class="card"><label style="font-size:12px; font-weight:800; color:#41587c; text-transform:uppercase; letter-spacing:.05em;">Track My Tech — update the customer</label>'+
     '<div class="btnrow" style="margin-top:7px; gap:7px; flex-wrap:wrap;">'+
     '<input id="eta-'+id+'" type="number" min="1" max="600" placeholder="ETA min" style="width:96px; padding:9px; border:1.5px solid #D5E2F4; border-radius:9px; font:inherit; font-size:14px;">'+
     '<button class="btn" type="button" onclick="jobStatus(\''+id+'\',\'EN_ROUTE\')">'+ICO_VAN+' En route</button>'+
@@ -1503,7 +1504,7 @@ function wsRender(){
   html+='<div class="ws-pane" data-pane="photos">'+tpPhotosPane(view,id)+'</div>';
   html+='<div class="ws-pane" data-pane="notes"><div class="card"><h3 style="font-size:14px;color:var(--navy)">Technician notes</h3>'+
     '<div style="margin-top:8px">'+notesHtml+'</div>'+
-    '<label style="font-size:12px; font-weight:800; color:#5A6E94; text-transform:uppercase; letter-spacing:.05em;">Add a note</label>'+
+    '<label style="font-size:12px; font-weight:800; color:#41587c; text-transform:uppercase; letter-spacing:.05em;">Add a note</label>'+
     '<textarea class="ws-note" id="wsnote-'+id+'" rows="3" placeholder="Findings, test readings, parts used, customer conversations…"></textarea>'+
     '<div class="btnrow" style="margin-top:7px;"><button class="btn navy" type="button" onclick="wsSaveNote(\''+id+'\')">Save note to job</button></div>'+
     speedyBox+'</div></div>';
@@ -1619,20 +1620,20 @@ function plugPaneHtml(id, b){
     '<div class="btnrow" style="margin:8px 0"><button class="btn" type="button" style="background:#FFB300;color:#141414" onclick="plugCamOpen(\''+id+'\')">'+ICO_CAM+' Open camera — snap the plate</button><button class="btn no" type="button" onclick="document.getElementById(\'plugFile\').click()">Upload instead</button></div>'+
     '<input id="plugFile" type="file" accept="image/*" capture="environment" style="display:none" onchange="plugSnap(this,\''+id+'\')">'+
     '<div id="plugMsg" style="font-size:13px;margin:2px 0 8px"></div>'+
-    '<label style="font-size:12px;font-weight:800;color:#5A6E94">BRAND</label><input id="plug-brand" style="'+inp+'" value="'+escT(f.brand)+'" oninput="_plugFields.brand=this.value" placeholder="As printed on the plate">'+
-    '<label style="font-size:12px;font-weight:800;color:#5A6E94">MODEL</label><input id="plug-model" style="'+inp+'" value="'+escT(f.model)+'" oninput="_plugFields.model=this.value" placeholder="Character for character">'+
-    '<label style="font-size:12px;font-weight:800;color:#5A6E94">SERIAL</label><input id="plug-serial" style="'+inp+'" value="'+escT(f.serial)+'" oninput="_plugFields.serial=this.value" placeholder="As printed on the plate">'+
-    '<div style="display:flex;gap:8px"><div style="flex:1"><label style="font-size:12px;font-weight:800;color:#5A6E94">TYPE</label><input id="plug-type" style="'+inp+'" value="'+escT(f.type)+'" oninput="_plugFields.type=this.value"></div>'+
-    '<div style="flex:1"><label style="font-size:12px;font-weight:800;color:#5A6E94">FUEL / POWER</label><input id="plug-fuel" style="'+inp+'" value="'+escT(f.fuel)+'" oninput="_plugFields.fuel=this.value" placeholder="Electric, gas…"></div></div>'+
+    '<label style="font-size:12px;font-weight:800;color:#41587c">BRAND</label><input id="plug-brand" style="'+inp+'" value="'+escT(f.brand)+'" oninput="_plugFields.brand=this.value" placeholder="As printed on the plate">'+
+    '<label style="font-size:12px;font-weight:800;color:#41587c">MODEL</label><input id="plug-model" style="'+inp+'" value="'+escT(f.model)+'" oninput="_plugFields.model=this.value" placeholder="Character for character">'+
+    '<label style="font-size:12px;font-weight:800;color:#41587c">SERIAL</label><input id="plug-serial" style="'+inp+'" value="'+escT(f.serial)+'" oninput="_plugFields.serial=this.value" placeholder="As printed on the plate">'+
+    '<div style="display:flex;gap:8px"><div style="flex:1"><label style="font-size:12px;font-weight:800;color:#41587c">TYPE</label><input id="plug-type" style="'+inp+'" value="'+escT(f.type)+'" oninput="_plugFields.type=this.value"></div>'+
+    '<div style="flex:1"><label style="font-size:12px;font-weight:800;color:#41587c">FUEL / POWER</label><input id="plug-fuel" style="'+inp+'" value="'+escT(f.fuel)+'" oninput="_plugFields.fuel=this.value" placeholder="Electric, gas…"></div></div>'+
     '<p class="note">The plate read is a draft — confirm every field against the plate. Wrong model means wrong parts.</p></div>'+
     '<div class="card"><p class="demo" style="color:var(--red)">Step 2 — Find part categories</p>'+
     '<div class="btnrow" style="margin:8px 0"><button class="btn navy" type="button" onclick="plugFind(\''+id+'\')">Find part categories</button></div>'+
     '<div id="plugCands"><p class="note" style="margin:0">Categories appear here with fitment and verify-first notes — never OEM part numbers or prices.</p></div></div>'+
     '<div class="card"><p class="demo" style="color:var(--red)">Step 3 — Order draft for '+escT(b.referenceCode||'this job')+'</p>'+
-    '<label style="font-size:12px;font-weight:800;color:#5A6E94">ROUTE TO</label>'+
+    '<label style="font-size:12px;font-weight:800;color:#41587c">ROUTE TO</label>'+
     '<label class="chk" style="border:0;padding:6px 0"><input type="radio" name="plug-vendor" value="APPLIANCE_PLUS_PARTS_SUPPLY" checked><span style="text-decoration:none">Appliance Plus Parts Supply — Parts Supply OS draft (first)</span></label>'+
     '<label class="chk" style="border:0;padding:6px 0"><input type="radio" name="plug-vendor" value="OTHER_DISTRIBUTOR"><span style="text-decoration:none">Other distributor (second)</span></label>'+
-    '<label style="font-size:12px;font-weight:800;color:#5A6E94">URGENCY</label>'+
+    '<label style="font-size:12px;font-weight:800;color:#41587c">URGENCY</label>'+
     '<select id="plug-urgency" style="'+inp+'"><option value="STANDARD">Standard</option><option value="SAME_DAY">Same-day</option><option value="EMERGENCY">Emergency</option></select>'+
     '<div class="btnrow"><button class="btn go" type="button" onclick="plugCreate(\''+id+'\')">Create order draft</button></div>'+
     '<p class="note">Tick the categories you need in Step 2 first. The draft lands on this job\u2019s record — sending it to Parts Supply OS is the next tap, below.</p></div>'+
@@ -1653,7 +1654,7 @@ function plugOrderCard(o, assignmentId, ctx){
 }
 function plugMsg(m, ok){
   var el=document.getElementById('plugMsg');
-  if(el){ el.textContent=m; el.style.color=ok?'#0f7a3d':'#5A6E94'; }
+  if(el){ el.textContent=m; el.style.color=ok?'#0f7a3d':'#41587c'; }
 }
 function plugSnap(input, id){
   var file=input.files&&input.files[0];
@@ -1917,7 +1918,7 @@ function fpDetailsSave(id, office){
   if(office){ put('source','bd-source'); var seg=document.getElementById('bd-segment'); if(seg) body.segment=seg.value; }
   tFetch('/provider/assignments/'+id+'/job-details'+(office?'/office':''),{method:'PATCH',body:JSON.stringify(body)})
     .then(function(j){ toast('Saved — the office sees this record now ('+((j.data.updated||[]).length)+' fields)', ICO_CHECK); wsReload(id,'details'); })
-    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Could not save'); m.style.color='#c2262e'; } });
+    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Could not save'); m.style.color='#ab1f28'; } });
 }
 function fpPropertySave(id){
   var m=document.getElementById('pf-msg');
@@ -1925,7 +1926,7 @@ function fpPropertySave(id){
   var addr=fpVal('pf-address'); if(addr) body.address=addr;
   tFetch('/provider/assignments/'+id+'/property',{method:'POST',body:JSON.stringify(body)})
     .then(function(){ toast('Property saved to the customer record', ICO_CHECK); wsReload(id,'details'); })
-    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Could not save the property'); m.style.color='#c2262e'; } });
+    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Could not save the property'); m.style.color='#ab1f28'; } });
 }
 </script>
 
@@ -1941,8 +1942,8 @@ function tpAiFillHtml(id){
 function tpAiFill(id){
   var m=document.getElementById('dg-ai-msg');
   var text=fpVal('dg-ai-text');
-  if(text.length<3){ if(m){ m.textContent='Describe the job first.'; m.style.color='#c2262e'; } return; }
-  if(m){ m.textContent='Drafting the form…'; m.style.color='#5A6E94'; }
+  if(text.length<3){ if(m){ m.textContent='Describe the job first.'; m.style.color='#ab1f28'; } return; }
+  if(m){ m.textContent='Drafting the form…'; m.style.color='#41587c'; }
   tFetch('/provider/assignments/'+id+'/ai-diagnosis/preview',{method:'POST',body:JSON.stringify({text:text})})
     .then(function(j){
       var d=j.data.draft||{};
@@ -1958,7 +1959,7 @@ function tpAiFill(id){
       }
       if(m){ m.innerHTML=ICO_CHECK+' Draft filled: '+(filled.length?filled.join(', '):'no fields matched')+'. Review every field below, then tap <b>Save diagnosis to job</b>.'; m.style.color='#0f7a3d'; }
     })
-    .catch(function(e){ if(m){ m.textContent=''+(e.message||'The draft could not be built'); m.style.color='#c2262e'; } });
+    .catch(function(e){ if(m){ m.textContent=''+(e.message||'The draft could not be built'); m.style.color='#ab1f28'; } });
 }
 function tpKbHtml(view){
   var initial=(view.knowledge||[]).map(tpKbRow).join('');
@@ -1988,11 +1989,11 @@ function tpKbSearch(){
 function tpEstFillFromSpeedy(id){
   var m=document.getElementById('est-msg');
   var d=(_wsView&&_wsView.diagnosis)||{};
-  if(m){ m.textContent='Lining up part categories…'; m.style.color='#5A6E94'; }
+  if(m){ m.textContent='Lining up part categories…'; m.style.color='#41587c'; }
   tFetch('/provider/assignments/'+id+'/parts-finder',{method:'POST',body:JSON.stringify({brand:d.applianceBrand||undefined, model:d.model||undefined, applianceType:(_wsView&&_wsView.assignment&&_wsView.assignment.booking&&_wsView.assignment.booking.appliance)||undefined})})
     .then(function(j){
       var cands=j.data.candidates||[];
-      if(!cands.length){ if(m){ m.textContent='No part categories came back for this job — add lines by hand or run the finder in the Parts tab.'; m.style.color='#c2262e'; } return; }
+      if(!cands.length){ if(m){ m.textContent='No part categories came back for this job — add lines by hand or run the finder in the Parts tab.'; m.style.color='#ab1f28'; } return; }
       // Drop the initial blank line if it is untouched.
       var box=document.getElementById('est-lines');
       if(box&&box.children.length===1){ var only=box.children[0]; if(only&&!only.querySelector('.est-d').value.trim()) box.innerHTML=''; }
@@ -2000,7 +2001,7 @@ function tpEstFillFromSpeedy(id){
       tpEstPreview();
       if(m){ m.innerHTML=ICO_CHECK+' AI filled '+cands.length+' part line'+(cands.length===1?'':'s')+' — descriptions only. Enter each quoted price, then Save estimate.'; m.style.color='#0f7a3d'; }
     })
-    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Parts Finder unavailable'); m.style.color='#c2262e'; } });
+    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Parts Finder unavailable'); m.style.color='#ab1f28'; } });
 }
 /* ---------------- Estimate decision + invoice ---------------- */
 function fpDecisionHtml(view, id){
@@ -2013,7 +2014,7 @@ function fpDecisionHtml(view, id){
   if(current&&dec.decision==='APPROVED'){
     h+='<p class="note" style="margin:4px 0 0;color:#157347;font-weight:700">'+ICO_CHECK+' Customer APPROVED estimate v'+e.version+' — '+tpTime(dec.at)+(dec.authorizedByName?' · '+escT(dec.authorizedByName):'')+'</p>';
   } else if(current&&dec.decision==='DECLINED'){
-    h+='<p class="note" style="margin:4px 0 0;color:#c2262e;font-weight:700">Customer DECLINED estimate v'+e.version+' — '+tpTime(dec.at)+(dec.note?' · '+escT(dec.note):'')+'</p>'+
+    h+='<p class="note" style="margin:4px 0 0;color:#ab1f28;font-weight:700">Customer DECLINED estimate v'+e.version+' — '+tpTime(dec.at)+(dec.note?' · '+escT(dec.note):'')+'</p>'+
        '<p class="note" style="margin:4px 0 0">A declined quote stays on the record. Revise the estimate above and save a new version if the customer reconsiders.</p>';
   } else {
     h+='<p class="note" style="margin:4px 0 6px">No decision recorded for estimate v'+e.version+' yet. Record what the customer decided — approval unlocks the invoice.</p>'+
@@ -2039,13 +2040,13 @@ function tpDecision(id, decision){
   var nt=fpVal('dec-note'); if(nt) body.note=nt;
   tFetch('/provider/assignments/'+id+'/estimate/decision',{method:'POST',body:JSON.stringify(body)})
     .then(function(){ toast(decision==='APPROVED'?'Customer approval recorded':'Customer decline recorded — on the job record', ICO_CHECK); wsReload(id,'estimate'); })
-    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Could not record the decision'); m.style.color='#c2262e'; } });
+    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Could not record the decision'); m.style.color='#ab1f28'; } });
 }
 function tpInvoiceGen(id){
   var m=document.getElementById('dec-msg');
   tFetch('/provider/assignments/'+id+'/invoice',{method:'POST',body:JSON.stringify({})})
     .then(function(j){ toast('Invoice generated — '+money0(Math.round(Number(j.data.invoice.total||0)*100)), ICO_CHECK); wsReload(id,'estimate'); })
-    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Could not generate the invoice'); m.style.color='#c2262e'; } });
+    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Could not generate the invoice'); m.style.color='#ab1f28'; } });
 }
 /* ---------------- Review link (Pepper Lists reviews) ---------------- */
 function fpReviewHtml(view, id){
@@ -2085,7 +2086,7 @@ function tpReviewSend(id){
       if(m){ m.innerHTML=ICO_CHECK+(j.data.newlyQueued?' Review request queued in the outbox — it sends through the platform\u2019s real email delivery.':' Already queued at completion — status above is live; nothing was double-sent.'); m.style.color='#0f7a3d'; }
       wsReload(id,'pay');
     })
-    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Could not send the review request'); m.style.color='#c2262e'; } });
+    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Could not send the review request'); m.style.color='#ab1f28'; } });
 }
 /* ---------------- Warranty pane ---------------- */
 function fpWarrantyHtml(view, id){
@@ -2135,22 +2136,22 @@ function fpWarrantyHtml(view, id){
 function tpWarrantySave(id){
   var m=document.getElementById('w-msg');
   var provider=fpVal('w-provider');
-  if(provider.length<2){ if(m){ m.textContent='Enter the warranty provider exactly as the customer\u2019s paperwork names it.'; m.style.color='#c2262e'; } return; }
+  if(provider.length<2){ if(m){ m.textContent='Enter the warranty provider exactly as the customer\u2019s paperwork names it.'; m.style.color='#ab1f28'; } return; }
   var body={ provider:provider, coverage:fpVal('w-coverage')||null, policyNumber:fpVal('w-policy')||null };
   var exp=fpVal('w-expires'); if(exp) body.expiresAt=exp;
   tFetch('/provider/assignments/'+id+'/warranty',{method:'POST',body:JSON.stringify(body)})
     .then(function(){ toast('Warranty coverage recorded on the job', ICO_CHECK); wsReload(id,'warranty'); })
-    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Could not save coverage'); m.style.color='#c2262e'; } });
+    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Could not save coverage'); m.style.color='#ab1f28'; } });
 }
 function tpClaimSave(id){
   var m=document.getElementById('wc-msg');
   var desc=fpVal('wc-desc');
-  if(desc.length<3){ if(m){ m.textContent='Describe the covered failure first.'; m.style.color='#c2262e'; } return; }
+  if(desc.length<3){ if(m){ m.textContent='Describe the covered failure first.'; m.style.color='#ab1f28'; } return; }
   var body={ description:desc, claimNumber:fpVal('wc-number')||null, authorization:fpVal('wc-auth')||null };
   var amt=parseFloat(fpVal('wc-amount')); if(!isNaN(amt)&&amt>0) body.amountCents=Math.round(amt*100);
   tFetch('/provider/assignments/'+id+'/warranty-claims',{method:'POST',body:JSON.stringify(body)})
     .then(function(){ toast('Warranty claim filed on the job record', ICO_CHECK); wsReload(id,'warranty'); })
-    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Could not file the claim'); m.style.color='#c2262e'; } });
+    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Could not file the claim'); m.style.color='#ab1f28'; } });
 }
 function tpClaimStatus(claimId, jobId){
   var sel=document.getElementById('wc-status-'+claimId); if(!sel) return;
@@ -2227,7 +2228,7 @@ function plugStandFilePick(input){
 }
 function plugStandMsg(text, ok){
   var el=document.getElementById('plugStandMsg');
-  if(el){ el.textContent=text; el.style.color=ok?'#0f7a3d':'#5A6E94'; }
+  if(el){ el.textContent=text; el.style.color=ok?'#0f7a3d':'#41587c'; }
 }
 function plugStandRead(dataUrl){
   window._plugPhoto=dataUrl;
@@ -2269,7 +2270,7 @@ function plugStandAttach(){
       toast('Plate photo attached to the job — plate carried into its parts flow', ICO_CHECK);
       openWorkspace(jobId);
     })
-    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Could not attach the photo'); m.style.color='#c2262e'; } });
+    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Could not attach the photo'); m.style.color='#ab1f28'; } });
 }
 /* ---------------- Parts screen ---------------- */
 function partsScreenLoad(){
@@ -2295,10 +2296,10 @@ function partsVanLoad(){
 function pvSet(partId){
   var m=document.getElementById('pv-msg');
   var q=parseInt((document.getElementById('pv-qty-'+partId)||{}).value,10);
-  if(isNaN(q)||q<0){ if(m){ m.textContent='Enter the quantity on the van.'; m.style.color='#c2262e'; } return; }
+  if(isNaN(q)||q<0){ if(m){ m.textContent='Enter the quantity on the van.'; m.style.color='#ab1f28'; } return; }
   tFetch('/provider/van-stock',{method:'POST',body:JSON.stringify({partId:partId, qty:q})})
     .then(function(){ toast('Van stock updated', ICO_CHECK); partsVanLoad(); })
-    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Could not update'); m.style.color='#c2262e'; } });
+    .catch(function(e){ if(m){ m.textContent=''+(e.message||'Could not update'); m.style.color='#ab1f28'; } });
 }
 function pvAdd(){
   var sel=document.getElementById('pv-add-sel'); if(!sel) return;
@@ -2380,7 +2381,7 @@ function earnLoad(){
     if(!d.jobs||!d.jobs.length){ body.innerHTML=head+'<p class="note" style="margin:0">No completed jobs in this period yet. Finished jobs appear here with the value they billed.</p>'; return; }
     body.innerHTML=head+'<table style="width:100%;border-collapse:collapse;font-size:13.5px"><tr><th style="text-align:left;padding:6px 4px;border-bottom:2px solid #D5E2F4">Job</th><th style="text-align:left;padding:6px 4px;border-bottom:2px solid #D5E2F4">Completed</th><th style="text-align:right;padding:6px 4px;border-bottom:2px solid #D5E2F4">Job value</th><th style="text-align:right;padding:6px 4px;border-bottom:2px solid #D5E2F4">Collected</th><th style="text-align:right;padding:6px 4px;border-bottom:2px solid #D5E2F4">Balance</th></tr>'
       +d.jobs.map(function(r){ return '<tr><td style="padding:6px 4px;border-bottom:1px solid #E7EEF8"><b>'+escT(r.referenceCode||'—')+'</b><br><span style="color:#5A6B84">'+escT([r.appliance,r.city].filter(Boolean).join(' · '))+'</span></td><td style="padding:6px 4px;border-bottom:1px solid #E7EEF8">'+escT(r.completedAt?String(r.completedAt).slice(0,10):'—')+'</td><td style="text-align:right;padding:6px 4px;border-bottom:1px solid #E7EEF8">'+(r.jobValueCents==null?'—':tpMoney(r.jobValueCents))+(r.valueBasis==='ESTIMATE'?' <span style="color:#5A6B84">(estimate)</span>':'')+'</td><td style="text-align:right;padding:6px 4px;border-bottom:1px solid #E7EEF8">'+tpMoney(r.collectedCents||0)+'</td><td style="text-align:right;padding:6px 4px;border-bottom:1px solid #E7EEF8">'+(r.balanceCents==null?'—':tpMoney(r.balanceCents))+'</td></tr>'; }).join('')+'</table>';
-  }).catch(function(e){ body.innerHTML='<p class="note" style="margin:0;color:#C2262E">'+escT(e.message||'Could not load your statement')+'</p>'; });
+  }).catch(function(e){ body.innerHTML='<p class="note" style="margin:0;color:#ab1f28">'+escT(e.message||'Could not load your statement')+'</p>'; });
 }
 function claimsLoad(){
   var host=document.getElementById('claimsList'); if(!host||!tTok()) return;
@@ -2441,14 +2442,14 @@ var SHEET_IC={
   cal:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M3.5 5h17v15.5h-17z"/><path d="M3.5 9.8h17M8 3v4M16 3v4"/></svg>',
   clip:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M6 5h12v16H6z"/><path d="M9.5 5V3h5v2"/><path d="M9 10.5h6M9 14h6"/></svg>',
   inbox:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 4.5h16V15l-2.6 4.5H6.6L4 15z"/><path d="M12 7v6.4M9 10.6l3 3 3-3"/></svg>',
-  plus:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><rect x="4" y="4" width="16" height="16"/><path d="M12 8v8M8 12h8" stroke="#E8322E"/></svg>',
+  plus:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><rect x="4" y="4" width="16" height="16"/><path d="M12 8v8M8 12h8" stroke="#d61f26"/></svg>',
   doc:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M6.5 3.5H14L19 8.5V20l-1.5 1.5h-11L5 20V5z"/><path d="M13.5 3.5v5.5H19M8.5 13h7M8.5 16.4h7"/></svg>',
   money:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="6" width="18" height="12"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5h.01M17.5 14.5h.01" stroke-width="2.4"/></svg>',
   plug:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M9 2.8v5M15 2.8v5"/><path d="M6.5 7.8h11V13a5.5 5.5 0 0 1-11 0z"/><path d="M12 18.5V21"/></svg>',
   box:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 3.5l7.5 4.2v8.6L12 20.5l-7.5-4.2V7.7z"/><path d="M4.5 7.7L12 12l7.5-4.3M12 12v8.5"/></svg>',
   shield:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>',
   book:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M5 3.5h13.5L20 5v15.5H5z"/><path d="M8.5 8.5h8M8.5 12h8M8.5 15.5h5"/></svg>',
-  search:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21" stroke="#E8322E"/></svg>',
+  search:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21" stroke="#d61f26"/></svg>',
   bldg:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 21V8l8-5 8 5v13"/><path d="M9.5 21v-6h5v6M4 21h16"/></svg>',
   chart:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 4v16.5h16.5"/><path d="M8.5 16.5v-5M12.5 16.5V8M16.5 16.5v-8.5"/></svg>',
   clock:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
@@ -2632,11 +2633,11 @@ function woSubmit(){
   if(window._woCustomerId){ body.customerId=window._woCustomerId; }
   else {
     var name=woVal('woName'), phone=woVal('woPhone');
-    if(name.length<2||phone.length<7){ if(msg){ msg.textContent='Enter the customer\u2019s name and phone — or pick an existing customer from the search above.'; msg.style.color='#c2262e'; } return; }
+    if(name.length<2||phone.length<7){ if(msg){ msg.textContent='Enter the customer\u2019s name and phone — or pick an existing customer from the search above.'; msg.style.color='#ab1f28'; } return; }
     body.customer={ name:name, phone:phone, email:woVal('woEmail')||undefined };
   }
-  if(body.issue.length<3){ if(msg){ msg.textContent='Describe the issue — a few words the next tech (or the customer) would recognize.'; msg.style.color='#c2262e'; } return; }
-  if(msg){ msg.textContent='Creating the work order…'; msg.style.color='#5A6E94'; }
+  if(body.issue.length<3){ if(msg){ msg.textContent='Describe the issue — a few words the next tech (or the customer) would recognize.'; msg.style.color='#ab1f28'; } return; }
+  if(msg){ msg.textContent='Creating the work order…'; msg.style.color='#41587c'; }
   tFetch('/provider/work-orders',{method:'POST',body:JSON.stringify(body)}).then(function(j){
     var d=j.data||{}; var bk=d.booking||{};
     woClose();
@@ -2648,7 +2649,7 @@ function woSubmit(){
       toast('Work order '+(bk.referenceCode||'')+' created — Service Setters have it in their queue', ICO_CHECK);
       loadTech(); loadDispatchBoard(); go('today');
     }
-  }).catch(function(e){ if(msg){ msg.textContent='Could not create it: '+(e.message||'error'); msg.style.color='#c2262e'; } });
+  }).catch(function(e){ if(msg){ msg.textContent='Could not create it: '+(e.message||'error'); msg.style.color='#ab1f28'; } });
 }
 
 /* ================= INFORMATION SCREENS (Directive 6) ================= */
@@ -2822,7 +2823,7 @@ function twCtaInject(){
     h+='<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><span style="font-size:13px;font-weight:700">Send by:</span>'
       +'<button class="btn '+(twLinkChannel==='SMS'?'navy':'no')+'" type="button" style="flex:0 1 90px" onclick="twSetLinkChannel(\'SMS\')">Text</button>'
       +'<button class="btn '+(twLinkChannel==='EMAIL'?'navy':'no')+'" type="button" style="flex:0 1 90px" onclick="twSetLinkChannel(\'EMAIL\')">Email</button>'
-      +(twLinkChannel==='EMAIL'&&!email?'<span style="font-size:12.5px;color:#c2262e">No email on this job — text it instead.</span>':'')
+      +(twLinkChannel==='EMAIL'&&!email?'<span style="font-size:12.5px;color:#ab1f28">No email on this job — text it instead.</span>':'')
       +'</div>';
     h+='<div class="btnrow">'
       +'<button class="btn no" type="button" onclick="twSendLink(\'BOOKING\')">Booking link</button>'
@@ -2847,11 +2848,11 @@ function twSendLink(linkType){
   var body={linkType:linkType,channel:twLinkChannel,recipientName:ctx.getAttribute('data-name')||null,bookingRef:ctx.getAttribute('data-ref')||null};
   if(twLinkChannel==='EMAIL'){
     var email=ctx.getAttribute('data-email')||'';
-    if(!email){ if(msg){ msg.textContent='No email address on this job — text the link instead.'; msg.style.color='#c2262e'; } return; }
+    if(!email){ if(msg){ msg.textContent='No email address on this job — text the link instead.'; msg.style.color='#ab1f28'; } return; }
     body.email=email;
   } else {
     var phone=ctx.getAttribute('data-phone')||'';
-    if(twDigits(phone).length<10){ if(msg){ msg.textContent='No valid phone number on this job.'; msg.style.color='#c2262e'; } return; }
+    if(twDigits(phone).length<10){ if(msg){ msg.textContent='No valid phone number on this job.'; msg.style.color='#ab1f28'; } return; }
     body.phone=phone;
   }
   if(msg){ msg.textContent='Sending…'; msg.style.color='var(--soft)'; }
@@ -2859,9 +2860,9 @@ function twSendLink(linkType){
     .then(function(j){
       var d=j.data||{}, m2=twById('twLinkMsg'); if(!m2) return;
       if(d.status==='SENT'){ m2.textContent='✓ Sent by '+(twLinkChannel==='EMAIL'?'email':'text')+' to '+(d.to||'')+' — the customer has the link.'; m2.style.color='#0f7a3d'; }
-      else { m2.textContent='Not sent ('+(d.status||'unknown')+')'+(d.error?': '+d.error:''); m2.style.color='#c2262e'; }
+      else { m2.textContent='Not sent ('+(d.status||'unknown')+')'+(d.error?': '+d.error:''); m2.style.color='#ab1f28'; }
     })
-    .catch(function(e){ var m3=twById('twLinkMsg'); if(m3){ m3.textContent='Send failed: '+(e.message||'error'); m3.style.color='#c2262e'; } });
+    .catch(function(e){ var m3=twById('twLinkMsg'); if(m3){ m3.textContent='Send failed: '+(e.message||'error'); m3.style.color='#ab1f28'; } });
 }
 
 /* ---- Init: start auto-refresh if it was left on. ---- */

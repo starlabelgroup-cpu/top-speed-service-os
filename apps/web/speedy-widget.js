@@ -55,38 +55,38 @@
   } catch (e) {}
 
   var css = [
-    '.tsw-btn{position:fixed;right:18px;bottom:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:9990;background:#0A265C;color:#fff;border:2px solid #1280FF;border-radius:999px;padding:13px 20px;font:700 15px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(6,20,45,.45);animation:tswPulse 2.4s infinite;transition:opacity .18s ease,visibility .18s ease}',
+    '.tsw-btn{position:fixed;right:18px;bottom:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:9990;background:#071d47;color:#fff;border:2px solid #0a68d8;border-radius:999px;padding:13px 20px;font:700 15px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(6,20,45,.45);animation:tswPulse 2.4s infinite;transition:opacity .18s ease,visibility .18s ease}',
     '@keyframes tswPulse{0%{box-shadow:0 0 0 0 rgba(18,128,255,.45)}70%{box-shadow:0 0 0 14px rgba(18,128,255,0)}100%{box-shadow:0 0 0 0 rgba(18,128,255,0)}}',
     'body:has(.tsw-panel.open) .tsw-btn{opacity:0;visibility:hidden;pointer-events:none}',
     '.tsw-panel{position:fixed;right:18px;bottom:76px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:99992;width:min(400px,calc(100vw - 24px));max-height:min(78vh,680px);max-height:min(680px,calc(100dvh - 150px));display:flex;flex-direction:column;background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(6,20,45,.5);overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#0d1b2e;visibility:hidden;opacity:0;transform:translateY(14px) scale(.98);pointer-events:none;transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s}',
     '.tsw-panel.open{visibility:visible;opacity:1;transform:none;pointer-events:auto;transition:opacity .18s ease,transform .18s ease}',
     '.tsw-grab{display:none}',
-    '.tsw-head{display:flex;align-items:center;gap:10px;background:#071f4f;color:#fff;padding:13px 16px;flex:none}',
+    '.tsw-head{display:flex;align-items:center;gap:10px;background:#051739;color:#fff;padding:13px 16px;flex:none}',
     '.tsw-head b{font-size:16px;font-family:"Sora","Inter",sans-serif;letter-spacing:.01em}.tsw-head small{display:block;color:#B9CFF2;font-size:11.5px}',
     '.tsw-head .x{margin-left:auto;background:none;border:none;color:#fff;font-size:22px;cursor:pointer;line-height:1}',
     '.tsw-recs{padding:10px 14px;background:#f2f7ff;border-bottom:1px solid #dbe7fa;font-size:12.8px;display:none;flex:none;max-height:170px;overflow-y:auto;-webkit-overflow-scrolling:touch}',
-    '.tsw-recs h5{margin:4px 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#5a6b87}',
+    '.tsw-recs h5{margin:4px 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#455671}',
     '.tsw-recs .r{margin:0 0 7px}.tsw-recs a{color:#0B63CE;font-weight:700}',
     '.tsw-body{padding:14px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;gap:9px;flex:1 1 auto;min-height:0}',
     '.tsw-msg{max-width:88%;padding:10px 13px;border-radius:15px;font-size:14.3px;line-height:1.45;white-space:pre-wrap;word-break:break-word}',
-    '.tsw-msg.bot{background:#eef3fb;border:1px solid #dbe7fa;align-self:flex-start;border-bottom-left-radius:5px}',
+    '.tsw-msg.bot{background:#dbe6f4;border:1px solid #dbe7fa;align-self:flex-start;border-bottom-left-radius:5px}',
     '.tsw-msg.me{background:#0B63CE;color:#fff;align-self:flex-end;border-bottom-right-radius:5px}',
-    '.tsw-book{background:#fff7e8;border:1.5px solid #f3d391}',
-    '.tsw-book button,.tsw-tools button{background:#E8322E;color:#fff;border:none;border-radius:99px;padding:9px 15px;font:800 13.5px Inter,system-ui,sans-serif;cursor:pointer;margin:6px 6px 0 0}',
+    '.tsw-book{background:#ffefd4;border:1.5px solid #f3d391}',
+    '.tsw-book button,.tsw-tools button{background:#d61f26;color:#fff;border:none;border-radius:99px;padding:9px 15px;font:800 13.5px Inter,system-ui,sans-serif;cursor:pointer;margin:6px 6px 0 0}',
     '.tsw-book button.tsw-fix{background:#fff;color:#0C162B;border:1.5px solid #A9BEE0}',
-    '.tsw-tools button{background:#0A265C}',
+    '.tsw-tools button{background:#071d47}',
     '.tsw-quick{display:flex;gap:7px;flex-wrap:wrap;padding:10px 14px 0;flex:none}',
-    '.tsw-quick button{background:#eef3fb;border:1.5px solid #dbe4f0;border-radius:999px;padding:6px 11px;font:600 12.5px Inter,system-ui,sans-serif;cursor:pointer}',
+    '.tsw-quick button{background:#dbe6f4;border:1.5px solid #c6d6e9;border-radius:999px;padding:6px 11px;font:600 12.5px Inter,system-ui,sans-serif;cursor:pointer}',
     '.tsw-input{display:flex;gap:7px;padding:11px;border-top:1px solid #e3eaf3;align-items:stretch;flex:none}',
-    '.tsw-input input[type=text]{flex:1;border:1.5px solid #dbe4f0;border-radius:12px;padding:11px 12px;font:400 14.5px Inter,system-ui,sans-serif;min-width:0}',
-    '.tsw-input .ic{background:#eef3fb;border:1.5px solid #dbe4f0;border-radius:12px;padding:0 11px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}',
+    '.tsw-input input[type=text]{flex:1;border:1.5px solid #c6d6e9;border-radius:12px;padding:11px 12px;font:400 14.5px Inter,system-ui,sans-serif;min-width:0}',
+    '.tsw-input .ic{background:#dbe6f4;border:1.5px solid #c6d6e9;border-radius:12px;padding:0 11px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}',
     '.tsw-input .ic svg{width:21px;height:21px;display:block;filter:drop-shadow(0 0 3px rgba(18,128,255,.5))}',
     '.tsw-input .ic.rec svg{filter:drop-shadow(0 0 5px rgba(232,50,46,.65))}',
     '.tsw-input .ic.rec{background:#fdecec;animation:tswBlink 1s infinite}',
     '@keyframes tswBlink{50%{opacity:.55}}',
-    '.tsw-input .send{background:#1280FF;color:#fff;border:none;border-radius:12px;padding:0 16px;font:800 14.5px Inter,system-ui,sans-serif;cursor:pointer}',
+    '.tsw-input .send{background:#0a68d8;color:#fff;border:none;border-radius:12px;padding:0 16px;font:800 14.5px Inter,system-ui,sans-serif;cursor:pointer}',
     '.fxi{width:1.15em;height:1.15em;vertical-align:-0.18em;flex:none}',
-    '.tsw-fine{padding:0 14px 11px;margin:0;font-size:11.3px;color:#5a6b87;flex:none}',
+    '.tsw-fine{padding:0 14px 11px;margin:0;font-size:11.3px;color:#455671;flex:none}',
     '@media(max-width:640px){.tsw-panel{left:0;right:0;bottom:0;width:auto;height:min(620px,calc(100vh - 40px));height:min(620px,calc(100dvh - 40px));max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);border-radius:24px 24px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}.tsw-grab{display:block;width:44px;height:5px;border-radius:99px;background:#c9d6ea;margin:8px auto 2px;flex:none}.tsw-btn{right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:11px 16px;font-size:14px;white-space:nowrap}}',
     '@media(max-height:500px){.tsw-panel{bottom:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));height:calc(100vh - 20px);height:calc(100dvh - 20px);max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px)}.tsw-recs{max-height:84px}.tsw-head{padding:9px 14px}.tsw-input{padding:8px 10px}}',
     '@media(max-width:640px) and (max-height:500px){.tsw-panel{left:0;right:0;bottom:0;height:auto;border-radius:24px 24px 0 0}}',
@@ -102,7 +102,7 @@
   var btn = document.createElement('button');
   btn.className = 'tsw-btn';
   btn.type = 'button';
-  btn.innerHTML = '<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.8 1.8 0 0 1 5.8 3.7h12.4A1.8 1.8 0 0 1 20 5.5v8.3a1.8 1.8 0 0 1-1.8 1.8H13l-4.6 3.9v-3.9H5.8A1.8 1.8 0 0 1 4 13.8z"/><path d="M7.6 9.3h.01M12 9.3h.01M16.4 9.3h.01" stroke-width="2.6" stroke="#E8322E"/></svg> Ask Speedy';
+  btn.innerHTML = '<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.8 1.8 0 0 1 5.8 3.7h12.4A1.8 1.8 0 0 1 20 5.5v8.3a1.8 1.8 0 0 1-1.8 1.8H13l-4.6 3.9v-3.9H5.8A1.8 1.8 0 0 1 4 13.8z"/><path d="M7.6 9.3h.01M12 9.3h.01M16.4 9.3h.01" stroke-width="2.6" stroke="#d61f26"/></svg> Ask Speedy';
   btn.setAttribute('aria-haspopup', 'dialog');
 
   var panel = document.createElement('div');
@@ -111,22 +111,22 @@
   panel.setAttribute('aria-label', 'Ask Speedy chat assistant');
   panel.innerHTML =
     '<div class="tsw-grab" aria-hidden="true"></div>' +
-    '<div class="tsw-head"><span style="font-size:22px"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15.5l1.6-4.4A2 2 0 0 1 6.5 9.7h3.1l1.8-2.4h5.4l2.6 3.4 1.6 4.8M3 15.5h18M3 15.5a2.4 2.4 0 0 0 2.4 2.4h1M21 15.5a2.4 2.4 0 0 1-2.4 2.4h-1"/><circle cx="7.6" cy="17.9" r="1.8"/><circle cx="16.4" cy="17.9" r="1.8"/><path d="M11.3 9.7h6" stroke="#E8322E"/></svg></span><span><b>Speedy</b><small>' + (TSW_CLEANOUT ? 'Cleanout Vents · Dryer vent cleaning • Live' : 'Top Speed Service OS · Assistant Manager • Live') + '</small></span>' +
+    '<div class="tsw-head"><span style="font-size:22px"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15.5l1.6-4.4A2 2 0 0 1 6.5 9.7h3.1l1.8-2.4h5.4l2.6 3.4 1.6 4.8M3 15.5h18M3 15.5a2.4 2.4 0 0 0 2.4 2.4h1M21 15.5a2.4 2.4 0 0 1-2.4 2.4h-1"/><circle cx="7.6" cy="17.9" r="1.8"/><circle cx="16.4" cy="17.9" r="1.8"/><path d="M11.3 9.7h6" stroke="#d61f26"/></svg></span><span><b>Speedy</b><small>' + (TSW_CLEANOUT ? 'Cleanout Vents · Dryer vent cleaning • Live' : 'Top Speed Service OS · Assistant Manager • Live') + '</small></span>' +
     '<button class="x" type="button" aria-label="Close chat">×</button></div>' +
     '<div class="tsw-quick">' +
     (TSW_CLEANOUT
-      ? '<button type="button" data-q="I need dryer vent cleaning"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9.5a2.8 2.8 0 1 0-2.8-2.8M2.5 12.5h14a2.8 2.8 0 1 1-2.8 2.8M3 17h6" stroke="#E8322E"/></svg> Dryer vent cleaning</button>' +
-        '<button type="button" data-q="I want to book a dryer vent cleaning"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M7.5 3.5v4M16.5 3.5v4" stroke="#E8322E"/><path d="M7.4 14h2.2M11 14h2.2M14.6 14h2.2M7.4 17h2.2M11 17h2.2" stroke-width="2"/></svg> Book cleaning</button>' +
-        '<button type="button" data-q="What areas do you serve?"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.3" stroke="#E8322E"/></svg> Service area</button>'
-      : '<button type="button" data-q="How much is the diagnostic?"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M15.8 6.2A4.4 4.4 0 0 0 12 4.6c-2 0-3.6 1.3-3.6 3 0 4.3 7.4 2.4 7.4 6.6 0 1.8-1.7 3-3.8 3a4.6 4.6 0 0 1-3.9-1.8" stroke="#E8322E"/></svg> Diagnostic cost</button>' +
-    '<button type="button" data-q="My fridge is not cooling"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 9.5h14" stroke="#E8322E"/><path d="M8 6.2v1M8 12.6v3.2" stroke-width="2.2"/></svg> Fridge help</button>' +
-    '<button type="button" data-q="I want to book"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M7.5 3.5v4M16.5 3.5v4" stroke="#E8322E"/><path d="M7.4 14h2.2M11 14h2.2M14.6 14h2.2M7.4 17h2.2M11 17h2.2" stroke-width="2"/></svg> Book me</button>') + '</div>' +
+      ? '<button type="button" data-q="I need dryer vent cleaning"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9.5a2.8 2.8 0 1 0-2.8-2.8M2.5 12.5h14a2.8 2.8 0 1 1-2.8 2.8M3 17h6" stroke="#d61f26"/></svg> Dryer vent cleaning</button>' +
+        '<button type="button" data-q="I want to book a dryer vent cleaning"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M7.5 3.5v4M16.5 3.5v4" stroke="#d61f26"/><path d="M7.4 14h2.2M11 14h2.2M14.6 14h2.2M7.4 17h2.2M11 17h2.2" stroke-width="2"/></svg> Book cleaning</button>' +
+        '<button type="button" data-q="What areas do you serve?"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.3" stroke="#d61f26"/></svg> Service area</button>'
+      : '<button type="button" data-q="How much is the diagnostic?"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M15.8 6.2A4.4 4.4 0 0 0 12 4.6c-2 0-3.6 1.3-3.6 3 0 4.3 7.4 2.4 7.4 6.6 0 1.8-1.7 3-3.8 3a4.6 4.6 0 0 1-3.9-1.8" stroke="#d61f26"/></svg> Diagnostic cost</button>' +
+    '<button type="button" data-q="My fridge is not cooling"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 9.5h14" stroke="#d61f26"/><path d="M8 6.2v1M8 12.6v3.2" stroke-width="2.2"/></svg> Fridge help</button>' +
+    '<button type="button" data-q="I want to book"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M7.5 3.5v4M16.5 3.5v4" stroke="#d61f26"/><path d="M7.4 14h2.2M11 14h2.2M14.6 14h2.2M7.4 17h2.2M11 17h2.2" stroke-width="2"/></svg> Book me</button>') + '</div>' +
     '<div class="tsw-recs" id="tswRecs"></div>' +
     '<div class="tsw-body" id="tswBody"></div>' +
     '<form class="tsw-input" id="tswForm">' +
     '<input type="file" id="tswFile" accept="image/*" style="display:none">' +
-    '<button type="button" class="ic" id="tswPhoto" title="Send a photo — Speedy will take a first look" aria-label="Send a photo for diagnosis"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8.5V6.8A2.8 2.8 0 0 1 6.8 4h1.7M15.5 4h1.7A2.8 2.8 0 0 1 20 6.8v1.7M20 15.5v1.7a2.8 2.8 0 0 1-2.8 2.8h-1.7M8.5 20H6.8A2.8 2.8 0 0 1 4 17.2v-1.7" stroke="#1280FF" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="12" r="3.4" stroke="#0A265C" stroke-width="1.9"/><circle cx="12" cy="12" r="1.15" fill="#E8322E"/></svg></button>' +
-    '<button type="button" class="ic" id="tswMic" title="Speak instead of typing" aria-label="Speak to Speedy"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 10.2v3.6M8.3 7.4v9.2M15.7 7.4v9.2M19.5 10.2v3.6" stroke="#0A265C" stroke-width="2.1" stroke-linecap="round"/><path d="M12 4.8v14.4" stroke="#E8322E" stroke-width="2.1" stroke-linecap="round"/></svg></button>' +
+    '<button type="button" class="ic" id="tswPhoto" title="Send a photo — Speedy will take a first look" aria-label="Send a photo for diagnosis"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8.5V6.8A2.8 2.8 0 0 1 6.8 4h1.7M15.5 4h1.7A2.8 2.8 0 0 1 20 6.8v1.7M20 15.5v1.7a2.8 2.8 0 0 1-2.8 2.8h-1.7M8.5 20H6.8A2.8 2.8 0 0 1 4 17.2v-1.7" stroke="#0a68d8" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="12" r="3.4" stroke="#071d47" stroke-width="1.9"/><circle cx="12" cy="12" r="1.15" fill="#d61f26"/></svg></button>' +
+    '<button type="button" class="ic" id="tswMic" title="Speak instead of typing" aria-label="Speak to Speedy"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 10.2v3.6M8.3 7.4v9.2M15.7 7.4v9.2M19.5 10.2v3.6" stroke="#071d47" stroke-width="2.1" stroke-linecap="round"/><path d="M12 4.8v14.4" stroke="#d61f26" stroke-width="2.1" stroke-linecap="round"/></svg></button>' +
     '<input type="text" id="tswText" placeholder="Ask anything…" autocomplete="off" aria-label="Message Speedy">' +
     '<button type="submit" class="send">Send</button></form>' +
     '<p class="tsw-fine">' + (TSW_CLEANOUT ? 'Speedy books real dryer vent cleanings. It never quotes a vent price here — the team confirms your service by text.' : 'Speedy books real jobs into Book OS. It never invents prices or certifies a repair is safe — a technician diagnoses on site.') + '</p>';
@@ -230,12 +230,12 @@
   function renderRecs(updates, recs) {
     var h = '';
     if (updates.length) {
-      h += '<h5><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5.2a6 6 0 0 1 12 0V16l1.2 2.8H4.8z"/><path d="M10 21a2.2 2.2 0 0 0 4 0" stroke="#E8322E"/><path d="M12 3.4a2 2 0 0 1 2 2" opacity=".7"/></svg> Updates</h5>' + updates.map(function (u) {
+      h += '<h5><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5.2a6 6 0 0 1 12 0V16l1.2 2.8H4.8z"/><path d="M10 21a2.2 2.2 0 0 0 4 0" stroke="#d61f26"/><path d="M12 3.4a2 2 0 0 1 2 2" opacity=".7"/></svg> Updates</h5>' + updates.map(function (u) {
         return '<p class="r"><b>' + esc(u.t) + '</b> — ' + esc(u.d) + (u.href ? ' <a href="' + u.href + '">' + esc(u.c || 'Open') + ' →</a>' : '') + '</p>';
       }).join('');
     }
     if (recs.length) {
-      h += '<h5><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9z"/><circle cx="12" cy="11" r="1" fill="#E8322E" stroke="none"/></svg> Speedy recommends</h5>' + recs.map(function (u) {
+      h += '<h5><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9z"/><circle cx="12" cy="11" r="1" fill="#d61f26" stroke="none"/></svg> Speedy recommends</h5>' + recs.map(function (u) {
         return '<p class="r"><b>' + esc(u.t) + '</b> — ' + esc(u.d) + (u.href ? ' <a href="' + u.href + '">' + esc(u.c || 'Open') + ' →</a>' : '') + '</p>';
       }).join('');
     }
@@ -301,7 +301,7 @@
         card.className = 'tsw-msg bot tsw-book';
         card.innerHTML = '<b>Here\'s what I\'ll send to our Service Setters office</b><br><span style="font-size:12.5px">Check it over — nothing is sent until you tap “Looks right — send it”.</span><br>' + rows.map(function (r) {
           return r[0] + ': <b>' + esc(r[1]) + '</b>';
-        }).join('<br>') + '<br><span style="font-size:12.5px">' + (TSW_CLEANOUT ? 'A Service Setter confirms your dryer vent cleaning by text. Questions: call 954-931-7997.' : '$99 diagnostic, collected at booking, credited toward your repair. A Service Setter confirms by text.') + '</span><br><button type="button" id="tswBookBtn"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.8l5.2 5.2L20 6.8"/><circle cx="19" cy="17.5" r="1.15" fill="#E8322E" stroke="none"/></svg> Looks right — send it</button><button type="button" class="tsw-fix" id="tswFixBtn">Fix something</button>';
+        }).join('<br>') + '<br><span style="font-size:12.5px">' + (TSW_CLEANOUT ? 'A Service Setter confirms your dryer vent cleaning by text. Questions: call 954-931-7997.' : '$99 diagnostic, collected at booking, credited toward your repair. A Service Setter confirms by text.') + '</span><br><button type="button" id="tswBookBtn"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.8l5.2 5.2L20 6.8"/><circle cx="19" cy="17.5" r="1.15" fill="#d61f26" stroke="none"/></svg> Looks right — send it</button><button type="button" class="tsw-fix" id="tswFixBtn">Fix something</button>';
         body.appendChild(card);
         body.scrollTop = body.scrollHeight;
         card.querySelector('#tswBookBtn').addEventListener('click', bookIt);
@@ -344,7 +344,7 @@
     try { return new Date(ds + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); } catch (e) { return ds; }
   }
   function pickChipStyle(on) {
-    return 'border-radius:99px;font:700 13px Inter,system-ui,sans-serif;padding:7px 12px;cursor:pointer;border:1.5px solid #A9BEE0;margin:6px 6px 0 0;' + (on ? 'background:#0A265C;color:#fff;border-color:#0A265C;' : 'background:#eef3fb;color:#0C162B;');
+    return 'border-radius:99px;font:700 13px Inter,system-ui,sans-serif;padding:7px 12px;cursor:pointer;border:1.5px solid #A9BEE0;margin:6px 6px 0 0;' + (on ? 'background:#071d47;color:#fff;border-color:#071d47;' : 'background:#dbe6f4;color:#0C162B;');
   }
 
   function renderPickCard(d) {
@@ -447,8 +447,8 @@
       try { if (window.TSOSBookingSubmitted) { TSOSBookingSubmitted(bookedRef); } else { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'booking_submitted', reference_code: bookedRef }); } } catch (e) {}
       var card = document.createElement('div');
       card.className = 'tsw-msg bot tsw-book';
-      card.innerHTML = '<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 12.4l2.8 2.8L16.4 9.4" stroke="#E8322E"/></svg> <b>Booked!</b> Your reference is <b>' + esc(bookedRef) + '</b>. A Service Setter will text ' + esc(d.phone) + ' to confirm your window.' +
-        '<div class="tsw-tools"><button type="button" data-r="email"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="2.2"/><path d="M3.8 7.4L12 13l8.2-5.6" stroke="#E8322E"/></svg> Email me my receipt</button><button type="button" data-r="sms"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.8 1.8 0 0 1 5.8 3.7h12.4A1.8 1.8 0 0 1 20 5.5v8.3a1.8 1.8 0 0 1-1.8 1.8H13l-4.6 3.9v-3.9H5.8A1.8 1.8 0 0 1 4 13.8z"/><path d="M7.6 9.3h.01M12 9.3h.01M16.4 9.3h.01" stroke-width="2.6" stroke="#E8322E"/></svg> Text me my tracking link</button></div>';
+      card.innerHTML = '<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 12.4l2.8 2.8L16.4 9.4" stroke="#d61f26"/></svg> <b>Booked!</b> Your reference is <b>' + esc(bookedRef) + '</b>. A Service Setter will text ' + esc(d.phone) + ' to confirm your window.' +
+        '<div class="tsw-tools"><button type="button" data-r="email"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="2.2"/><path d="M3.8 7.4L12 13l8.2-5.6" stroke="#d61f26"/></svg> Email me my receipt</button><button type="button" data-r="sms"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.8 1.8 0 0 1 5.8 3.7h12.4A1.8 1.8 0 0 1 20 5.5v8.3a1.8 1.8 0 0 1-1.8 1.8H13l-4.6 3.9v-3.9H5.8A1.8 1.8 0 0 1 4 13.8z"/><path d="M7.6 9.3h.01M12 9.3h.01M16.4 9.3h.01" stroke-width="2.6" stroke="#d61f26"/></svg> Text me my tracking link</button></div>';
       body.appendChild(card);
       body.scrollTop = body.scrollHeight;
       card.querySelector('[data-r="email"]').addEventListener('click', function () { sendReceipt('email'); });
@@ -460,9 +460,9 @@
   function sendReceipt(channel) {
     if (!bookedRef || !bookedPhone) return;
     post('/speedy/send-receipt', { reference: bookedRef, phone: bookedPhone, channel: channel }).then(function (j) {
-      addMsg('<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12V20l-2-1.4L14 20l-2-1.4L10 20l-2-1.4L6 20z"/><path d="M9 8h6M9 11.4h6" stroke="#E8322E"/></svg> ' + esc((j.data && j.data.message) || 'Done.'), false);
+      addMsg('<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12V20l-2-1.4L14 20l-2-1.4L10 20l-2-1.4L6 20z"/><path d="M9 8h6M9 11.4h6" stroke="#d61f26"/></svg> ' + esc((j.data && j.data.message) || 'Done.'), false);
     }).catch(function (e) {
-      addMsg('<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12V20l-2-1.4L14 20l-2-1.4L10 20l-2-1.4L6 20z"/><path d="M9 8h6M9 11.4h6" stroke="#E8322E"/></svg> That did not go through: ' + esc(e.message) + '. Call ' + TSW_PHONE + ' and we will send it by phone.', false);
+      addMsg('<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12V20l-2-1.4L14 20l-2-1.4L10 20l-2-1.4L6 20z"/><path d="M9 8h6M9 11.4h6" stroke="#d61f26"/></svg> That did not go through: ' + esc(e.message) + '. Call ' + TSW_PHONE + ' and we will send it by phone.', false);
     });
   }
 
@@ -496,7 +496,7 @@
     var f = file.files && file.files[0];
     file.value = '';
     if (!f) return;
-    addMsg('<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5V6.8A2.8 2.8 0 0 1 6.8 4h1.7M15.5 4h1.7A2.8 2.8 0 0 1 20 6.8v1.7M20 15.5v1.7a2.8 2.8 0 0 1-2.8 2.8h-1.7M8.5 20H6.8A2.8 2.8 0 0 1 4 17.2v-1.7"/><circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="1.15" fill="#E8322E" stroke="none"/></svg> ' + (TSW_CLEANOUT ? 'Sent a photo of my dryer vent' : 'Sent a photo of my appliance'), true);
+    addMsg('<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5V6.8A2.8 2.8 0 0 1 6.8 4h1.7M15.5 4h1.7A2.8 2.8 0 0 1 20 6.8v1.7M20 15.5v1.7a2.8 2.8 0 0 1-2.8 2.8h-1.7M8.5 20H6.8A2.8 2.8 0 0 1 4 17.2v-1.7"/><circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="1.15" fill="#d61f26" stroke="none"/></svg> ' + (TSW_CLEANOUT ? 'Sent a photo of my dryer vent' : 'Sent a photo of my appliance'), true);
     var r = new FileReader();
     r.onload = function (ev) {
       var img = new Image();
@@ -510,10 +510,10 @@
         post('/speedy/diagnose', { imageDataUrl: cv.toDataURL('image/jpeg', 0.82), note: TSW_CLEANOUT ? 'Photo sent by a customer in the Cleanout Vents Speedy chat' : 'Photo sent by a customer in the Speedy chat', sessionId: chatSessionId(), source: chatSource() }, true).then(function (j) {
           var rep = (j.data && (j.data.reply || j.data.summary || j.data.text)) || '';
           addMsg(rep
-            ? '<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5V6.8A2.8 2.8 0 0 1 6.8 4h1.7M15.5 4h1.7A2.8 2.8 0 0 1 20 6.8v1.7M20 15.5v1.7a2.8 2.8 0 0 1-2.8 2.8h-1.7M8.5 20H6.8A2.8 2.8 0 0 1 4 17.2v-1.7"/><circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="1.15" fill="#E8322E" stroke="none"/></svg> Speedy\'s first look: ' + fmtBot(rep) + ' A technician confirms the diagnosis on site — Speedy never certifies a repair is safe. ' + (TSW_CLEANOUT ? 'Want me to book your dryer vent cleaning?' : 'Want me to book the $99 diagnostic visit?')
-            : '<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5V6.8A2.8 2.8 0 0 1 6.8 4h1.7M15.5 4h1.7A2.8 2.8 0 0 1 20 6.8v1.7M20 15.5v1.7a2.8 2.8 0 0 1-2.8 2.8h-1.7M8.5 20H6.8A2.8 2.8 0 0 1 4 17.2v-1.7"/><circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="1.15" fill="#E8322E" stroke="none"/></svg> I received your photo but could not read it clearly — a technician will review it in person. ' + (TSW_CLEANOUT ? 'Want me to book your dryer vent cleaning?' : 'Want me to book the $99 diagnostic visit?'), false);
+            ? '<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5V6.8A2.8 2.8 0 0 1 6.8 4h1.7M15.5 4h1.7A2.8 2.8 0 0 1 20 6.8v1.7M20 15.5v1.7a2.8 2.8 0 0 1-2.8 2.8h-1.7M8.5 20H6.8A2.8 2.8 0 0 1 4 17.2v-1.7"/><circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="1.15" fill="#d61f26" stroke="none"/></svg> Speedy\'s first look: ' + fmtBot(rep) + ' A technician confirms the diagnosis on site — Speedy never certifies a repair is safe. ' + (TSW_CLEANOUT ? 'Want me to book your dryer vent cleaning?' : 'Want me to book the $99 diagnostic visit?')
+            : '<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5V6.8A2.8 2.8 0 0 1 6.8 4h1.7M15.5 4h1.7A2.8 2.8 0 0 1 20 6.8v1.7M20 15.5v1.7a2.8 2.8 0 0 1-2.8 2.8h-1.7M8.5 20H6.8A2.8 2.8 0 0 1 4 17.2v-1.7"/><circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="1.15" fill="#d61f26" stroke="none"/></svg> I received your photo but could not read it clearly — a technician will review it in person. ' + (TSW_CLEANOUT ? 'Want me to book your dryer vent cleaning?' : 'Want me to book the $99 diagnostic visit?'), false);
         }).catch(function () {
-          addMsg('<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5V6.8A2.8 2.8 0 0 1 6.8 4h1.7M15.5 4h1.7A2.8 2.8 0 0 1 20 6.8v1.7M20 15.5v1.7a2.8 2.8 0 0 1-2.8 2.8h-1.7M8.5 20H6.8A2.8 2.8 0 0 1 4 17.2v-1.7"/><circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="1.15" fill="#E8322E" stroke="none"/></svg> Speedy could not read that photo just now — book the visit and the technician will check it on site, or call ' + TSW_PHONE + '.', false);
+          addMsg('<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5V6.8A2.8 2.8 0 0 1 6.8 4h1.7M15.5 4h1.7A2.8 2.8 0 0 1 20 6.8v1.7M20 15.5v1.7a2.8 2.8 0 0 1-2.8 2.8h-1.7M8.5 20H6.8A2.8 2.8 0 0 1 4 17.2v-1.7"/><circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="1.15" fill="#d61f26" stroke="none"/></svg> Speedy could not read that photo just now — book the visit and the technician will check it on site, or call ' + TSW_PHONE + '.', false);
         });
       };
       img.src = ev.target.result;
@@ -530,7 +530,7 @@
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var VOICE_BLOCKED = 'The microphone is blocked for this site. Tap the lock icon in the address bar, set Microphone to Allow for this site, then tap the mic again — or just type, that always works.';
   function sayVoice(m) {
-    addMsg('<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.2v3.6M8.3 7.4v9.2M15.7 7.4v9.2M19.5 10.2v3.6"/><path d="M12 4.8v14.4" stroke="#E8322E"/></svg> ' + m, false);
+    addMsg('<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.2v3.6M8.3 7.4v9.2M15.7 7.4v9.2M19.5 10.2v3.6"/><path d="M12 4.8v14.4" stroke="#d61f26"/></svg> ' + m, false);
   }
   function voiceError(e) {
     var err = (e && e.error) || '';
@@ -544,7 +544,7 @@
   var abortVoice = function () {}; /* PT-441: panel close aborts a live mic (assigned below when SR exists) */
   if (!SR) {
     mic.addEventListener('click', function () {
-      addMsg('<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.2v3.6M8.3 7.4v9.2M15.7 7.4v9.2M19.5 10.2v3.6"/><path d="M12 4.8v14.4" stroke="#E8322E"/></svg> Voice isn\'t available on this browser — you can type instead, and I\'ll book you the same way. (Voice works in Chrome on desktop and Android.) If this page is open inside another app, opening it in Chrome makes voice work.', false);
+      addMsg('<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.2v3.6M8.3 7.4v9.2M15.7 7.4v9.2M19.5 10.2v3.6"/><path d="M12 4.8v14.4" stroke="#d61f26"/></svg> Voice isn\'t available on this browser — you can type instead, and I\'ll book you the same way. (Voice works in Chrome on desktop and Android.) If this page is open inside another app, opening it in Chrome makes voice work.', false);
     });
   } else {
     /* PT-441 mic upgrades: visible Listening placeholder + aria-pressed, 8s no-speech timeout, abort on panel close/Escape, start-failure + empty-end messages - never silent. voiceError + permission pre-check kept. */
@@ -625,7 +625,7 @@
     panel.classList.add('open');
     if (!greeted) {
       greeted = true;
-      addMsg('Hey, I\'m Speedy <svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15.5l1.6-4.4A2 2 0 0 1 6.5 9.7h3.1l1.8-2.4h5.4l2.6 3.4 1.6 4.8M3 15.5h18M3 15.5a2.4 2.4 0 0 0 2.4 2.4h1M21 15.5a2.4 2.4 0 0 1-2.4 2.4h-1"/><circle cx="7.6" cy="17.9" r="1.8"/><circle cx="16.4" cy="17.9" r="1.8"/><path d="M11.3 9.7h6" stroke="#E8322E"/></svg> ' + (TSW_CLEANOUT ? '— here for Cleanout Vents dryer vent cleaning. Ask me about vent cleaning or your service area — or say "book" and I\'ll walk you to a cleaning appointment. You can also call 954-931-7997.' : '— Top Speed\'s Assistant Manager. Ask me about the $99 diagnostic, your city, or a broken appliance — or say "book" and I\'ll walk you to an appointment.') + ' You can type, talk (<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.2v3.6M8.3 7.4v9.2M15.7 7.4v9.2M19.5 10.2v3.6"/><path d="M12 4.8v14.4" stroke="#E8322E"/></svg>), or send a photo (<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5V6.8A2.8 2.8 0 0 1 6.8 4h1.7M15.5 4h1.7A2.8 2.8 0 0 1 20 6.8v1.7M20 15.5v1.7a2.8 2.8 0 0 1-2.8 2.8h-1.7M8.5 20H6.8A2.8 2.8 0 0 1 4 17.2v-1.7"/><circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="1.15" fill="#E8322E" stroke="none"/></svg>).', false);
+      addMsg('Hey, I\'m Speedy <svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15.5l1.6-4.4A2 2 0 0 1 6.5 9.7h3.1l1.8-2.4h5.4l2.6 3.4 1.6 4.8M3 15.5h18M3 15.5a2.4 2.4 0 0 0 2.4 2.4h1M21 15.5a2.4 2.4 0 0 1-2.4 2.4h-1"/><circle cx="7.6" cy="17.9" r="1.8"/><circle cx="16.4" cy="17.9" r="1.8"/><path d="M11.3 9.7h6" stroke="#d61f26"/></svg> ' + (TSW_CLEANOUT ? '— here for Cleanout Vents dryer vent cleaning. Ask me about vent cleaning or your service area — or say "book" and I\'ll walk you to a cleaning appointment. You can also call 954-931-7997.' : '— Top Speed\'s Assistant Manager. Ask me about the $99 diagnostic, your city, or a broken appliance — or say "book" and I\'ll walk you to an appointment.') + ' You can type, talk (<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.2v3.6M8.3 7.4v9.2M15.7 7.4v9.2M19.5 10.2v3.6"/><path d="M12 4.8v14.4" stroke="#d61f26"/></svg>), or send a photo (<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5V6.8A2.8 2.8 0 0 1 6.8 4h1.7M15.5 4h1.7A2.8 2.8 0 0 1 20 6.8v1.7M20 15.5v1.7a2.8 2.8 0 0 1-2.8 2.8h-1.7M8.5 20H6.8A2.8 2.8 0 0 1 4 17.2v-1.7"/><circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="1.15" fill="#d61f26" stroke="none"/></svg>).', false);
       loadRecs();
     }
     setTimeout(function () { input.focus(); }, 80);
