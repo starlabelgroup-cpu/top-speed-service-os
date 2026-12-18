@@ -147,10 +147,10 @@ import pulsestreetMarketingRouter from './routes/pulsestreetMarketing.js';
 import pdfFullPackageRouter from './routes/pdfFullPackage.js';
 import flyBookRouter from './routes/flyBook.js';
 import circleFlyersRouter from './routes/circleFlyers.js';
-import topsUpdatesRouter from './routes/topsUpdates.js';
 import flystreamOsRouter from './routes/flystreamOs.js';
 import mediaKitRouter from './routes/mediaKit.js';
 import superAdsRouter from './routes/superAds.js';
+import twoWayMarketingRouter from './routes/twoWayMarketing.js';
 import { authRateLimit, generalRateLimit } from './middleware/rateLimit.js';
 import apiGatewayRouter from './routes/apiGateway.js';
 import { randomUUID } from 'node:crypto';
@@ -324,10 +324,6 @@ app.use('/api/v1/ad-studio/my-creatives', express.json({ limit: '10mb' }));
 app.use('/api/v1/provider/assignments', express.json({ limit: '14mb' }));
 app.use('/api/v1/pepper/photo', express.json({ limit: '14mb' }));
 app.use('/api/v1/vault', express.json({ limit: '6mb' }));
-// Tops Updates (Area 153): staff promo image uploads carry a base64
-// data URL (route-capped at 4 MB decoded), so that path gets its own
-// parser before the global one — same pattern.
-app.use('/api/v1/tops-updates', express.json({ limit: '6mb' }));
 app.use('/api/v1/guided-sessions', express.json({ limit: '1mb' }));
 // Twilio voice webhooks post application/x-www-form-urlencoded, which the
 // JSON parsers below would leave unparsed; give that path its own parser.
@@ -605,12 +601,10 @@ app.use('/api/v1', pulsestreetMarketingRouter);
 app.use('/api/v1', pdfFullPackageRouter);
 app.use('/api/v1', flyBookRouter);
 app.use('/api/v1', circleFlyersRouter);
-// Tops Updates (Area 153): inner promotion system; staff routes are
-// staff-gated inside the router (per-route gate only).
-app.use('/api/v1', topsUpdatesRouter);
 app.use('/api/v1', flystreamOsRouter);
 app.use('/api/v1', mediaKitRouter);
 app.use('/api/v1', superAdsRouter);
+app.use('/api/v1', twoWayMarketingRouter);
 
 app.use((req, res) => {
   res.status(404).json({ error: 'Route not found' });

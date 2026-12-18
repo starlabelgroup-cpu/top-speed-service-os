@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two-Way Marketing System — Top Speed Service OS</title><meta name="robots" content="noindex,nofollow">
+<style>*{box-sizing:border-box}body{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#060d1d;color:#eef3ff}
+header{padding:18px;background:#0b1d33;border-bottom:3px solid #e5161a}h1{margin:0;font-size:26px}h1 .red{color:#ff4d57}.sub{color:#b9c7e6}
+main{padding:16px;max-width:1180px;margin:auto}select,button{padding:11px;border-radius:10px;border:1px solid #345;background:#0e2242;color:#fff;font:inherit}
+button{background:#e5161a;border:0;font-weight:700;cursor:pointer}.card{background:#0e2242;border:1px solid #234;border-radius:14px;padding:14px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}.kpi{font-size:30px;font-weight:800;color:#8fe388}
+.panel{display:none}.panel.on{display:block}a{color:#8fe388}small{color:#b9c7e6}.warn{color:#ffd166;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #234;padding:7px 6px;text-align:left;vertical-align:top}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid #345;font-size:11px}.ok{color:#8fe388}.pend{color:#ffd166}
+.strip{display:flex;flex-wrap:wrap;gap:8px}.sys{background:#0b1d33;border:1px solid #234;border-radius:10px;padding:9px 11px;min-width:200px;flex:1}
+</style></head>
+<body><header><h1>Two-Way <span class="red">Marketing</span> System</h1>
+<p class="sub">Direction 1: advertisers on Top Speed. Direction 2: Top Speed on partner channels. Interconnected through AdStream (delivery) · Ad Share (credits) · Flywheel (engine). Area 154.</p>
+<label>Menu <select id="menu" aria-label="Two-Way Marketing categories"></select></label></header>
+<main id="main"></main>
+<script>
+var API='/api/v1/two-way-marketing';
+var CATS=[
+["Overview","<div class=grid><div class=card>Advertisers active<div class=kpi id=kAdv>—</div></div><div class=card>Partners live<div class=kpi id=kPar>—</div></div><div class=card>Spend<div class=kpi id=kSpend>—</div></div><div class=card>Booking proof<div class=kpi id=kBook>—</div></div></div><div class=card id=ov>Loading the bridge…</div><p><small>One pipeline both directions: inquiry → Flywheel draft → office approval → agreement → AdStream serving → Book OS booking proof. Honest zeros until a signed, office-approved campaign serves.</small></p>"],
+["Interconnect — AdStream · Ad Share · Flywheel","<div class=card id=strip>Checking connected systems…</div><div class=card id=layers>Loading layers…</div><p><small>Delivery/streaming = <b>AdStream OS</b> (Area 139). Value exchange = <b>Ad Share credits</b> (Area 138) — promotional, never cash. Campaign engine = <b>Flywheel Advertiser Platform</b> (Area 145). This console unifies them; it rebuilds none of them.</small></p>"],
+["Direction 1 — Inbound (advertisers on Top Speed)","<div class=card id=inb>Loading inbound inventory…</div><p><small>Inventory is read live from the Flywheel Advertiser Platform + Media Kit. Every rate is the Media Kit <b>PROPOSED</b> card until Ramone adopts it. Build campaigns in <a href='/flywheel-ads'>Flywheel</a> — drafts only, office approval before anything runs.</small></p>"],
+["Direction 2 — Outbound (Top Speed on partners)","<div class=card id=outb>Loading outbound channels…</div><p><small>The console tracks and reports. It does not buy, launch, send or outreach — Ramone approves per placement. Spend $0 everywhere.</small></p>"],
+["Universal Placements","<div class=card id=plc>Loading the placement registry…</div><p><small>One registry entry per surface class (Ramone 2026-12-18): flagship shell, 65 city pages, portals, Expo apps, satellites, media surfaces. Door separation is a registry rule — PM inventory never renders in customer doors; staff workstations carry no advertising. Day-one creative everywhere: <b>Tops Updates</b> house promos (Area 153).</small></p>"],
+["Pipeline & Ad Share Credits","<div class=card id=pipe>Loading pipeline…</div><p><small>Ad Share credits denominate house/partner value exchange: promotional credits, never cash, nontransferable, not cryptocurrency. The FlyStream partner share is 70/30 (70% to the partner), accounted in credits.</small></p>"],
+["Creative & Attribution","<div class=card>One creative library: <a href='/media-kit'>Media Kit</a> assets · <a href='/fly-book'>Fly Book</a> 14 print pieces · Tops Updates banner/Zillow layouts · Flywheel creative specs (hero 828x372, logo 220w, headline ≤25, subheader ≤70).</div><div class=card>Every destination carries utm_source / utm_medium / utm_campaign + an AdStream opaque ad_token. Call taps are taps, never completed calls. <b>Bookings are proven ONLY from Book OS records</b> — playback, impressions and partner reports are measurement, never proof.</div>"],
+["Consoles","<div class=card><a href='/flywheel-ads'>Flywheel Advertiser Platform</a> · <a href='/super-ads'>Super Ads OS</a> · <a href='/ad-partnerships'>Ad Partnerships</a> · <a href='/media-kit'>Media Kit</a> · <a href='/adstream-os'>AdStream OS</a> · <a href='/ad-share'>Ad Share</a> · <a href='/flystream-os'>FlyStream OS</a> · <a href='/pulsestream'>PulseStream</a> · <a href='/tops-updates'>Tops Updates</a> · <a href='/fly-book'>Fly Book</a></div>"],
+["Gates & Honest State","<div class=card id=gates>Loading gates…</div>"]];
+var menu=document.getElementById('menu'),main=document.getElementById('main');
+CATS.forEach(function(c,i){var o=document.createElement('option');o.value=i;o.textContent=c[0];menu.appendChild(o);
+var d=document.createElement('section');d.className='panel'+(i?'':' on');d.innerHTML='<div class=card><h2>'+c[0]+'</h2><div>'+c[1]+'</div></div>';main.appendChild(d);});
+menu.onchange=function(){[].forEach.call(main.children,function(p,i){p.className='panel'+(+menu.value===i?' on':'');});};
+function esc(s){return String(s==null?'':s).replace(/</g,'&lt;');}
+function set(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
+function get(p){return fetch(API+p).then(function(r){return r.json();}).then(function(j){return j.data||{};});}
+get('/health').then(function(d){var c=d.counts||{};
+set('kAdv',c.advertisersActive);set('kPar',c.partnersLive);set('kSpend','$'+(c.spend||0));set('kBook',c.bookingProof);
+var e=document.getElementById('ov');if(e)e.innerHTML='<b>'+esc(d.name)+'</b> v'+esc(d.version)+' · Area '+d.area+'<br>'+esc(d.tagline)+'<br><small>'+esc(d.honestState)+'</small>';
+var g=document.getElementById('gates');if(g)g.innerHTML='<b>Honest state:</b> '+esc(d.honestState);}).catch(function(){set('ov','Health unavailable — retry.');});
+get('/interconnect').then(function(d){
+var strip=document.getElementById('strip');
+if(strip){strip.innerHTML='<div class=strip>'+(d.systems||[]).map(function(s){return '<div class=sys><b>'+esc(s.name)+'</b> <span class=chip id="hs-'+s.id+'">checking…</span><br><small>Area '+(s.area==null?'—':s.area)+' · '+esc(s.role)+'</small><br><a href="'+esc(s.console)+'">Open console</a></div>';}).join('')+'</div>';
+(d.systems||[]).forEach(function(s){if(!s.health){var h=document.getElementById('hs-'+s.id);if(h){h.textContent='IN FLIGHT';h.className='chip pend';}return;}
+fetch(s.health).then(function(r){var h=document.getElementById('hs-'+s.id);if(h){h.textContent=r.ok?'CONNECTED':'UNREACHABLE';h.className='chip '+(r.ok?'ok':'pend');}}).catch(function(){var h=document.getElementById('hs-'+s.id);if(h){h.textContent='UNREACHABLE';h.className='chip pend';}});});}
+var lay=document.getElementById('layers');
+if(lay)lay.innerHTML=(d.layers||[]).map(function(l){return '<p><b>'+esc(l.role)+'</b> — '+esc(l.system)+' (Area '+l.area+')<br>'+esc(l.serves)+'<br><small>'+esc(l.status)+'</small></p>';}).join('');
+}).catch(function(){set('strip','Interconnect unavailable — retry.');});
+get('/inbound').then(function(d){var e=document.getElementById('inb');if(!e)return;
+e.innerHTML='<table><tr><th>Placement</th><th>Channel</th><th>Spec</th><th>Rate</th><th>Served by</th><th>Status</th></tr>'+(d.inventory||[]).map(function(p){return '<tr><td><b>'+esc(p.name)+'</b><br><small>'+esc(p.source)+'</small></td><td>'+esc(p.channel)+'</td><td>'+esc(p.spec)+'</td><td>$'+esc(p.proposedMonthly)+'/mo <span class="chip pend">PROPOSED</span></td><td>'+esc(p.servedBy)+'</td><td>'+esc(p.status)+'</td></tr>';}).join('')+'</table>';}).catch(function(){set('inb','Inbound unavailable — retry.');});
+get('/outbound').then(function(d){var e=document.getElementById('outb');if(!e)return;
+e.innerHTML=(d.channels||[]).map(function(c){return '<p><b>'+esc(c.name)+'</b> <span class="chip pend">'+esc(c.status)+'</span><br>'+esc(c.detail)+'<br><small>Creative: '+esc(c.creative)+' · UTM: '+esc(c.utm)+' · Tracking: '+esc(c.tracking)+' · Spend: $'+esc(c.spend)+'</small></p>';}).join('');}).catch(function(){set('outb','Outbound unavailable — retry.');});
+get('/placements').then(function(d){var e=document.getElementById('plc');if(!e)return;
+e.innerHTML='<p><b>'+d.registered+' placements registered</b> · advertisers 0 · day-one creative: Tops Updates house promos</p><table><tr><th>Placement</th><th>Surface</th><th>Layouts</th><th>Door</th><th>Geography</th><th>Status</th></tr>'+(d.placements||[]).map(function(p){return '<tr><td><b>'+esc(p.name)+'</b><br><small>'+esc(p.id)+'</small></td><td>'+esc(p.surface)+'</td><td>'+(p.layouts||[]).map(esc).join('<br>')+'</td><td>'+esc(p.targeting.door)+'</td><td>'+esc(p.targeting.geography)+'</td><td>'+esc(p.status)+'</td></tr>';}).join('')+'</table>';}).catch(function(){set('plc','Placements unavailable — retry.');});
+get('/catalog').then(function(d){var e=document.getElementById('pipe');if(!e)return;var cr=d.credits||{},w=cr.wallet||{};
+e.innerHTML='<p><b>Pipeline</b></p>'+(d.pipeline||[]).map(function(s){return '<p>'+esc(s.name)+' — <b>'+s.count+'</b><br><small>'+esc(s.where)+'</small></p>';}).join('')+'<p><b>Ad Share credit wallet</b></p><p>Earned '+w.houseCreditsEarned+' · Spent '+w.houseCreditsSpent+' · Owed to partners '+w.partnerCreditsOwed+' · Paid '+w.partnerCreditsPaid+'<br><small>'+esc(cr.label)+'<br>'+esc(cr.partnerShare)+'<br>'+esc(cr.illustrativeLabel)+': '+esc(cr.illustrativeExample)+'</small></p><p><b>The bridge</b></p>'+((d.loop&&d.loop.loop)||[]).map(function(s){return '<p>'+esc(s)+'</p>';}).join('');
+var g=document.getElementById('gates');if(g)g.innerHTML='<b>Gates</b>'+(d.gates||[]).map(function(x){return '<p><span class=warn> GATE </span> '+esc(x)+'</p>';}).join('');}).catch(function(){set('pipe','Pipeline unavailable — retry.');});
+</script><script src="/fullpkg-shell.js" defer></script></body></html>

@@ -10,6 +10,7 @@ export const AD_SHARE = {
   divisions: ['Advertisers','Publishers','Partners','Local','Locations','Media','Intelligence','Enterprise','Finance','Labs','Hardware','Global','Distribution','Commerce','Sales','Data','Developers'],
   twoWay: {
     modes: ['Internal promotions','Outbound Top Speed ads on partner websites','Inbound advertiser ads on Top Speed properties','Reciprocal exchanges','Paid campaigns','Physical screen campaigns','Technology licensing'],
+    console: '/two-way-marketing', system: 'Two-Way Marketing System (Area 154) — the unified console over this two-way model: both directions, AdStream delivery, Ad Share credit value exchange, Flywheel campaign engine, universal placement registry',
     inventory: ['Websites','City pages','Customer apps','Field Pro Tech','Network Pro Tech','Appliance Pro','Property portals','Service Book 2.0','BookPOS','Appliance Plus Store','Top Speed 360','Engage Overdrive TV','Speed Local','Gaming OS','Promotional stations','Retail locations','Warehouse locations'],
     partners: ['Appliance retailers','Parts distributors','Laundromats','Property managers','Home improvement stores','Insurers','Local publishers','Malls','Gas stations','Storage facilities','Restaurants'],
     rules: ['Block competing categories by agreement','Do not obstruct booking, payments or safety workflows','Human authorization for spending, contracts and communications','No unrestricted personal tracking or data sale','Playback is not proof of audience impressions','Credits are nontransferable, not cryptocurrency'],

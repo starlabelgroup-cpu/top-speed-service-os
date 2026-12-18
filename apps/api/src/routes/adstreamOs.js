@@ -8,12 +8,11 @@ import { randomBytes } from 'node:crypto';
 import { authenticate, requireCompany, requireRole } from '../middleware/auth.js';
 import { STAFF_ROLES } from '../config/security.js';
 import { weeklyCampaigns, campaignById, campaignsSummary, isoWeekKey } from '../data/flyCampaigns1000.js';
-import { tuActivePromos, tuPublic, TU_ROTATE_SECONDS } from '../data/topsUpdates.js';
 const router = Router();
 const staffGate = [authenticate, requireCompany, requireRole(...STAFF_ROLES)];
 const persistent = !!process.env.ADSTREAM_OS_DATABASE_URL;
 const events = []; const seen = new Set();
-const CHANNELS = { fly: 'Fly Stream by AdStream (text)', pulse: 'PulseStream by AdStream (display/video)', flywheel: 'Flywheel AI Advertising (referral/review loop)', tops: 'Tops Updates by AdStream (house promos, Area 153)' };
+const CHANNELS = { fly: 'Fly Stream by AdStream (text)', pulse: 'PulseStream by AdStream (display/video)', flywheel: 'Flywheel AI Advertising (referral/review loop)' };
 const KINDS = ['impression','viewable','click','call','booking','referral','review'];
 const counts = () => { const c = { total: events.length, byChannel: {}, byKind: {}, bookings: 0, calls: 0 };
   for (const e of events) { c.byChannel[e.channel] = (c.byChannel[e.channel]||0)+1; c.byKind[e.kind] = (c.byKind[e.kind]||0)+1;
@@ -21,7 +20,7 @@ const counts = () => { const c = { total: events.length, byChannel: {}, byKind: 
 const catalog = { name: 'AdStream OS by Ad Share', version: '1.1.0', area: 139, console: '/adstream-os',
   channels: CHANNELS, kinds: KINDS,
   tracking: ['opaque attribution token per ad/service','impression + viewable dedup','click redirect','call-click + booking attribution into Book OS / Super Booking','Flywheel referral/review loop events','staff reports by channel/kind/service/city'],
-  integrations: ['/ad-share','/pulsestream','/pulsestream-connect','/super-booking','/book-os','/tops-updates'],
+  integrations: ['/ad-share','/pulsestream','/pulsestream-connect','/super-booking','/book-os','/two-way-marketing'],
   campaigns1000: campaignsSummary(),
   gates: ['ADSTREAM_OS_DATABASE_URL persistence','signed agreement + verified domain before partner serving','verified viewability/fraud before billing','call-recording/number provisioning for answered-call proof','Stripe/settlement before paid campaigns/payouts'],
   note: 'Playback/client events are not proof of audience impressions or revenue. No demo data.' };
@@ -71,24 +70,6 @@ router.get('/adstream-os/campaigns/feed', (req,res)=>{ res.set('Cache-Control','
 router.get('/adstream-os/campaigns/:id', (req,res)=>{ res.set('Cache-Control','no-store');
   const c=campaignById(req.params.id); if(!c) return res.status(404).json({ error:'campaign not found' });
   res.json({ data:c }); });
-// Tops Updates interconnect (Area 153, Ramone 2026-12-18 00:30 EST:
-// "All interconnect with ad stream by ad share and flywheel
-// advertising"). AdStream is the delivery layer: Tops Updates house
-// promos are registered in AdStream's serving pattern here — the
-// fleet footer embed reads through this AdStream/Tops Updates path,
-// and Tops Updates impressions/clicks ingest as channel 'tops'
-// events (deduped like every channel) for staff reports. Value
-// exchange is denominated in Ad Share credits (promotional, never
-// cash) in the Tops Updates console accounting.
-router.get('/adstream-os/tops-updates/feed', (req,res)=>{ res.set('Cache-Control','no-store');
-  const placement = String(req.query.placement||'footer');
-  const surface = String(req.query.surface||'');
-  const layout = String(req.query.layout||'');
-  const city = String(req.query.city||'');
-  const county = String(req.query.county||'');
-  const set = tuActivePromos({ placement, surface, layout: layout || undefined, city: city || undefined, county: county || undefined });
-  const promos = set.map((p) => tuPublic(p, { placement, surface }));
-  res.json({ data: { source: 'tops-updates', delivery: 'adstream-os', channel: 'tops', placement, surface: surface || null, rotateSeconds: TU_ROTATE_SECONDS, count: promos.length, promos, ads: promos } }); });
 router.get('/adstream-os/console', ...staffGate, (req,res)=>{ res.set('Cache-Control','no-store');
   res.json({ data: { ...catalog, persistent, counts: counts(), recent: events.slice(-100) } }); });
 router.get('/adstream-os/reports', ...staffGate, (req,res)=>{ res.set('Cache-Control','no-store');
