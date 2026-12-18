@@ -1,5 +1,5 @@
 /* Top Speed — Flywheel header ad streamer (PT-377, 2026-12-08).
-   Ramone's directive 2026-12-08: "Create streaming text advertising
+   the Owner's directive 2026-12-08: "Create streaming text advertising
    system at to header with super advanced ad circulation every minute
    with deals, discounts, rewards, savings and more."
 

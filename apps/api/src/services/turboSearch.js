@@ -1,6 +1,6 @@
 /**
  * Turbo AI Powered Search — retrieval + grounded answers
- * (Ramone directive 2026-11-28).
+ * (Owner directive 2026-11-28).
  *
  * Hybrid retrieval over the platform corpus (data/turboSearchDocs.js):
  * vector similarity against precomputed embeddings
@@ -198,7 +198,7 @@ export async function turboSearch(query, opts = {}) {
 }
 
 /**
- * Speedy AI recommendations for Turbo Search (Ramone directive
+ * Speedy AI recommendations for Turbo Search (Owner directive
  * 2026-11-28: "Add speedy ai recommendations to turbo search").
  * Same card shape Speedy's own panel renders ({t, d, a, c}) and the
  * same rules Speedy follows: book the fix first ($99 diagnostic
@@ -294,7 +294,7 @@ const ASK_SYSTEM = [
 ].join('\n');
 
 export async function turboAsk(question, opts = {}) {
-  // Engine choice (Ramone directive 2026-11-28): Muse AI is the main
+  // Engine choice (Owner directive 2026-11-28): Muse AI is the main
   // engine, OpenAI second, other AI last. An explicitly chosen provider
   // is honored exactly (including its honest not-connected error); with
   // no choice, the first connected engine in priority order answers

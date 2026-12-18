@@ -364,7 +364,7 @@ export function googleConnections() {
     ? 'Connected through the read-only service account '
       + `(${seoServiceAccountEmail()}). Live Google metrics render in Marketing OS → SEO; `
       + 'this board reports connection state only.'
-    : 'One step remains, and it is Ramone\'s: in the Vercel project "top-speed-service-os" '
+    : 'One step remains, and it is the Owner\'s: in the Vercel project "top-speed-service-os" '
       + '(the API) → Settings → Environment Variables, set GOOGLE_SEO_PRIVATE_KEY to the '
       + 'private key from the service account JSON key file, then redeploy the API. '
       + 'The Google-side grants are already done (Search Console Restricted user on '
@@ -397,7 +397,7 @@ export function googleConnections() {
         detail: 'The Top Speed Appliance Google Business Profile (the "Open 24 hours" listing).',
         whatItUnlocks: 'Profile views, calls, direction requests, search appearances and review counts from Google Maps and Search.',
         connectStep: 'Google Business Profile cannot be read by a service account — it needs an OAuth '
-          + 'grant from the Google account that manages the profile. When Ramone is ready, he signs in '
+          + 'grant from the Google account that manages the profile. When the Owner is ready, he signs in '
           + 'with that account and approves read-only Business Profile access; Pepper then wires the '
           + 'reader. Until that grant exists this stays not connected and no profile numbers are shown.',
         grantSteps: [],

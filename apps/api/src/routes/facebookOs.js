@@ -41,7 +41,7 @@ import { claimCheckError, findClaimViolations } from '../services/claimCheck.js'
 /**
  * Top Speed Facebook OS Manager (2026-11-23) — the streaming posts +
  * advertisements system for the official Top Speed Appliance
- * Facebook Page, directed by Ramone 2026-11-23.
+ * Facebook Page, directed by the Owner 2026-11-23.
  *
  * Auth discipline (the 2026-11-17 auth-trap rule): this router is
  * mounted on the shared /api/v1 prefix, so the staff gate is spread
@@ -53,10 +53,10 @@ import { claimCheckError, findClaimViolations } from '../services/claimCheck.js'
  * Nothing on this router publishes, enables, or funds anything:
  *  - stream posts move through their lifecycle by staff action, and
  *    POSTED requires the real facebook.com URL of a post Pepper
- *    already published behind Ramone's approval card;
+ *    already published behind the Owner's approval card;
  *  - ad drafts are planning records — Meta has API writes disabled
  *    on the connected account, so creating/enabling/funding happens
- *    only by Ramone in Ads Manager.
+ *    only by the Owner in Ads Manager.
  */
 
 const router = Router();
@@ -118,7 +118,7 @@ router.get('/ads-os/stream', async (req, res, next) => {
 });
 
 // ─── Public Pepper visuals: a designed graphic per in-house ad ────
-// Ramone's directive (2026-11-23): every in-house Flywheel ad
+// the Owner's directive (2026-11-23): every in-house Flywheel ad
 // carries a Pepper image graphic. The graphic is composed on
 // demand from the ad record's own fields by services/pepperVisual
 // (claim-gated — a record whose strings fail the gate gets NO

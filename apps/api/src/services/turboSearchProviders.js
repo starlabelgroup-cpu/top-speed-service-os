@@ -1,5 +1,5 @@
 /**
- * Turbo AI Powered Search — AI platform adapters (Ramone directive
+ * Turbo AI Powered Search — AI platform adapters (Owner directive
  * 2026-11-28: integrate with all AI platforms).
  *
  * One registry for every AI platform Turbo Search can use. A provider is
@@ -37,14 +37,14 @@ export const TURBO_PROVIDERS = [
     name: 'Meta Muse',
     keyNames: ['MODEL_API_KEY'],
     capabilities: ['chat'],
-    note: 'PRIMARY answer engine when connected (Ramone directive 2026-12-08: Muse Agent business AI for everything, Slice 2). Runs through the shared Muse Brain provider (services/museBrain.js); CONNECTED only when MODEL_API_KEY is present in the server environment — until then Turbo Search falls through to the existing chain exactly as before.',
+    note: 'PRIMARY answer engine when connected (Owner directive 2026-12-08: Muse Agent business AI for everything, Slice 2). Runs through the shared Muse Brain provider (services/museBrain.js); CONNECTED only when MODEL_API_KEY is present in the server environment — until then Turbo Search falls through to the existing chain exactly as before.',
   },
   {
     id: 'openai',
     name: 'OpenAI',
     keyNames: ['OPENAI_API_KEY_V2', 'OPENAI_API_KEY'],
     capabilities: ['embeddings', 'chat', 'web-search'],
-    note: 'SECOND answer engine (Ramone directive 2026-11-28: Muse AI main, OpenAI second, other AI last) + corpus embeddings + web search.',
+    note: 'SECOND answer engine (Owner directive 2026-11-28: Muse AI main, OpenAI second, other AI last) + corpus embeddings + web search.',
   },
   {
     id: 'google',
@@ -58,7 +58,7 @@ export const TURBO_PROVIDERS = [
     name: 'Anthropic Claude',
     keyNames: ['ANTHROPIC_API_KEY'],
     capabilities: ['chat'],
-    note: 'MAIN answer engine — Muse AI runs Turbo Search first (Ramone directive 2026-11-28). Answers the moment ANTHROPIC_API_KEY lands in the server environment; until then the second engine answers and says so.',
+    note: 'MAIN answer engine — Muse AI runs Turbo Search first (Owner directive 2026-11-28). Answers the moment ANTHROPIC_API_KEY lands in the server environment; until then the second engine answers and says so.',
   },
   {
     id: 'perplexity',
@@ -81,7 +81,7 @@ export function providerStatus() {
 }
 
 /**
- * Answer-engine priority (Ramone directive 2026-11-28: "Should run
+ * Answer-engine priority (Owner directive 2026-11-28: "Should run
  * muse ai main — then open ai second — then Claude and other ai
  * last"; updated 2026-12-08, Slice 2 of the Muse Agent business AI
  * program: Meta Muse is the PRIMARY answer provider when connected).
@@ -114,7 +114,7 @@ export function resolveAnswerProvider(requested) {
 }
 
 /**
- * Model catalog (Ramone directive 2026-11-28: "Add all models open ai
+ * Model catalog (Owner directive 2026-11-28: "Add all models open ai
  * and muse ai and agents"). OpenAI entries are the canonical chat
  * models verified on Top Speed's own OpenAI account on 2026-11-28
  * (103 models on the account; dated snapshots and audio/realtime/
@@ -177,7 +177,7 @@ function resolveModel(provider, requested) {
   return catalog.defaultModel;
 }
 
-/** AI agents that can drive Turbo Search (Ramone directive 2026-11-28). */
+/** AI agents that can drive Turbo Search (Owner directive 2026-11-28). */
 export const TURBO_AGENTS = [
   {
     id: 'speedy',
@@ -344,7 +344,7 @@ export async function chatAnswer(providerId, { system, user, maxTokens = 600, mo
 }
 
 /**
- * Web search — "search anything and anywhere" (Ramone directive
+ * Web search — "search anything and anywhere" (Owner directive
  * 2026-11-28). Runs on OpenAI's web search (the second engine's
  * platform) and returns a grounded answer plus the real pages it came
  * from, so anything beyond the Top Speed corpus still gets an

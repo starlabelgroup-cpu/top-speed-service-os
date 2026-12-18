@@ -67,7 +67,7 @@ function parityRegister() {
       evidence: 'Checkout routes exist: POST /payments/diagnostic/checkout and POST /payments/invoice/checkout (routes/payments.js); GET /payments/status reports configuration honestly.',
       gap: paymentsConfigured
         ? 'Stripe reports configured on this deployment; card-on-file / autopay flows ride the same rails.'
-        : 'Stripe is NOT_CONNECTED on this deployment (Ramone\u2019s bank step is still open), so checkouts answer 503 until it is connected. No payment was executed by this slice.' },
+        : 'Stripe is NOT_CONNECTED on this deployment (the Owner\u2019s bank step is still open), so checkouts answer 503 until it is connected. No payment was executed by this slice.' },
     { key: 'repair-history', capability: 'Repair history', status: 'LIVE',
       evidence: 'GET /connect/summary returns the signed-in customer\u2019s real service history (their bookings) with their appliance garage (routes/connect.js); also in GET /wave-platform/my-receipts.',
       gap: null },
@@ -94,11 +94,11 @@ router.get('/wave-platform/portal-parity', ...staffGate, (req, res) => {
   const counts = capabilities.reduce((acc, c) => { acc[c.status] = (acc[c.status] || 0) + 1; return acc; }, {});
   return res.json({
     data: {
-      standard: 'PT-321 Customer Portal standard (Ramone spec 2026-12-03)',
+      standard: 'PT-321 Customer Portal standard (Owner spec 2026-12-03)',
       surfaces: ['Appliance Connect web portal (/appliance-connect)', 'Customer app (/customer-app)', 'Service OS Portal (/portal)'],
       counts,
       capabilities,
-      notes: 'Honest parity register built from real route/model evidence in this codebase. PARTIAL and MISSING entries name the gap; payment execution and outbound customer messaging stay gated on Ramone\u2019s steps and are never faked here.',
+      notes: 'Honest parity register built from real route/model evidence in this codebase. PARTIAL and MISSING entries name the gap; payment execution and outbound customer messaging stay gated on the Owner\u2019s steps and are never faked here.',
     },
   });
 });

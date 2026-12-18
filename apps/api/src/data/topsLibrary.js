@@ -1,6 +1,6 @@
 /**
  * Tops Library — the Super Advanced Library for the Tops Updates ad
- * platform (Area 153). Ramone directive 2026-12-18 00:54 EST: "Create
+ * platform (Area 153). Owner directive 2026-12-18 00:54 EST: "Create
  * everything with muse agent super advanced library and business and
  * create generative knowledge database. No cheap stuff."
  *
@@ -18,13 +18,13 @@
  *     (hours, phone, warranty, slogan, booking doors) and the full
  *     104-city municipal database (config/serviceAreas.js).
  *
- * IMAGES RULE (Ramone 2026-12-18 00:54 EST: "Do not add my images in
- * ads."): Ramone's OWN images — personal photos and anything he
+ * IMAGES RULE (the Owner 2026-12-18 00:54 EST: "Do not add my images in
+ * ads."): the Owner's OWN images — personal photos and anything he
  * uploads to chat — are NEVER ad creative. Classification model:
  *   business-creative  designed business creative (brand graphics,
  *                      logo suite, Fly Book / Media Kit artwork,
  *                      designed service graphics) — AD-ELIGIBLE.
- *   personal-excluded  Ramone's personal photos / chat uploads —
+ *   personal-excluded  the Owner's personal photos / chat uploads —
  *                      never catalogued as creative, never eligible.
  *   unclassified       staff uploads / pasted URLs — NOT eligible
  *                      until a staff member classifies them as

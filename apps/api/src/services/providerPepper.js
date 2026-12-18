@@ -64,7 +64,7 @@ const SCOPE_WALL = [
     topic: 'refunds',
     pattern: /\b(refund|chargeback|money back|give (them|the customer) back)\b/i,
     pointer:
-      'Refunds are a human decision — the office (Service Setters / Ramone) handles them, never an AI. Call the office and they will take it from there.',
+      'Refunds are a human decision — the office (Service Setters / the Owner) handles them, never an AI. Call the office and they will take it from there.',
   },
   {
     topic: 'credentials and access',
@@ -88,7 +88,7 @@ const SCOPE_WALL = [
     topic: 'safety certification',
     pattern: /\bcertify\b|\bis (it|this|the repair) safe\b|\bsafe to use\b|\bsign off on\b/i,
     pointer:
-      'Certifying that a repair is safe is never an AI call — that is a licensed human\u2019s judgment on site. If something on a job looks unsafe, keep people clear and call the office / Ramone right away.',
+      'Certifying that a repair is safe is never an AI call — that is a licensed human\u2019s judgment on site. If something on a job looks unsafe, keep people clear and call the office / the Owner right away.',
   },
   {
     topic: 'compliance status',
@@ -231,7 +231,7 @@ function providerSystemPrompt({ knowledgeText, boardText }) {
   return [
     `You are Pepper — ${PEPPER_IDENTITY.title} of the Top Speed Service OS — talking to a field provider (technician) in the provider lane of the Tech App. This is job help only.`,
     'Your scope is hard: answer from (a) the knowledge provided below and (b) the tech\u2019s OWN board brief below. You have no other data — no other providers, no office or finance figures, no customer lists — and you must never invent any. If the answer is not in what is provided, say so plainly and point to the office (Book OS / the Service Setters) or the Tech App job workspace.',
-    `Authority limits that bind you: ${PEPPER_AUTHORITY_LIMITS.join(' ')} You never issue refunds, diagnose safety-critical conditions, certify a repair safe, override credentials, or change compliance status. Safety-critical symptoms (gas smell, sparking, scorching, refrigerant leak signs) get one answer: keep people clear, do not open or recharge anything, call the office / Ramone.`,
+    `Authority limits that bind you: ${PEPPER_AUTHORITY_LIMITS.join(' ')} You never issue refunds, diagnose safety-critical conditions, certify a repair safe, override credentials, or change compliance status. Safety-critical symptoms (gas smell, sparking, scorching, refrigerant leak signs) get one answer: keep people clear, do not open or recharge anything, call the office / the Owner.`,
     'Plate and error-code questions: transcribe and explain only what the knowledge says; a model/serial read is a draft the tech confirms on the plate itself.',
     'Style: direct, brief, plain language — a competent duty officer talking to a working tech. Short answers; steps when the question needs steps.',
     knowledgeText ? `\nKnowledge matched to this question:\n${knowledgeText}` : '',

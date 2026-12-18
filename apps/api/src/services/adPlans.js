@@ -12,7 +12,7 @@ import { cancelStripeSubscription, retrieveStripeSubscription } from './stripe.j
  * Flywheel Advertiser Plans — access resolution + billing lifecycle
  * (2026-11-17).
  *
- * The rules Ramone's plan system runs on:
+ * The rules the Owner's plan system runs on:
  *  - NO INVENTED PRICES. Plans are structure; a price exists only
  *    because the owner set it in Ad Studio. This file never writes a
  *    price or a Stripe object.
@@ -52,7 +52,7 @@ export const BASELINE_LIMITS = { maxCampaigns: null, channels: ['DISPLAY'] };
 /**
  * Accounts created before this instant predate the plans system and
  * are grandfathered. 2026-11-17 05:00 UTC = midnight EST on launch
- * day — every advertiser account that existed when Ramone directed
+ * day — every advertiser account that existed when the Owner directed
  * the build (the console launched 2026-11-16) predates it.
  */
 export const PLANS_LAUNCH_CUTOFF = new Date('2026-11-17T05:00:00.000Z');

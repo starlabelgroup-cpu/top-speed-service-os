@@ -25,7 +25,7 @@ export const SERVICE_ZIPS = new Set(SERVICE_AREAS.flatMap(({ zips }) => zips));
  * (Broward 31, Palm Beach 16, Miami-Dade 18). This list is the
  * directory's own city index, transcribed into the area model when
  * booking auto-match widened from the 12 core cities to all 65
- * published cities (Ramone's approved recommendation A6). The 12 core
+ * published cities (the Owner's approved recommendation A6). The 12 core
  * cities above remain the ZIP-resolved crew areas; the other 53 are
  * matched by stated city name (no ZIP table is published for them, so
  * ZIP-only resolution still runs on the core table).
@@ -204,7 +204,7 @@ export function effectiveAreaStatus(booking) {
 }
 
 /**
- * FULL MUNICIPAL CITY DATABASE (Ramone directive 2026-12-18 00:57 EST:
+ * FULL MUNICIPAL CITY DATABASE (Owner directive 2026-12-18 00:57 EST:
  * "Add all palm beach county, Broward county, Miami Dade county cities
  * in databases every where."). Every database/registry in the ecosystem
  * carries the COMPLETE municipal lists for the three counties — not

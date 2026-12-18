@@ -7,7 +7,7 @@ import { notifyCommercialWorkOrderReceived } from './notifications.js';
 /**
  * Commercial recurring revenue — maintenance agreements (B7) and
  * structured quotes with approve-by-link (B8), 2026-11-20, from the
- * recommendations program Ramone approved in full.
+ * recommendations program the Owner approved in full.
  *
  * B7 — MAINTENANCE AGREEMENTS. An agreement is a commercial account's
  * scheduled preventive-maintenance cadence. When a visit comes due,

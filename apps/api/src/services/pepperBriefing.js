@@ -15,7 +15,7 @@ import { EXPANSION_RING2_CITIES } from '../data/expansionCities.js';
 /**
  * Pepper — live operations briefing for ApplianceMan (2026-11-20).
  *
- * Ramone's direction: "You must be live with insights and
+ * the Owner's direction: "You must be live with insights and
  * recommendations, analytics, reports and more to my virtual office
  * appliance man." ApplianceMan is the owner's virtual office; this
  * module is the aggregate behind its Pepper section — ONE read that
@@ -44,7 +44,7 @@ import { EXPANSION_RING2_CITIES } from '../data/expansionCities.js';
  * RECOMMENDATIONS are derived from REAL states only — each rule
  * below names the state it reads and the one move that resolves it.
  * A state with no readable source produces no recommendation, never
- * a guess. (Two states Ramone has open have NO runtime source in
+ * a guess. (Two states the Owner has open have NO runtime source in
  * this codebase and are deliberately absent: Stripe payout state —
  * no platform-account read exists here — and the Twilio toll-free
  * messaging verification state, which lives only in the Twilio

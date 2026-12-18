@@ -1,4 +1,4 @@
-// Ad Share Enterprise catalog — built exactly from Ramone's Ad Share Master
+// Ad Share Enterprise catalog — built exactly from the Owner's Ad Share Master
 // (Ad_Share_Master_12_5spi.pdf) + Codex reference (Ad_Share_Codex_13_9g7c.zip),
 // 2026-12-16, OPS-14: build exactly what was analyzed, do not invent.
 // Pricing/examples are ILLUSTRATIVE per Master. Domains unverified.
@@ -102,7 +102,7 @@ export const AD_SHARE = {
   proposedStack: ['React/Next.js/TypeScript','Node/NestJS','PostgreSQL/Prisma','ClickHouse','Redis','Kafka/Redpanda','FFmpeg','S3','CDN','Stripe/Connect','OpenAI','Docker'],
   developer: ['SDK','CLI','Sandbox','Emulator','Webhooks','Extensions','App Market','Certification','Portal'],
   pricingIllustrative: {
-    note: 'Illustrative per Master — not adopted prices, no guarantees. Existing Everywhere rate card / Ad Share credits adopted 2026-12-08 stay the live commercial terms until Ramone adopts these.',
+    note: 'Illustrative per Master — not adopted prices, no guarantees. Existing Everywhere rate card / Ad Share credits adopted 2026-12-08 stay the live commercial terms until the Owner adopts these.',
     initialAds: { 'Fly Local': 49, 'Fly Business': 149, 'Fly Network': 299, 'Pulse Local': 99, 'Pulse Video': 249, 'Pulse Network': 499, Combined: 699 },
     software: { 'Fly Starter': 29, 'Fly Business': 99, 'Fly Publisher Pro': 249, 'Pulse Starter': 49, 'Pulse Business': 149, 'Pulse Publisher Pro': 399, 'OS Business': 199, 'OS Agency': 499, 'Cloud Pro': 999, Builder: 1499, 'White Label': '2499+' },
     embedded: { Embedded: 49, Business: 199, 'Publisher Cloud': 499, 'Network Pro': 999, Grid: 1499, 'White Label': 2499, 'Enterprise Cloud': '4999+' },

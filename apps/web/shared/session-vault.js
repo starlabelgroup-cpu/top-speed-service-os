@@ -1,6 +1,6 @@
 /* Session Vault — multi-account sign-in (2026-11-17).
  *
- * Ramone's rule: an account holder can go anywhere in the platforms
+ * the Owner's rule: an account holder can go anywhere in the platforms
  * while staying signed in to any account — and any NUMBER of accounts
  * at the same time — with no security risks and no conflicts between
  * platforms. This module is how the browser side keeps that promise.
@@ -260,7 +260,7 @@
     MIRROR_KEYS.forEach(function (k) { safeRemove(k); });
   }
 
-  /* Expired-session recovery (2026-11-18, Ramone: "I should be able to
+  /* Expired-session recovery (2026-11-18, the Owner: "I should be able to
    * log in anywhere anytime"): when an API call answers 401, the token
    * that was mirrored is dead. Drop the account that owns that token
    * from the vault (the next account, if any, is promoted and

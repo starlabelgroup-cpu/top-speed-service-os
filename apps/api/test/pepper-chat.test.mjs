@@ -192,7 +192,7 @@ async function main() {
   const onboard = await api(baseA, '/pepper/chat', { token: staff, method: 'POST', body: { message: 'How do accounts work here for a new employee?' } });
   check('onboarding chat 200', onboard.status, 200);
   checkTrue('onboarding names Work Time Access', onboard.json.data.reply.includes('Work Time Access'));
-  checkTrue('onboarding names Ramone as issuer', onboard.json.data.reply.includes('Ramone Williams'));
+  checkTrue('onboarding names the Owner as issuer (no personal name)', onboard.json.data.reply.includes('the Owner') && !onboard.json.data.reply.includes('Ramone'));
   checkTrue('onboarding names Speedy Verify step', onboard.json.data.reply.includes('Speedy Verify'));
   checkTrue('onboarding names the Training Academy', onboard.json.data.reply.includes('Training Academy'));
 
@@ -219,7 +219,7 @@ async function main() {
   check('problem answer labeled escalation', problem.json.data.answeredBy, 'escalation');
   check('problem report category', problem.json.data.report.category, 'NEEDS_OWNER');
   checkTrue('problem reply carries the report id', problem.json.data.reply.includes(problem.json.data.report.id));
-  checkTrue('problem reply names the forward to Ramone', problem.json.data.reply.includes('forwarded to Ramone Williams'));
+  checkTrue('problem reply names the forward to the Owner', problem.json.data.reply.includes('forwarded to the Owner'));
 
   const log = await api(baseA, '/pepper-console/reports', { token: staff });
   check('report log has the chat report first', log.json.data[0].id, problem.json.data.report.id);

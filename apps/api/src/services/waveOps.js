@@ -8,7 +8,7 @@ import { listReviews } from '../db/reviewsRepo.js';
 /**
  * Wave Ops read models (PT-308 operations remainder + PT-309 intake +
  * PT-310 work-order standard + PT-311 estimates/billing standards,
- * approved by Ramone 2026-12-03 as the PT-308 full wave).
+ * approved by the Owner 2026-12-03 as the PT-308 full wave).
  *
  * ONE connected system: every view below is derived from the records
  * the platform already keeps — store.bookings (the ServiceRequest /

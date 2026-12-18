@@ -129,14 +129,14 @@ export const DISCOVERY_SERVICE_CODES_NOTE =
 
 // ─── Matching spec (§§39–54) — NOT ADOPTED ─────────────────────────
 // The manual proposes these weights with "eligibility first". That
-// conflicts with Ramone's standing rule that dispatch match scores
+// conflicts with the Owner's standing rule that dispatch match scores
 // only sort and never block. Standing rule governs: this spec is
 // stored for the record and used by nothing.
 export const DISCOVERY_MATCHING_SPEC = {
   status: 'SPECIFICATION_NOT_ADOPTED',
   weights: { distance: 20, specialization: 30, availability: 25, quality: 15, price: 10 },
   eligibilityFirst: true,
-  note: 'Proposed in Master Manual 2 §§39–54 with eligibility-first matching. NOT ADOPTED: Ramone’s standing rule is that dispatch scores only sort and never block, so eligibility-first matching is not built and these weights drive nothing.',
+  note: 'Proposed in Master Manual 2 §§39–54 with eligibility-first matching. NOT ADOPTED: the Owner’s standing rule is that dispatch scores only sort and never block, so eligibility-first matching is not built and these weights drive nothing.',
   usedInComputation: false,
 };
 

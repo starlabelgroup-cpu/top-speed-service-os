@@ -5,7 +5,7 @@ import { slugify } from '../data/marketingTaxonomy.js';
 
 /**
  * Advertiser tracked links + public advertiser pages (2026-11-24) —
- * Ramone's directive: "For advertisers create links and tracking for
+ * the Owner's directive: "For advertisers create links and tracking for
  * every ad account made by advertisers. When customers click ad link
  * it goes to advertiser's page with tracking and advertiser details
  * and links."

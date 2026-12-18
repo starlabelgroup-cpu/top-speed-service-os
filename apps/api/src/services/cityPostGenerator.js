@@ -4,7 +4,7 @@ import { CITY_SPOTLIGHT_PAGES } from '../data/citySpotlightPages.js';
  * City Posts generator (2026-11-23) — one CITY_SPOTLIGHT draft per
  * VERIFIED published landing page (data/citySpotlightPages.js: the
  * 124 pages of the Marketing OS published store that live-probed
- * HTTP 200 on 2026-11-23). Ramone directed 131 city posts; the
+ * HTTP 200 on 2026-11-23). The Owner directed 131 city posts; the
  * platform's coverage copy claims 131 pages, but the store of record
  * holds 124 and every one resolves — the generator builds for the
  * verified 124 and never pads to the claim (see the strategy doc).
@@ -28,7 +28,7 @@ import { CITY_SPOTLIGHT_PAGES } from '../data/citySpotlightPages.js';
  * canonical URL (Rule 1). Copy stays inside the Facebook 1,024-char
  * post limit.
  *
- * VISUAL SPEC (Ramone, 2026-11-23: "visuals, symbols, icons,
+ * VISUAL SPEC (the Owner, 2026-11-23: "visuals, symbols, icons,
  * numbers elements, shield and more"): each post carries a designed
  * graphic spec in its statusNote — a drawn service icon (never an
  * emoji), a rate-card number element, the shield (the written-quote

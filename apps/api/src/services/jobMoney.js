@@ -250,7 +250,7 @@ export async function saveEstimateForJob(booking, input, ctx) {
     referenceCode: booking.referenceCode,
     details: { estimateId: estimate.id, version: estimate.version, totalCents: estimate.totalCents },
   });
-  // Ramone's rule (voice call 2026-12-01): the customer approval link
+  // the Owner's rule (voice call 2026-12-01): the customer approval link
   // goes out AUTOMATICALLY on every estimate save — SMS, email and
   // in-app — replacing the manual-only Link Center send. The helper
   // never throws; the save stands whatever the channels do, and the

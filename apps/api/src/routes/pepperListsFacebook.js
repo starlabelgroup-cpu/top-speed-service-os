@@ -25,7 +25,7 @@ import {
  * them: NOTHING in this file writes to Facebook. There is no
  * official API for personal-profile Marketplace posting; posting
  * runs through the owner's connected Facebook account, executed by
- * Pepper behind Ramone's per-listing approval — exactly the manual
+ * Pepper behind the Owner's per-listing approval — exactly the manual
  * flow that predates this build.
  *
  *  1. GET /pepper-lists/catalog.csv — a public data feed of the
@@ -275,7 +275,7 @@ const staffGate = [authenticate, requireCompany, requireRole(...STAFF_ROLES)];
 
 // The office/Pepper worklist: what is waiting to be posted, oldest
 // first. Pepper works this queue through the connected Facebook
-// account, one listing at a time, behind Ramone's approval.
+// account, one listing at a time, behind the Owner's approval.
 router.get('/pepper-lists/cross-posts/queue', ...staffGate, async (req, res, next) => {
   try {
     const rows = await crossPostsRepo.listQueued(200);
@@ -319,7 +319,7 @@ router.post('/pepper-lists/cross-posts/:id/outcome', ...staffGate, async (req, r
     }
     const existing = await crossPostsRepo.findById(req.params.id);
     if (!existing) return res.status(404).json({ error: 'Cross-post not found' });
-    // The Facebook gateway (Ramone, 2026-11-21: "Muse is the
+    // The Facebook gateway (the Owner, 2026-11-21: "Muse is the
     // gateway to Facebook"): grant check → owner approval (this
     // staff outcome IS the approval step) → post via Top Speed's
     // connected account → real URL recorded → action logged on the

@@ -187,7 +187,7 @@ async function main() {
   const d = statusRes.json.data;
   check('identity agentName', d.identity.agentName, 'Pepper');
   check('identity title', d.identity.title, 'Pepper Agent — System Operations Manager');
-  check('identity reportsTo', d.identity.reportsTo, 'Ramone Williams');
+  check('identity reportsTo', d.identity.reportsTo, 'the Owner');
   check('identity reportsToTitle', d.identity.reportsToTitle, 'Owner — Master of Whole Systems');
   check('identity authority limits count', d.identity.authorityLimits.length, 5);
   checkTrue('limits name refund gate', d.identity.authorityLimits.some((x) => x.includes('refunds')));
@@ -195,15 +195,15 @@ async function main() {
   checkTrue('limits name repair-safety gate', d.identity.authorityLimits.some((x) => x.includes('Certifying repair safety is never AI')));
   checkTrue('limits name credential gate', d.identity.authorityLimits.some((x) => x.includes('technician credentials')));
   checkTrue('limits name compliance gate', d.identity.authorityLimits.some((x) => x.includes('compliance')));
-  checkTrue('ruleZero names Ramone', d.identity.ruleZero.includes('Ramone Williams'));
+  checkTrue('ruleZero names the Owner (no personal name)', d.identity.ruleZero.includes('the Owner') && !d.identity.ruleZero.includes('Ramone'));
   checkTrue('ruleZero names owner supremacy', d.identity.ruleZero.includes('supreme authority'));
   const od = d.identity.ownerDirective || {};
   checkTrue('ownerDirective present', Boolean(d.identity.ownerDirective));
-  check('ownerDirective issuedBy', od.issuedBy, 'Ramone Williams');
+  check('ownerDirective issuedBy', od.issuedBy, 'the Owner');
   check('ownerDirective issuedOn', od.issuedOn, '2026-11-18');
   check('ownerDirective scope', od.scope, 'All systems, platforms, apps, websites and landing pages');
   check('ownerDirective staffRule', od.staffRule, "All employees follow Pepper's orders and recommendations in the ordinary course of work.");
-  check('ownerDirective escalation wording', od.escalation, 'If a problem or issue arises, it is forwarded to Ramone Williams.');
+  check('ownerDirective escalation wording', od.escalation, 'If a problem or issue arises, it is forwarded to the Owner.');
   check('ownerDirective source', od.source, 'Owner directive, 2026-11-18');
   const duties = d.identity.standingDuties || [];
   check('standingDuties count', duties.length, 5);
@@ -326,7 +326,7 @@ async function main() {
   checkTrue('unit: insights still available', injected.sections.insights.available === true);
   checkTrue('unit: adStudio still available', injected.sections.adStudio.available === true);
   checkTrue('unit: pepperLists still available', injected.sections.pepperLists.available === true);
-  check('unit: ownerDirective rides the identity block', injected.identity.ownerDirective.escalation, 'If a problem or issue arises, it is forwarded to Ramone Williams.');
+  check('unit: ownerDirective rides the identity block', injected.identity.ownerDirective.escalation, 'If a problem or issue arises, it is forwarded to the Owner.');
   check('unit: standingDuties rides the identity block', injected.identity.standingDuties.length, 5);
 
   await cleanupDb();
