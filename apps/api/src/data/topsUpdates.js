@@ -346,7 +346,13 @@ export function tuInventoryServe({ placement, layout, city, county, surface } = 
   const topTier = matches.length ? tier(matches[0]) : 0;
   const pool = matches.filter((a) => tier(a) <= Math.max(topTier, 1));
   if (!pool.length) return [];
-  const offset = dayHash(new Date().toISOString().slice(0, 10) + '|' + (placement || '') + '|' + (layout || '') + '|' + (citySlug || wantCounty || '')) % pool.length;
+  /* When a city is specified, the rotation window always STARTS
+   * inside that city's own tier — a city page demonstrably leads
+   * with its own city-targeted ads every day, then rolls into the
+   * county tier. Without a city, the window rotates over the pool. */
+  const tier0Count = pool.filter((a) => tier(a) === 0).length;
+  const hashBase = dayHash(new Date().toISOString().slice(0, 10) + '|' + (placement || '') + '|' + (layout || '') + '|' + (citySlug || wantCounty || ''));
+  const offset = citySlug && tier0Count ? hashBase % tier0Count : hashBase % pool.length;
   const windowed = [];
   for (let i = 0; i < Math.min(12, pool.length); i++) windowed.push(pool[(offset + i) % pool.length]);
   return windowed.map((a) => ({
