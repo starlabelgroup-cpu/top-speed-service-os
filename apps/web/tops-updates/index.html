@@ -7,51 +7,46 @@
 <title>Tops Updates — Inner Promotions (Area 153) · Top Speed Service OS</title>
 <link rel="icon" href="/favicon.svg">
 <style>
-:root{--navy:#0a1428;--navy2:#101f3a;--panel:#0e1c36;--panel2:#122544;--red:#e01a22;--red-d:#b30f16;--ink:#eef2f7;--mut:#9fb4d0;--line:#22365a;--gold:#ffd166;--ok:#2fbf8f;--bg:#060d1d}
+:root{--navy:#0a1428;--navy2:#101f3a;--red:#c8111a;--red-d:#b30f16;--ink:#12233f;--mut:#5a6d87;--line:#d5e0ef;--gold:#ffd166;--ok:#1d9e6c}
 *{box-sizing:border-box}
-body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:linear-gradient(150deg,#0a1428 55%,#13294f);color:#fff;padding:22px 24px 18px;border-bottom:5px solid var(--red)}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f2f6fc;color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:18px 22px;border-bottom:5px solid var(--red)}
 header .kick{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
-header h1{margin:5px 0 3px;font-size:29px;letter-spacing:.01em}
-header p{margin:0;color:#c4d2e4;font-size:13.5px;max-width:980px;line-height:1.55}
+header h1{margin:4px 0 2px;font-size:26px}
+header p{margin:0;color:#c4d2e4;font-size:13.5px;max-width:900px;line-height:1.5}
 .checker{height:8px;background:repeating-conic-gradient(#0a1428 0% 25%,#fff 0% 50%) 0 0/16px 16px}
-main{max-width:1240px;margin:0 auto;padding:20px 16px 60px}
-.viewtabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 18px}
-.viewtabs button{font:700 14px Inter,system-ui,sans-serif;padding:11px 20px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
-.viewtabs button.on{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 6px 18px rgba(224,26,34,.35)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px;margin-bottom:18px}
-.stat{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.stat b{font-size:25px;display:block;color:#fff}
-.stat span{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.stat b{font-size:24px;display:block}
+.stat span{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
 @media(max-width:900px){.grid{grid-template-columns:1fr}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
-.card h2{margin:0 0 10px;font-size:18px;color:#fff}
-.card h3{margin:18px 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--gold)}
-.promo{border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin-bottom:10px;background:var(--panel2)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h2{margin:0 0 10px;font-size:17px}
+.card h3{margin:16px 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.promo{border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin-bottom:10px}
 .promo .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.promo b{font-size:15px;color:#fff}
+.promo b{font-size:15px}
 .pill{font-size:10.5px;font-weight:800;letter-spacing:.06em;border-radius:999px;padding:2px 9px;text-transform:uppercase}
-.pill.active{background:#0d3527;color:#5eeab4;border:1px solid #1d7a56}
-.pill.paused{background:#3a2f10;color:#ffd166;border:1px solid #8a6d1a}
-.pill.draft{background:#26324a;color:#c4d2e4;border:1px solid #41598a}
-.pill.archived{background:#232a36;color:#9fb4d0;border:1px solid #3c4a61}
-.pill.seed{background:#0a1428;color:var(--gold);border:1px solid #41598a}
-.pill.gen{background:#3d1450;color:#e3b3ff;border:1px solid #7a3aa0}
+.pill.active{background:#e5f6ef;color:var(--ok);border:1px solid #a9dcc4}
+.pill.paused{background:#fff4d6;color:#8a6d1a;border:1px solid #e8d28a}
+.pill.archived{background:#eceff3;color:#5a6d87;border:1px solid #c9d2de}
+.pill.seed{background:#0a1428;color:var(--gold);border:1px solid #0a1428}
 .promo .meta{font-size:12.5px;color:var(--mut);margin-top:5px;line-height:1.55}
 .promo .acts{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
-button,.btn{font:600 13px Inter,system-ui,sans-serif;border-radius:9px;border:1px solid var(--line);background:#16294a;color:var(--ink);padding:8px 13px;cursor:pointer}
-button:hover{border-color:#41598a}
+button,.btn{font:600 13px Inter,system-ui,sans-serif;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 13px;cursor:pointer}
+button:hover{border-color:#9db6d8}
 button.primary,.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
 button.primary:hover{background:var(--red-d)}
-button.dark{background:#fff;color:var(--navy);border-color:#fff}
+button.dark{background:var(--navy);color:#fff;border-color:var(--navy)}
 label{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:12px 0 5px}
-input,select,textarea{width:100%;font:400 14px Inter,system-ui,sans-serif;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#0a1830;color:var(--ink)}
+input,select,textarea{width:100%;font:400 14px Inter,system-ui,sans-serif;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
 textarea{resize:vertical;min-height:56px}
 .count{font-size:11.5px;color:var(--mut);font-weight:600;text-transform:none;letter-spacing:0}
-.count.over{color:#ff8a8e}
+.count.over{color:var(--red)}
 .checks{display:flex;flex-wrap:wrap;gap:7px}
-.checks label{display:inline-flex;align-items:center;gap:6px;margin:0;padding:7px 11px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;text-transform:none;letter-spacing:0;color:var(--ink);cursor:pointer;background:#0a1830}
+.checks label{display:inline-flex;align-items:center;gap:6px;margin:0;padding:7px 11px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;text-transform:none;letter-spacing:0;color:var(--ink);cursor:pointer;background:#fff}
 .checks input{width:auto}
 .lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:6px}
 .lib figure{margin:0;border:2px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;background:#0a1428}
@@ -59,195 +54,106 @@ textarea{resize:vertical;min-height:56px}
 .lib img{width:100%;height:58px;object-fit:cover;display:block}
 .lib figcaption{font-size:10.5px;color:#c4d2e4;padding:4px 6px;line-height:1.3}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.tabs button.on{background:#fff;color:var(--navy);border-color:#fff}
-.pv{background:#081226;border:1px dashed #33477a;border-radius:12px;padding:14px;display:flex;justify-content:center}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pv{background:#e8eef7;border:1px dashed #b9cbe4;border-radius:12px;padding:14px;display:flex;justify-content:center}
 .pv>div{width:100%}
 .note{font-size:12.5px;color:var(--mut);line-height:1.55}
-.warn{background:#3a2f10;border:1px solid #8a6d1a;color:#ffe9a8;border-radius:10px;padding:9px 12px;font-size:12.5px;margin-top:10px;display:none}
-table{width:100%;border-collapse:collapse;font-size:12.5px;color:var(--ink)}
+.warn{background:#fff8e1;border:1px solid #e8d28a;border-radius:10px;padding:9px 12px;font-size:12.5px;margin-top:10px;display:none}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
 td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
-#signin{display:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center}
+#signin{display:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center}
 #signin a{display:inline-block;margin-top:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:10px 20px;border-radius:9px}
-.err{background:#3d1214;border:1px solid #a03a3a;color:#ffb4b4;border-radius:10px;padding:9px 12px;font-size:13px;display:none;margin-bottom:12px}
-.assets{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.asset{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel2)}
-.asset .thumb{height:104px;background:#0a1428;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.asset .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.asset .thumb .bb{font-weight:900;color:#fff;background:linear-gradient(160deg,#e01a22,#a30d13);width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:15px;letter-spacing:.05em;text-align:center;padding:8px}
-.asset .body{padding:10px 12px}
-.asset .body b{font-size:13.5px;color:#fff;display:block;line-height:1.35}
-.asset .body .m{font-size:11.5px;color:var(--mut);line-height:1.5;margin-top:3px}
-.badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.05em;border-radius:999px;padding:2px 8px;text-transform:uppercase;margin:4px 4px 0 0}
-.badge.ok{background:#0d3527;color:#5eeab4;border:1px solid #1d7a56}
-.badge.no{background:#3d1214;color:#ffb4b4;border:1px solid #a03a3a}
-.badge.dim{background:#26324a;color:#c4d2e4;border:1px solid #41598a}
-.searchrow{display:grid;grid-template-columns:1fr 170px 150px auto;gap:10px;align-items:end}
-@media(max-width:760px){.searchrow{grid-template-columns:1fr}}
-.srcbox{background:#0a1830;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.6;color:#c4d2e4}
-.srcbox b{color:#fff}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.err{background:#fdecec;border:1px solid #f2b8b5;color:#8c1d18;border-radius:10px;padding:9px 12px;font-size:13px;display:none;margin-bottom:12px}
 </style>
+<link rel="stylesheet" href="/gloss.css">
 </head>
 <body>
 <header>
   <div class="kick">Top Speed Service OS · Area 153 · Staff only</div>
   <h1>Tops Updates — Inner Promotions</h1>
-  <p>Top Speed&rsquo;s own promotional cards &amp; banners, designed to the approved standard and streamed Google-style across our own surfaces — homepage, fleet footer, landing pages and city pages, portals, the app footer, and PulseStream display + video. Powered by the Super Advanced Library and the Generative Knowledge Database: every generated ad traces to verified business facts, lands as a draft, and serves only after staff approval. House promos only — partner advertising lives in Flywheel (Area 145) and Ad Partnerships (Area 149). Counts are real recorded events; zeros are honest.</p>
+  <p>Top Speed&rsquo;s own promotional cards &amp; banners with images, streamed Google-style across our own surfaces: the homepage offer slot, the fleet footer on every platform, website, landing page and city page, portal slots, the app footer, and PulseStream display + video. House promos only — partner advertising lives in Flywheel (Area 145) and Ad Partnerships (Area 149). Counts are real recorded events; zeros are honest.</p>
 </header>
 <div class="checker"></div>
 <main>
   <div id="signin"><h2>Staff sign-in required</h2><p class="note">Tops Updates is an internal system. Sign in with a staff account to manage promotions.</p><a href="/login">Sign in</a></div>
   <div id="app" style="display:none">
     <div class="err" id="err"></div>
-    <nav class="viewtabs" id="viewtabs">
-      <button type="button" data-view="promos" class="on">Promos</button>
-      <button type="button" data-view="library">Super Advanced Library</button>
-      <button type="button" data-view="studio">Knowledge Studio</button>
-      <button type="button" data-view="matrix">Matrix &amp; Campaigns</button>
-    </nav>
-
-    <section id="view-promos">
-      <div class="stats" id="stats"></div>
-      <div class="grid">
-        <section class="card">
-          <h2>Promotions</h2>
-          <div id="list"></div>
-          <h3>Interconnect — AdStream · Ad Share · Flywheel</h3>
-          <div id="interconnect"></div>
-          <h3>FlyStream house feed</h3>
-          <p class="note" id="flyfeed"></p>
-          <h3>PulseStream advertiser placements (registered)</h3>
-          <div id="registry"></div>
-          <h3>Audit log</h3>
-          <div id="audit"></div>
-        </section>
-        <section class="card">
-          <h2 id="edTitle">New promotion</h2>
-          <form id="ed">
-            <label>Internal title</label>
-            <input id="f_title" placeholder="e.g. Spring fridge tune-up push">
-            <label>Eyebrow</label>
-            <input id="f_eyebrow" value="TOP SPEED OFFER">
-            <label>Brand line</label>
-            <input id="f_brand" value="TOP SPEED">
-            <label>Headline <span class="count" id="c_head"></span></label>
-            <input id="f_headline" maxlength="90" placeholder="One headline — Zillow tile spec is 25 chars">
-            <label>Supporting line <span class="count" id="c_sub"></span></label>
-            <textarea id="f_subline" maxlength="300" placeholder="One supporting line — Zillow tile spec is 70 chars"></textarea>
-            <label>CTA button text</label>
-            <input id="f_ctaText" value="Learn More" maxlength="40">
-            <label>CTA destination (HTTPS — the page itself, never a homepage hop)</label>
-            <input id="f_ctaUrl" placeholder="https://topspeedserviceos.com/super-booking">
-            <h3>Image</h3>
-            <div class="lib" id="lib"></div>
-            <label>…or image URL (HTTPS)</label>
-            <input id="f_imgUrl" placeholder="https://…">
-            <label>…or upload an image (max 4 MB) — uploads are NOT ad-eligible until classified as business creative in the Library</label>
-            <input id="f_imgFile" type="file" accept="image/jpeg,image/png,image/gif,image/webp">
-            <label>Image alt text</label>
-            <input id="f_imgAlt" placeholder="Describe the image">
-            <h3>Video (PulseStream video placement only)</h3>
-            <label>Video URL — MP4, 16:9 or 9:16, real Top Speed media only</label>
-            <input id="f_vidUrl" placeholder="https://… .mp4">
-            <label>Poster image URL</label>
-            <input id="f_vidPoster" placeholder="https://…">
-            <label>Aspect</label>
-            <select id="f_vidAspect"><option value="16:9">16:9 landscape</option><option value="9:16">9:16 portrait</option></select>
-            <h3>Placements</h3>
-            <div class="checks" id="placements"></div>
-            <h3>Layouts</h3>
-            <div class="checks" id="layouts"></div>
-            <label>Priority (higher streams first)</label>
-            <input id="f_priority" type="number" min="0" max="1000" value="50">
-            <label>Starts (optional)</label>
-            <input id="f_starts" type="datetime-local">
-            <label>Ends (optional)</label>
-            <input id="f_ends" type="datetime-local">
-            <label>Only these surfaces (hostnames, comma-separated — blank = everywhere)</label>
-            <input id="f_surfaces" placeholder="">
-            <label>Exclude surfaces (hostnames, comma-separated)</label>
-            <input id="f_exclude" placeholder="">
-            <label>Target cities (names, comma-separated — blank = all; the database carries all 104 tri-county municipalities)</label>
-            <input id="f_cities" placeholder="">
-            <label>Target counties (none checked = all)</label>
-            <div class="checks" id="f_counties"></div>
-            <div class="warn" id="warn"></div>
-            <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
-              <button class="primary" type="submit" id="saveBtn">Save promotion</button>
-              <button type="button" id="resetBtn">New / clear</button>
-            </div>
-          </form>
-          <h3>Live preview — the exact live renderer</h3>
-          <div class="tabs" id="pvTabs"></div>
-          <div class="pv"><div id="pvHost"></div></div>
-          <p class="note">Previews render through the same embed code that serves the fleet, sized by the slot (container), so what you see is what every screen size gets. Banner layouts truncate copy past the Zillow/Flywheel spec (headline 25, subheader 70) — the counters above keep you inside it.</p>
-        </section>
-      </div>
-    </section>
-
-    <section id="view-library" style="display:none">
-      <div class="card">
-        <h2>Super Advanced Library</h2>
-        <p class="note" id="libRule"></p>
-        <div class="searchrow">
-          <div><label>Search assets &amp; business facts</label><input id="libQ" placeholder="e.g. refrigerator, referral, logo, fly book"></div>
-          <div><label>Kind</label><select id="libKind"><option value="">All kinds</option><option value="platform-image">Platform images</option><option value="logo-suite">Logo suite</option><option value="fly-book">Fly Book pieces</option><option value="service-hero">Service heroes</option><option value="staff-upload">Staff uploads</option><option value="service">Services (facts)</option><option value="rate-card">Rate cards (facts)</option><option value="offer">Offers (facts)</option><option value="city">Cities (facts)</option></select></div>
-          <div><label>Door</label><select id="libDoor"><option value="">All doors</option><option value="customer">Residential</option><option value="pm">Property Manager</option><option value="commercial">Commercial</option></select></div>
-          <button type="button" class="primary" id="libGo">Search</button>
-        </div>
-        <div class="kpis" id="libKpis" style="margin-top:16px"></div>
-        <h3>Creative assets</h3>
-        <div class="assets" id="libAssets"></div>
-        <h3>Business facts (the only copy sources generation may use)</h3>
-        <div id="libFacts"></div>
-      </div>
-    </section>
-
-    <section id="view-studio" style="display:none">
-      <div class="card">
-        <h2>Knowledge Studio — generate from verified facts</h2>
-        <p class="note">The Generative Knowledge Database composes one ad from the business library — service × city × offer × door × layout — with the honesty locks enforced (no invented prices, offers, reviews or urgency; PM copy only from the PM rate card; commercial is quote-only). The result lands as a <b>DRAFT</b> promo for staff approval. Nothing auto-publishes.</p>
-        <div class="grid">
-          <div>
-            <label>Door / audience</label>
-            <select id="k_door"><option value="customer">Residential (customer)</option><option value="pm">Property Manager</option><option value="commercial">Commercial</option></select>
-            <label>Service</label>
-            <select id="k_service"></select>
-            <label>Offer (adopted, per door)</label>
-            <select id="k_offer"></select>
-            <label>City (full municipal database)</label>
-            <select id="k_city"></select>
-            <label>Layout</label>
-            <select id="k_layout"><option value="card">Native Card (Zillow tile)</option><option value="footer-banner">Footer Banner</option><option value="leaderboard">Leaderboard</option><option value="mobile-banner">Mobile Banner</option><option value="medium-rectangle">Medium Rectangle</option></select>
-            <div style="margin-top:16px"><button type="button" class="primary" id="k_gen">Generate draft</button></div>
-            <div class="warn" id="k_warn"></div>
-            <h3>Source trace</h3>
-            <div class="srcbox" id="k_sources">Generate an ad to see exactly which library facts produced every line.</div>
+    <div class="stats" id="stats"></div>
+    <div class="grid">
+      <section class="card">
+        <h2>Promotions</h2>
+        <div id="list"></div>
+        <h3>Interconnect — AdStream · Ad Share · Flywheel</h3>
+        <div id="interconnect"></div>
+        <h3>FlyStream house feed</h3>
+        <p class="note" id="flyfeed"></p>
+        <h3>PulseStream advertiser placements (registered)</h3>
+        <div id="registry"></div>
+        <h3>Audit log</h3>
+        <div id="audit"></div>
+      </section>
+      <section class="card">
+        <h2 id="edTitle">New promotion</h2>
+        <form id="ed">
+          <label>Internal title</label>
+          <input id="f_title" placeholder="e.g. Spring fridge tune-up push">
+          <label>Eyebrow</label>
+          <input id="f_eyebrow" value="TOP SPEED OFFER">
+          <label>Brand line</label>
+          <input id="f_brand" value="TOP SPEED">
+          <label>Headline <span class="count" id="c_head"></span></label>
+          <input id="f_headline" maxlength="90" placeholder="One headline — Zillow tile spec is 25 chars">
+          <label>Supporting line <span class="count" id="c_sub"></span></label>
+          <textarea id="f_subline" maxlength="300" placeholder="One supporting line — Zillow tile spec is 70 chars"></textarea>
+          <label>CTA button text</label>
+          <input id="f_ctaText" value="Learn More" maxlength="40">
+          <label>CTA destination (HTTPS — the page itself, never a homepage hop)</label>
+          <input id="f_ctaUrl" placeholder="https://topspeedserviceos.com/super-booking">
+          <h3>Image</h3>
+          <div class="lib" id="lib"></div>
+          <label>…or image URL (HTTPS)</label>
+          <input id="f_imgUrl" placeholder="https://…">
+          <label>…or upload an image (max 4 MB)</label>
+          <input id="f_imgFile" type="file" accept="image/jpeg,image/png,image/gif,image/webp">
+          <label>Image alt text</label>
+          <input id="f_imgAlt" placeholder="Describe the image">
+          <h3>Video (PulseStream video placement only)</h3>
+          <label>Video URL — MP4, 16:9 or 9:16, real Top Speed media only</label>
+          <input id="f_vidUrl" placeholder="https://… .mp4">
+          <label>Poster image URL</label>
+          <input id="f_vidPoster" placeholder="https://…">
+          <label>Aspect</label>
+          <select id="f_vidAspect"><option value="16:9">16:9 landscape</option><option value="9:16">9:16 portrait</option></select>
+          <h3>Placements</h3>
+          <div class="checks" id="placements"></div>
+          <h3>Layouts</h3>
+          <div class="checks" id="layouts"></div>
+          <label>Priority (higher streams first)</label>
+          <input id="f_priority" type="number" min="0" max="1000" value="50">
+          <label>Starts (optional)</label>
+          <input id="f_starts" type="datetime-local">
+          <label>Ends (optional)</label>
+          <input id="f_ends" type="datetime-local">
+          <label>Only these surfaces (hostnames, comma-separated — blank = everywhere)</label>
+          <input id="f_surfaces" placeholder="">
+          <label>Exclude surfaces (hostnames, comma-separated)</label>
+          <input id="f_exclude" placeholder="">
+          <label>Target cities (names, comma-separated — blank = all 65 city pages)</label>
+          <input id="f_cities" placeholder="">
+          <label>Target counties (none checked = all)</label>
+          <div class="checks" id="f_counties"></div>
+          <div class="warn" id="warn"></div>
+          <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+            <button class="primary" type="submit" id="saveBtn">Save promotion</button>
+            <button type="button" id="resetBtn">New / clear</button>
           </div>
-          <div>
-            <h3 style="margin-top:0">Draft preview — the exact live renderer</h3>
-            <div class="pv"><div id="k_pvHost"></div></div>
-            <p class="note" id="k_result"></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="view-matrix" style="display:none">
-      <div class="card">
-        <h2>Ad matrix &amp; campaigns</h2>
-        <p class="note">The generated ready-to-serve inventory and the campaigns that group it — built from the knowledge database over verified facts only. House inventory is active-eligible in the rotation; partner-format stock and partner campaigns wait for a real partner (partners 0 — nothing is sent or launched).</p>
-        <div class="kpis" id="mxKpis"></div>
-        <h3>Inventory by door × channel</h3>
-        <div id="mxTable"></div>
-        <h3>City database (targeting records — not landing pages)</h3>
-        <div id="mxCities"></div>
-        <h3>Campaigns</h3>
-        <div id="mxCampCounts"></div>
-        <div id="mxCamps"></div>
-        <div style="margin-top:14px"><button type="button" id="mxRebuild">Rebuild matrix + campaigns</button> <span class="note">Deterministic rebuild from the library facts; counts must come back identical.</span></div>
-      </div>
-    </section>
+        </form>
+        <h3>Live preview</h3>
+        <div class="tabs" id="pvTabs"></div>
+        <div class="pv"><div id="pvHost"></div></div>
+        <p class="note">Previews render the exact embed layouts. Banner layouts truncate copy past the Zillow/Flywheel spec (headline 25, subheader 70) — the counters above keep you inside it.</p>
+      </section>
+    </div>
   </div>
 </main>
 <script src="/tops-updates-embed.js" data-footer="off" defer></script>
@@ -255,7 +161,7 @@ td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertic
 (function(){
 'use strict';
 var API='https://top-speed-service-os.vercel.app/api/v1';
-var state={admin:null,editing:null,pvLayout:'card',library:null,knowledge:null,genDraft:null};
+var state={admin:null,editing:null,pvLayout:'card'};
 function token(){ try { return localStorage.getItem('tsos_token') || ''; } catch(e){ return ''; } }
 function el(tag,cls,text){ var n=document.createElement(tag); if(cls)n.className=cls; if(text!=null)n.textContent=text; return n; }
 function api(path,method,body){
@@ -267,30 +173,11 @@ function api(path,method,body){
 function showErr(msg){ var e=document.getElementById('err'); e.textContent=msg; e.style.display=msg?'block':'none'; }
 function fmtDT(v){ if(!v) return ''; var d=new Date(v); if(isNaN(d)) return ''; function p(n){return (n<10?'0':'')+n;} return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes()); }
 function toISO(v){ if(!v) return null; var d=new Date(v); return isNaN(d)?null:d.toISOString(); }
-function num(n){ return Number(n||0).toLocaleString('en-US'); }
 
-/* ---------------- views ---------------- */
-Array.prototype.forEach.call(document.querySelectorAll('#viewtabs button'),function(b){
-  b.addEventListener('click',function(){
-    Array.prototype.forEach.call(document.querySelectorAll('#viewtabs button'),function(x){x.classList.remove('on');});
-    b.classList.add('on');
-    ['promos','library','studio','matrix'].forEach(function(v){ document.getElementById('view-'+v).style.display = v===b.getAttribute('data-view')?'block':'none'; });
-    if(b.getAttribute('data-view')==='library') loadLibrary();
-    if(b.getAttribute('data-view')==='studio') loadStudio();
-    if(b.getAttribute('data-view')==='matrix') loadMatrix();
-  });
-});
-
-/* ---------------- promos (Area 153 core) ---------------- */
 function render(){
   var a=state.admin; if(!a) return;
   var stats=document.getElementById('stats'); stats.innerHTML='';
-  var tiles=[['Promotions',a.totals.promos],['Active now',a.totals.active],['Impressions (recorded)',a.totals.impressions],['Clicks (recorded)',a.totals.clicks],['Placements',a.placements.length],['Layouts',a.layouts.length]];
-  if(a.inventory&&a.inventory.counts) tiles.push(['Matrix ads ready',num(a.inventory.counts.total)]);
-  if(a.campaignsDb&&a.campaignsDb.counts) tiles.push(['Campaigns',num(a.campaignsDb.counts.total)]);
-  if(a.advancedLibrary&&a.advancedLibrary.summary) tiles.push(['Library assets',num(a.advancedLibrary.summary.totalAssets)]);
-  if(a.cityDatabase) tiles.push(['Cities in database',num(a.cityDatabase.total)]);
-  tiles.forEach(function(s){
+  [['Promotions',a.totals.promos],['Active now',a.totals.active],['Impressions (recorded)',a.totals.impressions],['Clicks (recorded)',a.totals.clicks],['Placements',a.placements.length],['Layouts',a.layouts.length]].forEach(function(s){
     var d=el('div','stat'); d.appendChild(el('b',null,String(s[1]))); d.appendChild(el('span',null,s[0])); stats.appendChild(d);
   });
   var list=document.getElementById('list'); list.innerHTML='';
@@ -301,10 +188,9 @@ function render(){
     top.appendChild(el('b',null,p.headline));
     top.appendChild(el('span','pill '+p.status,p.status));
     if(p.seed) top.appendChild(el('span','pill seed','System seed'));
-    if(p.generatedFrom) top.appendChild(el('span','pill gen','Generated draft'));
     d.appendChild(top);
     var meta=el('div','meta');
-    meta.textContent=(p.title||'')+' · '+(p.ctaText||'')+' → '+(p.ctaUrl||'')+' · placements: '+(p.placements||[]).join(', ')+' · layouts: '+(p.layouts||[]).join(', ')+' · priority '+p.priority+' · '+p.impressions+' impressions · '+p.clicks+' clicks'+(p.startsAt?(' · from '+p.startsAt.slice(0,10)):'')+(p.endsAt?(' · until '+p.endsAt.slice(0,10)):'')+(p.generatedFrom?(' · sources: '+(p.generatedFrom.allSources||[]).join(', ')):'');
+    meta.textContent=(p.title||'')+' · '+(p.ctaText||'')+' → '+(p.ctaUrl||'')+' · placements: '+(p.placements||[]).join(', ')+' · layouts: '+(p.layouts||[]).join(', ')+' · priority '+p.priority+' · '+p.impressions+' impressions · '+p.clicks+' clicks'+(p.startsAt?(' · from '+p.startsAt.slice(0,10)):'')+(p.endsAt?(' · until '+p.endsAt.slice(0,10)):'');
     d.appendChild(meta);
     var acts=el('div','acts');
     var edit=el('button',null,'Edit'); edit.type='button'; edit.addEventListener('click',function(){ loadEditor(p); });
@@ -323,8 +209,7 @@ function render(){
     var lines=[
       'AdStream OS (Area 139) is the delivery layer: placements are registered in its serving pattern and the fleet embed reads through GET /adstream-os/tops-updates/feed; impressions/clicks ingest as channel "tops" events.',
       'Ad Share credits (promotional, never cash): house impressions '+(cr.houseImpressions||0)+' · house clicks '+(cr.houseClicks||0)+' · partner events '+(cr.partnerEvents||0)+' · credits accrued '+(cr.creditsAccrued||0)+' — no credit rate adopted yet, so accounting counts events only.',
-      'Flywheel Advertising (Area 145) is the campaign engine: "Promote via Flywheel" on any promo creates a draft campaign there (office approval still required; no spend).',
-      'Two-Way Marketing (Area 154) registry carries the Tops Updates placements; the matrix inventory and campaigns live in the Matrix & Campaigns tab.'
+      'Flywheel Advertising (Area 145) is the campaign engine: "Promote via Flywheel" on any promo creates a draft campaign there (office approval still required; no spend).'
     ];
     lines.forEach(function(t){ var par=el('p','note',t); par.style.margin='4px 0'; ic.appendChild(par); });
   }
@@ -443,7 +328,7 @@ function preview(){
   if(state.pvLayout==='leaderboard'||state.pvLayout==='footer-banner') wrap.style.width='100%';
   else if(state.pvLayout==='card') wrap.style.maxWidth='560px';
   host.innerHTML=''; host.appendChild(wrap);
-  window.TopsUpdates.preview(wrap,{headline:d.headline||'Your headline',subline:d.subline||'',eyebrow:d.eyebrow||'TOP SPEED OFFER',brand:d.brand||'TOP SPEED',ctaText:d.ctaText||'Learn More',ctaUrl:d.ctaUrl||'#',image:d.image,video:d.video},state.pvLayout);
+  window.TopsUpdates.preview(wrap,{headline:d.headline||'Your headline',subline:d.subline||'',eyebrow:d.eyebrow||'TOP SPEED OFFER',brand:d.brand||'TOP SPEED',ctaText:d.ctaText||'Learn More',ctaUrl:d.ctaUrl||'#',image:d.image,video:d.video},state.pvLayout==='video'?'video':state.pvLayout);
   counters();
 }
 function counters(){
@@ -487,194 +372,6 @@ function resetEditor(){
   document.getElementById('f_brand').value='TOP SPEED';
   preview();
 }
-
-/* ---------------- library ---------------- */
-function loadLibrary(){
-  var q=document.getElementById('libQ').value.trim();
-  var kind=document.getElementById('libKind').value;
-  var door=document.getElementById('libDoor').value;
-  api('/tops-updates/library').then(function(r){
-    if(r.status!==200){ showErr('Library failed to load.'); return; }
-    state.library=r.j.data.library;
-    document.getElementById('libRule').textContent=state.library.imagesRule+' Uploads stay unclassified and ad-ineligible until a staff member classifies them as designed business creative with the attestation.';
-    var k=document.getElementById('libKpis'); k.innerHTML='';
-    var s=state.library.summary||{};
-    [['Catalogued assets',num(s.totalAssets)],['Ad-eligible (business creative)',num(s.adEligible)],['Servable images',num(s.servableImages)],['Logo suite marks',num(s.logoSuite)],['Fly Book pieces',num(s.flyBookPieces)],['Business facts',num(s.businessFacts)]].forEach(function(t){
-      var d=el('div','stat'); d.appendChild(el('b',null,String(t[1]))); d.appendChild(el('span',null,t[0])); k.appendChild(d);
-    });
-    return api('/tops-updates/library/search?q='+encodeURIComponent(q)+(kind?'&kind='+encodeURIComponent(kind):'')+(door?'&door='+encodeURIComponent(door):''));
-  }).then(function(r){
-    if(!r||r.status!==200) return;
-    renderLibResults(r.j.data);
-  });
-}
-function renderLibResults(data){
-  var assets=(data&&data.assets)||state.library.assets||[];
-  var facts=(data&&data.facts)||[];
-  var host=document.getElementById('libAssets'); host.innerHTML='';
-  if(!assets.length) host.appendChild(el('p','note','No assets match.'));
-  assets.forEach(function(a){
-    var card=el('div','asset');
-    var th=el('div','thumb');
-    if(a.url&&(a.kind==='platform-image'||a.kind==='service-hero'||a.kind==='staff-upload')){ var img=el('img'); img.src=a.url; img.alt=a.name; img.loading='lazy'; th.appendChild(img); }
-    else { var bb=el('div','bb',a.name); th.appendChild(bb); }
-    card.appendChild(th);
-    var b=el('div','body');
-    b.appendChild(el('b',null,a.name));
-    var m=el('div','m',(a.kind||'')+' · v'+(a.version||'1.0')+' · '+(a.provenance||''));
-    b.appendChild(m);
-    var m2=el('div','m','Doors: '+((a.doors||[]).join(', ')||'—')+' · Rights: '+(a.rights||'—')+((a.performance)?(' · Used by '+a.performance.promosUsing+' promos · '+a.performance.impressions+' impressions · '+a.performance.clicks+' clicks'):''));
-    b.appendChild(m2);
-    var elig=a.adEligibleResolved!=null?a.adEligibleResolved:a.adEligible;
-    b.appendChild(el('span','badge '+(elig?'ok':'no'),elig?'Ad-eligible':'Not ad-eligible'));
-    b.appendChild(el('span','badge dim',a.classification||'unclassified'));
-    if(a.kind==='staff-upload'&&a.uploadId){
-      var cb=el('button',null,'Classify as business creative'); cb.type='button'; cb.style.marginTop='8px';
-      cb.addEventListener('click',function(){ classifyUpload(a); });
-      b.appendChild(cb);
-      var pb=el('button',null,'Mark personal — excluded'); pb.type='button'; pb.style.marginTop='8px'; pb.style.marginLeft='6px';
-      pb.addEventListener('click',function(){ classifyUploadSimple(a,'personal-excluded'); });
-      b.appendChild(pb);
-    }
-    card.appendChild(b);
-    host.appendChild(card);
-  });
-  var fh=document.getElementById('libFacts'); fh.innerHTML='';
-  if(!facts.length){ fh.appendChild(el('p','note','Search to list facts, or open the tab with an empty search for the full fact base.')); }
-  var tbl=el('table');
-  facts.slice(0,120).forEach(function(f){
-    var tr=el('tr');
-    tr.appendChild(el('td',null,f.kind));
-    var td=el('td'); td.appendChild(el('b',null,f.name||f.id)); td.appendChild(el('div','note',f.detail||'')); tr.appendChild(td);
-    tr.appendChild(el('td',null,f.id));
-    tbl.appendChild(tr);
-  });
-  fh.appendChild(tbl);
-}
-function classifyUpload(a){
-  if(!window.confirm('Attest: this upload is designed Top Speed BUSINESS creative — NOT a personal photo and NOT an image Ramone uploaded to chat. Classifying makes it ad-eligible.')) return;
-  api('/tops-updates/library/classify','POST',{uploadId:a.uploadId,classification:'business-creative',attestation:true}).then(function(r){
-    if(r.status!==200){ showErr((r.j&&r.j.error)||'Classification failed'); return; }
-    loadLibrary();
-  });
-}
-function classifyUploadSimple(a,classification){
-  api('/tops-updates/library/classify','POST',{uploadId:a.uploadId,classification:classification}).then(function(r){
-    if(r.status!==200){ showErr((r.j&&r.j.error)||'Classification failed'); return; }
-    loadLibrary();
-  });
-}
-document.getElementById('libGo').addEventListener('click',loadLibrary);
-
-/* ---------------- knowledge studio ---------------- */
-function fillSelect(id,items,getVal,getLabel){
-  var s=document.getElementById(id); s.innerHTML='';
-  items.forEach(function(it){ var o=el('option',null,getLabel(it)); o.value=getVal(it); s.appendChild(o); });
-}
-function loadStudio(){
-  if(state.knowledge) return;
-  api('/tops-updates/knowledge').then(function(r){
-    if(r.status!==200){ showErr('Knowledge DB failed to load.'); return; }
-    state.knowledge=r.j.data.knowledge;
-    return Promise.all([
-      api('/tops-updates/library/search?q=&kind=service'),
-      api('/tops-updates/library/search?q=&kind=offer'),
-      fetch(API+'/tops-updates/registry').then(function(x){return x.json();})
-    ]);
-  }).then(function(res){
-    if(!res) return;
-    var services=(res[0].j.data.facts||[]);
-    var offers=(res[1].j.data.facts||[]);
-    state._services=services; state._offers=offers;
-    var cities=(res[2].data&&res[2].data.targeting&&res[2].data.targeting.cities)||[];
-    fillSelect('k_service',services,function(f){return f.id;},function(f){return f.name;});
-    fillSelect('k_city',cities,function(c){return c.slug;},function(c){return c.name+' ('+c.county+(c.hasPage?'':' · database-only')+')';});
-    syncOffers();
-  });
-}
-function syncOffers(){
-  var door=document.getElementById('k_door').value;
-  var offers=(state._offers||[]).filter(function(f){ return door==='customer' ? ['offer:diagnostic','offer:referral','offer:review-credit'].indexOf(f.id)>-1 : door==='pm' ? f.id==='offer:pm-rate' : f.id==='offer:quote'; });
-  fillSelect('k_offer',offers,function(f){return f.id;},function(f){return f.name;});
-}
-document.getElementById('k_door').addEventListener('change',syncOffers);
-document.getElementById('k_gen').addEventListener('click',function(){
-  var w=document.getElementById('k_warn'); w.style.display='none';
-  var body={ door:document.getElementById('k_door').value, serviceId:document.getElementById('k_service').value, offerId:document.getElementById('k_offer').value, citySlug:document.getElementById('k_city').value, layout:document.getElementById('k_layout').value };
-  api('/tops-updates/knowledge/generate','POST',body).then(function(r){
-    if(r.status!==201){ w.style.display='block'; w.textContent=(r.j&&r.j.error)||'Generation failed'; return; }
-    var p=r.j.data.promo; state.genDraft=p;
-    document.getElementById('k_result').textContent='Draft created: "'+p.headline+'" — status DRAFT (id '+p.id+'). It serves nothing until a staff member activates it in the Promos tab. Honesty-lock check on the generated copy: '+(r.j.data.lockCheck.length?('VIOLATIONS: '+r.j.data.lockCheck.join('; ')):'clean — 0 violations.');
-    var sb=document.getElementById('k_sources'); sb.innerHTML='';
-    var src=r.j.data.sources||{};
-    [['Headline',src.headline],['Supporting line',src.subline],['CTA',src.cta],['Image',src.image]].forEach(function(row){
-      var line=el('div'); line.appendChild(el('b',null,row[0]+': ')); line.appendChild(document.createTextNode((row[1]||[]).join(', ')||'—')); sb.appendChild(line);
-    });
-    var all=el('div'); all.appendChild(el('b',null,'All facts used: ')); all.appendChild(document.createTextNode((r.j.data.allSources||[]).join(', '))); sb.appendChild(all);
-    if(window.TopsUpdates){
-      var host=document.getElementById('k_pvHost'); host.innerHTML='';
-      var wrap=document.createElement('div'); if(body.layout==='card') wrap.style.maxWidth='560px';
-      host.appendChild(wrap);
-      window.TopsUpdates.preview(wrap,{headline:p.headline,subline:p.subline,eyebrow:p.eyebrow,brand:p.brand,ctaText:p.ctaText,ctaUrl:p.ctaUrl,image:p.image,video:null},body.layout);
-    }
-    load();
-  });
-});
-
-/* ---------------- matrix & campaigns ---------------- */
-function loadMatrix(){
-  var a=state.admin; if(!a) return;
-  var k=document.getElementById('mxKpis'); k.innerHTML='';
-  var inv=a.inventory?a.inventory.counts:null;
-  var camp=a.campaignsDb?a.campaignsDb.counts:null;
-  var tiles=[];
-  if(inv){ tiles.push(['Matrix ads (exact)',num(inv.total)],['House — active-eligible',num(inv.house)],['Partner formats — ready stock',num(inv.partner)],['Residential ads',num(inv.byDoor.customer)],['PM ads',num(inv.byDoor.pm)],['Commercial ads',num(inv.byDoor.commercial)]); }
-  if(camp){ tiles.push(['Campaigns (exact)',num(camp.total)],['Campaigns READY (house)',num(camp.ready)],['Partner campaigns (draft)',num(camp.draft)]); }
-  tiles.forEach(function(t){ var d=el('div','stat'); d.appendChild(el('b',null,String(t[1]))); d.appendChild(el('span',null,t[0])); k.appendChild(d); });
-  var mt=document.getElementById('mxTable'); mt.innerHTML='';
-  if(inv&&inv.byLayout){
-    var tbl=el('table');
-    var hr=el('tr'); ['Layout / format','Ads'].forEach(function(h){ hr.appendChild(el('th',null,h)); }); tbl.appendChild(hr);
-    Object.keys(inv.byLayout).sort().forEach(function(l){ var tr=el('tr'); tr.appendChild(el('td',null,l)); tr.appendChild(el('td',null,num(inv.byLayout[l]))); tbl.appendChild(tr); });
-    mt.appendChild(tbl);
-  }
-  var mc=document.getElementById('mxCities'); mc.innerHTML='';
-  if(a.cityDatabase){
-    var cd=a.cityDatabase;
-    var line=el('p','note','Municipalities in the database: '+num(cd.total)+' — with landing pages: '+num(cd.published)+' · database-only (targeting/service records, NO page): '+num(cd.databaseOnly)+'. By county: '+Object.keys(cd.byCounty||{}).map(function(cn){ var c=cd.byCounty[cn]; return cn+' '+c.total+' ('+c.published+' published / '+c.databaseOnly+' database-only)'; }).join(' · ')+'. The 131 landing pages / 65 cities coverage claim is unchanged — database presence is not a page.');
-    mc.appendChild(line);
-    (cd.sources||[]).forEach(function(s){ mc.appendChild(el('p','note','Source — '+s.county+': '+s.source+' ('+s.count+' municipalities, verified '+s.verified+')')); });
-  }
-  var cc=document.getElementById('mxCampCounts'); cc.innerHTML='';
-  if(camp&&camp.byTheme){
-    var tbl2=el('table');
-    var hr2=el('tr'); ['Theme / play family','Campaigns'].forEach(function(h){ hr2.appendChild(el('th',null,h)); }); tbl2.appendChild(hr2);
-    Object.keys(camp.byTheme).sort().forEach(function(t){ var tr=el('tr'); tr.appendChild(el('td',null,t)); tr.appendChild(el('td',null,num(camp.byTheme[t]))); tbl2.appendChild(tr); });
-    cc.appendChild(tbl2);
-    cc.appendChild(el('p','note','By door: '+Object.keys(camp.byDoor||{}).map(function(d){ return d+' '+camp.byDoor[d]; }).join(' · ')+'. House campaigns run the always-on rotation; partner campaigns stay DRAFT until a partner exists.'));
-  }
-  api('/tops-updates/campaigns?per=25').then(function(r){
-    var host=document.getElementById('mxCamps'); host.innerHTML='';
-    if(r.status!==200||!r.j.data){ host.appendChild(el('p','note','Campaign list unavailable.')); return; }
-    host.appendChild(el('p','note','Showing 25 of '+num(r.j.data.total)+' campaigns (full list via the campaigns API; ad sets are staff-side).'));
-    var tbl=el('table');
-    (r.j.data.campaigns||[]).forEach(function(c){
-      var tr=el('tr');
-      var td=el('td'); td.appendChild(el('b',null,c.name)); td.appendChild(el('div','note',c.theme+' · '+c.play+' · objective '+c.objective)); tr.appendChild(td);
-      tr.appendChild(el('td',null,c.door+' · '+c.status+' · '+num(c.adCount)+' ads'));
-      tbl.appendChild(tr);
-    });
-    host.appendChild(tbl);
-  });
-}
-document.getElementById('mxRebuild').addEventListener('click',function(){
-  api('/tops-updates/inventory/rebuild','POST',{}).then(function(r){
-    if(r.status!==200){ showErr((r.j&&r.j.error)||'Rebuild failed'); return; }
-    load();
-  });
-});
-
-/* ---------------- boot ---------------- */
 function load(){
   api('/tops-updates/admin').then(function(r){
     if(r.status===401){ document.getElementById('signin').style.display='block'; document.getElementById('app').style.display='none'; return; }
@@ -682,7 +379,6 @@ function load(){
     state.admin=r.j.data;
     document.getElementById('app').style.display='block';
     render(); preview();
-    if(document.getElementById('view-matrix').style.display!=='none') loadMatrix();
   }).catch(function(){ showErr('Could not reach the Tops Updates API.'); });
 }
 document.getElementById('ed').addEventListener('submit',function(ev){

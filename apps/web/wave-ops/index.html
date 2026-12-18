@@ -7,7 +7,7 @@
 <link rel="icon" href="/favicon.ico">
 <script src="/shared/front-door.js" data-mode="signin"></script>
 <style>
-  :root{--bg:#060D1D;--panel:#0B1B33;--panel2:#0E2440;--line:#1D3A5F;--ink:#F5F7FB;--muted:#9DB4D0;--red:#E94E5C;--lime:#B7E33C;--gold:#F5B942}
+  :root{--bg:#060D1D;--panel:#0B1B33;--panel2:#0E2440;--line:#173357;--ink:#e6edf7;--muted:#9DB4D0;--red:#d92f3f;--lime:#B7E33C;--gold:#eaa91f}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
   .wrap{max-width:1280px;margin:0 auto;padding:22px 18px 60px}
@@ -44,11 +44,12 @@
   table{width:100%;border-collapse:collapse;font-size:13px}
   td,th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 </style>
+<link rel="stylesheet" href="/gloss.css">
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <h1><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E94E5C" stroke-width="2" stroke-linecap="round"><path d="M3 17l4-6 4 3 5-8 5 6"/><path d="M3 21h18"/></svg>Wave <span>Ops</span></h1>
+    <h1><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d92f3f" stroke-width="2" stroke-linecap="round"><path d="M3 17l4-6 4 3 5-8 5 6"/><path d="M3 21h18"/></svg>Wave <span>Ops</span></h1>
     <button class="alt small" id="refreshBtn" type="button">Refresh</button>
     <button class="alt small" id="signOutBtn" type="button">Sign out</button>
   </header>
@@ -66,7 +67,7 @@
   <div id="intake"><p class="empty">Loading…</p></div>
 
   <h2 class="sec">Estimates</h2>
-  <div id="estimates"><p class="empty">Loading… <a href="/estimate" style="color:var(--blue,#2563eb);font-weight:700;">Open →</a></p></div>
+  <div id="estimates"><p class="empty">Loading… <a href="/estimate" style="color:var(--blue,#1d4ed8);font-weight:700;">Open →</a></p></div>
 
   <h2 class="sec">Work-order lookup</h2>
   <div class="card">
@@ -158,7 +159,7 @@ function renderIntake(d){
     return '<div class="card"><div class="nm">' + esc(c.name || 'Unnamed request') + '</div><div class="meta">' +
       [c.type, c.source, c.city, c.createdAt].filter(Boolean).map(esc).join(' · ') + '</div>' +
       (c.message ? '<div class="meta">' + esc(c.message) + '</div>' : '') + '</div>';
-  }).join('') : '<p class="empty">No intake records yet. <a href="/book-os" style="color:var(--blue,#2563eb);font-weight:700;">Open →</a> <a href="/book-os" style="color:var(--blue,#2563eb);font-weight:700;">Open →</a> <a href="/book-os" style="color:var(--blue,#2563eb);font-weight:700;">Open →</a></p>';
+  }).join('') : '<p class="empty">No intake records yet. <a href="/book-os" style="color:var(--blue,#1d4ed8);font-weight:700;">Open →</a> <a href="/book-os" style="color:var(--blue,#1d4ed8);font-weight:700;">Open →</a> <a href="/book-os" style="color:var(--blue,#1d4ed8);font-weight:700;">Open →</a></p>';
   document.getElementById('intake').innerHTML = h;
 }
 
