@@ -88,7 +88,7 @@
     '.zbw-stages .bar{height:5px;border-radius:99px;background:#e3eaf4;margin-bottom:7px}',
     '.zbw-stages li.done .bar{background:#177245}',
     '.zbw-stages li.now .bar{background:#E8322E}',
-    '.zbw-stages .lab{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#8fa1bb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '.zbw-stages .lab{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#8fa1bb;min-width:0}',
     '.zbw-stages li.now .lab{color:#0A265C}',
     '.zbw-stages li.done .lab{color:#177245}',
     '.zbw-stages .lab svg{width:13px;height:13px;flex:none}',
