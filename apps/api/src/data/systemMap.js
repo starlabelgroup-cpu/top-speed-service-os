@@ -1992,6 +1992,18 @@ export const SYSTEM_MAP_AREAS = [
     related: ['applianceman','interconnect-os','book-os','fly-book'],
     keywords: ['appliance intelligence','appliance man','appliance fix','appliance x','man fix x','agent network','blueprint registry','area 148'],
   },
+  {
+    id: 'top-speed-360',
+    name: 'Top Speed 360 Media OS (Area 148)',
+    group: 'Marketing, Media & Ads',
+    location: 'topspeedserviceos.com/top-speed-360',
+    url: '/top-speed-360',
+    purpose: 'Ramone 2026-12-17: Top Speed 360 Media OS built EXACTLY from his supplied codex + master specification PDF (sections 1-102), full package, no exceptions — the package app.py ported mechanically 1:1 to the flagship API (36/36 side-by-side HTTP checks byte-identical: CRUD over the 15 metadata domains media/channels/programs/posts/creators/products/partners/campaigns/rights/moderation/bookings/agents/devices/subscriptions/events, nine network brands, title search with SQLite LIKE semantics, /api/spec serving spec.txt byte-for-byte, Flask error bodies and auth semantics preserved; MEDIA360_ADMIN_TOKEN gates the record routes exactly as ADMIN_TOKEN does in the package — set by Ramone, never committed). Nine flagship apps, each with its own page carrying the channels and specification sections the spec assigns it, verbatim: Engage Overdrive TV, Speedy Video, Appliance Master, Appliance Pro TV, Smart Home TV, Top Speed 360 TV, Top Speed Local TV, Overdrive Appliance TV, Appliance Marketplace TV; plus the Smart TV surface (section 43), the full specification reader (all 102 sections verbatim), and the package Operations Console at /top-speed-360/admin (the package rendered page, only the API base substituted). Shared engines as the spec defines them (identity, media, events, payments, AI, rights, search, publishing, advertising, creator, gaming) are specified in sections 21-102 and carried on the surfaces; the metadata catalog starts EMPTY — no media playback, streaming, social graph, payments, AI, rights enforcement or external integrations exist in the package and none are claimed. The specification is a development planning edition by its own words: concepts, prices (membership tiers section 36) and forecasts (sections 1-20, 54, 78, 96) are illustrative. Gates: MEDIA360_ADMIN_TOKEN activation, licensed content, streaming/broadcast providers (section 77 candidates not verified), payment provider credentials, OIDC/RBAC production hardening per the package README/AGENTS.',
+    access: 'Public pages + public API reads (networks, spec, health); record CRUD gated by the package admin token (401 without it)',
+    actions: ['Open /top-speed-360 and pick a flagship app','Open an app page and read its specification sections verbatim','Open /top-speed-360/spec — all 102 sections','Open /top-speed-360/tv — the Smart TV nine-tile surface','Staff: open /top-speed-360/admin and manage catalog records with the admin token'],
+    related: ['interconnect-os','super-ads','media-kit','flystream-os','pulsestream','applianceman'],
+    keywords: ['top speed 360','media os','engage overdrive tv','speedy video','appliance master','appliance pro tv','smart home tv','local tv','marketplace tv','streamgrid','area 148'],
+  },
 ];
 
 
