@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="/google-tag.js"></script>
 <style>
-:root{--bg:#060B18;--panel:#0B1428;--panel2:#0E1A36;--line:#1C2C52;--txt:#EAF0FF;--mut:#93A5CC;--red:#E8322E;--red2:#D10817;--blue:#1280FF;--grn:#22C55E;--yel:#EAB308;--rad:16px}
+:root{--bg:#060B18;--panel:#0B1428;--panel2:#0E1A36;--line:#1C2C52;--txt:#EAF0FF;--mut:#93A5CC;--red:#d61f26;--red2:#D10817;--blue:#0a68d8;--grn:#22C55E;--yel:#EAB308;--rad:16px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -151,6 +151,7 @@ main{padding-bottom:190px}
 @media(max-height:820px){#searchPanel{max-height:calc(100dvh - 314px)}#searchPanel .small.mut{display:none}}
 </style>
 <link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/gloss.css">
 </head>
 <body>
 <header>
@@ -169,7 +170,7 @@ main{padding-bottom:190px}
 <main>
   <div class="hero">
     <div class="kicker">Top Speed Hypersearch X · Top Speed Intelligence OS</div>
-    <h1><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="12" r="5.6" stroke-dasharray="2.5 3.4" opacity=".65"/><path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3z" fill="#E8322E" stroke="#E8322E"/><circle cx="12" cy="12" r="1.15" fill="#fff" stroke="none"/><path d="M12 1.4v2.4M12 20.2v2.4M1.4 12h2.4M20.2 12h2.4" stroke="#1280FF"/></svg>System <span>Navigator X</span></h1>
+    <h1><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="12" r="5.6" stroke-dasharray="2.5 3.4" opacity=".65"/><path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3z" fill="#d61f26" stroke="#d61f26"/><circle cx="12" cy="12" r="1.15" fill="#fff" stroke="none"/><path d="M12 1.4v2.4M12 20.2v2.4M1.4 12h2.4M20.2 12h2.4" stroke="#0a68d8"/></svg>System <span>Navigator X</span></h1>
     <p class="leadline">Search everything. Control your workspace.</p>
     <p>Search everything. Navigate anywhere. Your guide to the whole platform: ask where anything lives and get the exact console with a link, or ask how anything is done and get the steps as they work in the live system. The directory below is the same system map the Navigator answers from — and the same map the Academy course “System Navigator: Know Your Platform” (modules 30–38) is generated from, so the guide and the course never drift apart.</p>
     <div class="verbs">Search <b>·</b> Discover <b>·</b> Navigate <b>·</b> Operate</div>
@@ -181,7 +182,7 @@ main{padding-bottom:190px}
 
   <div id="staffZone" style="display:none">
     <div class="console" id="searchPanel">
-      <h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3" stroke="#E8322E"/></svg>Search the system map</h3>
+      <h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3" stroke="#d61f26"/></svg>Search the system map</h3>
       <p class="small mut">Every console and procedure in one search — ranked as you type, straight from the live system map (<span id="searchMapCounts">134 areas · 11 procedures</span>). Press <b>/</b> anywhere on this page to jump here; arrow keys move through the results, Enter opens, Esc clears.</p>
       <div class="navsearch">
         <input id="mapSearch" type="text" placeholder="Search consoles and procedures — try “ads”, “fly”, “email manager”, “verify code”…" autocomplete="off" aria-label="Search the system map"><button id="mapSearchClear" type="button" aria-label="Clear search">Clear</button>
@@ -200,7 +201,7 @@ main{padding-bottom:190px}
     </div>
 
     <div class="console" id="navPanel">
-      <h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" stroke="#E8322E"/></svg>Ask Navigator AI</h3>
+      <h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" stroke="#d61f26"/></svg>Ask Navigator AI</h3>
       <p class="small mut">“Where is the Email Manager?” · “How do I issue a Speedy Verify code?” · “Where do I approve ads?” — every answer names the console and carries its link.</p>
       <div class="modebar" id="navMode"><span class="dot"></span><span>Loading the Navigator…</span></div>
       <div class="chips" id="navStarters"></div>
@@ -212,17 +213,17 @@ main{padding-bottom:190px}
       <div class="msg" id="chatMsg"></div>
     </div>
 
-    <div class="govnote"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9-4-1.3-7-4.4-7-9V6z"/><path d="M12 8v4" stroke="#E8322E"/><circle cx="12" cy="15.4" r=".4" fill="#E8322E"/></svg><div><strong>Guide only, by design.</strong> The Navigator explains and links — it never runs operations. Dispatch, approvals, refunds, account and code issuance are done by people in the consoles; the Navigator gives you the exact steps and walks you to the right one.</div></div>
+    <div class="govnote"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9-4-1.3-7-4.4-7-9V6z"/><path d="M12 8v4" stroke="#d61f26"/><circle cx="12" cy="15.4" r=".4" fill="#d61f26"/></svg><div><strong>Guide only, by design.</strong> The Navigator explains and links — it never runs operations. Dispatch, approvals, refunds, account and code issuance are done by people in the consoles; the Navigator gives you the exact steps and walks you to the right one.</div></div>
 
     <div class="console" id="archPanel">
-      <h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3" stroke="#E8322E"/><path d="M11 7.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" fill="#E8322E" stroke="none"/></svg>Hypersearch X — the universal search architecture</h3>
+      <h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3" stroke="#d61f26"/><path d="M11 7.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" fill="#d61f26" stroke="none"/></svg>Hypersearch X — the universal search architecture</h3>
       <p class="small mut">The manual's drawing (§23/§25): two doors feed one gateway, the gateway reaches every OS family, and all of it answers from one registry — the same system map this page searches. Families with a live console open it; families still in specification say so and open the Network OS Directory, where their registry state is recorded.</p>
       <div class="archrow">
         <a class="archcard" href="/applianceman"><b>ApplianceMan X</b><span>Knowledge &amp; intelligence</span></a>
         <a class="archcard" href="/workstation-x"><b>Workstation X</b><span>Applications &amp; operations</span></a>
       </div>
       <div class="archarrow" aria-hidden="true">↓</div>
-      <div class="archgate"><b>Universal AI Gateway</b><span>Speedy · Pepper · Navigator · Appliance Master</span><br><a href="/turbo-search" style="color:#2563eb;font-weight:700;">Open →</a></div>
+      <div class="archgate"><b>Universal AI Gateway</b><span>Speedy · Pepper · Navigator · Appliance Master</span><br><a href="/turbo-search" style="color:#1d4ed8;font-weight:700;">Open →</a></div>
       <div class="archarrow" aria-hidden="true">↓</div>
       <div class="archfams">
         <a class="archfam" href="/">Service OS</a>
@@ -239,15 +240,15 @@ main{padding-bottom:190px}
         <a class="archfam" href="/intelligence">Intelligence OS</a>
       </div>
       <div class="archarrow" aria-hidden="true">↓</div>
-      <div class="archgate"><b>System Registry &amp; Knowledge Graph</b><span>Shared authoritative platform information — the system map in the directory below</span><br><a href="/os-hub" style="color:#2563eb;font-weight:700;">Open →</a></div>
+      <div class="archgate"><b>System Registry &amp; Knowledge Graph</b><span>Shared authoritative platform information — the system map in the directory below</span><br><a href="/os-hub" style="color:#1d4ed8;font-weight:700;">Open →</a></div>
     </div>
 
-    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20v13.5H6.7A2.7 2.7 0 0 0 4 20.2z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20" stroke="#E8322E"/></svg>The system directory</h2>
+    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20v13.5H6.7A2.7 2.7 0 0 0 4 20.2z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20" stroke="#d61f26"/></svg>The system directory</h2>
     <p class="sub" id="dirSummary"><span class="spin"></span> Loading the system map…</p>
     <div class="searchrow"><input id="dirSearch" type="text" placeholder="Filter the directory — try “email”, “verify”, “ads”, “parts”…" autocomplete="off"></div>
     <div id="dirZone"></div>
 
-    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h13M4 12h16M4 18.5h10"/><circle cx="19.5" cy="18.5" r="1.6" stroke="#E8322E"/></svg>How things are done</h2>
+    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h13M4 12h16M4 18.5h10"/><circle cx="19.5" cy="18.5" r="1.6" stroke="#d61f26"/></svg>How things are done</h2>
     <p class="sub">The procedures, step by step, exactly as they work in the live system.</p>
     <div id="howtoZone"></div>
 

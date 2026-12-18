@@ -46,9 +46,9 @@
     + '.osh-g{font-family:Archivo,Barlow,sans-serif;color:#0C1B33;font-size:17px;margin:20px 0 10px}'
     + '.osh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}'
     + '.osh-card{background:#fff;border:1px solid #C9D6EE;border-radius:12px;padding:14px}'
-    + '.osh-card h4{font-family:Archivo,Barlow,sans-serif;color:#0A265C;font-size:16px;margin:0 0 5px}'
+    + '.osh-card h4{font-family:Archivo,Barlow,sans-serif;color:#071d47;font-size:16px;margin:0 0 5px}'
     + '.osh-card p{color:#43536B;font-size:13.5px;line-height:1.45;margin:0 0 10px}'
-    + '.osh-btn{display:inline-block;background:#0A265C;color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:13.5px;text-decoration:none}';
+    + '.osh-btn{display:inline-block;background:#071d47;color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:13.5px;text-decoration:none}';
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;

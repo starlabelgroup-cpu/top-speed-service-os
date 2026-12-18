@@ -1,5 +1,5 @@
 {
-  "background_color": "#0A265C",
+  "background_color": "#071d47",
   "description": "Top Speed Service OS by Top Speed Appliance \u2014 book appliance repair, track your technician, and manage your service in Broward County. $99 diagnostic collected at booking, credited toward your repair.",
   "display": "standalone",
   "icons": [
@@ -28,5 +28,5 @@
   "scope": "/",
   "short_name": "Top Speed OS",
   "start_url": "/",
-  "theme_color": "#0A265C"
+  "theme_color": "#071d47"
 }

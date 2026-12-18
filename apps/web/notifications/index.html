@@ -6,10 +6,10 @@
 <title>Notifications — Email & SMS Alerts · Top Speed Service OS</title>
 <meta name="description" content="Notifications console: every email and SMS alert and update the Top Speed Service OS sends — submissions, booking updates, staff alerts — with truthful delivery status. Staff only.">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#0A265C">
+<meta name="theme-color" content="#071d47">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <style>
-:root{--navy:#071f4f;--navy2:#0a265c;--blue:#1473ff;--red:#e01a22;--light:#f2f6fb;--ink:#12233d;--muted:#5a6b82;--green:#0f7a3d;--amber:#9a6a00;--line:#d8e2f2}
+:root{--navy:#051739;--navy2:#071d47;--blue:#0a5fe0;--red:#c8111a;--light:#e3ebf6;--ink:#12233d;--muted:#44546c;--green:#0f7a3d;--amber:#9a6a00;--line:#bccfec}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Inter,Arial,Helvetica,sans-serif;color:var(--ink);background:#eef3fa}
 a{text-decoration:none}
@@ -18,7 +18,7 @@ header nav{margin-left:auto;display:flex;gap:22px;align-items:center;flex-wrap:w
 header nav a{color:#cfe0f5;font-size:15px}
 .btn{background:var(--red);color:#fff;padding:11px 20px;border-radius:8px;font-weight:700;display:inline-block;border:none;cursor:pointer;font-size:15px;font-family:inherit}
 .btn.blue{background:var(--blue)}
-.btn.ghost{background:#fff;color:var(--navy);border:1px solid #c9d8ec}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid #a9c2e2}
 .btn.small{padding:7px 12px;font-size:13.5px;border-radius:7px}
 .wrap{max-width:1120px;margin:0 auto;padding:26px 20px 54px}
 h1{font-size:30px;color:var(--navy)}
@@ -40,7 +40,7 @@ tr.detail td{background:#f7faff;font-size:13.5px;color:var(--ink);white-space:pr
 .tag.amber{background:#fdf0d5;color:#7a5200}
 .tag.grey{background:#e8edf5;color:#43536b}
 form.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:14px}
-input,select{width:100%;padding:10px 12px;border:1px solid #c9d8ec;border-radius:8px;font-family:inherit;font-size:15px;background:#fff}
+input,select{width:100%;padding:10px 12px;border:1px solid #a9c2e2;border-radius:8px;font-family:inherit;font-size:15px;background:#fff}
 label{font-size:12.5px;font-weight:700;color:var(--muted);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em}
 .msg{margin-top:12px;font-size:14.5px;min-height:20px}
 .msg.ok{color:var(--green);font-weight:700}
@@ -58,7 +58,7 @@ label{font-size:12.5px;font-weight:700;color:var(--muted);display:block;margin-b
 .toggleRow .t span{font-size:13.5px;color:var(--muted)}
 .switch{position:relative;width:52px;height:28px;flex:none}
 .switch input{opacity:0;width:0;height:0}
-.slider{position:absolute;inset:0;background:#c9d8ec;border-radius:99px;cursor:pointer;transition:.2s}
+.slider{position:absolute;inset:0;background:#a9c2e2;border-radius:99px;cursor:pointer;transition:.2s}
 .slider:before{content:'';position:absolute;width:22px;height:22px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
 .switch input:checked + .slider{background:var(--green)}
 .switch input:checked + .slider:before{transform:translateX(24px)}
@@ -67,8 +67,9 @@ footer{background:#04122e;color:#9db6d8;padding:30px 24px;text-align:center;font
 footer strong{color:#fff}
 .mono{font-family:'Space Mono',monospace;font-size:13px}
 </style>
-<style data-tse="hdr">/*TSE-HDR*/header.site,header.topbar,header.main,body>header:not(.hero),div.topbar{background:#000!important;border-color:#262626!important}header nav a:not(.btn):not(.tse-call),div.topbar nav a:not(.btn):not(.tse-call),header .navlinks a:not(.tse-call),header .header-nav a:not(.tse-call){color:#fff!important}header a[href^="tel:"],div.topbar a[href^="tel:"]{background:#E8322E!important;color:#fff!important;border-radius:999px;padding:9px 16px!important;font-weight:800;text-decoration:none!important;display:inline-block}.tse-brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;flex:0 1 auto;min-width:0}.tse-brand img{height:44px;width:auto;border-radius:7px;display:block;flex:none}.tse-lock{display:flex;flex-direction:column;line-height:1.15;min-width:0}.tse-lock b{color:#fff;font-size:16.5px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tse-lock small{color:#fff;font-size:12.5px;font-weight:700;white-space:nowrap}.tse-call{background:#E8322E;color:#fff!important;border-radius:999px;padding:10px 18px;font-weight:800;text-decoration:none!important;display:inline-block;white-space:nowrap}.tse-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#000;padding:10px 20px;border-bottom:3px solid #E8322E}@media(max-width:640px){.tse-lock b{font-size:14px;max-width:150px}.tse-lock small{display:none}.tse-brand img{height:38px}.tse-call{padding:9px 13px;font-size:14px}}</style>
+<style data-tse="hdr">/*TSE-HDR*/header.site,header.topbar,header.main,body>header:not(.hero),div.topbar{background:#000!important;border-color:#262626!important}header nav a:not(.btn):not(.tse-call),div.topbar nav a:not(.btn):not(.tse-call),header .navlinks a:not(.tse-call),header .header-nav a:not(.tse-call){color:#fff!important}header a[href^="tel:"],div.topbar a[href^="tel:"]{background:#d61f26!important;color:#fff!important;border-radius:999px;padding:9px 16px!important;font-weight:800;text-decoration:none!important;display:inline-block}.tse-brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;flex:0 1 auto;min-width:0}.tse-brand img{height:44px;width:auto;border-radius:7px;display:block;flex:none}.tse-lock{display:flex;flex-direction:column;line-height:1.15;min-width:0}.tse-lock b{color:#fff;font-size:16.5px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tse-lock small{color:#fff;font-size:12.5px;font-weight:700;white-space:nowrap}.tse-call{background:#d61f26;color:#fff!important;border-radius:999px;padding:10px 18px;font-weight:800;text-decoration:none!important;display:inline-block;white-space:nowrap}.tse-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#000;padding:10px 20px;border-bottom:3px solid #d61f26}@media(max-width:640px){.tse-lock b{font-size:14px;max-width:150px}.tse-lock small{display:none}.tse-brand img{height:38px}.tse-call{padding:9px 13px;font-size:14px}}</style>
 <script src="/google-tag.js"></script><link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/gloss.css">
 </head>
 <body>
 <header>
@@ -79,12 +80,12 @@ footer strong{color:#fff}
     <a href="/parts">Parts</a>
     <a href="/finance">Finance</a>
     <a href="/portal">Portal</a>
-    <a class="tse-call" href="tel:+18444607038"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 4h3.4l1.4 4.2-2.1 1.7a13.5 13.5 0 0 0 6.2 6.2l1.7-2.1L20 15.4v3.4a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 3.2 6.1 2 2 0 0 1 5.2 4z"/><path d="M15.5 3.5a7 7 0 0 1 5 5M15.5 6.8a3.8 3.8 0 0 1 1.7 1.7" stroke="#E8322E"/></svg> Call</a>
+    <a class="tse-call" href="tel:+18444607038"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 4h3.4l1.4 4.2-2.1 1.7a13.5 13.5 0 0 0 6.2 6.2l1.7-2.1L20 15.4v3.4a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 3.2 6.1 2 2 0 0 1 5.2 4z"/><path d="M15.5 3.5a7 7 0 0 1 5 5M15.5 6.8a3.8 3.8 0 0 1 1.7 1.7" stroke="#d61f26"/></svg> Call</a>
   </nav>
 </header>
 
 <div class="wrap">
-  <h1><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5.2a6 6 0 0 1 12 0V16l1.2 2.8H4.8z"/><path d="M10 21a2.2 2.2 0 0 0 4 0" stroke="#E8322E"/><path d="M12 3.4a2 2 0 0 1 2 2" opacity=".7"/></svg> Notifications — Email &amp; SMS Alerts</h1>
+  <h1><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5.2a6 6 0 0 1 12 0V16l1.2 2.8H4.8z"/><path d="M10 21a2.2 2.2 0 0 0 4 0" stroke="#d61f26"/><path d="M12 3.4a2 2 0 0 1 2 2" opacity=".7"/></svg> Notifications — Email &amp; SMS Alerts</h1>
   <p class="sub">One system for every alert and update on the network and platform: when any submission lands — a booking, a form, a video request, a photo diagnosis, a bulk property request, a new account — the customer gets a confirmation and the business gets an instant alert. Booking updates follow the job. Every entry below carries its true delivery state: <b>SENT</b> only when the provider accepted it, <b>GATED</b> with the reason when it could not be attempted. <span id="whoLine"></span></p>
 
   <!-- Signed-out gate -->
@@ -124,9 +125,9 @@ footer strong{color:#fff}
       <h2>Channel health</h2>
       <p class="note">The real configuration state of the delivery channels, read from the API server. Configuration presence is all that is ever shown — no keys, no secrets.</p>
       <div class="health" style="margin-top:14px;">
-        <div class="card" id="healthEmail"><h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="2.2"/><path d="M3.8 7.4L12 13l8.2-5.6" stroke="#E8322E"/></svg> Email — Resend → SendGrid</h3><p>Loading…</p></div>
-        <div class="card" id="healthSms"><h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.8 1.8 0 0 1 5.8 3.7h12.4A1.8 1.8 0 0 1 20 5.5v8.3a1.8 1.8 0 0 1-1.8 1.8H13l-4.6 3.9v-3.9H5.8A1.8 1.8 0 0 1 4 13.8z"/><path d="M7.6 9.3h.01M12 9.3h.01M16.4 9.3h.01" stroke-width="2.6" stroke="#E8322E"/></svg> SMS — Twilio → Vonage</h3><p>Loading…</p></div>
-        <div class="card" id="healthWhatsApp"><h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a8.3 8.3 0 0 0-7.1 12.6L3.7 20.5l4.5-1.2A8.5 8.5 0 1 0 12 3.5z"/><path d="M9 8.8c.2-.5.4-.5.6-.5h.5c.2 0 .4 0 .5.4l.6 1.5c.1.2 0 .4-.1.6l-.4.5c.5.9 1.3 1.7 2.3 2.2l.5-.4c.2-.2.4-.2.6-.1l1.5.7c.4.2.4.3.4.5v.5c0 .2-.1.5-.5.6-2.9.8-7-2.8-6.6-5.9 0-.4.1-.9.4-1.4z" stroke="#E8322E"/></svg> WhatsApp — Meta</h3><p>Loading…</p></div>
+        <div class="card" id="healthEmail"><h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="2.2"/><path d="M3.8 7.4L12 13l8.2-5.6" stroke="#d61f26"/></svg> Email — Resend → SendGrid</h3><p>Loading…</p></div>
+        <div class="card" id="healthSms"><h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.8 1.8 0 0 1 5.8 3.7h12.4A1.8 1.8 0 0 1 20 5.5v8.3a1.8 1.8 0 0 1-1.8 1.8H13l-4.6 3.9v-3.9H5.8A1.8 1.8 0 0 1 4 13.8z"/><path d="M7.6 9.3h.01M12 9.3h.01M16.4 9.3h.01" stroke-width="2.6" stroke="#d61f26"/></svg> SMS — Twilio → Vonage</h3><p>Loading…</p></div>
+        <div class="card" id="healthWhatsApp"><h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a8.3 8.3 0 0 0-7.1 12.6L3.7 20.5l4.5-1.2A8.5 8.5 0 1 0 12 3.5z"/><path d="M9 8.8c.2-.5.4-.5.6-.5h.5c.2 0 .4 0 .5.4l.6 1.5c.1.2 0 .4-.1.6l-.4.5c.5.9 1.3 1.7 2.3 2.2l.5-.4c.2-.2.4-.2.6-.1l1.5.7c.4.2.4.3.4.5v.5c0 .2-.1.5-.5.6-2.9.8-7-2.8-6.6-5.9 0-.4.1-.9.4-1.4z" stroke="#d61f26"/></svg> WhatsApp — Meta</h3><p>Loading…</p></div>
       </div>
       <p class="note" id="healthProcessing" style="margin-top:12px;"></p>
     </section>
@@ -252,14 +253,14 @@ function loadHealth(){
       if(!chain||!chain.length) return '';
       return '<br>Route: '+chain.map(function(p,i){ return (i? ' → fallback: ' : '')+esc(p.provider)+' <b>'+(p.configured?'configured':'not configured')+'</b>'; }).join('');
     };
-    document.getElementById('healthEmail').innerHTML='<h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="2.2"/><path d="M3.8 7.4L12 13l8.2-5.6" stroke="#E8322E"/></svg> Email — Resend → SendGrid</h3>'
+    document.getElementById('healthEmail').innerHTML='<h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="2.2"/><path d="M3.8 7.4L12 13l8.2-5.6" stroke="#d61f26"/></svg> Email — Resend → SendGrid</h3>'
       +'<p>Status: <b>'+(em.configured?'Configured':'Not configured')+'</b><br>From: '+esc(em.from||'—')+chainLine(em.chain)+'</p>'
       +(em.configured && !em.fromVerifiedDomain ? '<p class="warn">'+esc(em.note||'')+'</p>' : '<p>'+esc(em.note||'')+'</p>');
-    document.getElementById('healthSms').innerHTML='<h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.8 1.8 0 0 1 5.8 3.7h12.4A1.8 1.8 0 0 1 20 5.5v8.3a1.8 1.8 0 0 1-1.8 1.8H13l-4.6 3.9v-3.9H5.8A1.8 1.8 0 0 1 4 13.8z"/><path d="M7.6 9.3h.01M12 9.3h.01M16.4 9.3h.01" stroke-width="2.6" stroke="#E8322E"/></svg> SMS — Twilio → Vonage</h3>'
+    document.getElementById('healthSms').innerHTML='<h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.8 1.8 0 0 1 5.8 3.7h12.4A1.8 1.8 0 0 1 20 5.5v8.3a1.8 1.8 0 0 1-1.8 1.8H13l-4.6 3.9v-3.9H5.8A1.8 1.8 0 0 1 4 13.8z"/><path d="M7.6 9.3h.01M12 9.3h.01M16.4 9.3h.01" stroke-width="2.6" stroke="#d61f26"/></svg> SMS — Twilio → Vonage</h3>'
       +'<p>Status: <b>'+(sm.configured?'Configured':'Not configured')+'</b>'+(sm.trial?' · <b>Trial account</b>':'')+'<br>From: '+esc(sm.from||'—')+chainLine(sm.chain)+'</p>'
       +'<p>'+esc(sm.note||'')+'</p>';
     var wa=d.whatsapp||{};
-    document.getElementById('healthWhatsApp').innerHTML='<h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a8.3 8.3 0 0 0-7.1 12.6L3.7 20.5l4.5-1.2A8.5 8.5 0 1 0 12 3.5z"/><path d="M9 8.8c.2-.5.4-.5.6-.5h.5c.2 0 .4 0 .5.4l.6 1.5c.1.2 0 .4-.1.6l-.4.5c.5.9 1.3 1.7 2.3 2.2l.5-.4c.2-.2.4-.2.6-.1l1.5.7c.4.2.4.3.4.5v.5c0 .2-.1.5-.5.6-2.9.8-7-2.8-6.6-5.9 0-.4.1-.9.4-1.4z" stroke="#E8322E"/></svg> WhatsApp — Meta</h3>'
+    document.getElementById('healthWhatsApp').innerHTML='<h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a8.3 8.3 0 0 0-7.1 12.6L3.7 20.5l4.5-1.2A8.5 8.5 0 1 0 12 3.5z"/><path d="M9 8.8c.2-.5.4-.5.6-.5h.5c.2 0 .4 0 .5.4l.6 1.5c.1.2 0 .4-.1.6l-.4.5c.5.9 1.3 1.7 2.3 2.2l.5-.4c.2-.2.4-.2.6-.1l1.5.7c.4.2.4.3.4.5v.5c0 .2-.1.5-.5.6-2.9.8-7-2.8-6.6-5.9 0-.4.1-.9.4-1.4z" stroke="#d61f26"/></svg> WhatsApp — Meta</h3>'
       +'<p>Channel: <b>'+(wa.enabled?'On (owner flag)':'Off (owner flag)')+'</b><br>Status: <b>'+(wa.configured?'Configured':'Not configured')+'</b><br>From: '+esc(wa.from||'—')+chainLine(wa.chain)+'</p>'
       +'<p>'+esc(wa.note||'')+'</p>';
     document.getElementById('healthProcessing').textContent=(d.processing&&d.processing.model)||'';
@@ -331,9 +332,9 @@ if(tok()){
 .ntws-back{display:none;position:fixed;inset:0;background:rgba(10,18,32,.55);z-index:1300;align-items:flex-start;justify-content:center;padding:22px 12px;overflow:auto}
 .ntws-panel{background:#fff;border-radius:14px;max-width:520px;width:100%;padding:20px;box-shadow:0 18px 50px rgba(10,18,32,.35);color:#1b2840}
 .ntws-panel h3{margin:0 0 4px;font-size:19px;color:#182742}
-.ntws-sub{font-size:12.5px;color:#8591a4;margin:0 0 14px;line-height:1.5}
+.ntws-sub{font-size:12.5px;color:#5d6d84;margin:0 0 14px;line-height:1.5}
 .ntws-row{margin-bottom:14px}
-.ntws-row .lb{display:block;font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#65758e;margin-bottom:7px}
+.ntws-row .lb{display:block;font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#4a5c76;margin-bottom:7px}
 .ntws-seg{display:flex;gap:7px;flex-wrap:wrap}
 .ntws-seg button{border:1px solid #dfe7f0;background:#fff;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;color:#34445c;cursor:pointer;font-family:inherit}
 .ntws-seg button.on{background:#182742;color:#fff;border-color:#182742}

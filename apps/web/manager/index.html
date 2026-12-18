@@ -18,14 +18,14 @@
 <link rel="stylesheet" href="/command-center.css">
 <script src="/google-tag.js"></script>
 <style>
-:root{--cc-red:#e94e5c;--blue:#e65766}
+:root{--cc-red:#d92f3f;--blue:#e65766}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:#f5f7fb;color:#1b2840;font-family:'IBM Plex Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:#e6edf7;color:#1b2840;font-family:'IBM Plex Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .fxi{width:1.12em;height:1.12em;vertical-align:-.16em;flex:none}
 .badge{font-size:9px;font-weight:800;letter-spacing:1px;padding:8px 10px;border-radius:25px;border:1px solid #e9edf3;background:#f1f4f8;color:#65758f;white-space:nowrap}
-.badge.master{color:#fff;background:#e94e5c;border-color:transparent}
+.badge.master{color:#fff;background:#d92f3f;border-color:transparent}
 .badge.mgr{color:#fff;background:#4b95e2;border-color:transparent}
 .badge.live{color:#309d7f;background:#f3fcf8;border-color:#d8f0e6}
 .badge.live i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#20c79a;margin-right:5px}
@@ -45,37 +45,37 @@ a{color:inherit;text-decoration:none}
 .card h3{font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:800;color:#1c2b46;display:flex;align-items:center;gap:8px}
 .wide{grid-column:1/-1}
 .rows{margin-top:10px;display:flex;flex-direction:column;gap:9px}
-.row{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.55;color:#52647c}
+.row{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.55;color:#3e4f68}
 .row b{color:#24334d}
 .dot{width:9px;height:9px;border-radius:50%;flex:none;margin-top:5px}
 .dot.g{background:#27b99d;box-shadow:0 0 7px rgba(39,185,157,.45)}
 .dot.y{background:#e8a05c;box-shadow:0 0 7px rgba(232,160,92,.45)}
-.dot.r{background:#e94e5c;box-shadow:0 0 7px rgba(233,78,92,.45)}
+.dot.r{background:#d92f3f;box-shadow:0 0 7px rgba(233,78,92,.45)}
 .dot.b{background:#697cf0;box-shadow:0 0 7px rgba(105,124,240,.45)}
-.mut{color:#8591a4}
+.mut{color:#5d6d84}
 .small{font-size:12.5px}
 .pill{font-size:9px;font-weight:800;letter-spacing:.4px;padding:6px 8px;border-radius:5px;background:#f1f4f8;border:1px solid #e9edf3;color:#65758f;white-space:nowrap}
 .pill.ok{color:#138f79;background:#e6f8f2;border-color:#d9f4e9}
 .pill.warn{color:#b0802f;background:#fff5e4;border-color:#f9eac7}
-.pill.newct{color:#fff;background:#e94e5c;border-color:transparent}
+.pill.newct{color:#fff;background:#d92f3f;border-color:transparent}
 .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 .link{display:flex;flex-direction:column;gap:5px;background:#fff;border:1px solid #e7ecf3;border-radius:13px;padding:16px;transition:border-color .15s,transform .15s}
 .link:hover{border-color:#ee8290;transform:translateY(-1px)}
 .link b{font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:800;color:#1c2b46;display:flex;align-items:center;gap:8px}
-.link span{font-size:12px;color:#8591a4;line-height:1.5}
-.link .st{font-size:12px;color:#52647c;line-height:1.5;border-top:1px solid #f0f2f6;padding-top:9px;margin-top:3px}
+.link span{font-size:12px;color:#5d6d84;line-height:1.5}
+.link .st{font-size:12px;color:#3e4f68;line-height:1.5;border-top:1px solid #f0f2f6;padding-top:9px;margin-top:3px}
 .link .st:empty{display:none}
 .link .opn{margin-top:auto;padding-top:10px}
-.link .opn i{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.07em;color:#fff;background:#e94e5c;border-radius:999px;padding:5px 11px;display:inline-block}
+.link .opn i{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.07em;color:#fff;background:#d92f3f;border-radius:999px;padding:5px 11px;display:inline-block}
 h2.sec{font-family:'Rajdhani',sans-serif;font-size:17px;font-weight:800;letter-spacing:-.3px;color:#1c2b46;margin:28px 0 12px;display:flex;align-items:center;gap:9px}
 h2.sec:first-child{margin-top:2px}
 .gate{max-width:430px;margin:9vh auto;background:#fff;border:1px solid #e7ecf3;border-radius:16px;padding:26px 22px;box-shadow:0 12px 34px rgba(12,22,43,.07)}
 .gate h2{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:800;letter-spacing:-.4px;color:#182742;margin-bottom:6px}
-.gate p{color:#8591a4;font-size:13.5px;line-height:1.55}
-.gate label{display:block;font-size:10px;font-weight:800;color:#65758e;margin:14px 0 6px;letter-spacing:1.2px}
+.gate p{color:#5d6d84;font-size:13.5px;line-height:1.55}
+.gate label{display:block;font-size:10px;font-weight:800;color:#4a5c76;margin:14px 0 6px;letter-spacing:1.2px}
 .gate input{width:100%;background:#fff;border:1px solid #dfe7f0;border-radius:8px;color:#1b2840;padding:11px 12px;font-size:14px;font-family:inherit}
 .gate input:focus{outline:none;border-color:#ed6372}
-.gate button{width:100%;margin-top:18px;background:#e94e5c;color:#fff;border:1px solid #e94e5c;border-radius:8px;padding:12px 15px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 8px 16px rgba(233,78,92,.10)}
+.gate button{width:100%;margin-top:18px;background:#d92f3f;color:#fff;border:1px solid #d92f3f;border-radius:8px;padding:12px 15px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 8px 16px rgba(233,78,92,.10)}
 .gate button:hover{background:#d83d4d}
 .err{display:none;margin-top:12px;background:#fff1f2;border:1px solid #fad7dc;color:#9e3e4b;font-size:13px;border-radius:9px;padding:10px 12px;line-height:1.5}
 .acct{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13.5px;line-height:1.6;color:#25364f}
@@ -115,21 +115,22 @@ section.page.on{display:block}
 .rep .rt{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
 .rep .rt b{font-family:'Rajdhani',sans-serif;font-size:14.5px;font-weight:800;color:#1c2b46;line-height:1.35}
 .rep .meta{font-size:11.5px;color:#97a3b4;margin-top:5px;line-height:1.6}
-.rep .det{font-size:13px;line-height:1.6;margin-top:9px;background:#f8faff;border:1px solid #e6edf6;border-radius:10px;padding:10px 12px;color:#52647c}
+.rep .det{font-size:13px;line-height:1.6;margin-top:9px;background:#f8faff;border:1px solid #e6edf6;border-radius:10px;padding:10px 12px;color:#3e4f68}
 .rep .det .k{color:#97a3b4;font-weight:700}
-.rep .ack{margin-top:11px;background:#e94e5c;color:#fff;border:1px solid #e94e5c;border-radius:8px;padding:9px 16px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit}
+.rep .ack{margin-top:11px;background:#d92f3f;color:#fff;border:1px solid #d92f3f;border-radius:8px;padding:9px 16px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit}
 .rep .ack:hover{background:#d83d4d}
 .rep .acked{font-size:12px;color:#138f79;font-weight:700;margin-top:11px}
 .queue{display:flex;flex-direction:column;gap:10px}
-.qitem{display:flex;gap:11px;background:#fff;border:1px solid #e7ecf3;border-radius:13px;padding:14px;font-size:13.5px;line-height:1.55;color:#52647c}
+.qitem{display:flex;gap:11px;background:#fff;border:1px solid #e7ecf3;border-radius:13px;padding:14px;font-size:13.5px;line-height:1.55;color:#3e4f68}
 .qitem b{font-family:'Rajdhani',sans-serif;font-size:14.5px;font-weight:800;color:#1c2b46}
 .num{width:24px;height:24px;border-radius:50%;background:#172940;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:none;margin-top:1px}
-.tabbadge{background:#e94e5c;color:#fff;font-size:10px;font-weight:800;border-radius:999px;padding:1px 7px}
+.tabbadge{background:#d92f3f;color:#fff;font-size:10px;font-weight:800;border-radius:999px;padding:1px 7px}
 .cc-nav-link span.tabbadge{flex:0 0 auto}
 .cc-brand-lockup strong span{font-size:10.5px;letter-spacing:1.9px}
 @media(max-width:1100px){#kpiGrid{grid-template-columns:repeat(2,1fr)}}
 </style>
 <link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/gloss.css">
 </head>
 <body>
 <div id="gate"></div>
@@ -155,12 +156,12 @@ section.page.on{display:block}
     <div class="cc-sidebar-scroll">
       <div class="cc-nav-section">
         <p>VIEWS</p>
-        <button class="tab cc-nav-link on" data-tab="overview" type="button"><svg class="fxi" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10.5M10 20V4.8M16 20v-8.4M21 20H3" stroke="#E8322E"/><path d="M4 20v-6.5M9.5 20V7M15 20v-5.5M20 20v-9.5"/></svg><span>Overview</span></button>
-        <button class="tab cc-nav-link" data-tab="reports" type="button"><svg class="fxi" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16M4 12h16M4 18.5h10"/><path d="M17.5 16.2l1.8 1.8 3-3.4" stroke="#E8322E"/></svg><span>Reports</span><span class="tabbadge" id="repBadge" style="display:none"></span></button>
-        <button class="tab cc-nav-link" data-tab="analytics" type="button"><svg class="fxi" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16.5"/><path d="M6.5 15.5l3.8-4.2 3 2.4 4.6-5.9" stroke="#E8322E"/><path d="M14.6 7.6h3.3v3.3"/></svg><span>Analytics</span></button>
-        <button class="tab cc-nav-link" data-tab="platforms" type="button"><svg class="fxi" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" stroke="#E8322E"/></svg><span>Platforms</span></button>
-        <button class="tab cc-nav-link" data-tab="automate" type="button"><svg class="fxi" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M12 2.8l1.4 2.5M12 21.2l-1.4-2.5M2.8 12l2.5-1.4M21.2 12l-2.5 1.4M5.2 5.2l2.3 1M18.8 18.8l-2.3-1M18.8 5.2l-2.3 1M5.2 18.8l2.3-1" stroke="#E8322E"/></svg><span>Automate</span></button>
-        <button class="tab cc-nav-link" data-tab="manager" type="button"><svg class="fxi" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="2.5"/><path d="M12 8V4.8M12 4.8h.01" stroke="#E8322E" stroke-width="2.2"/><path d="M9.3 13h.01M14.7 13h.01" stroke-width="2.4"/><path d="M9.5 16.2h5"/></svg><span>Manager</span></button>
+        <button class="tab cc-nav-link on" data-tab="overview" type="button"><svg class="fxi" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10.5M10 20V4.8M16 20v-8.4M21 20H3" stroke="#d61f26"/><path d="M4 20v-6.5M9.5 20V7M15 20v-5.5M20 20v-9.5"/></svg><span>Overview</span></button>
+        <button class="tab cc-nav-link" data-tab="reports" type="button"><svg class="fxi" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16M4 12h16M4 18.5h10"/><path d="M17.5 16.2l1.8 1.8 3-3.4" stroke="#d61f26"/></svg><span>Reports</span><span class="tabbadge" id="repBadge" style="display:none"></span></button>
+        <button class="tab cc-nav-link" data-tab="analytics" type="button"><svg class="fxi" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16.5"/><path d="M6.5 15.5l3.8-4.2 3 2.4 4.6-5.9" stroke="#d61f26"/><path d="M14.6 7.6h3.3v3.3"/></svg><span>Analytics</span></button>
+        <button class="tab cc-nav-link" data-tab="platforms" type="button"><svg class="fxi" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" stroke="#d61f26"/></svg><span>Platforms</span></button>
+        <button class="tab cc-nav-link" data-tab="automate" type="button"><svg class="fxi" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M12 2.8l1.4 2.5M12 21.2l-1.4-2.5M2.8 12l2.5-1.4M21.2 12l-2.5 1.4M5.2 5.2l2.3 1M18.8 18.8l-2.3-1M18.8 5.2l-2.3 1M5.2 18.8l2.3-1" stroke="#d61f26"/></svg><span>Automate</span></button>
+        <button class="tab cc-nav-link" data-tab="manager" type="button"><svg class="fxi" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="2.5"/><path d="M12 8V4.8M12 4.8h.01" stroke="#d61f26" stroke-width="2.2"/><path d="M9.3 13h.01M14.7 13h.01" stroke-width="2.4"/><path d="M9.5 16.2h5"/></svg><span>Manager</span></button>
       </div>
       <div class="cc-nav-section">
         <p>SUPER MANAGER</p>
@@ -246,17 +247,17 @@ section.page.on{display:block}
     <h2 class="sec">Analytics reports</h2>
     <div class="grid">
       <div class="card wide">
-        <h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.8 1.8 0 0 1 5.8 3.7h12.4A1.8 1.8 0 0 1 20 5.5v8.3a1.8 1.8 0 0 1-1.8 1.8H13l-4.6 3.9v-3.9H5.8A1.8 1.8 0 0 1 4 13.8z"/><path d="M7.6 9.3h.01M12 9.3h.01M16.4 9.3h.01" stroke-width="2.6" stroke="#E8322E"/></svg>Speedy AI chats — last 30 days</h3>
+        <h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.8 1.8 0 0 1 5.8 3.7h12.4A1.8 1.8 0 0 1 20 5.5v8.3a1.8 1.8 0 0 1-1.8 1.8H13l-4.6 3.9v-3.9H5.8A1.8 1.8 0 0 1 4 13.8z"/><path d="M7.6 9.3h.01M12 9.3h.01M16.4 9.3h.01" stroke-width="2.6" stroke="#d61f26"/></svg>Speedy AI chats — last 30 days</h3>
         <div class="rows" id="chatRows"><span class="mut small"><span class="spin"></span> Loading chat insights…</span></div>
         <div class="rows"><a class="small" href="/chats" style="color:#e65766;font-weight:700">Open Chat Insights console →</a></div>
       </div>
       <div class="card wide">
-        <h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16.5"/><path d="M6.5 15.5l3.8-4.2 3 2.4 4.6-5.9" stroke="#E8322E"/><path d="M14.6 7.6h3.3v3.3"/></svg>Google search &amp; traffic (SEO)</h3>
+        <h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16.5"/><path d="M6.5 15.5l3.8-4.2 3 2.4 4.6-5.9" stroke="#d61f26"/><path d="M14.6 7.6h3.3v3.3"/></svg>Google search &amp; traffic (SEO)</h3>
         <div class="rows" id="seoRows"><span class="mut small"><span class="spin"></span> Checking SEO connection…</span></div>
         <div class="rows"><a class="small" href="/marketing-os/seo" style="color:#e65766;font-weight:700">Open SEO dashboard →</a></div>
       </div>
       <div class="card wide">
-        <h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.4" r="3.4"/><path d="M3.4 19.6a5.8 5.8 0 0 1 11.2 0"/><path d="M15.5 5.6a3.4 3.4 0 0 1 0 5.9M17.8 14.3a5.8 5.8 0 0 1 2.8 5.3" stroke="#E8322E"/></svg>Google accounts registry</h3>
+        <h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.4" r="3.4"/><path d="M3.4 19.6a5.8 5.8 0 0 1 11.2 0"/><path d="M15.5 5.6a3.4 3.4 0 0 1 0 5.9M17.8 14.3a5.8 5.8 0 0 1 2.8 5.3" stroke="#d61f26"/></svg>Google accounts registry</h3>
         <div class="rows" id="acctRows"><span class="mut small"><span class="spin"></span> Loading registry…</span></div>
         <div class="rows"><a class="small" href="/marketing-os/google-accounts" style="color:#e65766;font-weight:700">Open registry →</a></div>
       </div>
@@ -689,9 +690,9 @@ boot();
 .mgws-back{display:none;position:fixed;inset:0;background:rgba(10,18,32,.55);z-index:1300;align-items:flex-start;justify-content:center;padding:22px 12px;overflow:auto}
 .mgws-panel{background:#fff;border-radius:14px;max-width:520px;width:100%;padding:20px;box-shadow:0 18px 50px rgba(10,18,32,.35);color:#1b2840}
 .mgws-panel h3{margin:0 0 4px;font-size:19px;color:#182742}
-.mgws-sub{font-size:12.5px;color:#8591a4;margin:0 0 14px;line-height:1.5}
+.mgws-sub{font-size:12.5px;color:#5d6d84;margin:0 0 14px;line-height:1.5}
 .mgws-row{margin-bottom:14px}
-.mgws-row .lb{display:block;font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#65758e;margin-bottom:7px}
+.mgws-row .lb{display:block;font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#4a5c76;margin-bottom:7px}
 .mgws-seg{display:flex;gap:7px;flex-wrap:wrap}
 .mgws-seg button{border:1px solid #dfe7f0;background:#fff;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;color:#34445c;cursor:pointer;font-family:inherit}
 .mgws-seg button.on{background:#182742;color:#fff;border-color:#182742}
@@ -804,10 +805,10 @@ body.mgx-owner .mgx-owner-only{display:inline-block!important}
 .mgx-back.open{display:flex}
 .mgx-panel{background:#fff;border-radius:14px;max-width:720px;width:100%;padding:20px;box-shadow:0 18px 50px rgba(10,18,32,.35);color:#1b2840}
 .mgx-panel h3{margin:0 0 4px;font-size:19px;color:#182742}
-.mgx-panel h4{margin:16px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#65758e}
+.mgx-panel h4{margin:16px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#4a5c76}
 .mgx-kv{display:grid;grid-template-columns:170px 1fr;gap:4px 12px;font-size:13px}
-.mgx-kv .k{color:#8591a4;font-weight:700}
-.mgx-hist{font-size:12.5px;color:#52647c;max-height:180px;overflow:auto;border-top:1px solid #eef1f6;padding-top:6px}
+.mgx-kv .k{color:#5d6d84;font-weight:700}
+.mgx-hist{font-size:12.5px;color:#3e4f68;max-height:180px;overflow:auto;border-top:1px solid #eef1f6;padding-top:6px}
 </style>
 <div class="mgx-back" id="mgxBack" role="dialog" aria-modal="true" aria-label="Report detail">
   <div class="mgx-panel">
