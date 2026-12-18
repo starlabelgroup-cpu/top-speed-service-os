@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FieldOS — Field Marketing App Portal · Top Speed</title>
+<meta name="description" content="FieldOS web portal: the Top Connect field app — SpeedRoute assignments, permission-verified distribution, SpeedProof evidence and stock in hand, behind the staff sign-in.">
+<meta name="theme-color" content="#060D1D">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#060D1D; --panel:#0C1729; --panel2:#101E36; --line:#1D2F4D;
+    --ink:#e6edf7; --soft:#B9C9D8; --muted:#7E93AB;
+    --red:#d61f26; --orange:#FF7A18; --green:#1F9D66;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+  header.top{border-bottom:3px solid var(--red);background:#04070F}
+  .topbar{display:flex;align-items:center;gap:14px;padding:12px 0}
+  .topbar img.logo{height:40px;width:auto;display:block}
+  .topnav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .topnav a{text-decoration:none;font-weight:700;font-size:13.5px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+  .topnav a.cta{background:var(--red);border-color:var(--red);color:#fff}
+  .hero{padding:30px 0 8px}
+  .kicker{font-family:Michroma,sans-serif;font-size:12px;letter-spacing:.24em;color:var(--orange);text-transform:uppercase}
+  h1{font-family:Michroma,sans-serif;font-weight:400;font-size:clamp(28px,4.6vw,46px);line-height:1.12;margin:10px 0 8px}
+  .hero p.lede{color:var(--soft);font-size:16.5px;line-height:1.55;max-width:720px;margin:0}
+  section{padding:26px 0 4px}
+  h2{font-family:Michroma,sans-serif;font-weight:400;font-size:19px;letter-spacing:.04em;margin:0 0 6px}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 14px;line-height:1.55}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;display:block}
+  a.card:hover{border-color:var(--orange)}
+  .card .nm{font-weight:800;font-size:15.5px;line-height:1.3}
+  .card .ds{color:var(--soft);font-size:13px;line-height:1.5;margin-top:5px}
+  .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;padding:4px 9px;border-radius:999px;margin-bottom:9px}
+  .badge.live{background:var(--red);color:#fff}
+  .badge.staff{background:var(--panel2);color:var(--soft);border:1px solid var(--line)}
+  .gate{background:var(--panel);border:1px solid var(--orange);border-radius:16px;padding:18px}
+  .gate .t{font-weight:800;font-size:16.5px}
+  .gate .r{color:var(--soft);font-size:14px;margin-top:5px;line-height:1.55}
+  .gate .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}
+  .gate a{text-decoration:none;font-weight:800;font-size:14px;padding:11px 18px;border-radius:999px}
+  .gate a.b{background:var(--red);color:#fff}
+  .gate a.c{border:1px solid var(--line);color:var(--ink)}
+  .honest{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 16px;color:var(--soft);font-size:14px;line-height:1.55}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:13.5px;line-height:1.6}
+  @media (max-width:640px){ .topbar img.logo{height:32px} .topnav a{padding:8px 11px;font-size:12.5px} }
+</style>
+<link rel="stylesheet" href="/gloss.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap topbar">
+    <a href="https://topspeedserviceos.com/" aria-label="Top Speed home"><img class="logo" src="/logo-header.jpg" alt="Top Speed"></a>
+    <nav class="topnav">
+      <a href="https://topspeedserviceos.com/circle-flyers">Circle Flyers console</a>
+      <a href="https://topspeedserviceos.com/navigator">System Map</a>
+      <a href="https://topspeedserviceos.com/app-download">Get Apps</a>
+      <a class="cta" href="https://topspeedserviceos.com/applianceman">ApplianceMan</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="kicker">FieldOS · Staff App</div>
+    <h1>Field marketing, run like a system.</h1>
+    <p class="lede">FieldOS is the Top Connect Services field app: org-scoped sign-in, today's SpeedRoute, assignments with permission verdicts, SpeedProof evidence (GPS + photo), SpeedScan, stock in hand and the supervisor Reviews queue. This portal is staff-only, behind the same Service OS sign-in.</p>
+  </div>
+
+  <section>
+    <div class="gate" id="gateBox">
+      <div class="t" id="gateTitle">Checking your staff session…</div>
+      <div class="r" id="gateText">One moment while this portal checks the sign-in on this device.</div>
+      <div class="row" id="gateRow" style="display:none">
+        <a class="b" href="/sign-in?next=/fieldos">Staff sign-in</a>
+        <a class="c" href="https://topspeedserviceos.com/circle-flyers">Open the Circle Flyers console</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Inside the app</h2>
+    <p class="sub">Distribution is controlled by permission records — GPS, a scan or a photo never establish permission by themselves. Unknown permission means blocked, every time.</p>
+    <div class="grid">
+      <div class="card"><span class="badge staff">STAFF</span><div class="nm">Today &amp; SpeedRoute</div><div class="ds">The day's route and assignments, org-scoped to the signed-in rep.</div></div>
+      <div class="card"><span class="badge staff">STAFF</span><div class="nm">Assignments &amp; verdicts</div><div class="ds">Each stop carries its permission verdict from the Circle Flyers records before a single flyer moves.</div></div>
+      <div class="card"><span class="badge staff">STAFF</span><div class="nm">SpeedProof &amp; SpeedScan</div><div class="ds">GPS + photo proof of placement and QR scans that reconcile stock: issued, placed, returned — variance zero is the standard.</div></div>
+      <div class="card"><span class="badge staff">STAFF</span><div class="nm">Stock in hand &amp; Reviews</div><div class="ds">What the rep is carrying right now, and the supervisor queue that reviews every proof before it counts.</div></div>
+      <a class="card" href="https://topspeedserviceos.com/circle-flyers"><span class="badge live">SYSTEM CONSOLE</span><div class="nm">Circle Flyers — Area 152</div><div class="ds">The flagship console behind the app: campaigns, pieces, plays and the honest counters.</div></a>
+      <a class="card" href="https://topspeedserviceos.com/app-download"><span class="badge staff">GET THE APP</span><div class="nm">FieldOS for Android</div><div class="ds">The install page carries the current build and its QR code.</div></a>
+    </div>
+  </section>
+
+  <section>
+    <div class="honest"><strong style="color:var(--ink)">Connection state, stated plainly:</strong> the FieldOS app is built and installable today. Its API is not yet deployed at a public address, so the app ships with a configurable server address and an explicit NOT CONNECTED state until the org server is provisioned — no fake live data anywhere in it.</div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    FieldOS is a staff app of Top Speed Appliance / Top Connect Services. Customers are never shown staff surfaces — the customer front door is <a href="https://topspeedserviceos.com/app">Appliance Connect</a>. Mon–Fri 8am–7pm.
+  </div>
+</footer>
+
+<script>
+(function(){
+  var API = 'https://top-speed-service-os.vercel.app/api/v1';
+  function $(id){ return document.getElementById(id); }
+  var token = null;
+  try { token = localStorage.getItem('tsos_token'); } catch (e) { token = null; }
+  function signedOut(){
+    $('gateTitle').textContent = 'Staff sign-in required';
+    $('gateText').textContent = 'FieldOS runs on org-scoped staff sessions. Sign in with the same account you use on the workstation — the Circle Flyers console (Area 152) is the web home of the system behind the app.';
+    $('gateRow').style.display = 'flex';
+  }
+  if (!token) { signedOut(); return; }
+  fetch(API + '/auth/me', { headers: { 'Authorization': 'Bearer ' + token } }).then(function(r){
+    if (!r.ok) throw new Error('no session');
+    return r.json();
+  }).then(function(j){
+    var u = (j && j.user) || {};
+    var name = [u.firstName, u.lastName].filter(Boolean).join(' ') || u.email || 'staff';
+    $('gateTitle').textContent = 'Signed in — welcome back';
+    $('gateText').textContent = 'This device holds a staff session for ' + name + '. The system console is Circle Flyers; the app itself installs from Get Apps.';
+    var row = $('gateRow');
+    row.innerHTML = '<a class="b" href="https://topspeedserviceos.com/circle-flyers">Open the Circle Flyers console</a>' +
+      '<a class="c" href="https://topspeedserviceos.com/app-download">Get the FieldOS app</a>';
+    row.style.display = 'flex';
+  }).catch(signedOut);
+})();
+</script>
+<script src="/turbo-search-embed.js" defer></script>
+<div data-fly-rotation></div><script async src="https://speed-flyers-flyos.vercel.app/rotation-embed.js"></script>
+<script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script>
+</body>
+</html>

@@ -130,6 +130,7 @@ footer{color:#9ca8ba;font-size:12px;line-height:1.6;padding:22px 2px 6px}
         <a class="cc-nav-link active" href="#top"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span>ApplianceMan</span></a>
         <a class="cc-nav-link" href="#sec-account"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.8"/><path d="M4.8 20.2a7.4 7.4 0 0 1 14.4 0"/></svg><span>Master account</span></a>
         <a class="cc-nav-link" href="#sec-pepper"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.8 22l8.7-11.5H12z"/></svg><span>Pepper briefing</span><span class="cc-ai-nav-dot"></span></a>
+        <a class="cc-nav-link" href="#sec-pepper-chat"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.5 8.5 0 1 1 16.1-3.8z"/></svg><span>Pepper Agent chat</span><span class="cc-ai-nav-dot"></span></a>
         <a class="cc-nav-link" href="#sec-pepper-ops"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 7l1.5 1.5L13.5 5.5"/></svg><span>Rule Book &amp; Tasks</span></a>
         <a class="cc-nav-link" href="#sec-vault"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6" fill="currentColor" stroke="none"/></svg><span>Turbo Vault</span></a>
         <a class="cc-nav-link" href="#sec-now"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg><span>Right now</span><span class="cc-ai-nav-dot"></span></a>
@@ -262,6 +263,26 @@ footer{color:#9ca8ba;font-size:12px;line-height:1.6;padding:22px 2px 6px}
           <span class="small mut">Files the digest as a draft report in the log above — sends nothing.</span>
         </div>
         <div id="pepperDigestMsg"></div>
+      </div></div>
+
+      <h2 class="sec" id="sec-pepper-chat">Pepper Agent — full AI chat</h2>
+      <div class="grid"><div class="card wide">
+        <p class="small mut" style="margin-top:0">Chat with <b>Pepper</b> — the full staff AI on the Service OS knowledge base — for every appliance repair need: diagnostics, repair-or-replace, parts, the locked price book and booking hand-off into Book OS. Answers are live from the Pepper endpoint on your staff session; nothing here is canned. Pepper never certifies a repair is safe and never sends or charges anything herself — problem reports file to the Owner's queue from the chat itself. The same chat lives as the <b>Pepper tab in the Appliance Man app</b>.</p>
+        <div id="ppMsgs" style="display:flex;flex-direction:column;gap:9px;max-height:440px;overflow-y:auto;margin-top:6px"></div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:12px">
+          <button type="button" class="iconbtn" data-ppq="Help me diagnose a refrigerator that is not cooling">Fridge not cooling</button>
+          <button type="button" class="iconbtn" data-ppq="Washer will not drain — where do I start?">Washer won't drain</button>
+          <button type="button" class="iconbtn" data-ppq="Repair or replace? The oven is 12 years old">Repair or replace?</button>
+          <button type="button" class="iconbtn" data-ppq="What do I check first on a no-heat dryer?">No-heat dryer</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:stretch">
+          <input id="ppInput" type="text" maxlength="2000" placeholder="Ask Pepper about any repair…" style="flex:1 1 260px;padding:11px 13px;border:1px solid #c9d6e8;border-radius:10px;font:inherit;font-size:14.5px;color:#1B2840;background:#fff">
+          <button type="button" class="iconbtn" id="ppPhotoBtn">Attach photo</button>
+          <button type="button" class="iconbtn" id="ppSend" style="background:#d61f26;border-color:#d61f26;color:#fff;font-weight:700">Ask Pepper</button>
+          <input id="ppPhotoFile" type="file" accept="image/jpeg,image/png,image/webp" style="display:none">
+        </div>
+        <div id="ppErr" class="small" style="display:none;color:#b3261e;margin-top:9px"></div>
+        <div style="margin-top:12px"><a href="/super-booking" style="color:#1F9D66;font-weight:700">Book a repair in Book OS →</a> <span class="small mut">— when the customer is ready, the booking goes in here.</span></div>
       </div></div>
 
       <h2 class="sec" id="sec-pepper-ops">Pepper Rule Book &amp; Pepper Tasks</h2>
@@ -2586,6 +2607,101 @@ body.amx-owner .amx-owner-only{display:inline-block!important}
       clearInterval(iv);
     }
   },800);
+})();
+</script>
+<script>
+(function(){
+  var APIBASE = (typeof API !== 'undefined' && API) ? API : 'https://top-speed-service-os.vercel.app/api/v1';
+  function $(id){ return document.getElementById(id); }
+  function tok(){ try { return localStorage.getItem('tsos_token'); } catch (e) { return null; } }
+  function hdrs(){ var h = { 'Content-Type': 'application/json' }; var t = tok(); if (t) h['Authorization'] = 'Bearer ' + t; return h; }
+  var history = [];
+  var busy = false;
+  function addMsg(role, text){
+    var wrap = $('ppMsgs'); if (!wrap) return;
+    var d = document.createElement('div');
+    d.style.cssText = role === 'user'
+      ? 'align-self:flex-end;background:#0C162B;color:#fff;border-radius:12px;padding:10px 13px;max-width:92%'
+      : 'align-self:flex-start;background:#F2F6FC;border:1px solid #c9d6e8;border-radius:12px;padding:10px 13px;max-width:92%';
+    var who = document.createElement('div');
+    who.style.cssText = 'font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;opacity:.65;margin-bottom:3px';
+    who.textContent = role === 'user' ? 'You' : 'Pepper';
+    var body = document.createElement('div');
+    body.style.cssText = 'font-size:14.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word';
+    body.textContent = text;
+    d.appendChild(who); d.appendChild(body);
+    wrap.appendChild(d);
+    wrap.scrollTop = wrap.scrollHeight;
+  }
+  function setErr(t){ var e = $('ppErr'); if (!e) return; e.textContent = t || ''; e.style.display = t ? 'block' : 'none'; }
+  function setBusy(b){ busy = b; var s2 = $('ppSend'); if (s2) { s2.disabled = b; s2.textContent = b ? 'Pepper is thinking…' : 'Ask Pepper'; } var p = $('ppPhotoBtn'); if (p) p.disabled = b; }
+  function failMsg(status){
+    if (status === 401 || status === 403) return 'Pepper chat needs your staff sign-in — this console session is not signed in. Sign in above and try again.';
+    return 'Pepper could not answer just now. Check the connection and try again.';
+  }
+  function send(text){
+    var clean = String(text || '').trim();
+    if (!clean || busy) return;
+    addMsg('user', clean);
+    $('ppInput').value = '';
+    setErr('');
+    setBusy(true);
+    fetch(APIBASE + '/pepper/chat', { method: 'POST', headers: hdrs(), body: JSON.stringify({ message: clean, history: history.slice(-10), surface: '/applianceman' }) })
+    .then(function(r){ return r.json().then(function(j){ return { status: r.status, j: j }; }); })
+    .then(function(res){
+      var reply = res.j && res.j.data && typeof res.j.data.reply === 'string' ? res.j.data.reply : null;
+      if (res.status !== 200 || !reply) { setErr(failMsg(res.status)); return; }
+      history.push({ role: 'user', content: clean });
+      history.push({ role: 'assistant', content: reply });
+      addMsg('assistant', reply);
+    })
+    .catch(function(){ setErr(failMsg(0)); })
+    .then(function(){ setBusy(false); });
+  }
+  function sendPhoto(file){
+    if (!file || busy) return;
+    setErr('');
+    var reader = new FileReader();
+    reader.onload = function(){
+      var dataUrl = String(reader.result || '');
+      if (dataUrl.length > 11500000) { setErr('That photo is too large for Pepper to read here — try a smaller or closer shot.'); return; }
+      var q = $('ppInput').value.trim();
+      addMsg('user', q ? 'Photo sent — ' + q : 'Photo sent for a read.');
+      $('ppInput').value = '';
+      setBusy(true);
+      fetch(APIBASE + '/pepper/photo', { method: 'POST', headers: hdrs(), body: JSON.stringify({ imageDataUrl: dataUrl, question: q, context: 'ApplianceMan console — Pepper Agent chat' }) })
+      .then(function(r){ return r.json().then(function(j){ return { status: r.status, j: j }; }); })
+      .then(function(res){
+        var d = res.j && res.j.data;
+        var read = d && typeof d.read === 'string' ? d.read : null;
+        if (res.status !== 200 || !read) { setErr(res.status === 401 || res.status === 403 ? failMsg(res.status) : 'Pepper could not read that photo just now. Try again, or describe it in the chat.'); return; }
+        var out = read;
+        if (d.plate_detected && d.plate) {
+          var lines = [];
+          if (d.plate.brand) lines.push('Brand: ' + d.plate.brand);
+          if (d.plate.model) lines.push('Model: ' + d.plate.model);
+          if (d.plate.serial) lines.push('Serial: ' + d.plate.serial);
+          if (d.plate.appliance_type) lines.push('Appliance: ' + d.plate.appliance_type);
+          if (lines.length) out += '\n\nRating plate (transcribed exactly as printed):\n' + lines.join('\n');
+        }
+        addMsg('assistant', out);
+      })
+      .catch(function(){ setErr('That photo could not be sent. Check the connection and try again.'); })
+      .then(function(){ setBusy(false); });
+    };
+    reader.onerror = function(){ setErr('That photo could not be opened. Try another photo, or describe the problem instead.'); };
+    reader.readAsDataURL(file);
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    addMsg('assistant', 'Pepper here — full AI on the Service OS knowledge base. Ask me anything about the repair in front of you: symptoms, diagnostic order, parts, repair-or-replace, pricing from the locked price book, or the state of a job. Attach a photo of the problem or the rating plate any time.');
+    $('ppSend').addEventListener('click', function(){ send($('ppInput').value); });
+    $('ppInput').addEventListener('keydown', function(ev){ if (ev.key === 'Enter') send($('ppInput').value); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ppq]'), function(b){
+      b.addEventListener('click', function(){ send(b.getAttribute('data-ppq')); });
+    });
+    $('ppPhotoBtn').addEventListener('click', function(){ $('ppPhotoFile').click(); });
+    $('ppPhotoFile').addEventListener('change', function(){ if (this.files && this.files[0]) sendPhoto(this.files[0]); this.value = ''; });
+  });
 })();
 </script>
 <script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script><!-- Interface menu dropdown-only + micrhoma mono (the Owner 2026-12-15): Book OS /book-os and BookPOS /bookpos separate in Menu; page design otherwise kept -->

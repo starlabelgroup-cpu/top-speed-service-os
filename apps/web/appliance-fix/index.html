@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appliance Fix — Answers First, Tech When You Need One · Top Speed</title>
+<meta name="description" content="Appliance Fix: ask Speedy about any appliance problem, send a photo for a first look, get a repair-or-replace answer — then book a Top Speed tech in Broward, Palm Beach and Miami-Dade.">
+<meta name="theme-color" content="#060D1D">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#060D1D; --panel:#0C1729; --panel2:#101E36; --line:#1D2F4D;
+    --ink:#e6edf7; --soft:#B9C9D8; --muted:#7E93AB;
+    --red:#d61f26; --orange:#FF7A18; --green:#1F9D66;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+  header.top{border-bottom:3px solid var(--red);background:#04070F}
+  .topbar{display:flex;align-items:center;gap:14px;padding:12px 0}
+  .topbar img.logo{height:40px;width:auto;display:block}
+  .topnav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .topnav a{text-decoration:none;font-weight:700;font-size:13.5px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+  .topnav a.cta{background:var(--red);border-color:var(--red);color:#fff}
+  .hero{padding:30px 0 8px}
+  .kicker{font-family:Michroma,sans-serif;font-size:12px;letter-spacing:.24em;color:var(--orange);text-transform:uppercase}
+  h1{font-family:Michroma,sans-serif;font-weight:400;font-size:clamp(28px,4.6vw,46px);line-height:1.12;margin:10px 0 8px}
+  .hero p.lede{color:var(--soft);font-size:16.5px;line-height:1.55;max-width:720px;margin:0}
+  section{padding:26px 0 4px}
+  h2{font-family:Michroma,sans-serif;font-weight:400;font-size:19px;letter-spacing:.04em;margin:0 0 6px}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 14px;line-height:1.55}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;display:block}
+  a.card:hover{border-color:var(--orange)}
+  .card .nm{font-weight:800;font-size:15.5px;line-height:1.3}
+  .card .ds{color:var(--soft);font-size:13px;line-height:1.5;margin-top:5px}
+  .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;padding:4px 9px;border-radius:999px;margin-bottom:9px}
+  .badge.live{background:var(--red);color:#fff}
+  .badge.free{background:var(--panel2);color:var(--soft);border:1px solid var(--line)}
+  /* chat */
+  .chat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .msgs{display:flex;flex-direction:column;gap:10px;max-height:430px;overflow-y:auto;padding:2px}
+  .msg{border-radius:14px;padding:12px 14px;max-width:92%;font-size:14.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+  .msg .who{display:block;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+  .msg.me{background:var(--panel2);border:1px solid var(--line);align-self:flex-end}
+  .msg.sp{background:#0A1424;border:1px solid var(--line);align-self:flex-start}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .chip{border:1px solid var(--line);background:var(--bg);color:var(--soft);border-radius:999px;padding:8px 13px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .chip:hover{border-color:var(--orange);color:var(--ink)}
+  .chatrow{display:flex;gap:9px;margin-top:13px;flex-wrap:wrap}
+  .chatrow input[type=text]{flex:1 1 240px;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;font-size:15px;padding:13px 14px}
+  .chatrow button{background:var(--red);color:#fff;border:0;border-radius:12px;font:inherit;font-weight:800;padding:13px 20px;cursor:pointer}
+  .chatrow button.ghost{background:transparent;border:1px solid var(--line);color:var(--soft)}
+  .chatrow button[disabled]{opacity:.5;cursor:default}
+  .err{color:#FF8A80;font-size:13.5px;margin-top:10px;line-height:1.5;display:none}
+  .bookrow{margin-top:14px;display:none}
+  .bookrow a{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:800;font-size:14.5px;padding:12px 20px;border-radius:999px}
+  .facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .facts span{border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;color:var(--soft)}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:13.5px;line-height:1.6}
+  footer .cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  footer .cta-row a{text-decoration:none;font-weight:800;font-size:14.5px;padding:12px 20px;border-radius:999px}
+  footer .cta-row a.b{background:var(--red);color:#fff}
+  footer .cta-row a.c{border:1px solid var(--line);color:var(--ink)}
+  @media (max-width:640px){ .topbar img.logo{height:32px} .topnav a{padding:8px 11px;font-size:12.5px} }
+</style>
+<link rel="stylesheet" href="/gloss.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap topbar">
+    <a href="https://topspeedserviceos.com/" aria-label="Top Speed home"><img class="logo" src="/logo-header.jpg" alt="Top Speed"></a>
+    <nav class="topnav">
+      <a href="https://topspeedserviceos.com/track">Track My Tech</a>
+      <a href="https://topspeedserviceos.com/signup">Create Account</a>
+      <a href="https://topspeedserviceos.com/app-download">Get the App</a>
+      <a class="cta" href="https://topspeedserviceos.com/super-booking">Book Service</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="kicker">Appliance Fix</div>
+    <h1>Answers first. A tech when you need one.</h1>
+    <p class="lede">Tell Speedy what's wrong — or send a photo of the problem or the rating plate — and get a straight first answer: what it likely is, whether it's worth fixing, and what a Top Speed repair costs. When you're ready, the booking is one tap into Book OS.</p>
+    <div class="facts">
+      <span>$99 diagnostic — credited toward the repair</span>
+      <span>$210 flat labor on completed repairs</span>
+      <span>90-day parts &amp; labor warranty</span>
+      <span>Mon–Fri 8am–7pm</span>
+      <span>Broward · Palm Beach · Miami-Dade</span>
+    </div>
+  </div>
+
+  <section>
+    <h2>Ask Speedy</h2>
+    <p class="sub">Live AI on the Top Speed knowledge base — the same Speedy that answers on every Top Speed page. Speedy never certifies that a repair is safe; anything safety-critical goes to a human tech.</p>
+    <div class="chat">
+      <div class="msgs" id="msgs">
+        <div class="msg sp"><span class="who">Speedy</span>Hi — I'm Speedy. What's the appliance, and what's it doing (or not doing)? You can type it, or attach a photo of the problem or the model plate.</div>
+      </div>
+      <div class="chips" id="chipRow">
+        <button type="button" class="chip" data-q="My refrigerator is not cooling. Where do we start?">Fridge not cooling</button>
+        <button type="button" class="chip" data-q="My washer will not drain. What should I check?">Washer won't drain</button>
+        <button type="button" class="chip" data-q="My dryer runs but there is no heat. What is it likely to be?">Dryer no heat</button>
+        <button type="button" class="chip" data-q="Repair or replace? My oven is 12 years old and stopped heating.">Repair or replace?</button>
+      </div>
+      <div class="chatrow">
+        <input id="q" type="text" placeholder="Describe the problem — appliance, symptom, any error code…" autocomplete="off" maxlength="2000">
+        <button id="photoBtn" type="button" class="ghost">Attach photo</button>
+        <button id="sendBtn" type="button">Ask Speedy</button>
+        <input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp" style="display:none">
+      </div>
+      <div class="err" id="err"></div>
+      <div class="bookrow" id="bookRow"><a href="https://topspeedserviceos.com/super-booking">Book this repair in Book OS</a></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What Appliance Fix does</h2>
+    <p class="sub">The app and this portal run the same play: understand the problem first, then put a real booking in front of a real tech.</p>
+    <div class="grid">
+      <div class="card"><span class="badge live">LIVE AI</span><div class="nm">Symptom diagnosis</div><div class="ds">Plain-words symptoms in, a likely-cause answer out — with the checks a tech would run first, in order.</div></div>
+      <div class="card"><span class="badge live">LIVE AI</span><div class="nm">Photo first look</div><div class="ds">Attach a photo of the damage or the rating plate. Speedy reads what's visible and transcribes the plate exactly as printed — never guessed.</div></div>
+      <div class="card"><span class="badge free">STRAIGHT ANSWER</span><div class="nm">Repair or replace</div><div class="ds">Age, symptom and the locked price book go into the call — $99 diagnostic credited toward $210 flat labor when you repair with us.</div></div>
+      <a class="card" href="https://topspeedserviceos.com/track"><span class="badge free">AFTER YOU BOOK</span><div class="nm">Track My Tech</div><div class="ds">Once your job is dispatched, follow your technician from this same phone.</div></a>
+      <a class="card" href="https://topspeedserviceos.com/signup"><span class="badge free">FREE</span><div class="nm">Create your account</div><div class="ds">Your appliances and visits kept in one record — Appliance X — free to create, free to use.</div></a>
+      <a class="card" href="https://topspeedserviceos.com/app-download"><span class="badge free">GET THE APP</span><div class="nm">Appliance Fix for Android</div><div class="ds">The install page carries the current build and its QR code.</div></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cta-row">
+      <a class="b" href="https://topspeedserviceos.com/super-booking">Book a repair</a>
+      <a class="c" href="tel:+18444607038">Call (844) 460-7038</a>
+    </div>
+    Appliance Fix is part of the Top Speed network. Diagnosis here is a first look, not a safety certification — a Top Speed technician confirms on site. Mon–Fri 8am–7pm · 90-day parts &amp; labor warranty on completed repairs.
+  </div>
+</footer>
+
+<script src="https://topspeedserviceos.com/speedy-widget.js" defer></script>
+<script>
+(function(){
+  var API = 'https://top-speed-service-os.vercel.app/api/v1';
+  function $(id){ return document.getElementById(id); }
+  function esc(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  var history = [];
+  var busy = false;
+
+  function addMsg(role, text){
+    var d = document.createElement('div');
+    d.className = 'msg ' + (role === 'user' ? 'me' : 'sp');
+    d.innerHTML = '<span class="who">' + (role === 'user' ? 'You' : 'Speedy') + '</span>' + esc(text);
+    $('msgs').appendChild(d);
+    $('msgs').scrollTop = $('msgs').scrollHeight;
+    if (role === 'assistant') $('bookRow').style.display = 'block';
+  }
+  function setErr(t){
+    var e = $('err');
+    e.textContent = t || '';
+    e.style.display = t ? 'block' : 'none';
+  }
+  function setBusy(b){
+    busy = b;
+    $('sendBtn').disabled = b;
+    $('photoBtn').disabled = b;
+    $('sendBtn').textContent = b ? 'Speedy is thinking…' : 'Ask Speedy';
+  }
+  function send(text){
+    var clean = String(text || '').trim();
+    if (!clean || busy) return;
+    addMsg('user', clean);
+    $('q').value = '';
+    setErr('');
+    setBusy(true);
+    fetch(API + '/speedy/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: clean, history: history.slice(-10), source: '/appliance-fix' })
+    }).then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); }).then(function(res){
+      var reply = res.j && res.j.data && typeof res.j.data.reply === 'string' ? res.j.data.reply : null;
+      if (!res.ok || !reply) throw new Error('no reply');
+      history.push({ role: 'user', content: clean });
+      history.push({ role: 'assistant', content: reply });
+      addMsg('assistant', reply);
+    }).catch(function(){
+      setErr('Speedy could not answer just now. Check your connection and try again — or call (844) 460-7038 and we will help by phone.');
+    }).then(function(){ setBusy(false); });
+  }
+  function sendPhoto(file){
+    if (!file || busy) return;
+    setErr('');
+    var reader = new FileReader();
+    reader.onload = function(){
+      var dataUrl = String(reader.result || '');
+      if (dataUrl.length > 4400000) {
+        setErr('That photo is too large for a first look — try a smaller or closer shot.');
+        return;
+      }
+      var note = $('q').value.trim();
+      addMsg('user', note ? 'Photo sent — ' + note : 'Photo sent for a first look.');
+      $('q').value = '';
+      setBusy(true);
+      fetch(API + '/speedy/diagnose', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ imageDataUrl: dataUrl, note: note, source: '/appliance-fix' })
+      }).then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); }).then(function(res){
+        var reply = res.j && res.j.data && typeof res.j.data.reply === 'string' ? res.j.data.reply : null;
+        if (!res.ok || !reply) throw new Error('no read');
+        addMsg('assistant', reply);
+      }).catch(function(){
+        setErr('That photo could not be read just now. Try a smaller photo, or describe the problem and Speedy will help from there.');
+      }).then(function(){ setBusy(false); });
+    };
+    reader.onerror = function(){ setErr('That photo could not be opened. Try another photo, or describe the problem instead.'); };
+    reader.readAsDataURL(file);
+  }
+
+  $('sendBtn').addEventListener('click', function(){ send($('q').value); });
+  $('q').addEventListener('keydown', function(ev){ if (ev.key === 'Enter') send($('q').value); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-q]'), function(b){
+    b.addEventListener('click', function(){ send(b.getAttribute('data-q')); });
+  });
+  $('photoBtn').addEventListener('click', function(){ $('photoFile').click(); });
+  $('photoFile').addEventListener('change', function(){
+    if (this.files && this.files[0]) sendPhoto(this.files[0]);
+    this.value = '';
+  });
+})();
+</script>
+<script src="/turbo-search-embed.js" defer></script>
+<div data-fly-rotation></div><script async src="https://speed-flyers-flyos.vercel.app/rotation-embed.js"></script>
+<script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script>
+</body>
+</html>
