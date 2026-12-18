@@ -57,9 +57,10 @@ router.get('/tops-updates/active', (req, res) => {
   const layout = String(req.query.layout || '');
   const city = String(req.query.city || '');
   const county = String(req.query.county || '');
-  const set = tuActivePromos({ placement, surface, layout: layout || undefined, city: city || undefined, county: county || undefined });
+  const door = String(req.query.door || '');
+  const set = tuActivePromos({ placement, surface, layout: layout || undefined, city: city || undefined, county: county || undefined, door: door || undefined });
   res.set('Cache-Control', 'no-store');
-  res.json({ data: { placement, surface: surface || null, city: city || null, county: county || null, rotateSeconds: TU_ROTATE_SECONDS, count: set.length, promos: set.map((p) => tuPublic(p, { placement, surface })) } });
+  res.json({ data: { placement, surface: surface || null, city: city || null, county: county || null, door: door || null, rotateSeconds: TU_ROTATE_SECONDS, count: set.length, promos: set.map((p) => tuPublic(p, { placement, surface })) } });
 });
 
 /** Universal placement registry (shared shape): placement IDs,
@@ -315,6 +316,7 @@ function cleanPromo(body, existing) {
     headline, subline: String(body.subline || '').slice(0, 300),
     ctaText: String(body.ctaText || 'Learn More').slice(0, 40), ctaUrl,
     image, video, placements, layouts,
+    doors: Array.isArray(body.doors) ? body.doors.map(String).filter((d) => ['customer', 'pm', 'commercial'].includes(d)) : (existing ? (existing.doors || ['customer']) : ['customer']),
     surfaces: Array.isArray(body.surfaces) ? body.surfaces.map(String).slice(0, 50) : (existing ? existing.surfaces : []),
     excludeSurfaces: Array.isArray(body.excludeSurfaces) ? body.excludeSurfaces.map(String).slice(0, 50) : (existing ? existing.excludeSurfaces : []),
     cities: Array.isArray(body.cities) ? body.cities.map(String).filter((c) => TU_ALL_CITIES.some((x) => x.name === c || x.slug === c)).slice(0, 104) : (existing ? (existing.cities || []) : []),

@@ -86,9 +86,10 @@ router.get('/adstream-os/tops-updates/feed', (req,res)=>{ res.set('Cache-Control
   const layout = String(req.query.layout||'');
   const city = String(req.query.city||'');
   const county = String(req.query.county||'');
-  const set = tuActivePromos({ placement, surface, layout: layout || undefined, city: city || undefined, county: county || undefined });
+  const door = String(req.query.door||'');
+  const set = tuActivePromos({ placement, surface, layout: layout || undefined, city: city || undefined, county: county || undefined, door: door || undefined });
   const promos = set.map((p) => tuPublic(p, { placement, surface }));
-  res.json({ data: { source: 'tops-updates', delivery: 'adstream-os', channel: 'tops', placement, surface: surface || null, rotateSeconds: TU_ROTATE_SECONDS, count: promos.length, promos, ads: promos } }); });
+  res.json({ data: { source: 'tops-updates', delivery: 'adstream-os', channel: 'tops', placement, surface: surface || null, door: door || null, rotateSeconds: TU_ROTATE_SECONDS, count: promos.length, promos, ads: promos } }); });
 router.get('/adstream-os/console', ...staffGate, (req,res)=>{ res.set('Cache-Control','no-store');
   res.json({ data: { ...catalog, persistent, counts: counts(), recent: events.slice(-100) } }); });
 router.get('/adstream-os/reports', ...staffGate, (req,res)=>{ res.set('Cache-Control','no-store');

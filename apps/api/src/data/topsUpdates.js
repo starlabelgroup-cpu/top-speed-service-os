@@ -87,11 +87,12 @@ export const TU_REGISTRY = {
     events: '/api/v1/adstream-os/events (channel: tops)',
     click: '/api/v1/tops-updates/click/:id',
   },
-  targetingKeys: ['placement', 'surface', 'layout', 'city', 'county'],
+  targetingKeys: ['placement', 'surface', 'layout', 'city', 'county', 'door'],
   targeting: {
     cities: ALL_CITIES.map((c) => ({ name: c.name, slug: c.slug, county: c.county, hasPage: c.hasPage, status: c.status })),
     counties: TU_COUNTIES,
     surfaces: 'per-hostname include/exclude on each promo',
+    doors: 'door isolation enforced server-side (2026-12-18 defect fix): ?door=customer|pm|commercial filters curated promos by their doors[] (default customer-only) and matrix inventory by its door; explicit door wins over the surface-derived door',
   },
   cityDatabase: {
     total: TU_CITY_DB.total, published: TU_CITY_DB.published, databaseOnly: TU_CITY_DB.databaseOnly,
@@ -241,6 +242,7 @@ function seed() {
       ctaText: 'Try Turbo Search', ctaUrl: 'https://turbo-ai-powered-search.vercel.app/',
       image: null, // renders the designed Pepper brand-mark tile
       video: null,
+      doors: ['customer', 'pm', 'commercial'], // door-neutral ecosystem search promo — no prices, serves every door
       placements: ['home', 'footer', 'pulsestream-display'],
       layouts: ['card', 'footer-banner', 'leaderboard', 'mobile-banner', 'medium-rectangle'],
       surfaces: [], excludeSurfaces: [], cities: [], counties: [],
@@ -261,6 +263,7 @@ function seed() {
       ctaText: 'Book Service', ctaUrl: 'https://topspeedserviceos.com/super-booking',
       image: { url: 'https://topspeedserviceos.com/graphic-services.jpg', alt: 'Top Speed appliance services', source: 'library' },
       video: null,
+      doors: ['customer'], // RESIDENTIAL copy ($99 / $210) — customer door ONLY, never pm/commercial
       placements: ['home', 'footer', 'pulsestream-display', 'booking-confirmation', 'track-tech', 'get-apps', 'speedy-video-empty', 'speedy-video-shop', 'pdf-hub', 'flyer-twin'],
       layouts: ['card', 'footer-banner', 'leaderboard', 'mobile-banner', 'medium-rectangle'],
       surfaces: [],
@@ -323,6 +326,25 @@ export function tuDoorForSurface(surface) {
   return 'customer';
 }
 
+/** Doors (audiences) a promo may serve to. DOOR ISOLATION
+ * (defect fix, 2026-12-18): the apps send an explicit ?door=
+ * (Connect Pro = pm, Appliance Pro = commercial) and the feed MUST
+ * honour it — previously the door param was ignored and every door
+ * received the customer set, including residential $99/$210 copy.
+ * A promo with no explicit doors is CUSTOMER-ONLY by default, so
+ * residential copy can never leak into pm/commercial contexts;
+ * matrix records carry their own door. */
+export const TU_DOORS = ['customer', 'pm', 'commercial'];
+export function tuDoorOf(p) {
+  if (Array.isArray(p.doors) && p.doors.length) return p.doors.filter((d) => TU_DOORS.includes(d));
+  if (p.door && TU_DOORS.includes(p.door)) return [p.door];
+  return ['customer'];
+}
+export function tuEffectiveDoor({ door, surface } = {}) {
+  const d = String(door || '').toLowerCase();
+  return TU_DOORS.includes(d) ? d : tuDoorForSurface(surface);
+}
+
 function dayHash(str) {
   let h = 2166136261;
   for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
@@ -338,17 +360,17 @@ function dayHash(str) {
  * through slots over time. Records are materialized to promo shape;
  * counters live on the stored inventory record.
  */
-export function tuInventoryServe({ placement, layout, city, county, surface } = {}) {
+export function tuInventoryServe({ placement, layout, city, county, surface, door } = {}) {
   const inv = tuDb.inventory;
   if (!inv || !inv.ads.length) return [];
   const s = String(surface || '').toLowerCase();
   if (TU_PRICE_FREE_SURFACES.some((x) => s.includes(x))) return [];
-  const door = tuDoorForSurface(surface);
+  const doorEff = tuEffectiveDoor({ door, surface });
   const wantCounty = county || tuCountyFor(city) || null;
   const citySlug = city ? String(city).toLowerCase() : null;
   const matches = inv.ads.filter((a) => {
     if (a.channel !== 'house') return false;
-    if (a.door !== door) return false;
+    if (a.door !== doorEff) return false;
     if (placement && !(a.placements || []).includes(placement)) return false;
     if (layout && a.layout !== layout) return false;
     return true;
@@ -400,9 +422,11 @@ export function tuFindAd(id) {
 /** Active, in-schedule promos for a placement (+ optional surface /
  * layout / city / county filters), priority-weighted rotation order
  * (highest priority first; ties rotate by id for determinism). */
-export function tuActivePromos({ placement, surface, layout, city, county } = {}) {
+export function tuActivePromos({ placement, surface, layout, city, county, door } = {}) {
+  const effDoor = tuEffectiveDoor({ door, surface });
   const curated = tuDb.promos
     .filter((p) => p.status === 'active')
+    .filter((p) => tuDoorOf(p).includes(effDoor))
     .filter((p) => !placement || (p.placements || []).includes(placement))
     .filter((p) => !layout || (p.layouts || []).includes(layout))
     .filter((p) => inSchedule(p))
@@ -414,7 +438,7 @@ export function tuActivePromos({ placement, surface, layout, city, county } = {}
    * the FlyStream house feed) keep the curated set alone. Inventory
    * records already passed the knowledge DB honesty locks at build. */
   if (!placement && !layout && !city) return curated;
-  const inv = tuInventoryServe({ placement, layout, city, county, surface });
+  const inv = tuInventoryServe({ placement, layout, city, county, surface, door: effDoor });
   const seen = new Set(curated.map((p) => p.id));
   return [...curated, ...inv.filter((a) => !seen.has(a.id))];
 }
@@ -432,7 +456,7 @@ export function tuPublic(p, { placement, surface } = {}) {
     ctaText: p.ctaText || 'Learn More', ctaUrl: p.ctaUrl, clickUrl: click,
     image: p.image ? { url: p.image.url, alt: p.image.alt || p.headline } : null,
     video: p.video ? { url: p.video.url, poster: p.video.poster || null, aspect: p.video.aspect || '16:9' } : null,
-    layouts: p.layouts || [], priority: p.priority,
+    layouts: p.layouts || [], priority: p.priority, doors: tuDoorOf(p),
     ...(Array.isArray(p.campaigns) && p.campaigns.length ? { campaigns: p.campaigns } : {}),
   };
 }
