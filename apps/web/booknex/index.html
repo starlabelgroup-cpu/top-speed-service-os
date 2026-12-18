@@ -7,7 +7,7 @@
 <link rel="icon" href="/favicon.ico">
 <script src="/shared/front-door.js" data-mode="signin"></script>
 <style>
-  :root{--bg:#060D1D;--panel:#0B1B33;--panel2:#0E2440;--line:#1D3A5F;--ink:#F5F7FB;--muted:#9DB4D0;--red:#E94E5C;--lime:#B7E33C;--gold:#F5B942;--blue:#8EEAFF}
+  :root{--bg:#060D1D;--panel:#0B1B33;--panel2:#0E2440;--line:#173357;--ink:#e6edf7;--muted:#9DB4D0;--red:#d92f3f;--lime:#B7E33C;--gold:#eaa91f;--blue:#8EEAFF}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
   .wrap{max-width:1180px;margin:0 auto;padding:18px 14px 64px}
@@ -26,6 +26,7 @@
   table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}th{color:var(--ink)}td{color:var(--muted)}
   a{color:var(--lime)}.links{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0}.scroll{overflow-x:auto}
 </style>
+<link rel="stylesheet" href="/gloss.css">
 </head>
 <body>
 <div class="wrap">
@@ -64,7 +65,7 @@ function statusClass(status){ return /^LIVE/.test(status) ? 'chip live' : (/NOT_
 function itemCard(item){
   return '<article class="card"><h3>' + esc(item.id) + '</h3><span class="' + statusClass(item.status) + '">' + esc(item.status) + '</span>'
     + '<p class="meta"><b>Mapped to:</b> ' + esc(item.mappedTo) + '<br>' + esc(item.note)
-    + (item.unblock ? '<br><b>Unblock:</b> ' + esc(item.unblock) : '') + ' <a href="/dispatch-dashboard" style="color:var(--blue,#2563eb);font-weight:700;">Open →</a> <a href="/navigator" style="color:var(--blue,#2563eb);font-weight:700;">Open →</a></p></article>';
+    + (item.unblock ? '<br><b>Unblock:</b> ' + esc(item.unblock) : '') + ' <a href="/dispatch-dashboard" style="color:var(--blue,#1d4ed8);font-weight:700;">Open →</a> <a href="/navigator" style="color:var(--blue,#1d4ed8);font-weight:700;">Open →</a></p></article>';
 }
 function table(headers, rows){
   return '<div class="card scroll"><table><thead><tr>' + headers.map(function(h){ return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>'
@@ -85,7 +86,7 @@ function render(data){
     + '<h3>Capacity slots</h3>' + table(['Service','ZIP','Starts','Capacity','Remaining'], o.slots.map(function(s){
       return '<tr><td><b>' + esc(s.service) + '</b>' + (s.isDemo ? ' · DEMO' : '') + '</td><td>' + esc(s.zip) + '</td><td>' + esc(s.startsAt ? new Date(s.startsAt).toLocaleString() : '') + '</td><td>' + esc(s.capacity) + '</td><td>' + esc(s.remaining) + '</td></tr>';
     }))
-    + '<p class="meta">Requests by status: ' + esc(JSON.stringify(t.requestsByStatus)) + '<br>Bookings by status: ' + esc(JSON.stringify(t.bookingsByStatus)) + '<br>' + esc(o.paidFigures) + ' <a href="/partner-network" style="color:var(--blue,#2563eb);font-weight:700;">Open →</a> <a href="/bookpos" style="color:var(--blue,#2563eb);font-weight:700;">Open →</a> <a href="/bookpos" style="color:var(--blue,#2563eb);font-weight:700;">Open →</a></p>';
+    + '<p class="meta">Requests by status: ' + esc(JSON.stringify(t.requestsByStatus)) + '<br>Bookings by status: ' + esc(JSON.stringify(t.bookingsByStatus)) + '<br>' + esc(o.paidFigures) + ' <a href="/partner-network" style="color:var(--blue,#1d4ed8);font-weight:700;">Open →</a> <a href="/bookpos" style="color:var(--blue,#1d4ed8);font-weight:700;">Open →</a> <a href="/bookpos" style="color:var(--blue,#1d4ed8);font-weight:700;">Open →</a></p>';
   var names = { apps:'Apps', services:'Services', integrations:'Integrations', packages:'Packages', platform:'Infrastructure, tests and docs' };
   el('architecture').innerHTML = Object.keys(names).map(function(key){
     return '<h3>' + esc(names[key]) + '</h3><div class="grid">' + data.architecture[key].map(itemCard).join('') + '</div>';

@@ -6,13 +6,13 @@
 <title>Get the Top Speed App — Top Speed Appliance</title>
 <meta name="description" content="Install the Top Speed web app: book appliance repair in minutes, track your technician, and manage service across Broward County. App Store and Google Play versions coming soon.">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#0A265C">
+<meta name="theme-color" content="#071d47">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Top Speed">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <style>
-:root{--navy:#071f4f;--navy2:#0a265c;--blue:#1473ff;--red:#e01a22;--light:#f2f6fb;--ink:#12233d;--muted:#5a6b82;--green:#0f7a3d}
+:root{--navy:#051739;--navy2:#071d47;--blue:#0a5fe0;--red:#c8111a;--light:#e3ebf6;--ink:#12233d;--muted:#44546c;--green:#0f7a3d}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Inter,Arial,Helvetica,sans-serif;color:var(--ink);background:#fff}
 a{text-decoration:none}
@@ -29,9 +29,9 @@ header nav a{color:#cfe0f5;font-size:15px}
 .hero{background:var(--navy2);color:#fff;text-align:center;padding:52px 24px 40px}
 .hero h1{font-size:36px;margin-bottom:12px}
 .hero p{color:#b9cdf0;font-size:18px;max-width:640px;margin:0 auto}
-.detected{max-width:760px;margin:-22px auto 0;background:#fff;border:1px solid #dbe6f3;border-radius:14px;box-shadow:0 10px 30px rgba(7,31,79,.12);padding:20px 26px;text-align:center;position:relative}
+.detected{max-width:760px;margin:-22px auto 0;background:#fff;border:1px solid #c4d7ee;border-radius:14px;box-shadow:0 10px 30px rgba(7,31,79,.12);padding:20px 26px;text-align:center;position:relative}
 .detected strong{color:var(--navy)}
-.detected .pill{display:inline-block;background:var(--light);border:1px solid #dbe6f3;border-radius:999px;padding:6px 14px;font-weight:700;color:var(--navy);margin-top:8px}
+.detected .pill{display:inline-block;background:var(--light);border:1px solid #c4d7ee;border-radius:999px;padding:6px 14px;font-weight:700;color:var(--navy);margin-top:8px}
 section{max-width:980px;margin:0 auto;padding:44px 24px}
 h2{font-size:28px;color:var(--navy);margin-bottom:10px}
 .sub{color:var(--muted);margin-bottom:24px;font-size:16px;line-height:1.55}
@@ -42,21 +42,22 @@ h2{font-size:28px;color:var(--navy);margin-bottom:10px}
 .card p{color:var(--muted);font-size:15px;line-height:1.55}
 .card.hidden-card{display:none}
 .qrwrap{text-align:center}
-.qrbox{display:inline-block;background:#fff;border:1px solid #dbe6f3;border-radius:14px;padding:18px}
+.qrbox{display:inline-block;background:#fff;border:1px solid #c4d7ee;border-radius:14px;padding:18px}
 .qrbox img,.qrbox canvas,.qrbox table{margin:0 auto}
 .qrurl{font-weight:700;color:var(--navy);margin-top:12px;word-break:break-all}
 .copyrow{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
 .copyrow .btn{padding:10px 18px;font-size:14px}
 #copyMsg{color:var(--green);font-weight:600;margin-top:10px;min-height:20px}
 .storegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.store{border:2px dashed #c9d8ec;border-radius:14px;padding:24px;text-align:center}
+.store{border:2px dashed #a9c2e2;border-radius:14px;padding:24px;text-align:center}
 .store h3{color:var(--navy);margin-bottom:6px}
 .store .soon{display:inline-block;background:#fff3cd;color:#7a5b00;border-radius:999px;padding:5px 12px;font-weight:700;font-size:13px;margin-top:8px}
 #trackMsg{color:var(--green);font-weight:600;text-align:center;min-height:22px}
 footer{background:#04122e;color:#9db6d8;padding:36px 24px;text-align:center;font-size:14px;line-height:1.7}
 footer strong{color:#fff}
 </style>
-<style data-tse="hdr">/*TSE-HDR*/header.site,header.topbar,header.main,body>header:not(.hero),div.topbar{background:#000!important;border-color:#262626!important}header nav a:not(.btn):not(.tse-call),div.topbar nav a:not(.btn):not(.tse-call),header .navlinks a:not(.tse-call),header .header-nav a:not(.tse-call){color:#fff!important}header a[href^="tel:"],div.topbar a[href^="tel:"]{background:#E8322E!important;color:#fff!important;border-radius:999px;padding:9px 16px!important;font-weight:800;text-decoration:none!important;display:inline-block}.tse-brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;flex:0 1 auto;min-width:0}.tse-brand img{height:44px;width:auto;border-radius:7px;display:block;flex:none}.tse-lock{display:flex;flex-direction:column;line-height:1.15;min-width:0}.tse-lock b{color:#fff;font-size:16.5px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tse-lock small{color:#fff;font-size:12.5px;font-weight:700;white-space:nowrap}.tse-call{background:#E8322E;color:#fff!important;border-radius:999px;padding:10px 18px;font-weight:800;text-decoration:none!important;display:inline-block;white-space:nowrap}.tse-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#000;padding:10px 20px;border-bottom:3px solid #E8322E}@media(max-width:640px){.tse-lock b{font-size:14px;max-width:150px}.tse-lock small{display:none}.tse-brand img{height:38px}.tse-call{padding:9px 13px;font-size:14px}}</style><script src="/google-tag.js"></script><link rel="stylesheet" href="/fonts.css">
+<style data-tse="hdr">/*TSE-HDR*/header.site,header.topbar,header.main,body>header:not(.hero),div.topbar{background:#000!important;border-color:#262626!important}header nav a:not(.btn):not(.tse-call),div.topbar nav a:not(.btn):not(.tse-call),header .navlinks a:not(.tse-call),header .header-nav a:not(.tse-call){color:#fff!important}header a[href^="tel:"],div.topbar a[href^="tel:"]{background:#d61f26!important;color:#fff!important;border-radius:999px;padding:9px 16px!important;font-weight:800;text-decoration:none!important;display:inline-block}.tse-brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;flex:0 1 auto;min-width:0}.tse-brand img{height:44px;width:auto;border-radius:7px;display:block;flex:none}.tse-lock{display:flex;flex-direction:column;line-height:1.15;min-width:0}.tse-lock b{color:#fff;font-size:16.5px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tse-lock small{color:#fff;font-size:12.5px;font-weight:700;white-space:nowrap}.tse-call{background:#d61f26;color:#fff!important;border-radius:999px;padding:10px 18px;font-weight:800;text-decoration:none!important;display:inline-block;white-space:nowrap}.tse-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#000;padding:10px 20px;border-bottom:3px solid #d61f26}@media(max-width:640px){.tse-lock b{font-size:14px;max-width:150px}.tse-lock small{display:none}.tse-brand img{height:38px}.tse-call{padding:9px 13px;font-size:14px}}</style><script src="/google-tag.js"></script><link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/gloss.css">
 </head>
 <body>
 <header>
@@ -89,7 +90,7 @@ footer strong{color:#fff}
   <p class="sub">The Top Speed app is a web app — it installs straight from your browser and takes almost no space on your phone. Pick your device below; we highlighted the one we detected.</p>
   <div class="grid">
     <div class="card" id="iosCard">
-      <h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7.4c-1-1.6-3-2.4-4.8-1.7C5 6.5 4 9 4.6 11.7c.6 3 2.5 6.4 4.3 6.4 1 0 1.6-.6 3.1-.6s2.1.6 3.1.6c1.8 0 3.7-3.4 4.3-6.4.6-2.7-.4-5.2-2.6-6-1.8-.7-3.8.1-4.8 1.7z"/><path d="M12 7.4c0-2 .9-3.4 2.6-4.2" stroke="#E8322E"/></svg> iPhone &amp; iPad (Safari)</h3>
+      <h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7.4c-1-1.6-3-2.4-4.8-1.7C5 6.5 4 9 4.6 11.7c.6 3 2.5 6.4 4.3 6.4 1 0 1.6-.6 3.1-.6s2.1.6 3.1.6c1.8 0 3.7-3.4 4.3-6.4.6-2.7-.4-5.2-2.6-6-1.8-.7-3.8.1-4.8 1.7z"/><path d="M12 7.4c0-2 .9-3.4 2.6-4.2" stroke="#d61f26"/></svg> iPhone &amp; iPad (Safari)</h3>
       <ol>
         <li>Open this page in <strong>Safari</strong>.</li>
         <li>Tap the <strong>Share</strong> button (square with an arrow pointing up).</li>
@@ -99,7 +100,7 @@ footer strong{color:#fff}
       </ol>
     </div>
     <div class="card" id="androidCard">
-      <h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="8.5" width="15" height="11" rx="3"/><path d="M12 8.5V4.8M12 4.8h.01" stroke="#E8322E"/><path d="M8.8 13.4h.01M15.2 13.4h.01" stroke-width="2.6"/><path d="M9.4 16.6h5.2M2.8 12.5v3M21.2 12.5v3"/></svg> Android (Chrome)</h3>
+      <h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="8.5" width="15" height="11" rx="3"/><path d="M12 8.5V4.8M12 4.8h.01" stroke="#d61f26"/><path d="M8.8 13.4h.01M15.2 13.4h.01" stroke-width="2.6"/><path d="M9.4 16.6h5.2M2.8 12.5v3M21.2 12.5v3"/></svg> Android (Chrome)</h3>
       <ol>
         <li>Open this page in <strong>Chrome</strong>.</li>
         <li>Tap <strong>Install the Top Speed App</strong> above when it appears — or tap the <strong>⋮ menu</strong>.</li>
@@ -109,7 +110,7 @@ footer strong{color:#fff}
       </ol>
     </div>
     <div class="card" id="desktopCard">
-      <h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="11" rx="1.8"/><path d="M2.5 19h19l-1.8-3.5H4.3z"/><path d="M7.4 8.4l2.2 2-2.2 2M12.6 12.8h3.4" stroke="#E8322E"/></svg> On a computer?</h3>
+      <h3><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="11" rx="1.8"/><path d="M2.5 19h19l-1.8-3.5H4.3z"/><path d="M7.4 8.4l2.2 2-2.2 2M12.6 12.8h3.4" stroke="#d61f26"/></svg> On a computer?</h3>
       <p>Scan the QR code in the next section with your phone camera — it opens this page on your phone, ready to install. You can also install from Chrome or Edge on desktop using the install icon in the address bar.</p>
     </div>
   </div>

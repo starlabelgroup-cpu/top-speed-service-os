@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.ico">
 <script src="/google-tag.js"></script>
 <style>
-:root{--red:#e94e5c;--navy:#1c2b46;--ink:#1b2840;--mut:#8591a4;--line:#e7ecf3;--bg:#f5f7fb}
+:root{--red:#d92f3f;--navy:#1c2b46;--ink:#1b2840;--mut:#5d6d84;--line:#e7ecf3;--bg:#e6edf7}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
 .fxi{width:1.12em;height:1.12em;vertical-align:-.16em;flex:none}
@@ -22,7 +22,7 @@ body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui
 .wrap{width:100%;max-width:520px;margin:-16px auto 40px;padding:0 16px}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 10px 30px rgba(12,22,43,.08)}
 .card h2{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:9px}
-.card .who{font-size:13px;color:#52647c;margin-top:6px;line-height:1.55}
+.card .who{font-size:13px;color:#3e4f68;margin-top:6px;line-height:1.55}
 .rows{margin-top:14px;border-top:1px solid var(--line)}
 .row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.45}
 .row .lab{color:#34445c}
@@ -32,8 +32,8 @@ body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui
 .row.total{border-bottom:none;padding-top:13px;font-size:16px}
 .row.total .lab{font-weight:800;color:var(--navy)}
 .row.total .amt{font-weight:800;color:var(--navy)}
-.notes{font-size:13px;color:#52647c;background:#fbfcfe;border:1px solid var(--line);border-radius:10px;padding:11px 13px;line-height:1.6;margin-top:14px}
-.policy{font-size:12.5px;color:#52647c;background:#fbfcfe;border:1px solid var(--line);border-radius:10px;padding:11px 13px;line-height:1.6;margin-top:16px}
+.notes{font-size:13px;color:#3e4f68;background:#fbfcfe;border:1px solid var(--line);border-radius:10px;padding:11px 13px;line-height:1.6;margin-top:14px}
+.policy{font-size:12.5px;color:#3e4f68;background:#fbfcfe;border:1px solid var(--line);border-radius:10px;padding:11px 13px;line-height:1.6;margin-top:16px}
 .btn{background:var(--red);border:1px solid var(--red);color:#fff;border-radius:8px;padding:12px 16px;font-size:13.5px;font-weight:800;cursor:pointer;font-family:inherit;text-align:center;text-decoration:none;display:inline-block}
 .btn:hover{background:#d83d4d}
 .btn.ghost{background:#fff;color:#34445c;border-color:#dee5ef}
@@ -54,6 +54,7 @@ textarea.fi:focus{outline:none;border-color:#ed6372}
 </style>
 <link rel="stylesheet" href="/fonts.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6633461159620783" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/gloss.css">
 </head>
 <body>
 <div class="hero">
@@ -87,7 +88,7 @@ textarea.fi:focus{outline:none;border-color:#ed6372}
       <div id="confirmBox" hidden>
         <p class="who" id="confirmText" style="margin-top:16px"></p>
         <div id="reasonBox" hidden>
-          <label for="reasonText" style="font-size:12px;font-weight:700;color:#52647c">Anything we should know? (optional)</label>
+          <label for="reasonText" style="font-size:12px;font-weight:700;color:#3e4f68">Anything we should know? (optional)</label>
           <textarea class="fi" id="reasonText" maxlength="300" placeholder="e.g. the price, the timing, a question first&hellip;"></textarea>
         </div>
         <div class="btnrow">
