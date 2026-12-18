@@ -27,6 +27,7 @@ import { STAFF_ROLES } from '../config/security.js';
 import {
   TU_AREA, TU_LAYOUTS, TU_PLACEMENTS, TU_PULSESTREAM_REGISTRY, TU_IMAGE_LIBRARY,
   TU_ROTATE_SECONDS, TU_REGISTRY, TU_CITIES, TU_ALL_CITIES, TU_CITY_DB, TU_COUNTIES, tuDb, tuAudit, tuTrack, tuActivePromos, tuPublic, tuDestination, tuId, tuNow, tuFindAd,
+  TU_PARTNER_NETWORK, TU_PARTNER_PLACEMENTS, TU_PARTNERS, tuPartnerByKey, tuPartnerInventoryServe, tuPartnerPublic,
 } from '../data/topsUpdates.js';
 import {
   TL_CREATIVE_ASSETS, TL_RULE_IMAGES, tlAdEligible, tlLibrarySummary, tlSearchLibrary, tlSearchFacts,
@@ -46,6 +47,7 @@ router.get('/tops-updates/health', (req, res) => {
   res.set('Cache-Control', 'no-store');
   res.json({ data: { status: 'ok', system: 'tops-updates', area: TU_AREA, promos: tuDb.promos.length, active: tuDb.promos.filter((p) => p.status === 'active').length, placements: PLACEMENT_IDS, layouts: LAYOUT_IDS, rotateSeconds: TU_ROTATE_SECONDS,
     inventory: tuDb.inventory ? tuDb.inventory.counts : null,
+    partnerNetwork: { id: TU_PARTNER_NETWORK.id, state: TU_PARTNER_NETWORK.state, partnersLive: TU_PARTNERS.length, placements: TU_PARTNER_PLACEMENTS.map((p) => p.id), kit: '/api/v1/tops-updates/partner-kit', kitPage: TU_PARTNER_NETWORK.kitPage },
     cityDatabase: { total: TU_CITY_DB.total, published: TU_CITY_DB.published, databaseOnly: TU_CITY_DB.databaseOnly, byCounty: TU_CITY_DB.byCounty },
     library: tlLibrarySummary(), campaigns: tuDb.campaigns ? tuDb.campaigns.counts : null } });
 });
@@ -82,6 +84,63 @@ router.get('/tops-updates/flystream-feed', (req, res) => {
   const set = tuActivePromos({});
   res.set('Cache-Control', 'no-store');
   res.json({ data: { source: 'tops-updates', kind: 'house', label: 'HOUSE PROMO — TOPS UPDATES', partnerAds: 0, entries: set.map((p) => ({ id: p.id, kind: 'house', label: 'HOUSE PROMO — TOPS UPDATES', headline: p.headline, subline: p.subline, ctaText: p.ctaText, destination: tuDestination(p), image: p.image ? p.image.url : null, placements: p.placements, layouts: p.layouts })) } });
+});
+
+/** FlyStream Partner Network — the partner kit (Phase 2, Ramone
+ * 2026-12-18 03:32 EST): the SAME ad structure packaged for partner
+ * sites — embed kit, placement-structure definitions, rules, the
+ * 70/30 FlyStream terms and the pre-partner publisher gates.
+ * Public and self-serve as STRUCTURE. Partners live: 0 — the kit
+ * onboards nobody; activation is per partner, gated, Owner-approved. */
+router.get('/tops-updates/partner-kit', (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  const inv = tuDb.inventory;
+  const partnerCounts = inv ? { total: inv.counts.partner || 0, byLayout: Object.fromEntries(Object.entries(inv.counts.byLayout || {}).filter(([k]) => ['partner-tile', 'partner-embed', 'realtor-rect'].includes(k))), byDoor: inv.counts.byChannelDoor ? Object.fromEntries(Object.entries(inv.counts.byChannelDoor).filter(([k]) => k.startsWith('partner:'))) : {} } : null;
+  res.json({ data: { ...TU_PARTNER_NETWORK, partnersLive: TU_PARTNERS.length, partners: TU_PARTNERS.map((p) => ({ name: p.name, domain: p.domain, status: p.status })), inventory: partnerCounts ? { partnerFormatsReady: partnerCounts, note: 'Partner-format records are ready-outbound stock in the matrix. They serve ONLY to an approved partner key — the registry is empty, so nothing serves externally today.' } : null } });
+});
+
+/** Partner serving feed. Enforces the registry gate: only a key in
+ * TU_PARTNERS with status 'approved' receives ads (partner-format
+ * stock only, door/city honoured). The registry is EMPTY — every
+ * request today answers serving:false with the reason, and partner
+ * slots on any page render nothing (fail dark). No key, no feed. */
+router.get('/tops-updates/partner-feed', (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  const key = String(req.query.partner || '');
+  const partner = tuPartnerByKey(key);
+  if (!partner) {
+    return res.json({ data: { serving: false, reason: key ? 'partner-not-approved' : 'partner-key-required', network: TU_PARTNER_NETWORK.id, partnersLive: TU_PARTNERS.length, rotateSeconds: TU_ROTATE_SECONDS, promos: [], note: 'The FlyStream Partner Network serves only approved partners (signed agreement + verified domain + full publisher gate set + Owner approval). The approved registry is empty — partners live: 0.' } });
+  }
+  const placementId = String(req.query.placement || 'partner-tile');
+  const placementDef = TU_PARTNER_PLACEMENTS.find((p) => p.id === placementId) || null;
+  const format = String(req.query.format || (placementDef && placementDef.format) || '');
+  const set = format ? tuPartnerInventoryServe({ format, city: String(req.query.city || '') || undefined, county: String(req.query.county || '') || undefined, door: String(req.query.door || '') || undefined }) : [];
+  res.json({ data: { serving: set.length > 0, partner: partner.name, placement: placementId, format: format || null, rotateSeconds: TU_ROTATE_SECONDS, count: set.length, promos: set.map((p) => tuPartnerPublic(p, { partner, placement: placementId })) } });
+});
+
+/** Partner impression/click beacons (counts only, approved partners
+ * only — an unapproved key records nothing). */
+router.post('/tops-updates/partner-track', (req, res) => {
+  const { partner: key, promoId, type, placement } = req.body || {};
+  const partner = tuPartnerByKey(String(key || ''));
+  if (!partner) return res.status(403).json({ error: 'Partner not approved' });
+  if (!['impression', 'click'].includes(type)) return res.status(400).json({ error: 'type must be impression|click' });
+  const promo = tuFindAd(promoId);
+  if (!promo || promo.channel !== 'partner') return res.status(404).json({ error: 'Partner promo not found' });
+  tuTrack(promo, type, placement, 'partner:' + partner.domain, null);
+  res.json({ data: { ok: true } });
+});
+
+/** Counted partner click-through: counts, then 302s to the promo's
+ * own destination with partner-network UTM (deep-link rule). */
+router.get('/tops-updates/partner-click/:id', (req, res) => {
+  const partner = tuPartnerByKey(String(req.query.partner || ''));
+  if (!partner) return res.status(403).json({ error: 'Partner not approved' });
+  const promo = tuFindAd(req.params.id);
+  if (!promo || promo.channel !== 'partner') return res.status(404).json({ error: 'Partner promo not found' });
+  tuTrack(promo, 'click', String(req.query.placement || ''), 'partner:' + partner.domain, null);
+  const sep = promo.ctaUrl.includes('?') ? '&' : '?';
+  return res.redirect(302, promo.ctaUrl + sep + 'utm_source=tops-updates&utm_medium=partner-network&utm_campaign=' + encodeURIComponent(promo.key || promo.id));
 });
 
 /** PulseStream advertiser placement registry (display + video). */

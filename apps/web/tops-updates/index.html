@@ -105,6 +105,7 @@ td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertic
       <button type="button" data-view="library">Super Advanced Library</button>
       <button type="button" data-view="studio">Knowledge Studio</button>
       <button type="button" data-view="matrix">Matrix &amp; Campaigns</button>
+      <button type="button" data-view="partner">Partner Network</button>
     </nav>
 
     <section id="view-promos">
@@ -249,6 +250,20 @@ td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertic
         <div style="margin-top:14px"><button type="button" id="mxRebuild">Rebuild matrix + campaigns</button> <span class="note">Deterministic rebuild from the library facts; counts must come back identical.</span></div>
       </div>
     </section>
+
+    <section id="view-partner" style="display:none">
+      <div class="card">
+        <h2>FlyStream Partner Network — All Access Partner Structure</h2>
+        <p class="note">Phase 2 (the Owner 2026-12-18): the SAME ad structure as the owned All Access Network, packaged for partner sites — embed kit, placement-structure definitions, the 70/30 FlyStream terms and the pre-partner publisher gates. <b>Partners live: 0.</b> The approved-partner registry is empty and the partner feed serves nothing until a partner clears every gate and the Owner approves that partner. Public kit page: <a href="/partner-ad-kit">/partner-ad-kit</a> · Kit API: <span class="mono">GET /tops-updates/partner-kit</span></p>
+        <div class="kpis" id="pkKpis"></div>
+        <h3>Partner placement structure</h3>
+        <div id="pkPlacements"></div>
+        <h3>Surface classes — registry states</h3>
+        <div id="pkSurfaces"></div>
+        <h3>Terms &amp; gates</h3>
+        <div id="pkTerms"></div>
+      </div>
+    </section>
   </div>
 </main>
 <script src="/tops-updates-embed.js" data-footer="off" defer></script>
@@ -275,10 +290,11 @@ Array.prototype.forEach.call(document.querySelectorAll('#viewtabs button'),funct
   b.addEventListener('click',function(){
     Array.prototype.forEach.call(document.querySelectorAll('#viewtabs button'),function(x){x.classList.remove('on');});
     b.classList.add('on');
-    ['promos','library','studio','matrix'].forEach(function(v){ document.getElementById('view-'+v).style.display = v===b.getAttribute('data-view')?'block':'none'; });
+    ['promos','library','studio','matrix','partner'].forEach(function(v){ document.getElementById('view-'+v).style.display = v===b.getAttribute('data-view')?'block':'none'; });
     if(b.getAttribute('data-view')==='library') loadLibrary();
     if(b.getAttribute('data-view')==='studio') loadStudio();
     if(b.getAttribute('data-view')==='matrix') loadMatrix();
+    if(b.getAttribute('data-view')==='partner') loadPartner();
   });
 });
 
@@ -623,6 +639,37 @@ document.getElementById('k_gen').addEventListener('click',function(){
 });
 
 /* ---------------- matrix & campaigns ---------------- */
+/* ---------------- partner network (Phase 2) ---------------- */
+function loadPartner(){
+  api('/tops-updates/partner-kit').then(function(r){
+    var d=(r.j&&r.j.data)||{};
+    var kpis=document.getElementById('pkKpis'); kpis.innerHTML='';
+    var inv=d.inventory&&d.inventory.partnerFormatsReady?d.inventory.partnerFormatsReady.total:0;
+    [['Network state',d.state||'—'],['Partners live',d.partnersLive||0],['Partner-format ads ready',num(inv)],['Placements defined',(d.placements||[]).length],['Surface classes',(d.surfaceClasses||[]).length],['Revenue share',(d.terms&&d.terms.revenueShare)?d.terms.revenueShare.label:'—']].forEach(function(s){
+      var t=el('div','stat'); t.appendChild(el('b',null,String(s[1]))); t.appendChild(el('span',null,s[0])); kpis.appendChild(t);
+    });
+    var pt=document.getElementById('pkPlacements');
+    pt.innerHTML='';
+    var tbl=el('table'); tbl.innerHTML='<tr><th>Placement</th><th>Format</th><th>Stage</th><th>Mirrors</th><th>Status</th></tr>';
+    (d.placements||[]).forEach(function(p){
+      var tr=el('tr');
+      [p.name,p.format||'—',p.stage,p.mirrors,p.status].forEach(function(v){ tr.appendChild(el('td',null,v)); });
+      tbl.appendChild(tr);
+    });
+    pt.appendChild(tbl);
+    var sf=document.getElementById('pkSurfaces');
+    sf.innerHTML='';
+    (d.surfaceClasses||[]).forEach(function(c){
+      var row=el('p'); row.appendChild(el('b',null,c.name+' — ')); row.appendChild(el('span',null,c.state)); row.appendChild(el('br')); row.appendChild(el('span','note',c.note)); sf.appendChild(row);
+    });
+    var tm=document.getElementById('pkTerms');
+    tm.innerHTML='';
+    var t1=el('p'); t1.appendChild(el('b',null,'Terms: ')); t1.appendChild(el('span',null,(d.terms&&d.terms.accounting)||'')); tm.appendChild(t1);
+    var t2=el('p'); t2.appendChild(el('b',null,'Publisher gates before any partner serves: ')); t2.appendChild(el('span',null,(d.gates||[]).join(' · '))); tm.appendChild(t2);
+    var t3=el('p','note',d.honestState||''); tm.appendChild(t3);
+  }).catch(function(){ showErr('Partner kit failed to load.'); });
+}
+
 function loadMatrix(){
   var a=state.admin; if(!a) return;
   var k=document.getElementById('mxKpis'); k.innerHTML='';

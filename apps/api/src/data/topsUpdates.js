@@ -148,6 +148,234 @@ TU_REGISTRY.placements = TU_PLACEMENTS.map((pl) => ({
   targetingKeys: TU_REGISTRY.targetingKeys,
 }));
 
+// =============================================================
+// FLYSTREAM PARTNER NETWORK — the partner-side deployment of the
+// SAME ad structure (Phase 2, Ramone 2026-12-18 03:32 EST: "After
+// the on partners sites everywhere same ad structure"). Phase 1
+// put the standard layout set + the unique placements on OWNED
+// surfaces (the All Access Network, TU_PLACEMENTS above). Phase 2
+// packages the identical structure for PARTNER sites: the same
+// layouts rendered by a partner embed kit, the same placement
+// discipline (in-flow stages, labelled ads, never overlaying host
+// content, fail-dark), door/context matching, and the FlyStream
+// 70/30 revenue-share terms attached.
+//
+// HONEST STATE: partners live = 0. This section is STRUCTURE ONLY —
+// the kit, the placement definitions, the terms and the gates. The
+// approved-partner registry (TU_PARTNERS) is EMPTY, and the
+// partner feed serves NOTHING until a partner is added there after
+// EVERY publisher gate below is implemented and verified and
+// Ramone approves that specific partner (publisher gate spec,
+// workspace/ai-flystream-network/PUBLISHER-SDK-GATE-SPEC.md, also
+// served at /api/v1/super-ads/ai-flystream/publisher-gates).
+// Nothing here contacts, onboards or launches a partner.
+// =============================================================
+
+/** Partner inventory formats -> the embed stage layout that renders
+ * them. Partner stock already exists in the matrix (9,180 records,
+ * channel 'partner', placements ['partner-platforms']). */
+export const TU_PARTNER_FORMAT_STAGES = {
+  'partner-tile': 'card',
+  'partner-embed': 'footer-banner',
+  'realtor-rect': 'medium-rectangle',
+};
+
+/** The placement structure a partner site implements — the mirror
+ * of the owned unique-placement set (TU_PLACEMENTS), expressed as
+ * partner surface classes. Every placement: an in-flow stage the
+ * host page owns, sized by the stage rules; the embed NEVER
+ * injects, floats, overlays or pops up a slot the host did not
+ * place. status: 'structure-ready' = format + stage + specs exist
+ * in the kit today; 'registered' = definition only (no servable
+ * format yet), with the reason recorded. */
+export const TU_PARTNER_PLACEMENTS = [
+  { id: 'partner-tile', name: 'Partner native tile', mirrors: 'home / speedy-video-shop (owned tile slots)', format: 'partner-tile', stage: 'card', spec: 'Hero 828x372 (max 100 KB) + logo 220w (max 50 KB) + headline <=25 + subheader <=70 + one CTA; stage height clamp(360px, 92vw, 480px) of slot width', rules: 'In-flow content slot on the partner page (home, article, listing or directory page). Labelled AD chip rendered by the embed.', status: 'structure-ready' },
+  { id: 'partner-embed', name: 'Partner footer / stream embed', mirrors: 'footer (fleet footer stream)', format: 'partner-embed', stage: 'footer-banner', spec: 'Full-width slim banner placed by the host directly above its own page footer; 128px stage (150-160px on small screens); 12s rotation', rules: 'Host places the slot in its footer flow — the embed never inserts itself, never fixes/sticks, never overlays page content.', status: 'structure-ready' },
+  { id: 'partner-rectangle', name: 'Partner display rectangle', mirrors: 'portal-side / pdf-hub (owned in-page rectangles)', format: 'realtor-rect', stage: 'medium-rectangle', spec: '300x250 class (fluid 336x280 stage), in-page', rules: 'In-flow sidebar or in-content slot the host reserves; fixed stage size so rotation never shifts host layout.', status: 'structure-ready' },
+  { id: 'partner-confirmation', name: 'Partner confirmation / thank-you slot', mirrors: 'booking-confirmation (owned unique placement)', format: 'partner-tile', stage: 'card', spec: 'Same tile spec as partner-tile', rules: 'Renders ONLY inside the partner site\'s own post-action confirmation state (booked / ordered / submitted) — never on a form, never before the action completes. The embed watches for the slot to appear, exactly like the owned booking-confirmation slot.', status: 'structure-ready' },
+  { id: 'partner-empty-state', name: 'Partner empty-state slot', mirrors: 'speedy-video-empty (owned unique placement)', format: 'partner-tile', stage: 'card', spec: 'Same tile spec as partner-tile', rules: 'Sits directly under the partner surface\'s own empty message (no results / empty cart / empty library). Never replaces or disguises the empty message itself.', status: 'structure-ready' },
+  { id: 'partner-sidebar', name: 'Partner sidebar skyscraper', mirrors: 'portal-side (skyscraper)', format: null, stage: 'skyscraper', spec: '160x600 / 300x600 stage exists in the renderer', rules: 'REGISTERED ONLY: no partner-format inventory is built for the skyscraper stage yet, so the slot serves nothing until a partner format is added to the matrix. Definition + stage reserved.', status: 'registered' },
+  { id: 'partner-video', name: 'Partner video slot', mirrors: 'pulsestream-video (owned video registry)', format: null, stage: 'video', spec: 'MP4 16:9 or 9:16, 6/15/30s (60s cap), muted autoplay, skippable after 5s, captions required, real media only', rules: 'REGISTERED ONLY: no partner video format or transcode/CDN pipeline is built (publisher gate spec lists video transcode/CDN/player as a pre-partner requirement). The slot definition is reserved; it renders nothing.', status: 'registered' },
+  { id: 'partner-email-footer', name: 'Partner newsletter email footer', mirrors: 'email-footer (owned unique placement)', format: null, stage: 'template', spec: 'One clearly labelled line in the partner\'s own customer email footer: "Ad — Top Speed Appliance: $99 diagnostic credited toward your repair. Book: https://topspeedserviceos.com/super-booking" (door-matched variants supplied in the kit)', rules: 'REGISTERED ONLY: template placement, no embed. Supplied to an approved partner as kit text at onboarding; transactional clarity stays primary, exactly like the owned email-footer rule. Nothing is sent by Top Speed to partner lists, ever.', status: 'registered' },
+];
+
+/** Registry states per partner surface class. 'structure-ready' =
+ * the kit + specs cover this class today (activation still gated);
+ * 'registered' = definition recorded, kit/format work outstanding;
+ * 'live' = a partner actually serves — NONE are live. */
+export const TU_PARTNER_SURFACE_CLASSES = [
+  { id: 'partner-website', name: 'Partner website (own domain)', state: 'structure-ready', placements: ['partner-tile', 'partner-embed', 'partner-rectangle', 'partner-confirmation', 'partner-empty-state', 'partner-sidebar'], note: 'Embed kit covers standard pages, confirmation states and empty states.' },
+  { id: 'partner-directory', name: 'Partner directory / listing site', state: 'structure-ready', placements: ['partner-tile', 'partner-rectangle', 'partner-embed'], note: 'Tile + rectangle slots on listing/directory pages (the HOA/community and local-directory class).' },
+  { id: 'partner-marketplace', name: 'Partner marketplace / community platform', state: 'structure-ready', placements: ['partner-tile', 'partner-embed', 'partner-empty-state'], note: 'Same embed kit; door/context set per placement by the host.' },
+  { id: 'partner-video-channel', name: 'Partner video channel', state: 'registered', placements: ['partner-video'], note: 'Video format + transcode/CDN pipeline are pre-partner gate items — not built.' },
+  { id: 'partner-newsletter', name: 'Partner newsletter / email list', state: 'registered', placements: ['partner-email-footer'], note: 'Template kit only, supplied at onboarding. Top Speed never sends to partner lists.' },
+  { id: 'partner-signage', name: 'Partner signage / PulseStream displays', state: 'registered', placements: ['partner-video', 'partner-tile'], note: 'Offline signage cache is a publisher-gate item (spec) — not built; PulseStream house slots on OWNED displays are Area 133, not partner signage.' },
+];
+
+/** FlyStream partner terms, attached to the kit and the registry.
+ * The 70/30 share is the network's adopted partner term (offered
+ * in the Owner-approved 2026-12-17 partner outreach). Money never
+ * moves on structure alone: payouts require a signed agreement,
+ * verified domain/origin, Stripe settlement and audited payouts —
+ * every publisher gate item implemented and verified first. */
+export const TU_PARTNER_TERMS = {
+  revenueShare: { partnerPercent: 70, topSpeedPercent: 30, label: '70/30 — 70% to the partner', basis: 'FlyStream partner revenue share, as offered in the Owner-approved partner outreach (2026-12-17). Applies to partner-attributable ad revenue under a signed partner agreement.' },
+  accounting: 'Ad Share credits denominate partner value exchange day one (promotional credits, never cash — Area 138 rules). Cash settlement, when a signed agreement enables it, runs through Stripe with reconciliation before payout.',
+  payoutGates: ['Signed partner agreement', 'Verified partner domain/origin', 'Stripe settlement configured', 'Verified viewability + fraud controls', 'Audited payout review (publisher acceptance gate 4)'],
+  spend: 0, note: 'Terms are attached to the structure so a partner integrates against the real offer. No partner is approved, no revenue exists, and no payout is owed or promised while partners are 0.',
+};
+
+/** Pre-partner publisher gates (adopted spec, P-179 leg 3). The
+ * partner feed enforces the registry half of this list today
+ * (approved-partner keys only — the registry is empty); the rest
+ * must be implemented and verified before the first partner is
+ * added to TU_PARTNERS. Full spec: GET
+ * /api/v1/super-ads/ai-flystream/publisher-gates. */
+export const TU_PARTNER_GATES = [
+  'Domain verification', 'Placement tokens', 'Origin checks', 'Signed requests',
+  'Consent enforcement', 'Safe rendering', 'Viewability', 'Click redirect allowlist',
+  'Rate limiting', 'Fraud detection',
+  'Acceptance gate 4: Publisher SDK, signed events, consent, fraud controls, budget enforcement, verified attribution and audited payouts',
+  'Ramone approves each specific partner before it is added to the registry',
+];
+
+/** Approved partner registry — EMPTY by design. A partner appears
+ * here only after every gate above is implemented and verified
+ * AND Ramone approves that partner. Entry shape:
+ * { key, name, domain, status: 'approved', doors: ['customer'],
+ *   agreement: '<reference>', addedAt: '<iso>' }. */
+export const TU_PARTNERS = [];
+
+export function tuPartnerByKey(key) {
+  if (!key) return null;
+  return TU_PARTNERS.find((p) => p.key === key && p.status === 'approved') || null;
+}
+
+/** The partner network object — served at
+ * GET /tops-updates/partner-kit and summarised in the universal
+ * registry. One structure, every partner surface class, honest
+ * states throughout. */
+export const TU_PARTNER_NETWORK = {
+  id: 'flystream-partner-network',
+  name: 'FlyStream Partner Network — All Access Partner Structure',
+  area: 153,
+  phase: 'Phase 2 — partner-side deployment of the owned All Access structure (Phase 1: owned surfaces)',
+  kind: 'partner-ad-structure',
+  state: 'structure-ready',
+  partnersLive: 0,
+  partners: [],
+  embed: 'https://topspeedserviceos.com/tops-updates-partner-embed.js',
+  kitPage: 'https://topspeedserviceos.com/partner-ad-kit',
+  kitApi: '/api/v1/tops-updates/partner-kit',
+  feed: '/api/v1/tops-updates/partner-feed',
+  snippet: '<script async src="https://topspeedserviceos.com/tops-updates-partner-embed.js" data-partner="YOUR_PARTNER_KEY"></script>',
+  slotExample: '<div data-ts-partner data-placement="partner-tile" data-door="customer" data-city="fort-lauderdale"></div>',
+  rotateSeconds: TU_ROTATE_SECONDS,
+  label: 'AD — TOP SPEED',
+  rules: [
+    'Slots are placed by the host in its own page flow — the embed never injects, floats, sticks, pops up or overlays host content.',
+    'Every rendered ad carries the AD label and the Top Speed brand block; ads are never disguised as host content or organic results.',
+    'Fixed stage sizes per placement — rotation never shifts host layout.',
+    'Door/context matching: the host sets data-door (customer | pm | commercial) and data-city per slot; the feed honours them server-side — residential copy never serves into PM/commercial contexts.',
+    'Fail dark: no approved partner key, no feed, no ads — the slot renders nothing and leaves no empty box.',
+    'Clicks ride the counted Top Speed redirect (allowlisted destinations only); impressions/clicks are measurement, never billing proof.',
+  ],
+  placements: TU_PARTNER_PLACEMENTS,
+  surfaceClasses: TU_PARTNER_SURFACE_CLASSES,
+  terms: TU_PARTNER_TERMS,
+  gates: TU_PARTNER_GATES,
+  onboarding: [
+    '1. Build your campaign/application in the Flywheel Advertiser Platform (/flywheel-ads) — drafts only.',
+    '2. Office review: the Top Speed office approves the partner and the placements (Ad Partnerships, Area 149 tracks the relationship).',
+    '3. Sign the partner agreement (carries the 70/30 FlyStream share) and verify your domain/origin.',
+    '4. Receive your partner key and place the kit slots (this page is the spec).',
+    '5. Go live only when every publisher gate item is verified for your integration — the feed serves nothing before that.',
+  ],
+  interconnect: {
+    flywheel: 'Flywheel Advertiser Platform (Area 145) — partner applications/campaign drafts',
+    adPartnerships: 'Ad Partnerships (Area 149) — partner relationship + inventory workspace',
+    twoWay: 'Two-Way Marketing (Area 154) — outbound channel registry',
+    delivery: 'AdStream OS (Area 139) delivery layer; partner events are recorded separately from house events',
+    publisherGates: '/api/v1/super-ads/ai-flystream/publisher-gates',
+  },
+  honestState: 'Structure and kit are built and published. Partners live: 0. No partner site runs this embed, no partner has been contacted by this build, and nothing has been launched. Serving activates per partner only after the full publisher gate set is implemented and verified and Ramone approves that partner.',
+};
+
+/* The universal registry carries the partner network summary so
+ * the Two-Way universal registry covers partner surface classes
+ * through the same registry read. */
+TU_REGISTRY.partnerNetwork = {
+  id: TU_PARTNER_NETWORK.id, name: TU_PARTNER_NETWORK.name, state: TU_PARTNER_NETWORK.state,
+  partnersLive: 0, embed: TU_PARTNER_NETWORK.embed, kit: TU_PARTNER_NETWORK.kitApi, kitPage: TU_PARTNER_NETWORK.kitPage,
+  terms: TU_PARTNER_TERMS.revenueShare.label,
+  placements: TU_PARTNER_PLACEMENTS.map((p) => ({ id: p.id, format: p.format, stage: p.stage, status: p.status })),
+  surfaceClasses: TU_PARTNER_SURFACE_CLASSES.map((c) => ({ id: c.id, state: c.state })),
+};
+
+/** Partner-format inventory for an APPROVED partner request
+ * (channel 'partner' records only — the outbound stock; house
+ * records never serve on partner placements). Mirrors the house
+ * serve discipline: door honoured, geo preference exact city ->
+ * county, deterministic daily rotation window, capped at 12.
+ * Called by the partner feed ONLY after tuPartnerByKey passes —
+ * with the registry empty it is unreachable in production. */
+export function tuPartnerInventoryServe({ format, city, county, door } = {}) {
+  const inv = tuDb.inventory;
+  if (!inv || !inv.ads.length) return [];
+  const doorEff = TU_DOORS.includes(String(door || '').toLowerCase()) ? String(door).toLowerCase() : 'customer';
+  const wantCounty = county || tuCountyFor(city) || null;
+  const citySlug = city ? String(city).toLowerCase() : null;
+  const matches = inv.ads.filter((a) => {
+    if (a.channel !== 'partner') return false;
+    if (a.door !== doorEff) return false;
+    if (format && a.layout !== format) return false;
+    return true;
+  });
+  const tier = (a) => {
+    if (citySlug && a.geo.type === 'city' && a.geo.slug === citySlug) return 0;
+    if (wantCounty && a.geo.type === 'county' && a.geo.name === wantCounty) return 1;
+    if (wantCounty && a.geo.type === 'city' && a.geo.county === wantCounty) return 2;
+    if (a.geo.type === 'county') return 3;
+    return 4;
+  };
+  matches.sort((x, y) => (tier(x) - tier(y)) || String(x.id).localeCompare(String(y.id)));
+  const topTier = matches.length ? tier(matches[0]) : 0;
+  const pool = matches.filter((a) => tier(a) <= Math.max(topTier, 1));
+  if (!pool.length) return [];
+  const tier0Count = pool.filter((a) => tier(a) === 0).length;
+  const hashBase = dayHash(new Date().toISOString().slice(0, 10) + '|partner|' + (format || '') + '|' + (citySlug || wantCounty || ''));
+  const offset = citySlug && tier0Count ? hashBase % tier0Count : hashBase % pool.length;
+  const windowed = [];
+  for (let i = 0; i < Math.min(12, pool.length); i++) windowed.push(pool[(offset + i) % pool.length]);
+  return windowed.map((a) => ({
+    id: a.id, key: a.id, title: 'Partner matrix — ' + a.headline + ' (' + a.geo.name + ')',
+    eyebrow: a.eyebrow, brand: a.brand, headline: a.headline, subline: a.subline,
+    ctaText: a.ctaText, ctaUrl: a.ctaUrl, image: a.image, video: null,
+    placements: ['partner-platforms'], layouts: [TU_PARTNER_FORMAT_STAGES[a.layout] || 'card'], format: a.layout,
+    cities: a.geo.type === 'city' ? [a.geo.name] : [], counties: [a.county],
+    priority: 40, status: 'ready-outbound', seed: false, house: false, matrix: true, door: a.door, sources: a.sources,
+    impressions: a.impressions, clicks: a.clicks,
+    _inv: a,
+  }));
+}
+
+/** Public shape for partner serving: AD label (never the house
+ * label), network attribution, clicks through the counted partner
+ * redirect. */
+export function tuPartnerPublic(p, { partner, placement } = {}) {
+  const click = TU_API_ORIGIN + '/api/v1/tops-updates/partner-click/' + encodeURIComponent(p.id)
+    + '?partner=' + encodeURIComponent(partner && partner.key ? partner.key : '')
+    + '&placement=' + encodeURIComponent(placement || '');
+  return {
+    id: p.id, key: p.key, house: false, partner: true, network: 'flystream-partner-network',
+    label: 'AD — TOP SPEED', eyebrow: p.eyebrow || 'TOP SPEED OFFER', brand: p.brand || 'TOP SPEED',
+    headline: p.headline, subline: p.subline || '',
+    ctaText: p.ctaText || 'Learn More', ctaUrl: p.ctaUrl, clickUrl: click,
+    image: p.image ? { url: p.image.url, alt: p.image.alt || p.headline } : null,
+    video: null, layouts: p.layouts || [], format: p.format || null, priority: p.priority, doors: [p.door],
+  };
+}
+
 /** PulseStream advertiser placement registry (Amazon-Ads-style video +
  * display inventory). Registered here and in the Flywheel Advertiser
  * Platform product list (Area 145) so those systems can sell it;
