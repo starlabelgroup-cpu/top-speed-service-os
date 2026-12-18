@@ -59,7 +59,7 @@
       '.l2o-chan span{font-size:13px;color:#43536B}' +
       '.l2o-code{width:100%;box-sizing:border-box;font-size:24px;letter-spacing:8px;text-align:center;padding:12px 10px;border:1.5px solid #D8E1EE;border-radius:14px;margin-top:14px;font:inherit;font-weight:700;color:#0C162B}' +
       '.l2o-code:focus{outline:none;border-color:#0C162B}' +
-      '.l2o-go{width:100%;margin-top:12px;background:#E94E5C;color:#fff;border:0;border-radius:999px;padding:13px 18px;font:inherit;font-weight:800;font-size:15px;cursor:pointer}' +
+      '.l2o-go{width:100%;margin-top:12px;background:#d92f3f;color:#fff;border:0;border-radius:999px;padding:13px 18px;font:inherit;font-weight:800;font-size:15px;cursor:pointer}' +
       '.l2o-go:disabled{opacity:.6;cursor:default}' +
       '.l2o-err{display:none;background:#FDECEA;border:1px solid #F3C1BC;color:#8F1D16;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.45;margin-top:14px}' +
       '.l2o-note{font-size:13px;color:#43536B;margin-top:12px;line-height:1.5}' +
