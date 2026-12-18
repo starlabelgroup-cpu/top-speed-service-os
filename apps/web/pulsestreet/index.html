@@ -7,7 +7,7 @@
 <link rel="icon" href="/favicon.ico">
 <script src="/shared/front-door.js" data-mode="signin"></script>
 <style>
-  :root{--bg:#060D1D;--panel:#0B1B33;--panel2:#0E2440;--line:#1D3A5F;--ink:#F5F7FB;--muted:#9DB4D0;--red:#E94E5C;--lime:#B7E33C;--gold:#F5B942}
+  :root{--bg:#060D1D;--panel:#0B1B33;--panel2:#0E2440;--line:#173357;--ink:#e6edf7;--muted:#9DB4D0;--red:#d92f3f;--lime:#B7E33C;--gold:#eaa91f}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
   .wrap{max-width:1280px;margin:0 auto;padding:22px 18px 60px}
@@ -61,11 +61,12 @@
   .signinbox{background:#0A1E38;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:16px}
   .signinbox a.btn{display:inline-block;background:var(--red);color:#fff;font-weight:700;border-radius:10px;padding:8px 16px;text-decoration:none;margin-top:8px}
 </style>
+<link rel="stylesheet" href="/gloss.css">
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <h1><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12h4l2.5-7 4 14 2.5-7H22" stroke="#E94E5C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Pulse<span>Street</span></h1>
+    <h1><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12h4l2.5-7 4 14 2.5-7H22" stroke="#d92f3f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Pulse<span>Street</span></h1>
     <p class="sub">Street-level ad delivery on the Service OS — campaigns to counter screens, cast displays, scan points and 11 more channels, plus the Enterprise v2 records layer, Partnership Playbook and Enterprise Super Platform (124 channels). One console, one backend.</p>
   </header>
 
@@ -568,7 +569,7 @@ document.getElementById('k-create').addEventListener('click', function(){
 });
 
 
-function psList(title, rows, href){ return '<div class="card"><h3>' + esc(title) + '</h3><p class="meta">' + rows.map(esc).join('<br>') + '</p>' + (href ? '<p><a href="' + href + '" style="color:#2563eb;font-weight:700;">Open \u2192</a></p>' : '<p><a href="/everywhere" style="color:#2563eb;font-weight:700;">Open \u2192</a></p>') + '</div>'; }
+function psList(title, rows, href){ return '<div class="card"><h3>' + esc(title) + '</h3><p class="meta">' + rows.map(esc).join('<br>') + '</p>' + (href ? '<p><a href="' + href + '" style="color:#1d4ed8;font-weight:700;">Open \u2192</a></p>' : '<p><a href="/everywhere" style="color:#1d4ed8;font-weight:700;">Open \u2192</a></p>') + '</div>'; }
 function loadPartnership(){
   return api('/pulsestreet/partnership').then(function(d){
     var c = d.counts || {};

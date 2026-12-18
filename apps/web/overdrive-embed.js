@@ -25,7 +25,7 @@
   var style = document.createElement('style');
   style.textContent = [
     '.ode-wrap{max-width:880px;margin:0 auto;background:#060d1d;border:1px solid #26355c;border-radius:16px;overflow:hidden}',
-    '.ode-title{color:#f5f7fb;font:700 13px "Michroma","Inter",system-ui,sans-serif;letter-spacing:.08em;padding:12px 16px 0}',
+    '.ode-title{color:#e6edf7;font:700 13px "Michroma","Inter",system-ui,sans-serif;letter-spacing:.08em;padding:12px 16px 0}',
     '.ode-frame{display:block;width:100%;border:0;aspect-ratio:16/10.4;background:#060d1d}',
     '@media (max-width:560px){.ode-frame{aspect-ratio:16/13}}'
   ].join('');

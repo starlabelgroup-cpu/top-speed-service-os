@@ -225,7 +225,7 @@
       if (document.querySelector('a[href="/web-apps"],a[href="https://topspeedserviceos.com/web-apps"]')) return;
       var bar = document.createElement('div');
       bar.setAttribute('data-web-apps-link', 'fleet');
-      bar.style.cssText = 'background:#0a265c;border-top:4px solid #e01a22;padding:18px 20px;text-align:center;font-family:system-ui,sans-serif';
+      bar.style.cssText = 'background:#071d47;border-top:4px solid #c8111a;padding:18px 20px;text-align:center;font-family:system-ui,sans-serif';
       var a = document.createElement('a');
       a.href = 'https://topspeedserviceos.com/web-apps';
       a.textContent = 'Top Speed Web Apps — every platform as its own installable app';

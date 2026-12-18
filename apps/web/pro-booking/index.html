@@ -8,7 +8,7 @@
 <link rel="icon" href="/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--red:#ff3b47;--red2:#E8322E;--ink:#101828;--mut:#667085;--line:#d7dee9;--panel:#10254d}
+  :root{--red:#ff3b47;--red2:#d61f26;--ink:#101828;--mut:#667085;--line:#d7dee9;--panel:#10254d}
   *{margin:0;padding:0;box-sizing:border-box}
   body{font-family:'Inter',system-ui,sans-serif;background:radial-gradient(1200px 700px at 50% -10%,#12294f 0%,#0a1628 55%,#070f1d 100%);color:#fff;min-height:100vh}
   .col{max-width:430px;margin:0 auto;padding:26px 18px 44px}
@@ -30,7 +30,7 @@
   label{font-size:14.5px;font-weight:600;color:#344054;display:block;margin:18px 0 7px}
   input,select,textarea{width:100%;padding:15px 20px;border:1.5px solid var(--line);border-radius:999px;font:inherit;font-size:15.5px;background:#fff;color:var(--ink)}
   textarea{border-radius:18px;min-height:96px;resize:vertical}
-  input:focus,select:focus,textarea:focus{outline:2px solid #1280FF;border-color:#1280FF}
+  input:focus,select:focus,textarea:focus{outline:2px solid #0a68d8;border-color:#0a68d8}
   .nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
   .back{padding:14px 30px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:600;cursor:pointer;color:var(--ink);font-size:15.5px}
   .next{padding:14px 30px;border-radius:999px;border:none;background:#0b0f14;color:#fff;font:inherit;font-weight:600;cursor:pointer;font-size:15.5px}
@@ -40,7 +40,7 @@
   .winGrid label{margin:0}
   .winGrid input{position:absolute;opacity:0;pointer-events:none;width:auto}
   .winGrid .wc{display:block;text-align:center;padding:13px 6px;border:1.5px solid var(--line);border-radius:14px;font-weight:700;font-size:14px;cursor:pointer;color:#344054}
-  .winGrid input:checked + .wc{background:#0A265C;color:#fff;border-color:#0A265C}
+  .winGrid input:checked + .wc{background:#071d47;color:#fff;border-color:#071d47}
   .review{display:grid;gap:7px;font-size:15px}
   .review .r{display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed #e2e8f0;padding:7px 0}
   .review .r span{color:var(--mut)} .review .r b{text-align:right}
@@ -49,20 +49,21 @@
   .staffbar button{background:none;border:none;color:#ffb4ab;font:inherit;font-weight:700;cursor:pointer}
   .fine{color:#7e93b5;font-size:12.5px;text-align:center;margin-top:18px;line-height:1.6}
   .doneBox{text-align:center}
-  .doneBox .ref{font-family:'Rajdhani',sans-serif;font-size:29px;font-weight:700;color:#0A265C;letter-spacing:1px;margin:6px 0}
+  .doneBox .ref{font-family:'Rajdhani',sans-serif;font-size:29px;font-weight:700;color:#071d47;letter-spacing:1px;margin:6px 0}
   .doneBtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
   .doneBtns a{padding:13px 18px;border-radius:999px;font-weight:700;text-decoration:none;font-size:14.5px}
   .hidden{display:none!important}
 
 .tileGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 10px}
-.atile{display:flex;flex-direction:column;align-items:center;gap:5px;padding:13px 6px;border:1.5px solid #dbe4f0;border-radius:13px;background:#fff;font:inherit;font-size:13.5px;font-weight:700;color:#0A265C;cursor:pointer}
+.atile{display:flex;flex-direction:column;align-items:center;gap:5px;padding:13px 6px;border:1.5px solid #c6d6e9;border-radius:13px;background:#fff;font:inherit;font-size:13.5px;font-weight:700;color:#071d47;cursor:pointer}
 .atile span{font-size:24px;line-height:1}
-.atile.on{border-color:#E8322E;background:#fdf0ef;box-shadow:0 0 0 1px #E8322E inset}
-.locBtn{margin-top:10px;background:#0A265C;color:#fff;border:none;border-radius:999px;padding:10px 16px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.atile.on{border-color:#d61f26;background:#fdf0ef;box-shadow:0 0 0 1px #d61f26 inset}
+.locBtn{margin-top:10px;background:#071d47;color:#fff;border:none;border-radius:999px;padding:10px 16px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .locBtn:disabled{opacity:.6;cursor:wait}
 </style>
 <script src="/google-tag.js"></script><link rel="stylesheet" href="/fonts.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6633461159620783" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/gloss.css">
 </head>
 <body>
 <div class="col">
@@ -115,14 +116,14 @@
         <label for="wAppliance">Appliance</label>
         <input type="hidden" id="wAppliance" value="">
             <div class="tileGrid">
-              <button type="button" class="atile" data-v="Refrigerator"><span><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 9.5h14" stroke="#E8322E"/><path d="M8 6.2v1M8 12.6v3.2" stroke-width="2.2"/></svg></span>Refrigerator</button>
-              <button type="button" class="atile" data-v="Washer"><span><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a2 2 0 1 1 2 2 4 4 0 1 1-4-4 6.2 6.2 0 1 1 6.2 6.2" stroke="#E8322E"/><circle cx="12" cy="12" r=".9" fill="#E8322E" stroke="none"/></svg></span>Washer</button>
-              <button type="button" class="atile" data-v="Dryer"><span><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 4L3.8 7l1.7 3.2 2-1v11h9v-11l2 1L20.2 7 15.5 4a3.5 3.5 0 0 1-7 0z"/><path d="M9.8 13.2h4.4" stroke="#E8322E"/></svg></span>Dryer</button>
-              <button type="button" class="atile" data-v="Oven / Range"><span><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c.8 3-1.6 4.6-2.9 6.1C7.7 11.2 7 12.6 7 14.2A5 5 0 0 0 17 14.2c0-1.2-.5-2.3-1.1-3.3-.5 1-1.2 1.7-2.1 2.1.3-2.7-.4-6.4-1.8-9.5z"/><path d="M12 20.2a2.6 2.6 0 0 1-2.6-2.6c0-1 .5-1.8 1.1-2.5.5-.6 1-1.2 1.5-2 .5.8.9 1.4 1.4 2 .6.7 1.1 1.5 1.1 2.5A2.6 2.6 0 0 1 12 20.2z" stroke="#E8322E"/></svg></span>Oven / Range</button>
-              <button type="button" class="atile" data-v="Dishwasher"><span><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5v6M4.2 3.5v3.4a2.3 2.3 0 0 0 4.6 0V3.5M6.5 9.5V20.5" transform="translate(.4 0)"/><path d="M17.2 3.5c1.8 1.4 2.6 3.8 2.6 6 0 2-1 3-2.6 3v8" stroke="#E8322E"/></svg></span>Dishwasher</button>
-              <button type="button" class="atile" data-v="Freezer / Ice Maker"><span><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M12 3l-2 2.2M12 3l2 2.2M12 21l-2-2.2M12 21l2-2.2" stroke="#E8322E"/></svg></span>Freezer / Ice Maker</button>
-              <button type="button" class="atile" data-v="Microwave"><span><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20.5c-1.4-2.3 1.4-3.6 0-5.9M12 20.5c-1.4-2.3 1.4-3.6 0-5.9M17 20.5c-1.4-2.3 1.4-3.6 0-5.9" stroke="#E8322E"/><path d="M8.2 9.6c-1-1.8.8-2.8.4-4.6M12.4 9.6c-1-1.8.8-2.8.4-4.6M16.6 9.6c-1-1.8.8-2.8.4-4.6" opacity=".75"/></svg></span>Microwave</button>
-              <button type="button" class="atile" data-v="Garbage Disposal"><span><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5h15M9.5 6V4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M6.5 6.5l1 13a2 2 0 0 0 2 1.8h5a2 2 0 0 0 2-1.8l1-13"/><path d="M10 10.5v6M14 10.5v6" stroke="#E8322E"/></svg></span>Garbage Disposal</button>
+              <button type="button" class="atile" data-v="Refrigerator"><span><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 9.5h14" stroke="#d61f26"/><path d="M8 6.2v1M8 12.6v3.2" stroke-width="2.2"/></svg></span>Refrigerator</button>
+              <button type="button" class="atile" data-v="Washer"><span><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a2 2 0 1 1 2 2 4 4 0 1 1-4-4 6.2 6.2 0 1 1 6.2 6.2" stroke="#d61f26"/><circle cx="12" cy="12" r=".9" fill="#d61f26" stroke="none"/></svg></span>Washer</button>
+              <button type="button" class="atile" data-v="Dryer"><span><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 4L3.8 7l1.7 3.2 2-1v11h9v-11l2 1L20.2 7 15.5 4a3.5 3.5 0 0 1-7 0z"/><path d="M9.8 13.2h4.4" stroke="#d61f26"/></svg></span>Dryer</button>
+              <button type="button" class="atile" data-v="Oven / Range"><span><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c.8 3-1.6 4.6-2.9 6.1C7.7 11.2 7 12.6 7 14.2A5 5 0 0 0 17 14.2c0-1.2-.5-2.3-1.1-3.3-.5 1-1.2 1.7-2.1 2.1.3-2.7-.4-6.4-1.8-9.5z"/><path d="M12 20.2a2.6 2.6 0 0 1-2.6-2.6c0-1 .5-1.8 1.1-2.5.5-.6 1-1.2 1.5-2 .5.8.9 1.4 1.4 2 .6.7 1.1 1.5 1.1 2.5A2.6 2.6 0 0 1 12 20.2z" stroke="#d61f26"/></svg></span>Oven / Range</button>
+              <button type="button" class="atile" data-v="Dishwasher"><span><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5v6M4.2 3.5v3.4a2.3 2.3 0 0 0 4.6 0V3.5M6.5 9.5V20.5" transform="translate(.4 0)"/><path d="M17.2 3.5c1.8 1.4 2.6 3.8 2.6 6 0 2-1 3-2.6 3v8" stroke="#d61f26"/></svg></span>Dishwasher</button>
+              <button type="button" class="atile" data-v="Freezer / Ice Maker"><span><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M12 3l-2 2.2M12 3l2 2.2M12 21l-2-2.2M12 21l2-2.2" stroke="#d61f26"/></svg></span>Freezer / Ice Maker</button>
+              <button type="button" class="atile" data-v="Microwave"><span><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20.5c-1.4-2.3 1.4-3.6 0-5.9M12 20.5c-1.4-2.3 1.4-3.6 0-5.9M17 20.5c-1.4-2.3 1.4-3.6 0-5.9" stroke="#d61f26"/><path d="M8.2 9.6c-1-1.8.8-2.8.4-4.6M12.4 9.6c-1-1.8.8-2.8.4-4.6M16.6 9.6c-1-1.8.8-2.8.4-4.6" opacity=".75"/></svg></span>Microwave</button>
+              <button type="button" class="atile" data-v="Garbage Disposal"><span><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5h15M9.5 6V4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M6.5 6.5l1 13a2 2 0 0 0 2 1.8h5a2 2 0 0 0 2-1.8l1-13"/><path d="M10 10.5v6M14 10.5v6" stroke="#d61f26"/></svg></span>Garbage Disposal</button>
               <button type="button" class="atile" data-v="Installation"><span><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.4 4.4 0 0 1 5.9-4L18 4.9l2.3 2.3 2.7-2.6a4.4 4.4 0 0 1-5.9 5.2L8 18.9a2 2 0 0 1-2.9 0l-1.2-1.2a2 2 0 0 1 0-2.9z" transform="translate(-1.2 .6) scale(.94)"/></svg></span>Installation</button>
             </div>
         <label for="wIssue">Issue (as the customer described it)</label><textarea id="wIssue" placeholder="Symptoms, when it started, any error codes…"></textarea>
@@ -151,15 +152,15 @@
     </div>
 
     <div class="card doneBox" id="doneCard" hidden>
-      <div style="font-size:42px"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 12.4l2.8 2.8L16.4 9.4" stroke="#E8322E"/></svg></div>
+      <div style="font-size:42px"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 12.4l2.8 2.8L16.4 9.4" stroke="#d61f26"/></svg></div>
       <h2 style="justify-content:center">Booked into dispatch</h2>
       <p style="color:var(--mut);margin-top:8px">Booking reference:</p>
       <div class="ref" id="doneRef">TS-XXXXXX</div>
       <p style="color:var(--mut)">The customer is in the CRM, the job is in the Service Setters queue, and the confirmation has been queued to the customer.</p>
       <div class="doneBtns">
         <a href="/book-os" style="background:var(--red2);color:#fff">Open Book OS queue</a>
-        <a href="/crm" style="background:#0A265C;color:#fff">Open CRM</a>
-        <a href="#" id="againBtn" style="background:#eef3fb;color:#0A265C">+ New booking</a>
+        <a href="/crm" style="background:#071d47;color:#fff">Open CRM</a>
+        <a href="#" id="againBtn" style="background:#dbe6f4;color:#071d47">+ New booking</a>
       </div>
     </div>
   </div>
@@ -234,7 +235,7 @@
     var NAMES=['Contact','Location','Appliance','Schedule','Review'];
     labels.forEach(function(l,i){l.className=i<n-1?'done':(i===n-1?'now':'');l.textContent=(i<n-1?'':'')+NAMES[i];});
     $('backBtn').style.visibility=n===1?'hidden':'visible';
-    $('nextBtn').innerHTML=n===5?'<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.8l5.2 5.2L20 6.8"/><circle cx="19" cy="17.5" r="1.15" fill="#E8322E" stroke="none"/></svg> Confirm booking':'Continue&nbsp;&nbsp;→';
+    $('nextBtn').innerHTML=n===5?'<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.8l5.2 5.2L20 6.8"/><circle cx="19" cy="17.5" r="1.15" fill="#d61f26" stroke="none"/></svg> Confirm booking':'Continue&nbsp;&nbsp;→';
     $('err').style.display='none';
     if(n===5) fillReview();
   }
@@ -283,7 +284,7 @@
       segs.forEach(function(s){s.className='done'}); labels.forEach(function(l){l.className='done'});
     })
     .catch(function(e){ err(e.message); })
-    .finally(function(){ busy=false; btn.disabled=false; btn.innerHTML='<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.8l5.2 5.2L20 6.8"/><circle cx="19" cy="17.5" r="1.15" fill="#E8322E" stroke="none"/></svg> Confirm booking'; });
+    .finally(function(){ busy=false; btn.disabled=false; btn.innerHTML='<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.8l5.2 5.2L20 6.8"/><circle cx="19" cy="17.5" r="1.15" fill="#d61f26" stroke="none"/></svg> Confirm booking'; });
   }
 
   function enter(){
@@ -358,9 +359,9 @@
 .pbws-back{display:none;position:fixed;inset:0;background:rgba(10,18,32,.55);z-index:1300;align-items:flex-start;justify-content:center;padding:22px 12px;overflow:auto}
 .pbws-panel{background:#fff;border-radius:14px;max-width:520px;width:100%;padding:20px;box-shadow:0 18px 50px rgba(10,18,32,.35);color:#1b2840;font-family:Inter,system-ui,sans-serif}
 .pbws-panel h3{margin:0 0 4px;font-size:19px;color:#182742}
-.pbws-sub{font-size:12.5px;color:#8591a4;margin:0 0 14px;line-height:1.5}
+.pbws-sub{font-size:12.5px;color:#5d6d84;margin:0 0 14px;line-height:1.5}
 .pbws-row{margin-bottom:14px}
-.pbws-row .lb{display:block;font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#65758e;margin-bottom:7px}
+.pbws-row .lb{display:block;font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#4a5c76;margin-bottom:7px}
 .pbws-seg{display:flex;gap:7px;flex-wrap:wrap}
 .pbws-seg button{border:1px solid #dfe7f0;background:#fff;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;color:#34445c;cursor:pointer;font-family:inherit}
 .pbws-seg button.on{background:#182742;color:#fff;border-color:#182742}
