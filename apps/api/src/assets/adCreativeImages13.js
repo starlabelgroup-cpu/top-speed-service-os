@@ -1,5 +1,5 @@
 // Ads Library creative images, part 13 (2026-11-25): the
-// accounts + rewards display pair Ramone directed — a free-
+// accounts + rewards display pair the Owner directed — a free-
 // account display ad and a refer & earn display ad, embedded
 // as base64 and served by GET /api/v1/ads-os/img/:file in
 // routes/adLibrary.js. Chunk format preserved exactly
