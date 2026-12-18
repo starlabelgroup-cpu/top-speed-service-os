@@ -147,6 +147,7 @@ import pulsestreetMarketingRouter from './routes/pulsestreetMarketing.js';
 import pdfFullPackageRouter from './routes/pdfFullPackage.js';
 import flyBookRouter from './routes/flyBook.js';
 import circleFlyersRouter from './routes/circleFlyers.js';
+import topsUpdatesRouter from './routes/topsUpdates.js';
 import flystreamOsRouter from './routes/flystreamOs.js';
 import mediaKitRouter from './routes/mediaKit.js';
 import superAdsRouter from './routes/superAds.js';
@@ -339,6 +340,10 @@ app.use('/api/v1/csp-report', express.json({ type: ['application/json','applicat
 // gets a raw parser BEFORE the global one, same pattern as the Stripe
 // webhook above, and routes/media360.js parses the bytes itself.
 app.use('/api/v1/media360', express.raw({ type: '*/*', limit: '10mb' }));
+// Tops Updates (Area 153): staff promo image uploads carry a base64
+// data URL (route-capped at 4 MB decoded), so that path gets its own
+// parser before the global one — same pattern.
+app.use('/api/v1/tops-updates', express.json({ limit: '6mb' }));
 app.use(express.json({ limit: '100kb' }));
 app.use('/api/v1', generalRateLimit);
 app.use('/api/v1/auth', authRateLimit);
@@ -601,6 +606,9 @@ app.use('/api/v1', pulsestreetMarketingRouter);
 app.use('/api/v1', pdfFullPackageRouter);
 app.use('/api/v1', flyBookRouter);
 app.use('/api/v1', circleFlyersRouter);
+// Tops Updates (Area 153): inner promotion system; staff routes are
+// staff-gated inside the router (per-route gate only).
+app.use('/api/v1', topsUpdatesRouter);
 app.use('/api/v1', flystreamOsRouter);
 app.use('/api/v1', mediaKitRouter);
 app.use('/api/v1', superAdsRouter);
