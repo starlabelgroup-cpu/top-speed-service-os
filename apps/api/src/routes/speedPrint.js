@@ -522,3 +522,5 @@ router.post('/speed-print/speedy-ai/brief', ...staffGate, (req, res) => {
 });
 
 export default router;
+
+// Deployment touch 2026-12-17: force API redeploy for Area 151 routes (initial push deployed web first; API still serving the prior build).
