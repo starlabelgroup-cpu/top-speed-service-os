@@ -1,6 +1,6 @@
 /**
  * Circle Flyers — Field Marketing & Flyer Distribution Division
- * (Area 151, Ramone 2026-12-17: "Build Circle Flyers from the blueprint — full package")
+ * (Area 152, Ramone 2026-12-17: "Build Circle Flyers from the blueprint — full package")
  *
  * Operator: Top Connect Services Marketing. Flagship campaign client:
  * Top Speed Appliance. Source of truth for this register: the Circle Flyers
@@ -27,7 +27,7 @@ export const CIRCLE_FLYERS = {
     division: 'Field distribution and customer-acquisition network',
     flagshipClient: 'Top Speed Appliance',
     blueprint: 'Circle Flyers Full Product Blueprint, Field Equipment Catalog & Codex Starter — Version 0.1, December 17, 2026',
-    area: 151,
+    area: 152,
     url: '/circle-flyers',
     status: 'BUILT — NOT OPERATING. The system, catalog, operating model and registers are live; no representative is assigned, no territory is approved, no campaign is live and nothing has been distributed.',
     counts: {
