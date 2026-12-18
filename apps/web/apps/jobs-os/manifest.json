@@ -8,7 +8,7 @@
   "orientation": "portrait",
   "theme_color": "#0A265C",
   "background_color": "#071A3D",
-  "description": "Top Speed Jobs OS (Ramone directive 2026-12-11): the staff console where every application submitted through the public Jobs apply form (/jobs/apply -> POST /api/v1/jobs/apply) is reviewed and worked through the hiring pipeline NEW -> REVIEWING -> CONTACTED -> INTERVIEW -> OFFER -> HIRED -> ONBOARDI",
+  "description": "Top Speed Jobs OS (Owner directive 2026-12-11): the staff console where every application submitted through the public Jobs apply form (/jobs/apply -> POST /api/v1/jobs/apply) is reviewed and worked through the hiring pipeline NEW -> REVIEWING -> CONTACTED -> INTERVIEW -> OFFER -> HIRED -> ONBOARDI",
   "icons": [
     {
       "src": "/icon-192.png",

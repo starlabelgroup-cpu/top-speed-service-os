@@ -8,7 +8,7 @@
   "orientation": "portrait",
   "theme_color": "#0A265C",
   "background_color": "#071A3D",
-  "description": "TurboFind (Ramone 2026-12-11, build all: \"If I search I should find what I want\"): public Florida discovery layer over the one Service OS \u2014 GET /turbofind/search aggregates read-only Turbo Search corpus, live listings, city/service registry (12 covered / 65 published), Speedy knowledge base, Everywh",
+  "description": "TurboFind (the Owner 2026-12-11, build all: \"If I search I should find what I want\"): public Florida discovery layer over the one Service OS \u2014 GET /turbofind/search aggregates read-only Turbo Search corpus, live listings, city/service registry (12 covered / 65 published), Speedy knowledge base, Everywh",
   "icons": [
     {
       "src": "/icon-192.png",

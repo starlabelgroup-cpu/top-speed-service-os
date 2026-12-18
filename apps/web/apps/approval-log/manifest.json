@@ -8,7 +8,7 @@
   "orientation": "portrait",
   "theme_color": "#0A265C",
   "background_color": "#071A3D",
-  "description": "Pepper Approval Log (Ramone directive 2026-12-12 15:26 EST \"Create a approval log system by pepper approve\"; deploy approved 2026-12-12 15:58 EST APR-20261212-011): the durable record of every Ramone approval Pepper acts on - APR id, date/time EST, item, exact wording or option, scope, status, evide",
+  "description": "Pepper Approval Log (Owner directive 2026-12-12 15:26 EST \"Create a approval log system by pepper approve\"; deploy approved 2026-12-12 15:58 EST APR-20261212-011): the durable record of every Owner approval Pepper acts on - APR id, date/time EST, item, exact wording or option, scope, status, evide",
   "icons": [
     {
       "src": "/icon-192.png",

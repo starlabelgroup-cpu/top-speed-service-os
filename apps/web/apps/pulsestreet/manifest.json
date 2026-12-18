@@ -8,7 +8,7 @@
   "orientation": "portrait",
   "theme_color": "#0A265C",
   "background_color": "#071A3D",
-  "description": "The PulseStreet system (PT-423, built 2026-12-09 from Ramone\u2019s PulseStreet package \u2014 the base delivery network plus the Enterprise v2 layer, rebuilt into the Service OS on the one shared backend; not the Everywhere PulseStreet source-code surface, which is a separate feature of the Everywhere area).",
+  "description": "The PulseStreet system (PT-423, built 2026-12-09 from the Owner\u2019s PulseStreet package \u2014 the base delivery network plus the Enterprise v2 layer, rebuilt into the Service OS on the one shared backend; not the Everywhere PulseStreet source-code surface, which is a separate feature of the Everywhere area).",
   "icons": [
     {
       "src": "/icon-192.png",

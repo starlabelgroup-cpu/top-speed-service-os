@@ -1,4 +1,4 @@
-// ─── Ads Super System routes (Ramone's sketch, 2026-12-04) ─────────────────
+// ─── Ads Super System routes (the Owner's sketch, 2026-12-04) ─────────────────
 // Staff-gated read of the multi-brand Google system registry.
 import { Router } from 'express';
 import { authenticate, requireCompany, requireRole } from '../middleware/auth.js';

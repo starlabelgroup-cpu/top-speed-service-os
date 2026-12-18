@@ -8,7 +8,7 @@
   "orientation": "portrait",
   "theme_color": "#0A265C",
   "background_color": "#071A3D",
-  "description": "The OS Systems Updating System (2026-11-23, Ramone's directive): the database registry of every OS platform and the tech packs each platform runs \u2014 installed versions read from the platforms' own package files, latest versions refreshed from the npm registry \u2014 and the 6-month update cycle that compu",
+  "description": "The OS Systems Updating System (2026-11-23, the Owner's directive): the database registry of every OS platform and the tech packs each platform runs \u2014 installed versions read from the platforms' own package files, latest versions refreshed from the npm registry \u2014 and the 6-month update cycle that compu",
   "icons": [
     {
       "src": "/icon-192.png",

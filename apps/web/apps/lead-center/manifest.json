@@ -8,7 +8,7 @@
   "orientation": "portrait",
   "theme_color": "#0A265C",
   "background_color": "#071A3D",
-  "description": "The Lead Center (PT-314, Ramone 2026-12-03, built 2026-12-04): every lead on one board in the six pipeline stages Ramone set \u2014 Qualified, Service need confirmed, Estimate sent, Customer reviewing quote, Booked, Converted to service appointment \u2014 plus Lost. It is the home of the Speedy.io lead engine",
+  "description": "The Lead Center (PT-314, the Owner 2026-12-03, built 2026-12-04): every lead on one board in the six pipeline stages the Owner set \u2014 Qualified, Service need confirmed, Estimate sent, Customer reviewing quote, Booked, Converted to service appointment \u2014 plus Lost. It is the home of the Speedy.io lead engine",
   "icons": [
     {
       "src": "/icon-192.png",

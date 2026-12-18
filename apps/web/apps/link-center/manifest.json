@@ -8,7 +8,7 @@
   "orientation": "portrait",
   "theme_color": "#0A265C",
   "background_color": "#071A3D",
-  "description": "Ramone's send-links system (2026-11-18): a staff member picks one of four customer links \u2014 booking (the web form, Link Center recorded as the source), payment (the real Stripe checkout for a booking's $99 diagnostic, found by its TS reference; never an invented URL), account (sign in / create accoun",
+  "description": "the Owner's send-links system (2026-11-18): a staff member picks one of four customer links \u2014 booking (the web form, Link Center recorded as the source), payment (the real Stripe checkout for a booking's $99 diagnostic, found by its TS reference; never an invented URL), account (sign in / create accoun",
   "icons": [
     {
       "src": "/icon-192.png",

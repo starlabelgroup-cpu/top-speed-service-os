@@ -8,7 +8,7 @@
   "orientation": "portrait",
   "theme_color": "#0A265C",
   "background_color": "#071A3D",
-  "description": "The customer recovery layer (PT-319, adopted from the Customer Recovery OS starter at Ramone\u2019s direction 2026-12-04): historical customers scored for recovery from the live CRM connections and booking history \u2014 explainable score parts (repeat service, lifetime value, open estimate, verified contact)",
+  "description": "The customer recovery layer (PT-319, adopted from the Customer Recovery OS starter at the Owner\u2019s direction 2026-12-04): historical customers scored for recovery from the live CRM connections and booking history \u2014 explainable score parts (repeat service, lifetime value, open estimate, verified contact)",
   "icons": [
     {
       "src": "/icon-192.png",
