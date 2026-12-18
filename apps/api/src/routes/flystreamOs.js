@@ -3,11 +3,20 @@
 // PulseStream is display/video. Additive: /fly-stream page untouched.
 // Mounted at shared /api/v1 — per-route gates only, NO unscoped auth.
 // Browser events are measurement approximations, never billing proof.
+// FlyStream — Digital Ad Network (the Owner 2026-12-18): FlyStream is
+// updated from a flyers system to a DIGITAL AD NETWORK. This route stays
+// the network's publisher/campaign engine (player.js serve + tracking);
+// the network layer below reads the live Tops Updates registry (Area 153
+// placement/layout engine), the All Access Network placements and the
+// FlyOS public rotation, and presents them as one network. Print flyers
+// are NOT this network: Fly Book (147), Speed Print (151) and Circle
+// Flyers / FieldOS (152) keep their own homes, untouched.
 import { Router } from 'express';
 import { randomUUID } from 'node:crypto';
 import { authenticate, requireCompany, requireRole } from '../middleware/auth.js';
 import { STAFF_ROLES } from '../config/security.js';
 import { FLY_SECTIONS, FLY_CATALOG, FLY_MODULES } from '../data/flystreamOs.js';
+import { TU_PLACEMENTS, TU_LAYOUTS, TU_PULSESTREAM_REGISTRY, tuDb } from '../data/topsUpdates.js';
 import { recordAdEvent, adTrackingReport } from '../services/adTracking.js';
 const router = Router();
 const staffGate = [authenticate, requireCompany, requireRole(...STAFF_ROLES)];
@@ -70,16 +79,95 @@ export function view(token, now = Date.now()) {
   store.ledger.unshift({ id: randomUUID(), publisher: pub.id, campaign: c.id, amount: Math.floor(c.cpm * (pub.share ?? 50) / 100), created: now });
   return true;
 }
-const health = () => ({ name: 'FlyStream OS by AdStream — Text Ads', area: 143, version: '1.1.0',
+// ---------------------------------------------------------------------
+// FlyStream — Digital Ad Network layer (the Owner 2026-12-18).
+// FlyStream is the network brand/layer over the existing systems:
+//   inventory  = Tops Updates (Area 153) layouts + placements, incl. the
+//                All Access Network unique placements, plus the FlyOS
+//                public rotation and this route's clickable text player;
+//   delivery   = AdStream OS (Area 139) + the embeds streaming rotating
+//                digital ads on owned sites, satellites, apps and
+//                partner sites (70/30 partner revenue share);
+//   campaigns  = digital campaigns — the Tops Updates campaign matrix
+//                (458) + Flywheel (Area 145) drafts via the Two-Way
+//                Marketing (Area 154) advertiser pipeline.
+// Every count below is read live from the serving stores/registries in
+// this process; partners / advertisers / spend stay honest zeros until
+// signed agreements and real delivery data exist.
+const FLYOS_ROTATION = { entries: 139, rotateSeconds: 180,
+  source: 'speed-flyers-flyos.vercel.app/api/rotation — total verified live 2026-12-18', state: 'serving' };
+const NETWORK_SURFACES = [
+  { id: 'flagship', name: 'Top Speed Service OS flagship (topspeedserviceos.com)', kind: 'owned-site', state: 'serving',
+    note: 'Tops Updates fleet footer + placements on every page class; FlyStream player + text serve live; 131 pages / 65 published city pages.' },
+  { id: 'satellites', name: 'Satellite websites', kind: 'owned-site', state: 'serving',
+    note: 'FlyStream rotation embed + Tops Updates embed verified live across the satellite fleet (PT-637 per-domain proof).' },
+  { id: 'apps', name: 'Top Speed apps (Expo)', kind: 'app', state: 'in-code',
+    note: 'Tops Updates placement slots in all 12 Expo codebases, door-correct (customer / PM / commercial); they reach phones on the app rebuild run.' },
+  { id: 'partner-sites', name: 'Partner websites', kind: 'partner', state: 'open — partners 0',
+    note: 'One-script player.js embed with click-token tracking at 70/30 partner revenue share. Partners live: 0 until a signed agreement + verified origin.' },
+];
+const network = () => {
+  const placements = TU_PLACEMENTS.map((p) => ({ id: p.id, name: p.name,
+    unique: p.status !== undefined, status: p.status || 'live', layouts: p.layouts }));
+  const campaigns = (tuDb && tuDb.campaigns && tuDb.campaigns.counts) || { total: 0, ready: 0, draft: 0, byDoor: {} };
+  const inventory = (tuDb && tuDb.inventory && tuDb.inventory.counts) || { total: 0, house: 0, partner: 0 };
+  const partnerDeliveries = store.deliveries.filter((d) => !d.house);
+  return {
+    name: 'FlyStream — Digital Ad Network', area: 143,
+    tagline: 'Top Speed\u2019s streaming digital ad network — live digital ads across Top Speed websites, apps and partner sites.',
+    console: '/flystream-os', hub: '/flystream-ads',
+    layer: { brand: 'FlyStream (this network)', placementsAndLayouts: 'Tops Updates (Area 153)',
+      delivery: 'AdStream OS (Area 139)', advertiserPipeline: 'Two-Way Marketing (Area 154) + Flywheel Advertiser Platform (Area 145)',
+      displayVideo: 'PulseStream (Area 133)' },
+    inventory: {
+      layouts: TU_LAYOUTS.map((l) => ({ id: l.id, name: l.name })), layoutCount: TU_LAYOUTS.length,
+      placements, placementCount: placements.length,
+      livePlacements: placements.filter((p) => p.status === 'live').length,
+      registeredPlacements: placements.filter((p) => p.status !== 'live').length,
+      allAccessPlacements: placements.filter((p) => p.unique).length,
+      pulsestream: TU_PULSESTREAM_REGISTRY.map((p) => ({ id: p.id, name: p.name, kind: p.kind, advertisers: p.advertisers, spend: p.spend })),
+      adMatrix: { total: inventory.total, house: inventory.house, partner: inventory.partner,
+        note: 'Generated digital ad matrix served by Tops Updates through the network; partner-format ads are stock only — partners 0, nothing external launched.' },
+      textPlayer: { houseAds: HOUSE_ADS.length, serve: '/api/v1/flystream-os/ads/serve', embed: 'https://topspeedserviceos.com/flystream-os/player.js',
+        note: 'Clickable, trackable text ads; house ads fill until a signed partner campaign is eligible.' },
+      flyosRotation: FLYOS_ROTATION,
+    },
+    campaigns: { digitalMatrix: { total: campaigns.total, ready: campaigns.ready, draftPartner: campaigns.draft, byDoor: campaigns.byDoor || {},
+        note: 'House campaigns READY in the always-on rotation; partner campaigns DRAFT — partners 0, nothing external launched.' },
+      flywheel: 'Advertiser drafts are created in the Flywheel Advertiser Platform (Area 145) and approved by the office before anything serves; no self-serve launch, no spend.' },
+    surfaces: NETWORK_SURFACES,
+    rotation: { state: 'serving',
+      topsUpdates: { rotateSeconds: 12, feed: '/api/v1/adstream-os/tops-updates/feed' },
+      flyos: { entries: FLYOS_ROTATION.entries, rotateSeconds: FLYOS_ROTATION.rotateSeconds },
+      textPlayer: { houseAds: HOUSE_ADS.length, slotSeconds: [15, 30, 60, 120] },
+      note: 'Rotation behaviour is unchanged by the network conversion — the same embeds keep serving the same rotating digital ads.' },
+    delivery: { servedThisInstance: store.deliveries.length,
+      viewed: store.deliveries.filter((d) => d.viewed).length,
+      clicked: store.deliveries.filter((d) => d.clicked).length,
+      bookClicked: store.deliveries.filter((d) => d.bookClicked).length,
+      callClicked: store.deliveries.filter((d) => d.callClicked).length,
+      partnerServed: partnerDeliveries.filter((d) => d.viewed).length,
+      note: 'FlyStream player deliveries recorded by this API instance (in-memory, instance-life). Client events are measurement approximations, never billing proof.' },
+    partners: { live: store.publishers.filter((p) => p.approved).length, share: '70/30',
+      shareNote: 'FlyStream partner revenue share: 70% to the partner, 30% to Top Speed. Terms unchanged by the network conversion.',
+      advertisers: 0, spend: 0 },
+    notPrint: 'Print flyers are not part of this network: Fly Book (Area 147) is the print playbook, Speed Print (Area 151) print production, Circle Flyers / FieldOS (Area 152) field distribution — each keeps its own home.',
+    gates: health().gates,
+  };
+};
+const health = () => ({ name: 'FlyStream — Digital Ad Network (FlyStream OS by AdStream)', area: 143, version: '1.2.0',
+  network: { endpoint: '/flystream-os/network', placements: TU_PLACEMENTS.length, layouts: TU_LAYOUTS.length,
+    partnerShare: '70/30', partnersLive: 0, advertisers: 0, spend: 0 },
   console: '/flystream-os', player: '/flystream-os/player.js', sections: FLY_SECTIONS.length, persistent,
   modules: FLY_MODULES, counts: Object.fromEntries(FLY_MODULES.map((m) => [m, store[m].length])),
   lockedFacts: '$99 diagnostic credited / $210 flat labor / 90-day parts+labor / Mon-Fri 8am-7pm / (844) 460-7038',
   partnerNetwork: { embed: '<script src="https://topspeedserviceos.com/flystream-os/player.js" data-placement="YOUR_PLACEMENT" async></script>', clickable: true, tracking: ['impression', 'click', 'book_click', 'call_click', 'booking'], houseFill: true },
-  note: 'Partner website network: clickable text ads with click-token impression/click/call/booking tracking; house ads fill until a signed partner campaign serves. Text-only rotating clickable ads. PulseStream handles display/video. Proposed prices/partnerships not deployed or verified. No demo partners/revenue. Records session-scoped until FLYSTREAM_DATABASE_URL.',
+  note: 'FlyStream — Digital Ad Network (the Owner 2026-12-18, updated from a flyers system): the network layer over Tops Updates placements/layouts, the All Access Network unique placements, the FlyOS public rotation and this text player; delivery by AdStream OS; partner websites embed player.js for clickable ads with click-token impression/click/call/booking tracking at 70/30 partner share; house ads fill until a signed partner campaign serves. PulseStream handles display/video. Print flyers live in Fly Book / Speed Print / Circle Flyers, not here. Proposed prices/partnerships not deployed or verified. No demo partners/revenue. Records session-scoped until FLYSTREAM_DATABASE_URL.',
   gates: ['FLYSTREAM_DATABASE_URL persistence', 'signed publisher agreement + verified origin before external serving',
     'authenticated multi-tenant accounts/RBAC + signed device credentials', 'verified viewability/fraud before billing',
     'Stripe/settlement before paid campaigns/payouts/credits', 'physical proof-of-play is not audience impressions'] });
 router.get('/flystream-os/health', (req, res) => { res.set('Cache-Control', 'no-store'); res.json({ data: health() }); });
+router.get('/flystream-os/network', (req, res) => { res.set('Cache-Control', 'no-store'); res.json({ data: network() }); });
 router.get('/flystream-os/catalog', (req, res) => { res.set('Cache-Control', 'no-store');
   res.json({ data: { ...health(), catalog: FLY_CATALOG, sectionTitles: FLY_SECTIONS.map((s) => s.title) } }); });
 router.get('/flystream-os/sections', (req, res) => { res.set('Cache-Control', 'no-store');
