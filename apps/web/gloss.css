@@ -78,3 +78,6 @@ body.fp-float .ts-header,body.fp-home .ts-header{padding-top:118px}
 @media(max-width:760px){
   body.fp-float .ts-header,body.fp-home .ts-header{padding-top:112px}
 }
+
+/* P-183 (2026-12-18): structural fix — the city-page pricing table (.ts-price) has an auto-layout min-content width of 338px (long words + 16px cell padding), which forces page overflow on viewports below ~377px. Letting cell text soft-wrap shrinks the table min-content so width:100% binds again. Active only in the overflow range; no effect at >=381px. */
+@media (max-width:380px){.ts-price th,.ts-price td{overflow-wrap:anywhere}}

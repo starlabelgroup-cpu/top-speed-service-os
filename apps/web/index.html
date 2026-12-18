@@ -245,7 +245,7 @@ header.site{position:sticky;top:0;z-index:60;background:color-mix(in srgb, var(-
 @media(max-width:820px){.brand-grid{grid-template-columns:repeat(2,1fr)}}
 .brand{padding:18px;text-align:center;font-family:"Archivo";font-weight:800;font-size:18px;color:var(--ink)}
 .city-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-@media(max-width:820px){.city-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){.city-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.city{overflow-wrap:break-word}}
 .city{padding:16px;font-weight:700;color:var(--ink);display:flex;gap:9px;align-items:center}
 .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media(max-width:900px){.blog-grid{grid-template-columns:1fr}}
@@ -2057,7 +2057,7 @@ function nhAsk(e){ e.preventDefault(); var t=(document.getElementById('nhAskInpu
         <div style="max-width:660px">
           <span class="tag" style="background:rgba(255,255,255,.12);color:#BFD8FF;border-color:rgba(255,255,255,.25)">One platform • Two doors</span>
           <h3 style="color:#fff;font-size:24px;margin:12px 0 8px">Are you a technician or a repair company?</h3>
-          <p style="margin:0">Customers book here on <b style="color:#fff">topspeedappliance.net</b>. Providers get matched, pre-qualified jobs — diagnostic already collected — through the network at <b style="color:#fff">topspeedapplianceservice.com</b>. Both run on Top Speed Service OS, with Service Setters dispatch in the middle.</p>
+          <p style="margin:0;overflow-wrap:anywhere">Customers book here on <b style="color:#fff">topspeedappliance.net</b>. Providers get matched, pre-qualified jobs — diagnostic already collected — through the network at <b style="color:#fff">topspeedapplianceservice.com</b>. Both run on Top Speed Service OS, with Service Setters dispatch in the middle.</p>
         </div>
         <a class="btn btn-red" href="/service/" target="_blank" rel="noopener">Join the Provider Network →</a>
       </div>
