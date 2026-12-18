@@ -1,5 +1,5 @@
 // Scenario illustration library — ROUND ONE, FLAGSHIP Service OS pages
-// (generated scenes, 2026-11-16 launch; Ramone authorized launch on all
+// (generated scenes, 2026-11-16 launch; the Owner authorized launch on all
 // platforms 2026-11-16 22:38 EST).
 //
 // Each export is the WebP bytes of one scene from

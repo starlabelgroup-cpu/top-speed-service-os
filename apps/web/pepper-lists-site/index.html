@@ -235,7 +235,7 @@ footer a{color:var(--lime)}
 .plsv-remove{margin-top:8px}
 @media(max-width:560px){#plMenu{right:12px}}
 </style>
-<!-- TOP LOGIN BAR (2026-11-22, Ramone: "login options on top of
+<!-- TOP LOGIN BAR (2026-11-22, the Owner: "login options on top of
      home page of pepperlists easy access") — the first thing on the
      page at every width. Signed out: Log in (opens the dedicated
      login page below) + Create account (the signup wizard). Signed
@@ -445,7 +445,7 @@ footer a{color:var(--lime)}
 <!-- WELCOME — shown once, right after a NEW account finishes signing
      up on this page (plRegister sets plJustRegistered; plEnterApp
      reveals this panel). It points the new customer at the things
-     Ramone named for sign-ups: connect accounts for selling and
+     the Owner named for sign-ups: connect accounts for selling and
      posting (Channel Connections), and the three purpose hubs —
      Sell, Post and Book. Returning sign-ins never see it. -->
 <style>
@@ -545,7 +545,7 @@ footer a{color:var(--lime)}
     <div id="plpOrders" style="margin-top:12px"></div>
   </div>
 </section>
-<!-- THREE PURPOSES — Ramone's structure (2026-11-17, superseding the
+<!-- THREE PURPOSES — the Owner's structure (2026-11-17, superseding the
      2026-11-16 two-category rule): everything inside Pepper Lists
      lives in one of three purpose hubs. SELL is for moving products,
      as an individual (photo listing flow) or a business (Advertise
@@ -1298,7 +1298,7 @@ input[type=file].plb-file{margin-top:5px;color:var(--muted);font-size:14px}
 .plt-appicons button:hover{background:rgba(255,255,255,.08)}
 </style>
 
-<!-- Pepper Lists small ad snippet (Ramone 2026-12-16): replaces the huge
+<!-- Pepper Lists small ad snippet (the Owner 2026-12-16): replaces the huge
      streaming player on THIS page only. Header + Menu bar stay; the embed
      player and its footer card are hidden here, original homepage flows. -->
 <style id="pl-small-ad-style">
@@ -2453,7 +2453,7 @@ document.addEventListener('click',function(ev){
   /* BOTH Menu triggers are exempt — the header button included. Before
      this fix the outside-click closer only knew the account-bar button,
      so the header Menu opened and closed again inside the same click
-     (Ramone report 2026-12-03: "Menu not working at top header"). */
+     (the Owner report 2026-12-03: "Menu not working at top header"). */
   if(ev.target&&ev.target.closest&&ev.target.closest('[data-plmenu-btn]')) return;
   plMenuToggle(false);
 });
@@ -3515,7 +3515,7 @@ function plAdsEsc(t){return String(t==null?'':t).replace(/</g,'&lt;').replace(/"
   function invite(){
     wall.innerHTML='<div class="plad-card"><img src="/api/v1/app/platform-images/flywheel-display-ad.webp" alt="Illustration: a Top Speed technician waving beside a blank display-ad card — your product could be advertised here" style="width:100%;height:auto;display:block;border-radius:12px;margin-bottom:14px" loading="lazy"><span class="plad-pill">AD</span><h3>Your product here</h3><p>Sell on Pepper Lists? Advertise it in this section and across Top Speed sites. Sign in, send your ad, and the Top Speed office reviews it before it goes live.</p><a class="btn small" href="https://pepperlists.com/#sign-in" onclick="return plOpenApp(event)">Advertise in Pepper Lists</a></div>';
   }
-  /* SPONSORED SLOT SYSTEM (Phase 1, 2026-11-27, Ramone's full phased
+  /* SPONSORED SLOT SYSTEM (Phase 1, 2026-11-27, the Owner's full phased
      plan): exactly ONE house slot — the first card — rotating Top
      Speed's own messages, followed by up to two office-approved
      customer ads. No banners, no stacked injectors: this wall is the
@@ -4029,7 +4029,7 @@ function pltHeroSearch(e){
   if(q) pltTurboSearch(q);
   return false;
 }
-/* Turbo AI Search (Ramone 2026-12-03): the hero search also runs the
+/* Turbo AI Search (the Owner 2026-12-03): the hero search also runs the
    universal engine — real listings stay in the feed below; this panel
    adds the AI answer plus the categorized local index (businesses,
    services, catalog products, information) with ZIP/city location. */
@@ -4400,10 +4400,10 @@ try{ var plWantListing=new URLSearchParams(location.search).get('listing'); if(p
 <script src="/speedy-widget.js" defer></script><script src="/layer2.js" defer></script><script src="/temp-password.js" defer></script>
 <script src="/speedy-guide.js" defer></script>
 <!-- TOP SPEED TYPE SYSTEM (Futuristic Font System 2026-11-16) -->
-<style>/* TOP SPEED TYPE SYSTEM — Futuristic Font System (Ramone font collection 2026-11-16) */ body{font-family:'Inter',system-ui,Arial,sans-serif} h1,h2,h3{font-family:'Manrope','Inter',sans-serif} .stat b,.stat strong,.kpi b,.kpi strong,.metric b,.metric strong,[class*='stat'] .num{font-family:'Space Mono',monospace}</style>
+<style>/* TOP SPEED TYPE SYSTEM — Futuristic Font System (Owner font collection 2026-11-16) */ body{font-family:'Inter',system-ui,Arial,sans-serif} h1,h2,h3{font-family:'Manrope','Inter',sans-serif} .stat b,.stat strong,.kpi b,.kpi strong,.metric b,.metric strong,[class*='stat'] .num{font-family:'Space Mono',monospace}</style>
 <script src="/shared/session-vault.js" defer></script><script src="/shared/account-switcher.js" defer></script><script src="/shared/pepper-master-gate.js" defer></script><script src="/shared/intake-form-shield.js" defer></script><script src="/shared/facebook-feed.js" defer></script>
 <script>
-/* MASTER PEPPER PRESENCE (2026-11-20, Ramone's directive: "every time
+/* MASTER PEPPER PRESENCE (2026-11-20, the Owner's directive: "every time
    I'm logged in app you must be there to assist me always"): Pepper
    Lists is a seller/customer surface — sellers and customers keep
    exactly what they have today — so the Ask Pepper bar mounts here
@@ -4731,7 +4731,7 @@ function plNtUnsubscribe(){
 </style>
 <script>window.TSOS_IQ_PROPERTY='TS-WEB-007';</script>
 <script src="/shared/intelligence-consent.js" defer></script>
-<!-- Pepper Lists original homepage restore (Ramone 2026-12-16): header+menu kept,
+<!-- Pepper Lists original homepage restore (the Owner 2026-12-16): header+menu kept,
      original full homepage below; interface panel lock overridden on this page only. -->
 <style id="pl-original-home">
 html.ts-interface,html.ts-interface body{height:auto!important;max-height:none!important;overflow-y:scroll!important;overflow-x:clip!important;overscroll-behavior:auto!important}
@@ -4744,7 +4744,7 @@ fix();setInterval(fix,800);
 if(window.MutationObserver&&document.body){new MutationObserver(function(){fix();}).observe(document.body,{attributes:true,attributeFilter:['inert','aria-hidden','class'],subtree:true});}})();
 </script>
 
-<!-- Pepper Lists only menu options (Ramone 2026-12-16): on THIS page the
+<!-- Pepper Lists only menu options (the Owner 2026-12-16): on THIS page the
      Menu dropdown lists Pepper Lists options only, not all Top Speed
      pages. Page-local override of the shared embed sheet; header/menu
      bar, small ad snippet and original homepage untouched. -->
