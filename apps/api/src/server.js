@@ -115,6 +115,7 @@ import navigatorRouter from './routes/navigator.js';
 import pepperConsoleRouter from './routes/pepperConsole.js';
 import interconnectRouter from './routes/interconnect.js';
 import interconnectExactRouter from './routes/interconnectExact.js';
+import applianceIntelligenceRouter from './routes/applianceIntelligence.js';
 import adPartnershipsRouter from './routes/adPartnerships.js';
 import speedPrintRouter from './routes/speedPrint.js';
 import applianceXRouter from './routes/applianceX.js';
@@ -333,6 +334,13 @@ app.use('/api/v1/twilio', express.urlencoded({ extended: false, limit: '16kb' })
 // (response_mode=form_post), so that path gets the same treatment.
 app.use('/api/v1/auth/apple', express.urlencoded({ extended: false, limit: '16kb' }));
 app.use('/api/v1/csp-report', express.json({ type: ['application/json','application/csp-report','application/reports+json'], limit: '32kb' }));
+// Appliance Intelligence (Area 148): the package's app.py reads the raw
+// request bytes itself (the declared Content-Length governs and the
+// Content-Type is ignored), so these paths get a raw parser before the
+// global JSON parser — same pattern as the Stripe/Resend webhooks above.
+// (Mount restored 2026-12-18: a concurrent push had wiped the import,
+// this parser and the mount from server.js after the build went live.)
+app.use('/api/v1/appliance-intelligence/api', express.raw({ type: () => true, limit: '2mb' }));
 // Top Speed 360 Media OS (Area 150, Ramone 2026-12-17): the supplied
 // package's app.py reads request bodies with Flask
 // request.get_json(silent=True) semantics (unparseable body -> {}),
@@ -567,6 +575,7 @@ app.use('/api/v1', navigatorRouter);
 app.use('/api/v1', pepperConsoleRouter);
 app.use('/api/v1', interconnectRouter);
 app.use('/api/v1', interconnectExactRouter);
+app.use('/api/v1', applianceIntelligenceRouter);
 // Ad Partnerships V5 (Area 149): private staff workspace; every route
 // is staff-gated inside the router (per-route gate only).
 app.use('/api/v1', adPartnershipsRouter);

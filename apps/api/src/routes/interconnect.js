@@ -62,7 +62,7 @@ router.get('/interconnect/os5/health', (req, res) => res.json({ data: {
   nodes: IC_NODES.length, statusCounts: icStatusCounts(),
   partners: 0, locations: 0, spend: 0,
   square: 'NOT_CONNECTED', authority: 'Service OS / Book OS — single authority',
-  codex: 'reference-only — never deployed',
+  codex: 'exact package live at /interconnect/ic (Ramone 2026-12-17); gated routes 401 until IC_TOKEN is set',
   note: IC_HONEST_STATE } }));
 router.get('/interconnect/os5/crosswalk', (req, res) => res.json({ data: {
   meta: IC_META, systems: IC_SYSTEMS, statusCounts: icStatusCounts(),

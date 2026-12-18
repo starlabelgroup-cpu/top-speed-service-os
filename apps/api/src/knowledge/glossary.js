@@ -159,4 +159,37 @@ export const GLOSSARY_PACK = [
       `Top Speed Group is the enterprise brand of Top Speed Appliance LLC — the umbrella over its divisions (Top Speed Services, Top Speed Digital, Service Setters, Top Speed Local, Appliance Plus Parts Supply as a partner network, Top Speed Network, Top Speed Logistics, and Top Speed Academy), all running on the one Service OS. Some divisions are still in development; services are provided by Top Speed Appliance LLC and vetted network partners.`,
     link: `${SITE}/group`,
   },
+  {
+    id: 'gloss-appliance-x',
+    topic: 'Appliance X — your records view in the app',
+    keywords: ['appliance x', 'my records', 'equipment passport', 'my estimates', 'my invoices', 'service history in the app'],
+    answer:
+      `Appliance X is the records view inside the customer app: an equipment passport for each of your appliances, plus your estimates, invoices, payments and receipts, warranty coverage and service history — all folded live from your one Service OS record, never a separate copy. Signed-in customers find it under "Appliance X — My Records" in Appliance Connect; property managers see their whole portfolio's records in Appliance Connect Pro.`,
+    link: `${SITE}/app`,
+  },
+  {
+    id: 'gloss-get-apps',
+    topic: 'Get Apps — every Top Speed app in one place',
+    keywords: ['get apps', 'download the app', 'app download', 'android app', 'qr code for the app', 'which app do i need'],
+    answer:
+      `The Get Apps page at topspeedserviceos.com/app-download lists every Top Speed app by door — Appliance Connect for customers, Appliance Connect Pro for homeowners and property managers, Appliance Pro for commercial accounts, and the team apps — each with a direct Android download (APK), a web-app link where one exists, and a QR code you can scan with your phone.`,
+    link: `${SITE}/app-download`,
+  },
+  {
+    id: 'gloss-top-speed-360',
+    topic: 'Top Speed 360 — the Top Speed media network',
+    keywords: ['top speed 360', 'speedy video', 'engage overdrive tv', 'appliance master', 'watch', 'videos', 'tv channel'],
+    answer:
+      `Top Speed 360 is Top Speed's own media network: nine channels — including Engage Overdrive TV, Speedy Video and Appliance Master — carrying repair know-how, how-tos and local programming. The catalog is still being built, so some channels have more to watch than others today. Watching is free; booking a repair always happens the usual way, here in chat, at topspeedserviceos.com/book, or at (844) 460-7038.`,
+    link: `${SITE}/top-speed-360`,
+  },
+  {
+    id: 'gloss-circle-flyers',
+    topic: 'Circle Flyers — the team behind our flyers',
+    keywords: ['circle flyers', 'flyer at my door', 'door hanger', 'who left this flyer', 'flyer delivery', 'top connect'],
+    answer:
+      `Circle Flyers is the field marketing team (run by Top Connect Services Marketing) that delivers Top Speed flyers and door hangers in South Florida neighborhoods. Every piece carries a QR code that opens the real Top Speed booking page, and each piece is registered in our Fly Book, so the flyer in your hand is a tracked, genuine Top Speed piece. Booking and payment always happen through the website, the app, or by phone — never at your door.`,
+    link: `${SITE}/fly-book`,
+  },
 ];
+
