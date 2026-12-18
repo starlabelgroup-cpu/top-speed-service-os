@@ -553,3 +553,19 @@ if(!goHash())activate(panels[0].name,false);
 window.__fpPanels=panels.map(function(p){return p.name;});window.__fpActivate=activate;renderList(qEl.value);
 window.__fpRegistryCount=REG.length;
 })();
+
+/* Tops Updates fleet footer (Area 153, Ramone 2026-12-18): every page
+   on the shared shell gets the Tops Updates embed, which streams Top
+   Speed's own house promotions into the footer placement (and any
+   explicit data-tops-updates slots). Additive only — it never touches
+   the header, menus or footer content; with no active footer promo it
+   renders nothing. Guarded so it can never break the shell. */
+(function () {
+  try {
+    if (window.__tuLoaded || document.querySelector('script[src*="tops-updates-embed"]')) return;
+    var s = document.createElement('script');
+    s.src = '/tops-updates-embed.js';
+    s.defer = true;
+    document.head.appendChild(s);
+  } catch (e) { /* Tops Updates is additive only */ }
+})();

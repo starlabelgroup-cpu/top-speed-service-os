@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tops Updates — Inner Promotions (Area 153) · Top Speed Service OS</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+:root{--navy:#0a1428;--navy2:#101f3a;--red:#e01a22;--red-d:#b30f16;--ink:#12233f;--mut:#5a6d87;--line:#d5e0ef;--gold:#ffd166;--ok:#1d9e6c}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f2f6fc;color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:18px 22px;border-bottom:5px solid var(--red)}
+header .kick{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+header h1{margin:4px 0 2px;font-size:26px}
+header p{margin:0;color:#c4d2e4;font-size:13.5px;max-width:900px;line-height:1.5}
+.checker{height:8px;background:repeating-conic-gradient(#0a1428 0% 25%,#fff 0% 50%) 0 0/16px 16px}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.stat b{font-size:24px;display:block}
+.stat span{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h2{margin:0 0 10px;font-size:17px}
+.card h3{margin:16px 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.promo{border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin-bottom:10px}
+.promo .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.promo b{font-size:15px}
+.pill{font-size:10.5px;font-weight:800;letter-spacing:.06em;border-radius:999px;padding:2px 9px;text-transform:uppercase}
+.pill.active{background:#e5f6ef;color:var(--ok);border:1px solid #a9dcc4}
+.pill.paused{background:#fff4d6;color:#8a6d1a;border:1px solid #e8d28a}
+.pill.archived{background:#eceff3;color:#5a6d87;border:1px solid #c9d2de}
+.pill.seed{background:#0a1428;color:var(--gold);border:1px solid #0a1428}
+.promo .meta{font-size:12.5px;color:var(--mut);margin-top:5px;line-height:1.55}
+.promo .acts{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
+button,.btn{font:600 13px Inter,system-ui,sans-serif;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 13px;cursor:pointer}
+button:hover{border-color:#9db6d8}
+button.primary,.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+button.primary:hover{background:var(--red-d)}
+button.dark{background:var(--navy);color:#fff;border-color:var(--navy)}
+label{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:12px 0 5px}
+input,select,textarea{width:100%;font:400 14px Inter,system-ui,sans-serif;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+textarea{resize:vertical;min-height:56px}
+.count{font-size:11.5px;color:var(--mut);font-weight:600;text-transform:none;letter-spacing:0}
+.count.over{color:var(--red)}
+.checks{display:flex;flex-wrap:wrap;gap:7px}
+.checks label{display:inline-flex;align-items:center;gap:6px;margin:0;padding:7px 11px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;text-transform:none;letter-spacing:0;color:var(--ink);cursor:pointer;background:#fff}
+.checks input{width:auto}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:6px}
+.lib figure{margin:0;border:2px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;background:#0a1428}
+.lib figure.sel{border-color:var(--red)}
+.lib img{width:100%;height:58px;object-fit:cover;display:block}
+.lib figcaption{font-size:10.5px;color:#c4d2e4;padding:4px 6px;line-height:1.3}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pv{background:#e8eef7;border:1px dashed #b9cbe4;border-radius:12px;padding:14px;display:flex;justify-content:center}
+.pv>div{width:100%}
+.note{font-size:12.5px;color:var(--mut);line-height:1.55}
+.warn{background:#fff8e1;border:1px solid #e8d28a;border-radius:10px;padding:9px 12px;font-size:12.5px;margin-top:10px;display:none}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+#signin{display:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center}
+#signin a{display:inline-block;margin-top:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:10px 20px;border-radius:9px}
+.err{background:#fdecec;border:1px solid #f2b8b5;color:#8c1d18;border-radius:10px;padding:9px 12px;font-size:13px;display:none;margin-bottom:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="kick">Top Speed Service OS · Area 153 · Staff only</div>
+  <h1>Tops Updates — Inner Promotions</h1>
+  <p>Top Speed&rsquo;s own promotional cards &amp; banners with images, streamed Google-style across our own surfaces: the homepage offer slot, the fleet footer on every platform, website, landing page and city page, portal slots, the app footer, and PulseStream display + video. House promos only — partner advertising lives in Flywheel (Area 145) and Ad Partnerships (Area 149). Counts are real recorded events; zeros are honest.</p>
+</header>
+<div class="checker"></div>
+<main>
+  <div id="signin"><h2>Staff sign-in required</h2><p class="note">Tops Updates is an internal system. Sign in with a staff account to manage promotions.</p><a href="/login">Sign in</a></div>
+  <div id="app" style="display:none">
+    <div class="err" id="err"></div>
+    <div class="stats" id="stats"></div>
+    <div class="grid">
+      <section class="card">
+        <h2>Promotions</h2>
+        <div id="list"></div>
+        <h3>Interconnect — AdStream · Ad Share · Flywheel</h3>
+        <div id="interconnect"></div>
+        <h3>FlyStream house feed</h3>
+        <p class="note" id="flyfeed"></p>
+        <h3>PulseStream advertiser placements (registered)</h3>
+        <div id="registry"></div>
+        <h3>Audit log</h3>
+        <div id="audit"></div>
+      </section>
+      <section class="card">
+        <h2 id="edTitle">New promotion</h2>
+        <form id="ed">
+          <label>Internal title</label>
+          <input id="f_title" placeholder="e.g. Spring fridge tune-up push">
+          <label>Eyebrow</label>
+          <input id="f_eyebrow" value="TOP SPEED OFFER">
+          <label>Brand line</label>
+          <input id="f_brand" value="TOP SPEED">
+          <label>Headline <span class="count" id="c_head"></span></label>
+          <input id="f_headline" maxlength="90" placeholder="One headline — Zillow tile spec is 25 chars">
+          <label>Supporting line <span class="count" id="c_sub"></span></label>
+          <textarea id="f_subline" maxlength="300" placeholder="One supporting line — Zillow tile spec is 70 chars"></textarea>
+          <label>CTA button text</label>
+          <input id="f_ctaText" value="Learn More" maxlength="40">
+          <label>CTA destination (HTTPS — the page itself, never a homepage hop)</label>
+          <input id="f_ctaUrl" placeholder="https://topspeedserviceos.com/super-booking">
+          <h3>Image</h3>
+          <div class="lib" id="lib"></div>
+          <label>…or image URL (HTTPS)</label>
+          <input id="f_imgUrl" placeholder="https://…">
+          <label>…or upload an image (max 4 MB)</label>
+          <input id="f_imgFile" type="file" accept="image/jpeg,image/png,image/gif,image/webp">
+          <label>Image alt text</label>
+          <input id="f_imgAlt" placeholder="Describe the image">
+          <h3>Video (PulseStream video placement only)</h3>
+          <label>Video URL — MP4, 16:9 or 9:16, real Top Speed media only</label>
+          <input id="f_vidUrl" placeholder="https://… .mp4">
+          <label>Poster image URL</label>
+          <input id="f_vidPoster" placeholder="https://…">
+          <label>Aspect</label>
+          <select id="f_vidAspect"><option value="16:9">16:9 landscape</option><option value="9:16">9:16 portrait</option></select>
+          <h3>Placements</h3>
+          <div class="checks" id="placements"></div>
+          <h3>Layouts</h3>
+          <div class="checks" id="layouts"></div>
+          <label>Priority (higher streams first)</label>
+          <input id="f_priority" type="number" min="0" max="1000" value="50">
+          <label>Starts (optional)</label>
+          <input id="f_starts" type="datetime-local">
+          <label>Ends (optional)</label>
+          <input id="f_ends" type="datetime-local">
+          <label>Only these surfaces (hostnames, comma-separated — blank = everywhere)</label>
+          <input id="f_surfaces" placeholder="">
+          <label>Exclude surfaces (hostnames, comma-separated)</label>
+          <input id="f_exclude" placeholder="">
+          <label>Target cities (names, comma-separated — blank = all 65 city pages)</label>
+          <input id="f_cities" placeholder="">
+          <label>Target counties (none checked = all)</label>
+          <div class="checks" id="f_counties"></div>
+          <div class="warn" id="warn"></div>
+          <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+            <button class="primary" type="submit" id="saveBtn">Save promotion</button>
+            <button type="button" id="resetBtn">New / clear</button>
+          </div>
+        </form>
+        <h3>Live preview</h3>
+        <div class="tabs" id="pvTabs"></div>
+        <div class="pv"><div id="pvHost"></div></div>
+        <p class="note">Previews render the exact embed layouts. Banner layouts truncate copy past the Zillow/Flywheel spec (headline 25, subheader 70) — the counters above keep you inside it.</p>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="/tops-updates-embed.js" data-footer="off" defer></script>
+<script>
+(function(){
+'use strict';
+var API='https://top-speed-service-os.vercel.app/api/v1';
+var state={admin:null,editing:null,pvLayout:'card'};
+function token(){ try { return localStorage.getItem('tsos_token') || ''; } catch(e){ return ''; } }
+function el(tag,cls,text){ var n=document.createElement(tag); if(cls)n.className=cls; if(text!=null)n.textContent=text; return n; }
+function api(path,method,body){
+  var headers={'Content-Type':'application/json'};
+  var t=token(); if(t) headers['Authorization']='Bearer '+t;
+  return fetch(API+path,{method:method||'GET',headers:headers,body:body?JSON.stringify(body):undefined})
+    .then(function(r){ return r.json().then(function(j){ return {status:r.status,j:j}; }); });
+}
+function showErr(msg){ var e=document.getElementById('err'); e.textContent=msg; e.style.display=msg?'block':'none'; }
+function fmtDT(v){ if(!v) return ''; var d=new Date(v); if(isNaN(d)) return ''; function p(n){return (n<10?'0':'')+n;} return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes()); }
+function toISO(v){ if(!v) return null; var d=new Date(v); return isNaN(d)?null:d.toISOString(); }
+
+function render(){
+  var a=state.admin; if(!a) return;
+  var stats=document.getElementById('stats'); stats.innerHTML='';
+  [['Promotions',a.totals.promos],['Active now',a.totals.active],['Impressions (recorded)',a.totals.impressions],['Clicks (recorded)',a.totals.clicks],['Placements',a.placements.length],['Layouts',a.layouts.length]].forEach(function(s){
+    var d=el('div','stat'); d.appendChild(el('b',null,String(s[1]))); d.appendChild(el('span',null,s[0])); stats.appendChild(d);
+  });
+  var list=document.getElementById('list'); list.innerHTML='';
+  if(!a.promos.length) list.appendChild(el('p','note','No promotions yet.'));
+  a.promos.slice().sort(function(x,y){return y.priority-x.priority;}).forEach(function(p){
+    var d=el('div','promo');
+    var top=el('div','top');
+    top.appendChild(el('b',null,p.headline));
+    top.appendChild(el('span','pill '+p.status,p.status));
+    if(p.seed) top.appendChild(el('span','pill seed','System seed'));
+    d.appendChild(top);
+    var meta=el('div','meta');
+    meta.textContent=(p.title||'')+' · '+(p.ctaText||'')+' → '+(p.ctaUrl||'')+' · placements: '+(p.placements||[]).join(', ')+' · layouts: '+(p.layouts||[]).join(', ')+' · priority '+p.priority+' · '+p.impressions+' impressions · '+p.clicks+' clicks'+(p.startsAt?(' · from '+p.startsAt.slice(0,10)):'')+(p.endsAt?(' · until '+p.endsAt.slice(0,10)):'');
+    d.appendChild(meta);
+    var acts=el('div','acts');
+    var edit=el('button',null,'Edit'); edit.type='button'; edit.addEventListener('click',function(){ loadEditor(p); });
+    acts.appendChild(edit);
+    if(p.status!=='active'){ var on=el('button',null,'Activate'); on.type='button'; on.addEventListener('click',function(){ setStatus(p,'active'); }); acts.appendChild(on); }
+    if(p.status==='active'){ var off=el('button',null,'Pause'); off.type='button'; off.addEventListener('click',function(){ setStatus(p,'paused'); }); acts.appendChild(off); }
+    if(p.status!=='archived'){ var ar=el('button',null,'Archive'); ar.type='button'; ar.addEventListener('click',function(){ setStatus(p,'archived'); }); acts.appendChild(ar); }
+    var pf=el('button',null,p.flywheelDraftId?('Flywheel draft linked ✓'):'Promote via Flywheel'); pf.type='button'; pf.addEventListener('click',function(){ promoteFlywheel(p); }); acts.appendChild(pf);
+    d.appendChild(acts);
+    list.appendChild(d);
+  });
+  document.getElementById('flyfeed').textContent='House promos stream into the FlyStream rotation via GET /tops-updates/flystream-feed — labelled HOUSE PROMO, tracked separately. FlyStream partners stay 0; the public FlyOS rotation count is unchanged.';
+  var ic=document.getElementById('interconnect'); ic.innerHTML='';
+  if(a.interconnect){
+    var cr=a.interconnect.adShareCredits||{};
+    var lines=[
+      'AdStream OS (Area 139) is the delivery layer: placements are registered in its serving pattern and the fleet embed reads through GET /adstream-os/tops-updates/feed; impressions/clicks ingest as channel "tops" events.',
+      'Ad Share credits (promotional, never cash): house impressions '+(cr.houseImpressions||0)+' · house clicks '+(cr.houseClicks||0)+' · partner events '+(cr.partnerEvents||0)+' · credits accrued '+(cr.creditsAccrued||0)+' — no credit rate adopted yet, so accounting counts events only.',
+      'Flywheel Advertising (Area 145) is the campaign engine: "Promote via Flywheel" on any promo creates a draft campaign there (office approval still required; no spend).'
+    ];
+    lines.forEach(function(t){ var par=el('p','note',t); par.style.margin='4px 0'; ic.appendChild(par); });
+  }
+  var reg=document.getElementById('registry'); reg.innerHTML='';
+  var tbl=el('table');
+  (a.pulsestreamRegistry||[]).forEach(function(r){
+    var tr=el('tr');
+    var td1=el('td'); td1.appendChild(el('b',null,r.name)); td1.appendChild(el('div','note',r.servingToday)); tr.appendChild(td1);
+    var td2=el('td',null, r.kind==='video' ? ('MP4 · '+(r.specs.aspectRatios||[]).join(' / ')+' · '+(r.specs.lengthsSeconds||[]).join('/')+'s (cap '+r.specs.maxLengthSeconds+'s) · muted autoplay · skip after '+r.specs.skippableAfterSeconds+'s · captions required') : ((r.specs.sizes||[]).join(' · ')));
+    tr.appendChild(td2);
+    var td3=el('td',null,'Advertisers '+r.advertisers+' · spend $'+r.spend); tr.appendChild(td3);
+    tbl.appendChild(tr);
+  });
+  reg.appendChild(tbl);
+  var au=document.getElementById('audit'); au.innerHTML='';
+  var at=el('table');
+  (a.audit||[]).slice(0,15).forEach(function(x){
+    var tr=el('tr');
+    tr.appendChild(el('td',null,(x.createdAt||'').replace('T',' ').slice(0,16)));
+    tr.appendChild(el('td',null,x.action));
+    tr.appendChild(el('td',null,x.actor||''));
+    at.appendChild(tr);
+  });
+  au.appendChild(at);
+  renderChecks(); renderLib(); renderPvTabs();
+}
+function promoteFlywheel(p){
+  showErr('');
+  var ctaOpts=['Book Service','Get Started','Learn More','Visit Website','Call Now'];
+  var body={
+    name:'[Tops Updates house promo] '+(p.title||p.headline),
+    objective:'website-traffic', placement:'native-card',
+    monthlyBudget:99,
+    creative:{ headline:p.headline, subheader:p.subline||'', cta:ctaOpts.indexOf(p.ctaText)>-1?p.ctaText:'Learn More', heroSize:'native-828x372', destination:p.ctaUrl },
+    destination:p.ctaUrl, location:{},
+    source:'tops-updates', sourcePromoId:p.id, sourceCtaText:p.ctaText,
+    note:'Promoted from Tops Updates (Area 153). PROPOSED budget at the native-card rate — draft only, office approval required, no spend, no launch.'
+  };
+  api('/super-ads/flywheel-ads/campaigns/draft','POST',body).then(function(r){
+    if(r.status!==201){ showErr('Flywheel refused the draft: '+((r.j&&r.j.error)||('HTTP '+r.status))); return; }
+    var draftId=r.j.data&&r.j.data.id;
+    api('/tops-updates/promos/'+p.id+'/promote-flywheel','POST',{draftId:draftId}).then(function(r2){
+      if(r2.status!==200){ showErr('Flywheel draft created ('+draftId+') but linking it here failed.'); return; }
+      load();
+    });
+  });
+}
+function setStatus(p,status){
+  api('/tops-updates/promos/'+p.id+'/status','POST',{status:status}).then(function(r){
+    if(r.status!==200){ showErr((r.j&&r.j.error)||'Status change failed'); return; }
+    load();
+  });
+}
+function checked(id){ return Array.prototype.map.call(document.querySelectorAll('#'+id+' input:checked'),function(i){return i.value;}); }
+function renderChecks(){
+  var a=state.admin; if(!a) return;
+  var pl=document.getElementById('placements'); pl.innerHTML='';
+  a.placements.forEach(function(p){
+    var l=el('label'); var i=document.createElement('input'); i.type='checkbox'; i.value=p.id; i.setAttribute('data-pl',p.id);
+    l.appendChild(i); l.appendChild(document.createTextNode(p.name)); pl.appendChild(l);
+  });
+  var ly=document.getElementById('layouts'); ly.innerHTML='';
+  a.layouts.forEach(function(p){
+    var l=el('label'); var i=document.createElement('input'); i.type='checkbox'; i.value=p.id; i.setAttribute('data-ly',p.id);
+    l.appendChild(i); l.appendChild(document.createTextNode(p.name)); ly.appendChild(l);
+  });
+  var ct=document.getElementById('f_counties'); ct.innerHTML='';
+  (a.counties||[]).forEach(function(cn){
+    var l=el('label'); var i=document.createElement('input'); i.type='checkbox'; i.value=cn;
+    l.appendChild(i); l.appendChild(document.createTextNode(cn)); ct.appendChild(l);
+  });
+}
+function renderLib(){
+  var a=state.admin; if(!a) return;
+  var lib=document.getElementById('lib'); lib.innerHTML='';
+  (a.library||[]).forEach(function(it){
+    var f=el('figure'); f.setAttribute('data-url',it.url);
+    var img=el('img'); img.src=it.url; img.alt=it.name; img.loading='lazy'; f.appendChild(img);
+    f.appendChild(el('figcaption',null,it.name));
+    f.addEventListener('click',function(){
+      document.getElementById('f_imgUrl').value=it.url;
+      Array.prototype.forEach.call(lib.children,function(c){c.classList.remove('sel');});
+      f.classList.add('sel'); preview();
+    });
+    lib.appendChild(f);
+  });
+}
+function draft(){
+  var imgUrl=document.getElementById('f_imgUrl').value.trim();
+  var vidUrl=document.getElementById('f_vidUrl').value.trim();
+  return {
+    title:document.getElementById('f_title').value.trim(),
+    eyebrow:document.getElementById('f_eyebrow').value.trim(),
+    brand:document.getElementById('f_brand').value.trim(),
+    headline:document.getElementById('f_headline').value.trim(),
+    subline:document.getElementById('f_subline').value.trim(),
+    ctaText:document.getElementById('f_ctaText').value.trim(),
+    ctaUrl:document.getElementById('f_ctaUrl').value.trim(),
+    image: imgUrl?{url:imgUrl,alt:document.getElementById('f_imgAlt').value.trim()}:null,
+    video: vidUrl?{url:vidUrl,poster:document.getElementById('f_vidPoster').value.trim()||null,aspect:document.getElementById('f_vidAspect').value}:null,
+  };
+}
+function renderPvTabs(){
+  var tabs=document.getElementById('pvTabs'); tabs.innerHTML='';
+  ['card','footer-banner','leaderboard','mobile-banner','medium-rectangle','skyscraper','video'].forEach(function(l){
+    var b=el('button',l===state.pvLayout?'on':null,l); b.type='button';
+    b.addEventListener('click',function(){ state.pvLayout=l; renderPvTabs(); preview(); });
+    tabs.appendChild(b);
+  });
+}
+function preview(){
+  if(!window.TopsUpdates) return;
+  var d=draft();
+  var host=document.getElementById('pvHost');
+  var wrap=document.createElement('div');
+  if(state.pvLayout==='leaderboard'||state.pvLayout==='footer-banner') wrap.style.width='100%';
+  else if(state.pvLayout==='card') wrap.style.maxWidth='560px';
+  host.innerHTML=''; host.appendChild(wrap);
+  window.TopsUpdates.preview(wrap,{headline:d.headline||'Your headline',subline:d.subline||'',eyebrow:d.eyebrow||'TOP SPEED OFFER',brand:d.brand||'TOP SPEED',ctaText:d.ctaText||'Learn More',ctaUrl:d.ctaUrl||'#',image:d.image,video:d.video},state.pvLayout==='video'?'video':state.pvLayout);
+  counters();
+}
+function counters(){
+  var h=document.getElementById('f_headline').value.length, s=document.getElementById('f_subline').value.length;
+  var ch=document.getElementById('c_head'), cs=document.getElementById('c_sub');
+  ch.textContent='— '+h+'/25 tile spec'; ch.className='count'+(h>25?' over':'');
+  cs.textContent='— '+s+'/70 tile spec'; cs.className='count'+(s>70?' over':'');
+}
+function loadEditor(p){
+  state.editing=p.id;
+  document.getElementById('edTitle').textContent='Edit promotion';
+  document.getElementById('f_title').value=p.title||'';
+  document.getElementById('f_eyebrow').value=p.eyebrow||'';
+  document.getElementById('f_brand').value=p.brand||'';
+  document.getElementById('f_headline').value=p.headline||'';
+  document.getElementById('f_subline').value=p.subline||'';
+  document.getElementById('f_ctaText').value=p.ctaText||'';
+  document.getElementById('f_ctaUrl').value=p.ctaUrl||'';
+  document.getElementById('f_imgUrl').value=p.image?p.image.url:'';
+  document.getElementById('f_imgAlt').value=p.image?(p.image.alt||''):'';
+  document.getElementById('f_vidUrl').value=p.video?p.video.url:'';
+  document.getElementById('f_vidPoster').value=p.video?(p.video.poster||''):'';
+  document.getElementById('f_vidAspect').value=p.video?(p.video.aspect||'16:9'):'16:9';
+  document.getElementById('f_priority').value=p.priority;
+  document.getElementById('f_starts').value=fmtDT(p.startsAt);
+  document.getElementById('f_ends').value=fmtDT(p.endsAt);
+  document.getElementById('f_surfaces').value=(p.surfaces||[]).join(', ');
+  document.getElementById('f_exclude').value=(p.excludeSurfaces||[]).join(', ');
+  document.getElementById('f_cities').value=(p.cities||[]).join(', ');
+  Array.prototype.forEach.call(document.querySelectorAll('#f_counties input'),function(i){ i.checked=(p.counties||[]).indexOf(i.value)>-1; });
+  Array.prototype.forEach.call(document.querySelectorAll('#placements input'),function(i){ i.checked=(p.placements||[]).indexOf(i.value)>-1; });
+  Array.prototype.forEach.call(document.querySelectorAll('#layouts input'),function(i){ i.checked=(p.layouts||[]).indexOf(i.value)>-1; });
+  preview();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function resetEditor(){
+  state.editing=null;
+  document.getElementById('edTitle').textContent='New promotion';
+  document.getElementById('ed').reset();
+  document.getElementById('f_eyebrow').value='TOP SPEED OFFER';
+  document.getElementById('f_brand').value='TOP SPEED';
+  preview();
+}
+function load(){
+  api('/tops-updates/admin').then(function(r){
+    if(r.status===401){ document.getElementById('signin').style.display='block'; document.getElementById('app').style.display='none'; return; }
+    if(r.status!==200||!r.j.data){ showErr('Could not load Tops Updates admin data.'); return; }
+    state.admin=r.j.data;
+    document.getElementById('app').style.display='block';
+    render(); preview();
+  }).catch(function(){ showErr('Could not reach the Tops Updates API.'); });
+}
+document.getElementById('ed').addEventListener('submit',function(ev){
+  ev.preventDefault(); showErr('');
+  var d=draft();
+  var body={
+    title:d.title, eyebrow:d.eyebrow, brand:d.brand, headline:d.headline, subline:d.subline,
+    ctaText:d.ctaText, ctaUrl:d.ctaUrl, image:d.image, video:d.video,
+    placements:checked('placements'), layouts:checked('layouts'),
+    priority:Number(document.getElementById('f_priority').value||50),
+    startsAt:toISO(document.getElementById('f_starts').value), endsAt:toISO(document.getElementById('f_ends').value),
+    surfaces:document.getElementById('f_surfaces').value.split(',').map(function(s){return s.trim();}).filter(Boolean),
+    excludeSurfaces:document.getElementById('f_exclude').value.split(',').map(function(s){return s.trim();}).filter(Boolean),
+    cities:document.getElementById('f_cities').value.split(',').map(function(s){return s.trim();}).filter(Boolean),
+    counties:checked('f_counties'),
+  };
+  var file=document.getElementById('f_imgFile').files[0];
+  function send(){
+    var path=state.editing?('/tops-updates/promos/'+state.editing):'/tops-updates/promos';
+    api(path,state.editing?'PATCH':'POST',body).then(function(r){
+      if(r.status!==200&&r.status!==201){ showErr((r.j&&r.j.error)||'Save failed'); return; }
+      var w=document.getElementById('warn');
+      var warns=(r.j.data&&r.j.data.specWarnings)||[];
+      if(warns.length){ w.style.display='block'; w.textContent='Saved with spec warnings: '+warns.join(' '); }
+      else w.style.display='none';
+      state.editing=r.j.data.promo.id;
+      load();
+    });
+  }
+  if(file){
+    var rd=new FileReader();
+    rd.onload=function(){ body.imageDataUrl=String(rd.result); body.imageAlt=d.image?d.image.alt:''; body.image=null; send(); };
+    rd.readAsDataURL(file);
+  } else send();
+});
+document.getElementById('resetBtn').addEventListener('click',resetEditor);
+['f_headline','f_subline','f_eyebrow','f_brand','f_ctaText','f_ctaUrl','f_imgUrl','f_vidUrl'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',preview);
+});
+document.getElementById('f_vidAspect').addEventListener('change',preview);
+load();
+})();
+</script>
+</body>
+</html>

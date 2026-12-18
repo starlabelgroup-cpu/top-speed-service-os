@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import crypto from 'node:crypto';
+import { TU_PULSESTREAM_REGISTRY, tuActivePromos, tuPublic } from '../data/topsUpdates.js';
 
 // PulseStream 5.0 — Ramone approved "Build PulseStream full" 2026-12-15.
 // Blueprint/code reference only. Florida-only publisher distribution of
@@ -38,6 +39,23 @@ router.get('/pulsestream/rotation', async (req, res) => {
 });
 router.get('/pulsestream/docs', (req, res) => { res.type('html').send('<h1>PulseStream API</h1><p>GET /api/v1/pulsestream/health connect catalog rotation. Admin writes require PULSESTREAM_ADMIN_KEY + PULSESTREAM_DATABASE_URL; gated 503 until configured. No paid inventory until publisher consent, domain verification, viewability, fraud and reconciliation pass.</p>'); });
 router.get('/pulsestream/dashboard', (req, res) => { if (!adminGate(req, res)) return; res.json({ ok: true, metrics: { impressions: null, clicks: null, conversions: null, revenue_cents: null }, note: 'Null until real recorded events exist. Scheduled slots are never impressions.' }); });
+// --- Advertiser-grade inventory (Ramone 2026-12-18 00:24 EST: "pulse
+// stream video and display ads built for advertisers like Amazon").
+// The PulseStream display + video placements are REGISTERED here and
+// in the Flywheel Advertiser Platform product list (Area 145) so the
+// existing advertiser systems can sell them — no second advertiser
+// system. Today PulseStream serves Top Speed HOUSE promos through
+// these slots via Tops Updates (Area 153). Advertisers 0, spend 0.
+router.get('/pulsestream/advertiser-placements', (req, res) => res.json({ ok: true, registry: TU_PULSESTREAM_REGISTRY, advertisers: 0, spend: 0, sellVia: ['Flywheel Advertiser Platform (Area 145)', 'Ad Partnerships (Area 149)'], note: 'House promos serve today; advertiser serving waits on signed agreement + office approval in those systems.' }));
+router.get('/pulsestream/house/display', (req, res) => {
+  const layout = String(req.query.layout || '');
+  const set = tuActivePromos({ placement: 'pulsestream-display', layout: layout || undefined });
+  res.json({ ok: true, kind: 'house', label: 'HOUSE PROMO — TOPS UPDATES', count: set.length, promos: set.map((p) => tuPublic(p, { placement: 'pulsestream-display' })) });
+});
+router.get('/pulsestream/house/video', (req, res) => {
+  const set = tuActivePromos({ placement: 'pulsestream-video', layout: 'video' }).filter((p) => p.video && p.video.url);
+  res.json({ ok: true, kind: 'house', label: 'HOUSE PROMO — TOPS UPDATES', count: set.length, promos: set.map((p) => tuPublic(p, { placement: 'pulsestream-video' })), note: set.length ? undefined : 'No house video spot yet — the slot renders nothing rather than fake footage. Staff add a real Top Speed video in Tops Updates (Area 153).' });
+});
 for (const name of ['publishers', 'placements', 'campaigns', 'events', 'conversions']) {
   router.get('/pulsestream/' + name, (req, res) => res.json({ ok: true, records: [], note: 'Empty until database gate is configured; nothing invented.' }));
   router.post('/pulsestream/' + name, (req, res) => {
