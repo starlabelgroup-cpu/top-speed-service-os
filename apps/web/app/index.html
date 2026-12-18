@@ -771,6 +771,33 @@ h3.sec::before{content:""; width:17px; height:12px; flex:none; background:repeat
           </div>
         </section>
 
+        <!-- ================= APPLIANCE X — MY RECORDS ================= -->
+        <section class="screen" id="scr-xrecords">
+          <h2 class="greet">Appliance X — My Records</h2>
+          <p class="sub">Your complete Top Speed record, powered by <b>Appliance X</b> — equipment passports, estimates, invoices, payments, warranties, service history, maintenance and recalls, folded live from your Service OS record. Only your records, only when you are signed in.</p>
+          <div class="card" id="xPass" style="padding-top:6px; padding-bottom:6px;">
+            <p class="sub" style="margin:8px 0;">Sign in (More tab) to open your Appliance X records.</p>
+          </div>
+          <h3 class="sec">Equipment passports</h3>
+          <div class="card" id="xEquip" style="padding-top:4px; padding-bottom:6px;">
+            <p class="sub" style="margin:8px 0;">Your appliance passports appear here once you are signed in.</p>
+          </div>
+          <h3 class="sec">Job records</h3>
+          <div class="card" id="xJobs" style="padding-top:4px; padding-bottom:6px;">
+            <p class="sub" style="margin:8px 0;">Estimates, invoices, payments, diagnostics and warranties for each job appear here once you are signed in.</p>
+          </div>
+          <h3 class="sec">The X record system</h3>
+          <div class="card" id="xTypes" style="padding-top:6px; padding-bottom:8px;">
+            <p class="sub" style="margin:6px 0;">Appliance X keeps 25 record types. Your live counts load with your records.</p>
+          </div>
+          <div class="card" style="margin-top:12px;">
+            <b style="font-size:15px;">The full X registry</b>
+            <p class="sub" style="margin:4px 0 10px;">Every Appliance X record type and its build status lives in the Appliance Intelligence registry. The staff record console itself is operator sign-in only.</p>
+            <a class="btn ghost" href="/appliance-intelligence/blueprint" style="display:inline-block; text-decoration:none;">Open the X registry</a>
+            <a class="btn ghost" href="/appliance-intelligence" style="display:inline-block; text-decoration:none; margin-left:8px;">Staff record console</a>
+          </div>
+        </section>
+
         <!-- ================= MORE ================= -->
         <section class="screen" id="scr-more">
           <h2 class="greet">Account</h2>
@@ -847,6 +874,7 @@ h3.sec::before{content:""; width:17px; height:12px; flex:none; background:repeat
           <h3 class="sec">Features</h3>
           <div class="card" style="margin-bottom:12px; padding-top:6px; padding-bottom:6px;">
             <button class="menu-row" onclick="showTab('garage')"><span class="m-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M4.5 9.8L12 4l7.5 5.8V20h-15z"/><path d="M8.2 20v-6.2h7.6V20"/><path d="M8.2 16.9h7.6"/><circle cx="12" cy="4" r="1.15" fill="#E94E5C" stroke="none"/></svg></span>My Garage<svg class="m-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+            <button class="menu-row" onclick="showTab('xrecords')"><span class="m-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M5 4.5h14V20H5z"/><path d="M8.4 9h7.2M8.4 12.4h7.2M8.4 15.8h4.4"/><circle cx="17.8" cy="17.6" r="1.15" fill="#E94E5C" stroke="none"/></svg></span>Appliance X — My Records<svg class="m-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
             <button class="menu-row" onclick="showTab('track')"><span class="m-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M5.5 6h13V20h-13z"/><path d="M5.5 9.8h13"/><path d="M8.6 12.8h.01M12 12.8h.01M15.4 12.8h.01" stroke-width="2.4"/><circle cx="8.6" cy="4.4" r="1.15" fill="#E94E5C" stroke="none"/><circle cx="15.4" cy="4.4" r="1.15" fill="#E94E5C" stroke="none"/></svg></span>My bookings<svg class="m-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
             <button class="menu-row" onclick="showTab('track')"><span class="m-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 21.2S5.8 15.6 5.8 10.6a6.2 6.2 0 1 1 12.4 0c0 5-6.2 10.6-6.2 10.6z"/><circle cx="12" cy="10.4" r="1.5" fill="#E94E5C" stroke="none"/></svg></span>Track my tech<svg class="m-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
             <button class="menu-row" onclick="showTab('speedy')"><span class="m-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 3l1.8 5.7 5.7 1.8-5.7 1.8L12 18l-1.8-5.7L4.5 10.5l5.7-1.8z"/><circle cx="12" cy="10.5" r="1.2" fill="#E94E5C" stroke="none"/></svg></span>Book with Speedy<svg class="m-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -1145,6 +1173,7 @@ function showTab(tab){
   document.getElementById('screens').scrollTop = 0;
   if(tab === 'track') renderTrack();
   if(tab === 'garage') loadGarage();
+  if(tab === 'xrecords') loadXRecords();
   if(tab === 'refer' && window.refLoad) window.refLoad();
   if(tab === 'more' && window.tsosPushInit) window.tsosPushInit();
   if(tab === 'more' && window.cofCheck) window.cofCheck();
@@ -1657,6 +1686,99 @@ function loadGarage(){
       if(list) list.innerHTML='<p class="sub" style="margin:10px 0;">Could not load your garage just now — try again in a moment.</p>';
     });
 }
+/* ============ APPLIANCE X — MY RECORDS ============
+   The X record view inside Appliance Connect (Ramone 2026-12-17).
+   Everything renders from GET /appliance-x/me, which folds the
+   signed-in customer's OWN Service OS records live — equipment
+   passports, estimates, invoices, payments, warranties, service
+   history, maintenance and recalls. X is the record view; Service
+   OS / Book OS stays the single authority, and no other customer's
+   record can appear here: the API answers own-records-only. */
+function xMoney(cents){ return '$'+(Number(cents||0)/100).toFixed(2); }
+function xDate(v){ return v?escC(String(v).slice(0,10)):''; }
+function loadXRecords(){
+  var pass=document.getElementById('xPass'), eq=document.getElementById('xEquip'), jobs=document.getElementById('xJobs'), types=document.getElementById('xTypes');
+  if(!cTok()){
+    if(pass) pass.innerHTML='<p class="sub" style="margin:8px 0;">Sign in (More tab) to open your Appliance X records — your passports, invoices and warranties live on your account.</p>';
+    if(eq) eq.innerHTML='<p class="sub" style="margin:8px 0;">Your appliance passports appear here once you are signed in.</p>';
+    if(jobs) jobs.innerHTML='<p class="sub" style="margin:8px 0;">Your job records appear here once you are signed in.</p>';
+    if(types) types.innerHTML='<p class="sub" style="margin:6px 0;">Appliance X keeps 25 record types. Sign in to see which ones already hold your records.</p>';
+    return;
+  }
+  if(pass) pass.innerHTML='<p class="sub" style="margin:8px 0;">Loading your records…</p>';
+  cFetch('/appliance-x/me')
+    .then(function(j){
+      var d=j.data||{};
+      var p=d.passport||{}, c=d.counts||{};
+      if(pass){
+        pass.innerHTML='<div class="hist" style="border-bottom:none;"><div><b>'+escC(p.name||'Your record')+'</b><span>'+escC(p.email||'')+(p.memberSince?(' · Customer since '+xDate(p.memberSince)):'')+'</span></div><span class="pill blue">Appliance X</span></div>' +
+          '<div style="font-size:13.5px; color:var(--mut); padding:2px 0 8px;">'+(c.equipment||0)+' appliance passport'+((c.equipment===1)?'':'s')+' · '+(c.jobs||0)+' job'+((c.jobs===1)?'':'s')+' · '+(c.invoices||0)+' invoice'+((c.invoices===1)?'':'s')+' · '+(c.receipts||0)+' receipt'+((c.receipts===1)?'':'s')+' · '+(c.warranties||0)+' warrant'+((c.warranties===1)?'y':'ies')+'</div>';
+      }
+      var eqs=d.equipment||[];
+      if(eq){
+        eq.innerHTML=eqs.length?eqs.map(function(e){
+          var meta=[e.brand,e.model,e.year?('· '+e.year):'',e.serial?('· S/N '+e.serial):''].filter(Boolean).join(' ');
+          var pp=e.passport||{};
+          var visits='<div style="font-size:13px; color:var(--mut); margin:2px 0 4px;">'+(pp.visitsForType?((pp.visitsForType)+' service visit'+((pp.visitsForType===1)?'':'s')+' on record'+(pp.lastServiceAt?(' · last '+xDate(pp.lastServiceAt)):'')):'No service visits recorded for this appliance yet.')+'</div>';
+          return '<div style="border-bottom:1px solid var(--line); padding:4px 0 8px;">' +
+            '<div class="hist" style="border-bottom:none;"><div><b>'+escC(e.type)+'</b><span>'+escC(meta||'Details on file')+'</span></div><span class="pill blue">Passport</span></div>' +
+            garageCareHtml({id:e.id, care:pp.care||{}}) + visits +
+            '</div>';
+        }).join(''):'<p class="sub" style="margin:10px 0;">No appliance passports yet — add your appliances in My Garage and each one gets its X passport here: care dates, warranty state, recalls and service visits.</p>';
+      }
+      var js=d.jobs||[];
+      if(jobs){
+        jobs.innerHTML=js.length?js.map(function(b){
+          var out='<div style="border-bottom:1px solid var(--line); padding:6px 0 10px;">' +
+            '<div class="hist" style="border-bottom:none;"><div><b>'+escC(b.appliance||'Appliance')+' — '+escC(b.issue||'Service')+'</b><span>'+xDate(b.createdAt)+(b.city?(' · '+escC(b.city)):'')+' · Ref '+escC(b.referenceCode||'')+'</span></div><span class="pill blue">'+escC(b.status||'')+'</span></div>';
+          if(b.diagnostic){
+            out+='<div style="font-size:13.5px; line-height:1.5; margin:4px 0;"><b>Diagnosis:</b> '+escC(b.diagnostic.confirmedFault||'Recorded')+(b.diagnostic.recommendedRepair?('<br><b>Recommended repair:</b> '+escC(b.diagnostic.recommendedRepair)):'')+'</div>';
+          }
+          if(b.estimate){
+            out+='<div style="font-size:13.5px; line-height:1.5; margin:4px 0;"><b>Estimate</b> ('+escC(b.estimate.kind||'REPAIR')+') — <b>'+xMoney(b.estimate.totalCents)+'</b>'+(b.estimate.decision?(' · '+escC(b.estimate.decision)):'')+'</div>';
+            if(b.parts&&b.parts.length){
+              out+='<div style="font-size:13px; color:var(--mut); line-height:1.5;">Parts: '+b.parts.map(function(pt){ return escC(pt.description)+' ×'+escC(pt.qty); }).join(' · ')+'</div>';
+            }
+          }
+          if(b.invoice){
+            out+='<div style="font-size:13.5px; line-height:1.5; margin:4px 0;"><b>Invoice</b> — <b>$'+Number(b.invoice.total||0).toFixed(2)+'</b> · '+escC(b.invoice.status||'')+((b.payments&&b.payments.balanceDueCents!=null)?(' · Balance due '+xMoney(b.payments.balanceDueCents)):'')+'</div>';
+          }
+          var pay=b.payments||{};
+          var payBits=[];
+          if(pay.summary&&pay.summary.diagnosticPaid) payBits.push('Diagnostic paid '+xMoney(pay.summary.amountCents));
+          (pay.receipts||[]).forEach(function(r){ payBits.push(escC(r.method||'Payment')+' '+xMoney(r.amountCents)+' · '+xDate(r.at)); });
+          (pay.cardPayments||[]).forEach(function(cp){ if(cp.status==='PAID') payBits.push('Card '+xMoney(cp.amountCents)+' · '+escC(cp.purpose||'')); });
+          if(payBits.length) out+='<div style="font-size:13px; color:var(--mut); line-height:1.5;">Payments: '+payBits.join(' · ')+'</div>';
+          var w=b.warranty||{};
+          if(w.topSpeed){
+            out+='<div style="font-size:13.5px; margin:4px 0;"><span style="background:'+(w.topSpeed.status==='ACTIVE'?'#E7F6EE':'#FDECEC')+'; color:'+(w.topSpeed.status==='ACTIVE'?'#12805C':'#B3261E')+'; padding:2px 8px; border-radius:99px; font-weight:700; font-size:12px;">Top Speed 90-day warranty '+(w.topSpeed.status==='ACTIVE'?'active':'expired')+'</span> until '+xDate(w.topSpeed.expiresAt)+'</div>';
+          }
+          (w.coverage||[]).forEach(function(cv){
+            out+='<div style="font-size:13px; color:var(--mut); line-height:1.5;">Coverage on file: '+escC(cv.provider||'')+(cv.policyNumber?(' · Policy '+escC(cv.policyNumber)):'')+(cv.expiresAt?(' · until '+xDate(cv.expiresAt)):'')+'</div>';
+          });
+          (w.claims||[]).forEach(function(cl){
+            out+='<div style="font-size:13px; color:var(--mut); line-height:1.5;">Warranty claim · '+escC(cl.status||'')+' · '+xDate(cl.createdAt)+'</div>';
+          });
+          if(b.media&&b.media.total){
+            out+='<div style="font-size:13px; color:var(--mut); margin:4px 0;">Job photos: '+b.media.total+' on record (before '+b.media.before+' · during '+b.media.during+' · after '+b.media.after+') — <a href="#" onclick="showTab(\'track\');return false;" style="color:var(--blue); font-weight:700;">open in Track My Tech</a></div>';
+          }
+          out+='</div>';
+          return out;
+        }).join(''):'<p class="sub" style="margin:8px 0;">No job records yet — book your first repair and your X record starts here: diagnosis, estimate, invoice, payments and your 90-day warranty, all on one record.</p>';
+      }
+      var ts=d.recordTypes||[];
+      if(types){
+        types.innerHTML='<p class="sub" style="margin:6px 0 8px;">The 25 Appliance X record types, and where yours stand:</p>'+ts.map(function(t){
+          var label=t.state==='records'?(t.count+' on your record'):(t.state==='elsewhere'?('Lives at '+escC(t.surface||'')): 'No records yet');
+          return '<span style="display:inline-block; background:var(--bg2,#F2F5F9); border:1px solid var(--line); border-radius:99px; padding:4px 10px; margin:0 6px 6px 0; font-size:12.5px;"><b>'+escC(t.type)+'</b> · '+label+'</span>';
+        }).join('');
+      }
+    })
+    .catch(function(){
+      if(pass) pass.innerHTML='<p class="sub" style="margin:8px 0;">Could not load your records just now — try again in a moment.</p>';
+    });
+}
+document.addEventListener('DOMContentLoaded', function(){ if(location.hash==='#xrecords') showTab('xrecords'); });
 function garageBook(type){
   showTab('speedy');
   var inp=document.getElementById('aspInput');

@@ -1317,8 +1317,8 @@ export const SYSTEM_MAP_AREAS = [
     url: '/app',
     purpose: 'The customer app: book, track your tech, talk to Speedy, and manage jobs from one place.',
     access: 'Customers',
-    actions: ['Book and track jobs', 'Talk to Speedy', 'Manage account and jobs', 'Get every Top Speed app at /app-download — the super-advanced Get Apps page: per-app QR codes, device-aware download buttons, door tabs and search'],
-    related: ['book', 'connect-pro'],
+    actions: ['Book and track jobs', 'Talk to Speedy', 'Manage account and jobs', 'Appliance X — My Records: your equipment passports, estimates, invoices, payments, warranties, service history and recalls, folded live from Service OS (GET /api/v1/appliance-x/me, signed-in, own records only)', 'Get every Top Speed app at /app-download — the super-advanced Get Apps page: per-app QR codes, device-aware download buttons, door tabs and search'],
+    related: ['book', 'connect-pro', 'appliance-intelligence'],
     keywords: ['appliance connect', 'customer app', 'the app', 'connect app'],
   },
   {
@@ -1330,7 +1330,7 @@ export const SYSTEM_MAP_AREAS = [
     purpose: 'The public website for the Appliance Connect app: features, the property-manager Pro mode, service areas, and the download doors (Android APK + the web app). The app itself lives at topspeedserviceos.com/app and in the Expo builds.',
     access: 'Public',
     actions: ['Download the Android app', 'Open the web app', 'Create a free account'],
-    related: ['customer-app', 'connect-pro'],
+    related: ['customer-app', 'connect-pro', 'appliance-intelligence'],
     keywords: ['appliance connect site', 'applianceconnect.app', 'applianceconnect.com', 'app website', 'download the app'],
   },
   {
@@ -1353,8 +1353,8 @@ export const SYSTEM_MAP_AREAS = [
     url: 'https://www.applianceconnectpro.com',
     purpose: 'Homeowners and property managers ONLY, behind a business login — a plain customer session never unlocks it. New accounts are created on the web portal first; the app is sign-in-only for existing accounts.',
     access: 'Homeowners + property managers (business login)',
-    actions: ['Portal sign-up (first step for new accounts)', 'Property managers run multi-unit work', 'PM rate card $45 diagnostic / $185 flat labor on the portal (this door only)', 'Get every Top Speed app at /app-download — the super-advanced Get Apps page: per-app QR codes, device-aware download buttons, door tabs and search'],
-    related: ['customer-app', 'appliance-pro'],
+    actions: ['Portal sign-up (first step for new accounts)', 'Property managers run multi-unit work', 'PM rate card $45 diagnostic / $185 flat labor on the portal (this door only)', 'Appliance X — Portfolio Records: properties, equipment passports per unit, service/warranty status and invoices across your own portfolio (GET /api/v1/appliance-x/portfolio, PM accounts only)', 'Get every Top Speed app at /app-download — the super-advanced Get Apps page: per-app QR codes, device-aware download buttons, door tabs and search'],
+    related: ['customer-app', 'appliance-pro', 'appliance-intelligence'],
     keywords: ['connect pro', 'appliance connect pro', 'property managers', 'homeowners', 'business login', 'pm portal'],
   },
   {
@@ -1988,8 +1988,8 @@ export const SYSTEM_MAP_AREAS = [
     url: '/appliance-intelligence',
     purpose: 'Ramone 2026-12-17: the Appliance Intelligence Codex + Blueprint (Versions 1-5) created EXACTLY as given under his build-exactly rule. The package reference implementation is ported mechanically 1:1 (contract proof 34/34 checks identical to the Python original; package unit tests 5/5 PASS, matching its TEST_RESULTS.txt): a 21-module record system (customers, equipment, cases, evidence, missions, agents, estimates, invoices, payments, documents, warranties, maintenance, video_sessions, approvals, parts, properties, service_requests, consents, workflows, partners, sensors) with integer-cent estimate/invoice totals, an event stream, and the package console at /appliance-intelligence. The blueprint registry at /appliance-intelligence/blueprint registers all 1,052 named items across Man (agents + modes), Fix (powered by Ask Speedy) and X (record system), the 2.0 agent operating environment, 3.0 personal agents/transactions/exchange, 4.0 engineering + business agents, Fix technologies, X + Continuum, portals/research/education, and 5.0 virtual workforce, Fix Studio, X financial, events/decisions/hardware and voice/factory/retail — each tracked implemented / tested / planned / blocked exactly as the package AGENTS.md requires (95 implemented as record scaffolding, 5 tested, 33 blocked, 919 planned; the blueprint itself declares all actual AI execution, live video, payment processing, OCR, sensor ingestion, multi-tenancy and production security unimplemented). Safety locks hold by the package own code: cases are created unverified with its safety notice (AI is never a verified diagnosis; safety-critical stays human), missions are created awaiting_review (no autonomous sends, spend or record changes — Autopilot/Monitor run approval-gated only), payments are unverified_record_only (no purchase, message or payment can execute; refunds stay human). Blueprint test prices and examples are carried as blueprint text only, never adopted — the locked price book governs. Book OS / Service OS remains the single authority: this surface writes nothing to Book OS, dispatch stays sort-only, and the blueprint X CRM / X Ledger items are flagged in the registry as a conflict for Ramone rather than built as a second authority. Storage is in-memory with the package exact SQLite table semantics (Vercel serverless has no persistent local file).',
     access: 'Public console + blueprint registry pages; API health public; every other API route behind the operator token (API_TOKEN env, the package own variable — 401 without it, exactly as app.py)',
-    actions: ['Open /appliance-intelligence — the package console (enter the operator token to connect)','Open /appliance-intelligence/blueprint — the full registry: every blueprint item with its implemented/tested/planned/blocked status','Check GET /api/v1/appliance-intelligence/health','Staff: set API_TOKEN on the API project to activate the record routes (the package refuses to run without it; no token is committed)'],
-    related: ['applianceman','interconnect-os','book-os','fly-book'],
+    actions: ['Open /appliance-intelligence — the package console (enter the operator token to connect)','Open /appliance-intelligence/blueprint — the full registry: every blueprint item with its implemented/tested/planned/blocked status','Check GET /api/v1/appliance-intelligence/health','Appliance X in the doors (Ramone 2026-12-17): signed-in customers see their X records in Appliance Connect (GET /api/v1/appliance-x/me) and property managers see portfolio X records in Connect Pro (GET /api/v1/appliance-x/portfolio) — both folded live from Service OS / Book OS records only; X stays a record view, never a second CRM','Staff: set API_TOKEN on the API project to activate the record routes (the package refuses to run without it; no token is committed)'],
+    related: ['applianceman','interconnect-os','book-os','fly-book','customer-app','connect-pro'],
     keywords: ['appliance intelligence','appliance man','appliance fix','appliance x','man fix x','agent network','blueprint registry','area 148'],
   },
   {

@@ -274,6 +274,12 @@ input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);bor
         </div>
         <div id="pmStmtBody" style="margin-top:12px;"><p>Pick a month and load your statement.</p></div>
       </div>
+      <div class="card" id="secPmX">
+        <h2>Appliance X — Portfolio Records</h2>
+        <p>Your portfolio in the Appliance X record system: every property, the equipment passports per unit, service, warranty and maintenance status, and the invoices of record — folded live from Service OS. Your portfolio only; the PM rate card on this door is unchanged.</p>
+        <div id="pmXBody" style="margin-top:12px;"><p>Loading your X records…</p></div>
+        <p style="margin-top:12px;">The full X record registry lives in <a href="/appliance-intelligence/blueprint">Appliance Intelligence</a>; the staff record console is operator sign-in only.</p>
+      </div>
     </div>
     <div class="card">
       <h2><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3 12.2l3.4-4A2 2 0 0 1 8.6 7.7l3 1 4.6-2.2a2 2 0 0 1 2.6.7L21 10.5a2 2 0 0 1-.4 2.4l-6.3 6a2.3 2.3 0 0 1-3.2 0l-1.5-1.5"/><path d="M9.6 15.8l1.7 1.7a1.6 1.6 0 0 0 2.3 0M11.8 13.6l1.5 1.5a1.6 1.6 0 0 0 2.3 0" stroke="#E8322E"/></svg> Refer &amp; Earn</h2>
@@ -1031,7 +1037,7 @@ function pmReqLine(r){
 }
 function pmBoot(){
   if(PM.booted) return; PM.booted=true;
-  pmLoadProps(); pmLoadQueue();
+  pmLoadProps(); pmLoadQueue(); pmLoadX();
   var now=new Date();
   var mEl=document.getElementById('pmStmtMonth');
   if(mEl && !mEl.value) mEl.value=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
@@ -1041,6 +1047,7 @@ function pmDenied(){
   document.getElementById('pmProps').innerHTML='<p>The portfolio console opens on property-manager accounts. Homeowner accounts keep the Speedy bulk form above — tell the office if you manage properties and need this turned on.</p>';
   document.getElementById('pmPending').innerHTML='<p>Property-manager accounts only.</p>';
   document.getElementById('pmAllRequests').innerHTML='';
+  var xb=document.getElementById('pmXBody'); if(xb) xb.innerHTML='<p>Appliance X portfolio records open on property-manager accounts only.</p>';
 }
 function pmLoadProps(){
   api('/pm/properties').then(function(j){
@@ -1238,6 +1245,47 @@ function pmBulkSubmit(){
     document.getElementById('pmBulkRows').innerHTML=''; pmBulkAddRow();
     pmLoadQueue(); pmLoadProps();
   }).catch(function(e){ m.textContent=''+e.message; m.className='msg err'; });
+}
+/* Appliance X — portfolio records (Ramone 2026-12-17). Folds the
+   PM's OWN portfolio from GET /appliance-x/portfolio: properties,
+   equipment passports per unit, job records with the invoice of
+   record, warranty state and totals. PM door only — the API answers
+   the same 403 as the rest of this console for non-PM accounts. */
+function pmXMoney(cents){ return '$'+(Number(cents||0)/100).toFixed(2); }
+function pmLoadX(){
+  var body=document.getElementById('pmXBody');
+  if(!body) return;
+  api('/appliance-x/portfolio').then(function(j){
+    var d=j.data||{}; var t=d.totals||{};
+    var props=d.properties||[];
+    if(!props.length){
+      body.innerHTML='<p>No X records yet — add properties and send your first requests, and the passports, job records and invoices build here automatically.</p>';
+      return;
+    }
+    var out='<p><b>'+props.length+' propert'+(props.length===1?'y':'ies')+'</b> · '+t.jobs+' job'+(t.jobs===1?'':'s')+' · invoiced '+pmXMoney(t.invoicedCents)+' · paid '+pmXMoney(t.paidCents)+' · balance due '+pmXMoney(t.balanceDueCents)+' · '+t.warrantiesActive+' active Top Speed warrant'+(t.warrantiesActive===1?'y':'ies')+'</p>';
+    out+=props.map(function(p){
+      var h='<div class="item"><b>'+esc(p.name)+'</b><br><span style="color:var(--muted)">'+esc(p.address||'')+(p.city?(' · '+esc(p.city)):'')+(p.zip?(' '+esc(p.zip)):'')+'</span>';
+      (p.equipmentPassports||[]).forEach(function(pp){
+        h+='<br><b>'+esc(pp.unitLabel)+'</b> — '+(pp.equipment||[]).map(function(e){
+          return esc(e.appliance)+' ('+e.services+' service'+(e.services===1?'':'s')+', last '+esc(String(e.lastServiceAt||'').slice(0,10))+(e.warranty?(', 90-day warranty '+esc(e.warranty.status.toLowerCase())+' until '+esc(String(e.warranty.expiresAt||'').slice(0,10))):'')+')';
+        }).join(' · ');
+      });
+      (p.jobs||[]).forEach(function(jb){
+        h+='<br><span style="color:var(--muted)">'+esc(jb.referenceCode||'')+'</span> · '+esc(jb.appliance||'')+(jb.unitLabel?(' · '+esc(jb.unitLabel)):'')+' · '+esc(jb.status||'')
+          +(jb.invoice?(' · invoice $'+Number(jb.invoice.total||0).toFixed(2)+' '+esc(jb.invoice.status||'')):' · no invoice yet')
+          +(jb.payments&&jb.payments.balanceDueCents!=null?(' · balance '+pmXMoney(jb.payments.balanceDueCents)):'')
+          +(jb.warranty&&jb.warranty.topSpeed?(' · 90-day warranty '+esc(jb.warranty.topSpeed.status.toLowerCase())):'');
+      });
+      if(!(p.jobs||[]).length) h+='<br><span style="color:var(--muted)">No job records yet for this property.</span>';
+      return h+'</div>';
+    }).join('');
+    var ts=d.recordTypes||[];
+    out+='<p style="margin-top:10px;">'+ts.filter(function(x){ return x.state==='records'; }).map(function(x){ return '<b>'+esc(x.type)+'</b> '+x.count; }).join(' · ')+'</p>';
+    body.innerHTML=out;
+    if(location.hash==='#xrecords'){ var sec=document.getElementById('secPmX'); if(sec) sec.scrollIntoView({behavior:'smooth', block:'start'}); }
+  }).catch(function(e){
+    body.innerHTML='<p>'+(String(e&&e.message||'').indexOf('property-manager accounts')>=0?'Appliance X portfolio records open on property-manager accounts only.':'Could not load your X records just now — try again in a moment.')+'</p>';
+  });
 }
 function pmLoadStmt(){
   var month=document.getElementById('pmStmtMonth').value;

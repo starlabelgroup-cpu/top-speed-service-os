@@ -116,6 +116,7 @@ import pepperConsoleRouter from './routes/pepperConsole.js';
 import interconnectRouter from './routes/interconnect.js';
 import interconnectExactRouter from './routes/interconnectExact.js';
 import adPartnershipsRouter from './routes/adPartnerships.js';
+import applianceXRouter from './routes/applianceX.js';
 import media360Router from './routes/media360.js';
 import managementRouter from './routes/management.js';
 import marketingSeoRouter from './routes/marketingSeo.js';
@@ -561,6 +562,10 @@ app.use('/api/v1', interconnectExactRouter);
 // Ad Partnerships V5 (Area 149): private staff workspace; every route
 // is staff-gated inside the router (per-route gate only).
 app.use('/api/v1', adPartnershipsRouter);
+// Appliance X (Area 148 record system) in the Connect + Connect Pro
+// doors: read-only record views folded from Service OS / Book OS;
+// every route carries its own per-route gate inside the router.
+app.use('/api/v1', applianceXRouter);
 app.use('/api/v1', media360Router);
 app.use('/api/v1', managementRouter);
 app.use('/api/v1', marketingSeoRouter);
