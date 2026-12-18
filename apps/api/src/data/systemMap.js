@@ -47,7 +47,7 @@ export const SYSTEM_MAP_AREAS = [
   /* ------------------------- Command & Consoles ------------------------- */
   {
     id: 'applianceman',
-    name: 'ApplianceMan',
+    name: 'Appliance Manager',
     group: 'Command & Consoles',
     location: 'topspeedserviceos.com/applianceman',
     url: '/applianceman',
@@ -57,7 +57,7 @@ export const SYSTEM_MAP_AREAS = [
     accessRoles: ['COMPANY_ADMIN', 'COMPANY_OWNER', 'PLATFORM_ADMIN'],
     actions: ['Open every console from the sidebar', 'Issue, reset and revoke Speedy Verify codes (Speedy Verify panel)', 'Master controls and platform links'],
     related: ['turbo-boss', 'oversight', 'speedy-verify', 'navigator', 'ai-search-manager'],
-    keywords: ['applianceman', 'owner console', 'command center', 'master controls', 'hub', 'main console'],
+    keywords: ['applianceman', 'appliance manager', 'owner console', 'command center', 'master controls', 'hub', 'main console'],
   },
   {
     id: 'ai-search-manager',
@@ -65,7 +65,7 @@ export const SYSTEM_MAP_AREAS = [
     group: 'Command & Consoles',
     location: 'topspeedserviceos.com/ai-search-manager',
     url: '/ai-search-manager',
-    purpose: 'The workstation console for every AI search in the Service OS (the Owner, 2026-12-03): the Turbo AI Powered Search corpus and provider roster with true statuses, the Super Speedy AI knowledge base and task tools, the Pepper Lists catalog and connector registry, upload connectors that push database records (products, services, businesses, places, people, things, parts) into the live searches, and the activity feed every surface flows back into. Connected from the ApplianceMan dashboard.',
+    purpose: 'The workstation console for every AI search in the Service OS (the Owner, 2026-12-03): the Turbo AI Powered Search corpus and provider roster with true statuses, the Super Speedy AI knowledge base and task tools, the Pepper Lists catalog and connector registry, upload connectors that push database records (products, services, businesses, places, people, things, parts) into the live searches, and the activity feed every surface flows back into. Connected from the Appliance Manager dashboard.',
     access: 'Staff (workstation roles)',
     accessLabel: 'STAFF ONLY',
     accessRoles: ['COMPANY_ADMIN', 'COMPANY_OWNER', 'PLATFORM_ADMIN', 'DISPATCHER'],
@@ -641,7 +641,7 @@ export const SYSTEM_MAP_AREAS = [
     id: 'work-time',
     name: 'Work Time Account Access',
     group: 'Accounts & Access',
-    location: 'topspeedserviceos.com/work-time-access (entry links in ApplianceMan + Turbo Boss, owner session only)',
+    location: 'topspeedserviceos.com/work-time-access (entry links in Appliance Manager + Turbo Boss, owner session only)',
     url: '/work-time-access',
     purpose: 'Where the Master issues accounts for every platform and app: create the account for any of the 9 surfaces, choose its password, and see the exact 2-step defaults before issuing. Employee accounts (setters, managers, providers/techs) get a permanent employee number (TS-1001, TS-1002, …) minted automatically; new staff, business, PM and advertiser accounts start unverified and wait for a Speedy Verify code, and Layer 2 is on for every new account. Flywheel AI Advertising lives here too: advertiser accounts and the agency\'s Flywheel Marketing Manager accounts are issued with the same abilities and 2-step defaults as every other surface. The page also carries the Master\'s Access Directory: 21 internal doors + 11 external dashboards.',
     access: 'Master only (COMPANY_OWNER)',
@@ -655,7 +655,7 @@ export const SYSTEM_MAP_AREAS = [
     id: 'speedy-verify',
     name: 'Speedy Verify — Access Codes',
     group: 'Accounts & Access',
-    location: 'ApplianceMan → Speedy Verify panel (topspeedserviceos.com/applianceman#sec-verify)',
+    location: 'Appliance Manager → Speedy Verify panel (topspeedserviceos.com/applianceman#sec-verify)',
     url: '/applianceman#sec-verify',
     purpose: 'The Master\'s access-code system: an 8-digit code per account, entered after the password at sign-in. Codes are stored hashed and shown once, when issued. Revoking a code denies sign-in immediately; 5 wrong tries lock code entry for 15 minutes.',
     access: 'Master only (COMPANY_OWNER)',
@@ -707,7 +707,7 @@ export const SYSTEM_MAP_AREAS = [
     group: 'Command & Consoles',
     location: 'topspeedserviceos.com/workstation-x',
     url: '/workstation-x',
-    purpose: 'The executive desktop launcher: every application and console as a tile grid in the manual’s order — Navigator, ApplianceMan, Service OS, Book OS, Setters, Dispatchers, Field Pro, Network Pro, Ignition, CRM, SpeedStock and the rest — with the universal system search (Ctrl + K) answering from the same system map as the Navigator. Tiles open the live consoles; systems the manual names that have no live console yet are badged SPECIFICATION and open their System Map entry here instead.',
+    purpose: 'The executive desktop launcher: every application and console as a tile grid in the manual’s order — Navigator, Appliance Manager, Service OS, Book OS, Setters, Dispatchers, Field Pro, Network Pro, Ignition, CRM, SpeedStock and the rest — with the universal system search (Ctrl + K) answering from the same system map as the Navigator. Tiles open the live consoles; systems the manual names that have no live console yet are badged SPECIFICATION and open their System Map entry here instead.',
     access: 'All staff',
     actions: ['Open any console from the tile grid', 'Search applications, files and commands (Ctrl + K)', 'Follow SPECIFICATION tiles to their System Map entry'],
     related: ['navigator', 'applianceman', 'os-directory'],
@@ -1007,7 +1007,7 @@ export const SYSTEM_MAP_AREAS = [
     group: 'Marketing, Media & Ads',
     location: 'topspeedserviceos.com/flywheel',
     url: '/flywheel',
-    purpose: 'The Flywheel AI Advertising system: the mini banner that renders approved ads across the platform\'s surfaces. Nothing renders until a campaign is approved in Ad Studio. The manager consoles (Turbo Boss, ApplianceMan, Oversight) carry the Flywheel doors — Marketing OS, Ad Studio and the Advertiser Console — and Flywheel accounts (advertisers and the agency\'s marketing managers) are issued in Work Time Account Access with the same abilities as every other account.',
+    purpose: 'The Flywheel AI Advertising system: the mini banner that renders approved ads across the platform\'s surfaces. Nothing renders until a campaign is approved in Ad Studio. The manager consoles (Turbo Boss, Appliance Manager, Oversight) carry the Flywheel doors — Marketing OS, Ad Studio and the Advertiser Console — and Flywheel accounts (advertisers and the agency\'s marketing managers) are issued in Work Time Account Access with the same abilities as every other account.',
     access: 'Staff',
     actions: ['Check what the banner is running', 'Follow campaign state from Ad Studio'],
     related: ['ad-studio', 'advertiser-console', 'streaming-ads'],
@@ -1988,7 +1988,7 @@ export const SYSTEM_MAP_AREAS = [
     url: '/appliance-intelligence',
     purpose: 'the Owner 2026-12-17: the Appliance Intelligence Codex + Blueprint (Versions 1-5) created EXACTLY as given under his build-exactly rule. The package reference implementation is ported mechanically 1:1 (contract proof 34/34 checks identical to the Python original; package unit tests 5/5 PASS, matching its TEST_RESULTS.txt): a 21-module record system (customers, equipment, cases, evidence, missions, agents, estimates, invoices, payments, documents, warranties, maintenance, video_sessions, approvals, parts, properties, service_requests, consents, workflows, partners, sensors) with integer-cent estimate/invoice totals, an event stream, and the package console at /appliance-intelligence. The blueprint registry at /appliance-intelligence/blueprint registers all 1,052 named items across Man (agents + modes), Fix (powered by Ask Speedy) and X (record system), the 2.0 agent operating environment, 3.0 personal agents/transactions/exchange, 4.0 engineering + business agents, Fix technologies, X + Continuum, portals/research/education, and 5.0 virtual workforce, Fix Studio, X financial, events/decisions/hardware and voice/factory/retail — each tracked implemented / tested / planned / blocked exactly as the package AGENTS.md requires (95 implemented as record scaffolding, 5 tested, 33 blocked, 919 planned; the blueprint itself declares all actual AI execution, live video, payment processing, OCR, sensor ingestion, multi-tenancy and production security unimplemented). Safety locks hold by the package own code: cases are created unverified with its safety notice (AI is never a verified diagnosis; safety-critical stays human), missions are created awaiting_review (no autonomous sends, spend or record changes — Autopilot/Monitor run approval-gated only), payments are unverified_record_only (no purchase, message or payment can execute; refunds stay human). Blueprint test prices and examples are carried as blueprint text only, never adopted — the locked price book governs. Book OS / Service OS remains the single authority: this surface writes nothing to Book OS, dispatch stays sort-only, and the blueprint X CRM / X Ledger items are flagged in the registry as a conflict for the Owner rather than built as a second authority. Storage is in-memory with the package exact SQLite table semantics (Vercel serverless has no persistent local file). PRODUCTION NOTE (verified 2026-12-18): the router mount was wiped from server.js by a concurrent push after the build had verified live, and has been restored on main (import + path-scoped raw parser + mount, exactly as the build staged them); the production API answers 404 for these routes until the API project promotes a current deployment — the fleet-wide API promotion stall (remedy: the API project deployment log in Vercel).',
     access: 'Public console + blueprint registry pages; API health public; every other API route behind the operator token (API_TOKEN env, the package own variable — 401 without it, exactly as app.py)',
-    actions: ['Open /appliance-intelligence — the package console (enter the operator token to connect)','Open /appliance-intelligence/blueprint — the full registry: every blueprint item with its implemented/tested/planned/blocked status','Check GET /api/v1/appliance-intelligence/health','Appliance X in the doors (the Owner 2026-12-17): signed-in customers see their X records in Appliance Connect (GET /api/v1/appliance-x/me) and property managers see portfolio X records in Connect Pro (GET /api/v1/appliance-x/portfolio) — both folded live from Service OS / Book OS records only; X stays a record view, never a second CRM','Staff: set API_TOKEN on the API project to activate the record routes (the package refuses to run without it; no token is committed)','App web portals (the Owner 2026-12-18): /appliance-man — Appliance Man staff app portal (staff sign-in state, Pepper Agent chat door)','/appliance-fix — Appliance Fix public customer portal (working Ask Speedy chat + photo diagnosis on /speedy/chat + /speedy/diagnose, booking hand-off to /super-booking)','/appliance-x — Appliance X customer portal (signed-in records from GET /api/v1/appliance-x/me; honest signed-out state)'],
+    actions: ['Open /appliance-intelligence — the package console (enter the operator token to connect)','Open /appliance-intelligence/blueprint — the full registry: every blueprint item with its implemented/tested/planned/blocked status','Check GET /api/v1/appliance-intelligence/health','Appliance X in the doors (the Owner 2026-12-17): signed-in customers see their X records in Appliance Connect (GET /api/v1/appliance-x/me) and property managers see portfolio X records in Connect Pro (GET /api/v1/appliance-x/portfolio) — both folded live from Service OS / Book OS records only; X stays a record view, never a second CRM','Staff: set API_TOKEN on the API project to activate the record routes (the package refuses to run without it; no token is committed)','App web portals (the Owner 2026-12-18): /appliance-man — Appliance Manager staff app portal (staff sign-in state, Pepper Agent chat door)','/appliance-fix — Appliance Fix public customer portal (working Ask Speedy chat + photo diagnosis on /speedy/chat + /speedy/diagnose, booking hand-off to /super-booking)','/appliance-x — Appliance X customer portal (signed-in records from GET /api/v1/appliance-x/me; honest signed-out state)'],
     related: ['applianceman','interconnect-os','book-os','fly-book','customer-app','connect-pro'],
     keywords: ['appliance intelligence','appliance man','appliance fix','appliance x','man fix x','agent network','blueprint registry','area 148'],
   },
@@ -2089,7 +2089,7 @@ export const SYSTEM_HOWTOS = [
     areaId: 'work-time',
     keywords: ['issue account', 'create account', 'new employee account', 'new staff account', 'add an employee', 'add employee', 'onboard', 'employee number', 'give someone access', 'new login'],
     steps: [
-      'Sign in as the Master and open Work Time Account Access (/work-time-access) — the entry links are in ApplianceMan and Turbo Boss, visible to the owner session only.',
+      'Sign in as the Master and open Work Time Account Access (/work-time-access) — the entry links are in Appliance Manager and Turbo Boss, visible to the owner session only.',
       'Choose "Create account" and pick the surface the person belongs to: Service Setter, Manager, Provider, Business, Property Manager, Commercial (Appliance Pro), Customer, Advertiser (Flywheel AI Advertising), or Flywheel Marketing Manager.',
       'Enter their name and email, and choose the password yourself (10+ characters) — it is stored scrypt-hashed and never shown or logged. The form shows the exact 2-step defaults that will apply before you issue.',
       'Employee accounts (Service Setters, Managers, Providers/Techs) are minted a permanent employee number (TS-1001, TS-1002, …) automatically — it is never reused. Customers, business, PM, advertiser and Flywheel marketing manager accounts do not get employee numbers.',
@@ -2104,7 +2104,7 @@ export const SYSTEM_HOWTOS = [
     areaId: 'speedy-verify',
     keywords: ['issue verify code', 'issue a code', 'reset verify code', 'speedy verify code', 'access code', 'new code', 'employee locked out', 'code not working', 'unverified account'],
     steps: [
-      'Sign in as the Master and open ApplianceMan (/applianceman), then the Speedy Verify panel (sidebar → Speedy Verify).',
+      'Sign in as the Master and open Appliance Manager (/applianceman), then the Speedy Verify panel (sidebar → Speedy Verify).',
       'Find the account — new staff and business accounts waiting for a code are listed there as unverified.',
       'Choose Issue code. The 8-digit code is shown ONCE — give it to the account holder right away; it is stored hashed and cannot be viewed again.',
       'To fix a lost or shared code, choose Reset in the same panel: the old code dies and a new one is shown once.',
@@ -3516,7 +3516,7 @@ const STAFF_CONSOLE_URLS = new Set([
  * tooling (API gateway docs), the SpeedBoard and PulseStream publisher
  * systems, the display-ads library, and the account-system entries
  * (Layer 2, multi-account sessions). In customer-facing directories they
- * are staff-side; their menu home is the workstation console (ApplianceMan
+ * are staff-side; their menu home is the workstation console (Appliance Manager
  * All Platform Links + the System Navigator staff directory above). The
  * staff map and the staff directory payload are untouched. */
 const CUSTOMER_MENU_EXCLUDED_IDS = new Set([

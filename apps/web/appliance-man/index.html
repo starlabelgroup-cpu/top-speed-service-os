@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Appliance Man — Staff App Portal · Top Speed</title>
-<meta name="description" content="Appliance Man web portal: the field agent's command app — Pepper Agent full AI chat, agents, missions and the live workstation, behind the staff sign-in.">
+<title>Appliance Manager — Staff App Portal · Top Speed</title>
+<meta name="description" content="Appliance Manager web portal: the field agent's command app — Pepper Agent full AI chat, agents, missions and the live workstation, behind the staff sign-in.">
 <meta name="theme-color" content="#060D1D">
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,7 +59,7 @@
   <div class="wrap topbar">
     <a href="https://topspeedserviceos.com/" aria-label="Top Speed home"><img class="logo" src="/logo-header.jpg" alt="Top Speed"></a>
     <nav class="topnav">
-      <a href="https://topspeedserviceos.com/applianceman">ApplianceMan console</a>
+      <a href="https://topspeedserviceos.com/applianceman">Appliance Manager console</a>
       <a href="https://topspeedserviceos.com/navigator">System Map</a>
       <a href="https://topspeedserviceos.com/app-download">Get Apps</a>
       <a class="cta" href="https://topspeedserviceos.com/book-os">Book OS</a>
@@ -69,9 +69,9 @@
 
 <main class="wrap">
   <div class="hero">
-    <div class="kicker">Appliance Man · Staff App</div>
+    <div class="kicker">Appliance Manager · Staff App</div>
     <h1>The agent's command app, on the web.</h1>
-    <p class="lede">Appliance Man is the staff field console: command home, the agent roster, missions, the workspace — and now the Pepper Agent with full AI chat for every appliance repair need. This portal is staff-only, behind the same Service OS sign-in as the workstation.</p>
+    <p class="lede">Appliance Manager is the staff field console: command home, the agent roster, missions, the workspace — and now the Pepper Agent with full AI chat for every appliance repair need. This portal is staff-only, behind the same Service OS sign-in as the workstation.</p>
   </div>
 
   <section>
@@ -80,14 +80,14 @@
       <div class="r" id="gateText">One moment while this portal checks the sign-in on this device.</div>
       <div class="row" id="gateRow" style="display:none">
         <a class="b" href="/sign-in?next=/appliance-man">Staff sign-in</a>
-        <a class="c" href="https://topspeedserviceos.com/applianceman">Open the ApplianceMan console</a>
+        <a class="c" href="https://topspeedserviceos.com/applianceman">Open the Appliance Manager console</a>
       </div>
     </div>
   </section>
 
   <section>
     <h2>Inside the app</h2>
-    <p class="sub">The same surfaces the Appliance Man app carries — the web console holds the full workstation; the app holds the field kit.</p>
+    <p class="sub">The same surfaces the Appliance Manager app carries — the web console holds the full workstation; the app holds the field kit.</p>
     <div class="grid">
       <a class="card" href="https://topspeedserviceos.com/applianceman#sec-pepper-chat">
         <span class="badge live">NEW · FULL AI</span>
@@ -106,7 +106,7 @@
       </a>
       <a class="card" href="https://topspeedserviceos.com/app-download">
         <span class="badge staff">GET THE APP</span>
-        <div class="nm">Appliance Man for Android</div>
+        <div class="nm">Appliance Manager for Android</div>
         <div class="ds">The install page carries the current build, its QR code and every other Top Speed app.</div>
       </a>
     </div>
@@ -114,7 +114,7 @@
 
   <section>
     <h2>Staff doors</h2>
-    <p class="sub">Signed-in staff surfaces the Man agent works through. All of them ask for the staff session — nothing here is public.</p>
+    <p class="sub">Signed-in staff surfaces the Appliance Manager works through. All of them ask for the staff session — nothing here is public.</p>
     <div class="grid">
       <a class="card" href="https://topspeedserviceos.com/book-os"><div class="nm">Book OS</div><div class="ds">Bookings, dispatch and the job board.</div></a>
       <a class="card" href="https://topspeedserviceos.com/navigator"><div class="nm">System Map · Navigator</div><div class="ds">Every platform, its purpose and who can open it.</div></a>
@@ -126,7 +126,7 @@
 
 <footer>
   <div class="wrap">
-    Appliance Man is a staff app of Top Speed Appliance. Customers are never shown staff surfaces — the customer front door is <a href="https://topspeedserviceos.com/app">Appliance Connect</a>. Mon–Fri 8am–7pm.
+    Appliance Manager is a staff app of Top Speed Appliance. Customers are never shown staff surfaces — the customer front door is <a href="https://topspeedserviceos.com/app">Appliance Connect</a>. Mon–Fri 8am–7pm.
   </div>
 </footer>
 
@@ -138,7 +138,7 @@
   try { token = localStorage.getItem('tsos_token'); } catch (e) { token = null; }
   function signedOut(){
     $('gateTitle').textContent = 'Staff sign-in required';
-    $('gateText').textContent = 'This portal and the Pepper Agent chat run on your Top Speed staff session. Sign in with the same account you use on the ApplianceMan workstation — Speedy Verify and Layer 2 apply exactly as they do there.';
+    $('gateText').textContent = 'This portal and the Pepper Agent chat run on your Top Speed staff session. Sign in with the same account you use on the Appliance Manager workstation — Speedy Verify and Layer 2 apply exactly as they do there.';
     $('gateRow').style.display = 'flex';
   }
   if (!token) { signedOut(); return; }
@@ -149,10 +149,10 @@
     var u = (j && j.user) || {};
     var name = [u.firstName, u.lastName].filter(Boolean).join(' ') || u.email || 'staff';
     $('gateTitle').textContent = 'Signed in — welcome back';
-    $('gateText').textContent = 'This device holds a staff session for ' + name + '. The Pepper Agent chat is live in the console — open it below, or use the Pepper tab in the Appliance Man app.';
+    $('gateText').textContent = 'This device holds a staff session for ' + name + '. The Pepper Agent chat is live in the console — open it below, or use the Pepper tab in the Appliance Manager app.';
     var row = $('gateRow');
     row.innerHTML = '<a class="b" href="https://topspeedserviceos.com/applianceman#sec-pepper-chat">Open Pepper Agent chat</a>' +
-      '<a class="c" href="https://topspeedserviceos.com/applianceman">Open the ApplianceMan console</a>';
+      '<a class="c" href="https://topspeedserviceos.com/applianceman">Open the Appliance Manager console</a>';
     row.style.display = 'flex';
   }).catch(signedOut);
 })();
