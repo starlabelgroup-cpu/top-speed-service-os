@@ -1,5 +1,5 @@
 /* Top Speed — Pepper Master Gate (2026-11-20).
-   Ramone's directive: "every time I'm logged in app you must be
+   the Owner's directive: "every time I'm logged in app you must be
    there to assist me always with anything due your title and the
    builder of the system."
 

@@ -1,12 +1,12 @@
 /**
- * Live Service Listings — catalog (PT-228, Ramone directive 2026-11-29).
+ * Live Service Listings — catalog (PT-228, Owner directive 2026-11-29).
  *
  * The public listings exchange layer of the Top Speed Ecosystem
  * (Live Search 3.0 blueprint §02/§13, Broward pilot first). Everything
  * here is a REAL record: the service catalog the business actually
  * offers (the same services indexed by Turbo AI Powered Search), the
  * coverage the booking matcher actually serves (config/serviceAreas.js),
- * and the price book Ramone set (2026-11-26/27). No invented prices,
+ * and the price book the Owner set (2026-11-26/27). No invented prices,
  * ratings, providers, or coverage — provider cards are read live from
  * the Provider table by the route, never seeded here.
  */

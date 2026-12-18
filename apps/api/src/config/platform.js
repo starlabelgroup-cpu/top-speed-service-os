@@ -74,7 +74,7 @@ export function voiceConfig() {
  * Center REVIEW catalog entry carries). The Google review URL is
  * different: Google issues it inside the Business Profile ("Ask for
  * reviews" short link) and it exists nowhere else — it is read from
- * the GOOGLE_REVIEW_URL env var and stays null until Ramone provides
+ * the GOOGLE_REVIEW_URL env var and stays null until the Owner provides
  * the real link, so no message ever carries an invented Google URL.
  * The feedback page is the private "tell the office first" path.
  */

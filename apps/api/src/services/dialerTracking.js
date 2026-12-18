@@ -1,5 +1,5 @@
 // ─── Dialer tracking (Speedy.io tracking system, added 2026-12-04) ────────
-// Ramone sent the dialer.io "Leads dialed instantly" board and directed:
+// the Owner sent the dialer.io "Leads dialed instantly" board and directed:
 // "Add tracking system in dialer." This is that board, on real records:
 //
 //   Lead · Arrived · Status (attempt state) · Next attempt
@@ -11,7 +11,7 @@
 // the Twilio ISV + legal gates clear). When the dialer activates, it
 // writes the same events automatically and this board needs no change.
 //
-// Cadence (platform default, Ramone can change it):
+// Cadence (platform default, the Owner can change it):
 //   attempt 1 — due the moment the lead arrives
 //   attempt 2 — 2 hours after attempt 1
 //   attempt 3 — next day at 11:00 AM ET

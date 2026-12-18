@@ -8,7 +8,7 @@
   "orientation": "portrait",
   "theme_color": "#0A265C",
   "background_color": "#071A3D",
-  "description": "Ramone's rule: an account holder can go anywhere in the platforms while staying signed in \u2014 to any account, and any number of accounts at the same time \u2014 with no security risks and no conflicts. Each browser keeps a session vault: one entry per signed-in account, entered only when a final sign-in to",
+  "description": "the Owner's rule: an account holder can go anywhere in the platforms while staying signed in \u2014 to any account, and any number of accounts at the same time \u2014 with no security risks and no conflicts. Each browser keeps a session vault: one entry per signed-in account, entered only when a final sign-in to",
   "icons": [
     {
       "src": "/icon-192.png",

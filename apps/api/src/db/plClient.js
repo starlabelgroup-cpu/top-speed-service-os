@@ -1,7 +1,7 @@
 import { DATABASE_ENABLED, db } from './client.js';
 
 /**
- * Pepper Lists database access (2026-11-21, Ramone's directive:
+ * Pepper Lists database access (2026-11-21, the Owner's directive:
  * "Pepperlists should have own database on Top Speed service OS
  * server").
  *

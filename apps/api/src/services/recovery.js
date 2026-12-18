@@ -1,5 +1,5 @@
 // ─── Customer Recovery (PT-319) ────────────────────────────────────────────
-// Adopted from the Top Speed Customer Recovery OS starter (Ramone approved
+// Adopted from the Top Speed Customer Recovery OS starter (the Owner approved
 // adoption into the Service OS, 2026-12-04) — its models and logic, rebuilt
 // on the ONE connected record: recovery candidates are scored from the real
 // CRM connections and booking history, never a parallel customer store.
@@ -123,6 +123,6 @@ export function recoveryBoard() {
     bySource,
     consentRecords: consentEvents().length,
     suppressionRecords: suppressionEvents().length,
-    rules: 'Scores are explainable and every candidate requires human review. Unknown consent is ineligible; a high score never overrides contact restrictions. Outreach happens only on Ramone\u2019s approval, per lead.',
+    rules: 'Scores are explainable and every candidate requires human review. Unknown consent is ineligible; a high score never overrides contact restrictions. Outreach happens only on the Owner\u2019s approval, per lead.',
   };
 }

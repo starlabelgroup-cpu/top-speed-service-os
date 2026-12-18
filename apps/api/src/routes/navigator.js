@@ -43,13 +43,13 @@ router.get('/navigator/map', ...staffOnly, (req, res) => {
   return res.json({ data: systemMapPayload() });
 });
 
-/* The Service OS Portal's Platform Directory (Ramone, 2026-11-20:
+/* The Service OS Portal's Platform Directory (the Owner, 2026-11-20:
  * "/portal must be the platform directory for all platforms"). Public
  * by design — it is the ecosystem's front-door index — and safe by
  * construction: portalDirectoryPayload() projects only the public-safe
  * fields off the same system map. It grants nothing: every door it
  * lists keeps its own gate. */
-/* Audience filter (Ramone, 2026-12-18): anonymous and customer
+/* Audience filter (the Owner, 2026-12-18): anonymous and customer
  * callers get the customer-platform projection only — staff-tier
  * areas are not in the payload at all. A caller presenting a valid
  * staff session (STAFF_ROLES) gets the full projection exactly as

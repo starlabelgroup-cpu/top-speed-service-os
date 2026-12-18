@@ -1,5 +1,5 @@
 /**
- * Top Speed Appliances — product feed builder (2026-11-28, Ramone
+ * Top Speed Appliances — product feed builder (2026-11-28, the Owner
  * directive: connect topspeedappliances.com to Google Merchant Center /
  * Google Shopping and Facebook Commerce / Marketplace).
  *
@@ -14,7 +14,7 @@
  *    correct treatment for used goods without a GTIN.
  *  - Every product is a pre-owned appliance: condition is always "used".
  *  - No shipping price is stated here: shipping is configured at the
- *    Merchant Center / Commerce account level (Ramone's nationwide
+ *    Merchant Center / Commerce account level (the Owner's nationwide
  *    shipping decision, 2026-11-28), never invented per product.
  */
 

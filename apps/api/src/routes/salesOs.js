@@ -92,7 +92,7 @@ router.get('/sales-os/catalog/:id', async (req, res, next) => {
 });
 
 // ─── Public: order placement ────────────────────────────────────────
-// The customer door (Ramone's 2026-11-21 rule): no account, no
+// The customer door (the Owner's 2026-11-21 rule): no account, no
 // office approval — a shopper orders on the spot. Items are
 // validated against ACTIVE products + stock and priced from the
 // database by the service; the response carries the saved order and

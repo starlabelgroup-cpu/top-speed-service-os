@@ -10,7 +10,7 @@ import { PL_DB_AVAILABLE, plDb } from './plClient.js';
  * Invariants enforced here:
  *  - a row is born QUEUED — nothing in this repo (or anywhere in the
  *    server) posts to Facebook; Pepper executes queued rows through
- *    the owner's connected Facebook account behind Ramone's
+ *    the owner's connected Facebook account behind the Owner's
  *    per-listing approval, and staff record the real outcome;
  *  - the only transitions are QUEUED → POSTED (with the real
  *    Facebook listing URL) and QUEUED → FAILED (with the real

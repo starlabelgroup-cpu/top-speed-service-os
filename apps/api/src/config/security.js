@@ -28,7 +28,7 @@ export const ROLES = {
 };
 
 /**
- * Media OS Content Creator / Publisher accounts (2026-11-19, Ramone's
+ * Media OS Content Creator / Publisher accounts (2026-11-19, the Owner's
  * order): an EXTERNAL account family like advertisers and business/PM
  * accounts — never staff. A creator works only inside the Media OS
  * creator workspace (routes/mediaOs.js /media-os/creator/*), on their
@@ -48,7 +48,7 @@ export const CREATOR_ROLES = [ROLES.CONTENT_CREATOR];
 
 /**
  * Marketing-platform roles (Advertiser Console, added 2026-11-10): the
- * advertising industry accounts Ramone opens the flywheel to — advertisers
+ * advertising industry accounts the Owner opens the flywheel to — advertisers
  * who run campaigns with Top Speed, marketing managers, and developers.
  * These roles are SELF-SERVE at signup (like CUSTOMER): they grant access
  * to the holder's own console and channel connections only, never to staff
@@ -63,14 +63,14 @@ export const PUBLIC_SELF_SERVE_ROLES = [ROLES.CUSTOMER, ...MARKETING_ROLES];
  * Roles that operate the platform day to day — the staff gates on Book OS,
  * video, commercial, flywheel, bookings, and integration routes. The
  * COMPANY_OWNER and COMPANY_ADMIN roles belong here: the owner runs the
- * consoles personally. (Launch bug, found 2026-11-10 from Ramone's own
+ * consoles personally. (Launch bug, found 2026-11-10 from the Owner's own
  * sign-in: every staff gate listed only DISPATCHER + PLATFORM_ADMIN, so
  * the owner got "Insufficient role" from his own Book OS.)
  */
 export const STAFF_ROLES = [ROLES.DISPATCHER, ROLES.COMPANY_ADMIN, ROLES.COMPANY_OWNER, ROLES.PLATFORM_ADMIN];
 
 /**
- * Manager tier (2026-11-18, Ramone's order): ApplianceMan, Finance,
+ * Manager tier (2026-11-18, the Owner's order): ApplianceMan, Finance,
  * Oversight and the Remote Manager are MANAGER ONLY — Service Setters
  * (DISPATCHER) no longer enter them. This set mirrors the Turbo Boss
  * page gate exactly (MANAGERS in apps/web/turbo-boss/index.html:
@@ -81,7 +81,7 @@ export const STAFF_ROLES = [ROLES.DISPATCHER, ROLES.COMPANY_ADMIN, ROLES.COMPANY
 export const MANAGER_ROLES = [ROLES.COMPANY_ADMIN, ROLES.COMPANY_OWNER, ROLES.PLATFORM_ADMIN];
 
 /**
- * Ad Specialist (2026-11-19, Ramone's directive): the staff-class
+ * Ad Specialist (2026-11-19, the Owner's directive): the staff-class
  * account for Top Speed's own ad specialists — the people who RUN the
  * advertising (Google Search/Display/retargeting, Facebook ads, SEO,
  * and the in-house Flywheel system) from the marketing workstations:

@@ -1,4 +1,4 @@
-// Top Speed Media Kit platform (Ramone 2026-12-17) — Slickdeals/Allrecipes-style
+// Top Speed Media Kit platform (the Owner 2026-12-17) — Slickdeals/Allrecipes-style
 // placements + audience + seasonal + partner directory, Zillow Elevate-style
 // campaign manager with location targeting. Honest analytics only.
 // Mounted at shared /api/v1 — per-route gates only, NO unscoped auth.
@@ -13,7 +13,7 @@ const persistent = !!process.env.MEDIA_KIT_DATABASE_URL;
 const store = Object.fromEntries(MK_MODULES.map((m) => [m, []]));
 const gates = ['MEDIA_KIT_DATABASE_URL persistence (records in memory until set)',
   'Signed partner/advertiser agreement + verified domain before external serving',
-  'GA/Search Console/Bing analytics unreadable until Ramone sign-in — no audience numbers claimed',
+  'GA/Search Console/Bing analytics unreadable until the Owner sign-in — no audience numbers claimed',
   'Verified viewability + fraud prevention before impression billing',
   'Stripe/settlement before paid campaigns or payouts',
   'Push/email/social placements consent + per-post approval gated; Facebook reconnect required',

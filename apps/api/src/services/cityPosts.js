@@ -13,7 +13,7 @@ import { createStreamPost } from './facebookOs.js';
  * same createStreamPost path as every other stream post (the repo
  * forces DRAFT); nothing here approves, schedules, or publishes —
  * each post still moves through the lifecycle by staff action and
- * Ramone's per-post approval, exactly like the series queue.
+ * the Owner's per-post approval, exactly like the series queue.
  */
 export async function ingestCityPosts(actorId) {
   const generated = buildCityPosts();

@@ -1,6 +1,6 @@
 // ─── SpeedStock Pro routes (PT-382, 2026-12-08) ───────────────────
 // The standalone console API for SpeedStock Pro Parts, the house
-// parts division of Parts Supply OS (surface approved by Ramone
+// parts division of Parts Supply OS (surface approved by the Owner
 // 2026-12-08 as PT-381 flag F1).
 //
 // READ-ONLY by construction: SpeedStock Pro is a consumer of the

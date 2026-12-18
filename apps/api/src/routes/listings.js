@@ -1,5 +1,5 @@
 /**
- * Live Service Listings — public routes (PT-228, Ramone directive
+ * Live Service Listings — public routes (PT-228, Owner directive
  * 2026-11-29; Live Search 3.0 blueprint §02/§07 target contracts on the
  * Service OS stack).
  *

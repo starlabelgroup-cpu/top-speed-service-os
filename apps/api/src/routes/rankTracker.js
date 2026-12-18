@@ -1,4 +1,4 @@
-// City Rank Tracker — staff door (P-142 / D-122, Ramone approved
+// City Rank Tracker — staff door (P-142 / D-122, the Owner approved
 // 2026-12-13 17:21 EST, APR-20261213-009).
 //
 //   GET /rank-tracker/entries -> { data: RANK_TRACKER_DATA } (staff only)

@@ -115,7 +115,7 @@
 
   /* Conversion event (2026-11-20): every booking surface calls this
      once the Service OS has accepted a booking, so the measurement
-     layer (Google Tag Manager / gtag, whenever Ramone connects one)
+     layer (Google Tag Manager / gtag, whenever the Owner connects one)
      sees one consistent event with the booking reference. A no-op
      beyond the dataLayer push itself — no tag is loaded by this. */
   window.TSOSBookingSubmitted = function (referenceCode) {

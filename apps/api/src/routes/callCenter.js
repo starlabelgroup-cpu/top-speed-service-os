@@ -1,11 +1,11 @@
 // ─── Call Center routes (PT-322 slice: the Speedy.io dialer home) ─────────
 // Staff-gated. Status + the dialer TRACKING board (added 2026-12-04 at
-// Ramone's direction from the dialer.io board): every lead with its
+// the Owner's direction from the dialer.io board): every lead with its
 // arrival time, attempt state and next-attempt time. Attempts are logged
 // by staff today (the office calls from its own phones); there is
 // deliberately NO dial endpoint while telephony is DISABLED — a call
 // action appears here only when the Twilio ISV + legal gates have
-// cleared and Ramone activates it. When it does, the dialer writes the
+// cleared and the Owner activates it. When it does, the dialer writes the
 // same DIALER_ATTEMPT events this board reads.
 import { Router } from 'express';
 import { authenticate, requireCompany, requireRole } from '../middleware/auth.js';

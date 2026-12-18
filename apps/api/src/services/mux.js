@@ -1,6 +1,6 @@
 /**
  * Mux — video infrastructure adapter for Media OS / Engage Overdrive TV
- * (Ramone directive 2026-11-30: "Integrate with Mux — I'll make account";
+ * (Owner directive 2026-11-30: "Integrate with Mux — I'll make account";
  * Mux is the Master Blueprint's first-named primary video provider).
  *
  * Raw REST over fetch (api.mux.com), no SDK dependency, matching the

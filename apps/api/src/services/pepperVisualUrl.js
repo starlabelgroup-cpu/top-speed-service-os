@@ -1,7 +1,7 @@
 /**
  * Pepper Visuals — URL + key helpers (2026-11-23).
  *
- * Ramone's directive: "add pepper image graphic visuals to every
+ * the Owner's directive: "add pepper image graphic visuals to every
  * in-house ads by flywheel." Every in-house ad — Ads OS stream
  * items, Campaign Engine records, engine-queued Facebook OS
  * drafts — carries the URL of a designed Pepper graphic rendered

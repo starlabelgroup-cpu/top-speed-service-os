@@ -35,7 +35,7 @@ export function suggestProviders(booking, { limit = 5 } = {}) {
         provider.serviceCities.includes(area) ? `Serves the ${area} area` : 'Service-area review required',
       ],
     }))
-    // Ramone directive 2026-11-30: the score gate is ABOLISHED. Every active
+    // Owner directive 2026-11-30: the score gate is ABOLISHED. Every active
     // provider is a candidate; matchScore ranks the list, it never excludes.
     .sort((a, b) => b.matchScore - a.matchScore)
     .slice(0, limit);
@@ -83,7 +83,7 @@ export function approveDispatch(booking, providerId, approvedBy) {
   );
 
   if (!assignment) {
-    // Dispatcher manual assign — Ramone directive 2026-11-30: the
+    // Dispatcher manual assign — Owner directive 2026-11-30: the
     // proposed-only lockout is ABOLISHED. Any active provider on the roster
     // can be assigned directly, even when the matcher proposed nobody; the
     // assignment is created on the spot and approved below.

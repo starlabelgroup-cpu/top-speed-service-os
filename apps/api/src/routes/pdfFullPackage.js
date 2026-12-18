@@ -1,4 +1,4 @@
-// PDF Full Package (Ramone 2026-12-16): full package for everything with
+// PDF Full Package (the Owner 2026-12-16): full package for everything with
 // PDF received. Additive only — existing platforms untouched, nothing
 // removed. Catalog public; blueprint section bodies + records staff-gated.
 // Mounted at shared /api/v1 — per-route gates only, NO unscoped auth.

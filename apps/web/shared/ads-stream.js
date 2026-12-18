@@ -13,7 +13,7 @@
  *
  * Honesty rules baked in, same as the Facebook feed include:
  *  - the stream serves POSTED records only — posts Pepper actually
- *    published behind Ramone's approval, recorded with their real
+ *    published behind the Owner's approval, recorded with their real
  *    facebook.com URLs;
  *  - when no ad post has been posted yet, this renders NOTHING
  *    (no section, no placeholder, no invented posts);

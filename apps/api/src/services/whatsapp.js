@@ -7,7 +7,7 @@ import { PLATFORM_CONSTANTS } from '../config/platform.js';
  * (channel 'whatsapp', delivered by services/senders.js through the
  * Meta WhatsApp Cloud API). It ships behind the OWNER flag
  * `whatsappEnabled` in the notification settings — default OFF — and
- * additionally needs Ramone's Meta WhatsApp setup in the API
+ * additionally needs the Owner's Meta WhatsApp setup in the API
  * environment before anything can send:
  *
  *   WHATSAPP_PHONE_NUMBER_ID — the WhatsApp Business phone number id
@@ -17,7 +17,7 @@ import { PLATFORM_CONSTANTS } from '../config/platform.js';
  *   WHATSAPP_API_BASE        — optional override (drills/stubs)
  *   WHATSAPP_API_VERSION     — optional Graph API version pin
  *
- * Activation is therefore two honest steps, both Ramone's: create the
+ * Activation is therefore two honest steps, both the Owner's: create the
  * Meta WhatsApp Business account + approve the message templates
  * below in Meta's console (Meta requires template approval before a
  * business-initiated message may send), then flip the owner flag in
@@ -55,7 +55,7 @@ export function whatsappConfig() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Utility template catalog — the exact bodies Ramone submits to Meta */
+/* Utility template catalog — the exact bodies the Owner submits to Meta */
 /* for approval. Parameters are positional ({{1}}, {{2}}, …) and are  */
 /* filled from recorded facts by the builders below. The rendered     */
 /* `text` twin is what the Notifications console shows staff — the    */

@@ -2,7 +2,7 @@ import { Router } from 'express';
 import crypto from 'node:crypto';
 import { TU_PULSESTREAM_REGISTRY, tuActivePromos, tuPublic } from '../data/topsUpdates.js';
 
-// PulseStream 5.0 — Ramone approved "Build PulseStream full" 2026-12-15.
+// PulseStream 5.0 — the Owner approved "Build PulseStream full" 2026-12-15.
 // Blueprint/code reference only. Florida-only publisher distribution of
 // the 139-flyer FlyOS rotation. Prospects only: no agreements, none
 // serving, no impressions/revenue invented. Scoped paths only.
@@ -39,7 +39,7 @@ router.get('/pulsestream/rotation', async (req, res) => {
 });
 router.get('/pulsestream/docs', (req, res) => { res.type('html').send('<h1>PulseStream API</h1><p>GET /api/v1/pulsestream/health connect catalog rotation. Admin writes require PULSESTREAM_ADMIN_KEY + PULSESTREAM_DATABASE_URL; gated 503 until configured. No paid inventory until publisher consent, domain verification, viewability, fraud and reconciliation pass.</p>'); });
 router.get('/pulsestream/dashboard', (req, res) => { if (!adminGate(req, res)) return; res.json({ ok: true, metrics: { impressions: null, clicks: null, conversions: null, revenue_cents: null }, note: 'Null until real recorded events exist. Scheduled slots are never impressions.' }); });
-// --- Advertiser-grade inventory (Ramone 2026-12-18 00:24 EST: "pulse
+// --- Advertiser-grade inventory (the Owner 2026-12-18 00:24 EST: "pulse
 // stream video and display ads built for advertisers like Amazon").
 // The PulseStream display + video placements are REGISTERED here and
 // in the Flywheel Advertiser Platform product list (Area 145) so the

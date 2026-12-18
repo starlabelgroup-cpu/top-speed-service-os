@@ -1,4 +1,4 @@
-// Precise ad-service tracking (Ramone 2026-12-16): every ad service
+// Precise ad-service tracking (the Owner 2026-12-16): every ad service
 // (FlyStream text / PulseStream display-video / Ad Share campaigns)
 // issues an attribution token per delivery; book clicks, call clicks
 // and the resulting Book OS booking all carry that token, so staff

@@ -8,7 +8,7 @@
  *
  * Cities: the canonical 12 Broward service cities are serviceCovered.
  * The blueprint's §3 list swaps in Hollywood, Deerfield Beach and
- * Coconut Creek — per Ramone's standing direction those three are
+ * Coconut Creek — per the Owner's standing direction those three are
  * EXPANSION records only (serviceCovered: false): they exist so the
  * studio can plan around them, but no page may publish for them
  * (enforced in the publish path, blueprint §10 guardrails).

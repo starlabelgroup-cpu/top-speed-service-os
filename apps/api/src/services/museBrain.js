@@ -1,6 +1,6 @@
 /**
  * Muse Brain — Meta Model API provider for the Service OS
- * (Ramone directive 2026-12-08: "Muse Agent business AI for
+ * (Owner directive 2026-12-08: "Muse Agent business AI for
  * everything", Slice 1 — the shared provider module).
  *
  * One client for Meta's Model API, which is OpenAI-compatible:

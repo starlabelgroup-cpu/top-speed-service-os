@@ -1,5 +1,5 @@
 // ─── Super Speedy AI Calendar (PT-307, slice 1) ───────────────────────────
-// Ramone approved the full wave 2026-12-03 (PT-307) and directed the build
+// the Owner approved the full wave 2026-12-03 (PT-307) and directed the build
 // 2026-12-04: the AI scheduling brain of the Service OS, built on the SAME
 // live records as everything else — no parallel calendar store.
 //
@@ -13,7 +13,7 @@
 // NOTE on windows: the live platform windows are the APPOINTMENT_WINDOWS
 // in services/bookos.js (8–10, 10–12, 12–2, 2–4, 4–6). The PT-307 spec
 // named 1–3 / 3–5 / 5–7 for the back half of the day; changing the
-// platform's windows is Ramone's call, so this calendar renders the
+// platform's windows is the Owner's call, so this calendar renders the
 // windows bookings actually use and the console labels them as such.
 //
 // Google Calendar sync belongs to PT-324 and is NOT wired in this slice —

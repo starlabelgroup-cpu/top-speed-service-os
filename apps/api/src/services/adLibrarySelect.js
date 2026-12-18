@@ -14,7 +14,7 @@
  *     a refrigerator ad.
  *   - Priority: service+city match → service match → city match →
  *     general.
- *   - Kind alternation (2026-11-24, Ramone: "Both display ads and
+ *   - Kind alternation (2026-11-24, the Owner: "Both display ads and
  *     text ads streaming access all platforms"): the library holds
  *     far more IMAGE creatives than TEXT ones, so a plain fair
  *     rotation crowds the text ads out of most surfaces. Every

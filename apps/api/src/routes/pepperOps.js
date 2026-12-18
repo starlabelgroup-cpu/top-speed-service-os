@@ -8,11 +8,12 @@ import {
   COMPLIANCE_WATCH,
   PEPPER_TASKS,
 } from '../data/pepperOps.js';
+import { maskOwnerName } from '../services/displayName.js';
 
 /**
  * Pepper Ops — the ApplianceMan / Pepper Rule Book, the Rule Compliance
  * Log, and Pepper Tasks, for the Master's workstation (created
- * 2026-11-28 by Ramone's directive).
+ * 2026-11-28 by the Owner's directive).
  *
  * Read-only and staff-gated per route (the facebookOs pattern): the
  * Rule Book is the law of the operation, Pepper Tasks is the single
@@ -39,7 +40,7 @@ router.get('/pepper-ops/rulebook', ...pepperOpsStaff, async (req, res) => {
   return res.json({
     data: {
       updated: PEPPER_OPS_UPDATED,
-      families: RULEBOOK,
+      families: maskOwnerName(RULEBOOK),
       ruleCount: RULEBOOK.reduce((n, f) => n + f.rules.length, 0),
     },
   });
@@ -49,8 +50,8 @@ router.get('/pepper-ops/compliance', ...pepperOpsStaff, async (req, res) => {
   return res.json({
     data: {
       updated: PEPPER_OPS_UPDATED,
-      log: COMPLIANCE_LOG,
-      watch: COMPLIANCE_WATCH,
+      log: maskOwnerName(COMPLIANCE_LOG),
+      watch: maskOwnerName(COMPLIANCE_WATCH),
     },
   });
 });
@@ -66,7 +67,7 @@ router.get('/pepper-ops/tasks', ...pepperOpsStaff, async (req, res) => {
     data: {
       updated: PEPPER_OPS_UPDATED,
       counts,
-      ...PEPPER_TASKS,
+      ...maskOwnerName(PEPPER_TASKS),
     },
   });
 });

@@ -1,5 +1,5 @@
 // ─── Pepper Lists — API Connector Setup (staff) ───────────────────────────
-// Ramone directive 2026-12-03: API connector setup for each category, for
+// Owner directive 2026-12-03: API connector setup for each category, for
 // future integration with providers. Staff-gated oversight surface: the
 // registry, per-category mapping, and computed true statuses. Read-only —
 // connecting a provider is a separate, owner-approved step per provider.

@@ -7,7 +7,7 @@ import { IC_META, IC_SYSTEMS, IC_NODES, IC_EVENT_CONTRACT, IC_PARTNER_PASSPORT, 
 /**
  * Platform Interconnect console API (2026-11-19).
  *
- * Ramone's direction: "Write a super advanced software that
+ * the Owner's direction: "Write a super advanced software that
  * interconnect every platforms." The interconnect layer itself is
  * the one backend every surface already shares — universal signed-in
  * travel (services/sessionHandoff.js + the per-host /auth-handoff/
@@ -44,7 +44,7 @@ router.get('/interconnect/registry', ...staffGate, async (req, res) => {
 });
 
 
-// --- InterConnect OS 5.0 registry + governance (Ramone 2026-12-17, Area 146) ---
+// --- InterConnect OS 5.0 registry + governance (the Owner 2026-12-17, Area 146) ---
 // Added beside the Platform Interconnect registry above (untouched): the
 // OS 5.0 canonical node registry, 19-system honest crosswalk, Event
 // Contract v1, Partner Passport + Consent Gate spec, SuperExchange
@@ -62,7 +62,7 @@ router.get('/interconnect/os5/health', (req, res) => res.json({ data: {
   nodes: IC_NODES.length, statusCounts: icStatusCounts(),
   partners: 0, locations: 0, spend: 0,
   square: 'NOT_CONNECTED', authority: 'Service OS / Book OS — single authority',
-  codex: 'exact package live at /interconnect/ic (Ramone 2026-12-17); gated routes 401 until IC_TOKEN is set',
+  codex: 'exact package live at /interconnect/ic (the Owner 2026-12-17); gated routes 401 until IC_TOKEN is set',
   note: IC_HONEST_STATE } }));
 router.get('/interconnect/os5/crosswalk', (req, res) => res.json({ data: {
   meta: IC_META, systems: IC_SYSTEMS, statusCounts: icStatusCounts(),

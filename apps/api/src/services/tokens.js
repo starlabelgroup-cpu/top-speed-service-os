@@ -21,7 +21,7 @@ function base64UrlJson(value) {
  *   emailLink is set only by the email sign-in link exchange
  *   (services/emailSignIn.js) — /auth/me accepts either as proof the
  *   sign-in gate was satisfied, because the link door replaces the
- *   code step (Ramone's approved verification method, 2026-11-20).
+ *   code step (the Owner's approved verification method, 2026-11-20).
  */
 export function signAccessToken(user, { expiresInSeconds, speedyVerified, sessionId, emailLink } = {}) {
   const secret = process.env.JWT_SECRET;
@@ -46,7 +46,7 @@ export function signAccessToken(user, { expiresInSeconds, speedyVerified, sessio
     // account's mailbox with a one-time link carries el: true;
     // /auth/me accepts it in place of the Speedy Verify code step
     // for activated accounts (the link is the verification method
-    // Ramone approved; the password and code steps do not apply
+    // the Owner approved; the password and code steps do not apply
     // to this door).
     ...(emailLink ? { el: true } : {}),
     // Device sessions (2026-11-20, F3): the UserSession row this

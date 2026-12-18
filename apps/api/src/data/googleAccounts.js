@@ -1,7 +1,7 @@
 /**
  * Multi-account Google manager registry — the REAL seed records.
  *
- * Ramone runs the Top Speed Google presence (Business Profile, Local
+ * the Owner runs the Top Speed Google presence (Business Profile, Local
  * Services Ads, Google Ads, Search Console) from more than one Gmail
  * account. This module holds the two accounts that genuinely exist
  * today; the registry page (Marketing OS → Google Accounts) is where

@@ -1,5 +1,5 @@
 /**
- * Top Speed 360 Super Pack — streaming feed (Ramone approved 2026-12-01).
+ * Top Speed 360 Super Pack — streaming feed (the Owner approved 2026-12-01).
  *
  * A Roku Direct Publisher-shaped JSON feed generated from the REAL Media
  * OS catalog, so the Roku and Amazon Fire TV channels plug into live data

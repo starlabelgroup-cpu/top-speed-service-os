@@ -4,7 +4,7 @@ import { STAFF_ROLES } from '../config/security.js';
 import { topReviewsSummary, topReviewsConsole } from '../services/topReviews.js';
 
 /**
- * Top Reviews and Rewards (Ramone's directive, 2026-11-25).
+ * Top Reviews and Rewards (the Owner's directive, 2026-11-25).
  *
  * GET /top-reviews/summary — public: the aggregate the customer
  * platforms render (real published-review stats, the honest Google

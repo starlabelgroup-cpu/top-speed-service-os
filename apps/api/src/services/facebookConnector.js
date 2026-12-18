@@ -2,7 +2,7 @@
  * The PLATFORM's Facebook connection (Pepper Lists Phase A,
  * 2026-11-20) — the Top Speed owner's own Facebook account, which
  * Pepper operates through the connected facebook_cli connector
- * (Marketplace listings, Page posts) behind Ramone's approval.
+ * (Marketplace listings, Page posts) behind the Owner's approval.
  *
  * HONEST SCOPE: the API server cannot probe that connector — it
  * lives on Pepper's agent VM, not on Vercel — so the connection
@@ -23,9 +23,9 @@
  */
 
 // Verified by Pepper on 2026-11-20 via `facebook-cli me`:
-// Ramone Williams, fb_user_id 100010379987712 (connected).
+// the Owner, fb_user_id 100010379987712 (connected).
 const VERIFIED = {
-  accountName: 'Ramone Williams',
+  accountName: 'the Owner',
   accountId: '100010379987712',
   verifiedAt: '2026-11-20',
 };

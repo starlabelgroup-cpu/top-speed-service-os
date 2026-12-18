@@ -1,7 +1,7 @@
 import qrcode from './qrEncoder.js';
 
 /**
- * QR codes for the field & print tools (Wave 3, 2026-11-20 — Ramone's
+ * QR codes for the field & print tools (Wave 3, 2026-11-20 — the Owner's
  * approved recommendations D11 + D15).
  *
  * One generator for every QR the platform prints or shows:

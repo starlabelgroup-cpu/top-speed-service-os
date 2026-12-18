@@ -1,5 +1,5 @@
 // ─── Lead Center routes (PT-314) ───────────────────────────────────────────
-// Staff-gated. GET the board in Ramone's six pipeline stages (+ Lost);
+// Staff-gated. GET the board in the Owner's six pipeline stages (+ Lost);
 // POST a stage move for the four setter-storable stages. BOOKED and
 // CONVERTED are derived from the linked booking and are refused here
 // with the reason — they happen by booking, never by dragging a card.
@@ -18,7 +18,7 @@ import { leadCenterBoard, storableStage, LEAD_STAGES } from '../services/leadCen
 const router = Router();
 const staffGate = [authenticate, requireCompany, requireRole(...STAFF_ROLES)];
 
-// GET /lead-center/board — columns in Ramone's stages + speed-to-lead.
+// GET /lead-center/board — columns in the Owner's stages + speed-to-lead.
 router.get('/lead-center/board', ...staffGate, (req, res) => {
   res.json({ data: leadCenterBoard() });
 });

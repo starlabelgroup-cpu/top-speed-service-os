@@ -17,12 +17,12 @@ import { emitReport } from '../services/managementReports.js';
  *
  * The deployed API holds no Intuit credentials and cannot call
  * QuickBooks itself. Pepper's QuickBooks connector (running with
- * Ramone's connected account) syncs real company data through the
+ * the Owner's connected account) syncs real company data through the
  * owner-only POST /finance/sync below; the Service OS stores the
  * mirror and every OS surface (Finance page, Book OS, Local OS,
  * Marketing OS, Media OS) reads it with its sync timestamp.
  *
- * Until Ramone connects QuickBooks and a first sync lands, there is
+ * Until the Owner connects QuickBooks and a first sync lands, there is
  * no connection row — GET /finance/status reports not_connected and
  * every surface says exactly that. No figure is ever fabricated.
  */
@@ -146,7 +146,7 @@ function latestSnapshot(kind) {
   return matches.length ? matches[0] : null;
 }
 
-// MANAGER ONLY since 2026-11-18 (Ramone's order): the Finance console
+// MANAGER ONLY since 2026-11-18 (the Owner's order): the Finance console
 // is a manager surface, and this overview is its primary data — the
 // manager tier (MANAGER_ROLES, the Turbo Boss set) only. Staff
 // surfaces that embed a read-only finance strip (Book OS, Local OS,

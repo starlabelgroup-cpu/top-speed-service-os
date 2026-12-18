@@ -1,5 +1,5 @@
 // ─── AI Search Activity — the flow-back log ───────────────────────────────
-// Ramone directive 2026-12-03: "All data must flow back to both database
+// Owner directive 2026-12-03: "All data must flow back to both database
 // managers." Every AI search and chat on every surface — Turbo Search,
 // Turbo Ask, Pepper Lists search, Speedy chat — records a lightweight
 // activity entry here, and both workstation database managers (Turbo AI

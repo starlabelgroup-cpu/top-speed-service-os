@@ -16,7 +16,7 @@ import { mediaFacebookRepo } from '../db/mediaFacebookRepo.js';
  * API server has no Facebook write path and this service creates
  * none. Publishing Media OS content creates a ready-to-post PACKAGE
  * (message + link + image) in the queue; Pepper posts it through
- * the owner's connected Facebook account behind Ramone's approval;
+ * the owner's connected Facebook account behind the Owner's approval;
  * staff then record the real outcome. Until a real facebook.com
  * post URL is recorded, the status reads "Queued for posting" —
  * the platform never presents a queued post as published.

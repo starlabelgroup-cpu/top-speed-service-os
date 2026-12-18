@@ -2,7 +2,7 @@ import { timingSafeEqual } from 'node:crypto';
 
 /**
  * Top Speed Ads OS integration — the Service OS side of the
- * advertising flywheel feed (2026-11-20, Ramone approved connecting
+ * advertising flywheel feed (2026-11-20, the Owner approved connecting
  * the Ads OS console to Service OS).
  *
  * The Ads OS console reads ONE read-only summary from this service:

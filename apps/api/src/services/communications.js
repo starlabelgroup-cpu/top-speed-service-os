@@ -4,7 +4,7 @@
 // and its approval state — read from the platform's own notification
 // templates (services/notifications.js), never a parallel copy.
 //
-// Ramone's rule stands: automated messages send only on templates he has
+// the Owner's rule stands: automated messages send only on templates he has
 // approved. This registry reports the templates that exist in code and the
 // channel readiness truthfully; approval state per template is reported as
 // RECORDED IN CODE (the templates the platform already sends on) versus
@@ -18,9 +18,9 @@ export const COMMS_EVENTS = [
   { event: 'BOOKING_CREATED', name: 'Booking confirmation', channels: ['EMAIL'], state: 'LIVE', note: 'Sent on every confirmed booking through the notifications queue.' },
   { event: 'BOOKING_REMINDER', name: 'Appointment reminder', channels: ['EMAIL'], state: 'LIVE', note: 'Reminder path in the notifications queue; SMS waits on Twilio activation.' },
   { event: 'ESTIMATE_SENT', name: 'Estimate sent', channels: ['EMAIL'], state: 'LIVE', note: 'Estimate notifications ride the estimate-notify path.' },
-  { event: 'REVIEW_REMINDER', name: 'Review reminder', channels: ['EMAIL'], state: 'LIVE', note: 'The review funnel sweep sends the post-job review ask (PT-317). The Google review link routes once Ramone approves the ask wording.' },
-  { event: 'TRACK_STEP', name: 'Track My Tech step alerts', channels: ['IN_APP'], state: 'BUILT', note: 'Per-step office + customer alerts (P-26) — tones proposal awaits Ramone.' },
-  { event: 'SMS_OUTBOUND', name: 'SMS to customers', channels: ['SMS'], state: 'NOT_CONNECTED', note: 'Twilio ISV steps are Ramone-owned (master account, Trust Hub, A2P) plus the TCPA legal review. No SMS sends until then.' },
+  { event: 'REVIEW_REMINDER', name: 'Review reminder', channels: ['EMAIL'], state: 'LIVE', note: 'The review funnel sweep sends the post-job review ask (PT-317). The Google review link routes once the Owner approves the ask wording.' },
+  { event: 'TRACK_STEP', name: 'Track My Tech step alerts', channels: ['IN_APP'], state: 'BUILT', note: 'Per-step office + customer alerts (P-26) — tones proposal awaits the Owner.' },
+  { event: 'SMS_OUTBOUND', name: 'SMS to customers', channels: ['SMS'], state: 'NOT_CONNECTED', note: 'Twilio ISV steps are Owner-owned (master account, Trust Hub, A2P) plus the TCPA legal review. No SMS sends until then.' },
 ];
 
 export function communicationsRegistry() {
@@ -44,6 +44,6 @@ export function communicationsRegistry() {
     templateCount: templates.length,
     settingsKeys: Object.keys(settings),
     events: COMMS_EVENTS,
-    approvalRule: 'Automated messages send only on templates Ramone has approved; new template wording comes to this console as DRAFT first.',
+    approvalRule: 'Automated messages send only on templates the Owner has approved; new template wording comes to this console as DRAFT first.',
   };
 }

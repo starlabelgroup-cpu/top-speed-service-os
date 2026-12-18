@@ -1,5 +1,5 @@
 /**
- * Estimate approval — the AUTOMATIC send (Ramone, voice call
+ * Estimate approval — the AUTOMATIC send (the Owner, voice call
  * 2026-12-01: "when an estimate is saved, the customer approval link
  * must go out AUTOMATICALLY three ways — SMS, email, and in-app").
  *

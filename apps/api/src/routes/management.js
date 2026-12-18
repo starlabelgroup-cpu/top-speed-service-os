@@ -13,7 +13,7 @@ import { bookingDetailOf, bookingForReport } from '../services/bookingDetail.js'
  * (/manager → Reports tab) and ApplianceMan; acknowledging stamps who
  * saw it and when.
  *
- * MANAGER ONLY since 2026-11-18 (Ramone's order): these reports are
+ * MANAGER ONLY since 2026-11-18 (the Owner's order): these reports are
  * the primary data of the Manager and ApplianceMan consoles, both
  * restricted to the manager tier (MANAGER_ROLES — the same set the
  * Turbo Boss gate uses). Service Setters get 403 here now, matching

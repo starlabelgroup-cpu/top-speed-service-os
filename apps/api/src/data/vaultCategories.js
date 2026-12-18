@@ -1,5 +1,5 @@
 /**
- * Turbo Vault — system categories (Ramone directive 2026-11-28).
+ * Turbo Vault — system categories (Owner directive 2026-11-28).
  * Every kind of business asset he named has a home here; owners can add
  * custom categories on top (stored per company). `secretKinds` marks the
  * categories whose items normally carry an encrypted secret.

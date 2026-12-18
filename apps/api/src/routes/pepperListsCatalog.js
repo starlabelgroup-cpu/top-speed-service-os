@@ -1,5 +1,5 @@
 // ─── Pepper Lists — AI Catalog + Universal Turbo AI Search ────────────────
-// Ramone directives 2026-12-03:
+// Owner directives 2026-12-03:
 //  - Super advanced AI product catalog database by categories with
 //    placeholder images (services/plCatalog.js + plCatalogImages.js).
 //  - Super advanced search engine database by categories for ALL products,

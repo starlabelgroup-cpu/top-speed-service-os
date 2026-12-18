@@ -1,5 +1,5 @@
 /**
- * Turbo AI Powered Search — routes (Ramone directive 2026-11-28).
+ * Turbo AI Powered Search — routes (Owner directive 2026-11-28).
  *
  * Public:  GET  /turbo-search/status   — corpus + AI platform states
  *          GET  /turbo-search/search   — hybrid search over public docs
@@ -76,7 +76,7 @@ router.post('/turbo-search/ask', async (req, res) => {
     const out = await turboAsk(question, {
       audience: audienceForRequest(req, req.body?.audience),
       // No provider chosen → the engine priority decides (Muse AI
-      // main, OpenAI second, other AI last — Ramone directive
+      // main, OpenAI second, other AI last — Owner directive
       // 2026-11-28). An explicit choice is honored exactly.
       provider: req.body?.provider || undefined,
       model: req.body?.model || undefined,

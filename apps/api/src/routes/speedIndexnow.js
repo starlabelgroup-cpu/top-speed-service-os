@@ -1,4 +1,4 @@
-// Speed IndexNow staff door (Ramone 2026-12-15: "Create a super SEO platform
+// Speed IndexNow staff door (the Owner 2026-12-15: "Create a super SEO platform
 // called speed indexnow to manage all SEO" + "Build Speed IndexNow full").
 // Per-route gates only — this router is mounted at the shared /api/v1 prefix,
 // so NO unscoped router.use(auth) here (2026-11-17 trap).

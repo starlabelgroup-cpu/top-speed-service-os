@@ -3,7 +3,7 @@ import { leadTypeOf } from './leadBookings.js';
 import { invoiceMoney, latestEstimate } from './jobMoney.js';
 
 /**
- * Top Speed CRM — Leads & Pipeline board (2026-11-19, Ramone approved
+ * Top Speed CRM — Leads & Pipeline board (2026-11-19, the Owner approved
  * both CRM upgrades: this board + customer lifetime value / status
  * flags; see routes/crm.js for the flag + LTV side).
  *

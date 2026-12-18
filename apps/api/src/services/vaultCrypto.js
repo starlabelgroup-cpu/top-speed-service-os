@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 
 /**
- * Turbo Vault encryption (Ramone directive 2026-11-28).
+ * Turbo Vault encryption (Owner directive 2026-11-28).
  *
  * Secrets and file payloads are stored ONLY as AES-256-GCM envelopes.
  * The 32-byte key lives in the TURBO_VAULT_KEY environment variable

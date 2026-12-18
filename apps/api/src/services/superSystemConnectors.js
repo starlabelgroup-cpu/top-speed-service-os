@@ -1,4 +1,4 @@
-// ─── Super System upload connectors (Ramone, 2026-12-04) ──────────────────
+// ─── Super System upload connectors (the Owner, 2026-12-04) ──────────────────
 // An upload connector is how a brand's data flows INTO the one system:
 // its ads account (Pepper's MCP/Ryze pipe), its Gmail, its website booking
 // feed, its product/listing feed, its social profiles, its GBP profile
@@ -48,6 +48,6 @@ export function superSystemConnectors() {
     generatedAt: new Date().toISOString(),
     types: CONNECTOR_TYPES,
     rows,
-    rule: 'A connector shows CONNECTED only when data really flows through it today. Creating the missing accounts is the per-brand sequence on the Super System console — Gmail and verifications are Ramone\u2019s steps; Pepper wires and verifies each pipe after.',
+    rule: 'A connector shows CONNECTED only when data really flows through it today. Creating the missing accounts is the per-brand sequence on the Super System console — Gmail and verifications are the Owner\u2019s steps; Pepper wires and verifies each pipe after.',
   };
 }

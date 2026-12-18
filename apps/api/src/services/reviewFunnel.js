@@ -4,7 +4,7 @@ import { notifyReviewReminder } from './notifications.js';
 
 /**
  * Automated review funnel — the reminder sweep (recommendations F1,
- * 2026-11-20; Ramone approved the full recommendations list).
+ * 2026-11-20; the Owner approved the full recommendations list).
  *
  * The funnel itself:
  *  - ASK: queued synchronously at the completion success point by

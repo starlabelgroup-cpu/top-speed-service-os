@@ -3,7 +3,7 @@ import { FLY_BOOK } from '../data/flyBook.js';
 import { FLY_BOOK_FILES } from '../assets/flyBookFiles.js';
 
 /**
- * Fly Book — Flyer Campaigns Playbook (Area 147, Ramone 2026-12-17).
+ * Fly Book — Flyer Campaigns Playbook (Area 147, the Owner 2026-12-17).
  *
  *   GET /fly-book               — the full book: 14 registered print pieces,
  *                                 per-play guidance, PulseStreet entries.

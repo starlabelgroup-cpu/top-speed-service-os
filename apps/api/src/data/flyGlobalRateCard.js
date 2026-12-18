@@ -3,11 +3,11 @@
 // Every table is labeled PROPOSED: the blueprint states all prices,
 // targets and examples are illustrative, the sections carry COMPETING
 // variants of the same tiers, and no value here has been selected by
-// Ramone. NO value from this file is used in any computation — serving,
+// the Owner. NO value from this file is used in any computation — serving,
 // ledger, consent, message and reconciliation math uses only the
 // per-campaign inputs recorded on the campaign itself. This card joins
 // the PT-375 card under the same standing flag (PT-376 flag F1): FLY
-// pricing is unselected until Ramone selects it.
+// pricing is unselected until the Owner selects it.
 
 export const FLY_GLOBAL_RATE_CARD_STATUS = 'PROPOSED';
 export const FLY_GLOBAL_RATE_CARD_SOURCE = 'Fly Global Master Blueprint (TeleFly 1.0–10.0) §§01–03, 05–06, 08–10 — illustrative, competing proposals, not selected';

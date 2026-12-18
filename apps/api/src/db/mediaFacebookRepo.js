@@ -10,7 +10,7 @@ import { DATABASE_ENABLED, db } from './client.js';
  * Invariants enforced here:
  *  - a row is born QUEUED — nothing in this repo (or anywhere in the
  *    server) posts to Facebook; Pepper executes queued rows through
- *    the owner's connected Facebook account behind Ramone's approval,
+ *    the owner's connected Facebook account behind the Owner's approval,
  *    and staff record the real outcome;
  *  - the only transitions are QUEUED → POSTED (with the real
  *    facebook.com post URL) and QUEUED → FAILED (with the real

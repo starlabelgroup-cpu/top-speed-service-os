@@ -9,7 +9,7 @@ import { generateSourceTag } from './adStudio.js';
 /**
  * Pepper Lists customer advertisements (2026-11-16).
  *
- * Ramone's directive: "Inside pepper lists for customer advertisements."
+ * the Owner's directive: "Inside pepper lists for customer advertisements."
  * Regular CUSTOMER accounts — the Pepper Lists audience, e.g. a seller
  * who wants to promote the products they list — submit a simple banner
  * ad from inside Pepper Lists. This is the customer counterpart of the

@@ -4,14 +4,14 @@ import { db } from '../db/client.js';
  * CocoCane Express — the shared catalog + stock-location defaults
  * (2026-11-21, flex warehouse model).
  *
- * The catalog below is Ramone's LOCKED menu — the exact products and
+ * The catalog below is the Owner's LOCKED menu — the exact products and
  * prices already live on the public CocoCane page:
  *   drinks $5 / $15 / $30 · whole coconuts $2–$4 by size · dry coconuts
  *   $2–$3 by size · sugarcane sticks $7 · coconut meat $7.
  * Nothing else is ever seeded: NO MVP/demo products, NO fruit cups or
  * boxes (fresh fruit is not sold except coconuts, avocado and super
  * cane), and NO avocado — it has no locked price, so it stays out of
- * the catalog until Ramone prices it. Stock starts at an honest ZERO
+ * the catalog until the Owner prices it. Stock starts at an honest ZERO
  * everywhere; staff enter real counts in the CocoCane Express console.
  *
  * Both ensures are idempotent and lazy (first catalog/console read):

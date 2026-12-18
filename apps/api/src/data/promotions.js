@@ -1,11 +1,11 @@
 /**
  * House promotions — the standing, owner-approved Top Speed offers that
- * ride the promotions feed ahead of Ad Studio ads (Ramone directive
+ * ride the promotions feed ahead of Ad Studio ads (Owner directive
  * 2026-11-29: "Create apps display promotions and ads in all platforms"
  * — customer apps + all public sites, promos + approved ads).
  *
  * HONESTY RULE: every entry here is a real, live program with its real
- * terms, exactly as Ramone set them. No invented discounts, no figures
+ * terms, exactly as the Owner set them. No invented discounts, no figures
  * he has not approved. If a program ends, remove its entry — the feed
  * renders nothing for a promo that is not listed here.
  *
@@ -14,7 +14,7 @@
  *     $25 off their first repair; the referrer earns a $25 credit per
  *     completed referral, $35 each at 5–9 referrals, $50 each at 10+,
  *     plus a $100 bonus at 10 referrals and $250 at 25; credits expire
- *     12 months after issue. The monthly cap was never set by Ramone,
+ *     12 months after issue. The monthly cap was never set by the Owner,
  *     so no cap is stated.
  *  2. Platform review credit: $25 credit for a platform review (live,
  *     separate from the referral program).

@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
 /**
- * Turbo Vault unlock grants — the step-up layer (Ramone directive
+ * Turbo Vault unlock grants — the step-up layer (Owner directive
  * 2026-11-28: "highest security layers").
  *
  * The vault stays LOCKED even inside a signed-in Master session.

@@ -1,4 +1,4 @@
-// Two-Way Marketing System (Area 154) — Ramone directives 2026-12-18
+// Two-Way Marketing System (Area 154) — Owner directives 2026-12-18
 // 00:29 (2-way system), 00:30 (interconnect via AdStream / Ad Share /
 // Flywheel) and 00:34 (universal placement set). Mounted at the shared
 // /api/v1 prefix — every route is scoped under /two-way-marketing/*,
@@ -78,14 +78,14 @@ router.get('/two-way-marketing/inbound', (req, res) => {
 
 router.get('/two-way-marketing/outbound', (req, res) => {
   noStore(res);
-  res.json({ data: { direction: 'OUTBOUND — Top Speed advertising ON partner platforms, apps and websites', channels: TW_OUTBOUND, partnersLive: 0, outboundLive: 0, spend: 0, note: 'Statuses are the recorded truth per channel. The console tracks and reports — it does not buy, launch, send or outreach. Ramone approves per placement.' } });
+  res.json({ data: { direction: 'OUTBOUND — Top Speed advertising ON partner platforms, apps and websites', channels: TW_OUTBOUND, partnersLive: 0, outboundLive: 0, spend: 0, note: 'Statuses are the recorded truth per channel. The console tracks and reports — it does not buy, launch, send or outreach. The Owner approves per placement.' } });
 });
 
 router.get('/two-way-marketing/placements', (req, res) => {
   noStore(res);
   const door = String(req.query.door || '');
   const list = door ? TW_PLACEMENTS.filter((p) => p.targeting.door === door) : TW_PLACEMENTS;
-  res.json({ data: { placements: list, total: list.length, registered: TW_PLACEMENTS.length, advertisers: 0, note: 'Universal placement set (Ramone 2026-12-18 00:34 EST). Door separation is a registry rule: PM inventory never serves in customer doors; staff surfaces are excluded by policy. Day-one creative on every placement: Tops Updates house promos (Area 153).' } });
+  res.json({ data: { placements: list, total: list.length, registered: TW_PLACEMENTS.length, advertisers: 0, note: 'Universal placement set (the Owner 2026-12-18 00:34 EST). Door separation is a registry rule: PM inventory never serves in customer doors; staff surfaces are excluded by policy. Day-one creative on every placement: Tops Updates house promos (Area 153).' } });
 });
 
 router.get('/two-way-marketing/console', ...staffGate, (req, res) => {

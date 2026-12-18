@@ -1,5 +1,5 @@
 /**
- * Engage Overdrive TV — embed widget (Ramone directive 2026-11-30:
+ * Engage Overdrive TV — embed widget (Owner directive 2026-11-30:
  * "Build the next slice: Overdrive embed + 7 named channels").
  *
  * One script tag adds the Overdrive TV channel player to any surface:

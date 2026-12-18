@@ -1,4 +1,4 @@
-// CSP Report-Only collector (P-140 / D-121 residual, Ramone approved
+// CSP Report-Only collector (P-140 / D-121 residual, the Owner approved
 // 2026-12-13 14:55 EST, APR-20261213-005). Report-Only only — no
 // enforcement. Browsers POST violation reports here; sanitized,
 // truncated copies are kept in a small in-memory ring buffer and

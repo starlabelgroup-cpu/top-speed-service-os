@@ -28,7 +28,7 @@ import {
  *    DRAFT posts under the 'campaign-engine' series — the same
  *    born-DRAFT path as every other stream post (createStreamPost
  *    → the repo forces DRAFT). Publishing from there is unchanged:
- *    staff lifecycle + Ramone's per-post approval card. The engine
+ *    staff lifecycle + the Owner's per-post approval card. The engine
  *    queues; it never publishes.
  *  - Email/SMS records are STAGED drafts naming their lawful
  *    audience (factory audienceNote). Nothing in this service

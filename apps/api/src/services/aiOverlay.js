@@ -1,5 +1,5 @@
 // ─── AI Search Upload Overlay ─────────────────────────────────────────────
-// Ramone directive 2026-12-03: "Create upload connectors to upload
+// Owner directive 2026-12-03: "Create upload connectors to upload
 // database information." Staff upload database records through the AI
 // Search Database Manager; the records land here (platform store) and
 // FLOW INTO the live searches:
@@ -22,7 +22,7 @@ export function listUploadedDocs() {
   return Array.isArray(store.aiSearchUploads) ? store.aiSearchUploads : [];
 }
 
-// The record kinds the upload connectors accept — Ramone 2026-12-03:
+// The record kinds the upload connectors accept — the Owner 2026-12-03:
 // products, services, businesses, places, people, things, parts, and
 // information (page/faq).
 export const UPLOAD_KINDS = ['product', 'service', 'business', 'place', 'person', 'thing', 'part', 'page', 'faq'];

@@ -1,6 +1,6 @@
 /**
  * Engage Overdrive TV — catalog-driven channel guide (Engage Master
- * Blueprint fold-in, Ramone approved 2026-11-30; pattern from the
+ * Blueprint fold-in, the Owner approved 2026-11-30; pattern from the
  * blueprint's own prototype: channels + wall-clock live rotation +
  * EPG, rebuilt on the real Service OS stack).
  *

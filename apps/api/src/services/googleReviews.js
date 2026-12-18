@@ -9,7 +9,7 @@ import { googleConnections } from './insights.js';
  * own OAuth grant. That grant does not exist yet — Google Business
  * Profile cannot be read by the read-only service account that
  * powers GA4 / Search Console; it needs an OAuth grant from the
- * Google account that manages the profile, which is Ramone's
+ * Google account that manages the profile, which is the Owner's
  * pending step (the Insights connections board says exactly this).
  * Until the grant exists:
  *   - gbpConnectionState() reports not_connected (the same source
@@ -34,7 +34,7 @@ export function gbpConnectionState() {
 
 /**
  * The stored OAuth grant for the Business Profile, or null. No grant
- * store exists until Ramone's OAuth step creates one — this seam is
+ * store exists until the Owner's OAuth step creates one — this seam is
  * where that follow-up plugs in. Returning null is the truthful
  * state today, and fetchGoogleReviews treats it as unavailable.
  */

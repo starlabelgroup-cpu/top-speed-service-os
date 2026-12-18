@@ -1,6 +1,6 @@
 /**
  * Pro Tech workforce registry — field numbers & divisions (PT-259,
- * 2026-12-01, from the Enterprise Workforce Blueprint Ramone approved).
+ * 2026-12-01, from the Enterprise Workforce Blueprint the Owner approved).
  *
  * The blueprint's identity rules, implemented against the real Service OS:
  *  - Permanent UUIDs and the existing employeeNumber are NEVER replaced;
@@ -12,7 +12,7 @@
  *    Provider companies carry the NPP prefix; individuals carry their
  *    division prefix (office tracks SS/SD/... are issued the same way).
  *  - Dispatch eligibility by segment is data for the matcher: ranking
- *    stays sort-only per Ramone's 2026-11-30 abolition of the pass bar —
+ *    stays sort-only per the Owner's 2026-11-30 abolition of the pass bar —
  *    nothing in this module gates an assignment.
  */
 

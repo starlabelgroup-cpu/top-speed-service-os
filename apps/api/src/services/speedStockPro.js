@@ -1,7 +1,7 @@
 // ─── SpeedStock Pro service (PT-382, 2026-12-08) ─────────────────
 // The standalone console service for SpeedStock Pro Parts, the
 // HOUSE parts division of Parts Supply OS (owner-directed
-// 2026-11-27; surface approved by Ramone 2026-12-08 as PT-381
+// 2026-11-27; surface approved by the Owner 2026-12-08 as PT-381
 // flag F1).
 //
 // SpeedStock Pro is a CONSUMER of the one Plus Select published
