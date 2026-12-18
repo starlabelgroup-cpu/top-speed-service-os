@@ -125,6 +125,7 @@ export const CUSTOMER_REACH_FOOTER =
   `Tell Speedy (our AI assistant): ${REACH_LINKS.speedy}\n` +
   `Call us: ${REACH_LINKS.call} (${PLATFORM_CONSTANTS.phoneDisplay})\n` +
   `Part of the Top Speed ecosystem — book, track your tech live, earn $25 referral credits, and manage your appliances in one place: ${REACH_LINKS.home}\n` +
+  `House promo — Tops Updates: $99 diagnostic, credited in full toward your repair when you book with us. Book: https://topspeedserviceos.com/super-booking\n` +
   `— Top Speed Appliance · ${PLATFORM_CONSTANTS.slogan}`;
 
 /** Customer-facing email templates that receive the reach footer. */

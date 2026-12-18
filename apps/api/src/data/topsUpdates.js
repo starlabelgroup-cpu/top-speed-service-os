@@ -119,12 +119,29 @@ export const TU_PLACEMENTS = [
   { id: 'pulsestream-video', name: 'PulseStream Video', surface: 'PulseStream video surfaces — pre-roll / in-stream style slots', layouts: ['video'] },
   { id: 'app-footer', name: 'Expo app footer banner', surface: 'Foot of the app home screens (Appliance Connect, Connect Pro, Appliance Pro) fed by the same API', layouts: ['footer-banner', 'mobile-banner'] },
   { id: 'appliance-express', name: 'Appliance Express storefront', surface: 'Appliance Express shops directory (Area 155) explicit slots (data-tops-updates data-placement="appliance-express")', layouts: ['card', 'leaderboard', 'medium-rectangle'] },
+  /* Unique placement areas (Ramone 2026-12-18 02:53 + 03:01 EST — "Place
+     them everywhere" expansion). status: 'live' = a real slot exists on
+     the named surface and the embed serves it; 'registered' = registry
+     only, with the reason recorded in the surface text. House promos
+     only; every rendered slot carries the embed's HOUSE PROMO label;
+     never on staff consoles/workstations. */
+  { id: 'booking-confirmation', name: 'Booking confirmation (post-booking)', surface: 'Super Booking / zip-booking "You are booked" success state ONLY — the slot is rendered by the booking success markup (apps/web/shared/zip-booking.js doneHtml), never on the booking form itself', layouts: ['card', 'medium-rectangle'], status: 'live' },
+  { id: 'track-tech', name: 'Track My Tech waiting/status screen', surface: 'topspeedserviceos.com/track status screen slot (data-tops-updates data-placement="track-tech"), beside the live status — never over the map or call actions', layouts: ['card', 'leaderboard', 'medium-rectangle'], status: 'live' },
+  { id: 'get-apps', name: 'Get Apps page', surface: 'topspeedserviceos.com/app-download explicit slot (data-tops-updates data-placement="get-apps")', layouts: ['card', 'leaderboard', 'medium-rectangle'], status: 'live' },
+  { id: 'speedy-video-empty', name: 'Speedy Video empty state', surface: 'Web /speedy-video library empty state — slot sits directly under the "No video matches" empty message (data-tops-updates data-placement="speedy-video-empty")', layouts: ['card', 'medium-rectangle'], status: 'live' },
+  { id: 'speedy-video-shop', name: 'Speedy Video Shop / library area', surface: 'Web /speedy-video browse-and-shop library area foot (data-tops-updates data-placement="speedy-video-shop")', layouts: ['card', 'leaderboard', 'medium-rectangle'], status: 'live' },
+  { id: 'pdf-hub', name: 'PDF hub', surface: 'PDF Full Package hub page slot (apps/web/pdf-full-package, data-tops-updates data-placement="pdf-hub")', layouts: ['card', 'leaderboard'], status: 'live' },
+  { id: 'super-booking-side', name: 'Super Booking side/stage slot', surface: 'REGISTERED ONLY: the Super Booking page is a single-column layout with no sidebar/stage beside the form — there is no safe slot that sits beside (never inside or over) the form and call actions, so no slot is rendered; use booking-confirmation instead', layouts: ['skyscraper', 'medium-rectangle'], status: 'registered' },
+  { id: 'email-footer', name: 'Customer email footer (house promo line)', surface: 'Customer notification emails — a clearly labelled "House promo — Tops Updates" line inside CUSTOMER_REACH_FOOTER (apps/api/src/services/notifications.js), appended centrally to customer-facing email templates only; transactional content stays primary', layouts: ['footer-banner'], status: 'live' },
+  { id: 'sms-footer', name: 'Customer SMS footer', surface: 'REGISTERED ONLY: platform SMS design rule (services/notifications.js) is exactly ONE action link per customer SMS and no ecosystem/promo line, for length and clarity — a promo footer would break that rule, so SMS carries no promo until Ramone adopts a different SMS rule', layouts: ['mobile-banner'], status: 'registered' },
+  { id: 'flyer-twin', name: 'Fly Book digital twin / QR landing', surface: 'Fly Book page (apps/web/fly-book) — the digital-twin/QR landing surface for Fly Book pieces; labelled slot on the twin view (data-tops-updates data-placement="flyer-twin")', layouts: ['card', 'leaderboard'], status: 'live' },
+  { id: 'turbo-search-tile', name: 'Turbo Search results tile', surface: 'REGISTERED ONLY: Turbo Search is a SEPARATE deployment (turbo-ai-powered-search.vercel.app); its source is not in the flagship repo, so no tile can be added from this repo — a clearly labelled house-promo tile slot is registered here for the Turbo Search deployment to consume via this registry/feed', layouts: ['card'], status: 'registered' },
 ];
 
 /* Registry placements in the shared shape: placement id + name +
  * surface classes + accepted layouts (with specs). */
 TU_REGISTRY.placements = TU_PLACEMENTS.map((pl) => ({
-  id: pl.id, name: pl.name, surface: pl.surface,
+  id: pl.id, name: pl.name, surface: pl.surface, status: pl.status || 'live',
   surfaceClasses: pl.id === 'footer' ? ['platform', 'app', 'website', 'landing-page', 'city-page'] : pl.id === 'app-footer' ? ['app'] : pl.id === 'home' ? ['website', 'landing-page'] : ['platform', 'website'],
   acceptedLayouts: pl.layouts.map((lid) => TU_LAYOUTS.find((l) => l.id === lid)).filter(Boolean),
   targetingKeys: TU_REGISTRY.targetingKeys,
@@ -244,7 +261,7 @@ function seed() {
       ctaText: 'Book Service', ctaUrl: 'https://topspeedserviceos.com/super-booking',
       image: { url: 'https://topspeedserviceos.com/graphic-services.jpg', alt: 'Top Speed appliance services', source: 'library' },
       video: null,
-      placements: ['home', 'footer', 'pulsestream-display'],
+      placements: ['home', 'footer', 'pulsestream-display', 'booking-confirmation', 'track-tech', 'get-apps', 'speedy-video-empty', 'speedy-video-shop', 'pdf-hub', 'flyer-twin'],
       layouts: ['card', 'footer-banner', 'leaderboard', 'mobile-banner', 'medium-rectangle'],
       surfaces: [],
       // Price-bearing copy never renders on the price-free Broward

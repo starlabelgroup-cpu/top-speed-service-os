@@ -93,4 +93,4 @@ fetch(API+'/campaigns/preview',{method:'POST',headers:{'Content-Type':'applicati
 function tok(){try{return localStorage.getItem('tsos_token')||''}catch(e){return ''}}
 load.onclick=function(){fetch(API+'/records/'+kind.value,{headers:{Authorization:'Bearer '+tok()}}).then(function(r){return r.text()}).then(function(t){recOut.textContent=t})};
 create.onclick=function(){fetch(API+'/records/'+kind.value,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok()},body:json.value}).then(function(r){return r.text()}).then(function(t){recOut.textContent=t})};
-</script></body></html>
+</script><script src="/tops-updates-embed.js" defer></script></body></html>

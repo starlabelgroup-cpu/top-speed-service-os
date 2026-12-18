@@ -62,4 +62,4 @@ get('/interconnect/os5/speed-home').then(function(j){var d=j.data;
  document.getElementById('readyBox').innerHTML='<p><b>'+esc(d.status)+'</b></p>'+d.checklist.map(function(c){return '<p><b>'+esc(c.item)+'</b> — '+esc(c.state)+'</p>';}).join('')+'<p>'+esc(d.rule)+'</p>';
 }).catch(function(){document.getElementById('readyBox').textContent='Checklist loading failed — hard-refresh.';});
 </script>
-</body></html>
+<script src="/tops-updates-embed.js" defer></script></body></html>

@@ -677,6 +677,7 @@
           '<p class="sub" style="text-align:center;margin-bottom:0">Your reference code</p>' +
           '<div class="zb-ref" id="refCode">' + esc(d.ref) + '</div>' +
           '<p class="sub" style="text-align:center"><b style="color:#0A265C;">A Service Setter will confirm by text</b> shortly, and your tech\u2019s details land in the Track tab once matched.</p>' +
+'<div data-tops-updates data-placement="booking-confirmation" data-layout="card" style="margin-top:14px"></div>' +
           '<div class="zb-donebtns"><button type="button" data-act="track" style="background:#0A265C;color:#fff">' + PIN + ' Track my job</button>' +
           '<button type="button" data-act="again" style="background:#fff;color:#0A265C;border:1.5px solid #dbe4f0">Book another repair</button></div></div>';
       }
@@ -692,6 +693,7 @@
         '<p class="sub" style="text-align:center;margin-bottom:0">Your booking reference:</p>' +
         '<div class="zb-ref">' + esc(d.ref) + '</div>' +
         '<p class="sub" style="text-align:center">Your request is in the Service Setters dispatch queue and your confirmation is on its way by text/email. A setter confirms your window shortly.</p>' +
+'<div data-tops-updates data-placement="booking-confirmation" data-layout="card" style="margin-top:14px"></div>' +
         '<div class="zb-donebtns"><a href="/track" style="background:#0A265C;color:#fff">' + PIN + ' Track this job</a>' +
         '<a href="tel:+18444607038" style="background:#E8322E;color:#fff">' + PHONE + ' Call (844) 460-7038</a></div></div>';
     }

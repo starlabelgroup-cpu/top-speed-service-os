@@ -19,6 +19,7 @@
 <section id="gates" class="card" hidden><h2>Honest Gates</h2><div id="gateText"></div>
 <p>Existing live platform is untouched — this console completes the PDF package around it, removes nothing, and never claims proposed/gated work as live.</p></section>
 <section class="card"><h2>All PDFs</h2><input id="aq" placeholder="Search all 58 PDFs" oninput="renderAll()"><div id="all" class="grid"></div></section>
+<div data-tops-updates data-placement="pdf-hub" data-layout="card" style="max-width:720px;margin:18px auto;padding:0 16px"></div>
 </main><script>
 var SLUG='',API='https://top-speed-service-os.vercel.app/api/v1/pdf-full-package',SECS=[],CUR=1,ALL=[];
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}

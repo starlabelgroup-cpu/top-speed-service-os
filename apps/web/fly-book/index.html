@@ -35,6 +35,7 @@
 <div id="gateBox">Loading gates…</div>
 <p><a href="/flystream-os">FlyStream OS (Area 143)</a> · <a href="/speed-home">Speed Home</a> · <a href="/pulsestreet-marketing">PulseStreet Marketing (Area 141)</a> · <a href="/interconnect-os">InterConnect OS 5.0</a> · <a href="/super-booking">Super Booking</a> · <a href="/app-download">Get the Apps</a> · <a href="/applianceman">ApplianceMan</a></p></section>
 
+<div data-tops-updates data-placement="flyer-twin" data-layout="card" style="max-width:720px;margin:18px auto;padding:0 16px"></div>
 </main>
 <script>
 var API='https://top-speed-service-os.vercel.app/api/v1';
@@ -69,4 +70,4 @@ get('/fly-book').then(function(j){var d=j.data;var m=d.meta;
  document.getElementById('gateBox').innerHTML='<p><b>Print gates</b></p>'+m.printGates.map(function(g){return '<p>'+esc(g)+'</p>';}).join('')+'<p><b>Consent, permission &amp; solicitation — mandatory controls</b></p>'+m.consentRules.map(function(g){return '<p>'+esc(g)+'</p>';}).join('');
 }).catch(function(){document.getElementById('liveState').textContent='Live state loading failed — hard-refresh.';});
 </script>
-</body></html>
+<script src="/tops-updates-embed.js" defer></script></body></html>

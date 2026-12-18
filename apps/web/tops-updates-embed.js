@@ -335,6 +335,26 @@
     var hasFooterSlot = false;
     explicit.forEach(function (h) { if ((h.getAttribute('data-placement') || '') === 'footer') hasFooterSlot = true; });
     explicit.forEach(fillSlot);
+    /* Dynamic slots (Unique placements, 2026-12-18): some slots are
+       rendered AFTER page load — e.g. the booking-confirmation slot,
+       which exists only inside the post-booking success markup. Watch
+       for [data-tops-updates] nodes added later and fill each once. */
+    if (window.MutationObserver) {
+      var seen = new WeakSet();
+      explicit.forEach(function (h) { seen.add(h); });
+      var mo = new MutationObserver(function (muts) {
+        muts.forEach(function (m) {
+          Array.prototype.forEach.call(m.addedNodes || [], function (n) {
+            if (!n || n.nodeType !== 1) return;
+            var hosts = [];
+            if (n.hasAttribute && n.hasAttribute('data-tops-updates')) hosts.push(n);
+            if (n.querySelectorAll) Array.prototype.forEach.call(n.querySelectorAll('[data-tops-updates]'), function (h) { hosts.push(h); });
+            hosts.forEach(function (h) { if (!seen.has(h)) { seen.add(h); fillSlot(h); } });
+          });
+        });
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+    }
     var noFooter = script && script.getAttribute('data-footer') === 'off';
     if (!hasFooterSlot && !noFooter) {
       var host = el('div');
