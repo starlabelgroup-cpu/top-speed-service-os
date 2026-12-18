@@ -553,7 +553,7 @@ function renderLibResults(data){
   fh.appendChild(tbl);
 }
 function classifyUpload(a){
-  if(!window.confirm('Attest: this upload is designed Top Speed BUSINESS creative — NOT a personal photo and NOT an image Ramone uploaded to chat. Classifying makes it ad-eligible.')) return;
+  if(!window.confirm('Attest: this upload is designed Top Speed BUSINESS creative — NOT a personal photo and NOT an image the Owner uploaded to chat. Classifying makes it ad-eligible.')) return;
   api('/tops-updates/library/classify','POST',{uploadId:a.uploadId,classification:'business-creative',attestation:true}).then(function(r){
     if(r.status!==200){ showErr((r.j&&r.j.error)||'Classification failed'); return; }
     loadLibrary();

@@ -276,7 +276,7 @@ Object.keys(SETTING_IDS).forEach(function(id){
     var body={}; body[SETTING_IDS[id]]=ev.target.checked;
     apiFetch('/notifications/settings',{method:'PUT',body:JSON.stringify(body)})
       .then(function(){ setMsg('settingsMsg',true,'Setting saved.'); })
-      .catch(function(e){ setMsg('settingsMsg',false, id==='setWhatsappEnabled' ? 'The WhatsApp switch is owner-only — Ramone changes it from the owner account.' : 'Could not save: '+e.message); ev.target.checked=!ev.target.checked; });
+      .catch(function(e){ setMsg('settingsMsg',false, id==='setWhatsappEnabled' ? 'The WhatsApp switch is owner-only — the Owner changes it from the owner account.' : 'Could not save: '+e.message); ev.target.checked=!ev.target.checked; });
   });
 });
 
@@ -444,6 +444,6 @@ if(tok()){
 </script>
 <!-- Streaming ads APR-20261213-040: live streaming ads on every page -->
 <div data-fly-rotation></div><script async src="https://speed-flyers-flyos.vercel.app/rotation-embed.js"></script>
-<script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script><!-- Interface menu dropdown-only + micrhoma mono (Ramone 2026-12-15): Book OS /book-os and BookPOS /bookpos separate in Menu; page design otherwise kept -->
+<script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script><!-- Interface menu dropdown-only + micrhoma mono (the Owner 2026-12-15): Book OS /book-os and BookPOS /bookpos separate in Menu; page design otherwise kept -->
 </body>
 </html>

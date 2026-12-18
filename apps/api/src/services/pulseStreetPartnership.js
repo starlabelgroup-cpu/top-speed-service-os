@@ -1,5 +1,5 @@
 // ─── PulseStreet Partnership Playbook layer (PT-439, 2026-12-10) ────
-// Ramone's PulseStreet Partnership Playbook PDF + Codex ZIP integrated
+// the Owner's PulseStreet Partnership Playbook PDF + Codex ZIP integrated
 // additively into the live PulseStreet system (PT-423 base +
 // Enterprise). The PDF and the ZIP's plan.md carry the same playbook;
 // the ZIP's Python/SQLite pilot was read as reference, never run.
@@ -7,7 +7,7 @@
 // Honesty gates (the playbook's own framing, kept):
 //  - "Planning proposals, not confirmed partnerships or verified
 //    market prices." Every rate, split, budget and projection below
-//    is PROPOSED — Ramone has not adopted any of it. The locked
+//    is PROPOSED — the Owner has not adopted any of it. The locked
 //    repair price book and the approved Everywhere/Ad Share rate
 //    card are unchanged and govern where they apply.
 //  - No partner is invented, contacted or enrolled from here.
@@ -32,7 +32,7 @@ import { randomUUID } from 'node:crypto';
 
 export const PARTNERSHIP_STATUS = 'PROPOSED';
 export const PARTNERSHIP_NOTES = {
-  proposed: 'Partnership Playbook content is PROPOSED planning material — not confirmed partnerships, not verified market prices, and not adopted rates. Ramone has not adopted these splits or prices.',
+  proposed: 'Partnership Playbook content is PROPOSED planning material — not confirmed partnerships, not verified market prices, and not adopted rates. The Owner has not adopted these splits or prices.',
   payments: 'Payments are NOT_CONNECTED. Commission and revenue figures are records/examples only — no charge, payout or settlement executes from PulseStreet.',
   outreach: 'No outreach is sent from here. Prospect records are staff-entered; verify address, phone, decision maker and permission independently before any contact.',
   protection: 'Partner category exclusions are enforced before publication: a blocked category is refused, and tightening protection flags existing campaigns for staff review.',

@@ -2,11 +2,11 @@
  *
  * v1 (2026-11-17) built ONE camera for every Pepper Lists flow (Sell
  * listing, Scan & Send, plate scan, review attachments), implementing
- * Ramone's camera model (2026-11-16): the device's own camera through
+ * the Owner's camera model (2026-11-16): the device's own camera through
  * the browser first, Speedy as the AI upload assistant around it, and
  * file upload as the fallback everywhere.
  *
- * v2 (Ramone, 2026-11-20: "upgrade all to the highest level possible")
+ * v2 (the Owner, 2026-11-20: "upgrade all to the highest level possible")
  * keeps the v1 contract — same window.PLCamera global, same open()
  * options and callbacks, same ladder — and raises the capture quality
  * to the highest level the web platform honestly supports:

@@ -1,4 +1,4 @@
-// PulseStreet Enterprise SUPER PLATFORM (PT-446) — Ramone 2026-12-10
+// PulseStreet Enterprise SUPER PLATFORM (PT-446) — the Owner 2026-12-10
 // "Build full super platform" from PulseStreet_Enterprise PDF + Codex ZIP
 // (read reference-only, ZIP code never executed). Additive layer over
 // base (PT-423) + Enterprise v2 + Partnership (PT-439): full 124-channel (80 Enterprise + 44 PulseStreet 4.0)

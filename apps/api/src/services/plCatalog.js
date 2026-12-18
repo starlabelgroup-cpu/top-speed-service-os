@@ -1,7 +1,7 @@
 import { uploadedAsCatalogResults } from './aiOverlay.js';
 
 // ─── Super Pepper Lists — AI Product Catalog + Universal Search Database ───
-// Ramone directive 2026-12-03: a super advanced AI product catalog database
+// Owner directive 2026-12-03: a super advanced AI product catalog database
 // by categories with placeholder images, plus a super advanced search
 // engine database by categories for ALL products, businesses, services,
 // information and more — searched by Turbo AI Search, including search by

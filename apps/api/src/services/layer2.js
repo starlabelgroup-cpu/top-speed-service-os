@@ -19,7 +19,7 @@ import { queueNotification } from './notifications.js';
 import { channelConfigured, drainEntries, normalizePhone, twilioTrialState } from './senders.js';
 
 /**
- * Layer 2 — 2-step sign-in (2026-11-16, Ramone's directive: "add
+ * Layer 2 — 2-step sign-in (2026-11-16, the Owner's directive: "add
  * security sign in layer 2 step authentication for text and email
  * verification for all logins with Gmail or standard email access").
  *
@@ -40,7 +40,7 @@ import { channelConfigured, drainEntries, normalizePhone, twilioTrialState } fro
  *       → Layer 2 (when the account's flag is on)
  *         → session
  *
- * Rollout mirrors the Speedy Verify precedent Ramone approved:
+ * Rollout mirrors the Speedy Verify precedent the Owner approved:
  * User.layer2Required defaults false, so every account that existed
  * at launch is GRANDFATHERED (sign-in unchanged). NEW accounts are
  * created with the flag on (routes/auth.js) — all roles, customers
@@ -55,7 +55,7 @@ import { channelConfigured, drainEntries, normalizePhone, twilioTrialState } fro
  * routes/speedyVerify.js. The Master is exempt by construction, not
  * by a flag someone could flip.
  *
- * PT-229 (2026-11-29, Ramone's directive — "same code system like
+ * PT-229 (2026-11-29, the Owner's directive — "same code system like
  * others", scope: the Vault + ALL workstation/staff sign-ins) adds
  * the AUTHENTICATOR channel: RFC 6238 TOTP (services/totp.js) with
  * QR enrollment and single-use recovery codes, and makes Layer 2
@@ -87,7 +87,7 @@ export const LAYER2 = {
 
 /**
  * Roles whose Layer 2 step is mandatory BY ROLE (2026-11-19,
- * Ramone's order for Media OS Content Creator / Publisher accounts:
+ * the Owner's order for Media OS Content Creator / Publisher accounts:
  * 2-step authentication for all platforms and systems). For these
  * accounts the per-account flag is not the authority — layer2Applies
  * returns true whatever the flag says, and updateLayer2Settings
@@ -105,7 +105,7 @@ export function layer2RoleMandatory(user) {
 
 /**
  * Roles whose Layer 2 step is mandatory BY ROLE. Content Creator /
- * Publisher came first (2026-11-19). PT-229 (2026-11-29, Ramone's
+ * Publisher came first (2026-11-19). PT-229 (2026-11-29, the Owner's
  * directive: 2-step on the Vault + ALL workstation/staff sign-ins)
  * extends the mandate to every staff role that signs in to a
  * workstation or a tech app: platform/company admins, Service

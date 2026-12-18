@@ -145,7 +145,7 @@
     <div id="guestResult"></div>
   </section>
 
-  <!-- Two-visit journey (Ramone's spec, 2026-12-01) -->
+  <!-- Two-visit journey (the Owner's spec, 2026-12-01) -->
   <section class="card">
     <h2>Your visit, step by step</h2>
     <p class="sub">Track My Tech runs in two parts. Visit 1 finds the problem; when a part is needed, the office work happens in the open; Visit 2 finishes the repair. Every stage shows up live on your job record above.</p>
@@ -195,7 +195,7 @@ async function hydrateTechPhotos() {
   }
 }
 
-/* Two-visit journey (Ramone's spec, 2026-12-01): renders the phases
+/* Two-visit journey (the Owner's spec, 2026-12-01): renders the phases
    the API computed from the job's real events — Visit 1, the office
    parts flow when the job took that branch, and Visit 2. */
 function journeyHTML(t) {
@@ -251,7 +251,7 @@ function locLine(t) {
   if (!L) return '';
   const ago = L.ageSeconds < 90 ? 'just now' : (L.ageSeconds < 3600 ? Math.round(L.ageSeconds / 60) + ' min ago' : Math.round(L.ageSeconds / 3600) + ' hr ago');
   const stale = L.stale ? ' <span class="pill">GPS may be stale</span>' : '';
-  /* Mapbox (2026-11-30, Ramone's Mapbox switch): when the API
+  /* Mapbox (2026-11-30, the Owner's Mapbox switch): when the API
      attached a map block (tech live en route), render a real Mapbox
      map with BOTH pins — the technician's live GPS and the job
      (its verified service address, or the service-area center
@@ -276,7 +276,7 @@ function locLine(t) {
 
 /* Builds the real Mapbox map into each rendered [data-gmap] slot.
    Mapbox GL JS loads from the Mapbox CDN with the account's public
-   token (Mapbox switch, 2026-11-30 \u2014 Ramone's directive: customer-
+   token (Mapbox switch, 2026-11-30 \u2014 the Owner's directive: customer-
    visible maps are Mapbox; Google serves only invisible data work
    behind the API and never shares this screen). Any Mapbox failure
    removes the slot \u2014 the text tracking above it is complete

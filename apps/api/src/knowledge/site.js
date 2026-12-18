@@ -209,7 +209,7 @@ export function buildSitePack() {
         `Top Speed is an independent repair service: we repair these brands, but we are not the manufacturer and never claim factory authorization for a brand.`,
     },
 
-    /* ---- Full-ecosystem catalog (Ramone, 2026-11-17): one entry per
+    /* ---- Full-ecosystem catalog (the Owner, 2026-11-17): one entry per
        public customer option — every platform door, app, website, and
        key page — so Speedy can navigate a customer anywhere in the
        ecosystem and answer "where do I…" from grounded knowledge.

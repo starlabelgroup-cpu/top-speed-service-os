@@ -451,7 +451,7 @@ router.post('/admin/connections/delete', ...ownerOnly, async (req, res) => {
  * registry behind the ApplianceMan "Tracking Numbers" panel.
  * Manager-gated (the panel itself is a manager surface). RETIRED
  * remains the normal end state for a number leaving service; since
- * 2026-11-23 (Ramone's directive: delete options for everything in
+ * 2026-11-23 (the Owner's directive: delete options for everything in
  * the master workstation) the owner may also delete a registry row
  * outright — the contact log is history and survives, unattributed.
  * Nothing here touches accounts (Rule Zero).
@@ -653,7 +653,7 @@ router.get('/admin/conversions/summary', ...managerOnly, (req, res) => {
 
 
 /**
- * Master Control — Delete / Reset / Settings (Ramone, 2026-12-14:
+ * Master Control — Delete / Reset / Settings (the Owner, 2026-12-14:
  * "Create delete, reset and settings in applianceman console to delete
  * anything"). COMPANY_OWNER (Master) ONLY — not managers, not
  * PLATFORM_ADMIN. Every destructive call requires a typed confirmation
@@ -669,12 +669,12 @@ router.get('/admin/conversions/summary', ...managerOnly, (req, res) => {
  * POST /admin/master-control/delete-failed-notifications
  *        { confirm: "DELETE FAILED" }  one-tap: FAILED outbox records
  *        only; QUEUED/SENT records are never touched
- *        (Ramone, 2026-12-14: "Build delete FAILED only").
+ *        (the Owner, 2026-12-14: "Build delete FAILED only").
  * POST /admin/master-control/delete-all-customers
  *        { confirm: "DELETE ALL CUSTOMERS" }  one-tap clean slate: every
  *        customer plus their bookings, invoices and linked referral codes,
  *        snapshotted into the audit row before anything is deleted
- *        (Ramone, 2026-12-14: "Build one-tap delete customers").
+ *        (the Owner, 2026-12-14: "Build one-tap delete customers").
  */
 const masterOnly = [authenticate, requireCompany, requireRole('COMPANY_OWNER')];
 

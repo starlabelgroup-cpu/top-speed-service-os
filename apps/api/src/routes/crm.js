@@ -593,7 +593,7 @@ router.post('/crm/customers/:id/notes', ...staffOnly, async (req, res) => {
 });
 
 /* ---------------- CRM upgrades (2026-11-19): pipeline + flags ----------------
- * Ramone approved both upgrades from the CRM prototype review, built
+ * the Owner approved both upgrades from the CRM prototype review, built
  * onto the live records — never a second system:
  *  1. Leads & Pipeline: the lead-type Connections (the exact
  *     LEAD_TYPES set) as a staged board. Stage moves store ONE

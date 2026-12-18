@@ -1,5 +1,5 @@
 // ─── BookPOS (PT-427, 2026-12-10) ───────────────────────────────────
-// Three of Ramone's packages integrated as ONE system on the Service
+// Three of the Owner's packages integrated as ONE system on the Service
 // OS backend:
 //   1. BookPOS Mobile (~/workspace/bookpos/bookpos) — the request
 //      pipeline: five roles, an exact transition machine, optimistic
@@ -15,7 +15,7 @@
 //      machine with the paid-cancellation guard, an outbox, device
 //      revocation and the hardware capability boundary.
 //
-// Reconciliations (per Ramone's integration directives):
+// Reconciliations (per the Owner's integration directives):
 //  - Packages 2 + 3 describe ONE partner/device registry: a partner
 //    (merchant) carries BOTH compensation attributes — share percent
 //    (package 2) and flat commission cents (package 3, integer
@@ -47,7 +47,7 @@
 //
 // Standing honesty rules for this module:
 //  - BookPOS itself processes NO payments today. Square is the
-//    chosen planned device/payment front end (Ramone, 2026-12-10),
+//    chosen planned device/payment front end (the Owner, 2026-12-10),
 //    but it is NOT_CONNECTED and NOT_CERTIFIED IN BOOKPOS until the
 //    owner gates and a test transaction are complete.
 //  - Book OS remains the single booking authority. BookPOS creates
@@ -188,7 +188,7 @@ export const BOOKPOS_HARDWARE_VENDORS = [
 
 export const BOOKPOS_HARDWARE_CAPABILITIES = ['print', 'scan', 'tap', 'pay'];
 
-// Ramone's chosen hardware direction (2026-12-10): Square Stand +
+// the Owner's chosen hardware direction (2026-12-10): Square Stand +
 // compatible iPad for customer / partner locations, and Square
 // handheld/terminal devices for Top Connect field reps. This is a
 // provisioning and planning registry only — no Square account,
@@ -230,7 +230,7 @@ export const BOOKPOS_SQUARE_HARDWARE = {
   summary:
     'Square Stand + compatible iPad for customer / partner locations; Square Appointments planned as the booking front end; Square planned as the service-call payment front end; Square handheld/terminal devices planned for Top Connect field reps.',
   gates:
-    'Not live until Ramone completes the Square account, banking/payment setup, hardware purchase, iPad compatibility check, credentials/OAuth or API access, and a test transaction.',
+    'Not live until the Owner completes the Square account, banking/payment setup, hardware purchase, iPad compatibility check, credentials/OAuth or API access, and a test transaction.',
   devices: BOOKPOS_DEVICE_PRESETS,
 };
 

@@ -41,7 +41,7 @@ import { buildStreamFeed } from '../services/streamFeed.js';
  * DRAFT → PUBLISHED jump is a 422 — nothing reaches the public
  * without human review, per the platform's Speedy governance.
  *
- * Creator workspace (2026-11-19, Ramone's order — CONTENT_CREATOR
+ * Creator workspace (2026-11-19, the Owner's order — CONTENT_CREATOR
  * accounts, an external family):
  *   GET/POST   /media-os/creator/content
  *   GET/PATCH  /media-os/creator/content/:id
@@ -365,7 +365,7 @@ router.post('/media-os/admin/content/:id/status', ...mediaOnly, async (req, res)
     });
     // Wave 3 E6: publishing also queues the Facebook Page post
     // package. The queue is the deliverable — Pepper posts through
-    // the owner's connected account behind Ramone's approval and
+    // the owner's connected account behind the Owner's approval and
     // staff record the real outcome; the record's facebook state
     // reads "Queued for posting" until then, never "posted".
     const fb = await queueMediaFacebookPost(record);
@@ -392,7 +392,7 @@ router.post('/media-os/admin/content/:id/status', ...mediaOnly, async (req, res)
 // (Repair & Installation, 1437372132795817): what is waiting to be
 // posted, oldest first, plus recorded outcomes. Pepper works this
 // queue through the owner's connected Facebook account behind
-// Ramone's approval; nothing here — or anywhere in the server —
+// the Owner's approval; nothing here — or anywhere in the server —
 // writes to Facebook.
 
 function publicFacebookPost(row) {

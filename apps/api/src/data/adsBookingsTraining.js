@@ -1,6 +1,6 @@
 /* ------------------------------------------------------------------ */
 /* Ads & Bookings Operations — Training Academy track (modules       */
-/* 39–50, added 2026-11-18 at Ramone's direction: "a full package    */
+/* 39–50, added 2026-11-18 at the Owner's direction: "a full package    */
 /* training on everything step by step to get ready to use system    */
 /* for ads — and processing bookings and requests").                 */
 /*                                                                   */
@@ -66,7 +66,7 @@ STEP BY STEP — READ THE BOARD:
 1. Open Ad Studio (/ad-studio) and go to the External readiness board.
 2. Read the label at the top first: the board is a MIRROR of the campaigns built in each platform, with statuses as last verified (2026-11-17). It does not call any external API. If a status matters, verify it inside the platform itself.
 3. Count the campaigns: 3 in Google Ads (all PAUSED), 9 in Meta (all unpublished DRAFTS), 1 in Microsoft Ads (PAUSED). 13 total, $0 spent anywhere.
-4. Open any campaign row and read its missing steps. Steps marked owner-only can only be done by Ramone. Everything else is preparation staff can do.
+4. Open any campaign row and read its missing steps. Steps marked owner-only can only be done by the Owner. Everything else is preparation staff can do.
 
 THE GATES, ONE BY ONE:
 - STRIPE PAYOUTS (owner-only). Payments are live — customers can pay the $99 diagnostic by card today. But payouts are DISABLED because no bank account is on file. Only the owner can fix it: Stripe dashboard, Settings, Payouts, add the bank account and pass the identity check. Nobody can do this for him, and no training step substitutes for it.

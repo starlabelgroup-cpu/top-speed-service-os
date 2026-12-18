@@ -1,7 +1,7 @@
 /**
  * Speed Print — Internal Branding & Print Production Operations (Area 151)
  *
- * Built EXACTLY from Ramone's supplied Speed Print codex project + Full
+ * Built EXACTLY from the Owner's supplied Speed Print codex project + Full
  * Specification PDF (2026-12-17 23:28 EST: "Build Speed Print exactly as
  * the code + spec say — full package"). The codex stack is a standalone
  * TypeScript monorepo (React/Vite -> Express -> Prisma -> PostgreSQL);

@@ -30,7 +30,7 @@ const router = Router();
  *   - Apple App Store / Google Play listings do NOT exist yet. Their
  *     status is NOT_YET_PUBLISHED, url is null, and no download counts
  *     or ratings are reported anywhere — publishing needs developer
- *     accounts Ramone opens himself (see APPS.md).
+ *     accounts the Owner opens himself (see APPS.md).
  *   - POST /app/track-download is public on purpose: the browser that
  *     just installed the app is not a signed-in staff session. It only
  *     records platform/device/src attribution — no personal data.
@@ -56,14 +56,14 @@ const STORE_LISTINGS = [
     name: 'Apple App Store',
     status: 'NOT_YET_PUBLISHED',
     url: null,
-    note: 'Requires an Apple Developer Program account (Ramone to open) before a listing can be created.',
+    note: 'Requires an Apple Developer Program account (the Owner to open) before a listing can be created.',
   },
   {
     store: 'google',
     name: 'Google Play',
     status: 'NOT_YET_PUBLISHED',
     url: null,
-    note: 'Requires a Google Play Console developer account (Ramone to open) before a listing can be created.',
+    note: 'Requires a Google Play Console developer account (the Owner to open) before a listing can be created.',
   },
   {
     store: 'web',
@@ -115,7 +115,7 @@ router.get('/app/icons/:name', (req, res) => {
 });
 
 /**
- * Service Network page photos (Ramone's own branded-technician shots).
+ * Service Network page photos (the Owner's own branded-technician shots).
  * Same text-only-pipeline constraint as the icons above: the WebP
  * bytes live in assets/serviceImages.js as base64 text and this route
  * serves the decoded bytes as image/webp. The /service page points
@@ -180,7 +180,7 @@ router.get('/app/mascot-images/:name', (req, res) => {
 });
 
 /**
- * Top Speed Appliance logo lockup (2026-11-16): Ramone's new brand
+ * Top Speed Appliance logo lockup (2026-11-16): the Owner's new brand
  * lockup artwork, embedded as base64 in assets/logoImages.js (same
  * text-only pipeline constraint as the mascot images above) and
  * served here as image/webp. Web surfaces reference them same-origin
@@ -240,7 +240,7 @@ router.get('/app/site-logos/:name', (req, res) => {
 });
 
 /**
- * Speed King Uniforms brand system (2026-11-30): Ramone's uniform
+ * Speed King Uniforms brand system (2026-11-30): the Owner's uniform
  * branding package — primary badge, Speedy Tech mascot, TOP SPEED
  * wordmark and the garment sheets — embedded in assets/brandImages.js
  * and served here as image/webp. Public brand assets.
@@ -604,7 +604,7 @@ router.get('/app/scenario-images/:name', (req, res) => {
 });
 
 /**
- * Homepage poster set (2026-11-16): the six posters from Ramone's
+ * Homepage poster set (2026-11-16): the six posters from the Owner's
  * approved mockup — built for the topspeedappliance.net homepage and
  * placed on the flagship Service OS homepage at his direction.
  * Embedded as base64 in assets/posterImages.js (same text-only

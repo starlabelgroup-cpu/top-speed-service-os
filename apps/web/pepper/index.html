@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pepper — Systems Manager | Top Speed Service OS</title>
-<meta name="description" content="Pepper's duty post inside the Workstation: the live systems board, what needs Ramone, the Pepper report log, and the standing orders. Staff only.">
+<meta name="description" content="Pepper's duty post inside the Workstation: the live systems board, what needs the Owner, the Pepper report log, and the standing orders. Staff only.">
 <link rel="icon" href="/favicon.ico">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="/google-tag.js"></script>
@@ -110,7 +110,7 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
   <div class="hero">
     <div class="kicker">Top Speed Service OS — Workstation</div>
     <h1>Pepper — <span>Systems Manager</span></h1>
-    <p><strong style="color:var(--txt)">Pepper Agent — System Operations Manager.</strong> Reports to <strong style="color:var(--txt)">Ramone Williams</strong>, Owner — Master of Whole Systems. This is Pepper's duty post inside the Workstation: the systems board below is read live from the real systems, the needs list is derived from those same states, and the report log is where staff file what the owner needs to know.</p>
+    <p><strong style="color:var(--txt)">Pepper Agent — System Operations Manager.</strong> Reports to <strong style="color:var(--txt)">The Owner</strong>, Owner — Master of Whole Systems. This is Pepper's duty post inside the Workstation: the systems board below is read live from the real systems, the needs list is derived from those same states, and the report log is where staff file what the owner needs to know.</p>
     <div class="duty"><span class="dot"></span><div><strong>On duty.</strong> <span class="mut" id="dutyLine">Watching the systems board, keeping the report log, and surfacing anything that needs the owner.</span></div></div>
   </div>
 
@@ -121,7 +121,7 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
     <p class="sub" id="boardSummary"><span class="spin"></span> Reading the systems…</p>
     <div class="grid" id="boardZone"></div>
 
-    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9-4-1.3-7-4.4-7-9V6z"/><path d="M12 8v4" stroke="#d61f26"/><circle cx="12" cy="15.4" r=".4" fill="#d61f26"/></svg>Needs Ramone</h2>
+    <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9-4-1.3-7-4.4-7-9V6z"/><path d="M12 8v4" stroke="#d61f26"/><circle cx="12" cy="15.4" r=".4" fill="#d61f26"/></svg>Needs the Owner</h2>
     <p class="sub">Derived only from the live states on the board above — nothing here is guessed.</p>
     <div id="needsZone"></div>
 
@@ -137,7 +137,7 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
     </div>
 
     <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M9 9h6M9 13h6" stroke="#d61f26"/></svg>Pepper reports</h2>
-    <p class="sub">The report log for the owner: status updates, actions taken, items that need Ramone, and incidents — filed by staff, newest first.</p>
+    <p class="sub">The report log for the owner: status updates, actions taken, items that need the Owner, and incidents — filed by staff, newest first.</p>
     <div class="console">
       <h3>File a report</h3>
       <div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button class="btn ghost sm" id="ppWsOptBtn" type="button">Options</button></div>
@@ -157,7 +157,7 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
     </div>
 
     <h2 class="sec"><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20v13.5H6.7A2.7 2.7 0 0 0 4 20.2z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20" stroke="#d61f26"/></svg>Standing orders</h2>
-    <p class="sub">The authority limits and the rule above all of them — set by Ramone, carried on this post at all times.</p>
+    <p class="sub">The authority limits and the rule above all of them — set by the Owner, carried on this post at all times.</p>
     <div class="orders" id="ordersZone"><p class="small mut"><span class="spin"></span> Loading the standing orders…</p></div>
 
     <div style="margin-top:18px"><button class="btn ghost sm" id="btnSignOut" type="button">Sign out</button></div>
@@ -166,7 +166,7 @@ footer a{color:#B9CFF2;font-weight:600;margin-right:14px}
 
 <footer>
   <a href="/navigator">System Navigator</a><a href="/applianceman">ApplianceMan</a><a href="/oversight">Oversight</a><a href="/ad-studio">Ad Studio</a><a href="/insights">Insights</a><a href="/notifications">Notifications</a><a href="/">Platform Home</a>
-  <div style="margin-top:8px">Top Speed Appliance LLC · Pepper — Systems Manager, reporting to Ramone Williams · Staff only</div>
+  <div style="margin-top:8px">Top Speed Appliance LLC · Pepper — Systems Manager, reporting to the Owner · Staff only</div>
 </footer>
 
 <script src="/layer2.js" defer></script>
@@ -283,7 +283,7 @@ function renderBoard(s){
   z.innerHTML = html;
 }
 
-/* ── Needs Ramone — derived ONLY from the returned states ───── */
+/* ── Needs the Owner — derived ONLY from the returned states ───── */
 function renderNeeds(s){
   var items = [];
   var ad = s.adStudio || {};
@@ -319,7 +319,7 @@ function renderOrders(identity){
   var duties = (identity.standingDuties || []).map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('');
   var html = '';
   if (duties) html += '<h3 style="font-family:Rajdhani;font-size:16px">Standing duties</h3><ul>' + duties + '</ul>';
-  html += '<h3 style="font-family:Rajdhani;font-size:16px' + (duties ? ';margin-top:18px' : '') + '">Authority limits — Ramone, 2026-11-10</h3><ul>' + limits + '</ul>' +
+  html += '<h3 style="font-family:Rajdhani;font-size:16px' + (duties ? ';margin-top:18px' : '') + '">Authority limits — the Owner, 2026-11-10</h3><ul>' + limits + '</ul>' +
     '<div class="rulezero"><strong>Rule Zero.</strong> ' + esc(String(identity.ruleZero || '').replace(/^Rule Zero — Owner Authority: /, '')) + '</div>';
   var d = identity.ownerDirective;
   if (d && (d.scope || d.staffRule || d.escalation)){
@@ -444,7 +444,7 @@ document.getElementById('reportForm').addEventListener('submit', function(ev){
       if (res.status !== 201){ msg.textContent = 'The report was not filed — check the title and details and try again.'; msg.className = 'msg err'; return; }
       document.getElementById('repTitle').value = '';
       document.getElementById('repBody').value = '';
-      msg.textContent = 'Report filed — it is in the log below for Ramone.';
+      msg.textContent = 'Report filed — it is in the log below for the Owner.';
       loadReports();
     })
     .catch(function(){ msg.textContent = 'The report could not be sent — check your connection and try again.'; msg.className = 'msg err'; })
@@ -570,6 +570,6 @@ boot();
 <script src="/shared/page-slider.js" defer></script>
 <!-- Streaming ads APR-20261213-040: live streaming ads on every page -->
 <div data-fly-rotation></div><script async src="https://speed-flyers-flyos.vercel.app/rotation-embed.js"></script>
-<script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script><!-- Interface menu dropdown-only + micrhoma mono (Ramone 2026-12-15): Book OS /book-os and BookPOS /bookpos separate in Menu; page design otherwise kept -->
+<script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script><!-- Interface menu dropdown-only + micrhoma mono (the Owner 2026-12-15): Book OS /book-os and BookPOS /bookpos separate in Menu; page design otherwise kept -->
 </body>
 </html>

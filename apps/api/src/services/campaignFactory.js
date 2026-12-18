@@ -8,7 +8,7 @@ import {
 } from './pepperVisualUrl.js';
 
 /**
- * Top Speed Campaign Engine — the FACTORY (2026-11-23, Ramone:
+ * Top Speed Campaign Engine — the FACTORY (2026-11-23, the Owner:
  * "Launch thousands of campaigns with new ideas every post on all
  * platforms… Start now and never stop until I tell you to pause
  * or delete campaigns").

@@ -19,7 +19,7 @@ import { layer2Applies } from '../services/layer2.js';
 import { requireSellerPlanFeature, resolveSellerAccess } from '../services/sellerPlans.js';
 
 /**
- * Pepper Lists Trust & Growth (2026-11-20) — Ramone's direction:
+ * Pepper Lists Trust & Growth (2026-11-20) — the Owner's direction:
  * customers must feel safe and secure while selling or booking.
  *
  * A Pepper Lists listing IS a PEPPER_LISTS_SELL Connection record:
@@ -313,7 +313,7 @@ router.get('/pepper-lists/feeds/google.xml', async (req, res) => {
     const photos = await photoUrlsFor(listing);
     /* Google requires a real product photo — a listing without one
        cannot be approved in Merchant Center, so it stays on Pepper
-       Lists only until the seller adds photos (Ramone directive
+       Lists only until the seller adds photos (Owner directive
        2026-12-03: ALL listings to Google Shopping — every listing
        that meets Google's own minimums flows automatically). */
     if (!photos.length) continue;
