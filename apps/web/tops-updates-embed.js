@@ -60,6 +60,11 @@
     '.tu-hero{background:#060607;display:flex;align-items:center;justify-content:center}',
     '.tu-emblem{background:linear-gradient(180deg,#e8262e,#d30d15);color:#fff;font-weight:900;letter-spacing:.04em;text-transform:uppercase;border-radius:12px;padding:16px 30px;font-size:clamp(19px,6cqw,32px);line-height:1.05;text-align:center;box-shadow:0 6px 18px rgba(224,26,34,.35);white-space:nowrap}',
     '.tu-emblem.tu-pepper{background:linear-gradient(180deg,#f2760a,#c85a06)}',
+    /* CocoCane separate-business treatment (2026-12-18, APR-20261218-034): brand COCOCANE renders in CocoCane's own deep-green + amber, never the Top Speed red emblem */
+    '.tu-emblem.tu-coco{background:linear-gradient(180deg,#0e4d39,#0b3d2e);box-shadow:0 6px 18px rgba(11,61,46,.45)}',
+    '.tu-bandblock.tu-coco{background:linear-gradient(180deg,#0e4d39,#0b3d2e)}',
+    '.tu-slide.tu-coco .tu-cta{background:#e8a13a;color:#23180a;box-shadow:0 4px 14px rgba(232,161,58,.4)}',
+    '.tu-slide.tu-coco .tu-cta:hover{background:#c9852a}',
     '.tu-bandblock{width:100%;height:100%;background:linear-gradient(180deg,#e8262e,#cf0d15);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;letter-spacing:.05em;text-transform:uppercase;font-size:clamp(17px,5.4cqw,24px);text-align:center;padding:10px}',
 '.tu-hero{min-width:0;overflow:hidden}',
     '.tu-hero img{width:100%;height:100%}',
@@ -173,15 +178,16 @@
   function hero(p, layout) {
     var h = el('div', 'tu-hero');
     var pepper = /pepper/i.test(p.brand || '');
+    var coco = /coco/i.test(p.brand || '');
     if (layout === 'card') {
       /* Reference creative (Owner 2026-12-18): black hero area with the
          red TOP SPEED APPLIANCE emblem band centred — no photo. */
-      h.appendChild(el('div', 'tu-emblem' + (pepper ? ' tu-pepper' : ''), pepper ? 'Pepper' : 'Top Speed Appliance'));
+      h.appendChild(el('div', 'tu-emblem' + (pepper ? ' tu-pepper' : '') + (coco ? ' tu-coco' : ''), coco ? 'CocoCane' : (pepper ? 'Pepper' : 'Top Speed Appliance')));
       return h;
     }
     if (layout === 'medium-rectangle') {
       /* Reference creative: full-width red band carrying the eyebrow. */
-      var band = el('div', 'tu-bandblock', p.eyebrow || 'Top Speed Appliance');
+      var band = el('div', 'tu-bandblock' + (coco ? ' tu-coco' : ''), p.eyebrow || (coco ? 'CocoCane' : 'Top Speed Appliance'));
       band.setAttribute('aria-hidden', 'true');
       h.appendChild(band);
       return h;
@@ -193,7 +199,7 @@
       img.loading = 'lazy';
       h.appendChild(img);
     } else {
-      h.appendChild(el('div', 'tu-emblem' + (pepper ? ' tu-pepper' : ''), pepper ? 'Pepper' : 'Top Speed Appliance'));
+      h.appendChild(el('div', 'tu-emblem' + (pepper ? ' tu-pepper' : '') + (coco ? ' tu-coco' : ''), coco ? 'CocoCane' : (pepper ? 'Pepper' : 'Top Speed Appliance')));
     }
     return h;
   }
@@ -202,12 +208,13 @@
     var row = el('div', 'tu-brandrow');
     row.appendChild(el('span', null, p.brand || 'TOP SPEED'));
     var dot = el('span', null, '·'); row.appendChild(dot);
-    row.appendChild(el('span', null, 'The Faster, The Better.'));
+    row.appendChild(el('span', null, /coco/i.test(p.brand || '') ? 'Coconut + Sugarcane Juice Co.' : 'The Faster, The Better.'));
     return row;
   }
 
   function slide(p, layout, placement) {
     var a = el('a', 'tu-slide');
+    if (/coco/i.test(p.brand || '')) a.classList.add('tu-coco');
     a.href = p.clickUrl;
     a.setAttribute('aria-label', p.headline);
     if (layout === 'video' && p.video && p.video.url) {
@@ -431,7 +438,7 @@
       var single = Object.assign({}, promo, { clickUrl: promo.ctaUrl || '#' });
       mountStage(host, 'preview', layout || 'card', [single], 0, true);
     },
-    version: 2, /* Ad Updates everywhere run 2026-12-18: static fleet slots + data-door honoured */
+    version: 3, /* Ad Updates everywhere run 2026-12-18: static fleet slots + data-door honoured · CocoCane separate-business brand treatment (tu-coco) added 2026-12-18 (APR-20261218-034) */
   };
   window.AdUpdates = window.TopsUpdates;
 

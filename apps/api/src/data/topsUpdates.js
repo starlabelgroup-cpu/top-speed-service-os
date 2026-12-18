@@ -1107,6 +1107,116 @@ function seed() {
       tuDb.promos.push({ ...a, impressions: 0, clicks: 0, createdBy: 'system-seed', updatedBy: 'system-seed', createdAt: now(), updatedAt: now() });
     }
   }
+  // ---- CocoCane — SEPARATE BUSINESS set (Owner one-word directive
+  // "CocoCane", 2026-12-18 17:12 EST; APR-20261218-034 / PT-656).
+  // CocoCane (Coconut + Sugarcane Juice Co., Coconut Creek FL) is the
+  // Owner's separate juice business — NOT a Top Speed service. Its
+  // creatives carry CocoCane's own branding (brand COCOCANE -> the
+  // embed's deep-green tu-coco treatment; never the red Top Speed
+  // emblem). Prices are the Owner's own published book (his v4 edit
+  // of the CocoCane Juice Shop space; the same book as the FreshRoute
+  // catalog seed). NO stock or availability claims anywhere — stock
+  // is hand-entered and unverified. SURFACE GATE: surfaces
+  // ['cococane'] means these serve ONLY where the surface hostname
+  // contains "cococane". No such surface carries this embed today
+  // (FreshRoute's site has no Ad Updates embed; the flagship
+  // /cococane-site page runs the FlyOS rotation embed, a different
+  // system; the Juice Shop itself is an unshared in-app preview
+  // space) — so the set is REGISTRY-READY, streams nowhere yet, and
+  // can never enter Top Speed booking paths. LANDING: the CocoCane
+  // Juice Shop web experience; no public CocoCane domain is live and
+  // the space has no public address, so ctaUrl points at the
+  // flagship's live CocoCane page as the public reference — repoint
+  // when the Owner publishes the shop or buys a domain.
+  const COCO = TS + '/cococane-site';
+  const au3Seeds = [
+    {
+      id: 'au-coco-shop', key: 'au-coco-shop',
+      title: 'Ad Updates — CocoCane Juice Shop (separate business set)',
+      eyebrow: 'COCONUT + SUGARCANE JUICE CO.', brand: 'COCOCANE',
+      headline: 'Fresh-pressed & pure',
+      subline: 'Coconut water, sugarcane juice & fresh coconuts — Coconut Creek, FL.',
+      ctaText: 'Visit CocoCane', ctaUrl: COCO,
+      image: { url: 'https://top-speed-service-os.vercel.app/api/v1/app/platform-images/cococane-juice.webp', alt: 'CocoCane coconut and sugarcane juice', source: 'library' },
+      video: null,
+      doors: ['customer'],
+      placements: ['home', 'footer', 'pulsestream-display'],
+      layouts: ALL_LAYOUTS,
+      surfaces: ['cococane'], excludeSurfaces: [], cities: [], counties: [],
+      priority: 68, status: 'active', startsAt: null, endsAt: null,
+      seed: true, house: true, flywheelDraftId: null,
+      seedNote: 'Ad Updates CocoCane set (2026-12-18): the shop itself. Separate business (Coconut + Sugarcane Juice Co.); CocoCane colours via the embed tu-coco treatment. Surface-gated to cococane hostnames — registry-ready, streams nowhere yet. No stock claims.',
+    },
+    {
+      id: 'au-coco-coconut-water', key: 'au-coco-coconut-water',
+      title: 'Ad Updates — CocoCane bottled coconut water (separate business set)',
+      eyebrow: 'BOTTLED COCONUT WATER', brand: 'COCOCANE',
+      headline: 'Coconut water, bottled',
+      subline: '12 oz $5 · half gallon $15 · gallon $30 — fresh coconut water.',
+      ctaText: 'Shop CocoCane', ctaUrl: COCO,
+      image: null, video: null,
+      doors: ['customer'],
+      placements: ['home', 'footer', 'pulsestream-display'],
+      layouts: ALL_LAYOUTS,
+      surfaces: ['cococane'], excludeSurfaces: [], cities: [], counties: [],
+      priority: 68, status: 'active', startsAt: null, endsAt: null,
+      seed: true, house: true, flywheelDraftId: null,
+      seedNote: 'Ad Updates CocoCane set (2026-12-18): bottled coconut water at the Owner published prices ($5/$15/$30 by size — his v4 Juice Shop space edit; FreshRoute catalog book). No stock or availability claim.',
+    },
+    {
+      id: 'au-coco-cane-juice', key: 'au-coco-cane-juice',
+      title: 'Ad Updates — CocoCane bottled sugarcane juice (separate business set)',
+      eyebrow: 'BOTTLED SUGARCANE JUICE', brand: 'COCOCANE',
+      headline: 'Sugarcane juice, bottled',
+      subline: '12 oz $5 · half gallon $15 · gallon $30 — fresh-pressed cane juice.',
+      ctaText: 'Shop CocoCane', ctaUrl: COCO,
+      image: null, video: null,
+      doors: ['customer'],
+      placements: ['home', 'footer', 'pulsestream-display'],
+      layouts: ALL_LAYOUTS,
+      surfaces: ['cococane'], excludeSurfaces: [], cities: [], counties: [],
+      priority: 68, status: 'active', startsAt: null, endsAt: null,
+      seed: true, house: true, flywheelDraftId: null,
+      seedNote: 'Ad Updates CocoCane set (2026-12-18): bottled sugarcane juice at the Owner published prices ($5/$15/$30 by size). No stock or availability claim.',
+    },
+    {
+      id: 'au-coco-whole', key: 'au-coco-whole',
+      title: 'Ad Updates — CocoCane whole coconuts (separate business set)',
+      eyebrow: 'WHOLE COCONUTS', brand: 'COCOCANE',
+      headline: 'Whole coconuts, by size',
+      subline: 'Fresh whole $2–$4 each · dry coconuts $2–$3 each, priced by size.',
+      ctaText: 'See the Coconuts', ctaUrl: COCO,
+      image: null, video: null,
+      doors: ['customer'],
+      placements: ['home', 'footer', 'pulsestream-display'],
+      layouts: ALL_LAYOUTS,
+      surfaces: ['cococane'], excludeSurfaces: [], cities: [], counties: [],
+      priority: 68, status: 'active', startsAt: null, endsAt: null,
+      seed: true, house: true, flywheelDraftId: null,
+      seedNote: 'Ad Updates CocoCane set (2026-12-18): whole coconuts priced by size (fresh $2–$4, dry $2–$3 — the Owner published book; inquiry-only in his catalog). No stock or availability claim, no bulk-delivery mention.',
+    },
+    {
+      id: 'au-coco-sticks-meat', key: 'au-coco-sticks-meat',
+      title: 'Ad Updates — CocoCane cane sticks & coconut meat (separate business set)',
+      eyebrow: 'CANE STICKS & COCONUT MEAT', brand: 'COCOCANE',
+      headline: 'Sticks & coconut meat',
+      subline: 'Sugarcane stick bundles $7 · coconut meat by the container $7.',
+      ctaText: 'Shop CocoCane', ctaUrl: COCO,
+      image: null, video: null,
+      doors: ['customer'],
+      placements: ['home', 'footer', 'pulsestream-display'],
+      layouts: ALL_LAYOUTS,
+      surfaces: ['cococane'], excludeSurfaces: [], cities: [], counties: [],
+      priority: 68, status: 'active', startsAt: null, endsAt: null,
+      seed: true, house: true, flywheelDraftId: null,
+      seedNote: 'Ad Updates CocoCane set (2026-12-18): sugarcane sticks ($7/bundle) and coconut meat ($7/container) at the Owner published prices. No stock or availability claim.',
+    },
+  ];
+  for (const a of au3Seeds) {
+    if (!tuDb.promos.some((p) => p.key === a.key)) {
+      tuDb.promos.push({ ...a, impressions: 0, clicks: 0, createdBy: 'system-seed', updatedBy: 'system-seed', createdAt: now(), updatedAt: now() });
+    }
+  }
 }
 seed();
 
