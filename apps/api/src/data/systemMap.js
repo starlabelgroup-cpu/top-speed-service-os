@@ -3458,6 +3458,44 @@ export function systemMapPayload() {
  * derived from the area's own access string by the conservative rules
  * in directoryAccessLabel() — the same label vocabulary, never a
  * weaker claim than the real gate. */
+/* ------------------- Menu / directory audience filter -------------------
+ * Ramone, 2026-12-18 (APR-20261218-004): "customers see customer
+ * platforms only, staff systems only when signed in as staff." The
+ * classification below is derived from this file's own fields — the
+ * audited accessLabel (which mirrors CONSOLE_ACCESS in
+ * apps/web/shared/access-badge.js), accessRoles, and the access string
+ * read through directoryAccessLabel() — plus STAFF_CONSOLE_URLS: areas
+ * whose access string documents a public-face console of a staff-run
+ * system (its records, reports, section bodies or actions are
+ * staff-gated). Those consoles are workstation systems with a public
+ * front; in customer-facing directories they are staff-only. The
+ * flagship menu (apps/web/fullpkg-shell*.js) carries the generated
+ * URL set from this same classification. */
+const STAFF_MENU_LABELS = new Set(['STAFF ONLY', 'MANAGER ONLY', 'OWNER ONLY']);
+const STAFF_CONSOLE_URLS = new Set([
+  '/interconnect-os', '/super-ads', '/media-kit', '/flystream-os',
+  '/pdf-full-package', '/pulsestreet-marketing', '/ad-snippet',
+  '/fly-book', '/appliance-intelligence', '/circle-flyers',
+  '/two-way-marketing', '/speedboard-os',
+  'https://speed-flyers-flyos.vercel.app',
+  'https://speed-flyers-flyos.vercel.app/#playbook',
+  'https://top-speed-adstream-os.vercel.app',
+  'https://speedstation-os.vercel.app',
+]);
+
+export function isStaffOnlyArea(area) {
+  if (!area) return false;
+  if (area.accessLabel) {
+    if (/^public/i.test(area.accessLabel)) return false;
+    if (STAFF_MENU_LABELS.has(area.accessLabel)) return true;
+  }
+  if (Array.isArray(area.accessRoles) && area.accessRoles.length) return true;
+  const label = directoryAccessLabel(area);
+  if (label === 'STAFF ONLY' || label === 'OWNER ONLY' || label === 'STAFF & PROVIDERS') return true;
+  if (area.url && STAFF_CONSOLE_URLS.has(area.url)) return true;
+  return false;
+}
+
 function directoryAccessLabel(area) {
   if (area.accessLabel) return area.accessLabel;
   const access = String(area.access || '');
@@ -3487,8 +3525,10 @@ const PORTAL_DIRECTORY_HIDDEN_IDS = new Set([
   'advertising-center',
 ]);
 
-export function portalDirectoryPayload() {
-  const visible = SYSTEM_MAP_AREAS.filter((area) => !PORTAL_DIRECTORY_HIDDEN_IDS.has(area.id));
+export function portalDirectoryPayload(options) {
+  const staff = Boolean(options && options.staff);
+  const visible = SYSTEM_MAP_AREAS.filter((area) =>
+    !PORTAL_DIRECTORY_HIDDEN_IDS.has(area.id) && (staff || !isStaffOnlyArea(area)));
   return {
     areas: visible.map((area) => ({
       id: area.id,
@@ -3499,6 +3539,7 @@ export function portalDirectoryPayload() {
       accessLabel: directoryAccessLabel(area),
     })),
     counts: { areas: visible.length },
+    audience: staff ? 'staff' : 'public',
   };
 }
 

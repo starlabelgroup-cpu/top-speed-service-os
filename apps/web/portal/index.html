@@ -667,7 +667,7 @@ footer .brandline{display:flex;align-items:center;gap:9px;color:#fff;font-weight
     });
     document.getElementById('dirGroups').innerHTML=html;
   }
-  fetch(API+'/navigator/directory').then(function(r){ return r.json(); }).then(function(j){
+  fetch(API+'/navigator/directory',{headers:(function(){try{var t=tok();return t?{Authorization:'Bearer '+t}:{}}catch(e){return {}})()}).then(function(r){ return r.json(); }).then(function(j){
     if(!j.data||!j.data.areas) throw new Error('directory');
     render(j.data.areas);
   }).catch(function(){

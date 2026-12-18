@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { authenticate, requireCompany, requireRole } from '../middleware/auth.js';
+import { authenticate, optionalAuthenticate, requireCompany, requireRole } from '../middleware/auth.js';
 import { STAFF_ROLES } from '../config/security.js';
 import { navigatorChat, navigatorStatus } from '../services/navigator.js';
 import { systemMapPayload, portalDirectoryPayload } from '../data/systemMap.js';
@@ -49,9 +49,18 @@ router.get('/navigator/map', ...staffOnly, (req, res) => {
  * construction: portalDirectoryPayload() projects only the public-safe
  * fields off the same system map. It grants nothing: every door it
  * lists keeps its own gate. */
-router.get('/navigator/directory', (req, res) => {
-  res.set('Cache-Control', 'public, max-age=300');
-  return res.json({ data: portalDirectoryPayload() });
+/* Audience filter (Ramone, 2026-12-18): anonymous and customer
+ * callers get the customer-platform projection only — staff-tier
+ * areas are not in the payload at all. A caller presenting a valid
+ * staff session (STAFF_ROLES) gets the full projection exactly as
+ * before. optionalAuthenticate never rejects: a missing, invalid or
+ * customer token simply means the public projection. */
+router.get('/navigator/directory', optionalAuthenticate, (req, res) => {
+  const roles = Array.isArray(req.user?.roles) ? req.user.roles : [];
+  const staff = roles.some((role) => STAFF_ROLES.includes(role));
+  res.set('Cache-Control', staff ? 'private, no-store' : 'public, max-age=300');
+  res.set('Vary', 'Authorization');
+  return res.json({ data: portalDirectoryPayload({ staff }) });
 });
 
 const historyTurn = z.object({
