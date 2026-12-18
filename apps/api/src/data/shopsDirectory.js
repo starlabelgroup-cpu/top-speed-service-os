@@ -47,7 +47,7 @@ export const APPLIANCE_EXPRESS = {
   id: 'appliance-express',
   name: 'Appliance Express by Top Speed Appliances',
   role: 'anchor-storefront',
-  sells: 'Every connected Top Speed shop in one store directory — appliances, parts, marketplace sellers, live shopping, video shopping, local hubs and partner shops.',
+  sells: 'Every connected Top Speed shop in one store directory — appliances, parts, marketplace sellers, live shopping, video shopping and partner shops.',
   category: 'All Shops',
   url: 'https://topspeedserviceos.com/appliance-express',
   door: 'customer',
@@ -98,16 +98,6 @@ export const SHOPS = [
     cities: [],
   },
   {
-    id: 'speedstation',
-    name: 'SpeedStation Hubs',
-    sells: 'Physical hub shops — Square kiosk, flyer display, PulseStream screen and BookPOS point at partner locations.',
-    category: 'Local Hubs',
-    url: 'https://topspeedserviceos.com/speedstation',
-    door: 'customer',
-    status: 'System live — locations open: 0. No hub is listed as open until a real site and permission exist.',
-    cities: [],
-  },
-  {
     id: 'pulsestreet-shops',
     name: 'PulseStreet Partner Shops',
     sells: 'Street-level partner shops and displays on the PulseStreet network.',
@@ -117,16 +107,6 @@ export const SHOPS = [
     status: 'Network live — partner shops live: 0, locations: 0, spend $0.',
     cities: [],
   },
-  {
-    id: 'flystream-shops',
-    name: 'FlyStream Partner Shops',
-    sells: 'Partner shops carrying the FlyStream embed network — Top Speed offers on partner surfaces, 70/30 partner share.',
-    category: 'Partner Shops',
-    url: 'https://topspeedserviceos.com/flystream-os',
-    door: 'customer',
-    status: 'Network live — partners live: 0. Partner stock is ready; nothing has been sent or launched to a partner.',
-    cities: [],
-  },
 ];
 
 export const SHOP_CATEGORIES = [
@@ -134,7 +114,6 @@ export const SHOP_CATEGORIES = [
   'Marketplace',
   'Live Shopping',
   'Video Shopping',
-  'Local Hubs',
   'Partner Shops',
 ];
 
