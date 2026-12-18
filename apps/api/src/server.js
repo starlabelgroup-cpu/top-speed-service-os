@@ -115,6 +115,7 @@ import navigatorRouter from './routes/navigator.js';
 import pepperConsoleRouter from './routes/pepperConsole.js';
 import interconnectRouter from './routes/interconnect.js';
 import interconnectExactRouter from './routes/interconnectExact.js';
+import media360Router from './routes/media360.js';
 import applianceIntelligenceRouter from './routes/applianceIntelligence.js';
 import managementRouter from './routes/management.js';
 import marketingSeoRouter from './routes/marketingSeo.js';
@@ -332,6 +333,13 @@ app.use('/api/v1/twilio', express.urlencoded({ extended: false, limit: '16kb' })
 // (response_mode=form_post), so that path gets the same treatment.
 app.use('/api/v1/auth/apple', express.urlencoded({ extended: false, limit: '16kb' }));
 app.use('/api/v1/csp-report', express.json({ type: ['application/json','application/csp-report','application/reports+json'], limit: '32kb' }));
+// Top Speed 360 Media OS (Area 148, Ramone 2026-12-17): the supplied
+// package's app.py reads request bodies with Flask
+// request.get_json(silent=True) semantics (unparseable body -> {}),
+// which the global JSON parser would reject first — so this namespace
+// gets a raw parser BEFORE the global one, same pattern as the Stripe
+// webhook above, and routes/media360.js parses the bytes itself.
+app.use('/api/v1/media360', express.raw({ type: '*/*', limit: '10mb' }));
 app.use(express.json({ limit: '100kb' }));
 app.use('/api/v1', generalRateLimit);
 app.use('/api/v1/auth', authRateLimit);
@@ -555,6 +563,7 @@ app.use('/api/v1', navigatorRouter);
 app.use('/api/v1', pepperConsoleRouter);
 app.use('/api/v1', interconnectRouter);
 app.use('/api/v1', interconnectExactRouter);
+app.use('/api/v1', media360Router);
 app.use('/api/v1', applianceIntelligenceRouter);
 app.use('/api/v1', managementRouter);
 app.use('/api/v1', marketingSeoRouter);
