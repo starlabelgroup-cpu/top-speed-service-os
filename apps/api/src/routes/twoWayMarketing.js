@@ -7,7 +7,8 @@
 // This router UNIFIES, it does not duplicate: inbound inventory is read
 // live from Flywheel (SA_FLYWHEEL_ADS) + Media Kit (MK_CATALOG); the
 // value layer reads Ad Share (AD_SHARE); delivery is AdStream OS;
-// booking proof is Book OS only. The staff register below is a thin
+// booking proof is Book OS only.
+// Deployment touch 2026-12-18: redeploy trigger after the fleet API promotion stall (same remedy as the 2026-12-17 AI FlyStream fix, APR-20261217-006). The staff register below is a thin
 // pipeline register — rows carry REFERENCES into Flywheel drafts and
 // Ad Partnerships partners, never copies of their records.
 // Records are in-memory until TWO_WAY_MARKETING_DATABASE_URL is set
