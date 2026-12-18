@@ -1,4 +1,4 @@
-// Homepage poster set — the six Top Speed posters Ramone approved
+// Homepage poster set — the six Top Speed posters the Owner approved
 // from his mockup (built for the topspeedappliance.net homepage,
 // 2026-11-16; placed on the flagship Service OS homepage the same
 // night at his direction: "On top speed service os homepage").
