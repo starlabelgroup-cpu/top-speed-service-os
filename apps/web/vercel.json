@@ -1572,6 +1572,10 @@
   ],
   "rewrites": [
     {
+      "source": "/review/:ref",
+      "destination": "https://top-speed-service-os.vercel.app/api/v1/speed-reviews/go/:ref"
+    },
+    {
       "source": "/q/:slot",
       "destination": "https://top-speed-service-os.vercel.app/api/v1/speedboard/q/:slot"
     },

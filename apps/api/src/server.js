@@ -150,6 +150,7 @@ import flyBookRouter from './routes/flyBook.js';
 import circleFlyersRouter from './routes/circleFlyers.js';
 import topsUpdatesRouter from './routes/topsUpdates.js';
 import adUpdatesOsRouter from './routes/adUpdatesOs.js';
+import speedReviewsRouter from './routes/speedReviews.js';
 import flystreamOsRouter from './routes/flystreamOs.js';
 import mediaKitRouter from './routes/mediaKit.js';
 import superAdsRouter from './routes/superAds.js';
@@ -623,6 +624,10 @@ app.use('/api/v1', topsUpdatesRouter);
 // Ad Updates OS (Area 156): operating console for the Ad Updates system;
 // staff routes are staff-gated inside the router (per-route gate only).
 app.use('/api/v1', adUpdatesOsRouter);
+// Speed Reviews (Area 157): the unified review system — console data,
+// per-job cases and the public tracked review link; staff routes are
+// staff-gated inside the router (per-route gate only).
+app.use('/api/v1', speedReviewsRouter);
 app.use('/api/v1', flystreamOsRouter);
 app.use('/api/v1', mediaKitRouter);
 app.use('/api/v1', superAdsRouter);

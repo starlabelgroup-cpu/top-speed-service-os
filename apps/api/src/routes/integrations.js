@@ -13,6 +13,7 @@ import { drainOutbox, providersStatus } from '../services/senders.js';
 import { sweepReferralCreditExpiry } from '../services/referrals.js';
 import { runReminderSweep } from '../services/reminders.js';
 import { sweepReviewReminders } from '../services/reviewFunnel.js';
+import { sweepSpeedReviewFollowUps } from '../services/speedReviews.js';
 
 /**
  * Referral credit expiry enforcement rides the outbox drains (Phase 2):
@@ -40,6 +41,20 @@ async function sweepReviewRemindersQuietly() {
     return await sweepReviewReminders();
   } catch (error) {
     console.error(JSON.stringify({ level: 'error', message: 'review reminder sweep failed', error: String(error?.message || error) }));
+    return null;
+  }
+}
+
+/**
+ * SPEED REVIEWS step 2 (Area 157): the second, final follow-up rides
+ * the same drains as the reminder sweep — queued right before the
+ * drain delivers the outbox. A sweep failure never blocks the drain.
+ */
+async function sweepSpeedReviewFollowUpsQuietly() {
+  try {
+    return await sweepSpeedReviewFollowUps();
+  } catch (error) {
+    console.error(JSON.stringify({ level: 'error', message: 'speed reviews follow-up sweep failed', error: String(error?.message || error) }));
     return null;
   }
 }
@@ -425,8 +440,9 @@ router.post(
   async (req, res) => {
     const referralExpiry = await sweepReferralExpiryQuietly();
     const reviewReminders = await sweepReviewRemindersQuietly();
+    const speedReviewFollowUps = await sweepSpeedReviewFollowUpsQuietly();
     const summary = await drainOutbox();
-    return res.json({ data: { ...summary, referralExpiry, reviewReminders, providers: providersStatus() } });
+    return res.json({ data: { ...summary, referralExpiry, reviewReminders, speedReviewFollowUps, providers: providersStatus() } });
   },
 );
 
@@ -443,8 +459,9 @@ router.get('/notifications/cron-drain', async (req, res) => {
   }
   const referralExpiry = await sweepReferralExpiryQuietly();
   const reviewReminders = await sweepReviewRemindersQuietly();
+  const speedReviewFollowUps = await sweepSpeedReviewFollowUpsQuietly();
   const summary = await drainOutbox();
-  return res.json({ data: { ...summary, referralExpiry, reviewReminders } });
+  return res.json({ data: { ...summary, referralExpiry, reviewReminders, speedReviewFollowUps } });
 });
 
 /**

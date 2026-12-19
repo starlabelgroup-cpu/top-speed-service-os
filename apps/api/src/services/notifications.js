@@ -50,6 +50,7 @@ export const NOTIFICATION_TEMPLATES = {
   DISPATCH_APPROVED: 'DISPATCH_APPROVED',
   REVIEW_REQUEST: 'REVIEW_REQUEST',
   REVIEW_REMINDER: 'REVIEW_REMINDER',
+  REVIEW_FOLLOWUP: 'REVIEW_FOLLOWUP',
   APPOINTMENT_REMINDER: 'APPOINTMENT_REMINDER',
   REFERRAL_CODE: 'REFERRAL_CODE',
   REFERRAL_INVITE: 'REFERRAL_INVITE',
@@ -137,6 +138,7 @@ const CUSTOMER_EMAIL_TEMPLATES = new Set([
   NOTIFICATION_TEMPLATES.DISPATCH_APPROVED,
   NOTIFICATION_TEMPLATES.REVIEW_REQUEST,
   NOTIFICATION_TEMPLATES.REVIEW_REMINDER,
+  NOTIFICATION_TEMPLATES.REVIEW_FOLLOWUP,
   NOTIFICATION_TEMPLATES.REFERRAL_CODE,
   NOTIFICATION_TEMPLATES.REFERRAL_INVITE,
   NOTIFICATION_TEMPLATES.REFERRAL_BOOKED,
@@ -2059,28 +2061,46 @@ export function reviewAskLinks(booking) {
   return {
     pepperListsReviewUrl: links.pepperListsReviewUrl,
     googleReviewUrl: links.googleReviewUrl,
+    // SPEED REVIEWS (Area 157): the ONE tracked link every ask
+    // carries. It records the click, then lands the customer on the
+    // Google review page when a verified link is configured — or on
+    // the Pepper Lists review wall until then. Never a dead link.
+    speedReviewsUrl: reference
+      ? `https://topspeedserviceos.com/review/${encodeURIComponent(reference)}`
+      : links.pepperListsReviewUrl,
     feedbackUrl: reference
       ? `${links.feedbackUrl}?ref=${encodeURIComponent(reference)}`
       : links.feedbackUrl,
   };
 }
 
-function reviewAskMessage(booking, channel, { reminder = false } = {}) {
+function reviewAskMessage(booking, channel, { reminder = false, followUp = false } = {}) {
   const links = reviewAskLinks(booking);
-  const lead = reminder
-    ? `Top Speed Appliance: a quick follow-up on your ${booking.appliance} service`
-    : `Top Speed Appliance: thanks for your ${booking.appliance} service`;
+  const lead = followUp
+    ? `Top Speed Appliance: one last friendly follow-up on your ${booking.appliance} service`
+    : reminder
+      ? `Top Speed Appliance: a quick follow-up on your ${booking.appliance} service`
+      : `Top Speed Appliance: thanks for your ${booking.appliance} service`;
   if (channel === 'sms') {
-    // SMS rule (see the reach block above): exactly one action link.
-    return `${lead}. If we earned it, a short review helps neighbors find us: ${links.pepperListsReviewUrl}`;
+    // SMS rule (see the reach block above): exactly one action link —
+    // the tracked Speed Reviews link.
+    return `${lead}. If we earned it, a short review helps neighbors find us: ${links.speedReviewsUrl}`;
   }
+  // Email: when a verified Google review URL is configured the
+  // Google line carries the tracked link (clicks count, landing is
+  // Google); until then the tracked link rides the Pepper Lists
+  // line (it lands on the wall) and the Google line stays the
+  // honest search instruction — a dead link is never sent.
   const googleLine = links.googleReviewUrl
-    ? `Review us on Google: ${links.googleReviewUrl}\n`
+    ? `Review us on Google: ${links.speedReviewsUrl}\n`
     : 'If we earned it, a Google review helps neighbors find us — search "Top Speed Appliance" on Google and tap Reviews.\n';
+  const pepperLine = links.googleReviewUrl
+    ? `Review us on Pepper Lists: ${links.pepperListsReviewUrl}\n`
+    : `Review us on Pepper Lists: ${links.speedReviewsUrl}\n`;
   return (
     `${lead}. If we earned it, a short review helps neighbors find us:\n` +
     googleLine +
-    `Review us on Pepper Lists: ${links.pepperListsReviewUrl}\n` +
+    pepperLine +
     `Something not right? Tell the office first — a person reads every note and we will make it right: ${links.feedbackUrl}\n` +
     `You can also call us at ${PLATFORM_CONSTANTS.phoneDisplay}.`
   );
@@ -2143,6 +2163,37 @@ export function notifyReviewReminder(booking, source = null) {
         appliance: booking.appliance,
         reviewLinks: links,
         message: reviewAskMessage(booking, channel, { reminder: true }),
+      },
+    }),
+  );
+}
+
+/**
+ * SPEED REVIEWS step 2 — the funnel's second and LAST follow-up
+ * (Area 157). Queued by services/speedReviews.js's sweep when a
+ * completed booking was asked AND reminded and still has no review
+ * recorded REVIEW_FOLLOWUP_DELAY_MS (10 days) after completion.
+ * After this one the sequence stops — nothing queues a third.
+ * The eventKey makes it exactly-once per channel however often
+ * the sweep runs.
+ */
+export function notifyReviewFollowUp(booking, source = null) {
+  const links = reviewAskLinks(booking);
+  return customerChannels(booking).map(({ channel, to }) =>
+    queueNotification({
+      channel,
+      template: NOTIFICATION_TEMPLATES.REVIEW_FOLLOWUP,
+      to,
+      source,
+      eventKey: `booking:${booking.id}:review-followup:${channel}`,
+      eventType: 'BOOKING',
+      payload: {
+        bookingId: booking.id,
+        referenceCode: booking.referenceCode || null,
+        customerName: booking.customer?.name,
+        appliance: booking.appliance,
+        reviewLinks: links,
+        message: reviewAskMessage(booking, channel, { followUp: true }),
       },
     }),
   );

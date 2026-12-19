@@ -1,0 +1,249 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speed Reviews — Top Speed Service OS</title><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/gloss.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#07070c;color:#f2f2f5}
+a{color:#ff5b64}
+header{padding:0 18px 16px;background:linear-gradient(180deg,#101016,#07070c);border-bottom:1px solid #2c2c34}
+.emblem{display:flex;align-items:center;gap:12px;background:#000;border-bottom:3px solid #e5161a;margin:0 -18px;padding:12px 18px}
+.emblem .band{background:#e5161a;color:#fff;font-weight:900;letter-spacing:.14em;padding:8px 16px;border-radius:8px;font-size:15px;border:1px solid #ff7a80}
+.emblem .sub{color:#b9b9c4;font-size:12px;letter-spacing:.08em}
+h1{margin:16px 0 4px;font-size:30px}h1 .red{color:#ff4d57}
+.sub2{color:#b9b9c4;margin:0 0 6px;font-size:13px;line-height:1.5}
+.pill{display:inline-block;border:1px solid #3a3a44;border-radius:999px;padding:3px 10px;font-size:11px;color:#d8d8e0;background:#14141c;margin:2px 4px 2px 0}
+.pill.ok{border-color:#2e7d32;color:#8fe388}.pill.warn{border-color:#8a6d1a;color:#ffd166}.pill.bad{border-color:#8a1a20;color:#ff8a90}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px 0}
+nav.tabs button{display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:12px;border:1px solid #3a3a44;background:#14141c;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+nav.tabs button.on{background:#e5161a;border-color:#e5161a}
+nav.tabs button svg{width:16px;height:16px;flex:none}
+main{padding:16px 18px;max-width:1240px;margin:auto}
+.panel{display:none}.panel.on{display:block}
+.card{background:#121218;border:1px solid #34343e;border-radius:14px;padding:14px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}
+.kpi{font-size:30px;font-weight:800;color:#fff}.kpi.red{color:#ff4d57}.kpi.green{color:#8fe388}
+.klabel{color:#b9b9c4;font-size:12px;letter-spacing:.06em}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{border-bottom:1px solid #26262e;padding:8px;vertical-align:top;text-align:left}
+th{color:#b9b9c4;letter-spacing:.05em;font-size:11px}
+.chip{display:inline-block;border:1px solid #3a3a44;border-radius:8px;padding:2px 8px;font-size:11px;margin:1px 3px 1px 0;background:#0c0c12}
+.chip.st{border-color:#23405e;color:#a8cdf5}.chip.ok{border-color:#2e7d32;color:#8fe388}.chip.warn{border-color:#8a6d1a;color:#ffd166}.chip.bad{border-color:#8a1a20;color:#ff8a90}
+button.act{padding:8px 12px;border-radius:10px;border:1px solid #3a3a44;background:#1a1a22;color:#fff;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+button.act.red{background:#e5161a;border-color:#e5161a}
+button.act:disabled{opacity:.45;cursor:default}
+select,input[type=search]{padding:10px;border-radius:10px;border:1px solid #3a3a44;background:#0e0e14;color:#fff;font:inherit;font-size:12.5px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#555;margin-right:7px}
+.dot.g{background:#57d95e}.dot.a{background:#ffd166}.dot.r{background:#ff4d57}
+small{color:#b9b9c4;line-height:1.5}
+.warn{color:#ffd166;font-weight:700}.err{color:#ff8a90}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.gate{border:1px solid #8a6d1a;background:#171307;border-radius:12px;padding:12px;line-height:1.6;font-size:13px}
+</style></head>
+<body>
+<header>
+  <div class="emblem"><span class="band">TOP SPEED APPLIANCE</span><span class="sub">SPEED REVIEWS &middot; AREA 157 &middot; STAFF CONSOLE</span></div>
+  <h1>Speed <span class="red">Reviews</span></h1>
+  <p class="sub2">The unified review system for the Top Speed ecosystem. Every completed job is asked automatically &mdash; email + SMS + push through the real outbox &mdash; reminded at +3 days, followed up once at +10 days, then the sequence stops. Every ask carries one tracked link; cases, clicks and landed reviews are read live from the Service OS records. Real reviews only &mdash; nothing here is seeded or projected.</p>
+  <span class="pill" id="authPill">checking sign-in&hellip;</span>
+  <span class="pill" id="googlePill">google link: probing&hellip;</span>
+  <p style="margin:10px 0 0"><a href="/applianceman">&larr; Appliance Manager</a> &middot; <a href="/top-reviews">Customer page: Top Reviews</a> &middot; <a href="/pepper-lists">Pepper Lists review wall</a></p>
+</header>
+<nav class="tabs" role="tablist">
+  <button class="on" data-tab="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10"/></svg>Overview</button>
+  <button data-tab="cases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Cases</button>
+  <button data-tab="reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 2.8 1.1-6.1L3.2 9.4l6.1-.8z"/></svg>Reviews</button>
+  <button data-tab="system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>System</button>
+</nav>
+<main>
+  <div class="card" id="signinCard" style="display:none"><b class="warn">Staff sign-in required.</b><br><small>The cases, counts and profile board are staff-gated. Sign in through <a href="/applianceman">Appliance Manager</a>, then reload this page.</small></div>
+
+  <section class="panel on" id="panel-overview">
+    <div class="card"><h2 style="margin-top:0">Review profile &mdash; Google</h2><div id="profileBoard">Loading&hellip;</div></div>
+    <div class="grid">
+      <div class="card"><div class="klabel">CASES (COMPLETED JOBS ASKED)</div><div class="kpi red" id="kCases">&mdash;</div><small>derived live from bookings + outbox</small></div>
+      <div class="card"><div class="klabel">IN SEQUENCE (ASKED / REMINDED / FOLLOWED UP)</div><div class="kpi" id="kSeq">&mdash;</div><small id="kSeqNote">the sequence stops after the follow-up</small></div>
+      <div class="card"><div class="klabel">TRACKED-LINK CLICKS</div><div class="kpi" id="kClicks">&mdash;</div><small>recorded SPEED_REVIEW_CLICK events only</small></div>
+      <div class="card"><div class="klabel">REVIEWS LANDED</div><div class="kpi green" id="kReviews">&mdash;</div><small id="kReviewsNote">platform + staff-recorded Google</small></div>
+    </div>
+    <div class="card"><h2 style="margin-top:0">The sequence</h2><div id="seqList">Loading&hellip;</div></div>
+    <div class="card"><h2 style="margin-top:0">Send channels</h2><div id="chanList">Loading&hellip;</div><small>Live provider configuration from the senders module &mdash; an unconfigured channel stays queued in the outbox, it is never faked as sent.</small></div>
+  </section>
+
+  <section class="panel" id="panel-cases">
+    <div class="toolbar">
+      <input type="search" id="caseSearch" placeholder="Search ref, customer, appliance, city&hellip;" size="34">
+      <select id="fState" aria-label="State filter">
+        <option value="">All states</option><option>ASKED</option><option>REMINDED</option><option>FOLLOWED_UP</option><option>CLICKED</option><option>REVIEWED</option><option>STOPPED</option>
+      </select>
+      <button class="act" id="caseReload">Reload cases</button>
+      <span class="pill" id="caseCount"></span>
+    </div>
+    <div id="caseTable">Loading cases&hellip;</div>
+    <small>One case per completed job the funnel has asked. <b>Google landed</b> records a review staff saw on the live Google profile for that job (rating + reviewer name). <b>Stop</b> ends the follow-up sequence for that case. Both are recorded as platform events &mdash; nothing is edited or deleted.</small>
+  </section>
+
+  <section class="panel" id="panel-reviews">
+    <div class="grid">
+      <div class="card"><div class="klabel">ON-PLATFORM REVIEWS (PEPPER LISTS)</div><div class="kpi" id="rPlatform">&mdash;</div><small id="rPlatformNote">recorded reviews of completed jobs</small></div>
+      <div class="card"><div class="klabel">GOOGLE DISPLAY FEED</div><div class="kpi" id="rGoogle">&mdash;</div><small id="rGoogleNote">reads the GBP connection state honestly</small></div>
+      <div class="card"><div class="klabel">$25 THANK-YOU CREDITS ISSUED</div><div class="kpi green" id="rRewards">&mdash;</div><small>any rating, once per completed job, office-applied</small></div>
+    </div>
+    <div class="card"><h2 style="margin-top:0">Landed reviews</h2><div id="landedList">Loading&hellip;</div></div>
+  </section>
+
+  <section class="panel" id="panel-system">
+    <div class="card"><h2 style="margin-top:0">How Speed Reviews works</h2><div id="sysHow">Loading&hellip;</div></div>
+    <div class="card"><h2 style="margin-top:0">Destinations every ask carries</h2><div id="sysDest">Loading&hellip;</div></div>
+    <div class="card"><h2 style="margin-top:0">Honesty rules (enforced in code)</h2><div id="sysHonesty">Loading&hellip;</div></div>
+    <div class="card"><h2 style="margin-top:0">Endpoints</h2><small>
+      GET /api/v1/speed-reviews/health (public) &middot; GET /api/v1/speed-reviews/overview (staff) &middot; GET /api/v1/speed-reviews/cases (staff) &middot;
+      POST /api/v1/speed-reviews/cases/:bookingId/google-landed (staff) &middot; POST /api/v1/speed-reviews/cases/:bookingId/stop (staff) &middot;
+      GET /api/v1/speed-reviews/go/:ref (public tracked link, served to customers as topspeedserviceos.com/review/:ref).<br>
+      System Map Area 157. The ask fires from services/notifications.js at both completion routes; the reminder sweep is services/reviewFunnel.js; the follow-up sweep is services/speedReviews.js riding the outbox drains in routes/integrations.js.
+    </small></div>
+  </section>
+</main>
+<script>
+function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function token(){try{return localStorage.getItem('tsos_token')||'';}catch(e){return '';};}
+function staffFetch(path,opts){var o=opts||{};o.headers=Object.assign({},o.headers||{},{'Authorization':'Bearer '+token(),'Content-Type':'application/json'});return fetch(path,o);}
+function pill(id,txt,cls){var e=document.getElementById(id);if(e){e.textContent=txt;e.className='pill '+(cls||'');}}
+function fmtDate(s){if(!s)return '&mdash;';var d=new Date(s);return isNaN(d)?esc(s):d.toLocaleString();}
+var OVERVIEW=null, CASES=[];
+[].forEach.call(document.querySelectorAll('nav.tabs button'),function(b){b.onclick=function(){
+  [].forEach.call(document.querySelectorAll('nav.tabs button'),function(x){x.classList.toggle('on',x===b);});
+  [].forEach.call(document.querySelectorAll('.panel'),function(p){p.classList.toggle('on',p.id==='panel-'+b.getAttribute('data-tab'));});
+};});
+function locked(){document.getElementById('signinCard').style.display='block';pill('authPill','signed out — staff data locked','warn');}
+function stateChip(st){
+  var cls = st==='REVIEWED'?'ok':(st==='STOPPED'?'bad':(st==='CLICKED'?'st':'warn'));
+  return '<span class="chip '+cls+'">'+esc(st)+'</span>';
+}
+function renderProfile(p){
+  var el=document.getElementById('profileBoard');
+  if(!p){el.textContent='Profile unavailable.';return;}
+  var html='<p style="margin-top:0"><b>'+esc(p.name)+'</b><br>';
+  if(p.linkState==='LIVE'){
+    html+='<span class="dot g"></span>Review link LIVE: <a href="'+esc(p.reviewUrl)+'" target="_blank" rel="noopener">'+esc(p.reviewUrl)+'</a>';
+    pill('googlePill','google link: LIVE','ok');
+  }else{
+    html+='<span class="dot a"></span><b class="warn">Google leg HELD &mdash; PENDING VERIFICATION.</b> No Google review URL is configured, so no ask ever carries one.';
+    pill('googlePill','google link: HELD — pending verification','warn');
+  }
+  html+='<br><small>GBP API connection: '+(p.gbpConnection&&p.gbpConnection.connected?'connected':'not connected')+' ('+esc(p.gbpConnection?p.gbpConnection.status:'unknown')+') &mdash; the public Google display feed stays empty until it connects; that is the honest state, shown as-is.</small></p>';
+  if(p.gate){html+='<div class="gate"><b>The gate, plainly:</b> '+esc(p.gate)+'</div>';}
+  el.innerHTML=html;
+}
+function renderOverview(j){
+  OVERVIEW=j;
+  pill('authPill','signed in — staff data live','ok');
+  renderProfile(j.profile);
+  var c=j.counts||{};
+  document.getElementById('kCases').textContent=c.total!=null?c.total:'—';
+  document.getElementById('kSeq').textContent=((c.asked||0)+(c.reminded||0)+(c.followedUp||0));
+  document.getElementById('kSeqNote').textContent='asked '+ (c.asked||0) +' · reminded '+ (c.reminded||0) +' · followed up '+ (c.followedUp||0) +' · stopped '+ (c.stopped||0);
+  document.getElementById('kClicks').textContent=j.clicks!=null?j.clicks:'—';
+  document.getElementById('kReviews').textContent=c.reviewed!=null?c.reviewed:'—';
+  document.getElementById('kReviewsNote').textContent='of '+ (c.total||0) +' cases · google leg held on '+ (c.heldGoogleLeg||0);
+  var seq=(j.sequence||[]).map(function(s){
+    return '<p style="margin:6px 0"><span class="chip st">STEP '+esc(s.step)+'</span> <b>'+esc(s.name)+'</b> — '+esc(s.when)+(s.template?' <span class="chip">'+esc(s.template)+'</span>':'')+(s.channels&&s.channels.length?' <small>'+esc(s.channels.join(' · '))+'</small>':'')+'</p>';
+  }).join('');
+  document.getElementById('seqList').innerHTML=seq||'Sequence unavailable.';
+  var ch=j.channels||{}, rows='';
+  ['email','sms','whatsapp'].forEach(function(k){
+    (ch[k]||[]).forEach(function(p){
+      rows+='<p style="margin:6px 0"><span class="dot '+(p.configured?'g':'r')+'"></span><b>'+esc(k)+'</b> via '+esc(p.provider)+' — '+(p.configured?'configured':'NOT configured (stays queued)')+'</p>';
+    });
+  });
+  document.getElementById('chanList').innerHTML=rows||'Channel state unavailable.';
+  var pr=j.platformReviews||{};
+  document.getElementById('rPlatform').textContent=pr.count!=null?pr.count:'—';
+  document.getElementById('rPlatformNote').textContent='recorded reviews of completed jobs'+(pr.average!=null?' · average '+esc(pr.average):' · no average yet — none recorded');
+  var g=j.googleDisplay||{};
+  document.getElementById('rGoogle').textContent=g.available?'LIVE':'OFF';
+  document.getElementById('rGoogleNote').textContent=g.available?'GBP feed connected':'GBP not connected ('+esc(g.reason||'GBP_NOT_CONNECTED')+') — the customer page shows the honest state, never placeholder stars';
+  var rw=j.rewards||{};
+  document.getElementById('rRewards').textContent=rw.issued!=null?rw.issued:'—';
+  var d=j.destinations||{};
+  document.getElementById('sysDest').innerHTML=
+    '<p style="margin:6px 0">Tracked link (every ask): <b>topspeedserviceos.com/review/&lt;reference&gt;</b> — records the click, then lands on '+(j.landing?esc(j.landing.destination):'the best live destination')+'.</p>'+
+    '<p style="margin:6px 0">Pepper Lists review wall: <a href="'+esc(d.pepperListsReviewUrl||'#')+'" target="_blank" rel="noopener">'+esc(d.pepperListsReviewUrl||'')+'</a></p>'+
+    '<p style="margin:6px 0">Google review URL: '+(d.googleReviewUrl?'<a href="'+esc(d.googleReviewUrl)+'" target="_blank" rel="noopener">'+esc(d.googleReviewUrl)+'</a>':'<b class="warn">none configured — HELD (see the gate above)</b>')+'</p>'+
+    '<p style="margin:6px 0">Private feedback (offered alongside, never instead): <a href="'+esc(d.feedbackUrl||'#')+'" target="_blank" rel="noopener">'+esc(d.feedbackUrl||'')+'</a></p>';
+  document.getElementById('sysHow').innerHTML='<p style="margin:6px 0">Job completes in Book OS (office or tech route) &rarr; the ask queues in the notification outbox for email + SMS + push &rarr; the drains send through Resend / Twilio &rarr; +3 days the reminder sweep queues one reminder if no review is recorded &rarr; +10 days the Speed Reviews sweep queues one final follow-up if the reminder went out and still no review &rarr; the sequence stops. Clicks on the tracked link, on-platform reviews and staff-recorded Google reviews close the case as REVIEWED. Cases are derived from the recorded facts at request time — there is no second customer store.</p>';
+  document.getElementById('sysHonesty').innerHTML=(j.honesty||[]).map(function(h){return '<p style="margin:6px 0">'+esc(h)+'</p>';}).join('')||'Rules unavailable.';
+  renderLanded();
+}
+function renderLanded(){
+  var el=document.getElementById('landedList');
+  var landed=CASES.filter(function(c){return c.review;});
+  if(!landed.length){el.innerHTML='<small>No reviews recorded yet. When a customer reviews on Pepper Lists, or staff record a Google review from the live profile, it appears here from the records — never seeded.</small>';return;}
+  el.innerHTML=landed.map(function(c){
+    var r=c.review;
+    return '<p style="margin:8px 0"><span class="chip ok">'+esc(r.source==='google'?'GOOGLE':'PLATFORM')+'</span> <b>'+esc(r.rating!=null?r.rating+' ★':'rating n/a')+'</b> — '+esc(c.referenceCode||'')+' · '+esc(c.customerName||'')+(r.title?' · '+esc(r.title):'')+' <small>'+fmtDate(r.at)+'</small></p>';
+  }).join('');
+}
+function stepChips(steps){
+  if(!steps||!steps.length)return '<small>no sends recorded</small>';
+  return steps.map(function(s){
+    var label=s.template.replace('REVIEW_','').replace('REQUEST','ASK');
+    return '<span class="chip" title="'+esc(s.channel)+' · '+esc(s.status)+'">'+esc(label)+' '+esc(s.channel)+' · '+esc(s.status)+'</span>';
+  }).join('');
+}
+function renderCases(){
+  var q=(document.getElementById('caseSearch').value||'').toLowerCase();
+  var st=document.getElementById('fState').value;
+  var rows=CASES.filter(function(c){
+    if(st&&c.state!==st)return false;
+    if(!q)return true;
+    return [c.referenceCode,c.customerName,c.appliance,c.city].join(' ').toLowerCase().indexOf(q)>=0;
+  });
+  document.getElementById('caseCount').textContent=rows.length+' case'+(rows.length===1?'':'s');
+  var el=document.getElementById('caseTable');
+  if(!rows.length){el.innerHTML='<div class="card"><small>No cases match. Cases appear here automatically as completed jobs are asked — none are created by hand.</small></div>';return;}
+  var html='<div class="card" style="overflow-x:auto"><table><thead><tr><th>JOB</th><th>CUSTOMER</th><th>COMPLETED</th><th>SENDS</th><th>CLICKS</th><th>STATE</th><th>GOOGLE LEG</th><th>ACTIONS</th></tr></thead><tbody>';
+  rows.forEach(function(c){
+    html+='<tr><td><b>'+esc(c.referenceCode||c.bookingId)+'</b><br><small>'+esc(c.appliance||'')+(c.city?' · '+esc(c.city):'')+'</small></td>'+
+      '<td>'+esc(c.customerName||'—')+'</td><td><small>'+fmtDate(c.completedAt)+'</small></td>'+
+      '<td>'+stepChips(c.steps)+'</td><td>'+esc(c.clicks||0)+'</td><td>'+stateChip(c.state)+(c.review?'<br><small>'+esc(c.review.source)+' · '+esc(c.review.rating!=null?c.review.rating+' ★':'')+'</small>':'')+'</td>'+
+      '<td>'+(c.googleLeg==='LINK_LIVE'?'<span class="chip ok">LINK LIVE</span>':'<span class="chip warn">HELD</span>')+'</td>'+
+      '<td>'+(c.state!=='REVIEWED'?'<button class="act" data-landed="'+esc(c.bookingId)+'">Google landed</button> ':'')+(c.state!=='STOPPED'&&c.state!=='REVIEWED'?'<button class="act" data-stop="'+esc(c.bookingId)+'">Stop</button>':'')+'</td></tr>';
+  });
+  html+='</tbody></table></div>';
+  el.innerHTML=html;
+  [].forEach.call(el.querySelectorAll('[data-landed]'),function(b){b.onclick=function(){landedFlow(b.getAttribute('data-landed'));};});
+  [].forEach.call(el.querySelectorAll('[data-stop]'),function(b){b.onclick=function(){stopFlow(b.getAttribute('data-stop'));};});
+}
+function landedFlow(bookingId){
+  var rating=prompt('Rating on the Google review you saw on the live profile (1-5). Leave blank if you only want to record that it landed:');
+  if(rating===null)return;
+  var name=prompt('Reviewer name as shown on Google (optional):');
+  if(name===null)return;
+  var body={}; if(rating.trim())body.rating=Number(rating); if(name.trim())body.reviewerName=name.trim();
+  staffFetch('/api/v1/speed-reviews/cases/'+encodeURIComponent(bookingId)+'/google-landed',{method:'POST',body:JSON.stringify(body)})
+    .then(function(r){return r.json();}).then(function(j){ if(j&&j.recorded){loadAll();} else {alert('Not recorded: '+((j&&j.message)||'unknown error')); } })
+    .catch(function(e){alert('Not recorded: '+e);});
+}
+function stopFlow(bookingId){
+  if(!confirm('Stop the follow-up sequence for this case? This is recorded as a platform event.'))return;
+  staffFetch('/api/v1/speed-reviews/cases/'+encodeURIComponent(bookingId)+'/stop',{method:'POST',body:JSON.stringify({})})
+    .then(function(r){return r.json();}).then(function(j){ if(j&&j.stopped){loadAll();} else {alert('Not stopped: '+((j&&j.message)||'unknown error')); } })
+    .catch(function(e){alert('Not stopped: '+e);});
+}
+function loadAll(){
+  if(!token()){locked();}
+  staffFetch('/api/v1/speed-reviews/overview').then(function(r){
+    if(r.status===401){locked();throw new Error('401');}
+    return r.json();
+  }).then(renderOverview).catch(function(){});
+  staffFetch('/api/v1/speed-reviews/cases').then(function(r){
+    if(r.status===401){locked();throw new Error('401');}
+    return r.json();
+  }).then(function(j){CASES=(j&&j.cases)||[];renderCases();renderLanded();}).catch(function(){});
+}
+document.getElementById('caseReload').onclick=loadAll;
+document.getElementById('caseSearch').oninput=renderCases;
+document.getElementById('fState').onchange=renderCases;
+loadAll();
+</script>
+</body></html>

@@ -183,7 +183,7 @@ router.get('/flywheel/reviews', ...staffOnly, (req, res) => {
   return res.json({
     data: {
       requested: requests.length,
-      note: 'Phase 1 queues review requests in the simulated outbox; sent/delivered/review-received tracking arrives when Resend/Twilio and the Google review link are wired in.',
+      note: 'Speed Reviews (Area 157): requests queue in the real outbox and send through Resend/Twilio; per-job state (asked / reminded / followed up / clicked / reviewed) is tracked in the Speed Reviews console at /speed-reviews. The Google review link stays HELD until a verified live link is configured — asks carry the tracked Speed Reviews link, which lands on the Pepper Lists review wall until then.',
       requests,
     },
   });

@@ -63,13 +63,13 @@ export const PLATFORMS = [
   {
     id: 'google',
     name: 'Google — GBP + Search Console + Maps',
-    state: 'DELETED_2026-12-11',
+    state: 'RECREATED_PENDING_VERIFICATION',
     reviewLink: CANONICAL_REVIEW_LINK,
-    reviewLinkState: 'RETIRED — GBP deleted 2026-12-11; internal Top Reviews only',
-    presence: 'Organic top-4 for "top speed appliance near me" (Lauderhill screenshot 2026-12-11); NOT in the 3-pack yet.',
+    reviewLinkState: 'HELD — GBP recreated 2026-12-12 on the Owner\u2019s order; verification outcome unconfirmed, so no Google review link is asserted or sent (Speed Reviews Area 157 holds the Google leg; the canonical link above is the internal Speed Reviews page)',
+    presence: 'Organic top-4 for "top speed appliance near me" (Lauderhill screenshot 2026-12-11); NOT in the 3-pack yet. Recreated profile not yet observed visible.',
     gates: [
-      'GBP deleted by the Owner 2026-12-11 — do not recreate without his explicit new order.',
-      'No Google profile exists to read reviews from (deleted 2026-12-11) — no placeholder stars, ever.',
+      'GBP deleted by the Owner 2026-12-11, then RECREATED 2026-12-12 on his explicit new order. The Owner took over the verification step 2026-12-12; its outcome has never been observed since — verification is the Owner\u2019s move.',
+      'Until a verified live review link is read from the profile, no Google review URL is sent to any customer — no placeholder stars, ever.',
       'Search Console readable in daily brief, NOT API-connected; the Owner confirms property list + read access for automation.',
       'Maps Platform APIs off, no billing linked — enabling is Owner approval step (2026-11-16 record).',
     ],
