@@ -1585,6 +1585,91 @@
       "permanent": false
     },
     {
+      "source": "/visual-book-now.jpg",
+      "destination": "/api/v1/app/poster-images/visual-book-now.jpg",
+      "permanent": false
+    },
+    {
+      "source": "/visual-cities.jpg",
+      "destination": "/api/v1/app/poster-images/visual-cities.jpg",
+      "permanent": false
+    },
+    {
+      "source": "/visual-commercial.jpg",
+      "destination": "/api/v1/app/poster-images/visual-commercial.jpg",
+      "permanent": false
+    },
+    {
+      "source": "/visual-diagnostic.jpg",
+      "destination": "/api/v1/app/poster-images/visual-diagnostic.jpg",
+      "permanent": false
+    },
+    {
+      "source": "/visual-fast-reliable.jpg",
+      "destination": "/api/v1/app/poster-images/visual-fast-reliable.jpg",
+      "permanent": false
+    },
+    {
+      "source": "/visual-fix-fast.jpg",
+      "destination": "/api/v1/app/poster-images/visual-fix-fast.jpg",
+      "permanent": false
+    },
+    {
+      "source": "/visual-freezer-ice.jpg",
+      "destination": "/api/v1/app/poster-images/visual-freezer-ice.jpg",
+      "permanent": false
+    },
+    {
+      "source": "/visual-high-performance.jpg",
+      "destination": "/api/v1/app/poster-images/visual-high-performance.jpg",
+      "permanent": false
+    },
+    {
+      "source": "/visual-microwave-disposal.jpg",
+      "destination": "/api/v1/app/poster-images/visual-microwave-disposal.jpg",
+      "permanent": false
+    },
+    {
+      "source": "/visual-oven-range.jpg",
+      "destination": "/api/v1/app/poster-images/visual-oven-range.jpg",
+      "permanent": false
+    },
+    {
+      "source": "/visual-refrigerator.jpg",
+      "destination": "/api/v1/app/poster-images/visual-refrigerator.jpg",
+      "permanent": false
+    },
+    {
+      "source": "/visual-same-day.jpg",
+      "destination": "/api/v1/app/poster-images/visual-same-day.jpg",
+      "permanent": false
+    },
+    {
+      "source": "/visual-speedy.jpg",
+      "destination": "/api/v1/app/poster-images/visual-speedy.jpg",
+      "permanent": false
+    },
+    {
+      "source": "/visual-track.jpg",
+      "destination": "/api/v1/app/poster-images/visual-track.jpg",
+      "permanent": false
+    },
+    {
+      "source": "/graphic-commercial.jpg",
+      "destination": "/api/v1/app/poster-images/graphic-commercial.jpg",
+      "permanent": false
+    },
+    {
+      "source": "/graphic-gettopspeed.jpg",
+      "destination": "/api/v1/app/poster-images/graphic-gettopspeed.jpg",
+      "permanent": false
+    },
+    {
+      "source": "/banner-journey-web.jpg",
+      "destination": "/api/v1/app/poster-images/banner-journey-web.jpg",
+      "permanent": false
+    },
+    {
       "source": "/favicon.ico",
       "destination": "/api/v1/app/site-logos/ts360-favicon.ico",
       "permanent": false
