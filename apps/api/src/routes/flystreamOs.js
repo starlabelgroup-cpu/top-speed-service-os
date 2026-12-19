@@ -105,7 +105,31 @@ const NETWORK_SURFACES = [
     note: 'Tops Updates placement slots in all 12 Expo codebases, door-correct (customer / PM / commercial); they reach phones on the app rebuild run.' },
   { id: 'partner-sites', name: 'Partner websites', kind: 'partner', state: 'open — partners 0',
     note: 'One-script player.js embed with click-token tracking at 70/30 partner revenue share. Partners live: 0 until a signed agreement + verified origin.' },
+  { id: 'facebook-page', name: 'Facebook Page — Top Speed Appliance Repair and Installation', kind: 'social-stream', state: 'NOT_CONFIGURED',
+    note: 'FlyStream streaming destination registered 2026-12-19 (Page 1437372132795817). Streams nothing until a Facebook Live stream key exists — see the streaming destinations on this network. Ad Updates placements on the Page are posted separately; this surface is the live-stream destination.' },
 ];
+// Streaming destinations (the Owner 2026-12-19: "Flystream streaming on
+// Facebook"). Facebook is wired as a FlyStream live-streaming
+// destination next to the ad surfaces above. The destination record
+// exists from tonight; its state stays NOT_CONFIGURED until a real
+// Facebook Live stream key for the Page exists (created in Facebook
+// Live Producer, supplied as FACEBOOK_LIVE_STREAM_KEY) — no key is
+// ever invented here, and no connected or live state is presented
+// before a real broadcast verifies it. The key value itself is never
+// stored in code and never served; only its presence is read.
+export const STREAM_DESTINATIONS = [
+  { id: 'facebook-page', platform: 'facebook', kind: 'live-stream',
+    name: 'Facebook — Top Speed Appliance Repair and Installation',
+    pageId: '1437372132795817',
+    pageUrl: 'https://www.facebook.com/profile.php?id=1437372132795817',
+    ingest: 'rtmps://live-api-s.facebook.com:443/rtmp/',
+    streamKeyEnv: 'FACEBOOK_LIVE_STREAM_KEY', streamKey: null,
+    state: process.env.FACEBOOK_LIVE_STREAM_KEY ? 'key_present_unverified' : 'NOT_CONFIGURED',
+    note: 'Registered 2026-12-19. Remaining step before any broadcast: create the Page\u2019s persistent stream key in Facebook Live Producer and set FACEBOOK_LIVE_STREAM_KEY on the API deployment; the destination then reads key_present_unverified until a first real broadcast verifies it. No broadcast has been started and none is claimed. Display/video rendering stays PulseStream\u2019s layer (Area 133); this record is the FlyStream destination the stream is addressed to.' },
+];
+const streamingState = () => ({ destinations: STREAM_DESTINATIONS,
+  configured: STREAM_DESTINATIONS.filter((d) => d.state !== 'NOT_CONFIGURED').length, live: 0,
+  note: 'Streaming destinations registered with FlyStream. A destination broadcasts nothing while NOT_CONFIGURED; stream keys are created on the platform (Facebook Live Producer) and supplied by env, never generated or faked here.' });
 const network = () => {
   const placements = TU_PLACEMENTS.map((p) => ({ id: p.id, name: p.name,
     unique: p.status !== undefined, status: p.status || 'live', layouts: p.layouts }));
@@ -136,6 +160,7 @@ const network = () => {
         note: 'House campaigns READY in the always-on rotation; partner campaigns DRAFT — partners 0, nothing external launched.' },
       flywheel: 'Advertiser drafts are created in the Flywheel Advertiser Platform (Area 145) and approved by the office before anything serves; no self-serve launch, no spend.' },
     surfaces: NETWORK_SURFACES,
+    streaming: streamingState(),
     rotation: { state: 'serving',
       topsUpdates: { rotateSeconds: 12, feed: '/api/v1/adstream-os/tops-updates/feed' },
       flyos: { entries: FLYOS_ROTATION.entries, rotateSeconds: FLYOS_ROTATION.rotateSeconds },
@@ -155,19 +180,22 @@ const network = () => {
     gates: health().gates,
   };
 };
-const health = () => ({ name: 'FlyStream — Digital Ad Network (FlyStream OS by AdStream)', area: 143, version: '1.2.0',
+const health = () => ({ name: 'FlyStream — Digital Ad Network (FlyStream OS by AdStream)', area: 143, version: '1.3.0',
   network: { endpoint: '/flystream-os/network', placements: TU_PLACEMENTS.length, layouts: TU_LAYOUTS.length,
     partnerShare: '70/30', partnersLive: 0, advertisers: 0, spend: 0 },
   console: '/flystream-os', player: '/flystream-os/player.js', sections: FLY_SECTIONS.length, persistent,
+  streaming: { destinations: STREAM_DESTINATIONS.length, configured: STREAM_DESTINATIONS.filter((d) => d.state !== 'NOT_CONFIGURED').length, endpoint: '/flystream-os/streaming' },
   modules: FLY_MODULES, counts: Object.fromEntries(FLY_MODULES.map((m) => [m, store[m].length])),
   lockedFacts: '$99 diagnostic credited / $210 flat labor / 90-day parts+labor / Mon-Fri 8am-7pm / (844) 460-7038',
   partnerNetwork: { embed: '<script src="https://topspeedserviceos.com/flystream-os/player.js" data-placement="YOUR_PLACEMENT" async></script>', clickable: true, tracking: ['impression', 'click', 'book_click', 'call_click', 'booking'], houseFill: true },
   note: 'FlyStream — Digital Ad Network (the Owner 2026-12-18, updated from a flyers system): the network layer over Tops Updates placements/layouts, the All Access Network unique placements, the FlyOS public rotation and this text player; delivery by AdStream OS; partner websites embed player.js for clickable ads with click-token impression/click/call/booking tracking at 70/30 partner share; house ads fill until a signed partner campaign serves. PulseStream handles display/video. Print flyers live in Fly Book / Speed Print / Circle Flyers, not here. Proposed prices/partnerships not deployed or verified. No demo partners/revenue. Records session-scoped until FLYSTREAM_DATABASE_URL.',
   gates: ['FLYSTREAM_DATABASE_URL persistence', 'signed publisher agreement + verified origin before external serving',
     'authenticated multi-tenant accounts/RBAC + signed device credentials', 'verified viewability/fraud before billing',
-    'Stripe/settlement before paid campaigns/payouts/credits', 'physical proof-of-play is not audience impressions'] });
+    'Stripe/settlement before paid campaigns/payouts/credits', 'physical proof-of-play is not audience impressions',
+    'Facebook Live stream key (created in Live Producer for the Page, set as FACEBOOK_LIVE_STREAM_KEY) before the Facebook streaming destination can broadcast'] });
 router.get('/flystream-os/health', (req, res) => { res.set('Cache-Control', 'no-store'); res.json({ data: health() }); });
 router.get('/flystream-os/network', (req, res) => { res.set('Cache-Control', 'no-store'); res.json({ data: network() }); });
+router.get('/flystream-os/streaming', (req, res) => { res.set('Cache-Control', 'no-store'); res.json({ data: streamingState() }); });
 router.get('/flystream-os/catalog', (req, res) => { res.set('Cache-Control', 'no-store');
   res.json({ data: { ...health(), catalog: FLY_CATALOG, sectionTitles: FLY_SECTIONS.map((s) => s.title) } }); });
 router.get('/flystream-os/sections', (req, res) => { res.set('Cache-Control', 'no-store');
