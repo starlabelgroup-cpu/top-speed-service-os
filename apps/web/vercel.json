@@ -1683,6 +1683,10 @@
       "destination": "https://top-speed-service-os.vercel.app/api/v1/app/brand-images/:name"
     },
     {
+      "source": "/api/v1/app/site-logos/:name",
+      "destination": "https://top-speed-service-os.vercel.app/api/v1/app/site-logos/:name"
+    },
+    {
       "source": "/api/v1/app/masterpiece-images/:name",
       "destination": "https://top-speed-service-os.vercel.app/api/v1/app/masterpiece-images/:name"
     },
