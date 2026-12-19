@@ -7,6 +7,7 @@ import { randomUUID } from 'node:crypto';
 import { authenticate, requireCompany, requireRole } from '../middleware/auth.js';
 import { STAFF_ROLES } from '../config/security.js';
 import { MK_CATALOG, MK_MODULES } from '../data/mediaKit.js';
+import { MEDIA_KIT_PDF } from '../assets/mediaKitPdf.js';
 const router = Router();
 const staffGate = [authenticate, requireCompany, requireRole(...STAFF_ROLES)];
 const persistent = !!process.env.MEDIA_KIT_DATABASE_URL;
@@ -58,6 +59,12 @@ router.get('/media-kit/placements', (req, res) => res.json({ data: { placements:
 router.get('/media-kit/partners', (req, res) => res.json({ data: { partners: MK_CATALOG.partners, directory: MK_CATALOG.directory,
   note: 'Prospects with publisher-published prices/analytics claims. None are signed partners; no outreach has been made from this platform.' } }));
 router.get('/media-kit/analytics', (req, res) => res.json({ data: MK_CATALOG.analytics }));
+router.get('/media-kit/kit', (req, res) => {
+  res.setHeader('Content-Type', 'application/pdf');
+  res.setHeader('Content-Disposition', 'attachment; filename="Flywheel-Media-Kit.pdf"');
+  res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+  res.send(MEDIA_KIT_PDF);
+});
 router.post('/media-kit/estimate', (req, res) => res.json({ data: estimate(req.body || {}) }));
 router.post('/media-kit/campaigns/preview', (req, res) => {
   const errors = validateCampaign(req.body || {});
