@@ -103,7 +103,7 @@
       { label: 'Pepper Lists App', href: 'https://www.pepperlists.com', keys: 'pepper lists app sell post book phone' },
       { label: 'Appliance Plug — Clients Only', href: 'https://www.applianceplug.app', keys: 'appliance plug tech tool parts plate clients' },
       { label: 'Speedy Pro — Tech App', href: 'https://topspeedserviceos.com/speedy-pro', keys: 'speedy pro technician provider app jobs' },
-      { label: 'Get the Apps', href: 'https://topspeedserviceos.com/download', keys: 'download install apps get' }
+      { label: 'Top Speed Apps', href: 'https://topspeedserviceos.com/download', keys: 'download install apps get' }
     ]},
     { title: 'Help & company info', items: [
       { label: 'Photo Diagnosis', href: 'https://topspeedserviceos.com/speedy', keys: 'photo diagnosis speedy problem picture' },
