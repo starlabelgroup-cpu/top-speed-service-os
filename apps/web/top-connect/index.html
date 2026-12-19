@@ -1,50 +1,116 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Top Connect Marketing Blueprint — PDF Full Package | Top Speed</title>
-<meta name="description" content="Full package console for Top Connect Marketing Blueprint: every blueprint section, live platform link, records and honest gates. $99 diagnostic credited, $210 flat labor, Mon-Fri 8am-7pm, (844) 460-7038.">
-<style>body{font:16px system-ui;margin:0;background:#15171b;color:#f3f4f6}header{padding:20px;background:#7f1d1d}h1{margin:0;font-size:28px}main{max-width:1100px;margin:auto;padding:16px}.card{background:#1f2430;border:1px solid #374151;border-radius:14px;padding:16px;margin:12px 0}a{color:#fca5a5}button,select,input,textarea{background:#111827;color:#fff;border:1px solid #4b5563;border-radius:9px;padding:10px;margin:4px}button{background:#b91c1c;border:0;cursor:pointer}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}pre{white-space:pre-wrap;word-break:break-word;background:#0b0f17;padding:14px;border-radius:10px;max-height:70vh;overflow:auto}.muted{color:#cbd5e1}</style><link rel="stylesheet" href="/gloss.css">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top Connect Super OS — Staff Console</title>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b16;--panel:#0d1424;--panel2:#111a30;--line:#1e2a47;--txt:#e8eefc;--mut:#8fa3c8;--acc:#37e0a0;--acc2:#39b6ff;--warn:#ffb648;--bad:#ff5d73;--vio:#9a7bff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:14px}
+h1,h2,h3{font-family:Michroma,sans-serif;letter-spacing:.04em;margin:0}
+header{padding:20px 22px 10px;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand small{color:var(--acc);letter-spacing:.35em;font-size:10px;display:block;margin-bottom:6px}
+.brand h1{font-size:20px}
+.brand h1 span{color:var(--acc)}
+.tag{color:var(--mut);font-size:12px;margin-top:6px}
+main{padding:16px 22px 40px;max-width:1240px;margin:0 auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.card h3{font-size:13px;margin-bottom:10px}
+.mut{color:var(--mut)} .small{font-size:12px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:11px;color:var(--mut)}
+.pill.live{color:var(--acc);border-color:var(--acc)}
+.pill.nc{color:var(--warn);border-color:var(--warn)}
+.sig{border-left:3px solid var(--acc2);padding:10px 12px;background:var(--panel2);border-radius:0 10px 10px 0;margin-bottom:10px}
+.hidden{display:none}
+a{color:var(--acc2)}
+</style>
 </head>
-<body><header><h1>Top Connect Marketing Blueprint</h1><p>PDF Full Package · Area 142 · Everything in the PDF, nothing removed</p>
-<nav><button onclick="show('overview')">Overview</button><button onclick="show('sections')">Blueprint Sections</button><button onclick="show('records')">Staff Records</button><button onclick="show('gates')">Gates</button><button onclick="location.href='/pdf-full-package'">All 58 PDFs</button><button onclick="location.href='/super-booking'">Book Service</button><a href="tel:+18444607038"><button>Call (844) 460-7038</button></a></nav></header>
+<body>
+<header>
+  <div class="brand">
+    <small>TOP CONNECT SUPER OS</small>
+    <h1>Top Connect <span>Console</span></h1>
+    <div class="tag">Area 161 — the workstation window into Top Connect: businesses, the city 411 directory, and service requests. Top Connect stays the system of record for its tenants.</div>
+  </div>
+  <div id="who" class="mut small"></div>
+</header>
 <main>
-<section id="overview" class="card"><h2>Overview</h2><div id="meta">Loading…</div>
-<p><b>Locked facts:</b> $99 diagnostic credited toward repair · $210 flat labor · 90-day parts + labor · Mon–Fri 8am–7pm · (844) 460-7038. Prices inside PDFs marked PROPOSED stay proposed until the Owner adopts them.</p>
-<p id="live"></p></section>
-<section id="sections" class="card" hidden><h2>Blueprint Sections — each its own page</h2>
-<input id="q" placeholder="Search sections" oninput="renderSecs()"><select id="sel" onchange="openSec(+this.value)"></select>
-<button onclick="step(-1)">Previous</button><button onclick="step(1)">Next</button><span id="count"></span>
-<div id="secList" class="grid"></div><h3 id="secTitle"></h3><pre id="secBody">Staff sign-in required to read section bodies. Titles above are the full table of contents.</pre></section>
-<section id="records" class="card" hidden><h2>Staff Records Console</h2><p class="muted">Notes, tasks, approvals, partners, campaigns, records. Staff sign-in gated; session-scoped until database URL configured. No demo data.</p>
-<select id="kind"><option>notes</option><option>tasks</option><option>approvals</option><option>partners</option><option>campaigns</option><option>records</option></select>
-<button onclick="loadRec()">Load</button><textarea id="recJson" rows="4" cols="60">{"title":""}</textarea><button onclick="createRec()">Create</button><pre id="recOut"></pre></section>
-<section id="gates" class="card" hidden><h2>Honest Gates</h2><div id="gateText"></div>
-<p>Existing live platform is untouched — this console completes the PDF package around it, removes nothing, and never claims proposed/gated work as live.</p></section>
-<section class="card"><h2>All PDFs</h2><input id="aq" placeholder="Search all 58 PDFs" oninput="renderAll()"><div id="all" class="grid"></div></section>
-</main><script>
-var SLUG='top-connect',API='https://top-speed-service-os.vercel.app/api/v1/pdf-full-package',SECS=[],CUR=1,ALL=[];
-function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
-function tok(){try{return localStorage.getItem('tsos_token')||''}catch(e){return ''}}
-function hdr(){var h={'Content-Type':'application/json'};if(tok())h.Authorization='Bearer '+tok();return h}
-function show(id){['overview','sections','records','gates'].forEach(function(x){document.getElementById(x).hidden=x!==id})}
-fetch(API+'/catalog').then(function(r){return r.json()}).then(function(j){ALL=(j.data||{}).items||[];renderAll();
- var it=ALL.find(function(x){return x.slug===SLUG});
- if(it){document.getElementById('meta').innerHTML='<b>'+esc(it.name)+'</b><br>File: '+esc(it.file)+'<br>Status: '+esc(it.status)+'<br>Sections: '+it.sections;
-  document.getElementById('gateText').textContent=it.gates;
-  document.getElementById('live').innerHTML=it.live?('Live platform: <a href="'+esc(it.live)+'">'+esc(it.live)+'</a>'):'No live platform yet — gates below; this console is its full-package home.';}
-});
-if(SLUG){fetch(API+'/sections/'+SLUG).then(function(r){return r.json()}).then(function(j){SECS=(j.data||{}).sections||[];
- document.getElementById('count').textContent=SECS.length+'/'+SECS.length+' sections loaded';
- document.getElementById('sel').innerHTML=SECS.map(function(s){return '<option value="'+s.n+'">'+s.n+'. '+esc(s.title)+'</option>'}).join('');renderSecs();});}
-function renderSecs(){var q=(document.getElementById('q').value||'').toLowerCase();
- document.getElementById('secList').innerHTML=SECS.filter(function(s){return !q||s.title.toLowerCase().includes(q)}).slice(0,120).map(function(s){
- return '<div class="card"><b>'+s.n+'. '+esc(s.title)+'</b><br><button onclick="openSec('+s.n+')">Open section</button></div>'}).join('');}
-function openSec(n){CUR=n;document.getElementById('sel').value=n;var s=SECS.find(function(x){return x.n===n});
- document.getElementById('secTitle').textContent=s?(s.n+'. '+s.title):'';
- fetch(API+'/sections/'+SLUG+'/'+n,{headers:hdr()}).then(function(r){return r.json().then(function(j){return{s:r.status,j:j}})}).then(function(x){
-  document.getElementById('secBody').textContent=x.s===200?x.j.data.body:'Staff sign-in required ('+x.s+'). Sign in as staff/Master, then open this section again.';});}
-function step(d){var n=Math.min(SECS.length,Math.max(1,CUR+d));openSec(n)}
-function renderAll(){var q=(document.getElementById('aq').value||'').toLowerCase();
- document.getElementById('all').innerHTML=ALL.filter(function(x){return !q||(x.name+x.file+x.status).toLowerCase().includes(q)}).map(function(x){
- return '<div class="card"><b>'+esc(x.name)+'</b><br><span class="muted">'+esc(x.status)+' · '+x.sections+' sections</span><br><a href="/pdf-full-package/'+x.slug+'">Open full package</a>'+(x.live?' · <a href="'+esc(x.live)+'">Live platform</a>':'')+'</div>'}).join('');}
-function loadRec(){fetch(API+'/records/'+document.getElementById('kind').value,{headers:hdr()}).then(function(r){return r.text()}).then(function(t){document.getElementById('recOut').textContent=t})}
-function createRec(){fetch(API+'/records/'+document.getElementById('kind').value,{method:'POST',headers:hdr(),body:document.getElementById('recJson').value}).then(function(r){return r.text()}).then(function(t){document.getElementById('recOut').textContent=t})}
-</script><script src="/fullpkg-shell.js"></script></body></html>
+  <div id="signin" class="card hidden">
+    <h3>Staff sign-in required</h3>
+    <p class="small mut">This console is staff-only. Sign in through the workstation, then reload this page.</p>
+  </div>
+  <div id="app" class="hidden">
+    <div id="status"></div>
+    <div id="city"></div>
+    <div id="businesses"></div>
+    <div id="requests"></div>
+  </div>
+</main>
+<script>
+const API = '/api/v1';
+const token = () => localStorage.getItem('tsos_token') || '';
+async function staffFetch(path, opts = {}) {
+  const res = await fetch(API + path, { ...opts, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token(), ...(opts.headers || {}) } });
+  if (res.status === 401 || res.status === 403) { document.getElementById('signin').classList.remove('hidden'); document.getElementById('app').classList.add('hidden'); throw new Error('auth'); }
+  return res.json();
+}
+const esc = (x) => String(x ?? '').replace(/</g, '&lt;');
+const asList = (d, keys) => Array.isArray(d) ? d : keys.reduce((acc, k) => acc || (Array.isArray(d && d[k]) ? d[k] : null), null) || [];
+const pill = (on, label) => `<span class="pill ${on ? 'live' : 'nc'}">${esc(label)}</span>`;
+
+async function load() {
+  try {
+    if (!token()) { document.getElementById('signin').classList.remove('hidden'); return; }
+    document.getElementById('app').classList.remove('hidden');
+    document.getElementById('signin').classList.add('hidden');
+    const st = await staffFetch('/top-connect/status');
+    const c = st.configured || {};
+    document.getElementById('status').innerHTML = `
+      <div class="card"><h3>Top Connect link</h3>
+        <div class="row"><span>Top Connect API</span>${pill(c.apiUrlSet, c.apiUrlSet ? 'CONFIGURED' : 'NOT_CONFIGURED')}</div>
+        <div class="row"><span>Engine service</span>${pill(st.engine && st.engine.state === 'LIVE', st.engine ? esc(st.engine.state) : 'UNKNOWN')}</div>
+        <div class="row"><span>Tenant (demo resolver)</span>${pill(c.tenantIdSet, c.tenantIdSet ? 'SET' : 'NOT SET')}</div>
+        ${st.detail ? `<p class="small mut" style="margin-top:8px">${esc(st.detail)}</p>` : ''}
+        <p class="small mut" style="margin-top:8px">Top Connect Super OS is the Owner's multi-tenant field-services package running as its own service. This console reads it server-side; records below are Top Connect's own, shown — never copied — in the workstation.</p>
+      </div>`;
+    if (!c.apiUrlSet) return;
+    const [profile, announcements, events, businesses, requests] = await Promise.all([
+      staffFetch('/top-connect/city/profile').catch(() => null),
+      staffFetch('/top-connect/city/announcements').catch(() => null),
+      staffFetch('/top-connect/city/events').catch(() => null),
+      staffFetch('/top-connect/businesses').catch(() => null),
+      staffFetch('/top-connect/service-requests').catch(() => null),
+    ]);
+    const p = profile && !profile.error ? profile : null;
+    const anns = asList(announcements, ['announcements']);
+    const evs = asList(events, ['events']);
+    let cityHtml = `<div class="card"><h3>City 411 directory</h3>`;
+    if (p) {
+      cityHtml += ['name', 'city', 'tagline', 'description', 'phone', 'website'].filter((k) => p[k]).map((k) => `<div class="row"><span>${esc(k)}</span><span class="small">${esc(p[k])}</span></div>`).join('');
+    } else {
+      cityHtml += `<p class="small mut">No city profile returned for the configured tenant yet.</p>`;
+    }
+    if (anns.length) cityHtml += `<h3 style="margin-top:14px">Announcements</h3>` + anns.slice(0, 20).map((a) => `<div class="sig"><b>${esc(a.title || 'Announcement')}</b><p class="small mut">${esc((a.body || a.message || '').slice(0, 240))}</p></div>`).join('');
+    if (evs.length) cityHtml += `<h3 style="margin-top:14px">Events</h3>` + evs.slice(0, 20).map((e) => `<div class="row"><span>${esc(e.title || e.name || 'Event')}</span><span class="small mut">${esc(e.startsAt || e.date || e.createdAt || '')}</span></div>`).join('');
+    cityHtml += `</div>`;
+    document.getElementById('city').innerHTML = cityHtml;
+    const biz = asList(businesses, ['businesses']);
+    document.getElementById('businesses').innerHTML = `
+      <div class="card"><h3>Businesses (${biz.length})</h3>
+      ${biz.length ? biz.slice(0, 50).map((b) => `<div class="row"><span>${esc(b.name || 'Business')}</span><span class="small mut">${esc(b.category || b.trade || '')}${b.city ? ' · ' + esc(b.city) : ''}${b.status ? ' · ' + esc(b.status) : ''}</span></div>`).join('') : '<p class="small mut">No businesses recorded for this tenant yet.</p>'}
+      </div>`;
+    const reqs = asList(requests, ['serviceRequests', 'requests']);
+    document.getElementById('requests').innerHTML = `
+      <div class="card"><h3>Service requests (${reqs.length})</h3>
+      ${reqs.length ? reqs.slice(0, 50).map((r) => `<div class="sig"><div class="row"><b>${esc(r.title || r.serviceType || r.category || 'Service request')}</b><span class="pill">${esc(r.status || '')}</span></div><p class="small mut">${esc((r.description || r.notes || '').slice(0, 240))}</p><p class="small mut">${esc(r.city || '')}${r.createdAt ? ' · ' + esc(r.createdAt) : ''}</p></div>`).join('') : '<p class="small mut">No service requests recorded for this tenant yet.</p>'}
+      </div>`;
+  } catch (e) { /* sign-in card already shown */ }
+}
+load();
+</script>
+</body>
+</html>

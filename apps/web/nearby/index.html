@@ -76,6 +76,7 @@ a{color:var(--acc2)}
     <section id="tab-sources" class="hidden"></section>
     <section id="tab-territories" class="hidden"></section>
     <section id="tab-system" class="hidden"></section>
+    <section id="tab-engine" class="hidden"></section>
   </div>
 </main>
 <script>
@@ -87,7 +88,7 @@ async function staffFetch(path, opts = {}) {
   return res.json();
 }
 const esc = (x) => String(x ?? '').replace(/</g, '&lt;');
-const TABS = [['overview','Overview'],['signals','Live Signals'],['opportunities','Opportunities'],['alerts','Alerts Center'],['events','Event Log'],['agents','Agents'],['sources','Sources'],['territories','Territories'],['system','System']];
+const TABS = [['overview','Overview'],['signals','Live Signals'],['opportunities','Opportunities'],['alerts','Alerts Center'],['events','Event Log'],['agents','Agents'],['sources','Sources'],['territories','Territories'],['system','System'],['engine','Engine 5.0']];
 let cur = 'overview';
 document.getElementById('tabs').innerHTML = TABS.map(([id, label]) => `<button data-t="${id}" class="${id === 'overview' ? 'on' : ''}">${label}</button>`).join('');
 document.getElementById('tabs').addEventListener('click', (e) => {
@@ -252,6 +253,58 @@ async function loadSystem() {
     </div>`;
 }
 
+async function loadEngine() {
+  const el = document.getElementById('tab-engine');
+  const st = await staffFetch('/nearby/engine/status');
+  const c = st.configured || {};
+  const statePill = (on, label) => `<span class="pill ${on ? 'live' : 'nc'}">${esc(label)}</span>`;
+  let html = `
+    <div class="card"><h3>Nearby 5.0 engine link</h3>
+      <div class="row"><span>Engine API (console proxy)</span>${statePill(c.engineApiReady, c.engineApiReady ? 'CONFIGURED' : 'NOT_CONFIGURED')}</div>
+      <div class="row"><span>Engine service</span>${statePill(st.engine && st.engine.state === 'LIVE', st.engine ? esc(st.engine.state) : 'UNKNOWN')}</div>
+      <div class="row"><span>Handoff webhook secret</span>${statePill(c.webhookSecretSet, c.webhookSecretSet ? 'SET' : 'NOT_CONFIGURED')}</div>
+      <div class="row"><span>Handoffs received</span><span>${(st.handoffs || []).length}</span></div>
+      ${st.detail ? `<p class="small mut" style="margin-top:8px">${esc(st.detail)}</p>` : ''}
+      <p class="small mut" style="margin-top:8px">The engine is the Owner's Nearby 5.0 package running as its own service. Approving a signal in its review queue fires the documented handoff: Service OS records a QUALIFIED opportunity (deduplicated by event ID) — a lead request, never an appointment. The CRM lead is created by staff from Opportunities once contact details are lawfully obtained.</p>
+    </div>`;
+  const handoffs = st.handoffs || [];
+  if (handoffs.length) {
+    html += `<div class="card"><h3>Handoffs received from the engine</h3>${handoffs.map((h) => `<div class="row"><span>${esc(h.eventId)}</span><span class="small mut">${esc(h.receivedAt || '')} · opp ${esc(h.opportunityId || '')}</span></div>`).join('')}</div>`;
+  }
+  el.innerHTML = html;
+  if (!c.engineApiReady) return;
+  try {
+    const [pending, alerts, audit] = await Promise.all([
+      staffFetch('/nearby/engine/signals?status=pending').catch(() => null),
+      staffFetch('/nearby/engine/alerts').catch(() => null),
+      staffFetch('/nearby/engine/audit').catch(() => null),
+    ]);
+    let extra = '';
+    const sigs = Array.isArray(pending) ? pending : (pending && pending.signals) || [];
+    extra += `<div class="card"><h3>Engine review queue (${sigs.length} pending)</h3>`;
+    if (!sigs.length) extra += `<p class="small mut">No signals waiting. New engine detections land here for a human decision — nothing becomes a lead without approval.</p>`;
+    extra += sigs.map((s) => `
+      <div class="sig"><div class="row"><b>${esc(s.title || (s.body || '').slice(0, 90) || 'Signal')}</b><span class="pill">${esc(s.status || '')}</span></div>
+      <p class="small mut">${esc((s.body || '').slice(0, 280))}</p>
+      <p class="small mut">${esc(s.applianceType || '')}${s.intentScore != null ? ' · intent ' + esc(s.intentScore) : ''}${s.locationLabel ? ' · ' + esc(s.locationLabel) : ''}${s.url ? ' · <a href="' + esc(s.url) + '" target="_blank" rel="noopener">source</a>' : ''}</p>
+      <p><button class="act" data-rev="approve" data-id="${esc(s.id)}">Approve</button> <button class="ghost" data-rev="reject" data-id="${esc(s.id)}">Reject</button> <span class="small mut" id="rev-out-${esc(s.id)}"></span></p></div>`).join('');
+    extra += `</div>`;
+    const als = Array.isArray(alerts) ? alerts : (alerts && alerts.alerts) || [];
+    if (als.length) extra += `<div class="card"><h3>Engine alerts</h3>${als.slice(0, 20).map((a) => `<div class="row"><span>${esc(a.title || a.summary || 'Alert')}</span><span class="small mut">${esc(a.priority || '')} · ${esc(a.createdAt || '')}</span></div>`).join('')}</div>`;
+    const aus = Array.isArray(audit) ? audit : (audit && audit.events) || [];
+    if (aus.length) extra += `<div class="card"><h3>Engine audit (latest)</h3>${aus.slice(0, 20).map((a) => `<div class="row"><span>${esc(a.action || a.eventType || 'event')}</span><span class="small mut">${esc(a.createdAt || '')}</span></div>`).join('')}</div>`;
+    el.innerHTML = html + extra;
+    el.querySelectorAll('button[data-rev]').forEach((b) => b.addEventListener('click', async () => {
+      const out = document.getElementById('rev-out-' + b.dataset.id);
+      try {
+        const r = await staffFetch('/nearby/engine/signals/' + encodeURIComponent(b.dataset.id) + '/review', { method: 'POST', body: JSON.stringify({ decision: b.dataset.rev }) });
+        if (out) out.textContent = r && r.approved ? 'Approved — handoff recorded by the engine.' : 'Recorded.';
+        await loadEngine();
+      } catch (e) { if (out) out.textContent = 'Failed — check engine state.'; }
+    }));
+  } catch (e) { /* status card already rendered */ }
+}
+
 async function load() {
   try {
     if (!token()) { document.getElementById('signin').classList.remove('hidden'); return; }
@@ -266,6 +319,7 @@ async function load() {
     if (cur === 'sources') await loadSources();
     if (cur === 'territories') await loadTerritories();
     if (cur === 'system') await loadSystem();
+    if (cur === 'engine') await loadEngine();
   } catch (e) { /* sign-in card already shown */ }
 }
 load();

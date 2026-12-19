@@ -153,6 +153,8 @@ import topsUpdatesRouter from './routes/topsUpdates.js';
 import adUpdatesOsRouter from './routes/adUpdatesOs.js';
 import speedReviewsRouter from './routes/speedReviews.js';
 import nearbyRouter from './routes/nearby.js';
+import nearbyEngineRouter from './routes/nearbyEngine.js';
+import topConnectRouter from './routes/topConnect.js';
 import applianceMasterRouter from './routes/applianceMaster.js';
 import flystreamOsRouter from './routes/flystreamOs.js';
 import mediaKitRouter from './routes/mediaKit.js';
@@ -635,6 +637,8 @@ app.use('/api/v1', adUpdatesOsRouter);
 // staff-gated inside the router (per-route gate only).
 app.use('/api/v1', speedReviewsRouter);
 app.use('/api/v1', nearbyRouter); // Nearby (Area 158): local-intelligence foundation — event spine + envelope (13 types), 15-agent registry, sources/signals/opportunities/alerts, honest NOT_CONFIGURED gates; staff routes path-scoped inside the router
+app.use('/api/v1', nearbyEngineRouter); // Nearby 5.0 engine link (Area 158, PT-707/708): the Owner's Codex package as production engine — secret-gated handoff receiver (nearby.lead.approved -> QUALIFIED opportunity, deduped by eventId) + staff console proxy to the engine API; config via NEARBY_API_URL / NEARBY_API_KEY / NEARBY_WEBHOOK_SECRET, honestly NOT_CONFIGURED until set
+app.use('/api/v1', topConnectRouter); // Top Connect Super OS (Area 161, PT-708): workstation link to the Owner's Top Connect package — staff proxy reads (city 411, businesses, service requests); config via TOPCONNECT_API_URL / TOPCONNECT_TENANT_ID, honestly NOT_CONFIGURED until set
 app.use('/api/v1', applianceMasterRouter); // Appliance Master (Area 160): industry-oversight OS — 9 domains x 6 repair categories, AI stack (Muse brain), decision layer, coordination map, Facebook installation gates, code-file intake; staff routes path-scoped inside the router
 app.use('/api/v1', flystreamOsRouter);
 app.use('/api/v1', mediaKitRouter);

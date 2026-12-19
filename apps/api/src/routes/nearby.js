@@ -54,7 +54,7 @@ const GATES = [
   { id: 'alert-email-sms', label: 'Alert email / SMS delivery', state: 'NOT_CONFIGURED', detail: 'No staff recipient is set in Nearby preferences. Dashboard, In-App and Webhook (spine) channels are live.' },
   { id: 'mobile-push', label: 'Mobile Push channel', state: 'NOT_CONFIGURED', detail: 'No Nearby mobile app exists.' },
   { id: 'downstream-type-names', label: 'Downstream event type names (booking.confirmed / payment.completed / referral.converted)', state: 'PENDING_VERIFICATION', detail: 'The platform feed type names for these three were not verified in this pass; the ingest translator carries verified rows only and refuses the rest honestly.' },
-  { id: 'owner-code-files', label: 'Owner production code files', state: 'AWAITING_OWNER_CODE', detail: 'Per the Owner (2026-12-18 22:33 EST): "I\'ll provide code files later — establish for now." The foundation is built to receive them behind the existing module boundaries.' },
+  { id: 'owner-code-files', label: 'Owner production code files', state: 'RECEIVED_INTEGRATED', detail: 'The Owner supplied the production engine on 2026-12-19 (Nearby 5.0 Codex package, PT-706) and directed its integration (PT-707/708): it runs as its own service and connects through nearby/engine.js — the secret-gated handoff receiver (nearby.lead.approved) and the staff console proxy on the Engine 5.0 tab. The link is NOT_CONFIGURED until NEARBY_API_URL / NEARBY_API_KEY / NEARBY_WEBHOOK_SECRET are set in the API environment.' },
 ];
 
 function overviewPayload() {
