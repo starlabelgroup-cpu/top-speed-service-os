@@ -6428,3 +6428,49 @@ model SpeedBoardAudit {
 
   @@index([action, createdAt])
 }
+
+// Management Verification Log (APR-20261219-002 / PT-671, the Owner
+// 2026-12-19: "create a database log where we can verify as management
+// of all Pepper's and Speedy work"). One append-only record per check,
+// find, fix, escalation or customer event across the two super systems:
+// PEPPER_TASK (professional side) and SPEEDY_TASK (customer side).
+// Written by staff through POST /management-log and by agents/crons
+// through services/managementLog.js; read by management at
+// GET /management-log and the /management-log workstation page
+// (System Map Area 159). Staff only — never customer-visible.
+enum ManagementLogSystem {
+  PEPPER_TASK
+  SPEEDY_TASK
+}
+
+enum ManagementLogEventType {
+  CHECK
+  FIND
+  FIX
+  ESCALATION
+  CUSTOMER_EVENT
+}
+
+enum ManagementLogStatus {
+  OK
+  OPEN
+  FIXED
+  ESCALATED
+  INFO
+}
+
+model ManagementVerificationLog {
+  id          String                 @id
+  createdAt   DateTime               @default(now())
+  system      ManagementLogSystem
+  agent       String
+  category    String
+  surface     String?
+  eventType   ManagementLogEventType
+  summary     String
+  evidenceRef String?
+  status      ManagementLogStatus    @default(INFO)
+
+  @@index([system, createdAt])
+  @@index([category, createdAt])
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#040A17"><meta name="color-scheme" content="dark">
+<title>Management Verification Log — Top Speed Service OS</title>
+<meta name="description" content="Staff console: Management Verification Log — management verification of all Pepper Task and Speedy Task work.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.ico">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<style>
+:root{--bg:#040A17;--bg2:#07142A;--panel:rgba(13,31,58,.86);--line:#274B78;--line2:#173357;--ink:#F7F9FD;--muted:#B9CDE6;--faint:#93ABC9;--red:#E5161A;--red2:#FF4653;--lime:#8FE388;--gold:#FFC95C;--cyan:#6FD3FF;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 480px at 85% -10%,rgba(229,22,26,.20),transparent 60%),radial-gradient(1000px 560px at -10% 0%,rgba(38,96,180,.28),transparent 62%),linear-gradient(180deg,var(--bg2),var(--bg) 420px);min-height:100vh}
+.checker{height:10px;background:repeating-conic-gradient(#E9EEF6 0 25%,#0A1830 0 50%) 0 0/20px 20px;border-bottom:2px solid var(--red)}
+.wrap{max-width:1080px;margin:0 auto;padding:30px 16px 72px}
+.eyebrow{letter-spacing:.24em;font-size:12px;font-weight:800;color:var(--cyan);margin:0}
+h1{font-size:clamp(30px,5.4vw,50px);line-height:1.06;margin:10px 0 12px;letter-spacing:-.02em;font-weight:900}
+h1 .accent{background:linear-gradient(92deg,#fff 30%,var(--red2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);max-width:920px}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.links a{text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;border:1px solid var(--line);background:rgba(11,27,51,.7);border-radius:999px;padding:8px 15px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+.tile,.card{background:linear-gradient(160deg,rgba(21,47,86,.75),var(--panel));border:1px solid var(--line2);border-radius:18px;padding:18px;box-shadow:0 18px 44px rgba(0,0,0,.42)}
+.tile b{display:block;font-size:28px;line-height:1.15}.tile span{color:var(--muted);font-size:13.5px;font-weight:650}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.controls label{flex:1 1 200px;min-width:0;display:block;color:var(--faint);font-size:13px;font-weight:700}
+input,select{width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:#081831;color:var(--ink);font:inherit}
+input:focus,select:focus{outline:3px solid var(--gold);outline-offset:2px}
+.card{margin:12px 0;position:relative}
+.card::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--red2),transparent 80%)}
+.card h2{font-size:19px;margin:0 40px 6px 0;line-height:1.35}
+.st{display:inline-block;color:#061F14;background:var(--lime);font-weight:800;font-size:12px;border-radius:999px;padding:2px 10px;vertical-align:middle}
+.st.open,.st.escalated{background:var(--gold)}
+.meta{color:var(--faint);font-size:13.5px}
+.summary{font-weight:650;margin:8px 0}
+small{color:var(--muted);display:block;overflow-wrap:anywhere}
+.count{color:var(--muted);font-weight:700}
+@media(max-width:560px){.wrap{padding:22px 12px 56px}.card h2{margin-right:0}}
+</style><link rel="stylesheet" href="/gloss.css">
+</head>
+<body><div class="checker"></div><main class="wrap">
+<p class="eyebrow">TOP SPEED SERVICE OS · STAFF ONLY · AREA 159</p>
+<h1>Management <span class="accent">Verification Log</span></h1>
+<p class="sub">Management verification of all work across the two super systems — <b>Pepper Task</b> (professional side) and <b>Speedy Task</b> (customer side). Every check, find, fix, escalation and customer event, with its evidence reference.</p>
+<nav class="links"><a href="/navigator">System Navigator</a><a href="/approval-log">Pepper Approval Log</a><a href="/jobs-os">Jobs OS</a><a href="/">Flagship home</a></nav>
+<section class="tiles" id="tiles" aria-label="Verification record counts"></section>
+<div class="controls">
+<label>System
+<select id="system" aria-label="Filter by system"><option value="">Both systems</option><option value="PEPPER_TASK">Pepper Task</option><option value="SPEEDY_TASK">Speedy Task</option></select></label>
+<label>Category
+<select id="category" aria-label="Filter by category"><option value="">All categories</option></select></label>
+<label>Surface
+<input id="surface" type="search" placeholder="Surface (exact match)" aria-label="Filter by surface"></label>
+<label>Event type
+<select id="eventType" aria-label="Filter by event type"><option value="">All event types</option><option>CHECK</option><option>FIND</option><option>FIX</option><option>ESCALATION</option><option>CUSTOMER_EVENT</option></select></label>
+<label>From
+<input id="from" type="date" aria-label="From date"></label>
+<label>To
+<input id="to" type="date" aria-label="To date"></label>
+</div>
+<p class="count" id="count"></p>
+<div id="out"></div>
+<p class="sub">Source of truth: the ManagementVerificationLog table, written through POST /api/v1/management-log (staff) and the services/managementLog.js helper (agents/crons). Records load only behind staff sign-in (authenticated API); signed out, only the customer front door shows and no record data is in this page.</p>
+</main>
+<script>
+var CATS={PEPPER_TASK:['Availability','BookingPath','Layout','Security','Facts','Regression','DataCRM','Comms','FinanceSignals','SEO','AppsBuild','DomainsRenewals','MarketingSystems','Integrations','Performance'],SPEEDY_TASK:['Visits','Funnel','Conversations','CallsContact','Friction','Reviews']};
+var R=[],TOTAL=0;
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+var sysSel=document.getElementById('system'),catSel=document.getElementById('category');
+function fillCategories(){var cur=catSel.value;var list=sysSel.value?CATS[sysSel.value]:CATS.PEPPER_TASK.concat(CATS.SPEEDY_TASK);
+catSel.innerHTML='<option value="">All categories</option>'+list.map(function(c){return '<option'+(c===cur?' selected':'')+'>'+esc(c)+'</option>';}).join('');}
+function tile(n,label){return '<div class="tile"><b>'+n+'</b><span>'+esc(label)+'</span></div>';}
+function drawTiles(){document.getElementById('tiles').innerHTML=
+ tile(TOTAL,'records match filters')+
+ tile(R.filter(function(r){return r.system==='PEPPER_TASK';}).length,'Pepper Task (this page)')+
+ tile(R.filter(function(r){return r.system==='SPEEDY_TASK';}).length,'Speedy Task (this page)')+
+ tile(R.filter(function(r){return r.status==='OPEN'||r.status==='ESCALATED';}).length,'open or escalated (this page)');}
+function draw(){document.getElementById('count').textContent='Showing '+R.length+' of '+TOTAL+' verification records';
+document.getElementById('out').innerHTML=R.map(function(r){
+ return '<article class="card"><h2>'+esc(r.category)+' · '+esc(r.eventType)+' <span class="st '+esc(String(r.status||'').toLowerCase())+'">'+esc(r.status)+'</span></h2>'+
+ '<div class="meta">'+esc(r.system==='PEPPER_TASK'?'Pepper Task':'Speedy Task')+' · agent '+esc(r.agent)+(r.surface?' · surface '+esc(r.surface):'')+' · '+esc(new Date(r.createdAt).toLocaleString())+'</div>'+
+ '<p class="summary">'+esc(r.summary)+'</p>'+
+ (r.evidenceRef?'<small>Evidence: '+esc(r.evidenceRef)+'</small>':'')+
+ '<small>Record '+esc(r.id)+'</small></article>';
+}).join('')||'<p class="sub">No verification records match those filters.</p>';}
+// Records are staff data — never embedded in this public HTML. They load
+// only from the authenticated API with the staff session.
+function token(){try{return localStorage.getItem('tsos_token')||'';}catch(e){return '';}}
+function load(){
+ var q=new URLSearchParams();
+ if(sysSel.value)q.set('system',sysSel.value);
+ if(catSel.value)q.set('category',catSel.value);
+ var surface=document.getElementById('surface').value.trim(); if(surface)q.set('surface',surface);
+ var et=document.getElementById('eventType').value; if(et)q.set('eventType',et);
+ var from=document.getElementById('from').value; if(from)q.set('from',from+'T00:00:00.000Z');
+ var to=document.getElementById('to').value; if(to)q.set('to',to+'T23:59:59.999Z');
+ q.set('limit','200');
+ document.getElementById('count').textContent='Loading verification records...';
+ fetch('https://top-speed-service-os.vercel.app/api/v1/management-log?'+q.toString(),{headers:{Authorization:'Bearer '+token()}})
+  .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+  .then(function(j){R=(j.data&&j.data.records)||[];TOTAL=(j.data&&j.data.total)||0;drawTiles();draw();})
+  .catch(function(){document.getElementById('count').textContent='Staff sign-in required to view verification records.';document.getElementById('out').innerHTML='';document.getElementById('tiles').innerHTML='';});
+}
+[sysSel,catSel,document.getElementById('eventType'),document.getElementById('from'),document.getElementById('to')].forEach(function(el){el.addEventListener('change',function(){if(el===sysSel)fillCategories();load();});});
+var surfT;document.getElementById('surface').addEventListener('input',function(){clearTimeout(surfT);surfT=setTimeout(load,400);});
+fillCategories();load();
+</script>
+<script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script>
+</body></html>

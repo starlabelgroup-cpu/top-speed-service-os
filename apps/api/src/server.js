@@ -87,6 +87,7 @@ import turboFindRouter from './routes/turboFind.js';
 import megaMapReviewsRouter from './routes/megaMapReviews.js';
 import jobsOsRouter from './routes/jobsOs.js';
 import approvalLogRouter from './routes/approvalLog.js';
+import managementLogRouter from './routes/managementLog.js';
 import pepperTasksRouter from './routes/pepperTasks.js';
 import speedIndexnowRouter from './routes/speedIndexnow.js';
 import rankTrackerRouter from './routes/rankTracker.js';
@@ -549,6 +550,9 @@ app.use('/api/v1', jobsOsRouter);
 // Pepper Approval Log staff door (P-132 / D-107): entries served only
 // behind staff auth at GET /approval-log/entries; gate is per-route.
 app.use('/api/v1', approvalLogRouter);
+// Management Verification Log staff door (APR-20261219-002 / PT-671):
+// POST/GET /management-log behind per-route staff auth; gate is per-route.
+app.use('/api/v1', managementLogRouter);
 app.use('/api/v1', pepperTasksRouter);
 app.use('/api/v1', speedIndexnowRouter);
 // City Rank Tracker staff door (P-142 / D-122): baseline served only

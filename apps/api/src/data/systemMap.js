@@ -2112,6 +2112,18 @@ export const SYSTEM_MAP_AREAS = [
     related: ['speed-reviews', 'ad-updates-os'],
     keywords: ['nearby','localsignal','local signal','signals','opportunities','alerts','radar','agents','intelligence','territories','event spine','area 158'],
   },
+  {
+    id: 'management-log',
+    name: 'Management Verification Log (Area 159)',
+    group: 'Command & Consoles',
+    location: 'topspeedserviceos.com/management-log',
+    url: '/management-log',
+    purpose: 'The management verification database the Owner ordered 2026-12-19 (APR-20261219-002 / PT-671: "create a database log where we can verify as management of all Pepper\'s and Speedy work"). One append-only ManagementVerificationLog table records every check, find, fix, escalation and customer event across the two super systems: PEPPER_TASK (the professional side — categories Availability, BookingPath, Layout, Security, Facts, Regression, DataCRM, Comms, FinanceSignals, SEO, AppsBuild, DomainsRenewals, MarketingSystems, Integrations, Performance) and SPEEDY_TASK (the customer side — categories Visits, Funnel, Conversations, CallsContact, Friction, Reviews). Each record carries system, agent lane, category, surface, eventType (CHECK / FIND / FIX / ESCALATION / CUSTOMER_EVENT), summary, evidence reference (file path / commit / URL) and status (OK / OPEN / FIXED / ESCALATED / INFO). Staff write through POST /api/v1/management-log; agents and crons write through the shared helper services/managementLog.js (writeManagementLog); management reads through GET /api/v1/management-log with system / category / surface / eventType / date-range filters. Staff only — never customer-visible: signed-out API calls answer 401 and the page shows only the customer front door / sign-in gate.',
+    access: 'Staff roles (Dispatcher, Admin, Owner, Platform Admin) — per-route staff gate inside the router (authenticate + requireCompany + STAFF_ROLES); signed-out requests answer 401 with no record data.',
+    actions: ['Open /management-log signed in as staff and filter the verification records by system (Pepper Task / Speedy Task), category, surface and date range', 'Write a record with POST /api/v1/management-log (staff session) naming system, agent, category, event type, summary, evidence reference and status', 'From an agent or cron, write one line via services/managementLog.js writeManagementLog({ system, agent, category, eventType, summary, status })', 'Read records back with GET /api/v1/management-log?system=&category=&surface=&eventType=&from=&to=&limit=&offset='],
+    related: ['approval-log', 'navigator', 'applianceman'],
+    keywords: ['management log','management verification log','verification log','pepper task','speedy task','pepper work log','speedy work log','management verification','area 159'],
+  },
 ];
 
 
