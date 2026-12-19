@@ -183,6 +183,94 @@
       "permanent": false
     },
     {
+      "source": "/favicon.svg",
+      "has": [
+        {
+          "type": "host",
+          "value": "pepperlists.com"
+        }
+      ],
+      "destination": "/pepper-lists-site/favicon.svg",
+      "permanent": false
+    },
+    {
+      "source": "/favicon.svg",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.pepperlists.com"
+        }
+      ],
+      "destination": "/pepper-lists-site/favicon.svg",
+      "permanent": false
+    },
+    {
+      "source": "/favicon-192.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "pepperlists.com"
+        }
+      ],
+      "destination": "/pepper-lists-site/favicon-192.png",
+      "permanent": false
+    },
+    {
+      "source": "/favicon-192.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.pepperlists.com"
+        }
+      ],
+      "destination": "/pepper-lists-site/favicon-192.png",
+      "permanent": false
+    },
+    {
+      "source": "/favicon-512.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "pepperlists.com"
+        }
+      ],
+      "destination": "/pepper-lists-site/favicon-512.png",
+      "permanent": false
+    },
+    {
+      "source": "/favicon-512.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.pepperlists.com"
+        }
+      ],
+      "destination": "/pepper-lists-site/favicon-512.png",
+      "permanent": false
+    },
+    {
+      "source": "/apple-touch-icon.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "pepperlists.com"
+        }
+      ],
+      "destination": "/pepper-lists-site/apple-touch-icon.png",
+      "permanent": false
+    },
+    {
+      "source": "/apple-touch-icon.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.pepperlists.com"
+        }
+      ],
+      "destination": "/pepper-lists-site/apple-touch-icon.png",
+      "permanent": false
+    },
+    {
       "source": "/",
       "has": [
         {
