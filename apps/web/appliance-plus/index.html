@@ -51,4 +51,6 @@ function loadRec(){fetch(API+'/records/'+document.getElementById('kind').value,{
 function createRec(){fetch(API+'/records/'+document.getElementById('kind').value,{method:'POST',headers:hdr(),body:document.getElementById('recJson').value}).then(function(r){return r.text()}).then(function(t){document.getElementById('recOut').textContent=t})}
 </script><script src="/fullpkg-shell.js"></script><script src="/tops-updates-embed.js" defer></script>
 <!-- Ad Updates slot (footer stream) --><div data-tops-updates data-placement="footer" data-layout="footer-banner"></div>
+<!-- Streaming ads APR-20261213-040: live streaming ads on every page -->
+<div data-fly-rotation></div><script async src="https://speed-flyers-flyos.vercel.app/rotation-embed.js"></script>
 </body></html>
