@@ -1550,6 +1550,41 @@
       "permanent": false
     },
     {
+      "source": "/visual-fridge-not-cooling.jpg",
+      "destination": "/api/v1/app/poster-images/visual-fridge-not-cooling.jpg",
+      "permanent": false
+    },
+    {
+      "source": "/visual-washer-dryer.jpg",
+      "destination": "/api/v1/app/poster-images/visual-washer-dryer.jpg",
+      "permanent": false
+    },
+    {
+      "source": "/visual-dishwasher.jpg",
+      "destination": "/api/v1/app/poster-images/visual-dishwasher.jpg",
+      "permanent": false
+    },
+    {
+      "source": "/visual-dryer.jpg",
+      "destination": "/api/v1/app/poster-images/visual-dryer.jpg",
+      "permanent": false
+    },
+    {
+      "source": "/visual-installation.jpg",
+      "destination": "/api/v1/app/poster-images/visual-installation.jpg",
+      "permanent": false
+    },
+    {
+      "source": "/visual-oven.jpg",
+      "destination": "/api/v1/app/poster-images/visual-oven.jpg",
+      "permanent": false
+    },
+    {
+      "source": "/graphic-services.jpg",
+      "destination": "/api/v1/app/poster-images/graphic-services.jpg",
+      "permanent": false
+    },
+    {
       "source": "/favicon.ico",
       "destination": "/api/v1/app/site-logos/ts360-favicon.ico",
       "permanent": false
