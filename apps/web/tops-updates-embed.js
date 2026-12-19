@@ -45,7 +45,7 @@
   try { REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { /* motion allowed */ }
 
   var css = [
-    '.tu-stage{position:relative;overflow:hidden;border-radius:16px;background:#0d0d0f;border:1.5px solid rgba(238,242,247,.55);color:#eef2f7;font-family:Inter,system-ui,sans-serif;box-shadow:0 12px 34px rgba(2,8,23,.38);container-type:inline-size}',
+    '.tu-stage{display:block;width:100%;box-sizing:border-box;position:relative;overflow:hidden;border-radius:16px;background:#0d0d0f;border:1.5px solid rgba(238,242,247,.55);color:#eef2f7;font-family:Inter,system-ui,sans-serif;box-shadow:0 12px 34px rgba(2,8,23,.38);container-type:inline-size}',
     '.tu-slide{position:absolute;inset:0;opacity:0;transition:opacity .45s ease;pointer-events:none;display:flex;text-decoration:none;color:inherit;min-width:0}',
     '.tu-slide.tu-on{opacity:1;pointer-events:auto}',
     '.tu-eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ffd166;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
