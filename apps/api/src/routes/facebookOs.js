@@ -111,7 +111,18 @@ router.get('/facebook-os/feed', async (req, res, next) => {
 
 router.get('/ads-os/stream', async (req, res, next) => {
   try {
-    return res.json({ data: await adsStream(parseLimit(req.query.limit, 10, 50)) });
+    const data = await adsStream(parseLimit(req.query.limit, 10, 50));
+    // Partner-surface exclusion (P-187 / defect D-180; approved by the
+    // Owner in APR-20261219-035, executed 2026-12-19 on his "Go"):
+    // Cleanout Vents is a separate registered partner — Top Speed offers
+    // and ad posts never serve on its surface. The surface answers the
+    // stream shape with empty lists (the platform's render-nothing
+    // discipline); every other surface is unchanged.
+    const surface = String(req.query.surface || '');
+    if (surface === 'cleanoutvents') {
+      return res.json({ data: { ...data, surface, offers: [], posts: [], excluded: 'top-speed-ads-excluded-partner-surface' } });
+    }
+    return res.json({ data });
   } catch (error) {
     return next(error);
   }
