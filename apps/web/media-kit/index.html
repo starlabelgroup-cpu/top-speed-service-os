@@ -96,4 +96,6 @@ function tok(){try{return localStorage.getItem('tsos_token')||''}catch(e){return
 load.onclick=function(){fetch(API+'/records/'+kind.value,{headers:{Authorization:'Bearer '+tok()}}).then(function(r){return r.text()}).then(function(t){recOut.textContent=t})};
 create.onclick=function(){fetch(API+'/records/'+kind.value,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok()},body:json.value}).then(function(r){return r.text()}).then(function(t){recOut.textContent=t})};
 </script><script src="/tops-updates-embed.js" defer></script><!-- Ad Updates slot (footer stream) --><div data-tops-updates data-placement="footer" data-layout="footer-banner"></div>
+<!-- Streaming ads APR-20261213-040: live streaming ads on every page -->
+<div data-fly-rotation></div><script async src="https://speed-flyers-flyos.vercel.app/rotation-embed.js"></script>
 </body></html>
