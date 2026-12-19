@@ -1759,37 +1759,37 @@
     },
     {
       "source": "/favicon.ico",
-      "destination": "/api/v1/app/site-logos/ts360-favicon.ico",
+      "destination": "/api/v1/app/site-logos/tsas-favicon.ico",
       "permanent": false
     },
     {
       "source": "/favicon-16.png",
-      "destination": "/api/v1/app/site-logos/ts360-16.png",
+      "destination": "/api/v1/app/site-logos/tsas-16.png",
       "permanent": false
     },
     {
       "source": "/favicon-32.png",
-      "destination": "/api/v1/app/site-logos/ts360-32.png",
+      "destination": "/api/v1/app/site-logos/tsas-32.png",
       "permanent": false
     },
     {
       "source": "/icon-192.png",
-      "destination": "/api/v1/app/site-logos/ts360-192.png",
+      "destination": "/api/v1/app/site-logos/tsas-192.png",
       "permanent": false
     },
     {
       "source": "/icon-512.png",
-      "destination": "/api/v1/app/site-logos/ts360-512.png",
+      "destination": "/api/v1/app/site-logos/tsas-512.png",
       "permanent": false
     },
     {
       "source": "/icon-maskable-512.png",
-      "destination": "/api/v1/app/site-logos/ts360-maskable-512.png",
+      "destination": "/api/v1/app/site-logos/tsas-maskable-512.png",
       "permanent": false
     },
     {
       "source": "/apple-touch-icon.png",
-      "destination": "/api/v1/app/site-logos/ts360-180.png",
+      "destination": "/api/v1/app/site-logos/tsas-180.png",
       "permanent": false
     }
   ],

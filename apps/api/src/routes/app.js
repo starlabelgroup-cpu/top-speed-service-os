@@ -9,7 +9,7 @@ import { SERVICE_HERO_WEBP, SERVICE_COMMERCIAL_WEBP, SERVICE_VAN_WEBP, PM_VISIT_
 import { PL_SELL_WEBP, PL_BOOK_WEBP } from '../assets/pepperListsImages.js';
 import { MASCOT_HERO_WEBP, MASCOT_HERO_LIGHT_WEBP, MASCOT_HEAD_WEBP } from '../assets/mascotImages.js';
 import { LOGO_LOCKUP_A_WEBP, LOGO_LOCKUP_B_WEBP, LOGO_HORSE_HEAD_WEBP } from '../assets/logoImages.js';
-import { TSAS_LOGO_WEBP, TSAS_FAVICON_ICO, REFERRAL_LOGO_WEBP, REFERRAL_FAVICON_ICO, REFERRAL_ICON_180, REFERRAL_ICON_192, REFERRAL_ICON_512, TS360_FAVICON_ICO, TS360_ICON_16, TS360_ICON_32, TS360_ICON_180, TS360_ICON_192, TS360_ICON_512, TS360_ICON_MASKABLE_512 } from '../assets/siteLogos.js';
+import { TSAS_LOGO_WEBP, TSAS_FAVICON_ICO, REFERRAL_LOGO_WEBP, REFERRAL_FAVICON_ICO, REFERRAL_ICON_180, REFERRAL_ICON_192, REFERRAL_ICON_512, TS360_FAVICON_ICO, TS360_ICON_16, TS360_ICON_32, TS360_ICON_180, TS360_ICON_192, TS360_ICON_512, TS360_ICON_MASKABLE_512, TSAS_ICON_16, TSAS_ICON_32, TSAS_ICON_180, TSAS_ICON_192, TSAS_ICON_512, TSAS_ICON_MASKABLE_512 } from '../assets/siteLogos.js';
 import { SK_BADGE_WEBP, SK_MASCOT_WEBP, SK_WORDMARK_WEBP, SK_SHIRT_FRONT_WEBP, SK_SHIRT_BACK_WEBP, SK_POLO_FRONT_WEBP, SK_CAP_WEBP, SK_JACKET_BACK_WEBP, SK_LOCKUP_WIDE_WEBP, SK_ENGAGE_ICON_WEBP, SK_ENGAGE_LOGO_WEBP, SK_NETWORK_MARK_WEBP, SK_NETWORK_LOCKUP_WEBP, SK_NETWORK_POSTER_WEBP } from '../assets/brandImages.js';
 import { MASTERPIECE_ROCKET_REPAIR_WEBP } from '../assets/masterpieceImages.js';
 import { POSTER_FRIDGE_NOT_COOLING_WEBP, POSTER_SAME_DAY_WEBP, POSTER_WASHER_DRYER_WEBP, POSTER_ASK_SPEEDY_WEBP, POSTER_CITIES_WEBP, POSTER_DIAGNOSTIC_WEBP } from '../assets/posterImages.js';
@@ -228,6 +228,12 @@ router.get('/app/logo-images/:name', (req, res) => {
 const SITE_LOGO_FILES = {
   'tsas-logo.webp': { bytes: TSAS_LOGO_WEBP, type: 'image/webp' },
   'tsas-favicon.ico': { bytes: TSAS_FAVICON_ICO, type: 'image/x-icon' },
+  'tsas-16.png': { bytes: TSAS_ICON_16, type: 'image/png' },
+  'tsas-32.png': { bytes: TSAS_ICON_32, type: 'image/png' },
+  'tsas-180.png': { bytes: TSAS_ICON_180, type: 'image/png' },
+  'tsas-192.png': { bytes: TSAS_ICON_192, type: 'image/png' },
+  'tsas-512.png': { bytes: TSAS_ICON_512, type: 'image/png' },
+  'tsas-maskable-512.png': { bytes: TSAS_ICON_MASKABLE_512, type: 'image/png' },
   'referral-logo.webp': { bytes: REFERRAL_LOGO_WEBP, type: 'image/webp' },
   'referral-favicon.ico': { bytes: REFERRAL_FAVICON_ICO, type: 'image/x-icon' },
   'referral-180.png': { bytes: REFERRAL_ICON_180, type: 'image/png' },
