@@ -151,6 +151,7 @@ import circleFlyersRouter from './routes/circleFlyers.js';
 import topsUpdatesRouter from './routes/topsUpdates.js';
 import adUpdatesOsRouter from './routes/adUpdatesOs.js';
 import speedReviewsRouter from './routes/speedReviews.js';
+import nearbyRouter from './routes/nearby.js';
 import flystreamOsRouter from './routes/flystreamOs.js';
 import mediaKitRouter from './routes/mediaKit.js';
 import superAdsRouter from './routes/superAds.js';
@@ -628,6 +629,7 @@ app.use('/api/v1', adUpdatesOsRouter);
 // per-job cases and the public tracked review link; staff routes are
 // staff-gated inside the router (per-route gate only).
 app.use('/api/v1', speedReviewsRouter);
+app.use('/api/v1', nearbyRouter); // Nearby (Area 158): local-intelligence foundation — event spine + envelope (13 types), 15-agent registry, sources/signals/opportunities/alerts, honest NOT_CONFIGURED gates; staff routes path-scoped inside the router
 app.use('/api/v1', flystreamOsRouter);
 app.use('/api/v1', mediaKitRouter);
 app.use('/api/v1', superAdsRouter);

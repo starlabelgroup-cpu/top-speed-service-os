@@ -2100,6 +2100,18 @@ export const SYSTEM_MAP_AREAS = [
     related: ['review-moderation','megamap-reviews','pepper-lists','applianceman'],
     keywords: ['speed reviews','reviews','review requests','review funnel','google reviews','review follow-up','review tracking','area 157'],
   },
+  {
+    id: 'nearby',
+    name: 'Nearby — Local Appliance Repair Alerts & Intelligence Network (Area 158)',
+    group: 'Marketing & Growth',
+    location: 'topspeedserviceos.com/nearby',
+    url: '/nearby',
+    purpose: 'The local-intelligence platform (spec\'d as LocalSignal AI, renamed Nearby by the Owner 2026-12-18): detects local appliance-service demand from permitted sources, qualifies it into unified opportunity records, alerts staff, and — only on staff approval — hands qualified opportunities to the CRM as leads. Event spine + envelope (13 types) with one correlation ID from signal to payment; 15-agent registry (Scout, Social, Forum, Web, Geo, Appliance, Intent, Score, Duplicate, Partner, Alert, Forecast, Campaign, CRM, Speedy). Foundation established 2026-12-18 per the Owner\'s direction ("establish for now — code files later"): recorded baseline logic (SPEC §§3–8) behind module boundaries ready for his exact code package. Automated sources stay NOT_CONFIGURED until authorized integrations exist; staff-observed manual intake is the live door. Nearby owns NO lead/booking records — the CRM owns leads, Book OS owns bookings.',
+    access: 'Staff roles (Dispatcher, Admin, Owner, Platform Admin) — path-scoped staff gate inside the router; only /nearby/health is public.',
+    actions: ['View the signals feed and record a staff-observed signal with true source attribution', 'Review unified opportunity records with per-factor scores and provenance', 'Approve a qualified opportunity into a CRM lead (human approval gate) or dismiss it', 'Work the alerts inbox — acknowledge / escalate; alert types, automation rules R1–R6, six delivery channels', 'Trace any chain in the Event Log by correlation ID', 'Inspect the 15 agents, source gates, 12 Broward territories, scoring model and the named §5 intent-table gap'],
+    related: ['speed-reviews', 'ad-updates-os'],
+    keywords: ['nearby','localsignal','local signal','signals','opportunities','alerts','radar','agents','intelligence','territories','event spine','area 158'],
+  },
 ];
 
 

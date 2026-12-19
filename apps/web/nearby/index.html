@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nearby Intelligence AI — Staff Console</title>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b16;--panel:#0d1424;--panel2:#111a30;--line:#1e2a47;--txt:#e8eefc;--mut:#8fa3c8;--acc:#37e0a0;--acc2:#39b6ff;--warn:#ffb648;--bad:#ff5d73;--vio:#9a7bff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:14px}
+h1,h2,h3{font-family:Michroma,sans-serif;letter-spacing:.04em;margin:0}
+header{padding:20px 22px 10px;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand small{color:var(--acc);letter-spacing:.35em;font-size:10px;display:block;margin-bottom:6px}
+.brand h1{font-size:20px}
+.brand h1 span{color:var(--acc)}
+.tag{color:var(--mut);font-size:12px;margin-top:6px}
+main{padding:16px 22px 40px;max-width:1240px;margin:0 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.kpi b{font-size:24px;display:block;color:#fff}
+.kpi span{color:var(--mut);font-size:11px;letter-spacing:.08em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.tabs button{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit;font-size:12px}
+.tabs button.on{border-color:var(--acc);color:var(--acc)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.card h3{font-size:13px;margin-bottom:10px}
+.mut{color:var(--mut)} .small{font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:11px;color:var(--mut)}
+.pill.live{color:var(--acc);border-color:var(--acc)}
+.pill.nc{color:var(--warn);border-color:var(--warn)}
+.pill.bad{color:var(--bad);border-color:var(--bad)}
+button.act{background:var(--acc);color:#04140c;border:0;border-radius:8px;padding:8px 12px;cursor:pointer;font:inherit;font-weight:600;font-size:12px}
+button.ghost{background:transparent;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;font:inherit;font-size:12px}
+input,select,textarea{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:9px 10px;font:inherit;font-size:13px;width:100%}
+label{font-size:11px;color:var(--mut);display:block;margin:8px 0 4px}
+.sig{border-left:3px solid var(--acc2);padding:10px 12px;background:var(--panel2);border-radius:0 10px 10px 0;margin-bottom:10px}
+.sig.q{border-left-color:var(--acc)} .sig.closed{border-left-color:var(--bad)} .sig.info{border-left-color:var(--mut)}
+pre{white-space:pre-wrap;word-break:break-word;background:#05080f;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:11px;max-height:300px;overflow:auto}
+.hidden{display:none}
+.score{font-size:20px;color:#fff}
+.bar{height:6px;background:#0a1020;border-radius:3px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc))}
+a{color:var(--acc2)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <small>NEARBY INTELLIGENCE AI</small>
+    <h1>Nearby <span>Intelligence</span> Console</h1>
+    <div class="tag">Local Appliance Repair Alerts &amp; Intelligence Network — Discover. Detect. Connect. Book. · Area 158 · Staff only</div>
+  </div>
+  <div id="who" class="mut small"></div>
+</header>
+<main>
+  <div id="signin" class="card hidden">
+    <h3>Staff sign-in required</h3>
+    <p class="mut">This console reads staff-only Nearby data. Sign in on the Service OS workstation first — this page uses the same session token — then reload.</p>
+    <p><a href="/applianceman">Open the Appliance Manager workstation →</a></p>
+  </div>
+
+  <div id="app" class="hidden">
+    <div class="kpis" id="kpis"></div>
+    <div class="tabs" id="tabs"></div>
+
+    <section id="tab-overview"></section>
+    <section id="tab-signals" class="hidden"></section>
+    <section id="tab-opportunities" class="hidden"></section>
+    <section id="tab-alerts" class="hidden"></section>
+    <section id="tab-events" class="hidden"></section>
+    <section id="tab-agents" class="hidden"></section>
+    <section id="tab-sources" class="hidden"></section>
+    <section id="tab-territories" class="hidden"></section>
+    <section id="tab-system" class="hidden"></section>
+  </div>
+</main>
+<script>
+const API = '/api/v1';
+const token = () => localStorage.getItem('tsos_token') || '';
+async function staffFetch(path, opts = {}) {
+  const res = await fetch(API + path, { ...opts, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token(), ...(opts.headers || {}) } });
+  if (res.status === 401 || res.status === 403) { document.getElementById('signin').classList.remove('hidden'); document.getElementById('app').classList.add('hidden'); throw new Error('auth'); }
+  return res.json();
+}
+const esc = (x) => String(x ?? '').replace(/</g, '&lt;');
+const TABS = [['overview','Overview'],['signals','Live Signals'],['opportunities','Opportunities'],['alerts','Alerts Center'],['events','Event Log'],['agents','Agents'],['sources','Sources'],['territories','Territories'],['system','System']];
+let cur = 'overview';
+document.getElementById('tabs').innerHTML = TABS.map(([id, label]) => `<button data-t="${id}" class="${id === 'overview' ? 'on' : ''}">${label}</button>`).join('');
+document.getElementById('tabs').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-t]'); if (!b) return;
+  cur = b.dataset.t;
+  document.querySelectorAll('#tabs button').forEach((x) => x.classList.toggle('on', x.dataset.t === cur));
+  TABS.forEach(([id]) => document.getElementById('tab-' + id).classList.toggle('hidden', id !== cur));
+  load();
+});
+
+function kpis(o) {
+  const c = o.counts;
+  const items = [['Signals detected', c.signals], ['Opportunities', c.opportunities], ['Qualified', c.qualified], ['CRM leads created', c.leadsCreated], ['Alerts', c.alerts], ['New alerts', c.alertsNew], ['Events on spine', c.events], ['Sources configured', `${o.sources.byStatus.ACTIVE || 0} / ${o.sources.total}`]];
+  document.getElementById('kpis').innerHTML = items.map(([l, v]) => `<div class="kpi"><b>${esc(v)}</b><span>${esc(l).toUpperCase()}</span></div>`).join('');
+}
+
+async function loadOverview() {
+  const o = await staffFetch('/nearby/overview');
+  kpis(o);
+  const el = document.getElementById('tab-overview');
+  el.innerHTML = `
+    <div class="card"><h3>How Nearby works</h3>
+      <p class="small">Nearby discovers potential demand. The CRM manages qualified leads. Service OS manages actual appointments and jobs. A detected signal travels one chain — signal → opportunity → alert → (staff approval) → CRM lead → booking → dispatch → job → payment — on a single correlation ID, visible in the Event Log.</p>
+      ${o.honesty.map((h) => `<p class="small mut">• ${esc(h)}</p>`).join('')}
+    </div>
+    <div class="card"><h3>Honest gates</h3>
+      ${o.gates.map((g) => `<div class="row"><span>${esc(g.label)}</span><span class="pill nc">${esc(g.state)}</span></div><p class="small mut" style="margin:2px 0 8px">${esc(g.detail)}</p>`).join('')}
+    </div>
+    <div class="card"><h3>Territory demand (recorded signals only — no forecast)</h3>
+      ${o.territories.map((t) => `<div class="row"><span>${esc(t.city)}</span><span class="small mut">${t.opportunities} opportunities · ${t.qualified} qualified · ${t.leads} leads</span></div>`).join('')}
+    </div>`;
+}
+
+async function loadSignals() {
+  const [{ signals }, { sources }] = await Promise.all([staffFetch('/nearby/signals'), staffFetch('/nearby/sources')]);
+  const el = document.getElementById('tab-signals');
+  const opts = sources.map((s) => `<option value="${esc(s.id)}">${esc(s.name)} — ${esc(s.status)}</option>`).join('');
+  el.innerHTML = `
+    <div class="card"><h3>Record a staff-observed signal</h3>
+      <p class="small mut">Automated sources are NOT_CONFIGURED until an authorized integration exists. When a staff member lawfully sees a public post, record it here with its true source. Response to any prospect happens only through the permitted channel, after human review (SPEC §7/§13).</p>
+      <label>Source the post was observed on</label><select id="sig-source">${opts}</select>
+      <label>Signal text (verbatim)</label><textarea id="sig-text" rows="3" placeholder="e.g. Who repairs refrigerators near me?"></textarea>
+      <div class="grid">
+        <div><label>City (only if the source provides it)</label><input id="sig-city" placeholder="Sunrise"></div>
+        <div><label>ZIP (only if provided)</label><input id="sig-zip" placeholder="33313"></div>
+        <div><label>Source URL (optional)</label><input id="sig-url" placeholder="https://…"></div>
+        <div><label>Phone on the signal (optional, CRM duplicate check)</label><input id="sig-phone" placeholder=""></div>
+      </div>
+      <p style="margin-top:12px"><button class="act" id="sig-send">Detect signal</button> <span id="sig-out" class="small mut"></span></p>
+    </div>
+    <div class="card"><h3>Signals feed</h3>
+      ${signals.length ? signals.map((s) => `<div class="sig"><b>${esc(s.sourceLabel)}</b> <span class="pill">${esc(s.intakeMethod)}</span> <span class="pill">${esc(s.status)}</span><p style="margin:6px 0">“${esc(s.text)}”</p><span class="small mut">${esc(s.detectedAt)} · correlation ${esc(s.correlationId)}</span></div>`).join('') : '<p class="mut">No signals recorded yet. Nothing here is invented — the feed fills only from real intake.</p>'}
+    </div>`;
+  document.getElementById('sig-send').onclick = async () => {
+    const out = document.getElementById('sig-out');
+    const body = { sourceId: document.getElementById('sig-source').value, intakeMethod: 'STAFF_OBSERVED', text: document.getElementById('sig-text').value, city: document.getElementById('sig-city').value || undefined, zip: document.getElementById('sig-zip').value || undefined, url: document.getElementById('sig-url').value || undefined, phone: document.getElementById('sig-phone').value || undefined };
+    const r = await staffFetch('/nearby/signals', { method: 'POST', body: JSON.stringify(body) });
+    out.textContent = r.opportunity ? `Opportunity scored ${r.opportunity.score} — ${r.opportunity.status}` : (r.suppressed || r.error || 'Recorded');
+    setTimeout(load, 900);
+  };
+}
+
+async function loadOpportunities() {
+  const { opportunities } = await staffFetch('/nearby/opportunities');
+  const el = document.getElementById('tab-opportunities');
+  el.innerHTML = `<div class="card"><h3>Unified opportunity records</h3>
+    ${opportunities.length ? opportunities.map((o) => `
+      <div class="sig ${o.status === 'QUALIFIED' ? 'q' : o.status === 'CLOSED' ? 'closed' : o.status === 'NOT_AN_OPPORTUNITY' ? 'info' : ''}">
+        <span class="score">${esc(o.score)}</span> <span class="pill">${esc(o.priority)}</span> <span class="pill">${esc(o.status)}</span>
+        ${o.existingCrmContactId ? '<span class="pill bad">ALREADY IN CRM</span>' : ''}
+        <p style="margin:6px 0">“${esc(o.signalText)}”</p>
+        <p class="small mut">${esc(o.applianceLabel || 'Appliance not identified')} · ${esc(o.intentClass)} · ${o.territoryCity ? esc(o.territoryCity) : 'No location provided'} (confidence ${esc(o.locationConfidence)}) · ${esc(o.sourceLabel)} · urgency ${esc(o.urgency)}</p>
+        <div class="bar"><i style="width:${esc(o.score)}%"></i></div>
+        <p class="small mut">${Object.entries(o.scoreFactors || {}).map(([k, f]) => `${esc(k)} ${f.earned}/${f.weight}`).join(' · ')}</p>
+        ${o.status === 'QUALIFIED' ? `<p><button class="act" data-lead="${esc(o.id)}">Approve → create CRM lead</button> <button class="ghost" data-dismiss="${esc(o.id)}">Dismiss</button></p>` : ''}
+        ${o.status === 'LEAD_CREATED' ? `<p class="small">CRM lead: <b>${esc(o.leadReference || o.leadConnectionId || '')}</b> — managed in the CRM / Book OS from here.</p>` : ''}
+      </div>`).join('') : '<p class="mut">No opportunities yet.</p>'}
+    </div>`;
+  el.querySelectorAll('[data-lead]').forEach((b) => b.onclick = async () => {
+    const name = prompt('Prospect name (as lawfully obtained through the permitted channel):'); if (!name) return;
+    const phone = prompt('Prospect phone:'); if (!phone) return;
+    const r = await staffFetch(`/nearby/opportunities/${b.dataset.lead}/approve-lead`, { method: 'POST', body: JSON.stringify({ name, phone }) });
+    alert(r.ok ? 'CRM lead created: ' + (r.opportunity.leadReference || r.opportunity.leadConnectionId) : (r.detail || r.error || 'Conversion failed'));
+    load();
+  });
+  el.querySelectorAll('[data-dismiss]').forEach((b) => b.onclick = async () => { await staffFetch(`/nearby/opportunities/${b.dataset.dismiss}/dismiss`, { method: 'POST', body: '{}' }); load(); });
+}
+
+async function loadAlerts() {
+  const [{ alerts }, sys] = await Promise.all([staffFetch('/nearby/alerts'), staffFetch('/nearby/system')]);
+  const el = document.getElementById('tab-alerts');
+  el.innerHTML = `
+    <div class="grid">
+      <div class="card"><h3>Alert types (Owner's registry)</h3>${sys.alertTypes.map((t) => `<div class="row"><span>${esc(t.label)}</span><span class="small mut">${esc(t.description)}</span></div>`).join('')}
+      <p class="small mut">The design screenshots cut off above “Dishwasher alert” — further types may exist in the Owner's full design.</p></div>
+      <div class="card"><h3>Delivery channels</h3>${sys.channels.map((c) => `<div class="row"><span>${esc(c.label)} — ${esc(c.description)}</span><span class="pill ${c.state === 'LIVE' ? 'live' : 'nc'}">${esc(c.state)}</span></div>`).join('')}</div>
+    </div>
+    <div class="card"><h3>Automation rules</h3>${sys.alertRules.map((r) => `<p class="small"><b>${esc(r.id)}</b> — ${esc(r.trigger)} → ${esc(r.action)}${r.note ? `<br><span class="mut">${esc(r.note)}</span>` : ''}</p>`).join('')}</div>
+    <div class="card"><h3>Alert inbox</h3>
+      ${alerts.length ? alerts.map((a) => `<div class="sig"><b>${esc(a.title)}</b> <span class="pill">${esc(a.typeLabel)}</span> <span class="pill">${esc(a.status)}</span><p class="small" style="margin:6px 0">${esc(a.body)}</p><p class="small mut">${esc(a.createdAt)} · rule ${esc(a.ruleId || '—')} · to ${esc((a.recipients || []).join(', ') || '—')} · ${(a.channels || []).map((c) => `${esc(c.channel)}:${esc(c.state)}`).join(' · ')}</p>${a.status === 'NEW' || a.status === 'HELD_QUIET_HOURS' ? `<p><button class="ghost" data-ack="${esc(a.id)}">Acknowledge</button> <button class="ghost" data-esc="${esc(a.id)}">Escalate</button></p>` : ''}</div>`).join('') : '<p class="mut">No alerts yet.</p>'}
+    </div>`;
+  el.querySelectorAll('[data-ack]').forEach((b) => b.onclick = async () => { await staffFetch(`/nearby/alerts/${b.dataset.ack}/ack`, { method: 'POST', body: '{}' }); load(); });
+  el.querySelectorAll('[data-esc]').forEach((b) => b.onclick = async () => { await staffFetch(`/nearby/alerts/${b.dataset.esc}/escalate`, { method: 'POST', body: '{}' }); load(); });
+}
+
+async function loadEvents() {
+  const el = document.getElementById('tab-events');
+  el.innerHTML = `<div class="card"><h3>Event log — the spine, by correlation ID</h3>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="ev-corr" placeholder="Correlation ID (e.g. NB-XXXXXXXX)" style="flex:1;min-width:220px"><button class="act" id="ev-go">Trace chain</button><button class="ghost" id="ev-all">All events</button></div>
+    <div id="ev-out" style="margin-top:12px"></div></div>`;
+  const render = async (corr) => {
+    const { events } = await staffFetch('/nearby/events' + (corr ? '?correlationId=' + encodeURIComponent(corr) : ''));
+    document.getElementById('ev-out').innerHTML = events.length ? events.map((e) => `<div class="sig"><b>${esc(e.eventType)}</b> <span class="small mut">${esc(e.occurredAt)} · ${esc(e.source)} · v${esc(e.version)}</span><pre>${esc(JSON.stringify(e.payload, null, 1))}</pre></div>`).join('') : '<p class="mut">No events under that filter.</p>';
+  };
+  document.getElementById('ev-go').onclick = () => render(document.getElementById('ev-corr').value.trim());
+  document.getElementById('ev-all').onclick = () => render('');
+  render('');
+}
+
+async function loadAgents() {
+  const { agents } = await staffFetch('/nearby/agents');
+  document.getElementById('tab-agents').innerHTML = `<div class="card"><h3>Nearby Intelligence AI — 15 agents</h3>
+    ${agents.map((a) => `<div class="row"><span><b>${esc(a.name)}</b><br><span class="small mut">${esc(a.function)} · ${esc(a.module)}</span></span><span class="pill ${String(a.status).includes('AWAITING') ? 'nc' : 'live'}">${esc(a.status)}</span></div><p class="small mut" style="margin:2px 0 10px">${esc(a.note)}</p>`).join('')}
+  </div>`;
+}
+
+async function loadSources() {
+  const { channels, sources } = await staffFetch('/nearby/sources');
+  document.getElementById('tab-sources').innerHTML = channels.map((c) => `<div class="card"><h3>${esc(c.name)}</h3><p class="small mut">${esc(c.spec)}</p>
+    ${sources.filter((s) => s.channel === c.id).map((s) => `<div class="row"><span>${esc(s.name)}</span><span class="pill ${s.status === 'ACTIVE' ? 'live' : 'nc'}">${esc(s.status)}</span></div>${s.gate ? `<p class="small mut" style="margin:2px 0 8px">${esc(s.gate)}</p>` : ''}`).join('')}
+  </div>`).join('');
+}
+
+async function loadTerritories() {
+  const { territories, alertRuleTypes } = await staffFetch('/nearby/territories');
+  document.getElementById('tab-territories').innerHTML = `<div class="card"><h3>The 12 Broward zones</h3>
+    ${territories.map((t) => `<div class="row"><span><b>${esc(t.city)}</b> <span class="small mut">${esc(t.county)}, ${esc(t.state)}</span></span><span class="small mut">${t.opportunities} opportunities · ${t.qualified} qualified · ${t.leads} leads</span></div>`).join('')}
+    <p class="small mut" style="margin-top:10px">Zones are monitoring territories — monitoring a city is not a claim to serve it. Per-zone ZIP tables are not in the recorded specification and arrive with the Owner's code files.</p></div>
+    <div class="card"><h3>Location alert rule types (SPEC §2)</h3>${alertRuleTypes.map((r) => `<div class="row"><span>${esc(r.label)}</span><span class="small mut">${esc(r.example)}</span></div>`).join('')}</div>`;
+}
+
+async function loadSystem() {
+  const [sys, prefs] = await Promise.all([staffFetch('/nearby/system'), staffFetch('/nearby/preferences')]);
+  const el = document.getElementById('tab-system');
+  el.innerHTML = `
+    <div class="card"><h3>Event spine (Owner's architecture, verbatim)</h3>
+      <p class="small">Envelope: { id, tenantId, eventType, occurredAt, source, correlationId, version, payload }</p>
+      ${sys.eventTypes.map((t) => `<div class="row"><span>${esc(t)}</span><span class="pill ${sys.emittedByNearby.includes(t) ? 'live' : ''}">${sys.emittedByNearby.includes(t) ? 'EMITTED BY NEARBY' : 'INGESTED FOR ATTRIBUTION'}</span></div>`).join('')}
+    </div>
+    <div class="card"><h3>Scoring model — with provenance</h3>
+      ${sys.scoringModel.factors.map((f) => `<div class="row"><span>${esc(f.label)} — <b>${esc(f.weight)}%</b></span><span class="small mut">${esc(f.provenance)}</span></div>`).join('')}
+      <p class="small mut" style="margin-top:8px">Priority bands: ${sys.priorityBands.map((b) => `${b.min}–${b.max} ${esc(b.label)}`).join(' · ')}</p>
+    </div>
+    <div class="card"><h3>Known gap — §5 intent table</h3><p class="small">${esc(sys.intentTableGap.detail)}</p>
+      <p class="small mut">Seed cases in the record: ${sys.examplePhrases.map((e) => `“${esc(e.text)}” → ${esc(e.expected)}`).join(' · ')}</p></div>
+    <div class="card"><h3>Illustrative example (SPEC §6 — NOT a real customer)</h3><pre>${esc(JSON.stringify(sys.illustrativeExample.record, null, 1))}</pre></div>
+    <div class="card"><h3>Alert preferences</h3>
+      <p class="small mut">Quiet hours ${prefs.preferences.quietHours.enabled ? 'ON' : 'OFF'} ${esc(prefs.preferences.quietHours.start)}–${esc(prefs.preferences.quietHours.end)} (${esc(prefs.preferences.quietHours.timezone)}) · duplicate suppression ${esc(prefs.preferences.duplicateSuppressionHours)}h · escalation ${esc(prefs.preferences.escalation.mode)} · email recipient ${esc(prefs.preferences.recipients.reviewTeamEmail || 'not set')} · SMS recipient ${esc(prefs.preferences.recipients.reviewTeamSms || 'not set')}</p>
+      <p class="small mut">Edit via PUT /api/v1/nearby/preferences (staff). Setting a recipient is what un-gates the Email/SMS alert channels.</p></div>
+    <div class="card"><h3>Architecture — top_speed_platform modules</h3>
+      ${sys.architecture.map((m) => `<div class="row"><span><b>${esc(m.module)}</b><br><span class="small mut">${esc(m.home)}</span></span><span class="pill ${m.status.includes('NEW') ? 'live' : ''}">${esc(m.status)}</span></div>`).join('')}
+    </div>`;
+}
+
+async function load() {
+  try {
+    if (!token()) { document.getElementById('signin').classList.remove('hidden'); return; }
+    document.getElementById('app').classList.remove('hidden');
+    document.getElementById('signin').classList.add('hidden');
+    if (cur === 'overview') await loadOverview();
+    if (cur === 'signals') await loadSignals();
+    if (cur === 'opportunities') await loadOpportunities();
+    if (cur === 'alerts') await loadAlerts();
+    if (cur === 'events') await loadEvents();
+    if (cur === 'agents') await loadAgents();
+    if (cur === 'sources') await loadSources();
+    if (cur === 'territories') await loadTerritories();
+    if (cur === 'system') await loadSystem();
+  } catch (e) { /* sign-in card already shown */ }
+}
+load();
+</script>
+</body>
+</html>
