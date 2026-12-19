@@ -68,7 +68,7 @@ header .btn,.topbar .btn,nav .btn,.tse-head .btn{
   #fpBar .fp-brand{font-size:13.5px;letter-spacing:0;min-width:0}
   #fpBar .fp-brand img{height:34px;max-width:108px;object-fit:contain}
   #fpBar .fp-brand>*{min-width:0}
-  #fpBar .fp-brand b{overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:break-word;line-height:1.1}
+  #fpBar .fp-brand b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.1}
 }
 
 /* ---- Header clearance: homepage floating pill cluster (top:62px + 44px)
@@ -84,6 +84,12 @@ body.fp-float .ts-header,body.fp-home .ts-header{padding-top:118px}
 
 /* ---- Label fit at enlarged system font sizes: the shell bar's
         current-page label and the menu descriptions wrap to full words
-        instead of ellipsizing (label-clipping family, 2026-12-18) ---- */
-#fpBar #fpCur{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:break-word!important;line-height:1.15!important}
+        instead of ellipsizing (label-clipping family, 2026-12-18).
+        CORRECTED 2026-12-19 (Owner screenshot 2026-12-19 00:34 EST): the
+        #fpCur half of that rule squeezed the flex bar's current-page label
+        to ~1ch wide and painted it as a per-character column down the
+        whole screen, over the menu and page. #fpCur is single-line
+        ellipsis again (its shell base rule); the menu-description half
+        below is inside the drop panel and stays as written. ---- */
+#fpBar #fpCur{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;overflow-wrap:normal!important;line-height:1.15!important}
 #fpDrop #fpList a span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:break-word!important}

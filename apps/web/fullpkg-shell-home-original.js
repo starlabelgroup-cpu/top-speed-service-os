@@ -100,7 +100,7 @@ var css=[
 'body.fp-float #fpBar{top:62px;left:10px;right:auto;height:44px;border-radius:999px;border:2px solid #E5161A;padding:0 6px}',
 'body.fp-float #fpBar .fp-brand,body.fp-float #fpCur,body.fp-float #fpBookBtn,body.fp-float #fpSpeedyBtn{display:none!important}',
 'body.fp-float #fpDrop{top:112px}',
-'#fpBar{position:fixed;top:0;left:0;right:0;height:var(--fp-bar);z-index:1300;display:flex;align-items:center;gap:10px;padding:0 12px;background:linear-gradient(180deg,#16376f,#071d47 54%,#030f27);color:#fff;border-bottom:3px solid #E5161A;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 24px rgba(2,8,22,.35);box-sizing:border-box;font-family:inherit}',
+'#fpBar{position:fixed;top:0;left:0;right:0;height:var(--fp-bar);overflow:hidden;z-index:1300;display:flex;align-items:center;gap:10px;padding:0 12px;background:linear-gradient(180deg,#16376f,#071d47 54%,#030f27);color:#fff;border-bottom:3px solid #E5161A;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 24px rgba(2,8,22,.35);box-sizing:border-box;font-family:inherit}',
 '#fpBar .fp-brand{display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font-weight:900;font-size:17px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;min-width:0}',
 '#fpBar .fp-brand img{height:44px;width:auto;border-radius:6px;background:#fff}',
 '#fpBar .fp-brand small{display:block;font-weight:700;color:#bcd2f5;font-size:10px;letter-spacing:.14em}',
@@ -165,7 +165,8 @@ var css=[
 'body.fp-home #data-adstream-live-player{position:static!important}',
 'body.fp-home .ts-header,body.fp-home header.site,body.fp-home .ribbon,body.fp-home [data-appliance-plus-snippet="header"],body.fp-home [data-livesphere-snippet="header"],body.fp-home [data-fly-stream-snippet="header"],body.fp-home [data-speedstation-snippet="header"],body.fp-home .flag-rail{display:none!important}',
 '@media(max-width:900px){#fpOverdriveBtn{display:none!important}}',
-'@media(max-width:640px){#fpBar .fp-brand small{display:none}#fpBar .fp-brand b{font-size:13px}#fpSpeedyBtn{display:none}#fpMenuBtn,#fpBookBtn{padding:10px 16px;font-size:14px}}',
+'@media(max-width:640px){#fpBar{gap:8px;padding:0 10px}#fpBar .fp-brand small{display:none}#fpBar .fp-brand b{font-size:13px}#fpSpeedyBtn{display:none}#fpCur{display:none}#fpMenuBtn,#fpBookBtn{padding:10px 14px;font-size:14px;flex:none}}',
+'@media(max-width:480px){#fpBar{gap:6px;padding:0 8px}#fpBar .fp-brand span{display:none}#fpBar .fp-brand img{height:26px}#fpBar .fp-brand{flex:none}#fpMenuBtn,#fpBookBtn{padding:9px 10px;font-size:12.5px}}',
 /* Visible homepage-bottom footer (the Owner approve-all APR-20261215-025): compact clone of the
    original footer (all 70 links) at the bottom of the Home panel; Menu > Footer & Platform
    panel kept untouched. In-flow (not fixed) so it never overlaps pills/ad player/hero;

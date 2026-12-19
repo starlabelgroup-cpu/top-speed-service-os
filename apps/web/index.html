@@ -737,6 +737,29 @@ html{scroll-padding-bottom:170px}
 #tsosAccountSwitcher{max-width:min(320px,calc(100vw - 24px))!important}
 @media(max-width:760px){#data-adstream-live-player .adstream-headline{font-size:23px!important}#data-adstream-live-player .adstream-promo-cards{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))!important}}
 @media(max-width:760px){html{scroll-padding-top:calc(88px + var(--tsiq-h,0px))}.hero,section[id],.ribbon,.fwb-bar,#data-adstream-live-player,[data-fly-rotation],[data-promo-7]{scroll-margin-top:calc(88px + var(--tsiq-h,0px))}}
+/* HDRFIX 2026-12-19 (Owner screenshot 2026-12-19 00:34 EST): on small
+   screens the player's headline/offer/meta rows ran down into the fixed
+   pill dock (Guide / Turbo Search / Ask Speedy). Mobile-only compaction
+   of spacing + type so the three text rows end above the dock at font
+   scale 1.0-1.5. No height caps and no line clamps added: every row
+   stays fully visible (APR-20261215-001 still honoured). The inner
+   right padding keeps every row's text clear of the fixed page rail
+   on the right edge. */
+@media(max-width:760px){
+body #data-adstream-live-player .adstream-inner{padding:10px 48px 12px 14px!important}
+body #data-adstream-live-player .adstream-head{gap:6px!important}
+body #data-adstream-live-player .adstream-head strong{font-size:11px!important}
+body #data-adstream-live-player .adstream-head>span:first-child{font-size:11px!important;padding:5px 10px!important}
+body #data-adstream-live-player .adstream-headline{font-size:20px!important;line-height:1.12!important;margin:6px 0 4px!important}
+body #data-adstream-live-player .adstream-offer{font-size:14px!important;line-height:1.3!important}
+body #data-adstream-live-player .adstream-meta{margin-top:8px!important}
+body #data-adstream-live-player .adstream-promo{margin-top:10px!important}
+body #data-adstream-live-player .adstream-promo-cards{gap:8px!important}
+body #data-adstream-live-player .adstream-actions{margin-top:10px!important}
+}
+@media(max-width:480px){
+body #data-adstream-live-player .adstream-headline{font-size:19px!important}
+}
 </style><style data-p148="engage-contrast">/* P-148 D-135 ENGAGE OVERDRIVE TV contrast (CSS only) */.ts-bottom img[alt="Engage Overdrive TV"]{filter:brightness(1.4) contrast(1.18) saturate(1.12);background:#eef3ff;padding:5px;box-shadow:0 0 0 2px #ff8a8a}.ts-boost-btn{color:#ffffff!important;background:#c8102e!important;border:2px solid #ffb3b3!important;font-weight:900!important;text-shadow:0 1px 2px rgba(0,0,0,.55)}.ts-bottom>span:first-child{color:#ffffff;font-weight:800}.ts-lights i{filter:brightness(1.7) saturate(1.3)}</style><style data-p154="pill-edge-clip-guide-tuck">/* P-154 PT-548 D-157 (CSS only): floating pills fully inside viewport.
    Embed sets left/right:12px inline !important, so host margins add the
    extra inset: clear of the 24px flag rails on wide screens, 16px total
@@ -823,12 +846,18 @@ body.fp-home img{image-rendering:auto}
    Offers, Turbo, Ask Speedy, menus and bottom Workstation; the
    stacker re-pins inline left/bottom without !important, so these
    !important rules + drag inline !important win, no jumping.
+   CORRECTION 2026-12-19 (Owner screenshot 2026-12-19 00:34 EST): the
+   centered start pinned the Guide on top of the hero/player headline.
+   The middle-pin geometry is removed; the shared speedy-guide dock
+   stacker now places the Guide in the bottom-left stack above the bar,
+   clear of hero text. Movable stays: PT-570 drag positions still win
+   via inline !important, and tap-to-open is unchanged.
    Booking card root cause: .card background is white in light mode
    while its tag/heading/body/$99 line carried white/light-blue
    inline colors meant for a dark card. Dark readable text on the
    same white card, same copy/design; adjacent fee-card (dark
    gradient) and navy sec-head already readable, untouched. */
-body .sg-btn{left:50%!important;top:50%!important;bottom:auto!important;right:auto!important;margin:0!important;transform:translate(-50%,-50%)!important;touch-action:none;cursor:grab}
+body .sg-btn{touch-action:none;cursor:grab}
 body .sg-btn.pt567-dragging{cursor:grabbing}
 #book .book-form{background:#ffffff!important;color:#16294d!important;opacity:1!important}
 #book .book-form .tag{background:#e3edff!important;color:#071d47!important;border-color:#9db6dd!important;opacity:1!important}
@@ -3019,7 +3048,7 @@ document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)r
  setTimeout(function(){sweep();var a=document.querySelector('.ts-panel.ts-panel-active');
   if(a){a.scrollIntoView({block:'start',behavior:'auto'});window.scrollBy(0,-112);}},60);},true);
 })();</script>
-<script src="/fullpkg-shell-home-original.js?v=165" defer data-fullpkg-shell="APR-20261215-008"></script><script data-pt570="guide-drag-stay">/* PT-570 (the Owner 2026-12-15 20:37 EST): "when move Guide it goes
+<script src="/fullpkg-shell-home-original.js?v=166" defer data-fullpkg-shell="APR-20261215-008"></script><script data-pt570="guide-drag-stay">/* PT-570 (the Owner 2026-12-15 20:37 EST): "when move Guide it goes
    back right there" — Guide must STAY where dropped, no snap-back.
    Root cause: the speedy-guide.js dock stacker rewrites
    btn.style.left/bottom without !important, which strips the drag's
