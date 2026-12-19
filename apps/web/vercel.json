@@ -2069,6 +2069,10 @@
         }
       ],
       "destination": "https://top-speed-service-os.vercel.app/api/v1/pepper-lists/favicon/apple-touch-icon.png"
+    },
+    {
+      "source": "/api/v1/:path*",
+      "destination": "https://top-speed-service-os.vercel.app/api/v1/:path*"
     }
   ],
   "headers": [
