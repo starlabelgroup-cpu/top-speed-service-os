@@ -2124,6 +2124,18 @@ export const SYSTEM_MAP_AREAS = [
     related: ['approval-log', 'navigator', 'applianceman'],
     keywords: ['management log','management verification log','verification log','pepper task','speedy task','pepper work log','speedy work log','management verification','area 159'],
   },
+  {
+    id: 'appliance-master',
+    name: 'Appliance Master — Industry Oversight & Intelligence OS (Area 160)',
+    group: 'Marketing & Growth',
+    location: 'topspeedserviceos.com/appliance-master',
+    url: '/appliance-master',
+    purpose: 'The industry-oversight brain of the Top Speed ecosystem — "the crown jewel of the AI" (the Owner, 2026-12-19). Appliance Master watches the APPLIANCE REPAIR INDUSTRY (Pepper Task watches our systems; Speedy Task watches customers; Speedy serves customers). OPERATOR = Pepper (System Operations Manager runs it day to day); BRAIN = Muse, top of the AI stack (Muse, then Perplexity, Claude, ChatGPT/OpenAI, Gemini under it — only Muse ACTIVE by architecture and OpenAI CONNECTED today; the rest are PLANNED and land with the Owner\'s code files/keys). Built 2026-12-19 FROM the Owner\'s founding documents (Master AI system prompt 2026-11-25 + README_37 starter/Codex brief + equipment_catalog_39, BLUEPRINT_10 §11, MASTER_BLUEPRINT_17, SPEC_32, SPEC_41, Network Master Blueprint): nine oversight domains (Industry Trends & Demand; Brands & Models Intelligence; Parts & Supply Chain; Competitor Watch; Regulations, Licensing & Compliance; Pricing, Finance & Market Benchmarks; Ads & Marketing Intelligence; Service Operations & Strategic Planning; Technology, Tools & Innovation) across six repair categories (Refrigeration, Laundry, Cooking, Dishwashers, HVAC-Adjacent, Commercial), a decision layer that RECOMMENDS with labelled evidence (verified fact / sourced claim / estimate / hypothetical) while the Owner decides, an Ask-the-brain surface, a coordination map with every other AI, and a Facebook installation channel gated on Meta\'s real approvals (owner reactivation tap SENT; business verification IN REVIEW since 2026-11-27; App Review never submitted). Every domain is honestly NOT_CONFIGURED until the Owner\'s code files connect its source — no invented statistics, prices, quotes or laws. Adjacent to Intelligence HQ (Area 148) but NOT merged with it.',
+    access: 'Staff roles (Dispatcher, Admin, Owner, Platform Admin) — path-scoped staff gate inside the router; only /appliance-master/health is public.',
+    actions: ['Read the intelligence dashboard — every oversight domain with its honest data state and per-category panels', 'Work the decision layer — recommended decisions with reasoning and evidence labels, presented to management (the Owner authorizes; nothing auto-executes)', 'Ask Appliance Master (question surface; the answering endpoint lands with the Owner\'s code files)', 'Inspect the AI stack with true connection states and the coordination map with every other AI', 'Track the Facebook installation gates and the code-file intake manifest (founding documents + what each expected file upgrades)'],
+    related: ['nearby', 'applianceman', 'ai-search-manager'],
+    keywords: ['appliance master','master ai','industry oversight','intelligence os','crown jewel','trends','competitor watch','benchmarks','decision layer','ask appliance master','ai stack','muse','area 160'],
+  },
 ];
 
 

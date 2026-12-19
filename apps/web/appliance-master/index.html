@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appliance Master — Industry Oversight &amp; Intelligence OS</title>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b16;--panel:#0d1424;--panel2:#111a30;--line:#1e2a47;--txt:#e8eefc;--mut:#8fa3c8;--acc:#37e0a0;--acc2:#39b6ff;--warn:#ffb648;--bad:#ff5d73;--vio:#9a7bff;--red:#e94e5c;--steel:#3e5c82}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:14px}
+h1,h2,h3{font-family:Michroma,sans-serif;letter-spacing:.04em;margin:0}
+header{padding:20px 22px 10px;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand small{color:var(--red);letter-spacing:.35em;font-size:10px;display:block;margin-bottom:6px}
+.brand h1{font-size:20px}
+.brand h1 span{color:var(--acc2)}
+.tag{color:var(--mut);font-size:12px;margin-top:6px;max-width:900px}
+main{padding:16px 22px 40px;max-width:1240px;margin:0 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.kpi b{font-size:15px;display:block;color:#fff;line-height:1.35}
+.kpi span{color:var(--mut);font-size:11px;letter-spacing:.08em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.tabs button{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit;font-size:12px}
+.tabs button.on{border-color:var(--acc2);color:var(--acc2)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.card h3{font-size:13px;margin-bottom:10px}
+.mut{color:var(--mut)} .small{font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:11px;color:var(--mut);white-space:nowrap}
+.pill.live{color:var(--acc);border-color:var(--acc)}
+.pill.nc{color:var(--warn);border-color:var(--warn)}
+.pill.plan{color:var(--vio);border-color:var(--vio)}
+.pill.bad{color:var(--bad);border-color:var(--bad)}
+.chip{display:inline-block;background:var(--panel2);border:1px solid var(--steel);border-radius:999px;padding:3px 10px;font-size:11px;color:var(--txt);margin:0 6px 6px 0}
+.dom{border-left:3px solid var(--steel);padding:12px 14px;background:var(--panel2);border-radius:0 10px 10px 0;margin-bottom:12px}
+.dom h4{margin:0 0 6px;font-size:13px;color:#fff}
+.lbl{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:10px;letter-spacing:.06em;color:var(--acc);margin-right:6px}
+button.act{background:var(--acc2);color:#04101e;border:0;border-radius:8px;padding:8px 12px;cursor:pointer;font:inherit;font-weight:600;font-size:12px}
+button.ghost{background:transparent;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;font:inherit;font-size:12px}
+input,textarea{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:9px 10px;font:inherit;font-size:13px;width:100%}
+label{font-size:11px;color:var(--mut);display:block;margin:8px 0 4px}
+pre{white-space:pre-wrap;word-break:break-word;background:#05080f;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:11px;max-height:300px;overflow:auto}
+.hidden{display:none}
+a{color:var(--acc2)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <small>APPLIANCE MASTER — THE CROWN JEWEL OF THE AI</small>
+    <h1>Appliance Master <span>Intelligence OS</span></h1>
+    <div class="tag">Industry oversight for the appliance repair industry — trends, brands &amp; models, parts, competitors, compliance, benchmarks, ads &amp; marketing. Run by Pepper · Brain: Muse · Area 160 · Staff only</div>
+  </div>
+  <div id="who" class="mut small"></div>
+</header>
+<main>
+  <div id="signin" class="card hidden">
+    <h3>Staff sign-in required</h3>
+    <p class="mut">This console reads staff-only Appliance Master data. Sign in on the Service OS workstation first — this page uses the same session token — then reload.</p>
+    <p><a href="/applianceman">Open the Appliance Manager workstation →</a></p>
+  </div>
+
+  <div id="app" class="hidden">
+    <div class="kpis" id="kpis"></div>
+    <div class="tabs" id="tabs"></div>
+
+    <section id="tab-overview"></section>
+    <section id="tab-domains" class="hidden"></section>
+    <section id="tab-decisions" class="hidden"></section>
+    <section id="tab-ask" class="hidden"></section>
+    <section id="tab-stack" class="hidden"></section>
+    <section id="tab-coordination" class="hidden"></section>
+    <section id="tab-system" class="hidden"></section>
+  </div>
+</main>
+<script>
+const API = '/api/v1';
+const token = () => localStorage.getItem('tsos_token') || '';
+async function staffFetch(path, opts = {}) {
+  const res = await fetch(API + path, { ...opts, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token(), ...(opts.headers || {}) } });
+  if (res.status === 401 || res.status === 403) { document.getElementById('signin').classList.remove('hidden'); document.getElementById('app').classList.add('hidden'); throw new Error('auth'); }
+  return res.json();
+}
+const esc = (x) => String(x ?? '').replace(/</g, '&lt;');
+const TABS = [['overview','Overview'],['domains','Oversight Domains'],['decisions','Decision Layer'],['ask','Ask Appliance Master'],['stack','AI Stack'],['coordination','Coordination'],['system','System & Intake']];
+let cur = 'overview';
+let OV = null, SYS = null;
+document.getElementById('tabs').innerHTML = TABS.map(([id, label]) => `<button data-t="${id}" class="${id === 'overview' ? 'on' : ''}">${label}</button>`).join('');
+document.getElementById('tabs').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-t]'); if (!b) return;
+  cur = b.dataset.t;
+  document.querySelectorAll('#tabs button').forEach((x) => x.classList.toggle('on', x.dataset.t === cur));
+  TABS.forEach(([id]) => document.getElementById('tab-' + id).classList.toggle('hidden', id !== cur));
+  load();
+});
+const statePill = (s) => {
+  const cls = s === 'ACTIVE' || s === 'CONNECTED' || s === 'LIVE' ? 'live' : (s === 'PLANNED' ? 'plan' : 'nc');
+  return `<span class="pill ${cls}">${esc(s)}</span>`;
+};
+const catChips = (on) => on ? `<div style="margin-top:8px">${OV.categories.map((c) => `<span class="chip" title="${esc(c.scope)}">${esc(c.name)}</span>`).join('')}</div>` : '';
+
+function kpis(o) {
+  const connected = o.stack.filter((s) => s.state === 'ACTIVE' || s.state === 'CONNECTED').length;
+  const items = [
+    ['Brain', 'Muse — ACTIVE'],
+    ['Operator', 'Pepper'],
+    ['Stack engines live', connected + ' / ' + o.stack.length],
+    ['Oversight domains', String(o.sections.length)],
+    ['Domains with live data', '0 — all NOT_CONFIGURED'],
+    ['Decision queue', o.decisions.queue.length + ' — ' + o.decisions.state],
+    ['Repair categories', String(o.categories.length)],
+  ];
+  document.getElementById('kpis').innerHTML = items.map(([l, v]) => `<div class="kpi"><b>${esc(v)}</b><span>${esc(l).toUpperCase()}</span></div>`).join('');
+}
+
+async function loadOverview() {
+  const o = OV;
+  kpis(o);
+  const el = document.getElementById('tab-overview');
+  el.innerHTML = `
+    <div class="card"><h3>What Appliance Master is</h3>
+      <p class="small">Appliance Master is the industry-oversight brain of the Top Speed ecosystem — ${esc(o.crownLine)} It watches the <b>industry</b>: Pepper Task watches our systems, Speedy Task watches the customer side, Speedy serves customers.</p>
+      <p class="small mut">Operator: ${esc(o.operator)}</p>
+      <p class="small mut">Brain: ${esc(o.brain)}</p>
+      <p class="small mut">${esc(o.focus)}</p>
+      ${o.honesty.map((h) => `<p class="small mut">• ${esc(h)}</p>`).join('')}
+    </div>
+    <div class="card"><h3>Intelligence dashboard — every domain, honest state</h3>
+      <div class="grid">
+      ${o.sections.map((s) => `<div class="dom"><h4>${esc(s.name)}</h4>
+        <div class="row"><span class="mut small">Data state</span>${statePill(s.state)}</div>
+        <p class="small" style="margin:8px 0 0">${esc(s.purpose)}</p>
+        <p class="small mut" style="margin:6px 0 0">Missing: ${esc(s.gate)}</p>
+        ${catChips(s.categories)}
+      </div>`).join('')}
+      </div>
+    </div>
+    <div class="card"><h3>Honest gates</h3>
+      ${o.gates.map((g) => `<div class="row"><span>${esc(g.label)}</span>${statePill(g.state)}</div><p class="small mut" style="margin:2px 0 8px">${esc(g.detail)}</p>`).join('')}
+    </div>`;
+}
+
+async function loadDomains() {
+  const el = document.getElementById('tab-domains');
+  el.innerHTML = `
+    <div class="card"><h3>Repair categories under watch</h3>
+      ${OV.categories.map((c) => `<div class="row"><span>${esc(c.name)}</span><span class="small mut">${esc(c.scope)}</span></div>`).join('')}
+      <p class="small mut" style="margin-top:8px">Category-sensitive domains carry one panel per category. Ads &amp; Marketing Intelligence is a first-class domain alongside the repair categories (the Owner, 2026-12-19).</p>
+    </div>
+    ${OV.sections.map((s) => `<div class="dom"><h4>${esc(s.name)}</h4>
+      <div class="row"><span class="mut small">Data state</span>${statePill(s.state)}</div>
+      <p class="small" style="margin:8px 0 0">${esc(s.purpose)}</p>
+      <p class="small mut" style="margin:6px 0 0">Source it will run on: ${esc(s.source)}</p>
+      <p class="small mut" style="margin:6px 0 0">Gate: ${esc(s.gate)}</p>
+      ${catChips(s.categories)}
+    </div>`).join('')}`;
+}
+
+async function loadDecisions() {
+  const d = await staffFetch('/appliance-master/decisions');
+  const L = d.decisions;
+  const el = document.getElementById('tab-decisions');
+  el.innerHTML = `
+    <div class="card"><h3>Decision layer — recommendations to management</h3>
+      <p class="small">${esc(L.rule)}</p>
+      <div class="row"><span>Queue state</span>${statePill(L.state)}</div>
+      <p class="small mut" style="margin:8px 0 0">${esc(L.detail)}</p>
+      <p class="small" style="margin:10px 0 0">How every recommendation is shaped: ${esc(L.shape)}</p>
+    </div>
+    <div class="card"><h3>Evidence labels (Master AI system prompt, rule 1)</h3>
+      ${L.evidenceLabels.map((e) => `<div class="row"><span><span class="lbl">${esc(e.id)}</span>${esc(e.name)}</span><span class="small mut">${esc(e.detail)}</span></div>`).join('')}
+    </div>
+    <div class="card"><h3>Recommended decisions awaiting management</h3>
+      ${L.queue.length ? '' : '<p class="small mut">None. The queue is empty — honestly: no domain has a connected source yet, so no findings exist and no recommendations are presented. Nothing here is invented to fill the space.</p>'}
+    </div>`;
+}
+
+async function loadAsk() {
+  const a = OV.ask;
+  const el = document.getElementById('tab-ask');
+  el.innerHTML = `
+    <div class="card"><h3>${esc(a.name)}</h3>
+      <p class="small">${esc(a.purpose)}</p>
+      <div class="row"><span>Answering endpoint</span>${statePill(a.state)}</div>
+      <p class="small mut" style="margin:8px 0 0">${esc(a.detail)}</p>
+      <label for="askq">Your question</label>
+      <textarea id="askq" rows="3" placeholder="e.g. Analyze refrigerator repair opportunities in Broward County" disabled></textarea>
+      <p style="margin:10px 0 0"><button class="act" disabled>Ask the brain — not configured yet</button></p>
+      <p class="small mut" style="margin:8px 0 0">The input is disabled on purpose: until the production Master AI endpoint lands with the Owner's code files, no answer would be real — and this system does not fake answers.</p>
+    </div>`;
+}
+
+async function loadStack() {
+  const el = document.getElementById('tab-stack');
+  el.innerHTML = `
+    <div class="card"><h3>The AI stack — Muse on top (the Owner, 2026-12-19)</h3>
+      ${OV.stack.map((s, i) => `<div class="dom"><h4>${i + 1}. ${esc(s.name)}</h4>
+        <div class="row"><span class="mut small">Connection state</span>${statePill(s.state)}</div>
+        <p class="small" style="margin:8px 0 0">${esc(s.role)}</p>
+        <p class="small mut" style="margin:6px 0 0">${esc(s.detail)}</p>
+      </div>`).join('')}
+      <p class="small mut">Connection states are stated exactly as they are: an engine is never presented as connected before its adapter and key exist and are tested (Master AI system prompt, rule 6).</p>
+    </div>`;
+}
+
+async function loadCoordination() {
+  if (!SYS) SYS = await staffFetch('/appliance-master/system');
+  const el = document.getElementById('tab-coordination');
+  el.innerHTML = `
+    <div class="card"><h3>Coordination map — Appliance Master works with all the other AIs</h3>
+      ${SYS.coordination.map((c) => `<div class="dom"><h4>${esc(c.name)}</h4>
+        <div class="row"><span class="mut small">${esc(c.side)}</span>${statePill(c.state)}</div>
+        <p class="small" style="margin:8px 0 0">${esc(c.exchanges)}</p>
+        <p class="small mut" style="margin:6px 0 0">${esc(c.detail)}</p>
+      </div>`).join('')}
+    </div>
+    <div class="card"><h3>Installation channels</h3>
+      ${SYS.channels.map((c) => `<div class="dom"><h4>${esc(c.name)}</h4>
+        <div class="row"><span class="mut small">Channel state</span>${statePill(c.state)}</div>
+        <p class="small" style="margin:8px 0 0">${esc(c.purpose)}</p>
+        ${c.gates.map((g) => `<div class="row"><span>${esc(g.label)}</span>${statePill(g.state)}</div><p class="small mut" style="margin:2px 0 8px">${esc(g.detail)}</p>`).join('')}
+      </div>`).join('')}
+      <p class="small mut">The Muse agent's Facebook presence proceeds only as Meta's approvals land — none of the gates above is represented as done.</p>
+    </div>`;
+}
+
+async function loadSystem() {
+  if (!SYS) SYS = await staffFetch('/appliance-master/system');
+  const el = document.getElementById('tab-system');
+  el.innerHTML = `
+    <div class="card"><h3>Founding documents — this system was built from the Owner's documents</h3>
+      ${SYS.documents.map((d) => `<div class="dom"><h4>${esc(d.name)}</h4>
+        <p class="small mut" style="margin:0 0 6px">${esc(d.ref)}</p>
+        <p class="small" style="margin:0">${esc(d.gives)}</p>
+      </div>`).join('')}
+    </div>
+    <div class="card"><h3>Intake — the Owner's code files land here</h3>
+      <div class="row"><span>${esc(SYS.intake.location)}</span>${statePill(SYS.intake.state)}</div>
+      <p class="small mut" style="margin:8px 0">${esc(SYS.intake.detail)}</p>
+      ${SYS.intake.expected.map((x) => `<div class="dom"><h4>${esc(x.slot)}</h4>
+        <p class="small" style="margin:0 0 6px">${esc(x.item)}</p>
+        <p class="small mut" style="margin:0">Upgrades: ${esc(x.upgrades)}</p>
+      </div>`).join('')}
+    </div>
+    <div class="card"><h3>Directive on record</h3>
+      <p class="small mut">${esc(SYS.directive)}</p>
+    </div>`;
+}
+
+async function load() {
+  try {
+    if (!OV) OV = await staffFetch('/appliance-master/overview');
+    document.getElementById('signin').classList.add('hidden');
+    document.getElementById('app').classList.remove('hidden');
+    if (cur === 'overview') await loadOverview();
+    else if (cur === 'domains') await loadDomains();
+    else if (cur === 'decisions') await loadDecisions();
+    else if (cur === 'ask') await loadAsk();
+    else if (cur === 'stack') await loadStack();
+    else if (cur === 'coordination') await loadCoordination();
+    else if (cur === 'system') await loadSystem();
+  } catch (e) { /* sign-in card already shown */ }
+}
+load();
+</script>
+</body>
+</html>
