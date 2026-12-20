@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speedy Task | Top Speed Appliance</title>
+<meta name="description" content="Speedy Task — the customer-side task system: Pepper's standing watch over Speedy, the customer path, booking and the mic rule, with live Speedy status.">
+<style>
+body{font:16px system-ui;margin:0;background:#0b1220;color:#eef2f7}
+header{padding:18px;background:#101a2e;position:sticky;top:0;z-index:5}
+h1{margin:0;font-size:26px}.sub{color:#b9c6d8}
+main{max-width:1100px;margin:auto;padding:18px}
+.card{background:#141f36;border:1px solid #2a3a5c;border-radius:14px;padding:16px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stat{background:#1d2c4a;border-radius:12px;padding:14px;text-align:center}
+.stat .n{font-size:26px;font-weight:800}
+.stat .l{color:#b9c6d8;font-size:12.5px;letter-spacing:.08em}
+.row{background:#1d2c4a;border-radius:10px;padding:11px 13px;margin:8px 0;line-height:1.55}
+.chip{display:inline-block;background:#101a2e;border-radius:999px;padding:4px 10px;font-size:12.5px;margin-right:6px}
+a{color:#7dd3fc}.warn{color:#fbbf24}.ok{color:#4ade80}
+</style><link rel="stylesheet" href="/gloss.css">
+</head>
+<body>
+<header><h1>Speedy Task</h1><div class="sub">The customer-side task system — Pepper's standing watch over Speedy and the customer path · Sister system to Pepper Task · Area 166</div></header>
+<main>
+<section class="card">
+  <h2 style="margin-top:0">Speedy — live status</h2>
+  <div class="grid" id="stats"><div class="stat"><div class="n">…</div><div class="l">LOADING</div></div></div>
+  <div id="gov" style="margin-top:10px;line-height:1.6;color:#b9c6d8"></div>
+</section>
+<section class="card">
+  <h2 style="margin-top:0">What Speedy Task watches</h2>
+  <div class="row"><b>The customer path stays alive.</b> A real customer can land, ask Speedy, and book — checked on the live surfaces, signed-out, the way a customer sees them.</div>
+  <div class="row"><b>Speedy answers, calmly.</b> Chat, photo diagnosis and booking help below the classic form — the form leads. Speedy states Mon–Fri 8am–7pm, pops at most once, and goes silent after "Not now".</div>
+  <div class="row"><b>The mic never fails silently.</b> On every surface the microphone works, or Speedy tells the customer exactly why not.</div>
+  <div class="row"><b>Never fakes it.</b> Speedy never fakes a send, a payment or a booking. Refunds and safety-critical calls go to a human; certifying safety and overriding technician credentials are never AI jobs.</div>
+</section>
+<section class="card">
+  <h2 style="margin-top:0">Honest gaps</h2>
+  <div class="row"><span class="warn"><b>Instrumentation (PT-702):</b></span> visits, funnel steps and conversation counts are not yet instrumented, so most Speedy Task daily numbers read UNREADABLE rather than estimated. Slice 1 of the fix (PT-703) is approved. Nothing here is dressed up in the meantime.</div>
+  <div class="row">Daily Speedy Task runs report to the main chat every morning; defects it finds are logged in the Pepper Task defect log like everything else.</div>
+</section>
+<section class="card">
+  <h2 style="margin-top:0">Sister systems</h2>
+  <p><a href="/pepper-tasks">Pepper Tasks</a> — the internal task system · <a href="/pepper-print">Pepper Print Agent</a> · <a href="/fly-ecosystem">Fly Ecosystem</a> · <a href="/">Ask Speedy on the flagship</a></p>
+</section>
+</main>
+<script>
+(function(){
+  var API = 'https://top-speed-service-os.vercel.app/api/v1';
+  function esc(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function stat(n, l){ return '<div class="stat"><div class="n">' + esc(n) + '</div><div class="l">' + esc(l) + '</div></div>'; }
+  fetch(API + '/speedy/status').then(function(r){ return r.json(); }).then(function(j){
+    var d = j.data || {};
+    var k = (d.knowledge || {});
+    document.getElementById('stats').innerHTML =
+      stat(d.configured ? 'CONFIGURED' : 'NOT CONFIGURED', 'ENGINE STATE') +
+      stat(d.model || '—', 'MODEL') +
+      stat(d.provider || '—', 'PROVIDER') +
+      stat(k.total != null ? k.total : '—', 'KNOWLEDGE ENTRIES') +
+      stat('Mon–Fri 8–7', 'STATED HOURS');
+    var g = d.governance || {};
+    var lines = Object.keys(g).map(function(key){ return '<span class="chip">' + esc(key) + '</span>' + esc(g[key]); });
+    document.getElementById('gov').innerHTML = lines.length ? '<b style="color:#eef2f7">Governance (hard rules):</b><br>' + lines.join('<br>') : '';
+  }).catch(function(){
+    document.getElementById('stats').innerHTML = stat('UNREACHABLE', 'ENGINE STATE');
+  });
+})();
+</script>
+<script src="/workstation-menu.js" defer></script>
+</body></html>

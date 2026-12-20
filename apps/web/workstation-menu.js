@@ -43,6 +43,8 @@
       ['Remote Manager', '/manager'],
       ['Workstation X', '/workstation-x'],
       ['Pepper Tasks', '/pepper-tasks'],
+      ['Speedy Task', '/speedy-task'],
+      ['Pepper Intelligence System', '/pepper-tasks'],
       ['Approval Log', '/approval-log'],
       ['Management Verification Log', '/management-log'],
       ['OS Directory', '/os-directory'],
