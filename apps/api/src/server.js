@@ -148,6 +148,10 @@ import adstreamOsRouter from './routes/adstreamOs.js';
 import pulsestreetMarketingRouter from './routes/pulsestreetMarketing.js';
 import pdfFullPackageRouter from './routes/pdfFullPackage.js';
 import flyBookRouter from './routes/flyBook.js';
+import flyersRouter from './routes/flyers.js';
+import adVisualsRouter from './routes/adVisuals.js';
+import pepperPrintRouter from './routes/pepperPrint.js';
+import flyEcosystemRouter from './routes/flyEcosystem.js';
 import circleFlyersRouter from './routes/circleFlyers.js';
 import topsUpdatesRouter from './routes/topsUpdates.js';
 import adUpdatesOsRouter from './routes/adUpdatesOs.js';
@@ -625,6 +629,10 @@ app.use('/api/v1', adstreamOsRouter);
 app.use('/api/v1', pulsestreetMarketingRouter);
 app.use('/api/v1', pdfFullPackageRouter);
 app.use('/api/v1', flyBookRouter);
+app.use('/api/v1', flyersRouter);
+app.use('/api/v1', adVisualsRouter);
+app.use('/api/v1', pepperPrintRouter);
+app.use('/api/v1', flyEcosystemRouter);
 app.use('/api/v1', circleFlyersRouter);
 // Tops Updates (Area 153): inner promotion system; staff routes are
 // staff-gated inside the router (per-route gate only).

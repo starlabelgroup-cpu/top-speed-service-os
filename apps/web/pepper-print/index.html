@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pepper Print Agent | Top Speed Appliance</title>
+<meta name="description" content="The Pepper Print Agent — the agent system that manages all Top Speed printing: the flyer database, Speed Print production, jobs, inventory and print readiness.">
+<style>
+body{font:16px system-ui;margin:0;background:#0b1220;color:#eef2f7}
+header{padding:18px;background:#101a2e;position:sticky;top:0;z-index:5}
+h1{margin:0;font-size:26px}.sub{color:#b9c6d8}
+main{max-width:1100px;margin:auto;padding:18px}
+.card{background:#141f36;border:1px solid #2a3a5c;border-radius:14px;padding:16px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.stat{background:#1d2c4a;border-radius:12px;padding:14px;text-align:center}
+.stat .n{font-size:30px;font-weight:800}
+.stat .l{color:#b9c6d8;font-size:13px;letter-spacing:.08em}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#1d2c4a;border-radius:10px;padding:10px 12px;margin:8px 0}
+.chip{display:inline-block;background:#101a2e;border-radius:999px;padding:4px 10px;font-size:12.5px}
+button{background:#1d2c4a;color:#fff;border:1px solid #3b5480;border-radius:9px;padding:8px 12px;cursor:pointer}
+button.go{background:#d61f26;border-color:#d61f26;font-weight:700}
+a{color:#7dd3fc}
+.warn{color:#fbbf24}.ok{color:#4ade80}
+</style><link rel="stylesheet" href="/gloss.css">
+</head>
+<body>
+<header><h1>Pepper Print Agent</h1><div class="sub">The agent system that manages ALL printing · Fly Book campaigns → Speed Print production · Approvals stay human · Area 164</div></header>
+<main>
+<section class="card" id="signin" style="display:none"><h2 style="margin-top:0">Staff sign-in required</h2><p style="color:#b9c6d8;line-height:1.6">The Pepper Print Agent reads the staff print pipeline. Sign in with a workstation account on this device, then reload — the agent console fills itself in.</p></section>
+<section class="card" id="overview" style="display:none">
+  <h2 style="margin-top:0">Print picture</h2>
+  <div class="grid" id="stats"></div>
+  <div id="checks" style="margin-top:10px;line-height:1.6"></div>
+</section>
+<section class="card" id="requestsCard" style="display:none">
+  <h2 style="margin-top:0">Print request queue <span style="color:#8496AC;font-size:14px">— a person approves; the agent only prepares</span></h2>
+  <div id="requests"></div>
+</section>
+<section class="card" id="jobsCard" style="display:none">
+  <h2 style="margin-top:0">Production jobs</h2>
+  <div id="jobs"></div>
+</section>
+<section class="card" id="invCard" style="display:none">
+  <h2 style="margin-top:0">Inventory watch</h2>
+  <div id="inventory"></div>
+</section>
+</main>
+<script>
+(function(){
+  var API = 'https://top-speed-service-os.vercel.app/api/v1';
+  function esc(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function $(id){ return document.getElementById(id); }
+  var token = ''; try { token = localStorage.getItem('tsos_token') || ''; } catch (e) {}
+  function get(path){ return fetch(API + path, { headers: token ? { 'Authorization': 'Bearer ' + token } : {} }).then(function(r){ if (r.status === 401 || r.status === 403) throw new Error('auth'); return r.json(); }); }
+  function stat(n, l){ return '<div class="stat"><div class="n">' + esc(n) + '</div><div class="l">' + esc(l) + '</div></div>'; }
+  get('/pepper-print/overview').then(function(j){
+    var d = j.data || {};
+    $('overview').style.display = '';
+    var f = d.flyers || {};
+    $('stats').innerHTML = stat(f.total || 0, 'FLYER CAMPAIGNS') + stat(f.printSheetReady || 0, 'PRINT-READY') + stat(f.withProducedFiles || 0, 'WITH PDF/PNG FILES') + stat((d.visuals || {}).total || 0, 'AD VISUALS') + stat(f.printed || 0, 'PRINTED') + stat(f.distributed || 0, 'DISTRIBUTED');
+    $('checks').innerHTML = (d.checks || []).map(function(c){ return '<div class="' + (c.level === 'warn' ? 'warn' : '') + '">• ' + esc(c.text) + '</div>'; }).join('');
+    loadPipeline();
+  }).catch(function(){ $('signin').style.display = ''; });
+  function loadPipeline(){
+    get('/speed-print/requests').then(function(j){
+      var rows = (j.data && (j.data.requests || j.data.items || j.data)) || [];
+      if (!Array.isArray(rows)) rows = [];
+      $('requestsCard').style.display = '';
+      var pending = rows.filter(function(r){ return ['SUBMITTED','DRAFT','NEEDS_INFO'].indexOf(r.status) !== -1; });
+      $('requests').innerHTML = (pending.length ? pending.map(function(r){
+        return '<div class="row"><span class="chip">' + esc(r.status) + '</span><b>' + esc(r.title || r.id) + '</b><span style="color:#b9c6d8">Qty ' + esc(r.quantity || '') + ' · ' + esc(r.category || '') + '</span>'
+          + '<span style="margin-left:auto"><button class="go" data-act="approve" data-id="' + esc(r.id) + '">Approve</button> <button data-act="reject" data-id="' + esc(r.id) + '">Reject</button></span>'
+          + '<span data-msg="' + esc(r.id) + '" style="font-size:13px"></span></div>';
+      }).join('') : '<p style="color:#b9c6d8">No requests waiting. Send any Fly Book piece to Speed Print from Flyer Search and it lands here.</p>');
+      $('requests').querySelectorAll('[data-act]').forEach(function(b){
+        b.addEventListener('click', function(){
+          var id = b.getAttribute('data-id'); var msg = document.querySelector('[data-msg="' + id + '"]');
+          fetch(API + '/speed-print/requests/' + encodeURIComponent(id) + '/' + b.getAttribute('data-act'), { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }, body: '{}' })
+            .then(function(r){ return r.json().catch(function(){ return null; }).then(function(j){ return { ok: r.ok, j: j }; }); })
+            .then(function(res){ if (res.ok){ msg.textContent = 'Done — recorded in Speed Print.'; msg.className = 'ok'; loadPipeline(); } else { msg.textContent = (res.j && res.j.error) || 'Refused.'; msg.className = 'warn'; } })
+            .catch(function(){ msg.textContent = 'Could not reach Speed Print.'; msg.className = 'warn'; });
+        });
+      });
+    }).catch(function(){});
+    get('/speed-print/jobs').then(function(j){
+      var rows = (j.data && (j.data.jobs || j.data.items || j.data)) || [];
+      if (!Array.isArray(rows)) rows = [];
+      $('jobsCard').style.display = '';
+      $('jobs').innerHTML = rows.length ? rows.slice(0, 20).map(function(r){
+        return '<div class="row"><span class="chip">' + esc(r.status) + '</span><b>' + esc(r.title || r.id) + '</b><span style="color:#b9c6d8">' + esc(r.category || '') + '</span></div>';
+      }).join('') : '<p style="color:#b9c6d8">No production jobs yet — jobs are created from approved requests inside Speed Print.</p>';
+    }).catch(function(){});
+    get('/speed-print/inventory').then(function(j){
+      var rows = (j.data && (j.data.inventory || j.data.items || j.data)) || [];
+      if (!Array.isArray(rows)) rows = [];
+      $('invCard').style.display = '';
+      $('inventory').innerHTML = rows.length ? rows.slice(0, 20).map(function(r){
+        var low = (typeof r.quantity === 'number' && typeof r.reorderLevel === 'number' && r.quantity <= r.reorderLevel);
+        return '<div class="row"><b>' + esc(r.name || r.sku || r.id) + '</b><span class="chip">Qty ' + esc(r.quantity != null ? r.quantity : '—') + '</span>' + (low ? '<span class="warn">LOW — at/below reorder level</span>' : '') + '</div>';
+      }).join('') : '<p style="color:#b9c6d8">No inventory items recorded in Speed Print yet.</p>';
+    }).catch(function(){});
+  }
+})();
+</script>
+<script src="/workstation-menu.js" defer></script>
+</body></html>

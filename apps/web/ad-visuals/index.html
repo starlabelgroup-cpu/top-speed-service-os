@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pepper Ad Visuals Library | Top Speed Appliance</title>
+<meta name="description" content="The Pepper Ad Visuals Library — every ad visual in the Top Speed system registered once: photo ads, house promos, flyer art and brand visuals, curated by Pepper.">
+<style>
+body{font:16px system-ui;margin:0;background:#0b1220;color:#eef2f7}
+header{padding:18px;background:#101a2e;position:sticky;top:0;z-index:5}
+h1{margin:0;font-size:26px}.sub{color:#b9c6d8}
+main{max-width:1100px;margin:auto;padding:18px}
+.card{background:#141f36;border:1px solid #2a3a5c;border-radius:14px;padding:16px;margin:14px 0}
+button,select,input{background:#1d2c4a;color:#fff;border:1px solid #3b5480;border-radius:9px;padding:9px 12px;margin:4px;max-width:100%}
+button{cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.tile{background:#1d2c4a;border-radius:12px;padding:12px}
+.tile img{width:100%;height:180px;object-fit:cover;border-radius:8px;background:#fff}
+.tile .noimg{height:180px;border-radius:8px;background:#101a2e;color:#8496AC;display:flex;align-items:center;justify-content:center;font-size:13.5px;padding:10px;text-align:center}
+.chip{display:inline-block;background:#101a2e;border-radius:999px;padding:4px 10px;margin:3px 3px 3px 0;font-size:12.5px}
+a{color:#7dd3fc}
+</style><link rel="stylesheet" href="/gloss.css">
+</head>
+<body>
+<header><h1>Pepper Ad Visuals Library</h1><div class="sub">Every ad visual in the Top Speed system, registered once · Curated by Pepper (Muse agent) · Area 163</div></header>
+<main>
+<section class="card">
+  <div>
+    <input id="q" type="search" placeholder="Search visuals — title, kind, service, surface…" aria-label="Search the visuals library" style="min-width:min(420px,90%)">
+    <select id="kind" aria-label="Kind"><option value="">All kinds</option></select>
+    <button id="go" type="button">Search</button>
+    <span id="count" style="color:#b9c6d8"></span>
+  </div>
+  <div class="grid" id="results" style="margin-top:12px"></div>
+  <div id="msg" style="color:#b9c6d8;margin-top:8px"></div>
+</section>
+</main>
+<script>
+(function(){
+  var API = 'https://top-speed-service-os.vercel.app/api/v1';
+  function esc(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function $(id){ return document.getElementById(id); }
+  function render(list){
+    $('results').innerHTML = (list || []).map(function(v){
+      return '<div class="tile">'
+        + (v.image ? '<img src="' + esc(v.image) + '" alt="' + esc(v.title) + '" loading="lazy">' : '<div class="noimg">No image file yet — this visual runs as a feed card / text creative.</div>')
+        + '<h3 style="margin:10px 0 4px;font-size:17px">' + esc(v.title) + '</h3>'
+        + '<div><span class="chip">' + esc(v.kind) + '</span><span class="chip">' + esc(v.status || '') + '</span>' + (v.service ? '<span class="chip">' + esc(v.service) + '</span>' : '') + '</div>'
+        + '<div style="color:#b9c6d8;font-size:13.5px;margin-top:6px">Formats: ' + esc((v.formats || []).join(', ')) + '<br>Surfaces: ' + esc((v.surfaces || []).join(' · ')) + '<br><span style="color:#8496AC">' + esc(v.id) + '</span></div>'
+        + '</div>';
+    }).join('') || '<p>No visuals match.</p>';
+  }
+  function run(){
+    var params = new URLSearchParams();
+    var q = $('q').value.trim(); if (q) params.set('q', q);
+    var k = $('kind').value; if (k) params.set('kind', k);
+    fetch(API + '/ad-visuals/search?' + params.toString()).then(function(r){ return r.json(); }).then(function(j){
+      var d = j.data || {};
+      $('count').textContent = (d.total || 0) + ' visuals';
+      render(d.results);
+    }).catch(function(){ $('msg').textContent = 'The library did not answer.'; });
+  }
+  fetch(API + '/ad-visuals').then(function(r){ return r.json(); }).then(function(j){
+    var d = j.data || {};
+    (d.kinds || []).forEach(function(k){ var o = document.createElement('option'); o.value = k.value; o.textContent = k.value + ' (' + k.count + ')'; $('kind').appendChild(o); });
+    $('count').textContent = (d.total || 0) + ' visuals';
+    render(d.results);
+  }).catch(function(){ $('msg').textContent = 'The library did not answer.'; });
+  var t = null;
+  $('q').addEventListener('input', function(){ clearTimeout(t); t = setTimeout(run, 350); });
+  $('kind').addEventListener('change', run);
+  $('go').addEventListener('click', run);
+})();
+</script>
+<script src="/workstation-menu.js" defer></script>
+</body></html>

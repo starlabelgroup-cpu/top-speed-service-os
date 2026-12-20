@@ -65,6 +65,7 @@ import { randomUUID } from 'node:crypto';
 import { authenticate, requireCompany, requireRole } from '../middleware/auth.js';
 import { STAFF_ROLES } from '../config/security.js';
 import { FLY_BOOK_PIECES, FLY_BOOK_META } from '../data/flyBook.js';
+import { FLYER_CAMPAIGNS } from '../data/flyerCampaigns.js';
 
 const router = Router();
 const staffGate = [authenticate, requireCompany, requireRole(...STAFF_ROLES)];
@@ -189,7 +190,7 @@ function flyBookTemplate(p) {
   };
 }
 router.get('/speed-print/templates', ...staffGate, (req, res) => {
-  res.json({ data: [...db.templates, ...FLY_BOOK_PIECES.map(flyBookTemplate)] });
+  res.json({ data: [...db.templates, ...FLYER_CAMPAIGNS.map(flyBookTemplate)] });
 });
 router.post('/speed-print/templates', ...staffGate, (req, res) => {
   const { name, category, dimensions, description, sourceUrl } = req.body || {};
@@ -200,7 +201,7 @@ router.post('/speed-print/templates', ...staffGate, (req, res) => {
   res.status(201).json({ data: t });
 });
 router.get('/speed-print/fly-book', ...staffGate, (req, res) => {
-  res.json({ data: { meta: { name: FLY_BOOK_META.name, area: FLY_BOOK_META.area, status: FLY_BOOK_META.status, counts: FLY_BOOK_META.counts }, pieces: FLY_BOOK_PIECES.map(flyBookTemplate) } });
+  res.json({ data: { meta: { name: FLY_BOOK_META.name, area: FLY_BOOK_META.area, status: FLY_BOOK_META.status, counts: FLY_BOOK_META.counts }, pieces: FLYER_CAMPAIGNS.map(flyBookTemplate) } });
 });
 
 // ----------------------------------------------------------- requests
@@ -241,7 +242,7 @@ router.post('/speed-print/requests', ...staffGate, (req, res) => {
   res.status(201).json({ data: created });
 });
 router.post('/speed-print/requests/from-fly-book/:pieceId', ...staffGate, (req, res) => {
-  const piece = FLY_BOOK_PIECES.find(p => p.id === req.params.pieceId);
+  const piece = FLY_BOOK_PIECES.find(p => p.id === req.params.pieceId) || FLYER_CAMPAIGNS.find(p => p.id === req.params.pieceId);
   if (!piece) return res.status(404).json({ error: 'Fly Book piece not found' });
   const requester = actorOf(req);
   if (!requester) return res.status(409).json({ error: 'Create an internal user before submitting requests.' });

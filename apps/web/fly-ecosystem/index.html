@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fly Ecosystem | Top Speed Appliance</title>
+<meta name="description" content="One ecosystem for the whole Top Speed flyer and print family: Fly Book, Speed Flyers, Fly OS, Speed Print, the Speed Flyer Playbook, the Pepper Print Agent and every division.">
+<style>
+body{font:16px system-ui;margin:0;background:#0b1220;color:#eef2f7}
+header{padding:18px;background:#101a2e}
+h1{margin:0;font-size:28px}.sub{color:#b9c6d8;max-width:900px;line-height:1.5}
+main{max-width:1100px;margin:auto;padding:18px}
+.card{background:#141f36;border:1px solid #2a3a5c;border-radius:14px;padding:16px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.tile{background:#1d2c4a;border-radius:12px;padding:14px}
+.tile h3{margin:4px 0;font-size:18px}
+.chip{display:inline-block;background:#101a2e;border-radius:999px;padding:4px 10px;margin:3px 3px 3px 0;font-size:12.5px}
+button{background:#d61f26;color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;margin-top:8px}
+a{color:#7dd3fc}
+.flow{background:#101a2e;border:1px dashed #3b5480;border-radius:12px;padding:14px;line-height:1.6;color:#dbe6f5}
+</style><link rel="stylesheet" href="/gloss.css">
+</head>
+<body>
+<header><h1>Fly Ecosystem</h1><div class="sub" id="principle">One ecosystem for the whole flyer &amp; print family — loading the live picture…</div></header>
+<main>
+<section class="card"><h2 style="margin-top:0">The systems</h2><div class="grid" id="systems"></div></section>
+<section class="card"><h2 style="margin-top:0">All divisions</h2><div class="grid" id="divisions"></div></section>
+<section class="card"><h2 style="margin-top:0">How a flyer flows</h2><div class="flow" id="flow"></div>
+<div style="color:#b9c6d8;margin-top:10px" id="honest"></div></section>
+</main>
+<script>
+(function(){
+  var API = 'https://top-speed-service-os.vercel.app/api/v1';
+  function esc(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function link(u){ if (!u) return ''; var href = u.indexOf('http') === 0 ? u : u; return '<a href="' + esc(href) + '"><button type="button">Open</button></a>'; }
+  fetch(API + '/fly-ecosystem/overview').then(function(r){ return r.json(); }).then(function(j){
+    var d = j.data || {};
+    document.getElementById('principle').textContent = d.principle || '';
+    document.getElementById('systems').innerHTML = (d.systems || []).map(function(sy){
+      var counts = Object.keys(sy.counts || {}).map(function(k){ return '<span class="chip">' + esc(k) + ': ' + esc(sy.counts[k]) + '</span>'; }).join('');
+      return '<div class="tile"><h3>' + esc(sy.name) + (sy.area ? ' <span style="color:#8496AC;font-size:13px">Area ' + esc(sy.area) + '</span>' : '') + '</h3>'
+        + '<div style="color:#b9c6d8;font-size:14.5px;line-height:1.5">' + esc(sy.role) + '</div>'
+        + '<div style="margin-top:6px">' + counts + '</div>'
+        + '<div style="color:#b9c6d8;font-size:13.5px;margin-top:6px">Status: ' + esc(sy.status) + '</div>'
+        + link(sy.console) + '</div>';
+    }).join('');
+    document.getElementById('divisions').innerHTML = (d.divisions || []).map(function(dv){
+      return '<div class="tile"><h3>' + esc(dv.name) + '</h3>'
+        + '<div style="color:#b9c6d8;font-size:14.5px;line-height:1.5">' + esc(dv.detail) + '</div>'
+        + (dv.campaigns != null ? '<div style="margin-top:6px"><span class="chip">' + esc(dv.campaigns) + ' campaigns</span></div>' : '')
+        + (dv.console ? link(dv.console) : '') + '</div>';
+    }).join('');
+    document.getElementById('flow').textContent = d.flow || '';
+    document.getElementById('honest').textContent = 'Honest state today: printed ' + (d.printed || 0) + ' · distributed ' + (d.distributed || 0) + ' · print spend $' + (d.spend || 0) + ' — the ecosystem is built and print-ready; production runs start as Speed Print requests a person approves.';
+  }).catch(function(){
+    document.getElementById('principle').textContent = 'The ecosystem overview did not answer — the systems themselves are linked from the Workstation menu.';
+  });
+})();
+</script>
+<script src="/workstation-menu.js" defer></script>
+</body></html>

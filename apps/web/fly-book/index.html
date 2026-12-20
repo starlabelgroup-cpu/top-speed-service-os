@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fly Book — Flyer Campaigns Playbook | Top Speed Appliance</title>
-<meta name="description" content="Fly Book: the flyer campaigns playbook for Top Speed Appliance — all 14 print pieces created Dec 17 (Speed Flyers, Speed Hangers, app flyers) registered by door and campaign play, QR tracking into Super Booking and Book OS, PulseStreet street plays, print gates. Ready to print — not printed. Mon-Fri 8am-7pm, (844) 460-7038.">
+<meta name="description" content="Fly Book: the flyer campaigns playbook for Top Speed Appliance — all 550 flyer campaigns — the original print pieces plus the full campaign database (Speed Flyers, Speed Hangers, app flyers) registered by door and campaign play, QR tracking into Super Booking and Book OS, PulseStreet street plays, print gates. Ready to print — not printed. Mon-Fri 8am-7pm, (844) 460-7038.">
 <link rel="canonical" href="https://topspeedserviceos.com/fly-book">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Fly Book — Flyer Campaigns Playbook","description":"The register of Top Speed print campaigns: 14 print-ready pieces across three doors, each mapped to a Speed Home campaign play with QR tracking, distribution method and print gates. Nothing printed, distributed or spent."}</script>
 <style>body{font:16px system-ui;margin:0;background:#0b1220;color:#eef2f7}header{padding:18px;background:#101a2e;position:sticky;top:0;z-index:5}h1{margin:0;font-size:26px}.sub{color:#b9c6d8}main{max-width:1100px;margin:auto;padding:18px}.card{background:#141f36;border:1px solid #2a3a5c;border-radius:14px;padding:16px;margin:14px 0}button,select,input,textarea{background:#1d2c4a;color:#fff;border:1px solid #3b5480;border-radius:9px;padding:9px 12px;margin:4px;max-width:100%}button{cursor:pointer}.chip{display:inline-block;background:#1d2c4a;border-radius:999px;padding:4px 10px;margin:3px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}a{color:#7dd3fc}.spon{color:#fbbf24;font-size:12px;letter-spacing:.1em}pre{white-space:pre-wrap;word-break:break-word}.bar{background:#b91c1c;color:#fff;padding:10px 14px;border-radius:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}.tile{background:#1d2c4a;border-radius:12px;padding:14px}.tile img{width:100%;height:auto;border-radius:8px;background:#fff}.price{font-size:22px;font-weight:700}label{display:block;margin:8px 0 2px;color:#b9c6d8}.st{font-weight:700}.st-live{color:#4ade80}.st-partial{color:#fbbf24}.st-planned{color:#93c5fd}.st-conflict{color:#f87171}.icon{width:20px;height:20px;vertical-align:-4px;margin-right:6px}</style><link rel="stylesheet" href="/gloss.css">
@@ -9,7 +9,114 @@
 <body><header><h1>Fly Book — Flyer Campaigns Playbook</h1><div class="sub">FlyStream OS · Speed Home · PulseStreet — Area 147</div>
 <nav aria-label="Fly Book menu"><select id="menuSel" aria-label="Menu"></select></nav></header>
 <!-- Ad Updates slot (top leaderboard) --><div data-tops-updates data-placement="home" data-layout="leaderboard" style="max-width:1060px;margin:14px auto;padding:0 16px"></div><main>
+<section class="card" id="flyer-search">
+  <div class="bar"><span><b>FLYER SEARCH</b> · ALL FLYER CAMPAIGNS DATABASE</span><span id="fsxCount">Loading the database…</span></div>
+  <p style="margin-top:10px">Search every flyer campaign in the system — the Fly Book originals plus the full campaign database: 65 cities, 10 plays, three doors. Every piece is print-ready (print sheet with QR) and can be sent to <b>Speed Print</b> as a print request.</p>
+  <div>
+    <input id="fsxQ" type="search" placeholder="Search — appliance, city, play, audience, hook…" aria-label="Search flyer campaigns" style="min-width:min(420px,90%)">
+    <select id="fsxDoor" aria-label="Door"><option value="">All doors</option></select>
+    <select id="fsxPlay" aria-label="Play"><option value="">All plays</option></select>
+    <select id="fsxService" aria-label="Service"><option value="">All services</option></select>
+    <select id="fsxCity" aria-label="City"><option value="">All cities</option></select>
+    <select id="fsxType" aria-label="Type"><option value="">All types</option></select>
+    <button id="fsxGo" type="button">Search</button>
+  </div>
+  <div class="grid" id="fsxResults" style="margin-top:12px"></div>
+  <div id="fsxMsg" style="margin-top:8px;color:#b9c6d8"></div>
+</section>
+<script>
+(function(){
+  var API = 'https://top-speed-service-os.vercel.app/api/v1';
+  function esc(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function $(id){ return document.getElementById(id); }
+  function fill(sel, facets){ (facets || []).forEach(function(f){ var o = document.createElement('option'); o.value = f.value; o.textContent = f.value + ' (' + f.count + ')'; sel.appendChild(o); }); }
+  function loadFacets(){
+    fetch(API + '/flyers').then(function(r){ return r.json(); }).then(function(j){
+      var d = j.data || {};
+      $('fsxCount').textContent = (d.total || 0) + ' campaigns · print-ready';
+      fill($('fsxDoor'), (d.facets || {}).door); fill($('fsxPlay'), (d.facets || {}).play);
+      fill($('fsxService'), (d.facets || {}).service); fill($('fsxCity'), (d.facets || {}).city); fill($('fsxType'), (d.facets || {}).type);
+      run();
+    }).catch(function(){ $('fsxCount').textContent = 'Database unavailable'; });
+  }
+  function run(){
+    var params = new URLSearchParams();
+    var q = $('fsxQ').value.trim(); if (q) params.set('q', q);
+    [['fsxDoor','door'],['fsxPlay','play'],['fsxService','service'],['fsxCity','city'],['fsxType','type']].forEach(function(pair){
+      var v = $(pair[0]).value; if (v) params.set(pair[1], v);
+    });
+    params.set('limit', '60');
+    $('fsxMsg').textContent = 'Searching…';
+    fetch(API + '/flyers/search?' + params.toString()).then(function(r){ return r.json(); }).then(function(j){
+      var d = j.data || {};
+      $('fsxMsg').textContent = (d.total || 0) + ' campaign' + (d.total === 1 ? '' : 's') + ' found' + (d.total > 60 ? ' — showing the first 60, refine the search to narrow it down.' : '.');
+      $('fsxResults').innerHTML = (d.results || []).map(function(p){
+        return '<div class="tile"><div><span class="chip"><b>' + esc(p.id) + '</b></span><span class="chip">' + esc(p.type || '') + ' ' + esc(p.size || '') + '</span><span class="chip">Play: ' + esc(p.play || '') + '</span></div>'
+          + '<h3 style="margin:8px 0 4px">' + esc(p.name) + '</h3>'
+          + '<div style="color:#b9c6d8;font-size:14px">' + esc(p.door || '') + ' door' + (p.service ? ' · ' + esc(p.service) : '') + (p.city ? ' · ' + esc(p.city) : '') + '</div>'
+          + '<p style="font-size:14.5px;line-height:1.5">' + esc((p.hook || '').slice(0, 220)) + '</p>'
+          + '<div style="color:#b9c6d8;font-size:13px">Audience: ' + esc(p.audience || '') + '<br>' + esc(p.facts || '') + '</div>'
+          + '<div style="margin-top:10px"><a href="' + API + '/flyers/' + encodeURIComponent(p.id) + '/print" target="_blank" rel="noopener"><button type="button">Print sheet</button></a> '
+          + '<button type="button" data-fsx-print="' + esc(p.id) + '">Send to Speed Print</button> '
+          + (p.pdf ? '<a href="' + API.replace('/api/v1','') + esc(p.pdf) + '" target="_blank" rel="noopener"><button type="button">PDF</button></a>' : '')
+          + '</div><div data-fsx-msg="' + esc(p.id) + '" style="font-size:13px;margin-top:6px"></div></div>';
+      }).join('') || '<p>No campaigns match — try fewer filters.</p>';
+      $('fsxResults').querySelectorAll('[data-fsx-print]').forEach(function(b){
+        b.addEventListener('click', function(){
+          var id = b.getAttribute('data-fsx-print');
+          var msg = document.querySelector('[data-fsx-msg="' + id + '"]');
+          var token = ''; try { token = localStorage.getItem('tsos_token') || ''; } catch (e) {}
+          if (!token){ msg.textContent = 'Staff sign-in required to send print requests — sign in, then tap again.'; msg.style.color = '#fbbf24'; return; }
+          msg.textContent = 'Sending to Speed Print…'; msg.style.color = '#b9c6d8';
+          fetch(API + '/speed-print/requests/from-fly-book/' + encodeURIComponent(id), { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }, body: JSON.stringify({ quantity: 100 }) })
+            .then(function(r){ return r.json().catch(function(){ return null; }).then(function(j){ return { ok: r.ok, j: j }; }); })
+            .then(function(res){
+              if (res.ok){ msg.textContent = 'Sent — print request created in Speed Print (SUBMITTED, awaiting human approval).'; msg.style.color = '#4ade80'; }
+              else { msg.textContent = 'Speed Print refused it: ' + ((res.j && res.j.error) || 'request failed') + ''; msg.style.color = '#f87171'; }
+            }).catch(function(){ msg.textContent = 'Could not reach Speed Print.'; msg.style.color = '#f87171'; });
+        });
+      });
+    }).catch(function(){ $('fsxMsg').textContent = 'Search failed — the database did not answer.'; });
+  }
+  var t = null;
+  $('fsxQ').addEventListener('input', function(){ clearTimeout(t); t = setTimeout(run, 350); });
+  ['fsxDoor','fsxPlay','fsxService','fsxCity','fsxType'].forEach(function(id){ $(id).addEventListener('change', run); });
+  $('fsxGo').addEventListener('click', run);
+  loadFacets();
+})();
+</script>
 
+<section class="card" id="playbook">
+  <div class="bar"><span><b>SPEED FLYER PLAYBOOK</b> · EVERY PLAY, EVERY CAMPAIGN</span><span id="pbCount"></span></div>
+  <p style="margin-top:10px">The plays are how Top Speed flyers win: each play has an objective, an audience, a distribution route and a kill/scale rule. Tap <b>See campaigns</b> to load that play into Flyer Search above.</p>
+  <div class="grid" id="pbGrid" style="margin-top:12px"></div>
+</section>
+<script>
+(function(){
+  var API = 'https://top-speed-service-os.vercel.app/api/v1';
+  function esc(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  fetch(API + '/flyers/playbook').then(function(r){ return r.json(); }).then(function(j){
+    var d = j.data || {};
+    document.getElementById('pbCount').textContent = (d.totalPlays || 0) + ' plays registered';
+    var tiles = (d.plays || []).map(function(pl){
+      return '<div class="tile"><h3 style="margin:4px 0">' + esc(pl.play) + ' Play</h3>'
+        + '<div style="color:#b9c6d8;font-size:14px;line-height:1.55"><b style="color:#eef2f7">Objective:</b> ' + esc(pl.objective || '') + '<br><b style="color:#eef2f7">Audience:</b> ' + esc(pl.audience || '') + '<br><b style="color:#eef2f7">Distribution:</b> ' + esc(pl.distribution || '') + '<br><b style="color:#eef2f7">Campaigns:</b> ' + (pl.campaigns || 0) + ' in the database</div>'
+        + '<div style="margin-top:8px"><button type="button" data-pb-play="' + esc(pl.play) + '">See campaigns</button></div></div>';
+    });
+    (d.playsWithoutPieces || []).forEach(function(pl){
+      tiles.push('<div class="tile"><h3 style="margin:4px 0">' + esc(pl.play) + ' Play</h3><div style="color:#b9c6d8;font-size:14px;line-height:1.55">Registered in the playbook — <b style="color:#fbbf24">no campaigns built yet</b>. Pepper flags this as the next campaign set to build.</div></div>');
+    });
+    document.getElementById('pbGrid').innerHTML = tiles.join('');
+    document.getElementById('pbGrid').querySelectorAll('[data-pb-play]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var sel = document.getElementById('fsxPlay');
+        if (sel){ sel.value = b.getAttribute('data-pb-play'); sel.dispatchEvent(new Event('change')); }
+        document.getElementById('flyer-search').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  }).catch(function(){ document.getElementById('pbCount').textContent = 'Playbook unavailable'; });
+})();
+</script>
 <section class="card" id="overview"><div class="bar"><span><b>TOP SPEED SERVICE OS</b> · $99 diagnostic credited / $210 flat labor · Mon–Fri 8am–7pm</span><span><a href="/super-booking" style="color:#fff">Book Service</a> · <a href="tel:+18444607038" style="color:#fff">Call (844) 460-7038</a></span></div>
 <h2><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Every print piece. One book. Zero launched.</h2>
 <p>The <b>Fly Book</b> is the flyer campaigns playbook for <a href="/flystream-os">FlyStream OS</a> and <a href="/speed-home">Speed Home</a>: all <b>14 print pieces</b> created on Dec 17 — 8 Speed Flyers, 3 Speed Hangers, 3 app flyers — registered with their campaign play, their door, their tracked QR and their street play in <a href="/pulsestreet-marketing">PulseStreet</a>. Every booking attributes in <b>Book OS</b>, the single authority. The Fly Book keeps no records of its own.</p>
@@ -75,4 +182,5 @@ get('/fly-book').then(function(j){var d=j.data;var m=d.meta;
 <script src="/tops-updates-embed.js" defer></script><!-- Ad Updates slot (footer stream) --><div data-tops-updates data-placement="footer" data-layout="footer-banner"></div>
 <!-- Streaming ads APR-20261213-040: live streaming ads on every page -->
 <div data-fly-rotation></div><script async src="https://speed-flyers-flyos.vercel.app/rotation-embed.js"></script>
+<script src="/workstation-menu.js" defer></script>
 </body></html>
