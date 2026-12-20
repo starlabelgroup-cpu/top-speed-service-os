@@ -1364,7 +1364,7 @@ input[type=file].plb-file{margin-top:5px;color:var(--muted);font-size:14px}
     <a class="btn alt" href="https://topspeedserviceos.com/book">Book a Repair</a>
     <button class="btn alt" type="button" onclick="if(window.TSOpenSpeedy){window.TSOpenSpeedy();}">Talk to Speedy</button>
   </div>
-  <section class="plt-turbo" id="pltTurboPanel" style="display:none" aria-label="Turbo AI Search results">
+  <section class="plt-turbo" id="pltTurboPanel" style="display:none" aria-label="Turbo AI results">
     <div class="plt-turbo-head">
       <span class="plt-divchip" style="cursor:default">TURBO AI SEARCH</span>
       <span class="plt-mini" id="pltTurboLoc"></span>
@@ -4031,7 +4031,7 @@ function pltHeroSearch(e){
   if(q) pltTurboSearch(q);
   return false;
 }
-/* Turbo AI Search (the Owner 2026-12-03): the hero search also runs the
+/* Turbo AI (the Owner 2026-12-03; renamed from Turbo AI Search 2026-12-19, PT-718): the hero search also runs the
    universal engine — real listings stay in the feed below; this panel
    adds the AI answer plus the categorized local index (businesses,
    services, catalog products, information) with ZIP/city location. */
@@ -4045,7 +4045,7 @@ function pltTurboSearch(q){
   plApi('/pepper-lists/search?q='+encodeURIComponent(q),{timeoutMs:25000}).then(function(j){
     pltTurboRender(j);
   }).catch(function(){
-    if(res) res.innerHTML='<p class="plt-mini">Turbo AI Search could not load just now — the listings below still match your search.</p>';
+    if(res) res.innerHTML='<p class="plt-mini">Turbo AI could not load just now — the listings below still match your search.</p>';
   });
 }
 function pltTurboRender(j){
@@ -4748,7 +4748,7 @@ function plNtUnsubscribe(){
    large "Create account" button in the hero itself (the first
    button of .plt-ctarow, below the tile rows — not only the
    top-bar .pltop button), and the band's pills overlap its
-   bottom edge (Offers lower-left, Turbo Search lower-right)
+   bottom edge (Offers lower-left, Turbo AI lower-right)
    because the at-rest stack ends ~one line too low. Lift =
    ~32px of stack compression above the ctarow inside this same
    <=760 tier: hero top padding 14px -> 8px, hero card vertical

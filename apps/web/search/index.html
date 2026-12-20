@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Turbo AI Powered Search | Top Speed Appliance</title>
+<title>Turbo AI | Top Speed Appliance</title>
 <link rel="canonical" href="https://topspeedserviceos.com/search">
-<meta name="description" content="Turbo AI Powered Search — find Top Speed Appliance services, symptom help, cities and answers with AI that understands what you mean. Refrigerator, washer, dryer, oven, dishwasher repair across 65 South Florida cities." />
+<meta name="description" content="Turbo AI — find Top Speed Appliance services, symptom help, cities and answers with AI that understands what you mean. Refrigerator, washer, dryer, oven, dishwasher repair across 65 South Florida cities." />
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
@@ -74,7 +74,7 @@ h1 .turbo{color:var(--red)}
   <nav><a href="/">Home</a><a href="/book">Book</a><a href="/speedy">Speedy AI</a><a href="tel:+18444607038">(844) 460-7038</a></nav>
 </div></div>
 <div class="wrap">
-  <h1><span class="turbo">Turbo</span> AI Powered Search</h1>
+  <h1><span class="turbo">Turbo</span> AI</h1>
   <p class="lede">Search the way you talk. Describe the problem — “fridge warm but freezer cold” — or ask a straight question, and Turbo finds the right Top Speed service, city page, or answer.</p>
   <div class="panel">
     <form class="ts-form" id="tsForm">
@@ -98,7 +98,7 @@ h1 .turbo{color:var(--red)}
     <div class="ts-recs" id="tsRecs"></div>
     <div class="ts-results" id="tsResults"></div>
   </div>
-  <p class="ts-foot">Turbo is a smart AI search engine — not a list of links. It covers Top Speed services, symptom guides, all 65 service cities, company answers, and used appliances for sale, and for anything beyond Top Speed it searches the open web and answers with sources. Muse AI is the main engine, OpenAI second — with Speedy AI recommendations on every search. Ready to book? <a href="/book">Book a repair</a> or call <a href="tel:+18444607038">(844) 460-7038</a> — Monday to Friday, 8 AM to 7 PM.</p>
+  <p class="ts-foot">Turbo is a smart AI search engine — not a list of links. It covers Top Speed services, symptom guides, all 65 service cities, company answers, and used appliances for sale, and for anything beyond Top Speed it searches the open web and answers with sources. Powered by OpenAI GPT-5 with the full Top Speed knowledge base — and Speedy AI recommendations on every search. Ready to book? <a href="/book">Book a repair</a> or call <a href="tel:+18444607038">(844) 460-7038</a> — Monday to Friday, 8 AM to 7 PM.</p>
 </div>
 <script>
 var TS_API = 'https://top-speed-service-os.vercel.app/api/v1';
@@ -152,7 +152,7 @@ function tsSearch(q, keepAnswer) {
     .then(function (res) { return res.json(); })
     .then(function (data) {
       if (!data.ok) { tsStatus.textContent = 'Search hit a problem — please try again.'; return; }
-      tsStatus.textContent = data.count + ' result' + (data.count === 1 ? '' : 's') + ' · Turbo Super Search — services, cities, FAQs, shop and more';
+      tsStatus.textContent = data.count + ' result' + (data.count === 1 ? '' : 's') + ' · Turbo AI — services, cities, FAQs, shop and more';
       tsRenderRecs(data.recommendations);
       tsRenderResults(data.results || []);
       if (!data.count) tsStatus.textContent = 'No matches — try different words, or call (844) 460-7038.';

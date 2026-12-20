@@ -1,12 +1,12 @@
 /**
- * Turbo AI Powered Search — embed widget (Owner directive 2026-11-28:
+ * Turbo AI — embed widget (renamed from Turbo AI Powered Search, Owner directive 2026-12-19, PT-718; original directive 2026-11-28:
  * "Add turbo search to all platforms, apps, websites, landing pages and
  * city pages").
  *
  * One script tag adds Turbo Search to any Top Speed surface:
  *   <script src="https://topspeedserviceos.com/turbo-search-embed.js" defer></script>
- * It renders a floating "Turbo Search" button that opens a panel wired
- * to the public Turbo Search API (search + grounded Ask with citations).
+ * It renders a floating "Turbo AI" button that opens a panel wired
+ * to the public Turbo AI API (search + grounded Ask with citations).
  * All dynamic text is rendered with textContent — no innerHTML with
  * API data. Styles are self-contained and prefixed (tsq-) so the host
  * page's CSS cannot break the widget and vice versa.
@@ -98,8 +98,8 @@
     return node;
   }
 
-  var btn = el('button', 'tsq-btn', 'Turbo Search');
-  btn.setAttribute('aria-label', 'Open Turbo AI Powered Search');
+  var btn = el('button', 'tsq-btn', 'Turbo AI');
+  btn.setAttribute('aria-label', 'Open Turbo AI');
   var panel = el('div', 'tsq-panel');
   /* On pages with a bottom action bar (flagship .stickybar / .net
      .os-stickybar), join the single float row above the bar instead of
@@ -173,16 +173,15 @@
   }, 1000);
   window.addEventListener('resize', stackAboveFloat);
   panel.setAttribute('role', 'dialog');
-  panel.setAttribute('aria-label', 'Turbo AI Powered Search');
+  panel.setAttribute('aria-label', 'Turbo AI');
 
   var head = el('div', 'tsq-head');
   var headTitle = el('b');
   headTitle.appendChild(document.createTextNode('Turbo'));
   var headSpan = el('span', null, ' AI');
   headTitle.appendChild(headSpan);
-  headTitle.appendChild(document.createTextNode(' Powered Search'));
   var closeBtn = el('button', 'tsq-close', '×');
-  closeBtn.setAttribute('aria-label', 'Close Turbo Search');
+  closeBtn.setAttribute('aria-label', 'Close Turbo AI');
   head.appendChild(headTitle);
   head.appendChild(closeBtn);
 
