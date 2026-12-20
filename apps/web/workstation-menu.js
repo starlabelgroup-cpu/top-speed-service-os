@@ -52,6 +52,8 @@
     ]],
     ['Dispatch & Service', [
       ['Book OS', '/book-os'],
+      ['Biz Alerts', '/biz-alerts'],
+      ['Book Alerts', '/book-alerts'],
       ['BookPOS', '/bookpos'],
       ['Dispatch Dash', '/dispatch-dashboard'],
       ['Setters Dash', '/service-setters-dispatch'],

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book Alerts | Top Speed Appliance</title>
+<meta name="description" content="Book Alerts — the Book OS customer alerts system: every customer alert for bookings and intakes, by text, email and app, with live channel health.">
+<style>
+body{font:16px system-ui;margin:0;background:#0b1220;color:#eef2f7}
+header{padding:18px;background:#101a2e;position:sticky;top:0;z-index:5}
+h1{margin:0;font-size:26px}.sub{color:#b9c6d8}
+main{max-width:1100px;margin:auto;padding:18px}
+.card{background:#141f36;border:1px solid #2a3a5c;border-radius:14px;padding:16px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.chan{background:#1d2c4a;border-radius:12px;padding:14px}
+.chan .n{font-size:19px;font-weight:800}
+.row{background:#1d2c4a;border-radius:10px;padding:11px 13px;margin:8px 0;line-height:1.55}
+.chip{display:inline-block;background:#101a2e;border-radius:999px;padding:4px 10px;font-size:12.5px;margin:2px 4px 2px 0}
+a{color:#7dd3fc}.ok{color:#4ade80}.warn{color:#fbbf24}
+</style><link rel="stylesheet" href="/gloss.css">
+</head>
+<body>
+<header><h1>Book Alerts</h1><div class="sub">The Book OS <b>customer</b> alerts system — every alert a customer receives for bookings and intakes, by text, email and app · Area 168 · Sister system: <a href="/biz-alerts">Biz Alerts</a></div></header>
+<main>
+<section class="card" id="signin" style="display:none"><h2 style="margin-top:0">Staff sign-in required</h2><p style="color:#b9c6d8;line-height:1.6">Book Alerts reads the staff notification engine. Sign in with a workstation account on this device, then reload.</p></section>
+<section class="card" id="channelsCard" style="display:none">
+  <h2 style="margin-top:0">Channels — live state</h2>
+  <div class="grid" id="channels"></div>
+  <div id="engine" style="color:#b9c6d8;margin-top:10px;line-height:1.6"></div>
+</section>
+<section class="card" id="catalogCard" style="display:none">
+  <h2 style="margin-top:0">Customer alert catalog</h2>
+  <div id="catalog"></div>
+</section>
+<section class="card" id="feedCard" style="display:none">
+  <h2 style="margin-top:0">Recent alert activity</h2>
+  <div id="feed"></div>
+</section>
+</main>
+<script>
+(function(){
+  var API = 'https://top-speed-service-os.vercel.app/api/v1';
+  function esc(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function $(id){ return document.getElementById(id); }
+  var token = ''; try { token = localStorage.getItem('tsos_token') || ''; } catch (e) {}
+  function get(path){ return fetch(API + path, { headers: token ? { 'Authorization': 'Bearer ' + token } : {} }).then(function(r){ if (r.status === 401 || r.status === 403) throw new Error('auth'); return r.json(); }); }
+  get('/book-alerts/overview').then(function(j){
+    var d = j.data || {};
+    $('channelsCard').style.display = ''; $('catalogCard').style.display = ''; $('feedCard').style.display = '';
+    var ch = d.channels || {};
+    $('channels').innerHTML = Object.keys(ch).map(function(k){
+      var c = ch[k] || {};
+      return '<div class="chan"><div class="n">' + esc(k.toUpperCase()) + '</div><div class="' + (c.configured ? 'ok' : 'warn') + '">' + (c.configured ? 'CONFIGURED' : 'NOT CONFIGURED') + '</div><div style="color:#b9c6d8;font-size:13.5px">Provider: ' + esc(c.provider || '—') + (c.from ? '<br>From: ' + esc(c.from) : '') + '</div></div>';
+    }).join('') || '<p>Channel health unavailable.</p>';
+    $('engine').textContent = d.engine || '';
+    $('catalog').innerHTML = (d.catalog || []).map(function(e){
+      return '<div class="row"><b>' + esc(e.event) + '</b> <span style="color:#b9c6d8">— ' + esc(e.when) + '</span><br>' + (e.channels || []).map(function(c){ return '<span class="chip">' + esc(c) + '</span>'; }).join('') + '</div>';
+    }).join('');
+    return get('/notifications?limit=15');
+  }).then(function(j){
+    if (!j) return;
+    var rows = (j.data && (j.data.notifications || j.data.items || j.data.entries || j.data)) || [];
+    if (!Array.isArray(rows)) rows = [];
+    $('feed').innerHTML = rows.length ? rows.slice(0, 15).map(function(r){
+      return '<div class="row"><span class="chip">' + esc(r.channel || '') + '</span><b>' + esc(r.template || r.event || 'alert') + '</b> <span style="color:#b9c6d8">to ' + esc(r.to || '') + ' · ' + esc(r.status || '') + '</span></div>';
+    }).join('') : '<p style="color:#b9c6d8">No alert activity recorded yet — alerts appear here as bookings and intakes fire them.</p>';
+  }).catch(function(){ $('signin').style.display = ''; });
+})();
+</script>
+<script src="/workstation-menu.js" defer></script>
+</body></html>

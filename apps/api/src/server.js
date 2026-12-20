@@ -151,6 +151,7 @@ import flyBookRouter from './routes/flyBook.js';
 import flyersRouter from './routes/flyers.js';
 import adVisualsRouter from './routes/adVisuals.js';
 import pepperPrintRouter from './routes/pepperPrint.js';
+import alertsRouter from './routes/alerts.js';
 import flyEcosystemRouter from './routes/flyEcosystem.js';
 import circleFlyersRouter from './routes/circleFlyers.js';
 import topsUpdatesRouter from './routes/topsUpdates.js';
@@ -632,6 +633,7 @@ app.use('/api/v1', flyBookRouter);
 app.use('/api/v1', flyersRouter);
 app.use('/api/v1', adVisualsRouter);
 app.use('/api/v1', pepperPrintRouter);
+app.use('/api/v1', alertsRouter);
 app.use('/api/v1', flyEcosystemRouter);
 app.use('/api/v1', circleFlyersRouter);
 // Tops Updates (Area 153): inner promotion system; staff routes are

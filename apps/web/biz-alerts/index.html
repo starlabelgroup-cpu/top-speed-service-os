@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biz Alerts | Top Speed Appliance</title>
+<meta name="description" content="Biz Alerts — the business alerts system: every intake, submission and operations alert for staff and management, by text, email and app, across all management platforms.">
+<style>
+body{font:16px system-ui;margin:0;background:#0b1220;color:#eef2f7}
+header{padding:18px;background:#101a2e;position:sticky;top:0;z-index:5}
+h1{margin:0;font-size:26px}.sub{color:#b9c6d8}
+main{max-width:1100px;margin:auto;padding:18px}
+.card{background:#141f36;border:1px solid #2a3a5c;border-radius:14px;padding:16px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:#1d2c4a;border-radius:12px;padding:14px;text-align:center}
+.stat .n{font-size:28px;font-weight:800}
+.stat .l{color:#b9c6d8;font-size:12.5px;letter-spacing:.08em}
+.chan{background:#1d2c4a;border-radius:12px;padding:14px}
+.chan .n{font-size:19px;font-weight:800}
+.row{background:#1d2c4a;border-radius:10px;padding:11px 13px;margin:8px 0;line-height:1.55}
+.chip{display:inline-block;background:#101a2e;border-radius:999px;padding:4px 10px;font-size:12.5px;margin:2px 4px 2px 0}
+a{color:#7dd3fc}.ok{color:#4ade80}.warn{color:#fbbf24}
+</style><link rel="stylesheet" href="/gloss.css">
+</head>
+<body>
+<header><h1>Biz Alerts</h1><div class="sub">The <b>business</b> alerts system — every intake, submission and operations alert for staff &amp; management, by text, email and app, in all management platforms · Area 169 · Sister system: <a href="/book-alerts">Book Alerts</a></div></header>
+<main>
+<section class="card" id="signin" style="display:none"><h2 style="margin-top:0">Staff sign-in required</h2><p style="color:#b9c6d8;line-height:1.6">Biz Alerts reads the staff notification engine. Sign in with a workstation account on this device, then reload.</p></section>
+<section class="card" id="summaryCard" style="display:none">
+  <h2 style="margin-top:0">Alert picture</h2>
+  <div class="grid" id="summary"></div>
+</section>
+<section class="card" id="feedCard" style="display:none">
+  <h2 style="margin-top:0">Live business alert feed</h2>
+  <div id="feed"></div>
+</section>
+<section class="card" id="channelsCard" style="display:none">
+  <h2 style="margin-top:0">Channels — live state</h2>
+  <div class="grid" id="channels" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))"></div>
+</section>
+<section class="card" id="catalogCard" style="display:none">
+  <h2 style="margin-top:0">Business alert catalog</h2>
+  <div id="catalog"></div>
+</section>
+</main>
+<script>
+(function(){
+  var API = 'https://top-speed-service-os.vercel.app/api/v1';
+  function esc(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function $(id){ return document.getElementById(id); }
+  var token = ''; try { token = localStorage.getItem('tsos_token') || ''; } catch (e) {}
+  function get(path){ return fetch(API + path, { headers: token ? { 'Authorization': 'Bearer ' + token } : {} }).then(function(r){ if (r.status === 401 || r.status === 403) throw new Error('auth'); return r.json(); }); }
+  function stat(n, l){ return '<div class="stat"><div class="n">' + esc(n) + '</div><div class="l">' + esc(l) + '</div></div>'; }
+  get('/biz-alerts/overview').then(function(j){
+    var d = j.data || {};
+    ['summaryCard','feedCard','channelsCard','catalogCard'].forEach(function(id){ $(id).style.display = ''; });
+    var ch = d.channels || {};
+    $('channels').innerHTML = Object.keys(ch).map(function(k){
+      var c = ch[k] || {};
+      return '<div class="chan"><div class="n">' + esc(k.toUpperCase()) + '</div><div class="' + (c.configured ? 'ok' : 'warn') + '">' + (c.configured ? 'CONFIGURED' : 'NOT CONFIGURED') + '</div><div style="color:#b9c6d8;font-size:13.5px">Provider: ' + esc(c.provider || '—') + '</div></div>';
+    }).join('') || '<p>Channel health unavailable.</p>';
+    $('catalog').innerHTML = (d.catalog || []).map(function(e){
+      return '<div class="row"><b>' + esc(e.event) + '</b> <span style="color:#b9c6d8">— ' + esc(e.when) + '</span><br>' + (e.channels || []).map(function(c){ return '<span class="chip">' + esc(c) + '</span>'; }).join('') + '</div>';
+    }).join('');
+    return Promise.all([get('/notifications/summary').catch(function(){ return null; }), get('/notifications?limit=25').catch(function(){ return null; })]);
+  }).then(function(res){
+    if (!res) return;
+    var sum = (res[0] && res[0].data) || {};
+    var nums = Object.keys(sum).filter(function(k){ return typeof sum[k] === 'number'; }).slice(0, 6);
+    $('summary').innerHTML = nums.length ? nums.map(function(k){ return stat(sum[k], k.replace(/_/g, ' ').toUpperCase()); }).join('') : '<p style="color:#b9c6d8">Summary unavailable from the engine right now.</p>';
+    var j = res[1];
+    var rows = (j && j.data && (j.data.notifications || j.data.items || j.data.entries || j.data)) || [];
+    if (!Array.isArray(rows)) rows = [];
+    $('feed').innerHTML = rows.length ? rows.slice(0, 25).map(function(r){
+      return '<div class="row"><span class="chip">' + esc(r.channel || '') + '</span><b>' + esc(r.template || r.event || 'alert') + '</b> <span style="color:#b9c6d8">to ' + esc(r.to || '') + ' · ' + esc(r.status || '') + '</span></div>';
+    }).join('') : '<p style="color:#b9c6d8">No alerts yet — the feed fills as intakes and submissions land.</p>';
+  }).catch(function(){ $('signin').style.display = ''; });
+})();
+</script>
+<script src="/workstation-menu.js" defer></script>
+</body></html>
