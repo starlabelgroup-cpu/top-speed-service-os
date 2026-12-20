@@ -49,11 +49,15 @@
     var w = el.offsetWidth || 120, h = el.offsetHeight || 44;
     x = clamp(x, 0, Math.max(0, window.innerWidth - w));
     y = clamp(y, 0, Math.max(0, window.innerHeight - h));
-    el.style.left = x + 'px';
-    el.style.top = y + 'px';
-    el.style.right = 'auto';
-    el.style.bottom = 'auto';
-    el.style.transform = 'none';
+    /* !important so no dock rule or late layout pass can re-pin an edge
+       and stretch the pill between two anchors (seen in the first drag
+       test: top moved, bottom stayed, pill stretched). */
+    el.style.setProperty('left', x + 'px', 'important');
+    el.style.setProperty('top', y + 'px', 'important');
+    el.style.setProperty('right', 'auto', 'important');
+    el.style.setProperty('bottom', 'auto', 'important');
+    el.style.setProperty('transform', 'none', 'important');
+    el.style.setProperty('height', 'auto', 'important');
     el.classList.add('ts-moved');
   }
 
@@ -86,6 +90,10 @@
       if (wasDrag) {
         var r = el.getBoundingClientRect();
         save(key, r.left, r.top);
+        /* Re-assert the dropped position after any late layout pass. */
+        var fx = r.left, fy = r.top;
+        requestAnimationFrame(function () { applyPos(el, fx, fy); });
+        setTimeout(function () { applyPos(el, fx, fy); }, 80);
         /* Swallow the click that follows a drag so the control does not
            also open. Capture phase on document fires before the pill's
            own click handler. */
