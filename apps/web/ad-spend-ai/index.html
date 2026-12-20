@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ad Spend AI — Top Speed Service OS</title>
+<meta name="description" content="Ad Spend AI: spend intelligence over the Top Speed ads system — channel states, waste findings, break-even math, methods and strategies. Recommends only; spend decisions stay with the Owner.">
+<style>
+  body { margin:0; background:#0b1220; color:#eef2f7; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  .wrap { max-width:1060px; margin:0 auto; padding:22px 16px 60px; }
+  h1 { font-size:27px; margin:6px 0 4px; } h2 { font-size:19px; margin:0 0 10px; }
+  .sub { color:#b9c6d8; line-height:1.55; margin:0 0 14px; }
+  .card { background:#101a2e; border:1px solid #2a3a5c; border-radius:14px; padding:16px; margin:14px 0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:12px; }
+  .pill { display:inline-block; border-radius:999px; padding:2px 10px; font-size:12px; font-weight:700; background:#1d2c4a; color:#cfe0ff; }
+  .high { background:#7f1d1d; color:#fecaca; } .medium { background:#713f12; color:#fde68a; } .low { background:#1e3a5f; color:#bfdbfe; }
+  button, .btn { background:#7c3aed; color:#fff; border:0; border-radius:999px; padding:9px 16px; font-weight:700; cursor:pointer; text-decoration:none; display:inline-block; }
+  .ghost { background:#1d2c4a; border:1px solid #3b5480; color:#fff; border-radius:999px; padding:8px 14px; font-weight:600; text-decoration:none; display:inline-block; }
+  input { background:#1d2c4a; color:#fff; border:1px solid #3b5480; border-radius:9px; padding:9px 12px; width:110px; }
+  .muted { color:#8496AC; font-size:13px; }
+  a { color:#7dd3fc; }
+  table { width:100%; border-collapse:collapse; font-size:14.5px; }
+  td, th { padding:7px 8px; border-bottom:1px solid #22345a; text-align:left; vertical-align:top; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="muted">TOP SPEED SERVICE OS · MARKETING &amp; GROWTH · AREA 170</div>
+  <h1>Ad Spend AI</h1>
+  <p class="sub">The spend intelligence layer over the whole Top Speed ads system. Every channel's state in one register, waste and blocker findings computed on the locked price book, break-even acquisition math, and the methods &amp; strategies for Google, Facebook, and all ad spend. <b>Recommends only</b> — this system never changes a budget, a bid, a campaign state, or a toggle. Spend decisions stay with Ramone.</p>
+
+  <div id="gate" class="card">
+    <h2>Staff sign-in required</h2>
+    <p class="sub" style="margin:0">Ad Spend AI reads through the Service OS staff gate. Sign in on the workstation, then reload this page.</p>
+  </div>
+
+  <div id="app" hidden>
+    <section class="card"><h2>Channel register</h2><div class="grid" id="channels"></div></section>
+    <section class="card"><h2>Findings — waste, blockers, blind spots</h2><div id="findings"></div></section>
+    <section class="card"><h2>Ranked recommendations</h2><div id="recos"></div></section>
+    <section class="card"><h2>Break-even calculator</h2>
+      <p class="sub">Locked residential job value: $99 diagnostic + $210 flat labor = <b>$309</b>. Your maximum cost per booked job at a given close rate:</p>
+      <label>Close rate % <input id="beRate" type="number" value="30" min="1" max="100"></label>
+      <span id="beOut" style="margin-left:12px;font-weight:700"></span>
+      <div id="beTable" style="margin-top:10px"></div>
+    </section>
+    <section class="card"><h2>Methods of operations</h2><div id="methods"></div></section>
+    <section class="card"><h2>Strategies — Google, Facebook, everywhere</h2><div id="strategies"></div></section>
+    <section class="card"><h2>The ads system</h2><div id="links"></div></section>
+  </div>
+</div>
+
+<script>
+(function(){
+  var API = 'https://top-speed-service-os.vercel.app/api/v1';
+  function esc(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function token(){ try { return localStorage.getItem('tsos_token') || ''; } catch (e) { return ''; } }
+  function get(p){ return fetch(API + p, { headers: { 'Authorization': 'Bearer ' + token() } }).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  var t = token(); if (!t) return;
+  Promise.all([get('/ad-spend-ai/overview'), get('/ad-spend-ai/strategies')]).then(function(res){
+    var d = res[0].data, st = res[1].data;
+    document.getElementById('gate').hidden = true;
+    document.getElementById('app').hidden = false;
+    document.getElementById('channels').innerHTML = d.channels.map(function(c){
+      return '<div style="background:#0d1730;border:1px solid #22345a;border-radius:12px;padding:12px">'
+        + '<b>' + esc(c.name) + '</b> <span class="pill">' + esc(c.kind) + '</span>'
+        + '<div style="margin-top:6px"><span class="pill">' + esc(c.state) + '</span></div>'
+        + '<div style="color:#b9c6d8;font-size:14px;line-height:1.55;margin-top:8px">' + esc(c.stateLabel) + '</div>'
+        + '<div class="muted" style="margin-top:6px">' + esc(c.delivery) + '<br>' + esc(c.feed) + '</div></div>';
+    }).join('');
+    document.getElementById('findings').innerHTML = d.findings.map(function(f){
+      return '<div style="padding:10px 0;border-bottom:1px solid #22345a"><span class="pill ' + esc(f.severity) + '">' + esc(f.severity.toUpperCase()) + '</span> <b>' + esc(f.title) + '</b>'
+        + '<div style="color:#b9c6d8;line-height:1.6;margin-top:5px">' + esc(f.detail) + (f.math ? '<br><b style="color:#eef2f7">' + esc(f.math) + '</b>' : '') + '</div></div>';
+    }).join('');
+    document.getElementById('recos').innerHTML = d.recommendations.map(function(r){
+      return '<div style="padding:8px 0;border-bottom:1px solid #22345a"><b>#' + r.rank + ' ' + esc(r.title) + '</b>'
+        + '<div class="muted">Owner: ' + esc(r.owner) + ' · Gate: ' + esc(r.gate) + '</div>'
+        + '<div style="color:#b9c6d8;line-height:1.55">' + esc(r.why) + '</div></div>';
+    }).join('');
+    function be(){
+      var rate = Math.max(1, Math.min(100, Number(document.getElementById('beRate').value || 30))) / 100;
+      document.getElementById('beOut').textContent = 'Max CAC: $' + (309 * rate).toFixed(2) + ' per booked job';
+    }
+    document.getElementById('beRate').addEventListener('input', be); be();
+    document.getElementById('beTable').innerHTML = '<table><tr><th>Close rate</th><th>Max CAC (residential $309)</th><th>Max CAC (property mgr $230)</th></tr>'
+      + d.breakEven.table.map(function(r){ return '<tr><td>' + Math.round(r.closeRate * 100) + '%</td><td>$' + r.maxCAC.toFixed(2) + '</td><td>$' + (230 * r.closeRate).toFixed(2) + '</td></tr>'; }).join('') + '</table>'
+      + '<p class="muted">' + esc(d.breakEven.formula) + '</p>';
+    document.getElementById('methods').innerHTML = st.methods.map(function(m){
+      return '<div style="padding:10px 0;border-bottom:1px solid #22345a"><b>' + esc(m.id) + ' — ' + esc(m.name) + '</b> <span class="pill">' + esc(m.scope) + '</span>'
+        + '<div style="color:#b9c6d8;line-height:1.6;margin-top:5px">' + esc(m.rule) + '</div>'
+        + '<div class="muted">' + m.steps.map(esc).join(' · ') + '</div></div>';
+    }).join('');
+    document.getElementById('strategies').innerHTML = st.strategies.map(function(g){
+      return '<div style="padding:10px 0;border-bottom:1px solid #22345a"><b>' + esc(g.id) + ' — ' + esc(g.name) + '</b> <span class="pill">' + esc(g.channel) + '</span> <span class="pill">' + esc(g.status) + '</span>'
+        + '<div style="color:#b9c6d8;line-height:1.6;margin-top:5px">' + esc(g.method) + '</div>'
+        + '<div class="muted">Gate: ' + esc(g.gate) + '<br>KPI: ' + esc(g.kpi) + '<br>Kill/Scale: ' + esc(g.killScale) + '</div></div>';
+    }).join('');
+    document.getElementById('links').innerHTML = d.adsSystemLinks.map(function(l){ return '<a class="ghost" style="margin:0 8px 8px 0" href="' + esc(l.href) + '">' + esc(l.name) + '</a>'; }).join('');
+  }).catch(function(){ /* gate stays visible */ });
+})();
+</script>
+<script src="/workstation-menu.js" defer></script>
+</body>
+</html>

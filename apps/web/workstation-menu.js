@@ -75,6 +75,7 @@
       ['Marketing OS', '/marketing-os'],
       ['Flyer Search — Fly Book', '/fly-book'],
       ['Fly Ecosystem', '/fly-ecosystem'],
+      ['Ad Spend AI', '/ad-spend-ai'],
       ['Pepper Print Agent', '/pepper-print'],
       ['Ad Visuals Library', '/ad-visuals'],
       ['Ads Super System', '/ads-super-system'],

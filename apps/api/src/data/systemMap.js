@@ -2149,6 +2149,18 @@ export const SYSTEM_MAP_AREAS = [
     keywords: ['biz alerts', 'business alerts', 'intake alerts', 'submission alerts'],
   },
   {
+    id: 'ad-spend-ai',
+    name: 'Ad Spend AI (Area 170)',
+    group: 'Marketing & Growth',
+    location: 'topspeedserviceos.com/ad-spend-ai · API /api/v1/ad-spend-ai',
+    url: 'https://topspeedserviceos.com/ad-spend-ai',
+    purpose: 'Ad Spend AI — the spend intelligence layer over the whole Top Speed ads system (Owner directive 2026-12-19, PT-727/728): every ad channel state in one register, waste and blocker findings computed on the locked price book, break-even CAC ceilings, and the methods of operations + strategies for Google, Facebook, and all ad spend everywhere. Recommends only — it never changes a budget, bid, campaign state, or toggle; spend decisions stay with the Owner.',
+    access: 'Staff (workstation roles)',
+    actions: ['Read channel states and findings', 'Work the ranked recommendations', 'Run the methods and strategies register'],
+    related: ['ad-updates-os', 'super-ads', 'fly-ecosystem', 'flyers'],
+    keywords: ['ad spend', 'spend ai', 'google ads strategy', 'facebook ads strategy', 'cac', 'budget intelligence'],
+  },
+  {
     id: 'tops-updates',
     name: 'Tops Updates — Inner Promotions (Area 153)',
     group: 'Marketing & Growth',
