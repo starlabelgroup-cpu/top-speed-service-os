@@ -176,6 +176,7 @@
       '.tsiq-accept{background:#E94E5C;border:1px solid #E94E5C;color:#FFFFFF}',
       '.tsiq-decline{background:transparent;border:1px solid rgba(245,247,251,.45);color:#F5F7FB}',
       '.tsiq-footlink{display:inline-block;margin-top:10px;font-size:13px;color:inherit;text-decoration:underline;cursor:pointer}',
+      '.tsiq-footwrap{white-space:nowrap}',
     ].join('');
     document.head.appendChild(style);
   }
@@ -230,8 +231,10 @@
       showBar();
       if (barEl) barEl.scrollIntoView();
     });
-    host.appendChild(el('span', 'tsiq-footsep', ' \u00b7 '));
-    host.appendChild(link);
+    var wrap = el('span', 'tsiq-footwrap', '');
+    wrap.appendChild(el('span', 'tsiq-footsep', ' \u00b7 '));
+    wrap.appendChild(link);
+    host.appendChild(wrap);
   }
 
   window.TSOSIntelligenceConsent = {
