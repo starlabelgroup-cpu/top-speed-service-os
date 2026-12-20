@@ -117,6 +117,25 @@
   }).catch(function(){ document.getElementById('pbCount').textContent = 'Playbook unavailable'; });
 })();
 </script>
+<section class="card" id="channels">
+  <div class="bar"><span><b>DISTRIBUTION CHANNELS</b> · ONE ECOSYSTEM</span><span>Print → streets → screens</span></div>
+  <p style="margin-top:10px">Every campaign in this database flows through the same channels: <b>Speed Print</b> produces it, <b>Circle Flyers</b> distributes it in the field, <b>PulseStreet</b> places it on the street, and <b>Top Speed Everywhere</b> carries it onto partner screens. Live states below come from each channel's own register — nothing is dressed up.</p>
+  <div class="grid" id="chGrid" style="margin-top:12px"></div>
+  <p style="margin-top:10px">See the whole picture: <a href="/fly-ecosystem">Fly Ecosystem</a> · Manage printing: <a href="/pepper-print">Pepper Print Agent</a></p>
+</section>
+<script>
+(function(){
+  var API = 'https://top-speed-service-os.vercel.app/api/v1';
+  function esc(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  fetch(API + '/flyers/channels').then(function(r){ return r.json(); }).then(function(j){
+    var list = (j.data && j.data.channels) || [];
+    document.getElementById('chGrid').innerHTML = list.map(function(c){
+      var counts = Object.keys(c.counts || {}).slice(0, 5).map(function(k){ return '<span class="chip">' + esc(k) + ': ' + esc(c.counts[k]) + '</span>'; }).join('');
+      return '<div class="tile"><h3 style="margin:4px 0">' + esc(c.name) + '</h3><div style="color:#b9c6d8;font-size:14px;line-height:1.55">' + esc(c.role) + '<br>Status: ' + esc(c.status) + '</div><div style="margin-top:6px">' + counts + '</div><div style="margin-top:8px"><a href="' + esc(c.console) + '"><button type="button">Open ' + esc(c.name) + '</button></a></div></div>';
+    }).join('');
+  }).catch(function(){ document.getElementById('chGrid').innerHTML = '<p>Channels unavailable.</p>'; });
+})();
+</script>
 <section class="card" id="overview"><div class="bar"><span><b>TOP SPEED SERVICE OS</b> · $99 diagnostic credited / $210 flat labor · Mon–Fri 8am–7pm</span><span><a href="/super-booking" style="color:#fff">Book Service</a> · <a href="tel:+18444607038" style="color:#fff">Call (844) 460-7038</a></span></div>
 <h2><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Every print piece. One book. Zero launched.</h2>
 <p>The <b>Fly Book</b> is the flyer campaigns playbook for <a href="/flystream-os">FlyStream OS</a> and <a href="/speed-home">Speed Home</a>: all <b>14 print pieces</b> created on Dec 17 — 8 Speed Flyers, 3 Speed Hangers, 3 app flyers — registered with their campaign play, their door, their tracked QR and their street play in <a href="/pulsestreet-marketing">PulseStreet</a>. Every booking attributes in <b>Book OS</b>, the single authority. The Fly Book keeps no records of its own.</p>

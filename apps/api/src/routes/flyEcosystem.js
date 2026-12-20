@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { FLY_BOOK } from '../data/flyBook.js';
 import { FLYER_CAMPAIGNS, FLYER_META } from '../data/flyerCampaigns.js';
 import { AD_VISUALS } from '../data/adVisuals.js';
+import { CIRCLE_FLYERS } from '../data/circleFlyers.js';
 
 /**
  * Fly Ecosystem — ONE ecosystem for the whole flyer/print family
@@ -76,11 +77,12 @@ router.get('/fly-ecosystem/overview', (req, res) => {
         { id: 'residential', name: 'Residential Door', detail: 'Homeowners — flyers, hangers, city campaigns', campaigns: byDoor['Residential'] || 0 },
         { id: 'property-manager', name: 'Property Manager Door', detail: 'Property managers & HOAs — PM rate card on every piece', campaigns: byDoor['Property Manager'] || 0 },
         { id: 'commercial', name: 'Commercial Door', detail: 'Businesses & facilities — written quote first', campaigns: byDoor['Commercial'] || 0 },
-        { id: 'circle-flyers', name: 'Circle Flyers', area: 152, detail: 'Field marketing & flyer distribution division', console: '/circle-flyers', campaigns: null },
-        { id: 'pulsestreet', name: 'PulseStreet', area: 141, detail: 'Street placements from the Fly Book register', console: '/pulsestream', campaigns: (ps.entries || []).length || (ps.counts && ps.counts.entries) || 0 },
+        { id: 'circle-flyers', name: 'Circle Flyers', area: 152, detail: 'Field marketing & flyer distribution division — ' + (((CIRCLE_FLYERS || {}).meta || {}).status || ''), console: '/circle-flyers', campaigns: (((CIRCLE_FLYERS || {}).meta || {}).counts || {}).campaignsRegisteredNotLaunched || 0 },
+        { id: 'pulsestreet', name: 'PulseStreet', area: 141, detail: 'Street placements network — placements live: ' + (((ps.counts || {}).placementsLive) || 0) + ', partners: ' + (((ps.counts || {}).partners) || 0), console: '/pulsestreet', campaigns: (ps.entries || []).length || (ps.counts && ps.counts.entries) || 0 },
+        { id: 'everywhere', name: 'Top Speed Everywhere', area: null, detail: 'The Everywhere network — partner screens, displays and moderated records carry Top Speed flyers and ads beyond print', console: '/everywhere', campaigns: null },
         { id: 'flystream', name: 'FlyStream', detail: 'Live streaming of the flyer/ad rotation on customer platforms', console: '/flystream-os', campaigns: null },
       ],
-      flow: 'Campaign created in Fly Book → print-ready sheet (QR) → Speed Print request (human approval) → production job → Circle Flyers / PulseStreet distribution → scans attribute in Book OS',
+      flow: 'Campaign created in Fly Book → print-ready sheet (QR) → Speed Print request (human approval) → production job → Circle Flyers field distribution + PulseStreet placements + Top Speed Everywhere screens → scans and bookings attribute in Book OS',
       printed: FLYER_META.printed, distributed: FLYER_META.distributed, spend: FLYER_META.spend,
       generatedAt: new Date().toISOString(),
     },

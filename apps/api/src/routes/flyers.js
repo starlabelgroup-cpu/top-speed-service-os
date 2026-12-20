@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { FLYER_CAMPAIGNS, FLYER_META } from '../data/flyerCampaigns.js';
 import { FLY_BOOK } from '../data/flyBook.js';
+import { CIRCLE_FLYERS } from '../data/circleFlyers.js';
 import { QR_LIB_JS } from '../assets/qrLib.js';
 
 /**
@@ -96,6 +97,22 @@ router.get('/flyers/playbook', (req, res) => {
     play: name, campaigns: counts[name] || 0, status: (counts[name] || 0) > 0 ? 'Campaigns live in the database' : 'Registered in the playbook — no campaigns built yet',
   }));
   res.json({ data: { name: 'Speed Flyer Playbook', plays, playsWithoutPieces: without, totalPlays: plays.length + without.length } });
+});
+
+router.get('/flyers/channels', (req, res) => {
+  const cf = (CIRCLE_FLYERS && CIRCLE_FLYERS.meta) || {};
+  const ps = (FLY_BOOK && FLY_BOOK.pulsestreet) || {};
+  res.json({
+    data: {
+      name: 'Flyer distribution channels',
+      channels: [
+        { id: 'speed-print', name: 'Speed Print', role: 'Print production', status: 'LIVE — human approvals', counts: { producibleCampaigns: FLYER_CAMPAIGNS.length }, console: '/speed-print' },
+        { id: 'circle-flyers', name: 'Circle Flyers', role: 'Field distribution division', status: cf.status || 'REGISTERED', counts: cf.counts || {}, console: '/circle-flyers' },
+        { id: 'pulsestreet', name: 'PulseStreet', role: 'Street placements', status: 'REGISTERED — placements live: ' + (((ps.counts || {}).placementsLive) || 0), counts: ps.counts || {}, console: '/pulsestreet' },
+        { id: 'everywhere', name: 'Top Speed Everywhere', role: 'Partner screens & displays network', status: 'LIVE — staff workspace (partners, records, channels)', counts: {}, console: '/everywhere' },
+      ],
+    },
+  });
 });
 
 router.get('/flyers/:id', (req, res) => {
