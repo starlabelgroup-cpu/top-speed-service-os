@@ -7,6 +7,94 @@
   "outputDirectory": ".",
   "redirects": [
     {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "applianceconnectpro.com"
+        }
+      ],
+      "destination": "/doors/applianceconnectpro/robots.txt",
+      "permanent": false
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "applianceconnectpro.com"
+        }
+      ],
+      "destination": "/doors/applianceconnectpro/sitemap.xml",
+      "permanent": false
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.applianceconnectpro.com"
+        }
+      ],
+      "destination": "/doors/applianceconnectpro/robots.txt",
+      "permanent": false
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.applianceconnectpro.com"
+        }
+      ],
+      "destination": "/doors/applianceconnectpro/sitemap.xml",
+      "permanent": false
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "topspeedapplianceservice.com"
+        }
+      ],
+      "destination": "/doors/topspeedapplianceservice/robots.txt",
+      "permanent": false
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "topspeedapplianceservice.com"
+        }
+      ],
+      "destination": "/doors/topspeedapplianceservice/sitemap.xml",
+      "permanent": false
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.topspeedapplianceservice.com"
+        }
+      ],
+      "destination": "/doors/topspeedapplianceservice/robots.txt",
+      "permanent": false
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.topspeedapplianceservice.com"
+        }
+      ],
+      "destination": "/doors/topspeedapplianceservice/sitemap.xml",
+      "permanent": false
+    },
+    {
       "source": "/manifest.webmanifest",
       "has": [
         {
@@ -1794,86 +1882,6 @@
     }
   ],
   "rewrites": [
-    {
-      "source": "/robots.txt",
-      "has": [
-        {
-          "type": "host",
-          "value": "applianceconnectpro.com"
-        }
-      ],
-      "destination": "/doors/applianceconnectpro/robots.txt"
-    },
-    {
-      "source": "/sitemap.xml",
-      "has": [
-        {
-          "type": "host",
-          "value": "applianceconnectpro.com"
-        }
-      ],
-      "destination": "/doors/applianceconnectpro/sitemap.xml"
-    },
-    {
-      "source": "/robots.txt",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.applianceconnectpro.com"
-        }
-      ],
-      "destination": "/doors/applianceconnectpro/robots.txt"
-    },
-    {
-      "source": "/sitemap.xml",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.applianceconnectpro.com"
-        }
-      ],
-      "destination": "/doors/applianceconnectpro/sitemap.xml"
-    },
-    {
-      "source": "/robots.txt",
-      "has": [
-        {
-          "type": "host",
-          "value": "topspeedapplianceservice.com"
-        }
-      ],
-      "destination": "/doors/topspeedapplianceservice/robots.txt"
-    },
-    {
-      "source": "/sitemap.xml",
-      "has": [
-        {
-          "type": "host",
-          "value": "topspeedapplianceservice.com"
-        }
-      ],
-      "destination": "/doors/topspeedapplianceservice/sitemap.xml"
-    },
-    {
-      "source": "/robots.txt",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.topspeedapplianceservice.com"
-        }
-      ],
-      "destination": "/doors/topspeedapplianceservice/robots.txt"
-    },
-    {
-      "source": "/sitemap.xml",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.topspeedapplianceservice.com"
-        }
-      ],
-      "destination": "/doors/topspeedapplianceservice/sitemap.xml"
-    },
     {
       "source": "/review/:ref",
       "destination": "https://top-speed-service-os.vercel.app/api/v1/speed-reviews/go/:ref"

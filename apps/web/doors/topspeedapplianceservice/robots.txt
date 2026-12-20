@@ -837,4 +837,4 @@ Disallow: /academy/
 Disallow: /parts$
 Disallow: /notifications$
 
-Sitemap: https://topspeedapplianceservice.com/sitemap.xml
+Sitemap: https://topspeedapplianceservice.com/doors/topspeedapplianceservice/sitemap.xml
