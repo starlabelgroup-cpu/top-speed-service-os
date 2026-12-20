@@ -37,6 +37,11 @@ a{color:#7dd3fc}
   <h2 style="margin-top:0">Production jobs</h2>
   <div id="jobs"></div>
 </section>
+<section class="card" id="brandCard" style="display:none">
+  <h2 style="margin-top:0">Internal branding <span style="color:#8496AC;font-size:14px">— Speed Print's branding arm: brands, templates, assets, uniforms, vehicles</span></h2>
+  <div class="grid" id="brandStats"></div>
+  <div id="brandLists" style="margin-top:8px"></div>
+</section>
 <section class="card" id="invCard" style="display:none">
   <h2 style="margin-top:0">Inventory watch</h2>
   <div id="inventory"></div>
@@ -79,6 +84,29 @@ a{color:#7dd3fc}
         });
       });
     }).catch(function(){});
+    function listCount(path, keys){
+      return get(path).then(function(j){
+        var d = j.data || {};
+        var rows = null;
+        keys.forEach(function(k){ if (Array.isArray(d[k])) rows = d[k]; });
+        if (!rows && Array.isArray(d)) rows = d;
+        return rows || [];
+      }).catch(function(){ return null; });
+    }
+    Promise.all([
+      listCount('/speed-print/brands', ['brands', 'items']),
+      listCount('/speed-print/templates', ['templates', 'items']),
+      listCount('/speed-print/assets', ['assets', 'items']),
+      listCount('/speed-print/uniform-issues', ['issues', 'items', 'uniformIssues']),
+      listCount('/speed-print/vehicles', ['vehicles', 'items']),
+    ]).then(function(res){
+      if (res.every(function(x){ return x === null; })) return;
+      $('brandCard').style.display = '';
+      var labels = ['BRANDS', 'TEMPLATES (incl. all Fly Book campaigns)', 'ASSETS', 'UNIFORM ISSUES', 'VEHICLES'];
+      $('brandStats').innerHTML = res.map(function(rows, i){ return stat(rows ? rows.length : '—', labels[i]); }).join('');
+      var tpl = res[1] || [];
+      $('brandLists').innerHTML = tpl.length ? '<div style="color:#b9c6d8;font-size:14px">Newest templates: ' + tpl.slice(0, 6).map(function(t){ return esc(t.name || t.id); }).join(' · ') + '</div>' : '';
+    });
     get('/speed-print/jobs').then(function(j){
       var rows = (j.data && (j.data.jobs || j.data.items || j.data)) || [];
       if (!Array.isArray(rows)) rows = [];

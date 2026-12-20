@@ -55,7 +55,7 @@ router.get('/fly-ecosystem/overview', (req, res) => {
           counts: {},
         },
         {
-          id: 'speed-print', name: 'Speed Print', area: 151, role: 'Print production: requests, jobs, inventory, vendors',
+          id: 'speed-print', name: 'Speed Print', area: 151, role: 'Internal Branding & Print Production Operations: brands, templates, assets, uniforms, vehicles, print requests, jobs, inventory, vendors',
           console: '/speed-print', api: '/api/v1/speed-print/dashboard',
           status: 'LIVE — approvals human, recorded',
           counts: { produciblePieces: FLYER_META.total },
