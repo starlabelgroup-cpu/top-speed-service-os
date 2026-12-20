@@ -1,4 +1,4 @@
-// TurboFind — discovery layer over the one Service OS (the Owner, 2026-12-11:
+// Turbo AI (Discovery) — the discovery layer formerly named TurboFind, over the one Service OS (the Owner, 2026-12-11; renamed 2026-12-19, PT-718:
 // "build all ... If I search I should find what I want").
 // Public: GET /turbofind/search — read-only aggregator over EXISTING
 //   sources only (Turbo Search corpus, live listings catalog, city/service
@@ -32,8 +32,8 @@ const PHONE = '(844) 460-7038';
 export const TURBOFIND_CATEGORIES = ['Business','Manufacturing','Suppliers','Retail','Home services','Technology','Software','Agriculture','Logistics','Advertising','Finance','Real estate','Healthcare','Education','Media','Government','Research','Opportunities','Marketplaces','Open data'];
 const V = (name, status, data, gate) => ({ name, status, data, gate: gate || null });
 export const TURBOFIND_VIEWS = [
-  V('TurboFind OS','REAL','Console shell: views, coverage rings, source counts'),
-  V('Web','REAL','Turbo Search corpus (public docs)','External web index gated: crawler egress isolation'),
+  V('Turbo AI Discovery','REAL','Console shell: views, coverage rings, source counts'),
+  V('Web','REAL','Turbo AI Search corpus (public docs)','External web index gated: crawler egress isolation'),
   V('Deep','REAL','Corpus long-tail keyword results; no popularity claims'),
   V('Atlas','REAL','65 published cities / 131 landing pages / 12 covered cities'),
   V('Business','REAL','Live listings + Pepper Lists businesses'),
@@ -41,7 +41,7 @@ export const TURBOFIND_VIEWS = [
   V('Factory','GATED','No real manufacturer records yet','Gated external index (TurboShield egress isolation first)'),
   V('Supply','GATED','Parts divisions manual-access (Marcone/Encompass); parts detail staff-only','No live supplier API'),
   V('Tech','REAL','Own platforms in corpus/knowledge'),
-  V('API','REAL','Own documented APIs (Turbo Search, TurboFind)','External API catalog gated'),
+  V('API','REAL','Own documented APIs (Turbo AI Search, Turbo AI Discovery)','External API catalog gated'),
   V('Software','REAL','Own software surfaces in corpus/knowledge'),
   V('Market','REAL','Pepper Lists real listings + catalog feed'),
   V('Partner','REAL','Partner Network pilot framing','Outreach gated: lawyer review + city BTR + written contract'),
@@ -148,8 +148,8 @@ async function aggregate(q, opts={}) {
     const out = await turboSearch(q, { limit: 25 });
     corpus = out;
     const pub = (out.results||[]).filter((r)=>{ if (r.type==='part') { partsHeld++; return false; } return (r.kwScore||0)>0; });
-    addGroup('turbo-search-corpus','Turbo Search corpus', corpusTotal, pub.slice(0,10).map((r)=>card({ title:r.title, snippet:r.snippet, url:r.url, source:'turbo-search-corpus', type:r.type, score:r.kwScore })), 'Public docs only; parts detail is staff-only ('+partsHeld+' part docs held from this public view). Embedded: '+(st.embeddedDocuments??'unknown')+'/'+corpusTotal+'.');
-  } catch (e) { addGroup('turbo-search-corpus','Turbo Search corpus', corpusTotal, [], 'Unavailable this request: '+String(e.message||e)); }
+    addGroup('turbo-search-corpus','Turbo AI Search corpus', corpusTotal, pub.slice(0,10).map((r)=>card({ title:r.title, snippet:r.snippet, url:r.url, source:'turbo-search-corpus', type:r.type, score:r.kwScore })), 'Public docs only; parts detail is staff-only ('+partsHeld+' part docs held from this public view). Embedded: '+(st.embeddedDocuments??'unknown')+'/'+corpusTotal+'.');
+  } catch (e) { addGroup('turbo-search-corpus','Turbo AI Search corpus', corpusTotal, [], 'Unavailable this request: '+String(e.message||e)); }
 
   // 2 Live listings
   addGroup('live-listings','Live service listings', SERVICE_CATALOG.length, listingsResults(qt), SERVICE_CATALOG.length+' services · '+SERVICE_AREAS.length+' covered cities · providers read live on /listings.');
@@ -190,7 +190,7 @@ async function aggregate(q, opts={}) {
     suggestions: ['dryer not heating','refrigerator repair Fort Lauderdale','washer not draining','how much is the diagnostic','book oven repair'],
   };
   return {
-    ok: true, query: q, engine: 'TurboFind over Turbo Search + Service OS (read-only, one index authority)',
+    ok: true, query: q, engine: 'Turbo AI Discovery over Turbo AI Search + Service OS (read-only, one index authority)',
     count: results.length, results, groups: groups.map(({results:_,...g})=>({ ...g, results: g.results })),
     sponsored, recommendations: corpus.recommendations || speedyRecommendations(q, corpus.results||[]),
     coverage: { coveredCities: SERVICE_AREAS.map((c)=>c.city), publishedCities: PUBLISHED_CITIES.length, rings: [
@@ -224,7 +224,7 @@ router.get('/turbofind/console', ...staffGate, async (req, res) => {
     { source:'price-book', priceBook:PRICE_BOOK },
     { source:'pepper-lists-feed', note:'Searched live via searchLocal; real listings first.' },
   );
-  res.json({ ok:true, name:'TurboFind OS', area:116, views:TURBOFIND_VIEWS, categories:TURBOFIND_CATEGORIES,
+  res.json({ ok:true, name:'Turbo AI Discovery', area:116, views:TURBOFIND_VIEWS, categories:TURBOFIND_CATEGORIES,
     services:['TurboCrawler (GATED)','TurboRadar (GATED)','TurboIndex (REAL)','TurboClass (REAL keyword)','TurboDNA (partial)','TurboRank (REAL)','TurboGraph (GATED)','TurboVerify (partial)','TurboScan (GATED)','TurboFresh (partial)','TurboTranslate (Phase 3)','TurboAgent (staff-supervised)','TurboLink (REAL own corpus)','TurboSync (documented APIs)','TurboShield (gatekeeper)','TurboExplore (real corpus)'],
     agents:['Discovery','Classification','Verification','Relationships','Opportunity','Supplier','Competitor','Translation','Freshness','Security','Deduplication','Research'],
     divisions:['Search','Discovery','Intelligence','Data','Enterprise','Advertising','Infrastructure','Research'],

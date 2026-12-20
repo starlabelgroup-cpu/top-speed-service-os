@@ -1,5 +1,5 @@
 /**
- * Turbo AI Powered Search — routes (Owner directive 2026-11-28).
+ * Turbo AI — routes (Owner directive 2026-11-28).
  *
  * Public:  GET  /turbo-search/status   — corpus + AI platform states
  *          GET  /turbo-search/search   — hybrid search over public docs
@@ -110,7 +110,7 @@ const MCP_TOOLS = [
   {
     name: 'turbo_search',
     description:
-      'Search Top Speed Appliance published information (services, symptoms, cities, FAQs) with Turbo AI Powered Search. Returns ranked results with links.',
+      'Search Top Speed Appliance published information (services, symptoms, cities, FAQs) with Turbo AI. Returns ranked results with links.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -123,7 +123,7 @@ const MCP_TOOLS = [
   {
     name: 'turbo_ask',
     description:
-      'Ask a question about Top Speed Appliance services and get a grounded answer with citations, from Turbo AI Powered Search.',
+      'Ask a question about Top Speed Appliance services and get a grounded answer with citations, from Turbo AI.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -144,7 +144,7 @@ router.post('/turbo-search/mcp', async (req, res) => {
       return reply({
         protocolVersion: params?.protocolVersion || '2025-03-26',
         capabilities: { tools: {} },
-        serverInfo: { name: 'Turbo AI Powered Search', version: '1.0.0' },
+        serverInfo: { name: 'Turbo AI', version: '1.0.0' },
       });
     }
     if (method === 'ping') return reply({});

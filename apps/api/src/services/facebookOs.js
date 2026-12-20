@@ -391,13 +391,13 @@ export const ADS_STREAM_OFFERS = [
   {
     key: 'turbo-search',
     kind: 'TURBO_SEARCH',
-    title: 'Turbo AI Powered Search — ask for anything',
+    title: 'Turbo AI — ask for anything',
     lines: [
       'Repairs, parts, services, how-tos and straight answers in one search',
       'Searches Top Speed and the web, and answers in plain words',
       'Free to use — no account needed',
     ],
-    cta: { label: 'Try Turbo Search', url: 'https://turbo-ai-powered-search.vercel.app/' },
+    cta: { label: 'Try Turbo AI', url: 'https://turbo-ai-powered-search.vercel.app/' },
   },
   {
     key: 'referral-rewards',

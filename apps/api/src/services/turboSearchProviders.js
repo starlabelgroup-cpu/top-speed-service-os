@@ -1,5 +1,6 @@
 /**
- * Turbo AI Powered Search — AI platform adapters (Owner directive
+ * Turbo AI — AI platform adapters (renamed from Turbo AI Powered Search,
+ * Owner directive 2026-12-19, PT-718; original platform directive
  * 2026-11-28: integrate with all AI platforms).
  *
  * One registry for every AI platform Turbo Search can use. A provider is
@@ -37,14 +38,14 @@ export const TURBO_PROVIDERS = [
     name: 'Meta Muse',
     keyNames: ['MODEL_API_KEY'],
     capabilities: ['chat'],
-    note: 'PRIMARY answer engine when connected (Owner directive 2026-12-08: Muse Agent business AI for everything, Slice 2). Runs through the shared Muse Brain provider (services/museBrain.js); CONNECTED only when MODEL_API_KEY is present in the server environment — until then Turbo Search falls through to the existing chain exactly as before.',
+    note: 'Answer engine in the Turbo AI chain — second after OpenAI GPT-5 since 2026-12-19 (PT-718); was PRIMARY when connected under the 2026-12-08 directive. Runs through the shared Muse Brain provider (services/museBrain.js); CONNECTED only when MODEL_API_KEY is present in the server environment — until then Turbo Search falls through to the existing chain exactly as before.',
   },
   {
     id: 'openai',
     name: 'OpenAI',
     keyNames: ['OPENAI_API_KEY_V2', 'OPENAI_API_KEY'],
     capabilities: ['embeddings', 'chat', 'web-search'],
-    note: 'SECOND answer engine (Owner directive 2026-11-28: Muse AI main, OpenAI second, other AI last) + corpus embeddings + web search.',
+    note: 'PRIMARY answer engine for Turbo AI Search & Discovery (Owner directive 2026-12-19, PT-718: OpenAI GPT-5 full knowledge powers both; default model gpt-5.6-sol) + corpus embeddings + web search.',
   },
   {
     id: 'google',
@@ -58,7 +59,7 @@ export const TURBO_PROVIDERS = [
     name: 'Anthropic Claude',
     keyNames: ['ANTHROPIC_API_KEY'],
     capabilities: ['chat'],
-    note: 'MAIN answer engine — Muse AI runs Turbo Search first (Owner directive 2026-11-28). Answers the moment ANTHROPIC_API_KEY lands in the server environment; until then the second engine answers and says so.',
+    note: 'Answer engine in the Turbo AI chain (Owner directive 2026-11-28; OpenAI GPT-5 is primary since 2026-12-19, PT-718). Answers the moment ANTHROPIC_API_KEY lands in the server environment; until then the second engine answers and says so.',
   },
   {
     id: 'perplexity',
@@ -85,18 +86,19 @@ export function providerStatus() {
  * muse ai main — then open ai second — then Claude and other ai
  * last"; updated 2026-12-08, Slice 2 of the Muse Agent business AI
  * program: Meta Muse is the PRIMARY answer provider when connected).
- * Muse (Meta Muse, via services/museBrain.js) walks first, then
- * Anthropic Claude, then OpenAI, then the remaining AI platforms.
- * When Muse is NOT_CONNECTED the walk falls through to anthropic
- * exactly as it did before Slice 2. When no provider is explicitly
+ * Updated 2026-12-19 (PT-718, Owner directive): OpenAI GPT-5 is the
+ * PRIMARY answer engine for Turbo AI Search & Discovery and walks
+ * first; then Muse, Anthropic Claude, Google, Perplexity. (Plain
+ * 'gpt-5' was retired by OpenAI; the account's GPT-5 flagship is
+ * gpt-5.6-sol — verified live on the account 2026-12-19.) When no provider is explicitly
  * chosen, Ask walks this list and the first CONNECTED engine answers
  * — and the response names the engine and its role, so a stand-in
  * answer is never passed off as the main engine's work.
  * Embeddings are NOT part of this priority: the corpus vectors live in
  * OpenAI's embedding space, so retrieval always embeds with OpenAI.
  */
-export const ANSWER_PRIORITY = ['muse', 'anthropic', 'openai', 'google', 'perplexity'];
-const PROVIDER_ROLES = { muse: 'main', anthropic: 'main', openai: 'second', google: 'additional', perplexity: 'additional' };
+export const ANSWER_PRIORITY = ['openai', 'muse', 'anthropic', 'google', 'perplexity'];
+const PROVIDER_ROLES = { muse: 'main', anthropic: 'main', openai: 'main', google: 'additional', perplexity: 'additional' };
 export function providerRole(id) {
   return PROVIDER_ROLES[id] || 'additional';
 }
@@ -126,11 +128,11 @@ export function resolveAnswerProvider(requested) {
 export const TURBO_MODEL_CATALOG = {
   muse: { defaultModel: 'muse-wonder-1.0', models: ['muse-wonder-1.0'] },
   openai: {
-    defaultModel: 'gpt-4o-mini',
+    defaultModel: 'gpt-5.6-sol',
     models: [
       'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-5.6-luna',
       'gpt-5.5', 'gpt-5.5-pro', 'gpt-5.4', 'gpt-5.4-mini', 'gpt-5.4-nano', 'gpt-5.4-pro',
-      'gpt-5.3-codex', 'gpt-5.2', 'gpt-5.2-pro', 'gpt-5.1', 'gpt-5', 'gpt-5-mini', 'gpt-5-nano', 'gpt-5-pro',
+      'gpt-5.3-codex', 'gpt-5.2', 'gpt-5.2-pro', 'gpt-5.1',
       'gpt-4.1', 'gpt-4.1-mini', 'gpt-4o', 'gpt-4o-mini', 'o3',
     ],
   },
@@ -360,8 +362,8 @@ export async function webAnswer(question) {
     `${base}/v1/responses`,
     { authorization: `Bearer ${key}` },
     {
-      model: 'gpt-4o-mini',
-      tools: [{ type: 'web_search_preview' }],
+      model: 'gpt-5.6-sol',
+      tools: [{ type: 'web_search' }],
       input: `Answer this question using web search. Be accurate, concise and factual, and prefer recent, authoritative sources.\n\nQuestion: ${String(question).slice(0, 500)}`,
     },
     45000,

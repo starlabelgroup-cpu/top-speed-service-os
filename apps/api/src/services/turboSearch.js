@@ -1,5 +1,5 @@
 /**
- * Turbo AI Powered Search — retrieval + grounded answers
+ * Turbo AI — retrieval + grounded answers (renamed 2026-12-19, PT-718)
  * (Owner directive 2026-11-28).
  *
  * Hybrid retrieval over the platform corpus (data/turboSearchDocs.js):
@@ -287,15 +287,16 @@ export function speedyRecommendations(query, results, audience) {
 }
 
 const ASK_SYSTEM = [
-  'You are Turbo AI Powered Search, the search assistant for Top Speed Appliance (Top Speed Service OS).',
+  'You are Turbo AI, the search and discovery assistant for Top Speed Appliance (Top Speed Service OS), powered by OpenAI GPT-5.',
   'Answer the user\'s question using ONLY the sources listed in the user message. Cite sources inline as [1], [2], etc. matching the source numbers.',
   'Rules: never invent a price, part price, rating, review count, statistic, or policy that is not in the sources. Parts never have prices in the sources — say part prices come from the distributor at order time. If the sources do not answer the question, say so plainly and give the phone number ' + PHONE + ' and the booking link https://topspeedserviceos.com/book.',
   'Hours are Monday–Friday 8:00 AM–7:00 PM only if a source states them. Keep the answer short, plain, and helpful — a friend, not a salesman. End with the most relevant source link when one applies.',
 ].join('\n');
 
 export async function turboAsk(question, opts = {}) {
-  // Engine choice (Owner directive 2026-11-28): Muse AI is the main
-  // engine, OpenAI second, other AI last. An explicitly chosen provider
+  // Engine choice (Owner directive 2026-12-19, PT-718): OpenAI GPT-5 is
+  // the main engine for Turbo AI; Muse second, other AI last (supersedes
+  // the 2026-11-28 order for Turbo Search/Find). An explicitly chosen provider
   // is honored exactly (including its honest not-connected error); with
   // no choice, the first connected engine in priority order answers
   // and the response says which engine and role actually answered.
@@ -323,7 +324,7 @@ export async function turboAsk(question, opts = {}) {
         citations: web.citations,
         provider: 'openai',
         providerRole: 'web-search',
-        model: 'gpt-4o-mini · web search',
+        model: 'gpt-5.6-sol · web search',
         source: 'web',
         note: 'Nothing in Top Speed\'s published information covers this, so Turbo answered from the open web.',
         mode: found.mode,
@@ -345,7 +346,7 @@ export async function turboAsk(question, opts = {}) {
   const answer = await chatAnswer(provider, {
     system: ASK_SYSTEM,
     user: `Question: ${question}\n\nSources:\n${sourceText}`,
-    maxTokens: 500,
+    maxTokens: 1200,
     model: opts.model,
   });
   const out = {
@@ -358,7 +359,7 @@ export async function turboAsk(question, opts = {}) {
     recommendations: found.recommendations || [],
   };
   if (!pick.explicit && pick.role !== 'main') {
-    out.note = 'Muse AI is Turbo Search\'s main engine and is not connected yet, so the second engine (OpenAI) answered this one.';
+    out.note = 'Answered by a backup engine — Turbo AI\'s main engine is OpenAI GPT-5.';
   }
   return out;
 }
@@ -367,7 +368,7 @@ export function turboStatus() {
   const byType = {};
   for (const doc of TURBO_SEARCH_DOCS) byType[doc.type] = (byType[doc.type] || 0) + 1;
   return {
-    name: 'Turbo AI Powered Search',
+    name: 'Turbo AI',
     documents: TURBO_SEARCH_DOCS.length,
     byType,
     embeddingModel: TURBO_EMBEDDING_MODEL,
