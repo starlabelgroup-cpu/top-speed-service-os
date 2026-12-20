@@ -24,4 +24,5 @@ document.getElementById('add').onsubmit=async e=>{e.preventDefault();const title
  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok()},body:JSON.stringify({title,wording:title})});
  if(r.ok){const d=await r.json();tasks.unshift(d.data.task);render();e.target.reset();}else alert('Sign in as staff first.');};
 load();
-</script><script src="/fullpkg-shell.js?v=142"></script></body></html>
+</script><script src="/fullpkg-shell.js?v=142"></script><script src="/workstation-menu.js" defer></script>
+</body></html>
