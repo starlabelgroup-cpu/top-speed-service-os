@@ -230,6 +230,7 @@
       showBar();
       if (barEl) barEl.scrollIntoView();
     });
+    host.appendChild(el('span', 'tsiq-footsep', ' \u00b7 '));
     host.appendChild(link);
   }
 
