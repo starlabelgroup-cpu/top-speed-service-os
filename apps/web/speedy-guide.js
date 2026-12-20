@@ -451,18 +451,20 @@
     var sVisible = !!(sBtnM && dockH(sBtnM) && window.getComputedStyle(sBtnM).display !== 'none');
     if (window.innerWidth <= 760) {
       var rowA = bar + 10, rowB = bar + 62;
-      if (pillM) {
+      if (pillM && !pillM.classList.contains('ts-moved')) {
         if (sVisible) { pillM.style.left = '12px'; pillM.style.transform = 'none'; }
         else { pillM.style.left = '50%'; pillM.style.transform = 'translateX(-50%)'; }
         pillM.style.bottom = 'calc(' + rowA + 'px + env(safe-area-inset-bottom,0px))';
       }
-      btn.style.left = '12px';
-      btn.style.bottom = 'calc(' + rowB + 'px + env(safe-area-inset-bottom,0px))';
-      if (sVisible) {
+      if (!btn.classList.contains('ts-moved')) {
+        btn.style.left = '12px';
+        btn.style.bottom = 'calc(' + rowB + 'px + env(safe-area-inset-bottom,0px))';
+      }
+      if (sVisible && !sBtnM.classList.contains('ts-moved')) {
         sBtnM.style.right = '12px'; sBtnM.style.left = 'auto';
         sBtnM.style.bottom = 'calc(' + rowA + 'px + env(safe-area-inset-bottom,0px))';
       }
-      if (turboM) {
+      if (turboM && !turboM.classList.contains('ts-moved')) {
         turboM.style.right = '12px'; turboM.style.left = 'auto';
         turboM.style.bottom = 'calc(' + rowB + 'px + env(safe-area-inset-bottom,0px))';
       }
@@ -506,7 +508,7 @@
     if (chip && chipH) chip.style.bottom = (base + GAP) + 'px';
     var chipTop = chipH ? base + GAP + chipH : 0;
     var guideBottom = Math.min(chipH ? chipTop + GAP : base + 12, Math.max(12, window.innerHeight - 140)); /* P-149 D-150: Guide never leaves the viewport */
-    btn.style.bottom = 'calc(' + guideBottom + 'px + env(safe-area-inset-bottom,0px))';
+    if (!btn.classList.contains('ts-moved')) btn.style.bottom = 'calc(' + guideBottom + 'px + env(safe-area-inset-bottom,0px))';
     var btnH = dockH(btn) || 45;
     var cards = root.querySelectorAll('.sg-card');
     for (var i = 0; i < cards.length; i++) {
@@ -519,7 +521,7 @@
     var sBtn = document.getElementById('speedyBtn') || document.querySelector('.tsw-btn') || document.querySelector('.speedy-fab');
     var rightTop = 0;
     var sBottom = Math.max(14, bar + 12);
-    if (sBtn && dockH(sBtn)) {
+    if (sBtn && dockH(sBtn) && !sBtn.classList.contains('ts-moved')) {
       sBtn.style.bottom = 'calc(' + sBottom + 'px + env(safe-area-inset-bottom,0px))';
       rightTop = sBottom + dockH(sBtn);
       var panel2 = document.querySelector('.tsw-panel');
@@ -528,7 +530,7 @@
       }
     }
     var turbo = document.querySelector('.tsq-btn');
-    if (turbo && dockH(turbo)) {
+    if (turbo && dockH(turbo) && !turbo.classList.contains('ts-moved')) {
       var tBottom = rightTop ? rightTop + GAP : sBottom;
       turbo.style.bottom = 'calc(' + tBottom + 'px + env(safe-area-inset-bottom,0px))';
       rightTop = tBottom + dockH(turbo);
@@ -832,4 +834,14 @@
     if (!faded && !noPause) return;
     if (Date.now() - lastAct >= 45000) showInsight();
   }, 5000);
+
+  /* PT-738 (APR-20261220-014/-015): movable floating controls — load the
+     shared drag layer so Guide / Offers & Promos / Turbo AI / Ask Speedy
+     can be dragged on every surface that carries this Guide script. */
+  try {
+    var mvScript = document.createElement('script');
+    mvScript.src = 'https://topspeedserviceos.com/movable-controls.js';
+    mvScript.defer = true;
+    (document.head || document.documentElement).appendChild(mvScript);
+  } catch (e) {}
 })();
