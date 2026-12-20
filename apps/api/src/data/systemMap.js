@@ -497,7 +497,7 @@ export const SYSTEM_MAP_AREAS = [
   },
   {
     id: 'dispatch-dashboard',
-    name: 'Dispatch Dashboard',
+    name: 'Dispatch Dash — Service Dispatchers',
     group: 'Bookings, Dispatch & Customers',
     location: 'topspeedserviceos.com/dispatch-dashboard',
     url: '/dispatch-dashboard',
@@ -553,7 +553,7 @@ export const SYSTEM_MAP_AREAS = [
   },
   {
     id: 'service-setters',
-    name: 'Service Setters',
+    name: 'Setters Dash — Service Setters',
     group: 'Bookings, Dispatch & Customers',
     location: 'topspeedserviceos.com/service-setters-dispatch',
     url: '/service-setters-dispatch',

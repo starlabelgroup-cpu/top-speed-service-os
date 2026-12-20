@@ -3,7 +3,7 @@
 <head><script src="/shared/front-door.js" data-mode="signin"></script><style>.fxi{width:1.12em;height:1.12em;vertical-align:-.16em;flex:none;filter:drop-shadow(0 0 2.5px rgba(18,128,255,.45))}</style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Service Setters — The Human Dispatch Floor | Top Speed Appliance Service Network</title>
+<title>Setters Dash — Service Setters | Top Speed Appliance Service Network</title>
 <meta name="description" content="Behind every Top Speed booking is a Service Setter — a real dispatcher who reviews the job, matches the pro, approves the dispatch and follows it to done. Hybrid dispatch: AI matches, humans approve.">
 <link rel="canonical" href="https://topspeedapplianceservice.com/dispatch">
 <meta property="og:type" content="website">
@@ -233,6 +233,332 @@ footer h4{color:#ffb3ab;font-size:12px;letter-spacing:.24em;margin-bottom:14px;f
 <!-- Streaming ads APR-20261213-040: live streaming ads on every page -->
 <div data-fly-rotation></div><script async src="https://speed-flyers-flyos.vercel.app/rotation-embed.js"></script>
 <script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script><!-- Interface menu dropdown-only + micrhoma mono (the Owner 2026-12-15): Book OS /book-os and BookPOS /bookpos separate in Menu; page design otherwise kept -->
+<!-- Setters Dash — PT-721 (Owner directive + tap, 2026-12-19): the full Service Setters dashboard on the setters' own console. Staff-gated by the server: this section stays hidden until the Book OS API answers with staff data (signed-out visitors and customers keep seeing only the public page). Same live Book OS data as Dispatch Dash — one book, no duplicate records. Setters approve every assignment; nothing auto-dispatches. -->
+<section id="settersDash" class="sd" hidden>
+  <div class="sd-head">
+    <div>
+      <div class="sd-kicker">Book OS &middot; Service Setters</div>
+      <h2 class="sd-title">Setters Dash</h2>
+      <p class="sd-sub">The full Service Setters dashboard — intake, assignment, today's board, capacity, exceptions and recovery, live from the Service OS. Setters assign every job; nothing is auto-dispatched.</p>
+    </div>
+    <div class="sd-headtools">
+      <span class="sd-live" id="sdLive">LIVE</span>
+      <button type="button" class="sd-btn" id="sdRefresh">Refresh</button>
+    </div>
+  </div>
+  <div class="sd-stats">
+    <div class="sd-stat"><b id="sdStatQueue">—</b><span>New in queue</span></div>
+    <div class="sd-stat"><b id="sdStatUnassigned">—</b><span>Unassigned</span></div>
+    <div class="sd-stat"><b id="sdStatProgress">—</b><span>In progress</span></div>
+    <div class="sd-stat"><b id="sdStatDone">—</b><span>Completed today</span></div>
+    <div class="sd-stat"><b id="sdStatExceptions">—</b><span>Exceptions open</span></div>
+  </div>
+  <div class="sd-cap" id="sdCapacity">Capacity: loading…</div>
+  <div class="sd-tools">
+    <input type="search" id="sdSearch" class="sd-search" placeholder="Search queue, board, exceptions — customer, city, appliance, reference…" aria-label="Search Setters Dash">
+    <span class="sd-status" id="sdStatus"></span>
+  </div>
+  <div class="sd-grid">
+    <div class="sd-card">
+      <h3>Intake queue <span class="sd-count" id="sdQueueCount"></span></h3>
+      <div id="sdQueue"><p class="sd-empty">Loading the intake queue…</p></div>
+    </div>
+    <div class="sd-card">
+      <h3>Assignment desk</h3>
+      <div id="sdAssign"><p class="sd-empty">Pick a job from the intake queue — ranked provider suggestions appear here, and the assignment only happens when a setter approves it.</p></div>
+    </div>
+  </div>
+  <div class="sd-card">
+    <h3>Today's board — the stages</h3>
+    <div id="sdBoard"><p class="sd-empty">Loading today's board…</p></div>
+  </div>
+  <div class="sd-grid">
+    <div class="sd-card">
+      <h3>Exception queue <span class="sd-count" id="sdExceptionCount"></span></h3>
+      <div id="sdExceptions"><p class="sd-empty">Loading exceptions…</p></div>
+    </div>
+    <div class="sd-card">
+      <h3>Recovery queues</h3>
+      <div id="sdRecovery"><p class="sd-empty">Loading recovery queues…</p></div>
+    </div>
+  </div>
+  <div class="sd-grid">
+    <div class="sd-card">
+      <h3>Provider roster</h3>
+      <div id="sdRoster"><p class="sd-empty">Loading the roster…</p></div>
+    </div>
+    <div class="sd-card">
+      <h3>Today's map — jobs &amp; techs</h3>
+      <canvas id="sdMap" width="640" height="380" class="sd-map"></canvas>
+      <div id="sdMapList" class="sd-maplist"></div>
+    </div>
+  </div>
+  <div class="sd-card" id="sdDetailCard" hidden>
+    <h3>Job detail</h3>
+    <div id="sdDetail"></div>
+  </div>
+</section>
+<style>
+.sd{max-width:1240px;margin:26px auto;padding:0 18px 10px;font-family:Inter,system-ui,sans-serif;color:#101c2e}
+.sd-head{background:#0B1526;color:#fff;border-radius:18px;padding:22px 24px 18px;border-top:6px solid #d61f26;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-end}
+.sd-kicker{color:#FF8A84;font-weight:800;letter-spacing:.22em;font-size:11px;text-transform:uppercase}
+.sd-title{font-family:Poppins,Inter,sans-serif;font-size:34px;letter-spacing:.02em;margin-top:4px;line-height:1.05;color:#fff}
+.sd-sub{color:#B9C9D8;font-size:14.5px;margin-top:5px;max-width:620px;line-height:1.55}
+.sd-headtools{display:flex;gap:10px;align-items:center}
+.sd-live{background:#1F9D66;color:#fff;font-weight:800;font-size:12px;letter-spacing:.14em;border-radius:999px;padding:7px 13px}
+.sd-btn{background:#d61f26;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+.sd-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:14px}
+@media(max-width:880px){.sd-stats{grid-template-columns:repeat(2,1fr)}}
+.sd-stat{background:#fff;border:1px solid #e3eaf3;border-top:5px solid #071d47;border-radius:14px;padding:14px 16px;box-shadow:0 8px 24px rgba(10,38,92,.06)}
+.sd-stat b{display:block;font-size:30px;line-height:1;color:#0b1526}
+.sd-stat span{color:#44546c;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.sd-cap{margin-top:12px;background:#eef3fa;border:1px solid #d8e4f2;border-radius:12px;padding:11px 16px;font-size:14px;color:#071d47}
+.sd-tools{display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.sd-search{flex:1;min-width:240px;padding:12px 14px;border:1px solid #c9d6e6;border-radius:12px;font-size:15px;font-family:inherit}
+.sd-status{color:#44546c;font-size:13px}
+.sd-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:880px){.sd-grid{grid-template-columns:1fr}}
+.sd-card{background:#fff;border:1px solid #e3eaf3;border-radius:16px;padding:18px;box-shadow:0 10px 30px rgba(10,38,92,.07);margin-top:14px}
+.sd-grid .sd-card{margin-top:0}
+.sd-card h3{font-family:Poppins,Inter,sans-serif;font-size:16.5px;letter-spacing:.04em;color:#0b1526;margin-bottom:12px}
+.sd-count{color:#d61f26}
+.sd-empty{color:#44546c;font-size:14px;line-height:1.55}
+.sd-row{border:1px solid #e3eaf3;border-top:4px solid #071d47;border-radius:10px;padding:11px 12px;margin-bottom:10px}
+.sd-row.p1{border-top-color:#d61f26}.sd-row.p2{border-top-color:#e8a33d}
+.sd-row b{font-size:14.5px;letter-spacing:.02em}
+.sd-row .meta{color:#44546c;font-size:13px;margin-top:2px;line-height:1.5}
+.sd-row .acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.sd-chip{border:1px solid #c9d6e6;background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;color:#071d47}
+.sd-chip:hover{border-color:#071d47}
+.sd-chip.go{background:#d61f26;border-color:#d61f26;color:#fff}
+.sd-chip.on{background:#071d47;color:#fff;border-color:#071d47}
+.sd-badge{display:inline-block;background:#071d47;color:#fff;border-radius:6px;padding:2px 8px;font-size:11px;font-weight:800;letter-spacing:.08em;margin-left:8px;vertical-align:2px}
+.sd-badge.red{background:#d61f26}.sd-badge.amber{background:#e8a33d;color:#231a00}
+.sd-stage{display:inline-block;vertical-align:top;width:calc(12.5% - 8px);min-width:118px;margin:0 8px 10px 0;background:#f4f8fd;border:1px solid #e3eaf3;border-radius:12px;padding:10px}
+.sd-stage h4{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#44546c;margin-bottom:6px}
+.sd-stage .n{font-size:22px;font-weight:800;color:#0b1526}
+.sd-job{display:block;width:100%;text-align:left;background:#fff;border:1px solid #e3eaf3;border-radius:8px;padding:7px 9px;margin-top:7px;font-size:12.5px;cursor:pointer;font-family:inherit;line-height:1.45}
+.sd-job:hover{border-color:#071d47}
+.sd-map{width:100%;height:auto;background:#0B1526;border-radius:12px;display:block}
+.sd-maplist{font-size:13px;color:#44546c;margin-top:8px;line-height:1.6}
+.sd-msg{font-size:13.5px;margin-top:8px;color:#44546c}
+.sd-msg.err{color:#c8111a}.sd-msg.ok{color:#1F9D66}
+</style>
+<script>
+(function(){
+  var API = 'https://top-speed-service-os.vercel.app/api/v1';
+  var root = document.getElementById('settersDash');
+  if (!root) return;
+  var SD = { queue: [], jobs: [], providers: [], summary: null, boardGroups: [], exceptions: [], recovery: null, capacity: null, map: null, sel: null, revealed: false };
+  function token(){ try { return localStorage.getItem('tsos_token') || ''; } catch (e) { return ''; } }
+  function hdr(){ return { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token() }; }
+  function get(path){ return fetch(API + path, { headers: hdr() }).then(function(r){ return r.json().catch(function(){ return null; }).then(function(j){ return { ok: r.ok, j: j }; }); }); }
+  function post(path, body){ return fetch(API + path, { method: 'POST', headers: hdr(), body: JSON.stringify(body || {}) }).then(function(r){ return r.json().catch(function(){ return null; }).then(function(j){ return { ok: r.ok, j: j }; }); }); }
+  function data(j){ return (j && (j.data !== undefined ? j.data : j)) || null; }
+  function esc(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function $(id){ return document.getElementById(id); }
+  function q(){ return ($('sdSearch').value || '').trim().toLowerCase(); }
+  function matchTxt(it){ var s = [it.customerName, it.name, it.city, it.appliance, it.issue, it.reference, it.referenceCode, it.businessName].filter(Boolean).join(' ').toLowerCase(); return !q() || s.indexOf(q()) !== -1; }
+  function bid(it){ return it.bookingId || it.id || it.bookingRef || ''; }
+  function ref(it){ return it.reference || it.referenceCode || it.ref || bid(it); }
+  function tierOf(it){ return it.priorityTier || it.priority || it.tier || ''; }
+
+  function renderStats(){
+    var s = SD.summary || {};
+    var unassigned = (typeof s.awaitingAssignment === 'number') ? s.awaitingAssignment : SD.jobs.filter(function(j){ return !j.providerId && j.stageIndex < 7; }).length;
+    var progress = SD.jobs.filter(function(j){ return j.providerId && j.stageIndex < 7; }).length;
+    var done = (typeof s.completed === 'number') ? s.completed : SD.jobs.filter(function(j){ return j.stageIndex === 7; }).length;
+    $('sdStatQueue').textContent = SD.queue.length;
+    $('sdStatUnassigned').textContent = unassigned;
+    $('sdStatProgress').textContent = progress;
+    $('sdStatDone').textContent = done;
+    $('sdStatExceptions').textContent = SD.exceptions.length;
+    $('sdExceptionCount').textContent = SD.exceptions.length ? '(' + SD.exceptions.length + ')' : '';
+    var c = SD.capacity;
+    $('sdCapacity').innerHTML = c ? ('<b>Today\'s capacity:</b> ' + esc(c.bookedToday) + ' booked of ' + esc(c.ceilingJobs) + ' ceiling &middot; <b>' + esc(c.remainingJobs) + ' remaining</b> &middot; ' + esc(c.technicians) + ' technicians' + (c.label ? ' &middot; ' + esc(c.label) : '')) : 'Capacity unavailable right now.';
+  }
+  function jobLine(it){
+    var bits = [];
+    if (it.city) bits.push(esc(it.city));
+    if (it.appliance) bits.push(esc(it.appliance));
+    if (it.issue) bits.push(esc(it.issue));
+    var win = it.appointment ? ('Appt: ' + esc(typeof it.appointment === 'string' ? it.appointment : ((it.appointment.date || '') + ' ' + (it.appointment.windowLabel || '')))) : (it.preferredWindow ? ('Window: ' + esc(it.preferredWindow)) : '');
+    return { title: esc(it.customerName || it.businessName || it.reference || it.referenceCode || 'Booking'), meta: bits.join(' · '), win: win };
+  }
+  function renderQueue(){
+    var el = $('sdQueue');
+    $('sdQueueCount').textContent = SD.queue.length ? '(' + SD.queue.length + ')' : '';
+    if (!SD.queue.length){ el.innerHTML = '<p class="sd-empty">The intake queue is empty — every booking has been worked. New bookings from any door appear here.</p>'; return; }
+    var items = SD.queue.filter(matchTxt);
+    if (!items.length){ el.innerHTML = '<p class="sd-empty">No queue items match the search.</p>'; return; }
+    el.innerHTML = items.map(function(it, i){
+      var L = jobLine(it), t = tierOf(it);
+      var cls = t === 'P1' ? 'p1' : (t === 'P2' ? 'p2' : '');
+      return '<div class="sd-row ' + cls + '"><b>' + L.title + '</b>' + (t ? '<span class="sd-badge ' + (t === 'P1' ? 'red' : 'amber') + '">' + esc(t) + '</span>' : '')
+        + '<div class="meta">' + L.meta + (L.win ? '<br>' + L.win : '') + '</div>'
+        + '<div class="acts">'
+        + ['P1','P2','P3','P4'].map(function(p){ return '<button type="button" class="sd-chip" data-sd-pri="' + p + '" data-sd-i="' + i + '">' + p + '</button>'; }).join('')
+        + '<button type="button" class="sd-chip go" data-sd-assign="' + i + '">Assign…</button>'
+        + '<button type="button" class="sd-chip" data-sd-detail="' + i + '">Detail</button>'
+        + '</div><div class="sd-msg" data-sd-qmsg="' + i + '"></div></div>';
+    }).join('');
+    el.querySelectorAll('[data-sd-pri]').forEach(function(b){ b.addEventListener('click', function(){ setPriority(items[+b.getAttribute('data-sd-i')], b.getAttribute('data-sd-pri'), +b.getAttribute('data-sd-i')); }); });
+    el.querySelectorAll('[data-sd-assign]').forEach(function(b){ b.addEventListener('click', function(){ openAssign(items[+b.getAttribute('data-sd-assign')]); }); });
+    el.querySelectorAll('[data-sd-detail]').forEach(function(b){ b.addEventListener('click', function(){ showDetail(items[+b.getAttribute('data-sd-detail')]); }); });
+  }
+  function setPriority(it, tier, i){
+    var id = bid(it); var msg = root.querySelector('[data-sd-qmsg="' + i + '"]');
+    if (!id){ if (msg) msg.innerHTML = '<span class="sd-msg err">This queue item has no booking id to set a priority on.</span>'; return; }
+    post('/bookos/bookings/' + encodeURIComponent(id) + '/priority', { tier: tier }).then(function(res){
+      if (!msg) return;
+      msg.innerHTML = res.ok ? '<span class="sd-msg ok">Priority set to ' + esc(tier) + '.</span>' : '<span class="sd-msg err">Could not set the priority — the Service OS refused it.</span>';
+      if (res.ok) loadAll();
+    });
+  }
+  function openAssign(it){
+    SD.sel = it;
+    var box = $('sdAssign'); var L = jobLine(it); var id = bid(it);
+    box.innerHTML = '<p class="sd-empty">Ranking providers for <b>' + L.title + '</b>…</p>';
+    root.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    if (!id){ box.innerHTML = '<p class="sd-empty">This queue item has no booking id to rank providers for.</p>'; return; }
+    get('/bookos/bookings/' + encodeURIComponent(id) + '/assignment-suggestions').then(function(res){
+      if (!res.ok){ box.innerHTML = '<p class="sd-empty">Suggestions failed to load — you can still assign from the roster on Dispatch Dash.</p>'; return; }
+      var d = data(res.j) || {}; var cands = d.candidates || [];
+      if (!cands.length){ box.innerHTML = '<p class="sd-empty">No active providers to rank for this job yet.</p>'; return; }
+      box.innerHTML = '<div class="meta" style="margin-bottom:8px;color:#44546c;font-size:13.5px">For <b>' + L.title + '</b> — ranked by the Service OS. The assignment happens only when you tap Assign.</div>'
+        + cands.map(function(c, i){
+            var name = c.businessName || c.name || 'Provider';
+            var reasons = (c.reasons || (c.reason ? [c.reason] : [])).join(' · ');
+            var score = (typeof c.score === 'number') ? ('Score ' + c.score) : '';
+            return '<div class="sd-row"><b>' + esc(name) + '</b><div class="meta">' + esc([score, reasons].filter(Boolean).join(' · ')) + '</div>'
+              + '<div class="acts"><button type="button" class="sd-chip go" data-sd-use="' + i + '">Assign this provider</button></div></div>';
+          }).join('')
+        + '<div class="sd-msg" id="sdAssignMsg"></div>';
+      box.querySelectorAll('[data-sd-use]').forEach(function(b){ b.addEventListener('click', function(){
+        var c = cands[+b.getAttribute('data-sd-use')];
+        var pid = c.providerId || c.id;
+        post('/tracking/console/' + encodeURIComponent(ref(it)) + '/assign', { providerId: pid }).then(function(r2){
+          var m = $('sdAssignMsg');
+          if (m) m.innerHTML = r2.ok ? '<span class="sd-msg ok">Assigned. The provider has the job — a setter made this call.</span>' : '<span class="sd-msg err">The assignment was refused by the Service OS.</span>';
+          if (r2.ok) loadAll();
+        });
+      }); });
+    });
+  }
+  function renderBoard(){
+    var el = $('sdBoard');
+    if (!SD.boardGroups.length){ el.innerHTML = '<p class="sd-empty">No board data yet today.</p>'; return; }
+    el.innerHTML = SD.boardGroups.map(function(g){
+      var items = (g.items || []).filter(matchTxt);
+      return '<div class="sd-stage"><h4>' + esc(g.label || g.status || 'Jobs') + '</h4><div class="n">' + esc(typeof g.count === 'number' ? g.count : (g.items || []).length) + '</div>'
+        + items.slice(0, 5).map(function(it){ var L = jobLine(it); return '<button type="button" class="sd-job" data-sd-bjob="' + esc(bid(it)) + '">' + L.title + (L.meta ? '<br>' + L.meta : '') + '</button>'; }).join('')
+        + '</div>';
+    }).join('');
+    el.querySelectorAll('[data-sd-bjob]').forEach(function(b){ b.addEventListener('click', function(){
+      var id = b.getAttribute('data-sd-bjob');
+      var it = SD.jobs.filter(function(j){ return String(bid(j)) === id || String(ref(j)) === id; })[0] || SD.queue.filter(function(x){ return String(bid(x)) === id; })[0];
+      if (it) showDetail(it);
+    }); });
+  }
+  function renderExceptions(){
+    var el = $('sdExceptions');
+    if (!SD.exceptions.length){ el.innerHTML = '<p class="sd-empty">No exceptions — every open job is inside its window.</p>'; return; }
+    el.innerHTML = SD.exceptions.filter(matchTxt).map(function(x){
+      var ownerBits = [];
+      if (x.owner && x.owner.providerName) ownerBits.push(esc(x.owner.providerName));
+      if (x.owner && x.owner.setterName) ownerBits.push('Setter: ' + esc(x.owner.setterName));
+      var overdue = (typeof x.overdueMinutes === 'number' && x.overdueMinutes > 0);
+      return '<div class="sd-row ' + (overdue ? 'p1' : '') + '"><b>' + esc(x.kind || x.type || x.title || 'Exception') + '</b>' + (overdue ? '<span class="sd-badge red">' + esc(x.overdueMinutes) + ' min over</span>' : '')
+        + '<div class="meta">' + esc([x.customerName, x.city, x.appliance].filter(Boolean).join(' · ')) + '<br>Owner: ' + (ownerBits.join(' · ') || 'Service Setters office') + '</div></div>';
+    }).join('') || '<p class="sd-empty">No exceptions match the search.</p>';
+  }
+  function renderRecovery(){
+    var el = $('sdRecovery'); var rec = SD.recovery;
+    if (!rec || !rec.queues){ el.innerHTML = '<p class="sd-empty">The recovery queues could not be loaded.</p>'; return; }
+    var groups = [ ['awaitingParts', 'Awaiting parts'], ['pendingEstimates', 'Pending estimates'], ['returnVisits', 'Return visits'], ['cancellations', 'Cancellations — win-back'], ['missedCalls', 'Missed calls'], ['unpaidInvoices', 'Unpaid invoices'] ];
+    el.innerHTML = groups.map(function(g){
+      var rows = rec.queues[g[0]] || [];
+      if (!rows.length) return '<div class="meta" style="margin-bottom:8px;color:#44546c;font-size:13.5px"><b>' + g[1] + ':</b> 0</div>';
+      return '<div style="margin-bottom:10px"><b style="font-size:14px">' + g[1] + ' (' + rows.length + ')</b>'
+        + rows.slice(0, 5).map(function(r){ var L = jobLine(r); return '<div class="meta" style="color:#44546c;font-size:13px;margin-top:3px">' + L.title + (L.meta ? ' — ' + L.meta : '') + '</div>'; }).join('') + '</div>';
+    }).join('');
+  }
+  function renderRoster(){
+    var el = $('sdRoster');
+    if (!SD.providers.length){ el.innerHTML = '<p class="sd-empty">No providers are registered in the Service OS yet.</p>'; return; }
+    el.innerHTML = SD.providers.map(function(p){
+      var mine = SD.jobs.filter(function(j){ return j.providerId === p.id; });
+      var active = mine.filter(function(j){ return j.stageIndex < 7; });
+      return '<div class="sd-row"><b>' + esc(p.businessName || 'Provider') + '</b><div class="meta">Type: ' + esc(p.type || '—') + '<br>Active load: <b>' + active.length + ' job' + (active.length === 1 ? '' : 's') + '</b> &middot; Completed on today\'s board: ' + (mine.length - active.length) + '</div></div>';
+    }).join('');
+  }
+  function renderMap(){
+    var cv = $('sdMap'); var list = $('sdMapList'); var ctx = cv.getContext('2d');
+    ctx.fillStyle = '#0B1526'; ctx.fillRect(0, 0, cv.width, cv.height);
+    var pts = [];
+    function scan(arr, kind){ (arr || []).forEach(function(x){ var la = x.lat != null ? x.lat : (x.latitude != null ? x.latitude : (x.position && (x.position.lat != null ? x.position.lat : x.position.latitude))); var lo = x.lng != null ? x.lng : (x.longitude != null ? x.longitude : (x.position && (x.position.lng != null ? x.position.lng : x.position.longitude))); if (typeof la === 'number' && typeof lo === 'number') pts.push({ lat: la, lng: lo, kind: kind, label: x.referenceCode || x.reference || x.city || x.businessName || '' }); }); }
+    var m = SD.map || {};
+    scan(m.jobs || m.jobPoints, 'job'); scan(m.techs || m.providers || m.techPoints, 'tech');
+    if (!pts.length){
+      ctx.fillStyle = '#B9C9D8'; ctx.font = '15px Inter, sans-serif'; ctx.fillText('No live locations on the map right now.', 18, 34);
+      var cities = {};
+      SD.jobs.forEach(function(j){ if (j.city || j.area) cities[j.city || j.area] = (cities[j.city || j.area] || 0) + 1; });
+      var names = Object.keys(cities);
+      list.innerHTML = names.length ? ('Today\'s jobs by area: ' + names.map(function(n){ return esc(n) + ' (' + cities[n] + ')'; }).join(' · ')) : 'No jobs on today\'s board yet.';
+      return;
+    }
+    var lats = pts.map(function(p){ return p.lat; }), lngs = pts.map(function(p){ return p.lng; });
+    var minLa = Math.min.apply(null, lats), maxLa = Math.max.apply(null, lats), minLo = Math.min.apply(null, lngs), maxLo = Math.max.apply(null, lngs);
+    var padLa = (maxLa - minLa) * 0.15 || 0.01, padLo = (maxLo - minLo) * 0.15 || 0.01;
+    pts.forEach(function(p){
+      var x = ((p.lng - (minLo - padLo)) / ((maxLo + padLo) - (minLo - padLo))) * cv.width;
+      var y = cv.height - ((p.lat - (minLa - padLa)) / ((maxLa + padLa) - (minLa - padLa))) * cv.height;
+      ctx.beginPath(); ctx.arc(x, y, p.kind === 'tech' ? 6 : 5, 0, 6.3);
+      ctx.fillStyle = p.kind === 'tech' ? '#e8a33d' : '#d61f26'; ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '11px Inter, sans-serif'; ctx.fillText(String(p.label).slice(0, 18), x + 9, y + 4);
+    });
+    list.innerHTML = '<span style="color:#d61f26">●</span> Jobs &nbsp; <span style="color:#e8a33d">●</span> Techs — live positions from the dispatch map.';
+  }
+  function showDetail(it){
+    var card = $('sdDetailCard'); var L = jobLine(it);
+    var rows = [ ['Customer', it.customerName || it.name], ['Business', it.businessName], ['Reference', ref(it)], ['City', it.city], ['Appliance', it.appliance], ['Issue', it.issue], ['Appointment', L.win], ['Priority', tierOf(it)], ['Stage', typeof it.stageIndex === 'number' ? ('Stage ' + (it.stageIndex + 1) + ' of 8') : ''], ['Phone', it.phone || it.customerPhone] ].filter(function(r){ return r[1]; });
+    $('sdDetail').innerHTML = rows.map(function(r){ return '<div class="meta" style="color:#44546c;font-size:14px;margin-bottom:4px"><b style="color:#0b1526">' + esc(r[0]) + ':</b> ' + esc(r[1]) + '</div>'; }).join('')
+      + '<div class="acts" style="margin-top:10px;display:flex;gap:7px;flex-wrap:wrap"><button type="button" class="sd-chip go" id="sdDetailAssign">Assign this job…</button><a class="sd-chip" href="/dispatch-dashboard" style="text-decoration:none">Open in Dispatch Dash (full edit)</a></div>';
+    card.hidden = false;
+    card.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    $('sdDetailAssign').addEventListener('click', function(){ openAssign(it); });
+  }
+  function renderAll(){ renderStats(); renderQueue(); renderBoard(); renderExceptions(); renderRecovery(); renderRoster(); renderMap(); }
+  function loadAll(){
+    if (!token()) return;
+    $('sdStatus').textContent = 'Refreshing…';
+    Promise.all([
+      get('/bookos/setter-queue'), get('/tracking/console'), get('/bookos/dispatch-board'),
+      get('/bookos/exceptions'), get('/bookos/recovery-queues'), get('/bookos/capacity'), get('/bookos/dispatch-map')
+    ]).then(function(rs){
+      if (!rs[0].ok && !rs[1].ok){ $('sdStatus').textContent = ''; return; }
+      if (!SD.revealed){ SD.revealed = true; root.hidden = false; }
+      var d;
+      d = data(rs[0].j) || {}; SD.queue = d.queue || [];
+      d = data(rs[1].j) || {}; SD.jobs = d.jobs || []; SD.providers = d.providers || []; SD.summary = d.summary || null;
+      d = data(rs[2].j) || {}; SD.boardGroups = (d.groups || []).map(function(g){ return { label: g.label || g.status || 'Jobs', count: (typeof g.count === 'number') ? g.count : (g.items || []).length, items: g.items || [] }; });
+      SD.exceptions = (data(rs[3].j) || {}).items || [];
+      SD.recovery = data(rs[4].j);
+      SD.capacity = data(rs[5].j);
+      SD.map = data(rs[6].j);
+      $('sdStatus').textContent = 'Updated ' + new Date().toLocaleTimeString();
+      renderAll();
+    }).catch(function(){ $('sdStatus').textContent = ''; });
+  }
+  $('sdRefresh').addEventListener('click', loadAll);
+  $('sdSearch').addEventListener('input', function(){ renderQueue(); renderBoard(); renderExceptions(); });
+  loadAll();
+  var tries = 0;
+  var timer = setInterval(function(){ tries++; if (SD.revealed || tries > 8) { clearInterval(timer); return; } loadAll(); }, 4000);
+  setInterval(function(){ if (SD.revealed) loadAll(); }, 60000);
+})();
+</script>
+
 <!-- Speedy Tools — PT-720 (Owner directive 2026-12-19): Speedy Dialer + Speedy Calendar inside Book OS for Service Setters and dispatchers. Live same-origin embeds of the /call-center and /ai-calendar consoles; each tool keeps its own gate and data. -->
 <section class="bosx" id="speedy-dialer" data-default="dialer">
   <div class="bosx-head">

@@ -51,8 +51,8 @@
     ['Dispatch & Service', [
       ['Book OS', '/book-os'],
       ['BookPOS', '/bookpos'],
-      ['Dispatch Dashboard', '/dispatch-dashboard'],
-      ['Service Setters Dispatch', '/service-setters-dispatch'],
+      ['Dispatch Dash', '/dispatch-dashboard'],
+      ['Setters Dash', '/service-setters-dispatch'],
       ['CRM 360', '/crm'],
       ['Call Center', '/call-center'],
       ['Lead Center', '/lead-center'],

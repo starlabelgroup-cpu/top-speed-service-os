@@ -3,7 +3,7 @@
 <head><script src="/shared/front-door.js" data-mode="gate"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dispatch Dashboard — Service Setters · Top Speed Service OS</title>
+<title>Dispatch Dash — Service Setters · Top Speed Service OS</title>
 <meta name="description" content="The Service Setters dispatch dashboard: live intake queue from every door, setter-approved assignment, today's 8-stage board and the provider roster — all on real Service OS data.">
 <link rel="icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -211,7 +211,7 @@
         <button class="cc-menu-toggle" id="ccMenuBtn" type="button" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
         <span>Service OS</span>
         <svg class="cc-crumb-sep" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-        <strong>Dispatch Dashboard</strong>
+        <strong>Dispatch Dash</strong>
       </div>
       <div class="cc-topbar-right">
         <span class="cc-live-badge" id="liveBadge" style="display:none"><span></span><span id="liveTxt">LIVE DATA</span></span>
@@ -228,8 +228,8 @@
 
     <main class="cc-page" id="top">
       <div class="dd-head">
-        <h1>Dispatch Dashboard</h1>
-        <p>The Service Setters' working board — live Service OS data from every door. Setters assign every job; nothing is auto-dispatched.</p>
+        <h1>Dispatch Dash</h1>
+        <p>The Service Dispatchers' working board — live Service OS data from every door. Setters assign every job; nothing is auto-dispatched.</p>
         <div style="margin-top:12px"><button class="iconbtn" id="ddNewWoBtn" type="button" style="display:none;background:var(--red,#d61f26);color:#fff;border:0;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer" onclick="ddWoOpen()">+ New work order</button></div>
         <img src="/api/v1/app/scenario-images/dispatch-team-huddle.webp" alt="Illustration: the Service Setters team huddling at the start of the shift to plan the day's dispatch" style="width:min(420px,100%);height:auto;border-radius:14px;display:block;margin-top:14px" loading="lazy">
       </div>
@@ -385,7 +385,7 @@
       </section>
 
       <footer class="cc-content-footer">
-        <span>Dispatch Dashboard · Top Speed Service OS · Staff only. Data: Service OS API (setter queue, tracking console, dispatch board, booking records).</span>
+        <span>Dispatch Dash · Top Speed Service OS · Staff only. Data: Service OS API (setter queue, tracking console, dispatch board, booking records).</span>
         <span>SETTERS ASSIGN — NO AUTO-DISPATCH</span>
       </footer>
     </main>
@@ -1054,7 +1054,7 @@ function renderDispatchMap(){
 /* ---------- gate & boot (same pattern as ApplianceMan) ---------- */
 function showGate(html){ document.getElementById('gate').innerHTML = html; document.getElementById('portal').style.display = 'none'; }
 function loginGate(msg){
-  showGate('<div class="gate"><h2>Dispatch Dashboard sign-in</h2><p>This console is for Top Speed staff only. Sign in with your Service OS account — the same login as Book OS and the CRM.</p>' +
+  showGate('<div class="gate"><h2>Dispatch Dash sign-in</h2><p>This console is for Top Speed staff only. Sign in with your Service OS account — the same login as Book OS and the CRM.</p>' +
   '<form id="loginForm"><label>EMAIL</label><input id="liEmail" type="email" autocomplete="username" required>' +
   '<label>PASSWORD</label><input id="liPass" type="password" autocomplete="current-password" required>' +
   '<div class="err" id="liErr"></div><button type="submit">Sign in to the dashboard</button></form>' +
@@ -1107,7 +1107,7 @@ function boot(){
     var roles = (me.user.roles && me.user.roles.length) ? me.user.roles : (me.user.role ? [me.user.role] : []);
     var isStaff = roles.some(function(r){ return STAFF.indexOf(r) !== -1; });
     if (!isStaff){
-      if (window.TSOSAccess) { window.TSOSAccess.showRestricted('STAFF ONLY'); } else { showGate('<div class="gate"><h2>Staff only</h2><p>This account (' + esc(me.user.email || '') + ') is a customer account. The Dispatch Dashboard is restricted to Top Speed staff and the owner.</p></div>'); }
+      if (window.TSOSAccess) { window.TSOSAccess.showRestricted('STAFF ONLY'); } else { showGate('<div class="gate"><h2>Staff only</h2><p>This account (' + esc(me.user.email || '') + ') is a customer account. The Dispatch Dash is restricted to Top Speed staff and the owner.</p></div>'); }
       return;
     }
     DD.user = me.user;
@@ -1271,8 +1271,8 @@ function ddWoSubmit(){
      this device only. Same backdrop pattern as the console's other
      modals; sits below the Ask Pepper launcher (9995). -->
 <div id="ddWsOptBack" style="display:none;position:fixed;inset:0;background:rgba(10,18,32,.5);z-index:9992;overflow-y:auto" onclick="ddWsOptBackdrop(event)">
-  <div style="background:#fff;color:#182742;max-width:520px;margin:18px auto;border-radius:16px;padding:18px;box-shadow:0 12px 40px rgba(10,18,32,.3)" role="dialog" aria-modal="true" aria-label="Dispatch Dashboard options">
-    <div style="display:flex;align-items:flex-start;gap:10px"><div style="flex:1;min-width:0"><h3 style="font-size:16px;margin:0;color:#182742">Options</h3><div style="font-size:12.5px;color:#5d6d84;margin-top:2px">Dispatch Dashboard preferences — saved on this device only.</div></div><button class="btn2 ghost" type="button" onclick="ddWsOptClose()">Close</button></div>
+  <div style="background:#fff;color:#182742;max-width:520px;margin:18px auto;border-radius:16px;padding:18px;box-shadow:0 12px 40px rgba(10,18,32,.3)" role="dialog" aria-modal="true" aria-label="Dispatch Dash options">
+    <div style="display:flex;align-items:flex-start;gap:10px"><div style="flex:1;min-width:0"><h3 style="font-size:16px;margin:0;color:#182742">Options</h3><div style="font-size:12.5px;color:#5d6d84;margin-top:2px">Dispatch Dash preferences — saved on this device only.</div></div><button class="btn2 ghost" type="button" onclick="ddWsOptClose()">Close</button></div>
     <div style="font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#4a5c76;margin:16px 0 8px">Intake queue</div>
     <div style="font-size:13.5px;margin-bottom:6px">Sort the queue:</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
