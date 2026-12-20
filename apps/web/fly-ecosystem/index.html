@@ -22,6 +22,28 @@ a{color:#7dd3fc}
 <main>
 <section class="card"><h2 style="margin-top:0">The systems</h2><div class="grid" id="systems"></div></section>
 <section class="card"><h2 style="margin-top:0">All divisions</h2><div class="grid" id="divisions"></div></section>
+<section class="card"><h2 style="margin-top:0">Print options — with Speed Flyers</h2>
+<p style="color:#b9c6d8;line-height:1.6;margin-top:0">Every flyer in the ecosystem prints three ways: <b style="color:#eef2f7">this device's printers</b> (the print sheet drives any connected office, network or AirPrint printer), <b style="color:#eef2f7">Speed Print production</b> (the piece and your options ride into a print request its vendors produce), or <b style="color:#eef2f7">PDF export</b> from the same sheet. Options: Letter 8.5×11, half sheet 5.5×8.5, door hanger 4.25×11 · full color or B&amp;W · single or double-sided · any quantity.</p>
+<div>
+  <select id="poPiece" aria-label="Choose a flyer" style="background:#1d2c4a;color:#fff;border:1px solid #3b5480;border-radius:9px;padding:9px 12px;max-width:100%"></select>
+  <a id="poOpen" href="#" target="_blank" rel="noopener"><button type="button">Open print sheet + options</button></a>
+  <a href="/fly-book"><button type="button" style="background:#1d2c4a;border:1px solid #3b5480">Search all 550 flyers</button></a>
+</div>
+</section>
+<script>
+(function(){
+  var API = 'https://top-speed-service-os.vercel.app/api/v1';
+  function esc(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  var sel = document.getElementById('poPiece'); var link = document.getElementById('poOpen');
+  function sync(){ link.href = API + '/flyers/' + encodeURIComponent(sel.value) + '/print'; }
+  fetch(API + '/flyers').then(function(r){ return r.json(); }).then(function(j){
+    var rows = (j.data && j.data.results) || [];
+    sel.innerHTML = rows.map(function(p){ return '<option value="' + esc(p.id) + '">' + esc(p.id) + ' — ' + esc(p.name) + '</option>'; }).join('');
+    sync();
+  }).catch(function(){ sel.innerHTML = '<option value="FB-01">FB-01</option>'; sync(); });
+  sel.addEventListener('change', sync);
+})();
+</script>
 <section class="card"><h2 style="margin-top:0">How a flyer flows</h2><div class="flow" id="flow"></div>
 <div style="color:#b9c6d8;margin-top:10px" id="honest"></div></section>
 </main>

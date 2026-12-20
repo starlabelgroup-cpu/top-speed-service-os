@@ -3,6 +3,17 @@ import { FLYER_CAMPAIGNS, FLYER_META } from '../data/flyerCampaigns.js';
 import { FLY_BOOK } from '../data/flyBook.js';
 import { CIRCLE_FLYERS } from '../data/circleFlyers.js';
 import { QR_LIB_JS } from '../assets/qrLib.js';
+import { authenticate, requireCompany, requireRole } from '../middleware/auth.js';
+import { STAFF_ROLES } from '../config/security.js';
+import { FLYER_UPLOADS, addUpload, getUpload, updateUpload, removeUpload, setOverlay, applyOverlay, isHidden } from '../data/flyerUploads.js';
+
+const staffGate = [authenticate, requireCompany, requireRole(...STAFF_ROLES)];
+// The working register: database pieces with staff edits applied and
+// hidden pieces removed, plus staff uploads (PT-726).
+function visiblePieces() {
+  const base = FLYER_CAMPAIGNS.filter((p) => !isHidden(p.id)).map(applyOverlay);
+  return base.concat(FLYER_UPLOADS);
+}
 
 /**
  * Flyer Search — the super advanced search system over ALL flyer
@@ -32,7 +43,7 @@ const tokens = (q) => norm(q).split(/[^a-z0-9]+/).filter(Boolean);
 function facets() {
   const count = (key) => {
     const m = new Map();
-    for (const p of FLYER_CAMPAIGNS) { const v = p[key]; if (v) m.set(v, (m.get(v) || 0) + 1); }
+    for (const p of visiblePieces()) { const v = p[key]; if (v) m.set(v, (m.get(v) || 0) + 1); }
     return [...m.entries()].map(([value, n]) => ({ value, count: n })).sort((a, b) => b.count - a.count || a.value.localeCompare(b.value));
   };
   return { door: count('door'), play: count('play'), service: count('service'), city: count('city'), type: count('type') };
@@ -41,7 +52,7 @@ function facets() {
 function searchPieces(q, f) {
   const toks = tokens(q);
   const scored = [];
-  for (const p of FLYER_CAMPAIGNS) {
+  for (const p of visiblePieces()) {
     if (f.door && norm(p.door) !== norm(f.door)) continue;
     if (f.play && norm(p.play) !== norm(f.play)) continue;
     if (f.service && norm(p.service) !== norm(f.service)) continue;
@@ -70,7 +81,7 @@ function searchPieces(q, f) {
 }
 
 router.get('/flyers', (req, res) => {
-  res.json({ data: { meta: FLYER_META, facets: facets(), total: FLYER_CAMPAIGNS.length, results: FLYER_CAMPAIGNS.slice(0, 60) } });
+  res.json({ data: { meta: FLYER_META, facets: facets(), total: visiblePieces().length, uploads: FLYER_UPLOADS.length, results: visiblePieces().slice(0, 60) } });
 });
 
 router.get('/flyers/search', (req, res) => {
@@ -89,7 +100,7 @@ router.get('/flyers/qr.js', (req, res) => {
 
 router.get('/flyers/playbook', (req, res) => {
   const counts = {};
-  for (const p of FLYER_CAMPAIGNS) counts[p.play] = (counts[p.play] || 0) + 1;
+  for (const p of visiblePieces()) counts[p.play] = (counts[p.play] || 0) + 1;
   const plays = ((FLY_BOOK && FLY_BOOK.plays) || []).map((pl) => ({
     ...pl, campaigns: counts[pl.play] || 0, status: (counts[pl.play] || 0) > 0 ? 'Campaigns live in the database' : 'Registered — no campaigns yet',
   }));
@@ -115,14 +126,64 @@ router.get('/flyers/channels', (req, res) => {
   });
 });
 
+// ── PT-726 staff actions: upload, edit, delete ──────────────────────
+router.post('/flyers/upload', ...staffGate, (req, res) => {
+  const b = req.body || {};
+  const img = typeof b.imageDataUrl === 'string' ? b.imageDataUrl : '';
+  if (!/^data:image\/(png|jpeg|jpg|webp|gif);base64,/.test(img)) return res.status(400).json({ error: 'An image file (PNG/JPG/WebP) is required' });
+  if (img.length > 6000000) return res.status(413).json({ error: 'Image too large — keep it under about 4.5 MB' });
+  if (typeof b.title !== 'string' || b.title.trim().length < 3) return res.status(400).json({ error: 'Give the flyer a title (3+ characters)' });
+  const record = addUpload({
+    name: b.title.trim(), type: 'Flyer', size: '8.5x11', secondaryPlay: null,
+    door: typeof b.door === 'string' && b.door ? b.door : 'Residential',
+    play: typeof b.play === 'string' && b.play ? b.play : 'Local',
+    service: typeof b.service === 'string' ? b.service : null,
+    city: typeof b.city === 'string' ? b.city : null, citySlug: null,
+    audience: 'Uploaded by staff', hook: typeof b.hook === 'string' ? b.hook : '',
+    facts: 'Residential $99 diagnostic credited toward $210 flat labor · parts separate · written quote first · 90-day parts+labor warranty · Mon–Fri 8am–7pm · (844) 460-7038',
+    qr: 'https://topspeedserviceos.com/super-booking?utm_source=flyer&utm_medium=print&utm_campaign=staff-upload',
+    utmCampaign: 'staff-upload', origin: 'Staff upload (PT-726)', printReady: true, image: img,
+  });
+  return res.status(201).json({ data: record });
+});
+
+router.get('/flyers/uploads', ...staffGate, (req, res) => {
+  res.json({ data: { total: FLYER_UPLOADS.length, results: FLYER_UPLOADS } });
+});
+
+router.patch('/flyers/uploads/:id', ...staffGate, (req, res) => {
+  const u = updateUpload(req.params.id, req.body || {});
+  if (!u) return res.status(404).json({ error: 'Upload not found' });
+  return res.json({ data: u });
+});
+
+router.delete('/flyers/uploads/:id', ...staffGate, (req, res) => {
+  if (!removeUpload(req.params.id)) return res.status(404).json({ error: 'Upload not found' });
+  return res.json({ data: { deleted: req.params.id } });
+});
+
+router.patch('/flyers/:id/overlay', ...staffGate, (req, res) => {
+  const base = FLYER_CAMPAIGNS.find((p) => p.id === req.params.id);
+  if (!base) return res.status(404).json({ error: 'Flyer piece not found' });
+  const o = setOverlay(req.params.id, req.body || {});
+  return res.json({ data: { id: req.params.id, overlay: o, piece: applyOverlay(base) } });
+});
+
+router.delete('/flyers/:id', ...staffGate, (req, res) => {
+  const base = FLYER_CAMPAIGNS.find((p) => p.id === req.params.id);
+  if (!base) return res.status(404).json({ error: 'Flyer piece not found' });
+  setOverlay(req.params.id, { hidden: true });
+  return res.json({ data: { hidden: req.params.id, note: 'Soft delete — the piece leaves search and print; restore with PATCH /flyers/:id/overlay {hidden:false}. The register file is never rewritten by a request.' } });
+});
+
 router.get('/flyers/:id', (req, res) => {
-  const piece = FLYER_CAMPAIGNS.find((p) => p.id === req.params.id);
+  const piece = visiblePieces().find((p) => p.id === req.params.id);
   if (!piece) return res.status(404).json({ error: 'Flyer piece not found', code: 'FLYER_NOT_FOUND' });
   return res.json({ data: piece });
 });
 
 router.get('/flyers/:id/print', (req, res) => {
-  const p = FLYER_CAMPAIGNS.find((x) => x.id === req.params.id);
+  const p = visiblePieces().find((x) => x.id === req.params.id);
   if (!p) return res.status(404).send('Flyer piece not found');
   const facts = p.facts || 'Residential $99 diagnostic credited toward $210 flat labor · parts separate · written quote first · 90-day parts+labor warranty · Mon–Fri 8am–7pm · (844) 460-7038';
   const place = p.city ? esc(p.city) + ' · South Florida' : 'Broward · Palm Beach · Miami-Dade';
@@ -156,16 +217,31 @@ router.get('/flyers/:id/print', (req, res) => {
   .qr .box svg{width:150px;height:150px}
   .qr small{display:block;margin-top:6px;font-size:11.5px;color:#44546c;max-width:170px;word-break:break-all}
   .foot{margin-top:14px;font-size:12px;color:#8496AC;display:flex;justify-content:space-between}
+  .sheet.half{width:5.5in;height:8.5in;padding:.4in .42in}
+  .sheet.half h1{font-size:29px}.sheet.half .hook{font-size:15.5px}.sheet.half .facts{font-size:13.5px;padding:13px 15px}.sheet.half .cta .phone{font-size:21px}.sheet.half .qr .box,.sheet.half .qr .box svg{width:104px;height:104px}
+  .sheet.hanger{width:4.25in;height:11in;padding:.42in .36in}
+  .sheet.hanger h1{font-size:25px}.sheet.hanger .hook{font-size:14.5px}.sheet.hanger .facts{font-size:13px;padding:12px 14px}.sheet.hanger .cta{flex-direction:column;align-items:flex-start}.sheet.hanger .qr{margin:10px auto 0}.sheet.hanger .cta .phone{font-size:20px}.sheet.hanger .qr .box,.sheet.hanger .qr .box svg{width:118px;height:118px}
+  .sheet.bw{filter:grayscale(1)}
   @page{size:letter;margin:0}
   @media print{ body{background:#fff} .toolbar{display:none} .sheet{box-shadow:none;margin:0} }
 </style></head>
 <body>
-<div class="toolbar"><b>${esc(p.id)} · PRINT SHEET</b><span>Ready to print — 8.5×11, QR live to this campaign's booking link.</span><button onclick="window.print()">Print / Save PDF</button><a href="/fly-book">Back to Fly Book</a></div>
+<div class="toolbar"><b>${esc(p.id)} · PRINT OPTIONS</b>
+  <label>Size <select id="optSize"><option value="letter">8.5×11 Letter</option><option value="half">5.5×8.5 Half sheet</option><option value="hanger">4.25×11 Door hanger</option></select></label>
+  <label>Color <select id="optColor"><option value="color">Full color</option><option value="bw">Black &amp; white</option></select></label>
+  <label>Sides <select id="optSides"><option value="single">Single-sided</option><option value="double">Double-sided</option></select></label>
+  <label>Qty <input id="optQty" type="number" value="100" min="1" max="100000" style="width:76px"></label>
+  <button onclick="window.print()">Print / Save PDF</button>
+  <button id="optSend" type="button">Send to Speed Print with these options</button>
+  <button id="optShare" type="button">Share</button>
+  <span id="optMsg"></span><a href="/fly-book">Back to Fly Book</a></div>
+<div class="toolbar" style="background:#132a33;background:#132a33"><span><b>Printers:</b> Print goes to any printer this device is connected to (office, network, AirPrint). Sending to Speed Print hands the piece + these options to print production and its vendors. Sides and quantity ride with the Speed Print request; for direct printing, confirm sides in the printer dialog.</span></div>
 <div class="sheet">
   <div class="brand"><div class="logo">TOP SPEED <span>APPLIANCE</span></div><div class="tag">THE FASTER, THE BETTER<br>${place}</div></div>
   <div class="chips">${esc(p.door)} Door · <b>${esc(p.play)} Play</b> · ${esc(p.type)} ${esc(p.size || '')}</div>
   <h1>${esc(p.name)}</h1>
   <p class="hook">${esc(p.hook || '')}</p>
+  ${p.image ? '<img src="' + esc(p.image) + '" alt="" style="width:100%;max-height:3.1in;object-fit:cover;border-radius:12px;margin-top:14px">' : ''}
   <div class="facts">${esc(facts)}</div>
   <div class="cta">
     <div><div class="phone">(844) 460-7038</div><div class="hours">Mon–Fri 8am–7pm<br>Written quote before any work · A person approves every dispatch</div></div>
@@ -183,6 +259,33 @@ router.get('/flyers/:id/print', (req, res) => {
   } catch (e) {
     document.getElementById('qrbox').innerHTML = '<div style="font-size:12px;color:#c8111a">QR unavailable — the booking link is printed below.</div>';
   }
+  var sheetEl = document.querySelector('.sheet');
+  var pageStyle = document.createElement('style'); document.head.appendChild(pageStyle);
+  function applyOptions(){
+    var size = document.getElementById('optSize').value;
+    sheetEl.classList.remove('half'); sheetEl.classList.remove('hanger');
+    if (size === 'half'){ sheetEl.classList.add('half'); pageStyle.textContent = '@page{size:5.5in 8.5in;margin:0}'; }
+    else if (size === 'hanger'){ sheetEl.classList.add('hanger'); pageStyle.textContent = '@page{size:4.25in 11in;margin:0}'; }
+    else { pageStyle.textContent = '@page{size:letter;margin:0}'; }
+    sheetEl.classList.toggle('bw', document.getElementById('optColor').value === 'bw');
+  }
+  ['optSize','optColor','optSides'].forEach(function(id){ document.getElementById(id).addEventListener('change', applyOptions); });
+  document.getElementById('optShare').addEventListener('click', function(){
+    var url = ${JSON.stringify('')} + 'https://topspeedserviceos.com/fly-book';
+    var data = { title: document.title, text: '${esc(p.id)} — ${esc(p.name)}', url: location.href };
+    if (navigator.share) { navigator.share(data).catch(function(){}); }
+    else if (navigator.clipboard) { navigator.clipboard.writeText(location.href).then(function(){ document.getElementById('optMsg').textContent = 'Link copied — share it anywhere.'; }); }
+  });
+  document.getElementById('optSend').addEventListener('click', function(){
+    var msg = document.getElementById('optMsg');
+    var token = ''; try { token = localStorage.getItem('tsos_token') || ''; } catch (e) {}
+    if (!token){ msg.textContent = 'Staff sign-in required to send print requests.'; return; }
+    msg.textContent = 'Sending…';
+    fetch('/api/v1/speed-print/requests/from-fly-book/' + ${JSON.stringify('')} + '${p.id}', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }, body: JSON.stringify({ quantity: parseInt(document.getElementById('optQty').value, 10) || 100, printOptions: { size: document.getElementById('optSize').value, color: document.getElementById('optColor').value, sides: document.getElementById('optSides').value } }) })
+      .then(function(r){ return r.json().catch(function(){ return null; }).then(function(j){ return { ok: r.ok, j: j }; }); })
+      .then(function(res){ msg.textContent = res.ok ? 'Sent — Speed Print has it, with your options (awaiting human approval).' : ('Refused: ' + ((res.j && res.j.error) || 'failed')); })
+      .catch(function(){ msg.textContent = 'Could not reach Speed Print.'; });
+  });
 </script>
 </body></html>`;
   res.setHeader('Content-Type', 'text/html; charset=utf-8');

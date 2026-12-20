@@ -21,6 +21,14 @@
     <select id="fsxType" aria-label="Type"><option value="">All types</option></select>
     <button id="fsxGo" type="button">Search</button>
   </div>
+  <div id="fsxUpload" style="display:none;margin-top:14px;background:#101a2e;border:1px dashed #3b5480;border-radius:12px;padding:12px">
+    <b>Upload a flyer</b> <span style="color:#b9c6d8">(staff — the flyer joins Flyer Search and the print sheet right away)</span><br>
+    <input id="fsxUpTitle" type="text" placeholder="Flyer title" style="min-width:min(300px,90%);margin-top:8px">
+    <input id="fsxUpHook" type="text" placeholder="Hook line (optional)" style="min-width:min(300px,90%)">
+    <input id="fsxUpFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+    <button id="fsxUpGo" type="button">Upload flyer</button>
+    <span id="fsxUpMsg" style="font-size:13.5px"></span>
+  </div>
   <div class="grid" id="fsxResults" style="margin-top:12px"></div>
   <div id="fsxMsg" style="margin-top:8px;color:#b9c6d8"></div>
 </section>
@@ -58,6 +66,9 @@
           + '<div style="color:#b9c6d8;font-size:13px">Audience: ' + esc(p.audience || '') + '<br>' + esc(p.facts || '') + '</div>'
           + '<div style="margin-top:10px"><a href="' + API + '/flyers/' + encodeURIComponent(p.id) + '/print" target="_blank" rel="noopener"><button type="button">Print sheet</button></a> '
           + '<button type="button" data-fsx-print="' + esc(p.id) + '">Send to Speed Print</button> '
+          + '<button type="button" data-fsx-share="' + esc(p.id) + '">Share</button> '
+          + '<button type="button" data-fsx-edit="' + esc(p.id) + '">Edit</button> '
+          + '<button type="button" data-fsx-del="' + esc(p.id) + '">Delete</button> '
           + (p.pdf ? '<a href="' + API.replace('/api/v1','') + esc(p.pdf) + '" target="_blank" rel="noopener"><button type="button">PDF</button></a>' : '')
           + '</div><div data-fsx-msg="' + esc(p.id) + '" style="font-size:13px;margin-top:6px"></div></div>';
       }).join('') || '<p>No campaigns match — try fewer filters.</p>';
@@ -77,11 +88,74 @@
         });
       });
     }).catch(function(){ $('fsxMsg').textContent = 'Search failed — the database did not answer.'; });
+    $('fsxResults').querySelectorAll('[data-fsx-share]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var id = b.getAttribute('data-fsx-share');
+        var url = API + '/flyers/' + encodeURIComponent(id) + '/print';
+        if (navigator.share) { navigator.share({ title: id, text: id + ' — Top Speed flyer', url: url }).catch(function(){}); }
+        else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function(){ var m = document.querySelector('[data-fsx-msg="' + id + '"]'); if (m){ m.textContent = 'Print-sheet link copied — share it anywhere.'; m.style.color = '#4ade80'; } }); }
+      });
+    });
+    function staffToken(){ try { return localStorage.getItem('tsos_token') || ''; } catch (e) { return ''; } }
+    function staffCall(method, path, body){
+      return fetch(API + path, { method: method, headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + staffToken() }, body: body ? JSON.stringify(body) : undefined })
+        .then(function(r){ return r.json().catch(function(){ return null; }).then(function(j){ return { ok: r.ok, j: j }; }); });
+    }
+    $('fsxResults').querySelectorAll('[data-fsx-edit]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var id = b.getAttribute('data-fsx-edit');
+        var msg = document.querySelector('[data-fsx-msg="' + id + '"]');
+        if (!staffToken()){ msg.textContent = 'Staff sign-in required to edit.'; msg.style.color = '#fbbf24'; return; }
+        var name = window.prompt('Flyer name (leave blank to keep):', '');
+        if (name === null) return;
+        var hook = window.prompt('Hook line (leave blank to keep):', '');
+        if (hook === null) return;
+        var patch = {}; if (name.trim()) patch.name = name.trim(); if (hook && hook.trim()) patch.hook = hook.trim();
+        if (!Object.keys(patch).length){ msg.textContent = 'Nothing changed.'; return; }
+        var path = id.indexOf('UPL-') === 0 ? '/flyers/uploads/' + encodeURIComponent(id) : '/flyers/' + encodeURIComponent(id) + '/overlay';
+        staffCall('PATCH', path, patch).then(function(res){
+          msg.textContent = res.ok ? 'Saved — the register now shows your edit.' : ('Refused: ' + ((res.j && res.j.error) || 'failed'));
+          msg.style.color = res.ok ? '#4ade80' : '#f87171';
+          if (res.ok) run();
+        }).catch(function(){ msg.textContent = 'Could not reach the register.'; msg.style.color = '#f87171'; });
+      });
+    });
+    $('fsxResults').querySelectorAll('[data-fsx-del]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var id = b.getAttribute('data-fsx-del');
+        var msg = document.querySelector('[data-fsx-msg="' + id + '"]');
+        if (!staffToken()){ msg.textContent = 'Staff sign-in required to delete.'; msg.style.color = '#fbbf24'; return; }
+        var isUpload = id.indexOf('UPL-') === 0;
+        if (!window.confirm(isUpload ? 'Delete this uploaded flyer?' : 'Hide this campaign from search and print? (Reversible — Pepper can restore it.)')) return;
+        staffCall('DELETE', isUpload ? '/flyers/uploads/' + encodeURIComponent(id) : '/flyers/' + encodeURIComponent(id)).then(function(res){
+          msg.textContent = res.ok ? 'Done.' : ('Refused: ' + ((res.j && res.j.error) || 'failed'));
+          msg.style.color = res.ok ? '#4ade80' : '#f87171';
+          if (res.ok) run();
+        }).catch(function(){ msg.textContent = 'Could not reach the register.'; msg.style.color = '#f87171'; });
+      });
+    });
   }
   var t = null;
   $('fsxQ').addEventListener('input', function(){ clearTimeout(t); t = setTimeout(run, 350); });
   ['fsxDoor','fsxPlay','fsxService','fsxCity','fsxType'].forEach(function(id){ $(id).addEventListener('change', run); });
   $('fsxGo').addEventListener('click', run);
+  try { if (localStorage.getItem('tsos_token')) $('fsxUpload').style.display = ''; } catch (e) {}
+  $('fsxUpGo').addEventListener('click', function(){
+    var msg = $('fsxUpMsg'); var file = $('fsxUpFile').files[0]; var title = $('fsxUpTitle').value.trim();
+    if (!title){ msg.textContent = 'Give the flyer a title first.'; msg.style.color = '#fbbf24'; return; }
+    if (!file){ msg.textContent = 'Choose an image file.'; msg.style.color = '#fbbf24'; return; }
+    var reader = new FileReader();
+    reader.onload = function(){
+      msg.textContent = 'Uploading…'; msg.style.color = '#b9c6d8';
+      fetch(API + '/flyers/upload', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + (localStorage.getItem('tsos_token') || '') }, body: JSON.stringify({ title: title, hook: $('fsxUpHook').value.trim(), imageDataUrl: reader.result }) })
+        .then(function(r){ return r.json().catch(function(){ return null; }).then(function(j){ return { ok: r.ok, j: j }; }); })
+        .then(function(res){
+          if (res.ok){ msg.textContent = 'Uploaded as ' + ((res.j.data || {}).id || '') + ' — it is in the search now.'; msg.style.color = '#4ade80'; run(); }
+          else { msg.textContent = 'Refused: ' + ((res.j && res.j.error) || 'failed'); msg.style.color = '#f87171'; }
+        }).catch(function(){ msg.textContent = 'Upload failed — the register did not answer.'; msg.style.color = '#f87171'; });
+    };
+    reader.readAsDataURL(file);
+  });
   loadFacets();
 })();
 </script>

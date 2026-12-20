@@ -44,6 +44,7 @@ a{color:#7dd3fc}
         + '<h3 style="margin:10px 0 4px;font-size:17px">' + esc(v.title) + '</h3>'
         + '<div><span class="chip">' + esc(v.kind) + '</span><span class="chip">' + esc(v.status || '') + '</span>' + (v.service ? '<span class="chip">' + esc(v.service) + '</span>' : '') + '</div>'
         + '<div style="color:#b9c6d8;font-size:13.5px;margin-top:6px">Formats: ' + esc((v.formats || []).join(', ')) + '<br>Surfaces: ' + esc((v.surfaces || []).join(' · ')) + '<br><span style="color:#8496AC">' + esc(v.id) + '</span></div>'
+        + '<div style="margin-top:8px">' + (v.image ? '<a href="' + esc(v.image) + '" download target="_blank" rel="noopener"><button type="button">Download</button></a> ' : '') + '<button type="button" data-av-share="' + esc(v.id) + '" data-av-title="' + esc(v.title) + '">Share</button></div>'
         + '</div>';
     }).join('') || '<p>No visuals match.</p>';
   }
@@ -63,6 +64,13 @@ a{color:#7dd3fc}
     $('count').textContent = (d.total || 0) + ' visuals';
     render(d.results);
   }).catch(function(){ $('msg').textContent = 'The library did not answer.'; });
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-av-share]') : null;
+    if (!b) return;
+    var url = location.href;
+    if (navigator.share) { navigator.share({ title: b.getAttribute('data-av-title'), text: b.getAttribute('data-av-title'), url: url }).catch(function(){}); }
+    else if (navigator.clipboard) { navigator.clipboard.writeText(url); }
+  });
   var t = null;
   $('q').addEventListener('input', function(){ clearTimeout(t); t = setTimeout(run, 350); });
   $('kind').addEventListener('change', run);

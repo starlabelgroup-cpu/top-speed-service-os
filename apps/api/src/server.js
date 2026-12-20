@@ -365,6 +365,7 @@ app.use('/api/v1/media360', express.raw({ type: '*/*', limit: '10mb' }));
 // data URL (route-capped at 4 MB decoded), so that path gets its own
 // parser before the global one — same pattern.
 app.use('/api/v1/tops-updates', express.json({ limit: '6mb' }));
+app.use('/api/v1/flyers/upload', express.json({ limit: '8mb' }));
 app.use(express.json({ limit: '100kb' }));
 app.use('/api/v1', generalRateLimit);
 app.use('/api/v1/auth', authRateLimit);

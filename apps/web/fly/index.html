@@ -494,5 +494,26 @@ if (!token()) { showErr('You are signed out — this console loads after staff s
 <!-- Streaming ads APR-20261213-040: live streaming ads on every page -->
 <div data-fly-rotation></div><script async src="https://speed-flyers-flyos.vercel.app/rotation-embed.js"></script>
 <script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script><!-- Interface menu dropdown-only + micrhoma mono (the Owner 2026-12-15): Book OS /book-os and BookPOS /bookpos separate in Menu; page design otherwise kept -->
+<section style="max-width:1100px;margin:26px auto;padding:20px;background:#101a2e;border:1px solid #2a3a5c;border-radius:14px;color:#eef2f7;font-family:system-ui">
+  <h2 style="margin:0 0 8px">Print options — flyer printing, connected to printers</h2>
+  <p style="color:#b9c6d8;line-height:1.6;margin:0 0 12px">Pick any flyer from the 550-campaign FlyOS database and open its print sheet: choose size (Letter, half sheet, door hanger), color, sides and quantity — then print to any printer this device is connected to, save a PDF, or send it to Speed Print production with your options attached.</p>
+  <select id="fpxPiece" aria-label="Choose a flyer" style="background:#1d2c4a;color:#fff;border:1px solid #3b5480;border-radius:9px;padding:9px 12px;max-width:100%"></select>
+  <a id="fpxOpen" href="#" target="_blank" rel="noopener" style="display:inline-block;background:#d61f26;color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;text-decoration:none;margin-left:8px">Open print sheet + options</a>
+  <a href="/fly-book" style="display:inline-block;color:#7dd3fc;margin-left:10px">Flyer Search — all 550</a>
+</section>
+<script>
+(function(){
+  var API = 'https://top-speed-service-os.vercel.app/api/v1';
+  function esc(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  var sel = document.getElementById('fpxPiece'); var link = document.getElementById('fpxOpen');
+  function sync(){ link.href = API + '/flyers/' + encodeURIComponent(sel.value) + '/print'; }
+  fetch(API + '/flyers').then(function(r){ return r.json(); }).then(function(j){
+    var rows = (j.data && j.data.results) || [];
+    sel.innerHTML = rows.map(function(p){ return '<option value="' + esc(p.id) + '">' + esc(p.id) + ' — ' + esc(p.name) + '</option>'; }).join('');
+    sync();
+  }).catch(function(){ sel.innerHTML = '<option value="FB-01">FB-01</option>'; sync(); });
+  sel.addEventListener('change', sync);
+})();
+</script>
 </body>
 </html>

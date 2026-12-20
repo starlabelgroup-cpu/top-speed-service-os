@@ -247,9 +247,11 @@ router.post('/speed-print/requests/from-fly-book/:pieceId', ...staffGate, (req, 
   const requester = actorOf(req);
   if (!requester) return res.status(409).json({ error: 'Create an internal user before submitting requests.' });
   const quantity = Number.isInteger((req.body || {}).quantity) ? req.body.quantity : 100;
+  const po = (req.body || {}).printOptions || {};
+  const optNote = ['size', 'color', 'sides'].filter(k => typeof po[k] === 'string').map(k => k + '=' + po[k]).join(', ');
   const created = {
     id: cuid(), title: piece.name, category: FLY_BOOK_CATEGORY[piece.type] || 'OTHER',
-    description: `${piece.hook || piece.name} — Fly Book ${piece.id} (${piece.play} play, ${piece.door} door). QR: ${piece.qr}`,
+    description: `${piece.hook || piece.name} — Fly Book ${piece.id} (${piece.play} play, ${piece.door} door). QR: ${piece.qr}${optNote ? ' Print options: ' + optNote + '.' : ''}`,
     quantity, dueDate: null, priority: 'NORMAL', status: 'SUBMITTED', requesterId: requester.id,
     templateId: 'flybook-' + piece.id.toLowerCase(), platform: 'Speed Flyers', destination: piece.qr,
     approvedBy: null, approvedAt: null, createdAt: now(), updatedAt: now(),

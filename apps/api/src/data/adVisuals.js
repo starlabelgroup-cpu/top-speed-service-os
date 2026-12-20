@@ -14,7 +14,7 @@ export const AD_VISUALS = [
   "title": "Refrigerator Repair",
   "kind": "Photo ad",
   "service": "refrigerator",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/ads-os/img/photo-refrigerator-repair.jpg",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/ads-os/img/photo-refrigerator-repair-master.jpg",
   "formats": [
    "1600x1600",
    "1200x628"
@@ -31,7 +31,7 @@ export const AD_VISUALS = [
   "title": "Washer Repair",
   "kind": "Photo ad",
   "service": "washer",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/ads-os/img/photo-washer-repair.jpg",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/ads-os/img/photo-washer-repair-master.jpg",
   "formats": [
    "1600x1600",
    "1200x628"
@@ -48,7 +48,7 @@ export const AD_VISUALS = [
   "title": "Dryer Repair",
   "kind": "Photo ad",
   "service": "dryer",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/ads-os/img/photo-dryer-repair.jpg",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/ads-os/img/photo-dryer-repair-master.jpg",
   "formats": [
    "1600x1600",
    "1200x628"
@@ -65,7 +65,7 @@ export const AD_VISUALS = [
   "title": "Oven & Range Repair",
   "kind": "Photo ad",
   "service": "oven-range",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/ads-os/img/photo-oven-range-repair.jpg",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/ads-os/img/photo-oven-range-repair-master.jpg",
   "formats": [
    "1600x1600",
    "1200x628"
@@ -82,7 +82,7 @@ export const AD_VISUALS = [
   "title": "Dishwasher Repair",
   "kind": "Photo ad",
   "service": "dishwasher",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/ads-os/img/photo-dishwasher-repair.jpg",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/ads-os/img/photo-dishwasher-repair-master.jpg",
   "formats": [
    "1600x1600",
    "1200x628"
@@ -99,7 +99,7 @@ export const AD_VISUALS = [
   "title": "Freezer & Ice Maker Repair",
   "kind": "Photo ad",
   "service": "freezer-ice-maker",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/ads-os/img/photo-freezer-ice-maker-repair.jpg",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/ads-os/img/photo-freezer-ice-maker-repair-master.jpg",
   "formats": [
    "1600x1600",
    "1200x628"
@@ -116,7 +116,7 @@ export const AD_VISUALS = [
   "title": "Microwave Repair",
   "kind": "Photo ad",
   "service": "microwave",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/ads-os/img/photo-microwave-repair.jpg",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/ads-os/img/photo-microwave-repair-master.jpg",
   "formats": [
    "1600x1600",
    "1200x628"
@@ -133,7 +133,7 @@ export const AD_VISUALS = [
   "title": "Garbage Disposal Repair",
   "kind": "Photo ad",
   "service": "garbage-disposal",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/ads-os/img/photo-garbage-disposal-repair.jpg",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/ads-os/img/photo-garbage-disposal-repair-master.jpg",
   "formats": [
    "1600x1600",
    "1200x628"
@@ -150,7 +150,7 @@ export const AD_VISUALS = [
   "title": "Appliance Installation",
   "kind": "Photo ad",
   "service": "installation",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/ads-os/img/photo-appliance-installation.jpg",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/ads-os/img/photo-appliance-installation-master.jpg",
   "formats": [
    "1600x1600",
    "1200x628"
@@ -167,7 +167,7 @@ export const AD_VISUALS = [
   "title": "Fridge Not Cooling?",
   "kind": "Photo ad",
   "service": "refrigerator",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/ads-os/img/photo-refrigerator-not-cooling.jpg",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/ads-os/img/photo-refrigerator-not-cooling-master.jpg",
   "formats": [
    "1600x1600",
    "1200x628"
@@ -184,7 +184,7 @@ export const AD_VISUALS = [
   "title": "Dryer Not Heating?",
   "kind": "Photo ad",
   "service": "dryer",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/ads-os/img/photo-dryer-not-heating.jpg",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/ads-os/img/photo-dryer-not-heating-master.jpg",
   "formats": [
    "1600x1600",
    "1200x628"
@@ -201,7 +201,7 @@ export const AD_VISUALS = [
   "title": "Oven Not Heating?",
   "kind": "Photo ad",
   "service": "oven-range",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/ads-os/img/photo-oven-not-heating.jpg",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/ads-os/img/photo-oven-not-heating-master.jpg",
   "formats": [
    "1600x1600",
    "1200x628"

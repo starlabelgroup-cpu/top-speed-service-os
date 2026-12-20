@@ -1,5 +1,14 @@
 import { Router } from 'express';
 import { AD_VISUALS, AD_VISUALS_META } from '../data/adVisuals.js';
+import { FLYER_UPLOADS } from '../data/flyerUploads.js';
+
+function allVisuals() {
+  const uploads = FLYER_UPLOADS.map((u) => ({
+    id: 'AV-' + u.id, title: u.name, kind: 'Uploaded flyer', service: u.service || null,
+    image: u.image || null, formats: [u.size || '8.5x11'], surfaces: ['Fly Book', 'Flyer Search'], status: 'Staff upload — runtime register',
+  }));
+  return AD_VISUALS.concat(uploads);
+}
 
 /**
  * Pepper Ad Visuals Library — API (PT-722, Owner directive 2026-12-19:
@@ -23,13 +32,13 @@ function kinds() {
 }
 
 router.get('/ad-visuals', (req, res) => {
-  res.json({ data: { meta: AD_VISUALS_META, kinds: kinds(), total: AD_VISUALS.length, results: AD_VISUALS } });
+  res.json({ data: { meta: AD_VISUALS_META, kinds: kinds(), total: allVisuals().length, results: allVisuals() } });
 });
 
 router.get('/ad-visuals/search', (req, res) => {
   const { q = '', kind = '', surface = '' } = req.query;
   const toks = norm(q).split(/[^a-z0-9]+/).filter(Boolean);
-  const out = AD_VISUALS.filter((v) => {
+  const out = allVisuals().filter((v) => {
     if (kind && norm(v.kind) !== norm(kind)) return false;
     if (surface && !(v.surfaces || []).some((s) => norm(s) === norm(surface))) return false;
     if (!toks.length) return true;
@@ -40,7 +49,7 @@ router.get('/ad-visuals/search', (req, res) => {
 });
 
 router.get('/ad-visuals/:id', (req, res) => {
-  const v = AD_VISUALS.find((x) => x.id === req.params.id);
+  const v = allVisuals().find((x) => x.id === req.params.id);
   if (!v) return res.status(404).json({ error: 'Visual not found', code: 'VISUAL_NOT_FOUND' });
   return res.json({ data: v });
 });
