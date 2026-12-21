@@ -17,7 +17,7 @@ import { CITY_SPOTLIGHT_PAGES } from '../data/citySpotlightPages.js';
  *
  * FACTS ONLY, LOCKED (Launch Pack): $99 residential diagnostic,
  * collected at booking and credited toward an approved repair;
- * $210 flat repair labor; $150 flat installation labor; parts at
+ * $210 flat repair labor; installation labor at written quote; parts at
  * written quote; no work without an approved written quote;
  * Mon–Fri 8am–7pm; (844) 460-7038. Commercial pages are custom-quote
  * ONLY (no $99, no $210 — the diagnostic and flat labor are
@@ -49,7 +49,7 @@ const SIGN_OFF = '— Top Speed Posts by Pepper · The Faster, The Better.';
 const SURFACE_NOTE = 'Surface: Facebook Page primary; Instagram-ready copy (Instagram is not connected — nothing auto-posts there).';
 
 const FACTS_REPAIR = 'Straightforward pricing: the residential diagnostic is $99, collected at booking and credited in full toward your approved repair. Repair labor is a flat $210, parts are priced in a written quote, and no work starts without your approved written quote.';
-const FACTS_INSTALL = 'Straightforward pricing: installation labor is a flat $150, parts and materials are priced in a written quote, and no work starts without your approved written quote.';
+const FACTS_INSTALL = 'Straightforward pricing: installation labor is priced in a written quote, parts and materials are priced in that same written quote, and no work starts without your approved written quote.';
 const FACTS_COMMERCIAL = 'Commercial pricing is by custom written quote under a service agreement — no work starts without your approved written quote.';
 
 /** The canonical 9 (config/marketingTaxonomy.js order) + copy parts. */
