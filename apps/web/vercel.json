@@ -55,6 +55,50 @@
       "has": [
         {
           "type": "host",
+          "value": "applianceplug.app"
+        }
+      ],
+      "destination": "/doors/applianceplug/robots.txt",
+      "permanent": false
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "applianceplug.app"
+        }
+      ],
+      "destination": "/doors/applianceplug/sitemap.xml",
+      "permanent": false
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.applianceplug.app"
+        }
+      ],
+      "destination": "/doors/applianceplug/robots.txt",
+      "permanent": false
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.applianceplug.app"
+        }
+      ],
+      "destination": "/doors/applianceplug/sitemap.xml",
+      "permanent": false
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
           "value": "topspeedapplianceservice.com"
         }
       ],
