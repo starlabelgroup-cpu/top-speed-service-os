@@ -1821,8 +1821,8 @@ router.post('/provider/assignments/:id/diagnosis', ...providerOnly, async (req, 
 /* ---------------- Field estimate + authorization log ----------------
  * The estimate is the job's written quote, built from the real price
  * structure ONLY: $99 residential diagnostic (credited in full toward
- * an approved repair), $210 flat repair labor, $150 flat installation,
- * parts at the quoted per-line price. Commercial jobs carry no $99 —
+ * an approved repair), $210 flat repair labor, installation labor
+ * priced in the written quote, parts at the quoted per-line price. Commercial jobs carry no $99 —
  * their labor is the custom-quoted amount the tech enters. Tax is a
  * tech-entered rate applied to parts. The server computes the total;
  * the client can preview but never set it.

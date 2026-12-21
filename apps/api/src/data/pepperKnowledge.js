@@ -35,7 +35,7 @@ export const PEPPER_STAFF_PACK = [
     topic: 'Pricing — diagnostic, labor, installation',
     keywords: ['diagnostic fee', 'how much is the diagnostic', 'labor price', 'installation price', 'pricing', 'prices', 'what do we charge', 'fee terms'],
     answer:
-      'Published pricing: the residential diagnostic is $99, collected at booking and credited toward an approved repair — it is still due if the customer declines the repair. Repair labor is $210 flat and installation is $150 flat; parts and materials are extra, at an approved written quote. No work is done without an approved written quote, and payment is due on completion unless agreed in writing. Commercial work is priced by custom quote — the $99 diagnostic never applies commercially.',
+      'Published pricing: the residential diagnostic is $99, collected at booking and credited toward an approved repair — it is still due if the customer declines the repair. Repair labor is $210 flat and installation labor is priced in the written quote; parts and materials are extra, at an approved written quote. No work is done without an approved written quote, and payment is due on completion unless agreed in writing. Commercial work is priced by custom quote — the $99 diagnostic never applies commercially.',
   },
   {
     topic: 'Business hours',

@@ -2304,7 +2304,7 @@ export const SYSTEM_HOWTOS = [
       'A Service Setter reviews the request in Book OS — details, area, window — and assigns it. There is no auto-dispatch: every lead goes through a setter.',
       'The job moves on the Dispatch Dashboard (/dispatch-dashboard); the assigned provider works it in Speedy Pro (offers, status, completion).',
       'The customer follows along at /track (Track My Tech) with the booking reference + their phone.',
-      'Money on a residential job: $99 diagnostic collected at booking, credited toward an approved repair; repair labor is $210 flat, installation $150 flat, parts at written quote — no work without an approved written quote.',
+      'Money on a residential job: $99 diagnostic collected at booking, credited toward an approved repair; repair labor is $210 flat, installation priced in the written quote, parts at written quote — no work without an approved written quote.',
     ],
     note: 'Dryer-vent cleaning is never booked as a Top Speed service — route it to Cleanout Vents at 844-460-7038.',
   },

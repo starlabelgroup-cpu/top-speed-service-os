@@ -97,7 +97,7 @@ export function buildSitePack() {
         'installation fee', 'flat rate', 'how much does repair cost', 'repair price', 'parts cost',
       ],
       answer:
-        `Top Speed's published labor pricing is flat: repair labor is $210 flat and installation is $150 flat. Parts and materials are extra and are priced on your written quote after the diagnostic. ` +
+        `Top Speed's published labor pricing is flat: repair labor is $210 flat and installation labor is priced in the written quote. Parts and materials are extra and are priced on your written quote after the diagnostic. ` +
         `The exact total for a repair is only ever set by the technician's quote after the $99 diagnostic (credited toward the repair) — nobody quotes a repair total sight unseen.`,
       link: `${SITE}/book`,
     },
@@ -320,7 +320,7 @@ export function buildSitePack() {
       topic: 'Appliance installation — book Top Speed',
       keywords: ['appliance installation', 'installation service', 'install my appliance', 'new appliance install', 'book installation'],
       answer:
-        `Installation is one of Top Speed's nine core services, at $150 flat labor: leveling, correct water, electrical, and gas connections, and leak and function checks before the job is called done. Parts and materials are extra and quoted in writing. Book on the form, in the app, or at ${PHONE}.`,
+        `Installation is one of Top Speed's nine core services, at written-quote labor: leveling, correct water, electrical, and gas connections, and leak and function checks before the job is called done. Parts and materials are extra and quoted in writing. Book on the form, in the app, or at ${PHONE}.`,
       link: `${SITE}/home-appliance-services`,
     },
     {
