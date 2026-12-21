@@ -17,7 +17,7 @@
 /* external campaigns) is taught as a gate — never as if it were     */
 /* already live. Prices named are the platform's standing terms:     */
 /* $99 residential diagnostic credited toward an approved repair,    */
-/* $210 flat repair labor, $150 flat installation, parts at written  */
+/* $210 flat repair labor, installation at written quote, parts at   */
 /* quote, commercial work by custom quote only.                      */
 /* ------------------------------------------------------------------ */
 
@@ -382,7 +382,7 @@ STEP BY STEP — RUN A JOB:
 9. COMPLETE. Tap Complete. The quality gate (below) decides whether the job may close.
 
 THE ESTIMATE MATH (THE STANDING TERMS):
-- Repair labor: $210 flat. Installation labor: $150 flat. Parts and materials are extra, at quoted prices.
+- Repair labor: $210 flat. Installation labor: priced in the written quote. Parts and materials are extra, at quoted prices.
 - The $99 diagnostic is credited toward an approved repair — residential only. It is NEVER part of a commercial job's numbers; commercial work is priced by custom quote.
 - Worked example (residential repair): labor $210.00 + parts $45.00 + tax on parts $3.15 − diagnostic credit $99.00 = $159.15 due. The builder computes this server-side; your job is entering true inputs, not doing arithmetic on a receipt.
 

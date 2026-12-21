@@ -21,8 +21,9 @@
  *     reference, never re-drawn.
  *
  * Copy discipline: locked facts only ($99 residential diagnostic
- * credited toward an approved repair, $210 flat repair labor, $150
- * flat installation, the approved 2026-11-12 referral economics,
+ * credited toward an approved repair, $210 flat repair labor,
+ * installation labor priced in the written quote, the approved
+ * 2026-11-12 referral economics,
  * Mon–Fri 8am–7pm, 65 cities). No ratings, no stars, no "24/7", no
  * unapproved discounts. Every seed passes the platform claim gate
  * (services/claimCheck.js) — the library drill proves it, and the
@@ -58,7 +59,7 @@ export const AD_CREATIVE_SEEDS = [
   photo('photo-freezer-ice-maker-repair', 'freezer-ice-maker', 'Freezer & Ice Maker Repair', DIAG_LABOR, BOOK),
   photo('photo-microwave-repair', 'microwave', 'Microwave Repair', DIAG_LABOR, BOOK),
   photo('photo-garbage-disposal-repair', 'garbage-disposal', 'Garbage Disposal Repair', DIAG_LABOR, BOOK),
-  photo('photo-appliance-installation', 'installation', 'Appliance Installation', '$150 flat installation · written quote before work starts', BOOK),
+  photo('photo-appliance-installation', 'installation', 'Appliance Installation', 'Installation labor at written quote · no work before approval', BOOK),
 
   // ── Symptom angles (photo batch 10–13) ──────────────────────────
   photo('photo-refrigerator-not-cooling', 'refrigerator', 'Fridge Not Cooling?', DIAG_CREDIT, BOOK),
@@ -71,7 +72,7 @@ export const AD_CREATIVE_SEEDS = [
   photo('photo-track-my-tech', null, 'Track My Tech', "Follow your technician's arrival right in the app", APP),
   photo('photo-book-in-the-app', null, 'Book Your Repair in the App', 'Pick your day and window · Mon–Fri, 8am–7pm', APP),
   photo('photo-review-invite', null, 'Happy With Your Repair?', 'Tell a neighbor — leave us a review', APP),
-  photo('photo-flat-rate-card', null, 'Flat Rates. No Surprises.', '$210 flat repair labor · $150 flat installation', BOOK),
+  photo('photo-flat-rate-card', null, 'Flat Rates. No Surprises.', '$210 flat repair labor · installation at written quote', BOOK),
   photo('photo-refer-and-earn', null, 'Refer a Friend, Earn $25', 'Credits grow to $50 · milestone rewards up to $250', REFER),
   photo('photo-diagnostic-credited', null, '$99 Diagnostic, Credited in Full', 'Collected at booking, credited toward your approved repair', BOOK),
   photo('photo-coverage-65-cities', null, '65 Cities. One Fast Crew.', 'Broward · Palm Beach · Miami-Dade', BOOK),
@@ -120,7 +121,7 @@ export const AD_CREATIVE_SEEDS = [
     key: 'visual-rate-card', kind: 'IMAGE',
     title: 'Flat-rate pricing — no surprises',
     headline: 'Flat-rate pricing — no surprises',
-    subline: '$99 residential diagnostic, credited toward an approved repair · Repair labor $210 flat · Installation labor $150 flat',
+    subline: '$99 residential diagnostic, credited toward an approved repair · Repair labor $210 flat · Installation labor priced in your written quote',
     ctaText: 'Book a repair', serviceTag: null, cityTag: null,
     assetKind: 'VISUAL', assetRef: 'offer-rate-card',
     formats: ['1200x628', '1080x1080', '1080x1920'], destinationUrl: BOOK,

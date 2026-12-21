@@ -382,7 +382,7 @@ export const ADS_STREAM_OFFERS = [
     title: 'Flat-rate pricing — no surprises',
     lines: [
       '$99 residential diagnostic, collected at booking and credited toward an approved repair',
-      'Repair labor $210 flat · Installation labor $150 flat',
+      'Repair labor $210 flat · Installation labor at written quote',
       'Parts & materials at written quote — no work without your approved written quote',
       'Commercial service is priced by custom quote',
     ],

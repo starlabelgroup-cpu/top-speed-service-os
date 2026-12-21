@@ -30,7 +30,7 @@ import { allKnowledgeEntries, matchSafetyEntry } from '../knowledge/index.js';
  *   POST /engines/estimate         Price Estimator PREVIEW — shows the
  *                                  published price STRUCTURE only
  *                                  ($99 diagnostic credited / $210 flat
- *                                  repair labor / $150 flat install /
+ *                                  repair labor / installation at written quote /
  *                                  parts at written quote; commercial =
  *                                  custom quote). Never a repair total,
  *                                  never a per-appliance price.
@@ -755,9 +755,9 @@ router.post('/engines/estimate', (req, res) => {
     ? [
         {
           label: 'Installation labor',
-          amount: 150,
-          display: '$150 flat',
-          note: 'Flat labor for the installation — published, not hourly.',
+          amount: null,
+          display: 'Priced in your written quote',
+          note: 'Installation labor is priced in the written quote and confirmed before any work begins.',
         },
         {
           label: 'Parts & materials',
@@ -845,7 +845,7 @@ const COMPARE_COMPANIES = [
     cells: {
       diagnosticFee: cell('$99 flat — collected at booking', TS_SOURCE),
       diagnosticCredited: cell('Yes — credited in full toward the approved repair (still due if you decline the repair)', TS_SOURCE),
-      laborModel: cell('Flat and published: $210 flat repair labor · $150 flat installation labor. Parts priced in the written quote', TS_SOURCE),
+      laborModel: cell('Flat and published: $210 flat repair labor · installation labor priced in the written quote. Parts priced in the written quote', TS_SOURCE),
       warranty: cell('90-day parts & labor warranty on the specific repair', { sourceUrl: `${SITE}/`, sourceNote: 'Top Speed\'s published warranty terms (also printed on every invoice).', checkedDate: COMPARE_CHECKED_DATE }),
       pricingPublished: cell('Yes — diagnostic, repair labor and installation labor are published flat numbers before you book', TS_SOURCE),
       bookingPaths: cell('Classic online form, Speedy AI chat (books in conversation), customer apps, phone — every booking confirmed by a human Service Setter', { sourceUrl: `${SITE}/`, sourceNote: 'Top Speed\'s own site and apps.', checkedDate: COMPARE_CHECKED_DATE }),

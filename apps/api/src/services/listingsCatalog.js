@@ -31,7 +31,7 @@ export const PRICE_BOOK = {
   commercial:
     'Commercial service is priced by custom written quote — no work without an approved quote.',
   installation:
-    'Installation labor $150 flat. Parts and materials priced separately at the written quote.',
+    'Installation labor priced in the written quote. Parts and materials priced separately at the written quote.',
 };
 
 /**
