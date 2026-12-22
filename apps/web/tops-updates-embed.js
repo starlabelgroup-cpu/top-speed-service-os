@@ -305,6 +305,24 @@
     post('/adstream-os/events', { channel: 'tops', kind: type, token: 'tu:' + promoId + ':' + SURFACE + ':' + placement + ':' + cycle + ':' + type, placement: placement, service: 'tops-updates' });
   }
 
+
+  /* Cross-system ad coordination (Ramone directive 2026-12-22): every
+     ad system on the page publishes the destination link it is
+     currently showing in window.__tsAdClaims; before showing an ad, a
+     system skips any ad another system is already showing, so two
+     systems never display the same ad at the same time. Clicks carry
+     the ad's own id and its exact destination link. */
+  function tsKey(u) { return String(u || '').replace(/\/+$/, '').toLowerCase(); }
+  function tsOtherClaimed(sys, key) {
+    if (!key) return false;
+    var c = window.__tsAdClaims || {};
+    for (var s in c) { if (s !== sys && c[s] && c[s].key === key) return true; }
+    return false;
+  }
+  function tsSetClaim(sys, key, id) {
+    (window.__tsAdClaims = window.__tsAdClaims || {})[sys] = { key: key, id: id || '', at: Date.now() };
+  }
+
   function mountStage(host, placement, layout, promos, rotateSeconds, noTrack) {
     if (!promos.length) { host.remove(); return; }
     host.classList.add('tu-stage', 'tu-' + layout);
@@ -329,10 +347,14 @@
     }
     var idx = 0, cycle = 1, timer = null, paused = false;
     function show(n) {
-      slides.forEach(function (s, i) { s.classList.toggle('tu-on', i === n); });
-      if (dots) Array.prototype.forEach.call(dots.children, function (d, i) { d.classList.toggle('tu-on', i === n); });
-      if (!noTrack) beacon(promos[n].id, 'impression', placement, cycle);
-      var v = slides[n].querySelector('video');
+      var target = n, tries = 0;
+      while (tries < slides.length && tsOtherClaimed('tops-updates:' + placement, tsKey(promos[target].clickUrl))) { target = (target + 1) % slides.length; tries++; }
+      idx = target;
+      slides.forEach(function (s, i) { s.classList.toggle('tu-on', i === target); });
+      if (dots) Array.prototype.forEach.call(dots.children, function (d, i) { d.classList.toggle('tu-on', i === target); });
+      if (!noTrack) beacon(promos[target].id, 'impression', placement, cycle);
+      tsSetClaim('tops-updates:' + placement, tsKey(promos[target].clickUrl), promos[target].id);
+      var v = slides[target].querySelector('video');
       if (v && v.play) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
     }
     function advance() { idx = (idx + 1) % slides.length; if (idx === 0) cycle += 1; show(idx); }

@@ -31,6 +31,24 @@
     });
   }
 
+
+  /* Cross-system ad coordination (Ramone directive 2026-12-22): every
+     ad system on the page publishes the destination link it is
+     currently showing in window.__tsAdClaims; before showing an ad, a
+     system skips any ad another system is already showing, so two
+     systems never display the same ad at the same time. Clicks carry
+     the ad's own id and its exact destination link. */
+  function tsKey(u) { return String(u || '').replace(/\/+$/, '').toLowerCase(); }
+  function tsOtherClaimed(sys, key) {
+    if (!key) return false;
+    var c = window.__tsAdClaims || {};
+    for (var s in c) { if (s !== sys && c[s] && c[s].key === key) return true; }
+    return false;
+  }
+  function tsSetClaim(sys, key, id) {
+    (window.__tsAdClaims = window.__tsAdClaims || {})[sys] = { key: key, id: id || '', at: Date.now() };
+  }
+
   function sendEvent(type, adId) {
     try {
       var body = JSON.stringify({
@@ -111,8 +129,10 @@
     var dotEls = dots.querySelectorAll('.ts-stream-dot');
 
     function show(i) {
-      var ad = ads[i];
-      idx = i;
+      var target = i, tries = 0;
+      while (tries < ads.length && tsOtherClaimed('adstream-ra', tsKey(ads[target].link))) { target = (target + 1) % ads.length; tries++; }
+      var ad = ads[target];
+      idx = target;
       art.style.opacity = '0';
       var next = new Image();
       next.onload = function () {
@@ -128,7 +148,8 @@
       cta.textContent = ad.cta || 'Book Your Repair';
       call.href = ad.callLink || 'tel:+18444607038';
       call.textContent = ad.callCta || 'Call (844) 460-7038';
-      for (var k = 0; k < dotEls.length; k++) dotEls[k].classList.toggle('on', k === i);
+      for (var k = 0; k < dotEls.length; k++) dotEls[k].classList.toggle('on', k === target);
+      tsSetClaim('adstream-ra', tsKey(ad.link), ad.id);
       sendEvent('impression', ad.id);
     }
 
