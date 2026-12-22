@@ -1729,6 +1729,18 @@ export const SYSTEM_MAP_AREAS = [
     keywords: ['flywheel', 'flywheel bridge', 'flywheel platform', 'ad central', 'adshare', 'adfield', 'distribution publish', 'stream overlay'],
   },
   {
+    id: 'ad-run',
+    name: 'Ad Run (Weekly Scheduling Ad Running System)',
+    group: 'Marketing & Growth',
+    location: 'topspeedserviceos.com/ad-run — API /api/v1/ad-run',
+    url: 'https://topspeedserviceos.com/ad-run',
+    purpose: 'Ad Run (Owner directive 2026-12-22, PT-775: "Create the weekly scheduling ad running system called ad Run for all Top Speed service OS Platforms and apps, social posts for all social media, Search lists for all search engines and search directories by map" + "Run weekly ads, posts, news, offers, deals and more"): the weekly run sheet for everything Top Speed runs. Six families on one board: (1) platform/app ads — Fly Stream rotation, Ad Updates, Super Ads/AI Flystream, the Flywheel overlay, app surfaces; (2) social posts for all social media — the daily publisher rotation across Instagram @rom64220, both Facebook Pages and Threads (SA-03 stays HELD); (3) search listings for all search engines and directories BY MAP — Broward 31 / Palm Beach 16 / Miami-Dade 18 cities with a weekly rotating directory focus (Google Business Profile, Bing Places, Apple Maps, Yelp) plus the llms AI-search files; (4) the weekly news run; (5) offers — the standing /promotions offers verified and rotated; (6) deals — one approval-first deal slot per week from adopted programs only. Ad Run schedules and tracks check-offs (POST /api/v1/ad-run/runs, staff); execution rides the systems that already run each channel, so nothing double-posts or double-serves. A weekly cron delivers the run sheet to the main chat every Monday. Check-offs are session-scoped until AD_RUN_DATABASE_URL is configured.',
+    access: 'Staff only (STAFF_ROLES) for the plan and check-offs; signed out shows only the customer front door',
+    actions: ['Read this week\'s full run plan across all six families', 'Check off a scheduled run as done or skipped, with a note', 'See live counts from the stream, the Ad Visuals library, promotions, Ad GPS and Super Ads in one place'],
+    related: ['flywheel-bridge', 'ad-gps', 'adstream-os', 'top-speed-ads'],
+    keywords: ['ad run', 'weekly ads', 'ad schedule', 'run sheet', 'weekly posts', 'news offers deals', 'search listings by map', 'directory rotation'],
+  },
+  {
     id: 'advertising-center',
     name: 'Advertising Center (Area 125)',
     group: 'Marketing & Growth',

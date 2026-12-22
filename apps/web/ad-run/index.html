@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ad Run — Weekly Ad Running System — Top Speed Appliance</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{ --bg:#07090f; --panel:#101623; --line:rgba(255,255,255,.12); --text:#eef2f8; --muted:#9fb0c9; --red:#e01e26; --gold:#ffd23f; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--text); font-family:Inter,system-ui,-apple-system,Arial,sans-serif; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:28px 18px 60px; }
+  h1{ font-size:30px; margin:0 0 4px; }
+  h1 .fw{ color:var(--red); }
+  .sub{ color:var(--muted); margin:0 0 22px; font-size:14.5px; line-height:1.5; }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-bottom:22px; }
+  .card{ background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:16px 18px; margin-bottom:22px; }
+  .card h2{ font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin:0 0 10px; }
+  .big{ font-size:28px; font-weight:900; line-height:1.1; }
+  .small{ color:var(--muted); font-size:12.5px; }
+  table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+  th,td{ text-align:left; padding:8px 10px; border-top:1px solid var(--line); vertical-align:top; }
+  th{ color:var(--muted); font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; border-top:0; }
+  a{ color:var(--gold); }
+  .note{ color:var(--muted); font-size:13px; line-height:1.55; background:rgba(255,210,63,.06); border:1px solid rgba(255,210,63,.25); border-radius:12px; padding:12px 14px; margin:18px 0; }
+  .hidden{ display:none; }
+  .frontdoor{ text-align:center; padding:70px 20px; }
+  .frontdoor a.btn{ display:inline-block; background:var(--red); color:#fff; font-weight:800; text-decoration:none; padding:13px 26px; border-radius:999px; margin-top:14px; }
+  button.act{ background:transparent; color:var(--gold); border:1px solid var(--gold); border-radius:999px; padding:4px 12px; cursor:pointer; font-size:12px; font-weight:700; margin-right:6px; }
+  .done{ color:#7be495; font-weight:800; } .skip{ color:#ff8a8a; font-weight:800; }
+  .fam{ font-size:15px; font-weight:900; color:var(--text); text-transform:none; letter-spacing:0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="frontdoor" class="frontdoor hidden">
+    <h1>Ad <span class="fw">Run</span></h1>
+    <p class="sub">Ad Run is a Top Speed staff system — the weekly scheduling board for ads, posts, news, offers and deals. Signed out, this door stays closed.</p>
+    <a class="btn" href="https://topspeedserviceos.com/">Go to Top Speed Appliance</a>
+  </div>
+
+  <div id="console" class="hidden">
+    <h1>Ad <span class="fw">Run</span></h1>
+    <p class="sub">The weekly scheduling ad running system — every run for the week of <strong id="weekOf">—</strong>, across all Service OS platforms and apps, all social media, and search listings by map. Live counts below come from the systems themselves.</p>
+
+    <div class="grid">
+      <div class="card" style="margin:0"><h2>Live stream rotation</h2><div class="big" id="lvPlaylist">—</div><div class="small">ads in the Fly Stream playlist right now</div></div>
+      <div class="card" style="margin:0"><h2>Ad Visuals library</h2><div class="big" id="lvVisuals">—</div><div class="small">pieces ready for posts &amp; stream</div></div>
+      <div class="card" style="margin:0"><h2>Active promotions</h2><div class="big" id="lvPromos">—</div><div class="small">offers + ads served by /promotions</div></div>
+      <div class="card" style="margin:0"><h2>Ad GPS engagement</h2><div class="big" id="lvGps">—</div><div class="small">tracked events this session · <a href="https://topspeedserviceos.com/ad-gps">console</a></div></div>
+      <div class="card" style="margin:0"><h2>Super Ads / Flystream</h2><div class="big" id="lvSuper">—</div><div class="small">AI Flystream state · <a href="https://topspeedserviceos.com/flywheel">Flywheel Bridge</a></div></div>
+      <div class="card" style="margin:0"><h2>Runs checked off</h2><div class="big" id="lvRuns">—</div><div class="small">this session, all families</div></div>
+    </div>
+
+    <div id="families"></div>
+
+    <div class="card">
+      <h2>Recent check-offs</h2>
+      <table>
+        <thead><tr><th>Slot</th><th>Status</th><th>Note</th><th>When</th></tr></thead>
+        <tbody id="runs"><tr><td colspan="4">Loading…</td></tr></tbody>
+      </table>
+    </div>
+
+    <p class="note" id="honesty"></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var API = 'https://top-speed-service-os.vercel.app/api/v1';
+  function token() {
+    try {
+      var t = localStorage.getItem('tsos_token');
+      if (t) return t;
+      var v = JSON.parse(localStorage.getItem('tsos_sessions_v1') || '[]');
+      return (v[0] && (v[0].token || v[0].accessToken)) || '';
+    } catch (e) { return ''; }
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var t = token();
+  if (!t) { document.getElementById('frontdoor').classList.remove('hidden'); return; }
+  var headers = { Authorization: 'Bearer ' + t, Accept: 'application/json', 'Content-Type': 'application/json' };
+
+  function setText(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; }
+  function live(id, url, pick) {
+    fetch(url).then(function (r) { return r.json(); }).then(function (j) { setText(id, pick(j.data || {})); }).catch(function () { setText(id, '—'); });
+  }
+  live('lvPlaylist', API + '/stream/playlist', function (d) { return d.count != null ? d.count : '—'; });
+  live('lvVisuals', API + '/ad-visuals', function (d) { return (d.meta && d.meta.total) != null ? d.meta.total : '—'; });
+  live('lvSuper', API + '/super-ads/health', function (d) { return d.aiFlystream || '—'; });
+
+  fetch(API + '/promotions').then(function (r) { return r.json(); }).then(function (j) {
+    var d = j.data || {};
+    var n = 0;
+    ['promos', 'promotions', 'ads', 'offers'].forEach(function (k) { if (Array.isArray(d[k])) n += d[k].length; });
+    setText('lvPromos', n || '—');
+  }).catch(function () { setText('lvPromos', '—'); });
+
+  fetch(API + '/ad-gps/summary', { headers: headers }).then(function (r) { return r.json(); }).then(function (j) {
+    var d = j.data || {}; setText('lvGps', d.total != null ? d.total : '—');
+  }).catch(function () { setText('lvGps', '—'); });
+
+  function load() {
+    fetch(API + '/ad-run/plan', { headers: headers }).then(function (r) {
+      if (!r.ok) throw new Error('not staff');
+      return r.json();
+    }).then(function (j) {
+      var d = j.data || {};
+      document.getElementById('console').classList.remove('hidden');
+      setText('weekOf', d.weekOf || '');
+      var doneBy = {};
+      (d.runs || []).forEach(function (r) { if (!doneBy[r.slotId]) doneBy[r.slotId] = r.status; });
+      setText('lvRuns', (d.runs || []).length);
+      document.getElementById('families').innerHTML = (d.families || []).map(function (f) {
+        var rows = (f.slots || []).map(function (s) {
+          var st = doneBy[s.id];
+          var cell = st ? '<span class="' + (st === 'done' ? 'done' : 'skip') + '">' + esc(st) + '</span>'
+            : '<button class="act" data-done="' + esc(s.id) + '">Done</button><button class="act" data-skip="' + esc(s.id) + '">Skip</button>';
+          return '<tr><td><strong>' + esc(s.name) + '</strong><br><span class="small">' + esc(s.detail) + '</span></td><td>' + esc(s.cadence) + '</td><td>' + cell + '</td></tr>';
+        }).join('');
+        return '<div class="card"><h2 class="fam">' + esc(f.name) + '</h2><table><thead><tr><th>Run</th><th>When</th><th>Status</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+      }).join('');
+      var runs = d.runs || [];
+      document.getElementById('runs').innerHTML = runs.length ? runs.slice(0, 20).map(function (r) {
+        return '<tr><td>' + esc(r.slotId) + '</td><td>' + esc(r.status) + '</td><td>' + esc(r.note || '') + '</td><td>' + esc(new Date((r.at || 0) * 1000).toLocaleString()) + '</td></tr>';
+      }).join('') : '<tr><td colspan="4">No check-offs yet this session.</td></tr>';
+      setText('honesty', d.note || '');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-done],[data-skip]'), function (btn) {
+        btn.addEventListener('click', function () {
+          var slotId = btn.getAttribute('data-done') || btn.getAttribute('data-skip');
+          var status = btn.getAttribute('data-done') ? 'done' : 'skipped';
+          fetch(API + '/ad-run/runs', { method: 'POST', headers: headers, body: JSON.stringify({ slotId: slotId, status: status }) }).then(function () { load(); });
+        });
+      });
+    }).catch(function () {
+      document.getElementById('frontdoor').classList.remove('hidden');
+    });
+  }
+  load();
+})();
+</script>
+</body>
+</html>
