@@ -218,7 +218,7 @@ export const AD_VISUALS = [
   "title": "Refer a friend — you both save $25",
   "kind": "House promo",
   "service": null,
-  "image": null,
+  "image": "https://top-speed-service-os.vercel.app/api/v1/stream/art/RA-04",
   "formats": [
    "Feed card"
   ],
@@ -233,7 +233,7 @@ export const AD_VISUALS = [
   "title": "$99 diagnostic — credited toward your repair",
   "kind": "House promo",
   "service": null,
-  "image": null,
+  "image": "https://top-speed-service-os.vercel.app/api/v1/stream/art/RA-01",
   "formats": [
    "Feed card"
   ],
@@ -248,7 +248,7 @@ export const AD_VISUALS = [
   "title": "Turbo AI — ask for anything",
   "kind": "House promo",
   "service": null,
-  "image": null,
+  "image": "https://top-speed-service-os.vercel.app/api/v1/stream/art/RA-03",
   "formats": [
    "Feed card"
   ],
@@ -263,7 +263,7 @@ export const AD_VISUALS = [
   "title": "Get a $25 credit for your review",
   "kind": "House promo",
   "service": null,
-  "image": null,
+  "image": "https://topspeedserviceos.com/graphic-services.jpg",
   "formats": [
    "Feed card"
   ],
