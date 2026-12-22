@@ -566,6 +566,158 @@ export const AD_VISUALS = [
    "Flagship website"
   ],
   "status": "Live"
+ },
+ {
+  "id": "AV-racing-ra-01",
+  "title": "Pit-Crew Speed",
+  "kind": "Racing display ad",
+  "service": "refrigerator",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/stream/art/RA-01",
+  "formats": [
+   "1600x1600"
+  ],
+  "surfaces": [
+   "Streaming placements",
+   "Ad Updates",
+   "Customer platforms",
+   "Apps"
+  ],
+  "status": "Live creative — streaming rotation (60s)",
+  "link": "https://topspeedserviceos.com/book",
+  "cta": "Book Your Repair"
+ },
+ {
+  "id": "AV-racing-ra-02",
+  "title": "Meet Speedy — the AI bot that books your repair",
+  "kind": "Racing display ad",
+  "service": null,
+  "image": "https://top-speed-service-os.vercel.app/api/v1/stream/art/RA-02",
+  "formats": [
+   "1600x1600"
+  ],
+  "surfaces": [
+   "Streaming placements",
+   "Ad Updates",
+   "Customer platforms",
+   "Apps"
+  ],
+  "status": "Live creative — streaming rotation (60s)",
+  "link": "https://topspeedserviceos.com/connect",
+  "cta": "Chat with Speedy"
+ },
+ {
+  "id": "AV-racing-ra-03",
+  "title": "65 Cities. One Call.",
+  "kind": "Racing display ad",
+  "service": "appliance repair",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/stream/art/RA-03",
+  "formats": [
+   "1600x1600"
+  ],
+  "surfaces": [
+   "Streaming placements",
+   "Ad Updates",
+   "Customer platforms",
+   "Apps"
+  ],
+  "status": "Live creative — streaming rotation (60s)",
+  "link": "https://topspeedserviceos.com/book",
+  "cta": "Book in Your City"
+ },
+ {
+  "id": "AV-racing-ra-04",
+  "title": "Referral Finish Line",
+  "kind": "Racing display ad",
+  "service": "referral",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/stream/art/RA-04",
+  "formats": [
+   "1600x1600"
+  ],
+  "surfaces": [
+   "Streaming placements",
+   "Ad Updates",
+   "Customer platforms",
+   "Apps"
+  ],
+  "status": "Live creative — streaming rotation (60s)",
+  "link": "https://appliancereferral.com",
+  "cta": "Start Earning — Give $25, Get $25"
+ },
+ {
+  "id": "AV-racing-ra-05",
+  "title": "Fridge Down? Back on Track.",
+  "kind": "Racing display ad",
+  "service": "refrigerator",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/stream/art/RA-05",
+  "formats": [
+   "1600x1600"
+  ],
+  "surfaces": [
+   "Streaming placements",
+   "Ad Updates",
+   "Customer platforms",
+   "Apps"
+  ],
+  "status": "Live creative — streaming rotation (60s)",
+  "link": "https://topspeedserviceos.com/book",
+  "cta": "Book Fridge Repair"
+ },
+ {
+  "id": "AV-racing-ra-06",
+  "title": "Washer Out of the Race?",
+  "kind": "Racing display ad",
+  "service": "washer",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/stream/art/RA-06",
+  "formats": [
+   "1600x1600"
+  ],
+  "surfaces": [
+   "Streaming placements",
+   "Ad Updates",
+   "Customer platforms",
+   "Apps"
+  ],
+  "status": "Live creative — streaming rotation (60s)",
+  "link": "https://topspeedserviceos.com/book",
+  "cta": "Book Washer Repair"
+ },
+ {
+  "id": "AV-racing-ra-07",
+  "title": "Oven Cold? Back in the Race.",
+  "kind": "Racing display ad",
+  "service": "oven",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/stream/art/RA-07",
+  "formats": [
+   "1600x1600"
+  ],
+  "surfaces": [
+   "Streaming placements",
+   "Ad Updates",
+   "Customer platforms",
+   "Apps"
+  ],
+  "status": "Live creative — streaming rotation (60s)",
+  "link": "https://topspeedserviceos.com/book",
+  "cta": "Book Oven Repair"
+ },
+ {
+  "id": "AV-racing-ra-08",
+  "title": "$90 Diagnostic Special — holiday racer",
+  "kind": "Racing display ad",
+  "service": "diagnostic",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/stream/art/RA-08",
+  "formats": [
+   "1600x1600"
+  ],
+  "surfaces": [
+   "Streaming placements",
+   "Ad Updates",
+   "Customer platforms",
+   "Apps"
+  ],
+  "status": "Live creative — streaming rotation (60s)",
+  "link": "https://topspeedserviceos.com/book",
+  "cta": "Book the $90 Diagnostic Special"
  }
 ];
-export const AD_VISUALS_META = { name: 'Pepper Ad Visuals Library', total: 36, curator: 'Pepper (Muse agent)' };
+export const AD_VISUALS_META = { name: 'Pepper Ad Visuals Library', total: 44, curator: 'Pepper (Muse agent)' };
