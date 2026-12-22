@@ -8,6 +8,8 @@
 // distributed 0, placements live 0, partners 0, spend $0. Nothing here is a
 // result; every metric is zero because nothing has been printed or launched.
 
+import { FLY_OS_LIBRARY } from './flyOsLibrary.js';
+
 const FILES = '/api/v1/fly-book/files/';
 const SB = 'https://topspeedserviceos.com/super-booking';
 const DL = 'https://topspeedserviceos.com/app-download';
@@ -250,4 +252,5 @@ export const FLY_BOOK = {
     surface: 'Speed Flyers FlyOS (speed-flyers-flyos.vercel.app) — Playbook register',
     status: 'REGISTERED in the FlyOS playbook library as SF-13..SF-26, status ready-not-launched. NOT added to the public 139-flyer rotation.',
   },
+  library: FLY_OS_LIBRARY,
 };
