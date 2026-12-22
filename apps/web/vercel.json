@@ -403,6 +403,50 @@
       "permanent": false
     },
     {
+      "source": "/icon-192.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "pepperlists.com"
+        }
+      ],
+      "destination": "/pepper-lists-site/favicon-192.png",
+      "permanent": false
+    },
+    {
+      "source": "/icon-192.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.pepperlists.com"
+        }
+      ],
+      "destination": "/pepper-lists-site/favicon-192.png",
+      "permanent": false
+    },
+    {
+      "source": "/icon-512.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "pepperlists.com"
+        }
+      ],
+      "destination": "/pepper-lists-site/favicon-512.png",
+      "permanent": false
+    },
+    {
+      "source": "/icon-512.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.pepperlists.com"
+        }
+      ],
+      "destination": "/pepper-lists-site/favicon-512.png",
+      "permanent": false
+    },
+    {
       "source": "/",
       "has": [
         {
