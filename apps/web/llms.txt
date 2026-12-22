@@ -20,7 +20,7 @@
 Residential:
 - **Diagnostic: $99** — collected at booking and **credited toward an approved repair**; the diagnostic is still due if the repair is declined.
 - **Repair labor: $210 flat.** Parts are separate and quoted in writing before work.
-- **Installation labor: $150 flat.**
+- **Installation labor: priced in a written quote.**
 - **90-day parts and labor warranty.**
 
 Property managers:
@@ -211,3 +211,4 @@ Also in the advertising family: **FLY** (the owned-network ad-serving layer), **
 - [provider-join](https://topspeedserviceos.com/provider-join)
 - [jobs](https://topspeedserviceos.com/jobs)
 - [pulsestream-connect](https://topspeedserviceos.com/pulsestream-connect)
+
