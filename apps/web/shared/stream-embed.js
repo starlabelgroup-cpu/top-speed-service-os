@@ -23,7 +23,7 @@
 (function () {
   var API_BASE = 'https://top-speed-service-os.vercel.app/api/v1';
   var PLAYLIST_URL = API_BASE + '/stream/playlist';
-  var EVENTS_URL = API_BASE + '/stream/events';
+  var EVENTS_URL = API_BASE + '/ad-gps/events';
 
   function esc(t) {
     return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
@@ -49,11 +49,13 @@
     (window.__tsAdClaims = window.__tsAdClaims || {})[sys] = { key: key, id: id || '', at: Date.now() };
   }
 
-  function sendEvent(type, adId) {
+  function sendEvent(type, adId, link) {
     try {
       var body = JSON.stringify({
+        stream: 'ad-visuals',
         type: type,
         adId: adId,
+        link: link || '',
         surface: location.hostname + location.pathname,
         ts: new Date().toISOString(),
       });
@@ -150,10 +152,10 @@
       call.textContent = ad.callCta || 'Call (844) 460-7038';
       for (var k = 0; k < dotEls.length; k++) dotEls[k].classList.toggle('on', k === target);
       tsSetClaim('adstream-ra', tsKey(ad.link), ad.id);
-      sendEvent('impression', ad.id);
+      sendEvent('impression', ad.id, ad.link);
     }
 
-    function trackClick() { sendEvent('click', ads[idx].id); }
+    function trackClick() { sendEvent('click', ads[idx].id, ads[idx].link); }
     artLink.addEventListener('click', trackClick);
     cta.addEventListener('click', trackClick);
     call.addEventListener('click', trackClick);

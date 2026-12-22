@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ad GPS — Top Speed Appliance</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{ --bg:#07090f; --panel:#101623; --line:rgba(255,255,255,.12); --text:#eef2f8; --muted:#9fb0c9; --red:#e01e26; --gold:#ffd23f; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--text); font-family:Inter,system-ui,-apple-system,Arial,sans-serif; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:28px 18px 60px; }
+  h1{ font-size:30px; margin:0 0 4px; letter-spacing:.01em; }
+  h1 .gps{ color:var(--red); }
+  .sub{ color:var(--muted); margin:0 0 22px; font-size:14.5px; line-height:1.5; }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-bottom:22px; }
+  .card{ background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:16px 18px; }
+  .card h2{ font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin:0 0 10px; }
+  .big{ font-size:30px; font-weight:900; line-height:1; }
+  .row{ display:flex; justify-content:space-between; gap:10px; padding:5px 0; font-size:14px; border-top:1px dashed rgba(255,255,255,.07); }
+  .row:first-of-type{ border-top:0; }
+  .row span:last-child{ font-weight:800; font-variant-numeric:tabular-nums; }
+  table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+  th,td{ text-align:left; padding:8px 10px; border-top:1px solid var(--line); vertical-align:top; }
+  th{ color:var(--muted); font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; border-top:0; }
+  td.num,th.num{ text-align:right; font-variant-numeric:tabular-nums; }
+  a{ color:var(--gold); }
+  .note{ color:var(--muted); font-size:13px; line-height:1.55; background:rgba(255,210,63,.06); border:1px solid rgba(255,210,63,.25); border-radius:12px; padding:12px 14px; margin:18px 0; }
+  .hidden{ display:none; }
+  .frontdoor{ text-align:center; padding:70px 20px; }
+  .frontdoor a.btn{ display:inline-block; background:var(--red); color:#fff; font-weight:800; text-decoration:none; padding:13px 26px; border-radius:999px; margin-top:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="frontdoor" class="frontdoor hidden">
+    <h1>Ad <span class="gps">GPS</span></h1>
+    <p class="sub">Ad GPS is a Top Speed staff system. Signed out, this door stays closed — customers book service on the main site.</p>
+    <a class="btn" href="https://topspeedserviceos.com/">Go to Top Speed Appliance</a>
+  </div>
+
+  <div id="console" class="hidden">
+    <h1>Ad <span class="gps">GPS</span></h1>
+    <p class="sub">Every ad, tracked by stream — Ad Updates, Ad Visuals, and Ad Fly Stream — with the Ad Spend system merged in. Counts below are this session's live events.</p>
+
+    <div class="grid" id="streams"></div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h2>Ad Spend — integrated systems</h2>
+      <div id="spend"><p class="sub" style="margin:0">Loading Ad Spend AI overview…</p></div>
+      <div class="row"><span>Fly campaign ledger (spend + reconcile)</span><span><a href="https://topspeedserviceos.com/fly">Open Fly console</a></span></div>
+      <div class="row"><span>AdStream OS reports (channel counts)</span><span><a href="https://topspeedserviceos.com/adstream-os">Open AdStream OS</a></span></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h2>Top ads by clicks</h2>
+      <table>
+        <thead><tr><th>Ad</th><th>Stream</th><th>Destination</th><th class="num">Shown</th><th class="num">Clicks</th><th class="num">CTR</th></tr></thead>
+        <tbody id="ads"><tr><td colspan="6">Loading…</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Top surfaces</h2>
+      <table>
+        <thead><tr><th>Surface</th><th class="num">Events</th></tr></thead>
+        <tbody id="surfaces"><tr><td colspan="2">Loading…</td></tr></tbody>
+      </table>
+    </div>
+
+    <p class="note" id="honesty"></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var API = 'https://top-speed-service-os.vercel.app/api/v1';
+  function token() {
+    try {
+      var t = localStorage.getItem('tsos_token');
+      if (t) return t;
+      var v = JSON.parse(localStorage.getItem('tsos_sessions_v1') || '[]');
+      return (v[0] && (v[0].token || v[0].accessToken)) || '';
+    } catch (e) { return ''; }
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var t = token();
+  if (!t) { document.getElementById('frontdoor').classList.remove('hidden'); return; }
+  var headers = { Authorization: 'Bearer ' + t, Accept: 'application/json' };
+
+  fetch(API + '/ad-gps/summary', { headers: headers }).then(function (r) {
+    if (!r.ok) throw new Error('not staff');
+    return r.json();
+  }).then(function (j) {
+    var d = j.data || {};
+    var s = d.summary || { byStream: {}, ads: [], surfaces: [] };
+    document.getElementById('console').classList.remove('hidden');
+    var names = { 'ad-updates': 'Ad Updates', 'ad-visuals': 'Ad Visuals', 'fly-stream': 'Ad Fly Stream' };
+    document.getElementById('streams').innerHTML = Object.keys(names).map(function (k) {
+      var v = s.byStream[k] || { impressions: 0, clicks: 0, calls: 0, bookings: 0, ctr: 0 };
+      return '<div class="card"><h2>' + names[k] + '</h2>'
+        + '<div class="big">' + v.clicks + ' <span style="font-size:14px;color:var(--muted)">clicks</span></div>'
+        + '<div class="row"><span>Shown (impressions)</span><span>' + v.impressions + '</span></div>'
+        + '<div class="row"><span>Click-through rate</span><span>' + v.ctr + '%</span></div>'
+        + '<div class="row"><span>Call taps</span><span>' + v.calls + '</span></div>'
+        + '<div class="row"><span>Bookings</span><span>' + v.bookings + '</span></div></div>';
+    }).join('');
+    document.getElementById('ads').innerHTML = (s.ads || []).length ? s.ads.map(function (a) {
+      return '<tr><td>' + esc(a.adId || '(unknown)') + '</td><td>' + esc(names[a.stream] || a.stream) + '</td>'
+        + '<td>' + (a.link ? '<a href="' + esc(a.link) + '" target="_blank" rel="noopener">' + esc(a.link.replace(/^https?:\/\//, '').slice(0, 44)) + '</a>' : '—') + '</td>'
+        + '<td class="num">' + a.impressions + '</td><td class="num">' + a.clicks + '</td><td class="num">' + a.ctr + '%</td></tr>';
+    }).join('') : '<tr><td colspan="6">No ad events yet this session. Events appear as the embeds serve and visitors click.</td></tr>';
+    document.getElementById('surfaces').innerHTML = (s.surfaces || []).length ? s.surfaces.map(function (x) {
+      return '<tr><td>' + esc(x.surface) + '</td><td class="num">' + x.events + '</td></tr>';
+    }).join('') : '<tr><td colspan="2">No surface events yet this session.</td></tr>';
+    document.getElementById('honesty').textContent = d.note || '';
+  }).catch(function () {
+    document.getElementById('frontdoor').classList.remove('hidden');
+  });
+
+  fetch(API + '/ad-spend-ai/overview', { headers: headers }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    if (!j) return;
+    var d = j.data || j;
+    var el = document.getElementById('spend');
+    var rows = '';
+    Object.keys(d).slice(0, 8).forEach(function (k) {
+      var v = d[k];
+      if (v == null || typeof v === 'object') return;
+      rows += '<div class="row"><span>' + esc(k) + '</span><span>' + esc(v) + '</span></div>';
+    });
+    el.innerHTML = rows || '<p class="sub" style="margin:0">Ad Spend AI is connected. Open the Fly console for campaign-level spend.</p>';
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>

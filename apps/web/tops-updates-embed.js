@@ -299,6 +299,9 @@
 
   function beacon(promoId, type, placement, cycle) {
     post('/tops-updates/track', { promoId: promoId, type: type, placement: placement, surface: SURFACE, cycle: cycle });
+    /* Ad GPS (Owner directive 2026-12-22): the same event lands in
+       the unified Ad GPS intake under the ad-updates stream. */
+    post('/ad-gps/events', { stream: 'ad-updates', type: type, adId: promoId, placement: placement, surface: SURFACE });
     /* Interconnect (Area 153 x AdStream OS Area 139): the same event
        ingests into AdStream as channel 'tops' with a dedup token, so
        AdStream staff reports carry Tops Updates delivery. */
@@ -336,6 +339,7 @@
         /* AdStream click event (the Tops Updates count itself is
            recorded server-side by the click redirect — never twice). */
         post('/adstream-os/events', { channel: 'tops', kind: 'click', token: 'tu:' + p.id + ':' + SURFACE + ':' + placement + ':click:' + Date.now(), placement: placement, service: 'tops-updates' });
+        post('/ad-gps/events', { stream: 'ad-updates', type: 'click', adId: p.id, link: p.clickUrl || '', placement: placement, surface: SURFACE });
       });
       host.appendChild(s); return s;
     });

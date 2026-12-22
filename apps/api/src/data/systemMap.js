@@ -1705,6 +1705,18 @@ export const SYSTEM_MAP_AREAS = [
     keywords: ['adstream', 'adstream os', 'ad stream', 'streaming ads platform', 'area 124', 'apr-20261213-036'],
   },
   {
+    id: 'ad-gps',
+    name: 'Ad GPS (Ad Tracking System)',
+    group: 'Marketing & Growth',
+    location: 'topspeedserviceos.com/ad-gps — API /api/v1/ad-gps',
+    url: 'https://topspeedserviceos.com/ad-gps',
+    purpose: 'Ad GPS (Owner directive 2026-12-22): the unified ad tracking system for the three house ad streams — Ad Updates (Tops Updates house promos + published ad posts), Ad Visuals (the streaming playlist: Racing Ads + photo masters) and Ad Fly Stream (the FlyStream/AdStream rotation player, DF series). One intake (POST /api/v1/ad-gps/events: impression/click/call/booking with ad id, exact destination link, surface and placement, dedup by token), one staff summary (GET /api/v1/ad-gps/summary: per-stream totals + CTR, per-ad and per-surface breakdowns), and the Ad Spend system integrated in the same console (Ad Spend AI overview + the Fly campaign ledger + AdStream OS reports linked and merged client-side; Ad GPS never moves money and never invents spend). Cross-system coordination rides window.__tsAdClaims so no two ad systems on a page show the same ad at the same time. Honest gates: events are session-scoped until AD_GPS_DATABASE_URL is configured; client events are not billing-grade.',
+    access: 'Staff only (STAFF_ROLES); signed out shows only the customer front door',
+    actions: ['Read per-stream impressions/clicks/CTR', 'Read the per-ad leaderboard with exact destination links', 'Read per-surface event counts', 'Check Ad Spend AI overview and jump to the Fly ledger from one console'],
+    related: ['adstream-os', 'ad-spend-ai', 'flyos-fly-stream', 'top-speed-ads'],
+    keywords: ['ad gps', 'ad tracking', 'gps', 'ad updates tracking', 'ad visuals tracking', 'fly stream tracking', 'ctr', 'impressions', 'clicks'],
+  },
+  {
     id: 'advertising-center',
     name: 'Advertising Center (Area 125)',
     group: 'Marketing & Growth',
