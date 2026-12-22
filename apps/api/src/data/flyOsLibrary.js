@@ -16,7 +16,7 @@ export const FLY_OS_LIBRARY = {
    "WHOLE_SETS": 26,
    "MUSE_VERSIONS": 18
   },
-  "finishedArt": 84,
+  "finishedArt": 88,
   "doubleSets": 161,
   "cityEditions": 3380,
   "cities": 65
@@ -3276,8 +3276,8 @@ export const FLY_OS_LIBRARY = {
    "category": "App",
    "shape": "House + Key",
    "service": null,
-   "artFile": null,
-   "status": "SPEC",
+   "artFile": "fly-book/whole-sets/ws-a02-back.webp",
+   "status": "FINISHED_ART",
    "pairOf": "WS-A02",
    "note": "Matching back side: booking QR slot, rate card (Res $99 credited/$210 - PM $45/$185 - Commercial $210/$410), Mon-Fri 8am-7pm, (844) 460-7038, referral line."
   },
@@ -3288,8 +3288,8 @@ export const FLY_OS_LIBRARY = {
    "category": "App",
    "shape": "Lightning Bolt",
    "service": null,
-   "artFile": null,
-   "status": "SPEC",
+   "artFile": "fly-book/whole-sets/ws-a03-back.webp",
+   "status": "FINISHED_ART",
    "pairOf": "WS-A03",
    "note": "Matching back side: booking QR slot, rate card (Res $99 credited/$210 - PM $45/$185 - Commercial $210/$410), Mon-Fri 8am-7pm, (844) 460-7038, referral line."
   },
@@ -3312,8 +3312,8 @@ export const FLY_OS_LIBRARY = {
    "category": "App",
    "shape": "Globe / Nodes",
    "service": null,
-   "artFile": null,
-   "status": "SPEC",
+   "artFile": "fly-book/whole-sets/ws-a05-back.webp",
+   "status": "FINISHED_ART",
    "pairOf": "WS-A05",
    "note": "Matching back side: booking QR slot, rate card (Res $99 credited/$210 - PM $45/$185 - Commercial $210/$410), Mon-Fri 8am-7pm, (844) 460-7038, referral line."
   },
@@ -3324,8 +3324,8 @@ export const FLY_OS_LIBRARY = {
    "category": "App",
    "shape": "Map Pin",
    "service": null,
-   "artFile": null,
-   "status": "SPEC",
+   "artFile": "fly-book/whole-sets/ws-a06-back.webp",
+   "status": "FINISHED_ART",
    "pairOf": "WS-A06",
    "note": "Matching back side: booking QR slot, rate card (Res $99 credited/$210 - PM $45/$185 - Commercial $210/$410), Mon-Fri 8am-7pm, (844) 460-7038, referral line."
   },
