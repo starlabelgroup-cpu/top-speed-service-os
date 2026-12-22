@@ -105,16 +105,20 @@ router.get('/ad-gps/health', (req, res) => {
   res.json({ data: { ...catalog, persistent, counts: { total: s.total, byStream: s.byStream } } });
 });
 
-router.post('/ad-gps/events', (req, res) => {
-  const b = req.body || {};
+/**
+ * Shared intake (Flywheel Bridge, APR-20261222): the POST route
+ * below and the Flywheel Bridge's engagement forwarding both record
+ * through this one function, so dedup and counting stay identical.
+ * Returns { result: 'recorded' | 'deduped' | 'invalid', token }.
+ */
+export function recordEvent(input) {
+  const b = input || {};
   const stream = String(b.stream || '');
   const type = String(b.type || '');
-  if (!STREAMS[stream] || !TYPES.includes(type)) {
-    return res.status(400).json({ error: 'stream/type invalid', code: 'AD_GPS_EVENT_INVALID' });
-  }
+  if (!STREAMS[stream] || !TYPES.includes(type)) return { result: 'invalid', token: '' };
   const token = String(b.token || randomBytes(16).toString('base64url')).slice(0, 128);
   const key = token + ':' + type;
-  if (b.token && seen.has(key)) return res.json({ data: { recorded: false, deduped: true, token } });
+  if (b.token && seen.has(key)) return { result: 'deduped', token };
   seen.add(key);
   events.push({
     stream,
@@ -126,7 +130,16 @@ router.post('/ad-gps/events', (req, res) => {
     at: Math.floor(Date.now() / 1000),
   });
   if (events.length > MAX_EVENTS) events.shift();
-  return res.status(202).json({ data: { recorded: true, token } });
+  return { result: 'recorded', token };
+}
+
+router.post('/ad-gps/events', (req, res) => {
+  const r = recordEvent(req.body || {});
+  if (r.result === 'invalid') {
+    return res.status(400).json({ error: 'stream/type invalid', code: 'AD_GPS_EVENT_INVALID' });
+  }
+  if (r.result === 'deduped') return res.json({ data: { recorded: false, deduped: true, token: r.token } });
+  return res.status(202).json({ data: { recorded: true, token: r.token } });
 });
 
 router.get('/ad-gps/summary', ...staffGate, (req, res) => {
@@ -135,3 +148,4 @@ router.get('/ad-gps/summary', ...staffGate, (req, res) => {
 });
 
 export default router;
+

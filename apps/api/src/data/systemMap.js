@@ -1717,6 +1717,18 @@ export const SYSTEM_MAP_AREAS = [
     keywords: ['ad gps', 'ad tracking', 'gps', 'ad updates tracking', 'ad visuals tracking', 'fly stream tracking', 'ctr', 'impressions', 'clicks'],
   },
   {
+    id: 'flywheel-bridge',
+    name: 'Flywheel Bridge (Flywheel Platform Integration)',
+    group: 'Marketing & Growth',
+    location: 'topspeedserviceos.com/flywheel — API /api/v1/flywheel',
+    url: 'https://topspeedserviceos.com/flywheel',
+    purpose: 'Flywheel Bridge (Owner directive 2026-12-22, APR-20261222: "Integrate it — wire Flywheel into the live Service OS"): the live connection between the Flywheel AI Advertising Platform (Ad Central campaigns, AdShare inventory, AdStream distribution, AdField field tasks/evidence — built as its own platform 2026-12-22) and the Service OS. Staff publish APPROVED Flywheel distribution jobs into the live stream rotation (POST /api/v1/flywheel/distribution/publish; the ads join GET /stream/playlist additively via the overlay registry — the base Racing/photo rotation is never modified, and DELETE pulls an ad back out). Flywheel platform events arrive at POST /api/v1/flywheel/events; engagement kinds (impression/click/call/booking) forward into Ad GPS through its own recordEvent intake so tracking stays in one system. Console at /flywheel merges bridge state with Ad GPS and AdStream pointers. Honest gates: overlay + bridge events are session-scoped until FLYWHEEL_DATABASE_URL is configured; the standalone Flywheel API answers at FLYWHEEL_API_URL once Ramone hosts it (NOT_CONFIGURED until then — the bridge works without it); no ad publishes without a Flywheel AdID and an https destination.',
+    access: 'Staff only (STAFF_ROLES) for publish/summary; signed out shows only the customer front door',
+    actions: ['Publish an approved Flywheel distribution job into the live stream', 'Pull a published Flywheel ad back out of the rotation', 'Read the Flywheel overlay + recent bridge events', 'Check the hosted-API and database gate state'],
+    related: ['ad-gps', 'adstream-os', 'flyos-fly-stream', 'top-speed-ads'],
+    keywords: ['flywheel', 'flywheel bridge', 'flywheel platform', 'ad central', 'adshare', 'adfield', 'distribution publish', 'stream overlay'],
+  },
+  {
     id: 'advertising-center',
     name: 'Advertising Center (Area 125)',
     group: 'Marketing & Growth',
@@ -3894,3 +3906,4 @@ export function buildNavigatorLessonRecords() {
     tags: ['training-academy', 'system-navigator'],
   }));
 }
+

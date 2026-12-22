@@ -146,6 +146,7 @@ import pulsestreamConnectRouter from './routes/pulsestreamConnect.js';
 import adShareRouter from './routes/adShare.js';
 import adstreamOsRouter from './routes/adstreamOs.js';
 import adGpsRouter from './routes/adGps.js';
+import flywheelBridgeRouter from './routes/flywheelBridge.js';
 import pulsestreetMarketingRouter from './routes/pulsestreetMarketing.js';
 import pdfFullPackageRouter from './routes/pdfFullPackage.js';
 import flyBookRouter from './routes/flyBook.js';
@@ -633,6 +634,7 @@ app.use('/api/v1', pulsestreamConnectRouter);
 app.use('/api/v1', adShareRouter);
 app.use('/api/v1', adstreamOsRouter);
 app.use('/api/v1', adGpsRouter);
+app.use('/api/v1', flywheelBridgeRouter);
 app.use('/api/v1', pulsestreetMarketingRouter);
 app.use('/api/v1', pdfFullPackageRouter);
 app.use('/api/v1', flyBookRouter);
@@ -700,4 +702,5 @@ if (isMain) {
 }
 
 export default app;
+
 

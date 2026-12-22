@@ -3,6 +3,7 @@ import * as ART1 from '../assets/racingAds1.js';
 import * as ART2 from '../assets/racingAds2.js';
 import * as ART3 from '../assets/racingAds3.js';
 import * as ART4 from '../assets/racingAds4.js';
+import { flywheelAds } from '../data/flywheelOverlay.js';
 
 const RACING_ART = { ...ART1, ...ART2, ...ART3, ...ART4 };
 
@@ -54,7 +55,10 @@ const slotOf = (now) => Math.floor(now / SLOT_MS);
 const pick = (list, slot) => list[((slot % list.length) + list.length) % list.length];
 
 router.get('/stream/playlist', (req, res) => {
-  res.json({ data: { rotationSeconds: SLOT_MS / 1000, count: ADS.length, ads: ADS } });
+  // Flywheel Bridge overlay (APR-20261222): ads published from the
+  // Flywheel platform join the rotation additively; ADS is untouched.
+  const all = [...ADS, ...flywheelAds];
+  res.json({ data: { rotationSeconds: SLOT_MS / 1000, count: all.length, ads: all } });
 });
 
 router.get('/stream/current', (req, res) => {
@@ -63,8 +67,9 @@ router.get('/stream/current', (req, res) => {
   const engaged = req.query.engaged === '1';
   const converted = req.query.converted === '1';
   const retargeting = engaged && !converted;
-  const pool = retargeting ? ADS.filter((a) => RETARGET_POOL.includes(a.id)) : ADS;
-  const ad = pick(pool.length ? pool : ADS, slot);
+  const all = [...ADS, ...flywheelAds];
+  const pool = retargeting ? ADS.filter((a) => RETARGET_POOL.includes(a.id)) : all;
+  const ad = pick(pool.length ? pool : all, slot);
   res.set('Cache-Control', 'no-store');
   res.json({
     data: {
@@ -95,3 +100,4 @@ router.post('/stream/events', (req, res) => {
 });
 
 export default router;
+
