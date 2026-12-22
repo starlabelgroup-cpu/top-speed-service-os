@@ -1,5 +1,10 @@
 import { Router } from 'express';
-import * as RACING_ART from '../assets/racingAds.js';
+import * as ART1 from '../assets/racingAds1.js';
+import * as ART2 from '../assets/racingAds2.js';
+import * as ART3 from '../assets/racingAds3.js';
+import * as ART4 from '../assets/racingAds4.js';
+
+const RACING_ART = { ...ART1, ...ART2, ...ART3, ...ART4 };
 
 /**
  * Streaming Placement Platform (PT-770, APR-20261222-002).
