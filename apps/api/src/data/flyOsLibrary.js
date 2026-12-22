@@ -1,4 +1,5 @@
 // Fly OS Master Library (PT-761) — merged live 2026-12-21 on Ramone approval (APR-20261221-011/012).
+// Batch updates: batch 3 backs merged + batch 4 accepted backs (WS-A12-B, WS-A14-B) on Ramone approval 2026-12-21 22:32 EST.
 // Every flyer design in one register: Fly Book 100, Holiday Season, Whole Sets, Muse Versions,
 // their Double Set pairs, and the City Editions index (52 masters x 65 cities = 3,380 records).
 // Honest state: finishedArt counts rendered artwork on file; SPEC/VARIANT_SPEC records are full
@@ -16,7 +17,7 @@ export const FLY_OS_LIBRARY = {
    "WHOLE_SETS": 26,
    "MUSE_VERSIONS": 18
   },
-  "finishedArt": 88,
+  "finishedArt": 94,
   "doubleSets": 161,
   "cityEditions": 3380,
   "cities": 65
@@ -3336,8 +3337,8 @@ export const FLY_OS_LIBRARY = {
    "category": "App",
    "shape": "Shield",
    "service": null,
-   "artFile": null,
-   "status": "SPEC",
+   "artFile": "fly-book/whole-sets/ws-a07-back.webp",
+   "status": "FINISHED_ART",
    "pairOf": "WS-A07",
    "note": "Matching back side: booking QR slot, rate card (Res $99 credited/$210 - PM $45/$185 - Commercial $210/$410), Mon-Fri 8am-7pm, (844) 460-7038, referral line."
   },
@@ -3348,8 +3349,8 @@ export const FLY_OS_LIBRARY = {
    "category": "App",
    "shape": "Clipboard",
    "service": null,
-   "artFile": null,
-   "status": "SPEC",
+   "artFile": "fly-book/whole-sets/ws-a08-back.webp",
+   "status": "FINISHED_ART",
    "pairOf": "WS-A08",
    "note": "Matching back side: booking QR slot, rate card (Res $99 credited/$210 - PM $45/$185 - Commercial $210/$410), Mon-Fri 8am-7pm, (844) 460-7038, referral line."
   },
@@ -3360,8 +3361,8 @@ export const FLY_OS_LIBRARY = {
    "category": "App",
    "shape": "Sphere / Orb",
    "service": null,
-   "artFile": null,
-   "status": "SPEC",
+   "artFile": "fly-book/whole-sets/ws-a09-back.webp",
+   "status": "FINISHED_ART",
    "pairOf": "WS-A09",
    "note": "Matching back side: booking QR slot, rate card (Res $99 credited/$210 - PM $45/$185 - Commercial $210/$410), Mon-Fri 8am-7pm, (844) 460-7038, referral line."
   },
@@ -3372,8 +3373,8 @@ export const FLY_OS_LIBRARY = {
    "category": "App",
    "shape": "Speech Bubble",
    "service": null,
-   "artFile": null,
-   "status": "SPEC",
+   "artFile": "fly-book/whole-sets/ws-a10-back.webp",
+   "status": "FINISHED_ART",
    "pairOf": "WS-A10",
    "note": "Matching back side: booking QR slot, rate card (Res $99 credited/$210 - PM $45/$185 - Commercial $210/$410), Mon-Fri 8am-7pm, (844) 460-7038, referral line."
   },
@@ -3396,8 +3397,8 @@ export const FLY_OS_LIBRARY = {
    "category": "App",
    "shape": "Magnifier + Flame",
    "service": null,
-   "artFile": null,
-   "status": "SPEC",
+   "artFile": "fly-book/whole-sets/ws-a12-back.webp",
+   "status": "FINISHED_ART",
    "pairOf": "WS-A12",
    "note": "Matching back side: booking QR slot, rate card (Res $99 credited/$210 - PM $45/$185 - Commercial $210/$410), Mon-Fri 8am-7pm, (844) 460-7038, referral line."
   },
@@ -3420,8 +3421,8 @@ export const FLY_OS_LIBRARY = {
    "category": "App",
    "shape": "Brain / Gear",
    "service": null,
-   "artFile": null,
-   "status": "SPEC",
+   "artFile": "fly-book/whole-sets/ws-a14-back.webp",
+   "status": "FINISHED_ART",
    "pairOf": "WS-A14",
    "note": "Matching back side: booking QR slot, rate card (Res $99 credited/$210 - PM $45/$185 - Commercial $210/$410), Mon-Fri 8am-7pm, (844) 460-7038, referral line."
   },
