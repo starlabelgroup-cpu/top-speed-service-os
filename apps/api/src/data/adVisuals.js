@@ -724,7 +724,7 @@ export const AD_VISUALS = [
   "title": "Speedometer Classic",
   "kind": "Flyer design",
   "service": "GENERAL_APPLIANCE",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/design-01-speedometer-classic.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/FB-001.webp",
   "formats": [
    "Door Hanger"
   ],
@@ -740,7 +740,7 @@ export const AD_VISUALS = [
   "title": "Platform Grid",
   "kind": "Flyer design",
   "service": "GENERAL_APPLIANCE",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/design-02-platform-grid.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/FB-002.webp",
   "formats": [
    "Door Hanger"
   ],
@@ -756,7 +756,7 @@ export const AD_VISUALS = [
   "title": "Referral Hanger",
   "kind": "Flyer design",
   "service": "GENERAL_APPLIANCE",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/design-05-referral.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/FB-005.webp",
   "formats": [
    "Door Hanger"
   ],
@@ -772,7 +772,7 @@ export const AD_VISUALS = [
   "title": "Property Manager Hanger",
   "kind": "Flyer design",
   "service": "GENERAL_APPLIANCE",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/design-06-property-manager.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/FB-006.webp",
   "formats": [
    "Door Hanger"
   ],
@@ -788,7 +788,7 @@ export const AD_VISUALS = [
   "title": "Commercial Hanger",
   "kind": "Flyer design",
   "service": "GENERAL_APPLIANCE",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/design-07-commercial.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/FB-007.webp",
   "formats": [
    "Door Hanger"
   ],
@@ -804,7 +804,7 @@ export const AD_VISUALS = [
   "title": "Track My Repair Hanger",
   "kind": "Flyer design",
   "service": "GENERAL_APPLIANCE",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/design-08-track-my-repair.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/FB-008.webp",
   "formats": [
    "Door Hanger"
   ],
@@ -820,7 +820,7 @@ export const AD_VISUALS = [
   "title": "Race Car Hanger",
   "kind": "Flyer design",
   "service": "GENERAL_APPLIANCE",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/design-09-racecar-referral.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/FB-009.webp",
   "formats": [
    "Race Car"
   ],
@@ -836,7 +836,7 @@ export const AD_VISUALS = [
   "title": "Race Car Offers",
   "kind": "Flyer design",
   "service": "GENERAL_APPLIANCE",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/design-10-racecar-service.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/FB-010.webp",
   "formats": [
    "Race Car"
   ],
@@ -852,7 +852,7 @@ export const AD_VISUALS = [
   "title": "Race Car Reviews",
   "kind": "Flyer design",
   "service": "GENERAL_APPLIANCE",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/speedy-car-love-muse-v1.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/FB-011.webp",
   "formats": [
    "Race Car"
   ],
@@ -868,7 +868,7 @@ export const AD_VISUALS = [
   "title": "Race Car Cool",
   "kind": "Flyer design",
   "service": "GENERAL_APPLIANCE",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/speedy-car-cool-muse-v1.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/FB-012.webp",
   "formats": [
    "Race Car"
   ],
@@ -884,7 +884,7 @@ export const AD_VISUALS = [
   "title": "Race Car Gifts",
   "kind": "Flyer design",
   "service": "GENERAL_APPLIANCE",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/speedy-car-gifts-muse-v1.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/FB-013.webp",
   "formats": [
    "Race Car"
   ],
@@ -900,7 +900,7 @@ export const AD_VISUALS = [
   "title": "Race Car Classic",
   "kind": "Flyer design",
   "service": "GENERAL_APPLIANCE",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/speedy-car-classic-muse-v1.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/FB-014.webp",
   "formats": [
    "Race Car"
   ],
@@ -916,7 +916,7 @@ export const AD_VISUALS = [
   "title": "Shield Hanger",
   "kind": "Flyer design",
   "service": "GENERAL_APPLIANCE",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/top-speed-shield-muse-v1.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/FB-021.webp",
   "formats": [
    "Shield"
   ],
@@ -932,7 +932,7 @@ export const AD_VISUALS = [
   "title": "Speed Stripe Swoosh",
   "kind": "Flyer design",
   "service": "GENERAL_APPLIANCE",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/racing-symbols-muse-v1.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/FB-030.webp",
   "formats": [
    "Swoosh"
   ],
@@ -948,7 +948,7 @@ export const AD_VISUALS = [
   "title": "Holiday Racer",
   "kind": "Flyer design",
   "service": "GENERAL_APPLIANCE",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/holiday-racer-hanger.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/FB-037.webp",
   "formats": [
    "Race Car"
   ],
@@ -964,7 +964,7 @@ export const AD_VISUALS = [
   "title": "Seasonal - Christmas Racer",
   "kind": "Flyer design",
   "service": "GENERAL_APPLIANCE",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/holiday-racer-hanger.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/FB-074.webp",
   "formats": [
    "Race Car"
   ],
@@ -980,7 +980,7 @@ export const AD_VISUALS = [
   "title": "Seasonal - Christmas Heart",
   "kind": "Flyer design",
   "service": "GENERAL_APPLIANCE",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/christmas-heart-hanger.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/FB-075.webp",
   "formats": [
    "Heart"
   ],
@@ -996,7 +996,7 @@ export const AD_VISUALS = [
   "title": "Seasonal - Holiday Specials Classic",
   "kind": "Flyer design",
   "service": "GENERAL_APPLIANCE",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/holiday-specials-classic-hanger.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/FB-076.webp",
   "formats": [
    "Door Hanger"
   ],
@@ -1012,7 +1012,7 @@ export const AD_VISUALS = [
   "title": "Seasonal - Speedy Santa",
   "kind": "Flyer design",
   "service": "GENERAL_APPLIANCE",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/speedy-santa-shape.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/FB-077.webp",
   "formats": [
    "Speedy Head"
   ],
@@ -1028,7 +1028,7 @@ export const AD_VISUALS = [
   "title": "Holiday Season Special - $90 Diagnostic",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/hs-01-platforms-90-special.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/HS-01.webp",
   "formats": [
    "Mixed"
   ],
@@ -1044,7 +1044,7 @@ export const AD_VISUALS = [
   "title": "Holiday Specials Classic Hanger",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/holiday-specials-classic-hanger.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/HS-05.webp",
   "formats": [
    "Mixed"
   ],
@@ -1060,7 +1060,7 @@ export const AD_VISUALS = [
   "title": "Speedy Santa Shape",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/speedy-santa-shape.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/HS-06.webp",
   "formats": [
    "Mixed"
   ],
@@ -1076,7 +1076,7 @@ export const AD_VISUALS = [
   "title": "Every App. One Ecosystem. - Holiday Edition",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/hs-02-apps-ecosystem.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/HS-02.webp",
   "formats": [
    "Mixed"
   ],
@@ -1092,7 +1092,7 @@ export const AD_VISUALS = [
   "title": "Holiday Racer Hanger",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/holiday-racer-hanger.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/HS-07.webp",
   "formats": [
    "Mixed"
   ],
@@ -1108,7 +1108,7 @@ export const AD_VISUALS = [
   "title": "Book Online In Minutes - Holiday Season Edition",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/hs-03-websites-book-online.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/HS-03.webp",
   "formats": [
    "Mixed"
   ],
@@ -1124,7 +1124,7 @@ export const AD_VISUALS = [
   "title": "Christmas Heart Hanger",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/christmas-heart-hanger.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/HS-08.webp",
   "formats": [
    "Mixed"
   ],
@@ -1140,7 +1140,7 @@ export const AD_VISUALS = [
   "title": "65 Cities. One Call.",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/hs-04-city-pages-65-cities.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/HS-04.webp",
   "formats": [
    "Mixed"
   ],
@@ -1156,7 +1156,7 @@ export const AD_VISUALS = [
   "title": "Day 1 - Refrigerator",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/day-01-fridge.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/HS-09.webp",
   "formats": [
    "Mixed"
   ],
@@ -1172,7 +1172,7 @@ export const AD_VISUALS = [
   "title": "Day 2 - Oven",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/day-02-oven.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/HS-10.webp",
   "formats": [
    "Mixed"
   ],
@@ -1188,7 +1188,7 @@ export const AD_VISUALS = [
   "title": "Day 3 - Door Seal",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/day-03-seal.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/HS-11.webp",
   "formats": [
    "Mixed"
   ],
@@ -1204,7 +1204,7 @@ export const AD_VISUALS = [
   "title": "Day 4 - Ice Maker",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/day-04-ice.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/HS-12.webp",
   "formats": [
    "Mixed"
   ],
@@ -1220,7 +1220,7 @@ export const AD_VISUALS = [
   "title": "Day 6 - Fridge Temps",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/day-06-temps.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/HS-13.webp",
   "formats": [
    "Mixed"
   ],
@@ -1236,7 +1236,7 @@ export const AD_VISUALS = [
   "title": "Day 7 - Dishwasher",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/day-07-dishwasher.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/HS-14.webp",
   "formats": [
    "Mixed"
   ],
@@ -1252,7 +1252,7 @@ export const AD_VISUALS = [
   "title": "Day 8 - Washer",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/day-08-washer.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/HS-15.webp",
   "formats": [
    "Mixed"
   ],
@@ -1268,7 +1268,7 @@ export const AD_VISUALS = [
   "title": "Day 11 - Dryer",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/day-11-dryer.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/HS-16.webp",
   "formats": [
    "Mixed"
   ],
@@ -1284,7 +1284,7 @@ export const AD_VISUALS = [
   "title": "Day 12 - Finale",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/day-12-finale.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/HS-17.webp",
   "formats": [
    "Mixed"
   ],
@@ -1300,7 +1300,7 @@ export const AD_VISUALS = [
   "title": "Appliance Connect",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-a01-appliance-connect-house.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-A01.webp",
   "formats": [
    "House"
   ],
@@ -1316,7 +1316,7 @@ export const AD_VISUALS = [
   "title": "Appliance Connect Pro",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-a02-connect-pro-housekey.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-A02.webp",
   "formats": [
    "House + Key"
   ],
@@ -1332,7 +1332,7 @@ export const AD_VISUALS = [
   "title": "Appliance X",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-a03-appliance-x-bolt.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-A03.webp",
   "formats": [
    "Lightning Bolt"
   ],
@@ -1348,7 +1348,7 @@ export const AD_VISUALS = [
   "title": "ApplianceMan",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-a04-applianceman-wrench.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-A04.webp",
   "formats": [
    "Wrench"
   ],
@@ -1364,7 +1364,7 @@ export const AD_VISUALS = [
   "title": "Network Pro",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-a05-network-pro-globe.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-A05.webp",
   "formats": [
    "Globe / Nodes"
   ],
@@ -1380,7 +1380,7 @@ export const AD_VISUALS = [
   "title": "Top Speed Field OS",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-a06-field-os-pin.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-A06.webp",
   "formats": [
    "Map Pin"
   ],
@@ -1396,7 +1396,7 @@ export const AD_VISUALS = [
   "title": "Appliance Pro",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-a07-appliance-pro-shield.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-A07.webp",
   "formats": [
    "Shield"
   ],
@@ -1412,7 +1412,7 @@ export const AD_VISUALS = [
   "title": "Pepper Lists",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-a08-pepper-lists-clipboard.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-A08.webp",
   "formats": [
    "Clipboard"
   ],
@@ -1428,7 +1428,7 @@ export const AD_VISUALS = [
   "title": "LiveSphere",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-a09-livesphere-orb.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-A09.webp",
   "formats": [
    "Sphere / Orb"
   ],
@@ -1444,7 +1444,7 @@ export const AD_VISUALS = [
   "title": "Ask Speedy",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-a10-ask-speedy-bubble.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-A10.webp",
   "formats": [
    "Speech Bubble"
   ],
@@ -1460,7 +1460,7 @@ export const AD_VISUALS = [
   "title": "Tell Speedy",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-a11-tell-speedy-mic.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-A11.webp",
   "formats": [
    "Microphone"
   ],
@@ -1476,7 +1476,7 @@ export const AD_VISUALS = [
   "title": "Turbo Search",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-a12-turbo-search.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-A12.webp",
   "formats": [
    "Magnifier + Flame"
   ],
@@ -1492,7 +1492,7 @@ export const AD_VISUALS = [
   "title": "Turbo Find",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-a13-turbo-find.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-A13.webp",
   "formats": [
    "Magnifier + Pin"
   ],
@@ -1508,7 +1508,7 @@ export const AD_VISUALS = [
   "title": "Appliance Intelligence",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-a14-intelligence-brain.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-A14.webp",
   "formats": [
    "Brain / Gear"
   ],
@@ -1524,7 +1524,7 @@ export const AD_VISUALS = [
   "title": "Appliance Fix",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-a15-fix-wrenchgear.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-A15.webp",
   "formats": [
    "Wrench + Gear"
   ],
@@ -1540,7 +1540,7 @@ export const AD_VISUALS = [
   "title": "appliancereferral.com",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-w01-referral-star.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-W01.webp",
   "formats": [
    "Star"
   ],
@@ -1556,7 +1556,7 @@ export const AD_VISUALS = [
   "title": "topspeedserviceos.com",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-w02-flagship-speedometer.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-W02.webp",
   "formats": [
    "Speedometer"
   ],
@@ -1572,7 +1572,7 @@ export const AD_VISUALS = [
   "title": "TopSpeedAppliance.net",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-w03-net-gauge.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-W03.webp",
   "formats": [
    "Speedometer Outline"
   ],
@@ -1588,7 +1588,7 @@ export const AD_VISUALS = [
   "title": "totalhomeappliance.com",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-w04-total-home-heart.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-W04.webp",
   "formats": [
    "House + Heart"
   ],
@@ -1604,7 +1604,7 @@ export const AD_VISUALS = [
   "title": "appliancepro.net",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-w05-appliancepro-net.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-W05.webp",
   "formats": [
    "Shield"
   ],
@@ -1620,7 +1620,7 @@ export const AD_VISUALS = [
   "title": "appliancepro.app",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-w06-appliancepro-app.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-W06.webp",
   "formats": [
    "Shield (App)"
   ],
@@ -1636,7 +1636,7 @@ export const AD_VISUALS = [
   "title": "applianceconnectpro.com",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-w07-connectpro-site.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-W07.webp",
   "formats": [
    "House + Key"
   ],
@@ -1652,7 +1652,7 @@ export const AD_VISUALS = [
   "title": "pepperlists.com",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-w08-pepperlists-site.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-W08.webp",
   "formats": [
    "Clipboard"
   ],
@@ -1668,7 +1668,7 @@ export const AD_VISUALS = [
   "title": "topspeedrepairs.com",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-w09-repairs-badge.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-W09.webp",
   "formats": [
    "Wrench Badge"
   ],
@@ -1684,7 +1684,7 @@ export const AD_VISUALS = [
   "title": "topspeedappliancerepair.com",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-w10-repair-gear.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-W10.webp",
   "formats": [
    "Gear Badge"
   ],
@@ -1700,7 +1700,7 @@ export const AD_VISUALS = [
   "title": "TopSpeedApplianceService.com",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-w11-service-badge.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-W11.webp",
   "formats": [
    "Service Badge"
   ],
@@ -1716,7 +1716,7 @@ export const AD_VISUALS = [
   "title": "hanger-back-muse-v1.webp",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/hanger-back-muse-v1.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/MV-001.webp",
   "formats": [
    "Symbol"
   ],
@@ -1732,7 +1732,7 @@ export const AD_VISUALS = [
   "title": "hanger-front-muse-v1.webp",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/hanger-front-muse-v1.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/MV-002.webp",
   "formats": [
    "Symbol"
   ],
@@ -1748,7 +1748,7 @@ export const AD_VISUALS = [
   "title": "media-generation-create-a-clean-two-panel-brand-0-2248125b-50d3-48c0-ae86-8b780d3f6814.webp",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/media-generation-create-a-clean-two-panel-brand-0-2248125b-50d3-48c0-ae86-8b780d3f6814.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/MV-003.webp",
   "formats": [
    "Symbol"
   ],
@@ -1764,7 +1764,7 @@ export const AD_VISUALS = [
   "title": "media-generation-create-an-original-muse-agent-0-037cd0fb-2ce5-4a6a-82cc-ffed03a66dbf.webp",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/media-generation-create-an-original-muse-agent-0-037cd0fb-2ce5-4a6a-82cc-ffed03a66dbf.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/MV-004.webp",
   "formats": [
    "Symbol"
   ],
@@ -1780,7 +1780,7 @@ export const AD_VISUALS = [
   "title": "media-generation-create-an-original-muse-agent-0-0e73257c-7193-43b4-9fcf-0cc2a3e04940.webp",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/media-generation-create-an-original-muse-agent-0-0e73257c-7193-43b4-9fcf-0cc2a3e04940.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/MV-005.webp",
   "formats": [
    "Symbol"
   ],
@@ -1796,7 +1796,7 @@ export const AD_VISUALS = [
   "title": "media-generation-create-an-original-muse-agent-0-7c747750-728c-4b8c-b143-80a0b5497f2c.webp",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/media-generation-create-an-original-muse-agent-0-7c747750-728c-4b8c-b143-80a0b5497f2c.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/MV-006.webp",
   "formats": [
    "Symbol"
   ],
@@ -1812,7 +1812,7 @@ export const AD_VISUALS = [
   "title": "media-generation-create-an-original-muse-agent-0-84ce9bcb-d6d8-4f24-a6a6-39a0c2560ca6.webp",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/media-generation-create-an-original-muse-agent-0-84ce9bcb-d6d8-4f24-a6a6-39a0c2560ca6.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/MV-007.webp",
   "formats": [
    "Symbol"
   ],
@@ -1828,7 +1828,7 @@ export const AD_VISUALS = [
   "title": "media-generation-create-an-original-muse-agent-0-89fb5765-38ec-4836-852a-3fafbfffade2.webp",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/media-generation-create-an-original-muse-agent-0-89fb5765-38ec-4836-852a-3fafbfffade2.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/MV-008.webp",
   "formats": [
    "Symbol"
   ],
@@ -1844,7 +1844,7 @@ export const AD_VISUALS = [
   "title": "media-generation-create-an-original-muse-agent-0-b12ec049-7de2-40d4-bb46-75a212e516cb.webp",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/media-generation-create-an-original-muse-agent-0-b12ec049-7de2-40d4-bb46-75a212e516cb.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/MV-009.webp",
   "formats": [
    "Symbol"
   ],
@@ -1860,7 +1860,7 @@ export const AD_VISUALS = [
   "title": "media-generation-create-an-original-muse-agent-0-ca9fd51b-50d3-4a97-9c6c-27576ffa3629.webp",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/media-generation-create-an-original-muse-agent-0-ca9fd51b-50d3-4a97-9c6c-27576ffa3629.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/MV-010.webp",
   "formats": [
    "Symbol"
   ],
@@ -1876,7 +1876,7 @@ export const AD_VISUALS = [
   "title": "media-generation-create-an-original-muse-agent-0-d710ffb3-4d6d-48ad-b424-c754e1eddb1d.webp",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/media-generation-create-an-original-muse-agent-0-d710ffb3-4d6d-48ad-b424-c754e1eddb1d.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/MV-011.webp",
   "formats": [
    "Symbol"
   ],
@@ -1892,7 +1892,7 @@ export const AD_VISUALS = [
   "title": "platform-app-icons-muse-v1.webp",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/platform-app-icons-muse-v1.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/MV-012.webp",
   "formats": [
    "Symbol"
   ],
@@ -1908,7 +1908,7 @@ export const AD_VISUALS = [
   "title": "racing-symbols-muse-v1.webp",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/racing-symbols-muse-v1.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/MV-013.webp",
   "formats": [
    "Symbol"
   ],
@@ -1924,7 +1924,7 @@ export const AD_VISUALS = [
   "title": "speedy-car-classic-muse-v1.webp",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/speedy-car-classic-muse-v1.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/MV-014.webp",
   "formats": [
    "Symbol"
   ],
@@ -1940,7 +1940,7 @@ export const AD_VISUALS = [
   "title": "speedy-car-cool-muse-v1.webp",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/speedy-car-cool-muse-v1.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/MV-015.webp",
   "formats": [
    "Symbol"
   ],
@@ -1956,7 +1956,7 @@ export const AD_VISUALS = [
   "title": "speedy-car-gifts-muse-v1.webp",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/speedy-car-gifts-muse-v1.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/MV-016.webp",
   "formats": [
    "Symbol"
   ],
@@ -1972,7 +1972,7 @@ export const AD_VISUALS = [
   "title": "speedy-car-love-muse-v1.webp",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/speedy-car-love-muse-v1.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/MV-017.webp",
   "formats": [
    "Symbol"
   ],
@@ -1988,7 +1988,7 @@ export const AD_VISUALS = [
   "title": "top-speed-shield-muse-v1.webp",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/top-speed-shield-muse-v1.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/MV-018.webp",
   "formats": [
    "Symbol"
   ],
@@ -2004,7 +2004,7 @@ export const AD_VISUALS = [
   "title": "Appliance Connect (Double Set B)",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-a01-back.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-A01-B.webp",
   "formats": [
    "House"
   ],
@@ -2020,7 +2020,7 @@ export const AD_VISUALS = [
   "title": "Appliance Connect Pro (Double Set B)",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-a02-back.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-A02-B.webp",
   "formats": [
    "House + Key"
   ],
@@ -2036,7 +2036,7 @@ export const AD_VISUALS = [
   "title": "Appliance X (Double Set B)",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-a03-back.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-A03-B.webp",
   "formats": [
    "Lightning Bolt"
   ],
@@ -2052,7 +2052,7 @@ export const AD_VISUALS = [
   "title": "ApplianceMan (Double Set B)",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-a04-back.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-A04-B.webp",
   "formats": [
    "Wrench"
   ],
@@ -2068,7 +2068,7 @@ export const AD_VISUALS = [
   "title": "Network Pro (Double Set B)",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-a05-back.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-A05-B.webp",
   "formats": [
    "Globe / Nodes"
   ],
@@ -2084,7 +2084,7 @@ export const AD_VISUALS = [
   "title": "Top Speed Field OS (Double Set B)",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-a06-back.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-A06-B.webp",
   "formats": [
    "Map Pin"
   ],
@@ -2100,7 +2100,7 @@ export const AD_VISUALS = [
   "title": "Appliance Pro (Double Set B)",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-a07-back.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-A07-B.webp",
   "formats": [
    "Shield"
   ],
@@ -2116,7 +2116,7 @@ export const AD_VISUALS = [
   "title": "Pepper Lists (Double Set B)",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-a08-back.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-A08-B.webp",
   "formats": [
    "Clipboard"
   ],
@@ -2132,7 +2132,7 @@ export const AD_VISUALS = [
   "title": "LiveSphere (Double Set B)",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-a09-back.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-A09-B.webp",
   "formats": [
    "Sphere / Orb"
   ],
@@ -2148,7 +2148,7 @@ export const AD_VISUALS = [
   "title": "Ask Speedy (Double Set B)",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-a10-back.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-A10-B.webp",
   "formats": [
    "Speech Bubble"
   ],
@@ -2164,7 +2164,7 @@ export const AD_VISUALS = [
   "title": "Turbo Search (Double Set B)",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-a12-back.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-A12-B.webp",
   "formats": [
    "Magnifier + Flame"
   ],
@@ -2180,7 +2180,7 @@ export const AD_VISUALS = [
   "title": "Appliance Intelligence (Double Set B)",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-a14-back.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-A14-B.webp",
   "formats": [
    "Brain / Gear"
   ],
@@ -2196,7 +2196,7 @@ export const AD_VISUALS = [
   "title": "appliancereferral.com (Double Set B)",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-w01-back.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-W01-B.webp",
   "formats": [
    "Star"
   ],
@@ -2212,7 +2212,7 @@ export const AD_VISUALS = [
   "title": "topspeedserviceos.com (Double Set B)",
   "kind": "Flyer design",
   "service": "appliance repair",
-  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/ws-w02-back.webp",
+  "image": "https://top-speed-service-os.vercel.app/api/v1/flyer-art/WS-W02-B.webp",
   "formats": [
    "Speedometer"
   ],
