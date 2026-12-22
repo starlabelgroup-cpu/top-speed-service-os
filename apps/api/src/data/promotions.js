@@ -21,6 +21,11 @@
  *  3. Residential diagnostic: $99, collected at booking, credited
  *     toward the approved repair, still due if the customer declines.
  *     RESIDENTIAL ONLY — never present this price as commercial.
+ *  4. Special offer diagnostic (Owner directive 2026-12-21,
+ *     APR-20261221-009 / PT-758): $90 diagnostic fee + flat $210 labor,
+ *     offered as a promotion ALONGSIDE the standard $99 credited
+ *     diagnostic, which remains the standing rate. The Owner did not
+ *     state a credit for the $90 fee, so none is claimed.
  *
  * SERVING WINDOW (P-105 / PT-435): house promos may carry
  * startsAt/endsAt UTC instants; null means unbounded on that side.
@@ -57,6 +62,19 @@ export const HOUSE_PROMOS = [
     ctaText: 'Book Service',
     ctaUrl: 'https://topspeedserviceos.com/book',
     tag: 'Home Repairs',
+    startsAt: null,
+    endsAt: null,
+  },
+  {
+    id: 'promo-special-90',
+    kind: 'promo',
+    audience: 'residential',
+    advertiserName: 'Top Speed Appliance',
+    headline: '$90 diagnostic — special offer',
+    copy: 'Special offer for homes: $90 diagnostic fee with flat $210 labor when you book this offer. Parts separate, and every repair is backed by our 90-day parts & labor warranty. Our standard $99 diagnostic — credited toward your repair — is always available too.',
+    ctaText: 'Book Service',
+    ctaUrl: 'https://topspeedserviceos.com/book',
+    tag: 'Special Offer',
     startsAt: null,
     endsAt: null,
   },
