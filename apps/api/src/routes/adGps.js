@@ -40,6 +40,7 @@ const STREAMS = {
   'ad-visuals': 'Ad Visuals — streaming playlist (Racing Ads + photo masters)',
   'fly-stream': 'Ad Fly Stream — RETIRED 2026-12-22, replaced by Super Fly Stream (historical DF-series events)',
   'super-fly-stream': 'Super Fly Stream — AdStream Technologies sponsored player + Google Ads destinations (PT-779)',
+  'low-fly-stream': 'Low Fly Stream — low-visibility partner websites: local news outlets + local websites, per-partner + per-placement tracking (PT-786)',
 };
 const TYPES = ['impression', 'click', 'call', 'booking'];
 const persistent = !!process.env.AD_GPS_DATABASE_URL;

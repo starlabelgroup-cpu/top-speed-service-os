@@ -1753,6 +1753,18 @@ export const SYSTEM_MAP_AREAS = [
     keywords: ['super fly stream', 'superfly', 'adstream technologies', 'google search ads', 'google ads system', 'fly stream replacement', 'pt-779'],
   },
   {
+    id: 'low-fly-stream',
+    name: 'Low Fly Stream (by AdStream Technologies)',
+    group: 'Marketing & Growth',
+    location: 'topspeedserviceos.com/low-fly — API /api/v1/low-fly',
+    url: 'https://topspeedserviceos.com/low-fly',
+    purpose: 'Low Fly Stream (Owner directive 2026-12-23, PT-786: take the OLD Fly Stream setup and create a separate ad stream system for low-visibility partner websites — "we are going to call it Low Fly Stream" — featured on news outlets, news websites and local websites; console in the workstation only, for the owner and his marketers/staff; added to the partnership website and integrated with the partnership network; Low Fly Stream branding on everything, with tracking on every platform and placement): the low-visibility partner tier of the Top Speed ad network, kept fully separate from Super Fly Stream (the flagship / Google Ads tier). Flagship-served system: GET /low-fly/playlist?p=<partnerCode> (public rotation; every ad carries partner-tagged click + landing + convert links), /low-fly/go/<slug> (click recorded into Ad GPS, 302 to the ad landing page), /low-fly/ad/<slug> (each ad its own Low Fly branded landing page: Call / Book / Ask Speedy, verified rate card only), /low-fly/convert/<slug> (booking event recorded, 302 to booking with UTM partner attribution), /low-fly/summary (staff: partner registry, placements, embed snippets, tracking state). Partner websites embed one snippet (/shared/low-fly-embed.js) issued from this console with the partner code + placement from the registry — no partner code, no render, so an untracked Low Fly placement cannot exist. All events flow into Ad GPS as stream=low-fly-stream, per partner and per placement; persistence inherits the Ad GPS gate (session-scoped until AD_GPS_DATABASE_URL is configured — reported, never faked). No spend and no campaign state lives here.',
+    access: 'Staff only (STAFF_ROLES) for the summary/console; signed out shows only the customer front door. Playlist, click, landing and convert routes are public partner surfaces.',
+    actions: ['See every partner website in the registry with its placements', 'Copy a partner placement embed snippet with its tracking codes', 'See every Low Fly ad with its own landing link and click link', 'Check Low Fly tracking state in Ad GPS'],
+    related: ['super-fly-stream', 'ad-gps', 'ad-run', 'flywheel-bridge'],
+    keywords: ['low fly stream', 'lowfly', 'partner websites', 'local news', 'news outlets', 'local websites', 'partnership network', 'partner ads', 'pt-786'],
+  },
+  {
     id: 'advertising-center',
     name: 'Advertising Center (Area 125)',
     group: 'Marketing & Growth',

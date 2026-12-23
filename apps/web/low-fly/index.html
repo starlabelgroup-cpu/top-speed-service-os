@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Low Fly Stream — Top Speed Appliance</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{ --bg:#07090f; --panel:#101623; --line:rgba(255,255,255,.12); --text:#eef2f8; --muted:#9fb0c9; --red:#e63946; --green:#35d07f; --gold:#ffd23f; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--text); font-family:Inter,system-ui,-apple-system,Arial,sans-serif; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:28px 18px 60px; }
+  h1{ font-size:30px; margin:0 0 4px; } h1 .fw{ color:var(--gold); }
+  .sub{ color:var(--muted); margin:0 0 22px; font-size:14.5px; line-height:1.5; }
+  .card{ background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:16px 18px; margin-bottom:22px; }
+  .card h2{ font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin:0 0 10px; }
+  .row{ display:flex; justify-content:space-between; gap:10px; padding:6px 0; font-size:14px; border-top:1px dashed rgba(255,255,255,.07); }
+  .row:first-of-type{ border-top:0; } .row span:last-child{ font-weight:700; text-align:right; }
+  a{ color:var(--gold); } .ok{ color:var(--green); font-weight:700; }
+  .note{ color:var(--muted); font-size:13px; line-height:1.55; background:rgba(255,210,63,.06); border:1px solid rgba(255,210,63,.25); border-radius:12px; padding:12px 14px; margin:18px 0; }
+  .embed{ display:block; width:100%; background:#0a0e18; color:#cfe3ff; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12px; line-height:1.5; white-space:pre-wrap; word-break:break-all; margin:6px 0 12px; }
+  .hidden{ display:none; }
+  .frontdoor{ text-align:center; padding:70px 20px; }
+  .frontdoor a.btn{ display:inline-block; background:var(--red); color:#fff; font-weight:800; text-decoration:none; padding:13px 26px; border-radius:999px; margin-top:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="frontdoor" class="frontdoor hidden">
+    <h1>Low Fly <span class="fw">Stream</span></h1>
+    <p class="sub">Low Fly Stream is a Top Speed staff system. Signed out, this door stays closed — customers book service on the main site.</p>
+    <a class="btn" href="https://topspeedserviceos.com/">Go to Top Speed Appliance</a>
+  </div>
+
+  <div id="console" class="hidden">
+    <h1>Low Fly <span class="fw">Stream</span></h1>
+    <p class="sub">By AdStream Technologies. The ad stream for low-visibility partner websites — local news outlets and local websites — integrated with the partnership network. Every partner and every placement carries its own tracking code, and every impression, click and booking flows into Ad GPS. Super Fly Stream stays separate as the flagship / Google Ads tier.</p>
+
+    <div class="card">
+      <h2>Partner registry — placements &amp; embed snippets</h2>
+      <div id="partners"></div>
+    </div>
+
+    <div class="card">
+      <h2>Low Fly ad catalog — every ad, its own landing link</h2>
+      <div id="ads"></div>
+    </div>
+
+    <div class="card">
+      <h2>Tracking — Ad GPS</h2>
+      <div class="row"><span>Intake</span><span id="tIntake">—</span></div>
+      <div class="row"><span>Events</span><span id="tEvents">—</span></div>
+      <div class="row"><span>Persistence</span><span id="tPersist">—</span></div>
+      <p class="note" id="tNote"></p>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var API = 'https://top-speed-service-os.vercel.app/api/v1';
+  function esc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  var t = null;
+  try { t = localStorage.getItem('tsos_token'); } catch (e) {}
+  if (!t) { document.getElementById('frontdoor').classList.remove('hidden'); return; }
+  fetch(API + '/low-fly/summary', { headers: { Authorization: 'Bearer ' + t, Accept: 'application/json' } })
+    .then(function(r){ if (!r.ok) throw new Error('not staff'); return r.json(); })
+    .then(function(j){
+      var d = j.data || {};
+      document.getElementById('console').classList.remove('hidden');
+      document.getElementById('partners').innerHTML = (d.partners || []).map(function(p){
+        var head = '<div class="row"><span>' + esc(p.name) + '<br><small style="color:var(--muted)">' + esc(p.code) + ' · ' + esc(p.type) + ' · ' + esc(p.site) + '</small></span><span>' + esc(p.status) + '</span></div>';
+        var pls = (p.placements || []).map(function(pl){
+          return '<div style="padding:4px 0 2px"><div class="row"><span>' + esc(pl.label) + '<br><small style="color:var(--muted)">placement ' + esc(pl.code) + ' · ' + esc(pl.format) + '</small></span><span><a href="' + esc(pl.playlistUrl) + '" target="_blank" rel="noopener">Playlist</a></span></div><code class="embed">' + esc(pl.embed) + '</code></div>';
+        }).join('');
+        return head + pls;
+      }).join('') || '<div class="row"><span>No partners in the registry yet.</span></div>';
+      document.getElementById('ads').innerHTML = (d.ads || []).map(function(a){
+        return '<div class="row"><span>' + esc(a.headline) + '<br><small style="color:var(--muted)">' + esc(a.slug) + ' · ' + esc(a.campaign || '') + '</small></span><span><a href="' + esc(a.landingUrl) + '" target="_blank" rel="noopener">Landing page</a> · <a href="' + esc(a.clickUrl) + '" target="_blank" rel="noopener">Click link</a></span></div>';
+      }).join('') || '<div class="row"><span>No ads in the catalog.</span></div>';
+      var tr = d.tracking || {};
+      document.getElementById('tIntake').textContent = (tr.intake || '') + ' · stream ' + (tr.stream || '');
+      document.getElementById('tEvents').textContent = (tr.events || []).join(', ') + ' — per partner, per placement';
+      document.getElementById('tPersist').textContent = tr.persistence || '';
+      document.getElementById('tNote').textContent = d.note || '';
+    })
+    .catch(function(){ document.getElementById('frontdoor').classList.remove('hidden'); });
+})();
+</script>
+</body>
+</html>
