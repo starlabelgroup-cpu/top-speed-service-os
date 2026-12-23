@@ -1741,6 +1741,18 @@ export const SYSTEM_MAP_AREAS = [
     keywords: ['ad run', 'weekly ads', 'ad schedule', 'run sheet', 'weekly posts', 'news offers deals', 'search listings by map', 'directory rotation'],
   },
   {
+    id: 'super-fly-stream',
+    name: 'Super Fly Stream (by AdStream Technologies)',
+    group: 'Marketing & Growth',
+    location: 'topspeedserviceos.com/super-fly — API /api/v1/super-fly',
+    url: 'https://topspeedserviceos.com/super-fly',
+    purpose: 'Super Fly Stream (Owner directives 2026-12-22, PT-779: "Upgrade fly stream to super fly stream by ad stream technologies and create the Google ad system to replace fly stream on all platforms, apps, websites, landing pages and city pages. Remove fly stream from workstation consoles and apps" + "Create clickable Links for every ads in Google ads system" + the Google Search Ads system interconnected with Google Ads across Service OS platforms/apps/websites and Google Search, Maps and apps): the sponsored stream that replaces the Fly Stream rotation. Flagship-served half: GET /super-fly/playlist (public rotating catalog), /super-fly/go/<slug> (click recorded into Ad GPS, 302 to the ad landing page), /super-fly/ad/<slug> (each ad its own Google-Ads-destination landing page: Call / Book / Ask Speedy, verified rate card only), /super-fly/summary (staff). The header player is /shared/super-fly-embed.js (dark card, LIVE, countdown, next-up) mounted where the Fly Stream rotation-embed used to sit. The standalone Super Fly Stream platform (own database, campaign approval workflow, Google Ads adapter) is built and drilled locally; its public hosting rides the PT-776 gate family. Google interconnect state: NOT_CONFIGURED until the owner completes the developer-token + OAuth steps — reported honestly, never faked; campaign on/off and spend stay owner-only.',
+    access: 'Staff only (STAFF_ROLES) for the summary/console; signed out shows only the customer front door. Playlist, click and landing routes are public customer surfaces.',
+    actions: ['See every live ad with its own landing link and click link', 'Check the Google Ads interconnect state and the exact missing owner steps', 'Watch the header player rotate the Super Fly catalog on the flagship homepage'],
+    related: ['ad-run', 'ad-gps', 'flywheel-bridge', 'adstream-os'],
+    keywords: ['super fly stream', 'superfly', 'adstream technologies', 'google search ads', 'google ads system', 'fly stream replacement', 'pt-779'],
+  },
+  {
     id: 'advertising-center',
     name: 'Advertising Center (Area 125)',
     group: 'Marketing & Growth',

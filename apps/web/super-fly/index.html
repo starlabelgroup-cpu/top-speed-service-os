@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Fly Stream — Top Speed Appliance</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{ --bg:#07090f; --panel:#101623; --line:rgba(255,255,255,.12); --text:#eef2f8; --muted:#9fb0c9; --red:#e63946; --green:#35d07f; --gold:#ffd23f; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--text); font-family:Inter,system-ui,-apple-system,Arial,sans-serif; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:28px 18px 60px; }
+  h1{ font-size:30px; margin:0 0 4px; } h1 .fw{ color:var(--red); }
+  .sub{ color:var(--muted); margin:0 0 22px; font-size:14.5px; line-height:1.5; }
+  .card{ background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:16px 18px; margin-bottom:22px; }
+  .card h2{ font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin:0 0 10px; }
+  .row{ display:flex; justify-content:space-between; gap:10px; padding:6px 0; font-size:14px; border-top:1px dashed rgba(255,255,255,.07); }
+  .row:first-of-type{ border-top:0; } .row span:last-child{ font-weight:700; text-align:right; }
+  a{ color:var(--gold); } .ok{ color:var(--green); font-weight:700; }
+  .note{ color:var(--muted); font-size:13px; line-height:1.55; background:rgba(255,210,63,.06); border:1px solid rgba(255,210,63,.25); border-radius:12px; padding:12px 14px; margin:18px 0; }
+  .hidden{ display:none; }
+  .frontdoor{ text-align:center; padding:70px 20px; }
+  .frontdoor a.btn{ display:inline-block; background:var(--red); color:#fff; font-weight:800; text-decoration:none; padding:13px 26px; border-radius:999px; margin-top:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="frontdoor" class="frontdoor hidden">
+    <h1>Super Fly <span class="fw">Stream</span></h1>
+    <p class="sub">Super Fly Stream is a Top Speed staff system. Signed out, this door stays closed — customers book service on the main site.</p>
+    <a class="btn" href="https://topspeedserviceos.com/">Go to Top Speed Appliance</a>
+  </div>
+
+  <div id="console" class="hidden">
+    <h1>Super Fly <span class="fw">Stream</span></h1>
+    <p class="sub">By AdStream Technologies. The sponsored stream that replaced Fly Stream across Top Speed platforms, apps, websites, landing pages and city pages — every ad carries its own clickable landing page, and clicks/impressions land in Ad GPS.</p>
+
+    <div class="card">
+      <h2>Live ad catalog — every ad, its own landing link</h2>
+      <div id="ads"></div>
+    </div>
+
+    <div class="card">
+      <h2>Google Ads interconnect — Search · Maps · Apps</h2>
+      <div class="row"><span>Status</span><span id="gStatus">—</span></div>
+      <div class="row"><span>Missing owner steps</span><span id="gMissing">—</span></div>
+      <p class="note" id="gNote"></p>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var API = 'https://top-speed-service-os.vercel.app/api/v1';
+  function esc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  var t = null;
+  try { t = localStorage.getItem('tsos_token'); } catch (e) {}
+  if (!t) { document.getElementById('frontdoor').classList.remove('hidden'); return; }
+  fetch(API + '/super-fly/summary', { headers: { Authorization: 'Bearer ' + t, Accept: 'application/json' } })
+    .then(function(r){ if (!r.ok) throw new Error('not staff'); return r.json(); })
+    .then(function(j){
+      var d = j.data || {};
+      document.getElementById('console').classList.remove('hidden');
+      document.getElementById('ads').innerHTML = (d.ads || []).map(function(a){
+        return '<div class="row"><span>' + esc(a.headline) + '<br><small style="color:var(--muted)">' + esc(a.slug) + ' · ' + esc(a.campaign || '') + '</small></span><span><a href="' + esc(a.landingUrl) + '" target="_blank" rel="noopener">Landing page</a> · <a href="' + esc(a.clickUrl) + '" target="_blank" rel="noopener">Click link</a></span></div>';
+      }).join('') || '<div class="row"><span>No ads in the catalog.</span></div>';
+      var g = d.googleAds || {};
+      document.getElementById('gStatus').innerHTML = g.status === 'NOT_CONFIGURED' ? 'NOT_CONFIGURED' : '<span class="ok">' + esc(g.status || '') + '</span>';
+      document.getElementById('gMissing').textContent = (g.missing || []).join(', ') || 'none';
+      document.getElementById('gNote').textContent = g.note || '';
+    })
+    .catch(function(){ document.getElementById('frontdoor').classList.remove('hidden'); });
+})();
+</script>
+</body>
+</html>

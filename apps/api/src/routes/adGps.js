@@ -38,7 +38,8 @@ const staffGate = [authenticate, requireCompany, requireRole(...STAFF_ROLES)];
 const STREAMS = {
   'ad-updates': 'Ad Updates — house promos + published ad posts (Tops Updates)',
   'ad-visuals': 'Ad Visuals — streaming playlist (Racing Ads + photo masters)',
-  'fly-stream': 'Ad Fly Stream — FlyStream/AdStream rotation player (DF series)',
+  'fly-stream': 'Ad Fly Stream — RETIRED 2026-12-22, replaced by Super Fly Stream (historical DF-series events)',
+  'super-fly-stream': 'Super Fly Stream — AdStream Technologies sponsored player + Google Ads destinations (PT-779)',
 };
 const TYPES = ['impression', 'click', 'call', 'booking'];
 const persistent = !!process.env.AD_GPS_DATABASE_URL;
