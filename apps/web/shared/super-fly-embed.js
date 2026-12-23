@@ -75,7 +75,8 @@
   }
 
   function mount(container, ads) {
-    if (!ads.length) return;
+    if (!ads.length || container.getAttribute('data-ts-superfly-on')) return;
+    container.setAttribute('data-ts-superfly-on', '1');
     injectStyle();
     container.classList.add('ts-sfs');
     container.innerHTML =
@@ -139,17 +140,31 @@
     start();
   }
 
+  var cachedAds = null;
   function init() {
-    var mounts = document.querySelectorAll('[data-ts-superfly]');
+    var mounts = document.querySelectorAll('[data-ts-superfly]:not([data-ts-superfly-on])');
     if (!mounts.length) return;
+    if (cachedAds) {
+      for (var i = 0; i < mounts.length; i++) mount(mounts[i], cachedAds);
+      return;
+    }
     fetch(PLAYLIST_URL, { headers: { Accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (json) {
         var ads = json && json.data && json.data.ads;
         if (!ads || !ads.length) return;
-        for (var i = 0; i < mounts.length; i++) mount(mounts[i], ads);
+        cachedAds = ads;
+        var fresh = document.querySelectorAll('[data-ts-superfly]:not([data-ts-superfly-on])');
+        for (var i = 0; i < fresh.length; i++) mount(fresh[i], ads);
       })
       .catch(function () { /* honest empty on failure */ });
+  }
+
+  /* SPA surfaces (React city/landing pages) render slots after load:
+     watch for new mounts and fill them as they appear. */
+  window.TSSuperFlyInit = init;
+  if (window.MutationObserver) {
+    new MutationObserver(function () { init(); }).observe(document.documentElement, { childList: true, subtree: true });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
