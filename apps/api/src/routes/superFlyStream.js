@@ -111,7 +111,7 @@ router.get('/super-fly/ad/:slug', (req, res) => {
 <title>${esc(ad.headline)} — Top Speed Appliance</title></head>
 <body style="margin:0;background:#0b0b10;color:#fff;font-family:system-ui,sans-serif">
 <main style="max-width:560px;margin:0 auto;padding:20px">
-<p style="color:#35d07f;font-size:12px;letter-spacing:.12em">GOOGLE ADS DESTINATION · SUPER FLY STREAM BY ADSTREAM</p>
+<p style="color:#35d07f;font-size:12px;letter-spacing:.12em"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true" style="width:15px;height:15px;vertical-align:-3px;margin-right:5px"><circle cx="32" cy="10" r="4.2"/><path d="M30.2 14h3.6l1 14-1.2 24.5c-.1 2.2-3.1 2.2-3.2 0L29.2 28z"/><path d="M29 20C20 12 8 10 3.5 14.5 8 21 20 24 29.6 23.4z"/><path d="M35 20c9-8 21-10 25.5-5.5C56 21 44 24 34.4 23.4z"/><path d="M29.4 30c-7.5-5.5-17-6.5-20.5-3 3.5 5.5 13 8 20.9 6.6z"/><path d="M34.6 30c7.5-5.5 17-6.5 20.5-3-3.5 5.5-13 8-20.9 6.6z"/></svg>GOOGLE ADS DESTINATION · SUPER FLY STREAM BY ADSTREAM</p>
 <h1 style="font-size:30px;line-height:1.15;margin:16px 0 8px">${esc(ad.headline)}</h1>
 <p style="color:#cfd2dc;font-size:17px;line-height:1.5">${esc(ad.body)}</p>
 <p style="color:#9aa0ae;font-size:14px">${FACTS.line}</p>
