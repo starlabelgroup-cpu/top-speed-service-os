@@ -61,10 +61,19 @@ export function giftCardLast4(code) {
  * cent, in integer cents. feeBps NULL (owner has not set a fee) is
  * NOT zero — the routes refuse checkout with pricing_not_set before
  * this is ever called with a null.
+ *
+ * Minimum fee (PT-104, Ramone's decided policy 2026-11-27): when a
+ * fee is due at all (feeBps > 0 on a positive amount), the fee is
+ * never less than $0.50 (50 cents). A feeBps of 0 stays 0 — the
+ * floor applies to a set fee, it does not create one.
  */
+export const MIN_FEE_CENTS = 50;
+
 export function computeFeeCents(amountCents, feeBps) {
   if (!Number.isInteger(feeBps) || feeBps < 0) return 0;
-  return Math.round((amountCents * feeBps) / 10000);
+  const fee = Math.round((amountCents * feeBps) / 10000);
+  if (feeBps > 0 && amountCents > 0 && fee < MIN_FEE_CENTS) return MIN_FEE_CENTS;
+  return fee;
 }
 
 // ---------------------------------------------------------------------------
