@@ -3312,5 +3312,8 @@ var ads=[],idx=0,sec=0;
 function show(){if(!ads.length)return;var a=ads[idx%ads.length];h.textContent=a.headline||a.title||'Top Speed Appliance Repair';offer.textContent=a.offer||'$99 diagnostic credited toward $210 labor · 90-day parts+labor · Mon-Fri 8am-7pm · (844) 460-7038';meta.textContent=(a.id||'')+' · '+((idx%ads.length)+1)+' of '+ads.length+' display ads · 30 seconds each · Book Service';img.src=pick(a);img.alt=(a.title||'Top Speed appliance repair')+' display ad';sec=0;if(bar)bar.style.width='0%';}
 fetch('https://speed-flyers-flyos.vercel.app/ads-139.json').then(function(r){return r.json();}).then(function(d){ads=(d.campaigns||[]).slice(0,139);idx=Math.floor(Date.now()/30000)%Math.max(ads.length,1);show();}).catch(function(){h.textContent='Top Speed Appliance Repair — Book Service';offer.textContent='$99 diagnostic credited toward $210 labor · Mon-Fri 8am-7pm · (844) 460-7038';});
 setInterval(function(){if(!ads.length)return;sec++;if(bar)bar.style.width=Math.min(100,sec/30*100)+'%';if(sec>=30){idx=(idx+1)%ads.length;show();}},1000);})();
-</script></body>
+</script>
+<!-- Top Speed Retargeting pixel (PT-801, activated by Ramone 2026-12-24). Additive only: one tag, nothing else on this page changes. Tag base is the retargeting platform PUBLIC_API_BASE; it flips to the hosted HTTPS tag domain when hosting lands (PT-776 gate). -->
+<script async src="http://localhost:5000/pixel.js" data-site-key="tsr_site_flagship_c9a83790d7"></script>
+</body>
 </html>
