@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super Fly Stream Network — Top Speed Appliance</title>
+<meta name="description" content="The Super Fly Stream Network: Super Header, both side ad displays and the Google Search ad system, live on Top Speed Service OS.">
+<style>
+  :root{ --bg:#070a12; --panel:#101623; --panel2:#161e30; --line:#26314d; --ink:#eef2fa; --mut:#93a1bd; --red:#e81111; --red2:#b91c1c; --grn:#1fbf6b; --blu:#2f7fe0; }
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+  a{color:inherit} .wrap{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
+  .sh{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px}
+  .sh .col{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .sh h3{margin:0;font-size:15px;letter-spacing:.02em}
+  .sh .kick{font-weight:800;font-size:11px;letter-spacing:.14em;margin:4px 0 8px}
+  .disc{color:#ff8d84}.conn{color:var(--grn)}
+  .sh ul{list-style:none;margin:0;padding:0;font-size:14.5px;line-height:1.95}
+  .sh ul a{text-decoration:none}.sh ul a:hover{text-decoration:underline}
+  .center{text-align:center;border-color:#4a1d22!important}
+  .brand{font-weight:900;font-size:clamp(22px,3.4vw,32px);letter-spacing:.02em}
+  .brand span{color:var(--red)}
+  .sf{color:#ff8d84;font-weight:900;letter-spacing:.12em;font-size:clamp(14px,2vw,18px);margin-top:4px}
+  .live{display:inline-block;margin-top:8px;background:#0d2b1a;color:var(--grn);border:1px solid #14532d;border-radius:999px;padding:3px 14px;font-size:11px;font-weight:800;letter-spacing:.1em}
+  .sub{font-size:12.5px;color:var(--mut);margin-top:8px;line-height:1.6}
+  .cta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+  .btn{display:inline-block;border-radius:9px;padding:10px 16px;font-weight:800;font-size:13.5px;text-decoration:none;border:1.5px solid #3a4a6b;background:var(--panel2);color:var(--ink)}
+  .btn.red{background:linear-gradient(180deg,#f04438,var(--red2));border-color:#7f1d1d;color:#fff}
+  .btn.grn{border-color:#14532d;color:var(--grn)}
+  .board{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:10px;margin-top:12px}
+  .col2{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .col2 h4{margin:0 0 10px;font-size:11.5px;letter-spacing:.14em}
+  .card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+  .card:last-child{margin-bottom:0}
+  .tag{font-size:9.5px;letter-spacing:.13em;color:var(--blu);font-weight:800}
+  .card .h{font-weight:800;font-size:15px;margin-top:3px;line-height:1.35}
+  .card .b{font-size:12.5px;color:var(--mut);line-height:1.55;margin-top:3px}
+  .card a{text-decoration:none}.card a:hover .h{text-decoration:underline}
+  .gcard{background:#fff;border-radius:10px;padding:12px;color:#202124;margin-bottom:10px}
+  .gcard .s{font-size:10px;font-weight:700}.gcard .s span{color:#5f6368;font-weight:400}
+  .gcard .u{font-size:12px;margin-top:3px}.gcard .u span{color:#5f6368}
+  .gcard .h{font-size:16.5px;color:#1a0dab;font-weight:600;line-height:1.3;margin-top:2px}
+  .gcard .b{font-size:12.5px;color:#4d5156;line-height:1.5;margin-top:3px}
+  .gcard a{text-decoration:none}
+  .player{background:#05070c;border:1px solid var(--line);border-radius:12px;padding:18px 16px;text-align:center}
+  .player .lv{color:var(--grn);font-weight:800;font-size:11px;letter-spacing:.15em}
+  .player .h{font-weight:900;font-size:clamp(19px,2.8vw,25px);margin-top:8px;line-height:1.3}
+  .player .b{font-size:13.5px;color:var(--mut);margin-top:5px;line-height:1.55}
+  .bar{height:6px;background:#1c2740;border-radius:99px;margin:14px auto 6px;max-width:420px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#f04438,var(--red2));width:0%}
+  .nx{font-size:11.5px;color:var(--mut)}
+  .status{margin-top:12px;background:#2b2110;border:1px solid #6b5316;border-radius:10px;padding:11px 14px;font-size:12.5px;color:#e8c37a;line-height:1.55}
+  .foot{margin-top:16px;text-align:center;font-size:12.5px;color:var(--mut)}
+  .foot a{color:#cfe0f5;font-weight:700}
+  @media (max-width:820px){ .sh{grid-template-columns:1fr} .sh .center{order:-1} .board{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- SUPER HEADER — Ramone's approved desktop architecture -->
+  <div class="sh">
+    <div class="col">
+      <h3>LEFT SIDE</h3>
+      <div class="kick disc">DISCOVER</div>
+      <ul>
+        <li><a href="#google-search">Search Ads</a></li>
+        <li><a href="#board">Ad Network</a></li>
+        <li><a href="#board">Ad Marketplace</a></li>
+        <li><a href="#board">Promotions</a></li>
+        <li><a href="#board">Local Offers</a></li>
+      </ul>
+    </div>
+    <div class="col center">
+      <div class="brand">TOP <span>SPEED</span></div>
+      <div class="sf">SUPER FLY STREAM</div>
+      <span class="live">LIVE</span>
+      <div class="sub">Sponsored content<br>Video · Display · Native</div>
+      <div class="cta">
+        <a class="btn red" href="https://topspeedserviceos.com/book">ENGAGE OVERDRIVE</a>
+        <a class="btn" href="https://topspeedserviceos.com/book">BOOK SERVICE</a>
+        <a class="btn grn" href="https://topspeedserviceos.com/speedy">ASK SPEEDY</a>
+      </div>
+    </div>
+    <div class="col">
+      <h3>RIGHT SIDE</h3>
+      <div class="kick conn">CONNECT</div>
+      <ul>
+        <li><a href="https://topspeedserviceos.com/book">Book Service</a></li>
+        <li><a href="https://topspeedserviceos.com/speedy">Ask Speedy</a></li>
+        <li><a href="https://topspeedserviceos.com/account">My Account</a></li>
+        <li><a href="https://topspeedserviceos.com/track">Track Tech</a></li>
+        <li><a href="#board">Live Video</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- NETWORK BOARD — both side displays -->
+  <div class="board" id="board">
+    <div class="col2">
+      <h4>LEFT AD STREAM</h4>
+      <div class="gcard" id="google-search">
+        <div class="s">Sponsored <span>· Google Search Ads</span></div>
+        <a id="gLink" href="/api/v1/super-fly/go/refrigerator-repair-broward-county">
+          <div class="u">Top Speed Appliance <span>› topspeedserviceos.com</span></div>
+          <div class="h" id="gHead">Refrigerator Repair in Broward County — $99 Diagnostic</div>
+          <div class="b" id="gBody">$99 diagnostic credited toward $210 flat labor. Mon–Fri 8–7. Book appliance repair with Top Speed Appliance.</div>
+        </a>
+      </div>
+      <div class="card">
+        <div class="tag">DISPLAY ADVERTISING</div>
+        <a id="dLink" href="/api/v1/super-fly/go/freezer-repair-lauderdale-lakes">
+          <div class="h" id="dHead">Freezer Repair in Lauderdale Lakes</div>
+          <div class="b" id="dBody">Sponsored · Lauderdale Lakes. Book appliance repair with Top Speed Appliance.</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="col2">
+      <h4>CENTER SUPER FLY STREAM</h4>
+      <div class="player">
+        <div class="lv">● LIVE — FEATURED VIDEO ADVERTISEMENT</div>
+        <div class="h" id="pHead">Refrigerator Repair in Broward County</div>
+        <div class="b" id="pBody">Book appliance repair with Top Speed Appliance. $99 diagnostic credited toward $210 labor.</div>
+        <div class="bar"><i id="pBar"></i></div>
+        <div class="nx" id="pNext">Next sponsored advertisement: Ice Maker Repair</div>
+        <div class="cta">
+          <a class="btn red" id="pBook" href="/api/v1/super-fly/go/refrigerator-repair-broward-county">BOOK SERVICE</a>
+          <a class="btn" href="tel:+18444607038">CALL (844) 460-7038</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col2">
+      <h4>RIGHT AD STREAM</h4>
+      <div class="card">
+        <div class="tag">OFFERS &amp; PROMOTIONS</div>
+        <a id="oLink" href="/api/v1/super-fly/go/washer-repair-fort-lauderdale">
+          <div class="h" id="oHead">Washer Repair in Fort Lauderdale</div>
+          <div class="b" id="oBody">Sponsored · Fort Lauderdale. Book appliance repair with Top Speed Appliance.</div>
+        </a>
+      </div>
+      <div class="card">
+        <div class="tag">SHOPPING ADS</div>
+        <a id="sLink" href="/api/v1/super-fly/go/ice-maker-repair-lauderdale-lakes">
+          <div class="h" id="sHead">Ice Maker Repair</div>
+          <div class="b" id="sBody">Sponsored · Lauderdale Lakes. Book appliance repair with Top Speed Appliance.</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="status">Google Search Ads system = Super Fly AdStream. Creative approved by Ramone (PT-782). Live Google connection: NOT_CONFIGURED — waits on the developer token + OAuth (reschedule thread open with Google Ads support). Nothing launched, $0 spent. The board above runs on the live Super Fly playlist on this Service OS.</div>
+
+  <div class="foot">
+    <a href="/">← Top Speed Service OS home</a> · <a href="/super-fly">Super Fly console</a> · <a href="/network">Provider Network</a> · <a href="/low-fly">Low Fly Stream (staff)</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  var FALLBACK = [
+    {slug:'refrigerator-repair-broward-county', headline:'Refrigerator Repair in Broward County', body:'Book appliance repair with Top Speed Appliance. $99 diagnostic credited toward $210 labor.', clickUrl:'/api/v1/super-fly/go/refrigerator-repair-broward-county'},
+    {slug:'ice-maker-repair-lauderdale-lakes', headline:'Ice Maker Repair', body:'Sponsored · Lauderdale Lakes. Book appliance repair with Top Speed Appliance.', clickUrl:'/api/v1/super-fly/go/ice-maker-repair-lauderdale-lakes'},
+    {slug:'freezer-repair-lauderdale-lakes', headline:'Freezer Repair in Lauderdale Lakes', body:'Sponsored · Lauderdale Lakes. Book appliance repair with Top Speed Appliance.', clickUrl:'/api/v1/super-fly/go/freezer-repair-lauderdale-lakes'},
+    {slug:'washer-repair-fort-lauderdale', headline:'Washer Repair in Fort Lauderdale', body:'Sponsored · Fort Lauderdale. Book appliance repair with Top Speed Appliance.', clickUrl:'/api/v1/super-fly/go/washer-repair-fort-lauderdale'}
+  ];
+  function setCard(linkId, headId, bodyId, ad){ if(!ad) return; var l=document.getElementById(linkId); if(l&&ad.clickUrl) l.href=ad.clickUrl; var h=document.getElementById(headId); if(h) h.textContent=ad.headline; var b=document.getElementById(bodyId); if(b) b.textContent=ad.body; }
+  function run(ads){
+    if(!ads || !ads.length) ads = FALLBACK;
+    var bySlug = {}; ads.forEach(function(a){ bySlug[a.slug]=a; });
+    var fridge = bySlug['refrigerator-repair-broward-county'] || ads[0];
+    var ice = bySlug['ice-maker-repair-lauderdale-lakes'] || ads[1] || ads[0];
+    var freezer = bySlug['freezer-repair-lauderdale-lakes'] || ads[2] || ads[0];
+    var washer = bySlug['washer-repair-fort-lauderdale'] || ads[3] || ads[0];
+    setCard('gLink','gHead','gBody', fridge);
+    setCard('dLink','dHead','dBody', freezer);
+    setCard('oLink','oHead','oBody', washer);
+    setCard('sLink','sHead','sBody', ice);
+    var idx = 0, started = Date.now(), SLOT = 15000;
+    var head = document.getElementById('pHead'), body = document.getElementById('pBody'),
+        bar = document.getElementById('pBar'), next = document.getElementById('pNext'),
+        book = document.getElementById('pBook');
+    function show(){ var ad = ads[idx % ads.length]; var nx = ads[(idx+1) % ads.length];
+      head.textContent = ad.headline; body.textContent = ad.body; if(book && ad.clickUrl) book.href = ad.clickUrl;
+      next.textContent = 'Next sponsored advertisement: ' + nx.headline; started = Date.now(); }
+    show();
+    setInterval(function(){ var t = (Date.now()-started)/SLOT; if(t>=1){ idx++; show(); t=0; } bar.style.width = Math.min(100, t*100)+'%'; }, 250);
+  }
+  fetch('/api/v1/super-fly/playlist').then(function(r){ return r.json(); }).then(function(j){
+    var ads = j && j.data && j.data.ads ? j.data.ads : null; run(ads);
+  }).catch(function(){ run(null); });
+})();
+</script>
+</body>
+</html>
