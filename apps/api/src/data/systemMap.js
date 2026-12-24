@@ -1753,6 +1753,18 @@ export const SYSTEM_MAP_AREAS = [
     keywords: ['super fly stream', 'superfly', 'adstream technologies', 'google search ads', 'google ads system', 'fly stream replacement', 'pt-779'],
   },
   {
+    id: 'super-fly-video-player',
+    name: 'Super Fly Video Player (Super Fly Video Platform)',
+    group: 'Marketing & Growth',
+    location: 'topspeedserviceos.com/super-fly-tv — console /super-fly-tv-console — API /api/v1/super-fly-tv',
+    url: 'https://topspeedserviceos.com/super-fly-tv-console',
+    purpose: 'Super Fly Video Player (Owner directives 2026-12-23/24, PT-792: build the new Super Fly video platform on the Top Speed Service OS homepage where the old Fly Stream used to be, with 24-hour programmed video streaming; the live-stream screen sits on the flagship homepage directly under the Engage Overdrive TV button/logo; the player is named Super Fly Video Player; the platform is integrated with Super Fly Stream by AdStream): the 24-hour programmed broadcast platform — linear programming only, the broadcast schedule controls what plays next, no on-demand library and no viewer-selected playback. Viewer: topspeedserviceos.com/super-fly-tv (SUPER FLY wordmark, LIVE 24/7, NOW STREAMING on the published rundown, program timeline, channel network: Fly TV One 100, Fly News 101, Fly Entertainment 102, Fly Home 103, Fly Music 104, Fly Shopping 105, Engaged Overdrive TV 106). Commercial breaks are filled by Super Fly Stream by AdStream — the break strip on the viewer rotates the /api/v1/super-fly/playlist catalog and every break click goes through /super-fly/go/<slug> into Ad GPS. Staff console /super-fly-tv-console reads /super-fly-tv/summary (staff): channels, rundown NOW/NEXT, AdStream break-fill state, hosting state. The standalone platform (own database superflytv, broadcast engine, scheduler, playout, media and ads services) is built locally; its public hosting rides the PT-776 gate family and is reported honestly — the flagship-served viewer, homepage screen and this console are the live face today.',
+    access: 'Staff only (STAFF_ROLES) for the summary/console; signed out shows only the customer front door. The viewer /super-fly-tv and the homepage stream screen are public customer surfaces.',
+    actions: ['Watch the live viewer and the NOW/NEXT program board', 'See the channel network and the full 24-hour rundown', 'See the AdStream break-fill catalog with every ad landing link and click link', 'Check the standalone platform hosting state and the exact owner gate'],
+    related: ['super-fly-stream', 'low-fly-stream', 'ad-gps', 'ad-run'],
+    keywords: ['super fly video player', 'super fly video platform', 'super fly tv', '24/7 live programming', 'fly tv one', 'video streaming', 'commercial breaks', 'pt-792'],
+  },
+  {
     id: 'low-fly-stream',
     name: 'Low Fly Stream (by AdStream Technologies)',
     group: 'Marketing & Growth',

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Fly Video Player — Console — Top Speed Appliance</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{ --bg:#07090f; --panel:#101623; --line:rgba(255,255,255,.12); --text:#eef2f8; --muted:#9fb0c9; --red:#e63946; --green:#35d07f; --gold:#ffd23f; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--text); font-family:Inter,system-ui,-apple-system,Arial,sans-serif; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:28px 18px 60px; }
+  h1{ font-size:30px; margin:0 0 4px; } h1 .fw{ color:var(--red); }
+  .sub{ color:var(--muted); margin:0 0 22px; font-size:14.5px; line-height:1.5; }
+  .card{ background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:16px 18px; margin-bottom:22px; }
+  .card h2{ font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin:0 0 10px; }
+  .row{ display:flex; justify-content:space-between; gap:10px; padding:6px 0; font-size:14px; border-top:1px dashed rgba(255,255,255,.07); }
+  .row:first-of-type{ border-top:0; } .row span:last-child{ font-weight:700; text-align:right; }
+  a{ color:var(--gold); } .ok{ color:var(--green); font-weight:700; }
+  .note{ color:var(--muted); font-size:13px; line-height:1.55; background:rgba(255,210,63,.06); border:1px solid rgba(255,210,63,.25); border-radius:12px; padding:12px 14px; margin:18px 0; }
+  .hidden{ display:none; }
+  .frontdoor{ text-align:center; padding:70px 20px; }
+  .frontdoor a.btn{ display:inline-block; background:var(--red); color:#fff; font-weight:800; text-decoration:none; padding:13px 26px; border-radius:999px; margin-top:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="frontdoor" class="frontdoor hidden">
+    <h1>Super Fly <span class="fw">Video Player</span></h1>
+    <p class="sub">The Super Fly video platform console is a Top Speed staff system. Signed out, this door stays closed — customers watch on the main site.</p>
+    <a class="btn" href="https://topspeedserviceos.com/">Go to Top Speed Appliance</a>
+  </div>
+
+  <div id="console" class="hidden">
+    <h1>Super Fly <span class="fw">Video Player</span></h1>
+    <p class="sub">The Super Fly video platform — 24-hour programmed broadcast, linear only. Commercial breaks are filled by <b>Super Fly Stream by AdStream</b>. Viewer: <a href="https://topspeedserviceos.com/super-fly-tv" target="_blank" rel="noopener">topspeedserviceos.com/super-fly-tv</a> · the live-stream screen also sits on the flagship homepage under the Engage Overdrive TV logo.</p>
+
+    <div class="card">
+      <h2>On air — Fly TV One</h2>
+      <div class="row"><span>Now playing</span><span id="nowPlaying">—</span></div>
+      <div class="row"><span>Next program</span><span id="nextProgram">—</span></div>
+      <div class="row"><span>Channels</span><span id="chCount">—</span></div>
+      <div id="channels"></div>
+    </div>
+
+    <div class="card">
+      <h2>Commercial breaks — filled by Super Fly Stream by AdStream</h2>
+      <div class="row"><span>Integration</span><span class="ok">INTEGRATED</span></div>
+      <div class="row"><span>Break playlist</span><span>/api/v1/super-fly/playlist</span></div>
+      <div class="row"><span>Click path</span><span>/super-fly/go/&lt;slug&gt; → Ad GPS</span></div>
+      <div id="ads"></div>
+    </div>
+
+    <div class="card">
+      <h2>Platform hosting</h2>
+      <div class="row"><span>Standalone platform</span><span>Built locally · own database (superflytv)</span></div>
+      <div class="row"><span>Public hosting</span><span id="hosting">—</span></div>
+      <p class="note" id="hostNote"></p>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var API = 'https://top-speed-service-os.vercel.app/api/v1';
+  function esc(t){ return String(t == null ? '' : t).replace(/[&<>\"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  var t = null;
+  try { t = localStorage.getItem('tsos_token'); } catch (e) {}
+  if (!t) { document.getElementById('frontdoor').classList.remove('hidden'); return; }
+  fetch(API + '/super-fly-tv/summary', { headers: { Authorization: 'Bearer ' + t, Accept: 'application/json' } })
+    .then(function(r){ if (!r.ok) throw new Error('not staff'); return r.json(); })
+    .then(function(j){
+      var d = j.data || {};
+      document.getElementById('console').classList.remove('hidden');
+      document.getElementById('nowPlaying').textContent = (d.nowPlaying || {}).t || '—';
+      document.getElementById('nextProgram').textContent = (d.nextProgram || {}).t || '—';
+      var chs = d.channels || [];
+      document.getElementById('chCount').textContent = chs.length;
+      document.getElementById('channels').innerHTML = chs.map(function(c){
+        return '<div class="row"><span>CH ' + esc(c.number) + ' · ' + esc(c.name) + '</span><span style="font-weight:400;color:var(--muted)">' + esc(c.about) + '</span></div>';
+      }).join('');
+      var ads = (d.adstream || {}).ads || [];
+      document.getElementById('ads').innerHTML = ads.map(function(a){
+        return '<div class="row"><span>' + esc(a.headline) + '<br><small style="color:var(--muted)">' + esc(a.slug) + ' · ' + esc(a.campaign || '') + ' · ' + esc(a.durationSec) + 's</small></span><span><a href="' + esc(a.landingUrl) + '" target="_blank" rel="noopener">Landing page</a> · <a href="' + esc(a.clickUrl) + '" target="_blank" rel="noopener">Click link</a></span></div>';
+      }).join('') || '<div class="row"><span>No ads in the AdStream catalog.</span></div>';
+      var h = d.hosting || {};
+      document.getElementById('hosting').textContent = 'NOT_CONFIGURED (PT-776 gate)';
+      document.getElementById('hostNote').textContent = h.publicHosting || '';
+    })
+    .catch(function(){ document.getElementById('frontdoor').classList.remove('hidden'); });
+})();
+</script>
+</body>
+</html>

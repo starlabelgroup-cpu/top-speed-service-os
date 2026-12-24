@@ -81,6 +81,14 @@
         <a class="btn" href="tel:+18444607038">CALL (844) 460-7038</a>
       </div>
     </div>
+    <div id="adbreak" style="margin-top:14px;background:#0d1322;border:1px dashed #3a4a6b;border-radius:12px;padding:12px 14px;text-align:left">
+      <div style="font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#ffd23f">COMMERCIAL BREAK — FILLED BY SUPER FLY STREAM BY ADSTREAM</div>
+      <a id="abLink" href="/api/v1/super-fly/playlist" style="display:block;text-decoration:none;margin-top:6px">
+        <span id="abHead" style="display:block;color:#fff;font-weight:800;font-size:16.5px;line-height:1.3">Loading the AdStream break…</span>
+        <span id="abBody" style="display:block;color:#93a1bd;font-size:13px;line-height:1.5;margin-top:2px"></span>
+        <span id="abMeta" style="display:block;color:#5f708f;font-size:11px;margin-top:4px;letter-spacing:.06em"></span>
+      </a>
+    </div>
     <h3 style="margin-top:16px">PROGRAM TIMELINE</h3>
     <ul class="tl" id="timeline"></ul>
   </div>
@@ -140,6 +148,33 @@
     tl.innerHTML = html;
   }
   render(); setInterval(render, 60000);
+})();
+</script>
+<script>
+(function(){
+  // Commercial breaks on the Super Fly Video Player are filled by Super Fly
+  // Stream by AdStream: the break strip rotates the live AdStream playlist
+  // and every click goes through /super-fly/go/<slug> into Ad GPS.
+  var ads = [], idx = 0, timer = null;
+  function show(){
+    if (!ads.length) return;
+    var a = ads[idx % ads.length]; idx++;
+    var H = document.getElementById('abHead'), B = document.getElementById('abBody'),
+        M = document.getElementById('abMeta'), L = document.getElementById('abLink');
+    if (!H) return;
+    H.textContent = a.headline; B.textContent = a.body || '';
+    M.textContent = (a.label || 'Sponsored') + ' · ' + (a.campaign || '') + (a.city ? ' · ' + a.city : '');
+    L.href = a.clickUrl;
+    var wait = Math.min(30, Math.max(8, a.durationSec || 15)) * 1000;
+    clearTimeout(timer); timer = setTimeout(show, wait);
+  }
+  fetch('/api/v1/super-fly/playlist').then(function(r){ return r.json(); }).then(function(j){
+    ads = (j.data && j.data.ads) || [];
+    if (ads.length) { show(); }
+    else { document.getElementById('abHead').textContent = 'Breaks are filled by Super Fly Stream by AdStream.'; }
+  }).catch(function(){
+    document.getElementById('abHead').textContent = 'Breaks are filled by Super Fly Stream by AdStream.';
+  });
 })();
 </script>
 </body>
