@@ -1789,6 +1789,17 @@ export const SYSTEM_MAP_AREAS = [
     keywords: ['ads layout', 'layout system', 'three column board', 'network board', 'super header', 'pt-794', 'pt-796'],
   },
   {
+    id: 'retargeting',
+    name: 'Retargeting (Top Speed Retargeting Engine)',
+    group: 'Marketing & Growth',
+    location: 'Standalone platform with its own database (retargeting) - API :5000, staff console :5180; runs locally, public hosting gated (PT-776 gate family)',
+    purpose: 'Retargeting (Owner approval 2026-12-24, PT-801: build the retargeting system for the Top Speed ad network, from the same-day retargeting research report): the first-party retargeting engine for the Top Speed ad network (Super Fly Stream / AdStream, PulseStream X, Low Fly Stream, Ads Layout). A lightweight pixel on network sites fires page-view, service-view (per appliance), pricing-view, booking-start, booking-complete, call-click and identify events. Identity is first-party first: a server-set first-party cookie per publisher domain plus the network visitor ID carried by the tag domain, stitched across devices by SHA-256 hashed email (raw emails are never stored). The segment engine holds booking abandoners (0-7d), appliance viewers (0-14d: refrigerator, washer, dryer, oven, dishwasher), call clickers (0-14d), pricing viewers (0-30d), all visitors (0-30d) and past customers (180-540d); a booking-complete event suppresses the visitor from every prospect segment immediately. The decision API returns the single most specific matching creative for a visitor and placement, enforcing per-visitor daily frequency caps (default 3/day per campaign) from logged impressions, and the booking platform reports conversions through an authenticated server-to-server postback with dedup keys. Built and drilled locally 2026-12-24 (30/30 end-to-end drill checks plus identity-stitch and past-customer probes); seed data is demo/drill data with locked-facts creatives only. Google Ads and Meta audience-export adapters are stubs marked NOT_CONFIGURED until the owner connects credentials - reported honestly, never faked. Nothing is publicly hosted, launched or spending; public hosting rides the PT-776 gate family.',
+    access: 'Staff only (operator ADMIN / MARKETER sign-in) for the console and management APIs. The pixel, decision and postback endpoints are network plumbing, not customer surfaces; signed out shows only the customer front door.',
+    actions: ['See every segment with its rule, membership window and live size', 'See campaigns, creatives and the per-visitor daily frequency caps', 'See event and conversion counts and the recent event feed', 'Check the Google Ads and Meta export adapter state (NOT_CONFIGURED until the owner connects accounts)', 'Check the standalone hosting state and the exact owner gate'],
+    related: ['super-fly-stream', 'low-fly-stream', 'ads-layout', 'pulsestream', 'ad-gps'],
+    keywords: ['retargeting', 'remarketing', 'pixel', 'audience segments', 'frequency cap', 'booking abandoners', 'conversion postback', 'pt-801'],
+  },
+  {
     id: 'advertising-center',
     name: 'Advertising Center (Area 125)',
     group: 'Marketing & Growth',
