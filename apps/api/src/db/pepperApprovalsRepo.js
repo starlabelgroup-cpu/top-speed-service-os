@@ -150,4 +150,38 @@ const memoryRepo = {
   },
 };
 
-export const approvalsRepo = PL_DB_AVAILABLE ? prismaRepo : memoryRepo;
+/**
+ * Same honest degradation as the engines repository: until the
+ * operator migration (db:migrate:pl) creates the approval tables
+ * on this database, calls answer a plain 503 naming the pending
+ * step instead of a 500.
+ */
+function approvalsDbPending(error) {
+  const missing = error && (
+    error.code === 'P2021' || error.code === 'P2022'
+    || (error instanceof TypeError && /is not a function|Cannot read propert/.test(error.message))
+  );
+  if (!missing) return error;
+  const wrapped = new Error('The Pepper approval queue is built and deployed; its database tables are created by the operator migration step (db:migrate:pl), which has not run on this database yet');
+  wrapped.status = 503;
+  wrapped.code = 'approvals_db_pending';
+  return wrapped;
+}
+
+function withDbPendingGuard(repo) {
+  return new Proxy(repo, {
+    get(target, prop) {
+      const value = target[prop];
+      if (typeof value !== 'function') return value;
+      return async (...args) => {
+        try {
+          return await value.apply(target, args);
+        } catch (error) {
+          throw approvalsDbPending(error);
+        }
+      };
+    },
+  });
+}
+
+export const approvalsRepo = PL_DB_AVAILABLE ? withDbPendingGuard(prismaRepo) : memoryRepo;

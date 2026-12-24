@@ -298,4 +298,43 @@ const memoryRepo = {
   },
 };
 
-export const enginesRepo = PL_DB_AVAILABLE ? prismaRepo : memoryRepo;
+/**
+ * Honest degradation until the operator migration runs: the PL
+ * engines tables are created by `prisma migrate deploy --schema
+ * prisma-pl/schema.prisma` against the production database — an
+ * operator step that is deliberately NOT part of the deploy build
+ * (see the prisma-pl schema header). Until it has run, Prisma
+ * answers P2021/P2022 (missing table/column) or the generated
+ * client lacks the models; both become a plain 503 with the exact
+ * reason instead of a 500, so the surface never lies about being
+ * live before it is.
+ */
+function enginesDbPending(error) {
+  const missing = error && (
+    error.code === 'P2021' || error.code === 'P2022'
+    || (error instanceof TypeError && /is not a function|Cannot read propert/.test(error.message))
+  );
+  if (!missing) return error;
+  const wrapped = new Error('Pepper Lists engines are built and deployed; their database tables are created by the operator migration step (db:migrate:pl), which has not run on this database yet');
+  wrapped.status = 503;
+  wrapped.code = 'engines_db_pending';
+  return wrapped;
+}
+
+function withDbPendingGuard(repo) {
+  return new Proxy(repo, {
+    get(target, prop) {
+      const value = target[prop];
+      if (typeof value !== 'function') return value;
+      return async (...args) => {
+        try {
+          return await value.apply(target, args);
+        } catch (error) {
+          throw enginesDbPending(error);
+        }
+      };
+    },
+  });
+}
+
+export const enginesRepo = PL_DB_AVAILABLE ? withDbPendingGuard(prismaRepo) : memoryRepo;
