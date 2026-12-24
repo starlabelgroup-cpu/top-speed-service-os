@@ -1777,6 +1777,18 @@ export const SYSTEM_MAP_AREAS = [
     keywords: ['low fly stream', 'lowfly', 'partner websites', 'local news', 'news outlets', 'local websites', 'partnership network', 'partner ads', 'pt-786'],
   },
   {
+    id: 'ads-layout',
+    name: 'Ads Layout (Super Fly Ad Layout System)',
+    group: 'Marketing & Growth',
+    location: 'topspeedserviceos.com/super-fly-network — standalone system with its own database (adslayout)',
+    url: 'https://topspeedserviceos.com/super-fly-network',
+    purpose: 'Ads Layout (Owner directive 2026-12-24, PT-794: restore the original one-ad Super Fly display on the flagship homepage and save the new three-column Super Fly ad system in a new Ads Layout system with its own database; System Map presence PT-796/P-214, approved 2026-12-24): the layout system that holds the Super Fly Stream Network board — Super Header plus the three-column Network board — as its own platform, separate from the flagship homepage. Own Postgres database adslayout (11 tables, seeded: the network, 14 surfaces, 4 approved placements, Campaign 01 with locked-facts creatives), its own API and staff console. The board display is live at topspeedserviceos.com/super-fly-network. The standalone console and API public hosting are NOT_CONFIGURED until the PT-776 Vercel team-access gate clears — reported honestly, never faked. No spend and no campaign state changes live here; the Super Fly Stream ad system itself is unchanged (upgrades only, per the owner constraint).',
+    access: 'Staff only (STAFF_ROLES) for the console and management; the board display at /super-fly-network is a public customer surface.',
+    actions: ['Open the three-column Network board display', 'See the surfaces and approved placements in the layout registry', 'See Campaign 01 creatives held in the layout system', 'Check the standalone hosting state and the exact owner gate'],
+    related: ['super-fly-stream', 'super-fly-video-player', 'low-fly-stream', 'ad-gps', 'ad-run'],
+    keywords: ['ads layout', 'layout system', 'three column board', 'network board', 'super header', 'pt-794', 'pt-796'],
+  },
+  {
     id: 'advertising-center',
     name: 'Advertising Center (Area 125)',
     group: 'Marketing & Growth',
