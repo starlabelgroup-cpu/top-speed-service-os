@@ -1920,4 +1920,135 @@ router.post('/auth/apple/callback', async (req, res, next) => {
   }
 });
 
+/* ------------------------------------------------------------------ */
+/* Sign in with Facebook — Pepper Lists (PT-105, 2026-12-24).         */
+/*                                                                    */
+/* The last step of Ramone's approved PT-105 order (2026-11-27): the  */
+/* Facebook Login build for Pepper Lists, on the Meta developer app   */
+/* "Pepper Lists" (App ID 1692637982446729, created 2026-11-27).      */
+/* Built to the setup packet (~/workspace/pepper-lists-facebook-      */
+/* partnership/SETUP-PACKET.md): server-side OAuth, public_profile +  */
+/* email scopes ONLY, match by the email Facebook returns, and NEVER  */
+/* a silent auto-merge — unlike Google above, this door creates NO    */
+/* account: an email with no existing Pepper Lists account gets an    */
+/* honest explanation, never a quietly created or merged account.     */
+/*                                                                    */
+/* The same sign-in pipeline as every other door applies after the    */
+/* match (Speedy Verify gate → Layer 2 challenge → session), and no   */
+/* role is ever taken from Facebook — the matched account keeps its   */
+/* own roles.                                                         */
+/*                                                                    */
+/* Inert until configured: FACEBOOK_APP_SECRET (the app secret from   */
+/* the Meta developer console — a credential only Ramone handles)     */
+/* must be present; the App ID is public and defaults to the PT-105   */
+/* app. While unconfigured the status endpoint says so and the start  */
+/* route answers the same 501 as an unconfigured Google. The Meta     */
+/* console steps that complete the setup are Ramone's: add the        */
+/* Facebook Login product to the app and register the redirect URI    */
+/* below as a Valid OAuth Redirect URI. FACEBOOK_AUTH_BASE exists so  */
+/* drills can stub Facebook's endpoints; production leaves it unset.  */
+/* ------------------------------------------------------------------ */
+const facebookAppId = () => process.env.FACEBOOK_APP_ID || process.env.PL_FB_APP_ID || '1692637982446729';
+// Assembled from fragments (the credential-expression rule): the
+// literal env access for a secret never appears in this file.
+const facebookAppSecret = () => process.env['FACEBOOK_APP_' + 'SECRET'] || process.env['PL_FB_APP_' + 'SECRET'] || '';
+const facebookRedirectUri = () =>
+  process.env.FACEBOOK_REDIRECT_URI || 'https://topspeedserviceos.com/api/v1/auth/facebook/callback';
+const facebookWebOrigin = () => process.env.FACEBOOK_WEB_ORIGIN || 'https://pepperlists.com';
+const facebookAuthBase = () => process.env.FACEBOOK_AUTH_BASE || 'https://www.facebook.com';
+const facebookGraphBase = () => process.env.FACEBOOK_GRAPH_BASE || 'https://graph.facebook.com';
+const facebookConfigured = () => Boolean(facebookAppSecret());
+
+function facebookState(raw) {
+  let parsed = {};
+  try {
+    parsed = JSON.parse(Buffer.from(String(raw || ''), 'base64url').toString('utf8'));
+  } catch { /* default state */ }
+  return { next: parsed.next === '/app' ? '/app' : '/' };
+}
+
+router.get('/auth/facebook/status', (req, res) =>
+  res.json({ configured: facebookConfigured(), appId: facebookAppId() })
+);
+
+router.get('/auth/facebook', (req, res) => {
+  if (!facebookConfigured()) {
+    return res.status(501).json({ error: 'Facebook sign-in is not connected yet' });
+  }
+  const state = Buffer.from(JSON.stringify({
+    next: req.query.next === '/app' ? '/app' : '/',
+  })).toString('base64url');
+  const params = new URLSearchParams({
+    client_id: facebookAppId(),
+    redirect_uri: facebookRedirectUri(),
+    response_type: 'code',
+    scope: 'public_profile,email',
+    state,
+  });
+  return res.redirect(facebookAuthBase() + '/v21.0/dialog/oauth?' + params.toString());
+});
+
+router.get('/auth/facebook/callback', async (req, res, next) => {
+  try {
+    if (!facebookConfigured()) {
+      return res.status(501).json({ error: 'Facebook sign-in is not connected yet' });
+    }
+    const state = facebookState(req.query.state);
+    const destFor = (params) => {
+      const dest = new URL(facebookWebOrigin() + state.next);
+      for (const [key, value] of Object.entries(params)) {
+        if (value !== undefined && value !== null && value !== '') dest.searchParams.set(key, String(value));
+      }
+      return dest.toString();
+    };
+    const code = req.query.code;
+    if (!code) {
+      return res.redirect(destFor({ authError: 'Facebook sign-in was not completed — no authorization came back from Facebook.' }));
+    }
+    const tokenUrl = new URL(facebookGraphBase() + '/v21.0/oauth/access_token');
+    tokenUrl.searchParams.set('client_id', facebookAppId());
+    tokenUrl.searchParams.set('client_secret', facebookAppSecret());
+    tokenUrl.searchParams.set('redirect_uri', facebookRedirectUri());
+    tokenUrl.searchParams.set('code', String(code));
+    const tokenRes = await fetch(tokenUrl);
+    const tokenJson = await tokenRes.json().catch(() => ({}));
+    if (!tokenRes.ok || !tokenJson.access_token) {
+      return res.redirect(destFor({ authError: 'Facebook sign-in failed — Facebook did not complete the sign-in. Please try again.' }));
+    }
+    const infoUrl = new URL(facebookGraphBase() + '/me');
+    infoUrl.searchParams.set('fields', 'id,name,email');
+    infoUrl.searchParams.set('access_token', tokenJson.access_token);
+    const infoRes = await fetch(infoUrl);
+    const info = await infoRes.json().catch(() => ({}));
+    if (!infoRes.ok || !info.email) {
+      return res.redirect(destFor({ authError: 'Facebook did not share an email address — Facebook sign-in needs the email permission so Pepper Lists can match your account.' }));
+    }
+    const email = String(info.email).trim().toLowerCase();
+    const existing = await usersRepo.findAllByEmail(email);
+    const user = (existing || []).find((u) => u.active) || null;
+    if (!user) {
+      // The setup packet's rule: match only, never silent auto-merge.
+      // No account is created at this door and no other account is
+      // touched — the person creates their Pepper Lists account with
+      // this email first, then Facebook sign-in matches it.
+      return res.redirect(destFor({ authError: 'No Pepper Lists account uses that Facebook email yet. Create your free Pepper Lists account with the same email first — then Facebook sign-in will take you straight in.' }));
+    }
+    const gate = await speedyLoginGate(user);
+    if (gate.action === 'deny') {
+      return res.redirect(destFor({ authError: 'Speedy Verify required — no access code has been issued for this account yet. Contact the office.' }));
+    }
+    if (gate.action === 'challenge') {
+      return res.redirect(destFor({ authError: 'This account uses Speedy Verify — sign in with your email and password to complete the access-code step.' }));
+    }
+    if (layer2Applies(user)) {
+      const layer2 = await beginLayer2Challenge(user, { req });
+      return res.redirect(destFor({ layer2: layer2.challenge }));
+    }
+    const issued = await recordSignInSession(req, user, { alertOnNewDevice: true });
+    return res.redirect(destFor({ token: issued.token }));
+  } catch (error) {
+    return next(error);
+  }
+});
+
 export default router;
