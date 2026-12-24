@@ -25,6 +25,7 @@
 import { Router } from 'express';
 import { authenticate, requireCompany, requireRole } from '../middleware/auth.js';
 import { SUPER_FLY_ADS } from '../data/superFlyAds.js';
+import { SUPER_FLY_FILMS } from '../assets/superFlyFilms.js';
 
 const router = Router();
 const STAFF_ROLES = ['COMPANY_OWNER', 'ADMIN', 'MANAGER', 'DISPATCHER', 'CSR', 'TECH'];
@@ -42,19 +43,60 @@ const CHANNELS = [
 
 // Published 24-hour rundown for Fly TV One (linear only; start hours EST).
 const RUNDOWN = [
-  { h: 0, t: 'Super Fly Video' },
-  { h: 2, t: 'Fly Home: Appliance Care Basics' },
-  { h: 4, t: 'Super Fly Video' },
-  { h: 6, t: 'Good Morning Top Speed' },
-  { h: 8, t: 'Top Speed Service Show' },
-  { h: 10, t: 'Fly Home: Refrigerator & Ice Maker' },
-  { h: 12, t: 'Top Speed Service Show' },
-  { h: 14, t: 'Fly Home: Washer & Dryer' },
-  { h: 16, t: 'Top Speed Service Show' },
-  { h: 18, t: 'Fly Entertainment: Prime Time' },
-  { h: 20, t: 'Engaged Overdrive TV' },
-  { h: 22, t: 'Fly Music: Night Session' },
+  { h: 0, t: 'Super Fly Video', d: 'Overnight programming on the Super Fly network.', film: 'ident.mp4' },
+  { h: 2, t: 'Fly Home: Appliance Care Basics', d: 'Keep your appliances running — care tips from Top Speed Appliance.', film: 'care-basics.mp4' },
+  { h: 4, t: 'Super Fly Video', d: 'Overnight programming on the Super Fly network.', film: 'ident.mp4' },
+  { h: 6, t: 'Good Morning Top Speed', d: 'Start the day with Top Speed — services, offers and know-how.', film: 'morning.mp4' },
+  { h: 8, t: 'Top Speed Service Show', d: 'Refrigerator, washer, dryer and oven repair know-how. $99 diagnostic credited toward $210 flat labor.', film: 'service-show.mp4' },
+  { h: 10, t: 'Fly Home: Refrigerator & Ice Maker', d: 'Fridge and ice maker problems explained — and how Top Speed fixes them.', film: 'fridge-ice.mp4' },
+  { h: 12, t: 'Top Speed Service Show', d: 'Midday repair programming from Top Speed Appliance. Book Mon–Fri 8am–7pm at (844) 460-7038.', film: 'service-show.mp4' },
+  { h: 14, t: 'Fly Home: Washer & Dryer', d: 'Washer and dryer repair know-how from the Top Speed team.', film: 'washer-dryer.mp4' },
+  { h: 16, t: 'Top Speed Service Show', d: 'Afternoon repair programming — book service at topspeedserviceos.com/book.', film: 'service-show.mp4' },
+  { h: 18, t: 'Fly Entertainment: Prime Time', d: 'Evening entertainment on Fly TV One.', film: 'ident.mp4' },
+  { h: 20, t: 'Engaged Overdrive TV', d: 'Overdrive programming on the Super Fly network.', film: 'overdrive' },
+  { h: 22, t: 'Fly Music: Night Session', d: 'Music programming to close the day on Fly TV One.', film: 'ident.mp4' },
 ];
+
+// The Overdrive block cycles the six published Overdrive films (10s each).
+const OVERDRIVE_FILMS = [
+  'https://topspeedserviceos.com/overdrive/overdrive-film.mp4',
+  'https://topspeedserviceos.com/overdrive/overdrive-film-v2.mp4',
+  'https://topspeedserviceos.com/overdrive/overdrive-film-v3.mp4',
+  'https://topspeedserviceos.com/overdrive/overdrive-film-v4.mp4',
+  'https://topspeedserviceos.com/overdrive/overdrive-film-v5.mp4',
+  'https://topspeedserviceos.com/overdrive/overdrive-film-v6.mp4',
+];
+const BREAK_SECONDS = 12; // branded break bumper at the start of every block
+
+function guideNow() {
+  const n = estNow();
+  const hour = n.getHours();
+  let idx = 0;
+  for (let i = 0; i < RUNDOWN.length; i++) if (RUNDOWN[i].h <= hour) idx = i;
+  const cur = RUNDOWN[idx];
+  const nxt = RUNDOWN[(idx + 1) % RUNDOWN.length];
+  let endH = nxt.h; if (endH <= cur.h) endH += 24;
+  const elapsed = (hour - cur.h) * 3600 + n.getMinutes() * 60 + n.getSeconds();
+  const blockDuration = (endH - cur.h) * 3600;
+  const block = { startH: cur.h, endH: endH % 24, elapsedSeconds: elapsed, durationSeconds: blockDuration };
+  if (elapsed < BREAK_SECONDS) {
+    const b = SUPER_FLY_FILMS['break.mp4'];
+    return { state: 'break', program: cur, next: nxt, block,
+      film: { name: 'break.mp4', url: '/api/v1/super-fly-tv/film/break.mp4', durationSeconds: b.durationSeconds },
+      offsetSeconds: elapsed };
+  }
+  const t = elapsed - BREAK_SECONDS;
+  if (cur.film === 'overdrive') {
+    const k = Math.floor(t / 10) % OVERDRIVE_FILMS.length;
+    return { state: 'program', program: cur, next: nxt, block,
+      film: { name: 'overdrive-' + (k + 1), url: OVERDRIVE_FILMS[k], durationSeconds: 10 },
+      offsetSeconds: t % 10 };
+  }
+  const f = SUPER_FLY_FILMS[cur.film];
+  return { state: 'program', program: cur, next: nxt, block,
+    film: { name: cur.film, url: '/api/v1/super-fly-tv/film/' + cur.film, durationSeconds: f.durationSeconds },
+    offsetSeconds: t % f.durationSeconds };
+}
 
 function estNow() {
   return new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }));
@@ -91,14 +133,59 @@ router.get('/super-fly-tv/health', (_req, res) => {
     ok: true,
     service: 'super-fly-video-player',
     name: 'Super Fly Video Player',
-    viewer: 'https://topspeedserviceos.com/super-fly-tv',
+    viewer: 'https://topspeedserviceos.com/#sf-live-screen',
     homepageScreen: 'Flagship homepage, directly under the Engage Overdrive TV logo',
     channels: CHANNELS.length,
     nowPlaying: nn.now.t,
     nextProgram: nn.next.t,
     adstream: { integrated: true, system: 'Super Fly Stream by AdStream Technologies', ads: SUPER_FLY_ADS.length },
-    playout: 'Program board and guide run on the published 24-hour rundown; full HLS playout activates when platform hosting is connected (PT-776 gate family).',
+    playout: 'LIVE programmed playout on the flagship homepage video screen: GET /super-fly-tv/guide is the broadcast clock (program, film, offset); films serve at /super-fly-tv/film/:name with Range support; the screen joins at the live offset. The standalone platform HLS origin remains on the PT-776 hosting gate.',
   });
+});
+
+router.get('/super-fly-tv/guide', (_req, res) => {
+  const g = guideNow();
+  res.json({
+    data: {
+      channel: { number: 100, name: 'Fly TV One' },
+      state: g.state,
+      program: g.program,
+      next: g.next,
+      block: g.block,
+      film: g.film,
+      offsetSeconds: Math.round(g.offsetSeconds * 10) / 10,
+      break: { atBlockStartSeconds: BREAK_SECONDS, filledBy: 'Super Fly Stream by AdStream', playlistUrl: '/api/v1/super-fly/playlist' },
+      mode: 'programmed-linear — the schedule controls what plays; no on-demand selection',
+    },
+  });
+});
+
+router.get('/super-fly-tv/film/:name', (req, res) => {
+  const f = SUPER_FLY_FILMS[req.params.name];
+  if (!f) return res.status(404).json({ error: 'film not found' });
+  const buf = f.buffer;
+  res.set('Content-Type', 'video/mp4');
+  res.set('Cross-Origin-Resource-Policy', 'cross-origin');
+  res.set('Cache-Control', 'public, max-age=86400');
+  const range = req.headers.range;
+  if (range) {
+    const m = /bytes=(\d*)-(\d*)/.exec(range);
+    if (m) {
+      let start = m[1] === '' ? 0 : parseInt(m[1], 10);
+      let end = m[2] === '' ? buf.length - 1 : parseInt(m[2], 10);
+      if (Number.isNaN(start) || start < 0) start = 0;
+      if (Number.isNaN(end) || end >= buf.length) end = buf.length - 1;
+      if (start > end) return res.status(416).end();
+      res.status(206);
+      res.set('Content-Range', 'bytes ' + start + '-' + end + '/' + buf.length);
+      res.set('Accept-Ranges', 'bytes');
+      res.set('Content-Length', String(end - start + 1));
+      return res.end(buf.subarray(start, end + 1));
+    }
+  }
+  res.set('Accept-Ranges', 'bytes');
+  res.set('Content-Length', String(buf.length));
+  return res.end(buf);
 });
 
 router.get('/super-fly-tv/summary', staffGate, (_req, res) => {
@@ -107,7 +194,7 @@ router.get('/super-fly-tv/summary', staffGate, (_req, res) => {
     data: {
       name: 'Super Fly Video Player',
       platform: 'Super Fly video platform (PT-792) — 24-hour programmed broadcast, linear only, no on-demand library.',
-      viewer: 'https://topspeedserviceos.com/super-fly-tv',
+      viewer: 'https://topspeedserviceos.com/#sf-live-screen',
       console: 'https://topspeedserviceos.com/super-fly-tv-console',
       channels: CHANNELS,
       rundown: RUNDOWN,
@@ -116,7 +203,7 @@ router.get('/super-fly-tv/summary', staffGate, (_req, res) => {
       adstream: adstreamState(),
       hosting: {
         standalone: 'Built locally with its own database (superflytv) — API, broadcast engine, scheduler, playout, media and ads services.',
-        publicHosting: 'NOT_CONFIGURED — rides the PT-776 hosting gate family (owner step). The flagship-served viewer, homepage screen and this console are live now.',
+        publicHosting: 'The flagship homepage video screen plays the programmed channel live (guide + film routes in this router). The standalone platform (own database) public hosting rides the PT-776 gate family (owner step).',
       },
     },
   });

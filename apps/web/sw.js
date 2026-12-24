@@ -13,7 +13,7 @@
  * Bump CACHE_VERSION whenever the shell changes so old caches are purged
  * on activate.
  */
-const CACHE_VERSION = 'v292'; // PT-779 (Ramone 2026-12-22 21:04 EST): Super Fly player moved to the TOP of the header, one place only; favicon untouched (locked).
+const CACHE_VERSION = 'v293'; // PT-792 (Ramone 2026-12-24 03:07 EST): homepage Cockpit Dash screen is now the real programmed Super Fly Video display (plays via the guide clock); /super-fly-tv page removed (redirects to the homepage screen); WATCH button removed; favicon untouched (locked).
 const SHELL_CACHE = `top-speed-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `top-speed-runtime-${CACHE_VERSION}`;
 

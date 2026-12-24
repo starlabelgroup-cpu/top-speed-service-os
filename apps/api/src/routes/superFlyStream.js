@@ -115,10 +115,10 @@ router.get('/super-fly/ad/:slug', (req, res) => {
 <h1 style="font-size:30px;line-height:1.15;margin:16px 0 8px">${esc(ad.headline)}</h1>
 <p style="color:#cfd2dc;font-size:17px;line-height:1.5">${esc(ad.body)}</p>
 <p style="color:#9aa0ae;font-size:14px">${FACTS.line}</p>
-<div style="background:#17171f;border-radius:14px;padding:8px 16px;margin:18px 0">
-<p style="font-size:18px"><a href="${FACTS.phoneHref}" style="color:#fff;text-decoration:none">Call Top Speed — ${FACTS.phoneDisplay}</a></p>
-<p style="font-size:18px"><a href="${FACTS.bookUrl}" style="color:#fff;text-decoration:none">Book Appliance Repair</a></p>
-<p style="font-size:18px"><a href="${FACTS.speedyUrl}" style="color:#fff;text-decoration:none">Ask Speedy AI</a></p>
+<div style="margin:20px 0">
+<a href="${FACTS.bookUrl}" style="display:block;background:linear-gradient(180deg,#f04438,#b91c1c);color:#fff;text-decoration:none;text-align:center;font-size:17px;font-weight:800;padding:15px 16px;border-radius:12px;margin:0 0 10px">Book Appliance Repair</a>
+<a href="${FACTS.phoneHref}" style="display:block;background:#17171f;border:1.5px solid #3a4a6b;color:#fff;text-decoration:none;text-align:center;font-size:17px;font-weight:800;padding:15px 16px;border-radius:12px;margin:0 0 10px">Call Top Speed — ${FACTS.phoneDisplay}</a>
+<a href="${FACTS.speedyUrl}" style="display:block;background:#1d4ed8;color:#fff;text-decoration:none;text-align:center;font-size:17px;font-weight:800;padding:15px 16px;border-radius:12px">Ask Speedy AI</a>
 </div>
 <p style="color:#6d7280;font-size:12px">Sponsored · ${esc(ad.campaign)}. Only verified availability, pricing, guarantees and credentials are advertised.</p>
 </main></body></html>`);

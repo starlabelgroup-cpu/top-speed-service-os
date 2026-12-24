@@ -924,6 +924,12 @@ body .sg-btn.pt567-dragging{cursor:grabbing}
         <span id="sfc-clock" style="color:#eef2fa;font-size:12px;font-weight:800;letter-spacing:.1em">--:--:-- EST</span>
         <span style="color:#ff8d84;font-size:10.5px;font-weight:800;letter-spacing:.14em"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true" style="width:14px;height:14px;vertical-align:-2px;margin-right:5px"><circle cx="32" cy="10" r="4.2"/><path d="M30.2 14h3.6l1 14-1.2 24.5c-.1 2.2-3.1 2.2-3.2 0L29.2 28z"/><path d="M29 20C20 12 8 10 3.5 14.5 8 21 20 24 29.6 23.4z"/><path d="M35 20c9-8 21-10 25.5-5.5C56 21 44 24 34.4 23.4z"/><path d="M29.4 30c-7.5-5.5-17-6.5-20.5-3 3.5 5.5 13 8 20.9 6.6z"/><path d="M34.6 30c7.5-5.5 17-6.5 20.5-3-3.5 5.5-13 8-20.9 6.6z"/></svg>SUPER FLY VIDEO PLAYER</span>
       </div>
+      <div style="margin-top:12px;border:1px solid #26314d;border-radius:12px;overflow:hidden;background:#000;position:relative">
+        <video id="sfv-player" playsinline muted autoplay loop preload="auto" poster="/visual-hero.jpg" style="display:block;width:100%;aspect-ratio:16/9;background:#000"></video>
+        <span id="sfv-state" style="position:absolute;left:10px;top:10px;background:#c8111a;color:#fff;border-radius:6px;padding:4px 10px;font-size:10px;font-weight:900;letter-spacing:.12em">&#9679; LIVE</span>
+        <button type="button" id="sfv-sound" style="position:absolute;left:10px;bottom:10px;background:rgba(5,7,12,.78);color:#eef2fa;border:1px solid #3a4a6b;border-radius:6px;padding:5px 12px;font-size:10px;font-weight:800;letter-spacing:.1em;cursor:pointer">SOUND: OFF</button>
+        <span style="position:absolute;right:10px;bottom:10px;background:rgba(5,7,12,.72);color:#eef2fa;border-radius:6px;padding:4px 10px;font-size:10px;font-weight:800;letter-spacing:.1em">FLY TV ONE &middot; CH 100</span>
+      </div>
       <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:10px">
         <div style="flex:0 0 208px;margin:0 auto;text-align:center">
           <svg viewBox="0 0 200 132" style="width:208px;max-width:100%" role="img" aria-label="Program progress gauge">
@@ -962,11 +968,11 @@ body .sg-btn.pt567-dragging{cursor:grabbing}
       </div>
       <a id="sfc-break" href="#" style="display:none;margin-top:12px;background:#0b1120;border:1px dashed #3a4a6b;border-radius:9px;padding:9px 12px;color:#c7d2e8;font-size:12.5px;text-decoration:none"><span style="color:#ffb020;font-weight:900;letter-spacing:.12em;font-size:10px">SPONSORED BREAK</span> &middot; <span id="sfc-break-text"></span></a>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
-        <a href="/super-fly-tv" style="background:linear-gradient(180deg,#f04438,#b91c1c);color:#fff;border-radius:9px;padding:11px 20px;font-weight:900;font-size:13.5px;text-decoration:none;letter-spacing:.03em">WATCH SUPER FLY VIDEO PLAYER</a>
+        
         <a href="/book" style="background:#161e30;color:#eef2fa;border:1.5px solid #3a4a6b;border-radius:9px;padding:11px 18px;font-weight:800;font-size:13.5px;text-decoration:none">BOOK SERVICE</a>
         <a href="tel:+18444607038" style="background:#161e30;color:#eef2fa;border:1.5px solid #3a4a6b;border-radius:9px;padding:11px 18px;font-weight:800;font-size:13.5px;text-decoration:none">CALL (844) 460-7038</a>
       </div>
-      <div style="color:#5f6f8f;font-size:10.5px;margin-top:10px;letter-spacing:.04em">Programmed broadcast — the schedule controls what plays. Cockpit Dash display.</div>
+      <div style="color:#5f6f8f;font-size:10.5px;margin-top:10px;letter-spacing:.04em">Programmed broadcast — the schedule controls what plays. Cockpit Dash video screen.</div>
     </div>
   </div>
   <script>
@@ -1036,6 +1042,58 @@ body .sg-btn.pt567-dragging{cursor:grabbing}
       }
       show(); setInterval(show, 6000);
     }).catch(function(){});
+  })();
+  </script>
+  <script>
+  (function(){
+    // Super Fly Video playout: the /super-fly-tv/guide endpoint is the
+    // broadcast clock. It names the film on air and the exact offset; this
+    // screen joins at that offset and re-syncs to it. No seeking, no
+    // picking — the schedule controls what plays.
+    var vid = document.getElementById('sfv-player'); if(!vid) return;
+    var badge = document.getElementById('sfv-state');
+    var guide = null, guideAt = 0, curSrc = '';
+    function expected(){
+      if(!guide) return null;
+      return { film: guide.film, state: guide.state, off: guide.offsetSeconds + (Date.now() - guideAt) / 1000 };
+    }
+    function applyGuide(){
+      var e = expected(); if(!e || !e.film) return;
+      if(badge) badge.textContent = e.state === 'break' ? '\u25cf COMMERCIAL BREAK' : '\u25cf LIVE';
+      if(e.film.url && e.film.url !== curSrc){
+        curSrc = e.film.url;
+        vid.src = curSrc;
+        var seek = function(){
+          try { vid.currentTime = Math.min(e.off % (e.film.durationSeconds || 1), Math.max(0, (e.film.durationSeconds || 1) - 0.3)); } catch(err){}
+          vid.removeEventListener('loadedmetadata', seek);
+        };
+        vid.addEventListener('loadedmetadata', seek);
+        var pr = vid.play(); if(pr && pr.catch) pr.catch(function(){});
+      }
+    }
+    function fetchGuide(){
+      fetch('/api/v1/super-fly-tv/guide').then(function(r){ return r.json(); }).then(function(j){
+        if(j && j.data){ guide = j.data; guideAt = Date.now(); applyGuide(); }
+      }).catch(function(){});
+    }
+    fetchGuide(); setInterval(fetchGuide, 30000);
+    setInterval(function(){
+      var e = expected(); if(!e || !e.film) return;
+      if(e.film.url !== curSrc){ fetchGuide(); return; }
+      var want = e.off % (e.film.durationSeconds || 1);
+      if(!vid.paused && Math.abs(vid.currentTime - want) > 5){ try { vid.currentTime = want; } catch(err){} }
+      if(badge) badge.textContent = e.state === 'break' ? '\u25cf COMMERCIAL BREAK' : '\u25cf LIVE';
+    }, 5000);
+    vid.addEventListener('click', function(){
+      if(vid.paused){ fetchGuide(); var pr = vid.play(); if(pr && pr.catch) pr.catch(function(){}); }
+      else vid.pause();
+    });
+    var sb = document.getElementById('sfv-sound');
+    if(sb) sb.addEventListener('click', function(){
+      vid.muted = !vid.muted;
+      sb.textContent = vid.muted ? 'SOUND: OFF' : 'SOUND: ON';
+      if(!vid.muted){ var pr = vid.play(); if(pr && pr.catch) pr.catch(function(){}); }
+    });
   })();
   </script>
 </div>
