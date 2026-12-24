@@ -389,3 +389,141 @@ model SellerConnectAccount {
 
   @@index([companyId, status])
 }
+
+// ---------------------------------------------------------------------------
+// PT-105 engines (Ramone's approved order, 2026-11-27): inventory engine,
+// fulfillment engine, and the Phase 1B Pepper-connected approval layer.
+// Blueprint: Pepperlists One Post, Section 4A + Phases 1/1B.
+// ---------------------------------------------------------------------------
+
+enum InventoryReservationStatus {
+  ACTIVE
+  EXPIRED
+  RELEASED
+  CONSUMED
+}
+
+enum FulfillmentStatus {
+  QUEUED
+  PICKING
+  PACKED
+  READY
+  SHIPPED
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}
+
+enum PepperApprovalKind {
+  LISTING
+  CUSTOMER_AD
+  CHANNEL_POST
+  SELLER_PAYOUT
+}
+
+enum PepperApprovalStatus {
+  PENDING
+  APPROVED
+  DENIED
+}
+
+// One inventory record per listing (keyed by the listing's Connection
+// id, the same key ListingProfile uses). quantityReserved is the sum
+// of ACTIVE reservations; version is the optimistic-concurrency guard
+// the reservation transaction checks on every write.
+model ListingInventory {
+  id               String   @id @default(uuid()) @db.Uuid
+  connectionId     String   @unique
+  listingReference String
+  sellerUserId     String   @db.Uuid
+  quantityTotal    Int      @default(1)
+  quantityReserved Int      @default(0)
+  version          Int      @default(0)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  reservations InventoryReservation[]
+
+  @@index([sellerUserId])
+}
+
+model InventoryReservation {
+  id          String                   @id @default(uuid()) @db.Uuid
+  inventoryId String                   @db.Uuid
+  connectionId String
+  buyerUserId String?                  @db.Uuid
+  quantity    Int                      @default(1)
+  cartGroupId String?
+  status      InventoryReservationStatus @default(ACTIVE)
+  expiresAt   DateTime
+  orderId     String?                  @db.Uuid
+  createdAt   DateTime                 @default(now())
+  updatedAt   DateTime                 @updatedAt
+
+  inventory ListingInventory @relation(fields: [inventoryId], references: [id], onDelete: Cascade)
+
+  @@index([connectionId, status])
+  @@index([status, expiresAt])
+  @@index([cartGroupId])
+}
+
+// One fulfillment job per order. Multi-seller carts segment by
+// sellerUserId / cartGroupId: each seller's job advances on its own
+// status flow (QUEUED → PICKING → PACKED → READY for pickup, or
+// SHIPPED → OUT_FOR_DELIVERY → DELIVERED; CANCELLED from the early
+// states). steps is the append-only record of every transition.
+model FulfillmentJob {
+  id               String            @id @default(uuid()) @db.Uuid
+  orderId          String            @unique @db.Uuid
+  connectionId     String            @db.Uuid
+  listingReference String
+  sellerUserId     String            @db.Uuid
+  buyerUserId      String?           @db.Uuid
+  cartGroupId      String?
+  status           FulfillmentStatus @default(QUEUED)
+  steps            Json              @default("[]")
+  trackingRef      String?
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+
+  @@index([sellerUserId, status])
+  @@index([cartGroupId])
+}
+
+// Phase 1B: ONE approval queue inside the marketplace, run through
+// Pepper — listings, customer ads, channel posts and seller payouts
+// are decided here instead of in disconnected side queues. Every
+// enqueue and every decision writes a PepperApprovalAudit row.
+model PepperApprovalItem {
+  id           String             @id @default(uuid()) @db.Uuid
+  kind         PepperApprovalKind
+  subjectRef   String
+  connectionId String?            @db.Uuid
+  sellerUserId String?            @db.Uuid
+  summary      String
+  payload      Json               @default("{}")
+  status       PepperApprovalStatus @default(PENDING)
+  decidedById  String?            @db.Uuid
+  decisionNote String?
+  decidedAt    DateTime?
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+
+  audit PepperApprovalAudit[]
+
+  @@index([status, kind, createdAt])
+  @@index([sellerUserId, createdAt])
+}
+
+model PepperApprovalAudit {
+  id        String   @id @default(uuid()) @db.Uuid
+  itemId    String   @db.Uuid
+  actorId   String?  @db.Uuid
+  action    String
+  detail    String?
+  createdAt DateTime @default(now())
+
+  item PepperApprovalItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@index([itemId, createdAt])
+}
