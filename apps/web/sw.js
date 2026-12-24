@@ -13,7 +13,7 @@
  * Bump CACHE_VERSION whenever the shell changes so old caches are purged
  * on activate.
  */
-const CACHE_VERSION = 'v295'; // PT-793 (Ramone 2026-12-24): Overdrive strip brand becomes the GET TOP SPEED lockup on the flagship; favicon untouched (locked).
+const CACHE_VERSION = 'v296'; // PT-793 (Ramone 2026-12-24): Overdrive strip lockup extended to /refer, /service, /top-speed-os, /track shells; favicon untouched (locked).
 const SHELL_CACHE = `top-speed-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `top-speed-runtime-${CACHE_VERSION}`;
 
