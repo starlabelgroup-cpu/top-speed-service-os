@@ -42,9 +42,9 @@ const CHANNELS = [
 
 // Published 24-hour rundown for Fly TV One (linear only; start hours EST).
 const RUNDOWN = [
-  { h: 0, t: 'Super Fly Night Stream' },
+  { h: 0, t: 'Super Fly Video' },
   { h: 2, t: 'Fly Home: Appliance Care Basics' },
-  { h: 4, t: 'Super Fly Night Stream' },
+  { h: 4, t: 'Super Fly Video' },
   { h: 6, t: 'Good Morning Top Speed' },
   { h: 8, t: 'Top Speed Service Show' },
   { h: 10, t: 'Fly Home: Refrigerator & Ice Maker' },
