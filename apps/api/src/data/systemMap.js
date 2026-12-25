@@ -1497,7 +1497,7 @@ export const SYSTEM_MAP_AREAS = [
     group: 'External Dashboards',
     location: 'business.facebook.com',
     url: 'https://business.facebook.com',
-    purpose: 'Facebook Pages (Repair & Installation, Sales & Delivery, Cleanout Vents, CocoCane), Instagram, Meta ads and the Marketplace presence. Outside the platform.',
+    purpose: 'Facebook Pages (Repair & Installation, Sales & Delivery, Cleanout Vents), Instagram, Meta ads and the Marketplace presence. Outside the platform.',
     access: 'Master',
     actions: ['Manage Pages and ads', 'Marketplace and catalog'],
     related: ['ad-studio', 'pepper-lists'],
