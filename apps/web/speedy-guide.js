@@ -1,4 +1,4 @@
-/* Speedy Guide — pop-notification tour guide / inner-linking system.
+/* Speedy Guide AI — pop-notification tour guide / inner-linking system.
    NOT chat: no input, no messages. Small Speedy pops + a sitelink panel.
    Chat opens ONLY from the explicit "Talk to Speedy — chat" tap in the panel.
    Behavioral rules (the Owner): no waste customers, and respect their space —
@@ -335,7 +335,7 @@
   var pop = document.createElement('div');
   pop.className = 'sg-card sg-pop sg-anim';
   pop.setAttribute('role', 'dialog');
-  pop.setAttribute('aria-label', 'Speedy Guide');
+  pop.setAttribute('aria-label', 'Speedy Guide AI');
   pop.innerHTML =
     '<div class="sg-pop-in">' +
       '<div class="sg-avatar">' + SPARK + '</div>' +
@@ -354,7 +354,7 @@
   var insight = document.createElement('div');
   insight.className = 'sg-card sg-insight sg-anim';
   insight.setAttribute('role', 'dialog');
-  insight.setAttribute('aria-label', 'Speedy Guide — a few pointers');
+  insight.setAttribute('aria-label', 'Speedy Guide AI — a few pointers');
   insight.innerHTML =
     '<div class="sg-pop-in">' +
       '<div class="sg-avatar">' + SPARK + '</div>' +
@@ -373,9 +373,9 @@
   var panel = document.createElement('div');
   panel.className = 'sg-card sg-panel';
   panel.setAttribute('role', 'dialog');
-  panel.setAttribute('aria-label', 'Speedy Guide — go anywhere');
+  panel.setAttribute('aria-label', 'Speedy Guide AI — go anywhere');
   panel.innerHTML =
-    '<div class="sg-head">' + SPARK + '<b>Speedy Guide</b>' +
+    '<div class="sg-head">' + SPARK + '<b>Speedy Guide AI</b>' +
       '<button class="sg-x" type="button" aria-label="Close guide">&times;</button></div>' +
     '<div class="sg-panel-body">' +
       '<div class="sg-here">' + PIN + '<span>You are here: ' + esc(ctx.here.replace(/^You're |^You are /, '')) + '</span></div>' +
@@ -394,7 +394,7 @@
   var tour = document.createElement('div');
   tour.className = 'sg-card sg-tour';
   tour.setAttribute('role', 'dialog');
-  tour.setAttribute('aria-label', 'Speedy Guide tour');
+  tour.setAttribute('aria-label', 'Speedy Guide AI tour');
 
   root.appendChild(btn);
   root.appendChild(pop);
