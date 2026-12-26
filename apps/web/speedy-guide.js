@@ -1,6 +1,11 @@
 /* Speedy Guide AI — pop-notification tour guide / inner-linking system.
-   NOT chat: no input, no messages. Small Speedy pops + a sitelink panel.
-   Chat opens ONLY from the explicit "Talk to Speedy — chat" tap in the panel.
+   PT-820 Guide AI upgrade (Ramone, 2026-12-25): the panel now carries an
+   Ask Guide AI box wired to the OpenAI-backed Turbo Search ask endpoint,
+   and its directory is completed at open time from the live customer menu
+   index (window.REG — the PT-820 customer-only 148), so the Guide always
+   knows every customer page. It is NOT the Speedy chat: it answers with
+   direction and links only, never books. Chat opens ONLY from the explicit
+   "Talk to Speedy — chat" tap in the panel.
    Behavioral rules (the Owner): no waste customers, and respect their space —
    any dismissal silences ALL pops for the session; pops wait for a natural
    pause; max 1 standard pop per page context, max 3 pops per session;
@@ -80,13 +85,13 @@
       { label: 'Services & Pricing', href: 'https://topspeedserviceos.com/home-appliance-services', keys: 'services pricing repair cost diagnostic labor installation' },
       { label: 'Warranty & Terms', href: 'https://topspeedserviceos.com/legal', keys: 'warranty guarantee terms legal 90 day' },
       { label: 'Reviews Wall', href: 'https://www.pepperlists.com', keys: 'reviews ratings wall pepper lists post verified' },
-      { label: 'Service Areas — 104 Cities', href: 'https://topspeedserviceos.com/service-areas-directory', keys: 'cities areas coverage near me landing pages directory' }
+      { label: 'Service Areas — 65 Cities', href: 'https://topspeedserviceos.com/service-areas-directory', keys: 'cities areas coverage near me landing pages directory' }
     ]},
     { title: 'Platforms', items: [
       { label: 'Top Speed Service OS', href: 'https://topspeedserviceos.com/', keys: 'hub home main platform service os' },
       { label: 'Top Speed Appliance (.net)', href: 'https://topspeedappliance.net', keys: 'website flagship residential repair net' },
       { label: 'Top Speed Appliance Repair — Brand Site', href: 'https://topspeedappliancerepair.com', keys: 'brand site appliance repair broward landing page repair' },
-      { label: 'Provider Network — Join Us', href: 'https://topspeedapplianceservice.com', keys: 'join provider technician network work business' },
+      { label: 'Provider Join', href: 'https://topspeedserviceos.com/provider-join', keys: 'join provider technician network work business' },
       { label: 'Appliance Connect Pro', href: 'https://www.applianceconnectpro.com', keys: 'homeowners property managers portal connect pro', handoff: 1 },
       { label: 'Appliance Pro — Commercial', href: 'https://www.appliancepro.net', keys: 'commercial business accounts facilities pro' },
       { label: 'Cleanout Vents', href: 'https://www.cleanoutvents.com', keys: 'dryer vent cleaning vents partner' },
@@ -94,22 +99,17 @@
       { label: 'Pepper Lists — How It Works', href: 'https://www.pepperlists.com/how-it-works', keys: 'pepper lists channels facebook ebay etsy walmart tiktok instagram youtube linkedin agent muse sell post book' },
       { label: 'Refer & Earn', href: 'https://appliancereferral.com', keys: 'referral credit invite friend earn refer' },
       { label: 'Advertise With Us', href: 'https://topspeedserviceos.com/advertise', keys: 'advertise flywheel business ads marketing' },
-      { label: 'Parts Supply — Appliance Plus', href: 'https://applianceplus.vercel.app', keys: 'parts catalog supply plus ai trade' },
-      { label: 'CocoCane', href: 'https://www.facebook.com/profile.php?id=61593313075645', keys: 'cococane coconut juice shop facebook drinks' }
     ]},
     { title: 'Apps', items: [
       { label: 'Customer App', href: 'https://topspeedserviceos.com/app', keys: 'app account garage bookings appliance connect' },
       { label: 'Appliance Connect Mobile', href: 'https://appliance-connect.vercel.app/mobile', keys: 'mobile sign in phone app connect', handoff: 1 },
       { label: 'Pepper Lists App', href: 'https://www.pepperlists.com', keys: 'pepper lists app sell post book phone' },
-      { label: 'Appliance Plug — Clients Only', href: 'https://www.applianceplug.app', keys: 'appliance plug tech tool parts plate clients' },
-      { label: 'Speedy Pro — Tech App', href: 'https://topspeedserviceos.com/speedy-pro', keys: 'speedy pro technician provider app jobs' },
       { label: 'Top Speed Apps', href: 'https://topspeedserviceos.com/download', keys: 'download install apps get' }
     ]},
     { title: 'Help & company info', items: [
       { label: 'Photo Diagnosis', href: 'https://topspeedserviceos.com/speedy', keys: 'photo diagnosis speedy problem picture' },
       { label: 'About Top Speed', href: 'https://topspeedserviceos.com/about', keys: 'about company how it works ecosystem hours' },
       { label: 'Offers & Rewards', href: 'https://topspeedserviceos.com/offers-rewards', keys: 'offers discounts programs rewards deals' },
-      { label: 'Explore — Price Preview', href: 'https://topspeedserviceos.com/explore', keys: 'explore search compare estimate preview recommendations' },
       { label: 'Memberships & Plans', href: 'https://topspeedserviceos.com/memberships', keys: 'memberships maintenance plans priority' },
       { label: 'Call 844-460-7038', href: 'tel:+18444607038', keys: 'call phone contact team' }
     ]}
@@ -379,6 +379,8 @@
       '<button class="sg-x" type="button" aria-label="Close guide">&times;</button></div>' +
     '<div class="sg-panel-body">' +
       '<div class="sg-here">' + PIN + '<span>You are here: ' + esc(ctx.here.replace(/^You're |^You are /, '')) + '</span></div>' +
+      '<div class="sg-ask"><input class="sg-ask-input" type="text" placeholder="Ask Guide AI \u2014 where do I find\u2026?" aria-label="Ask Guide AI"><button class="sg-ask-btn" type="button">Ask</button></div>' +
+      '<div class="sg-ask-answer" hidden></div>' +
       '<div class="sg-sec">Exits from here</div>' +
       ctx.exits.map(linkRow).join('') +
       '<div class="sg-sec">Main routes</div>' +
@@ -388,7 +390,7 @@
       '<p class="sg-noresults" hidden>No match in the guide &mdash; Book and Call are always right above, and Speedy can help in chat.</p>' +
       '<button class="sg-tour-btn" type="button">Take the tour</button>' +
       '<button class="sg-chat" type="button">' + CHATICON + '<span>Talk to Speedy &mdash; chat</span></button>' +
-      '<p class="sg-note">The guide is links only. Chat opens only if you tap Talk to Speedy.</p>' +
+      '<p class="sg-note">Guide AI answers with links from the full customer directory. Booking chat stays with Speedy \u2014 tap Talk to Speedy.</p>' +
     '</div>';
 
   var tour = document.createElement('div');
@@ -791,6 +793,123 @@
     }
     sgNoRes.hidden = anyVisible || words.length === 0;
   });
+
+  /* ---- Guide AI (PT-820, Ramone 2026-12-25): full knowledge + OpenAI ----
+     Full knowledge: at first open, the directory is completed from the
+     live customer menu index (window.REG, the PT-820 customer-only set),
+     grouped under the menu's own group names, skipping anything the
+     built-in catalog already carries. OpenAI: the Ask box posts to the
+     Turbo Search ask endpoint (the same OpenAI-backed service the site
+     search uses) and renders the answer + links as text. If the service
+     is unreachable, the Guide falls back to matching the full directory
+     locally and says so. The Guide never books and never chats — booking
+     chat stays with Speedy. */
+  var sgAskStyle = document.createElement('style');
+  sgAskStyle.textContent =
+    '.sg-ask{display:flex;gap:8px;margin:12px 0 2px}' +
+    '.sg-ask-input{flex:1;min-width:0;padding:11px 13px;border:1.5px solid #bfd4ee;border-radius:12px;font:600 14px Inter,system-ui,sans-serif;color:#071d47;background:#F8FAFF;-webkit-appearance:none;appearance:none}' +
+    '.sg-ask-input:focus{outline:3px solid #0a68d8;outline-offset:1px;border-color:#0a68d8}' +
+    '.sg-ask-btn{padding:11px 16px;border:0;border-radius:12px;background:#0a68d8;color:#fff;font:700 14px Inter,system-ui,sans-serif;cursor:pointer}' +
+    '.sg-ask-answer{margin:10px 0 2px;padding:11px 13px;border:1.5px solid #bfd4ee;border-radius:12px;background:#fff;font:500 13.5px/1.5 Inter,system-ui,sans-serif;color:#071d47;white-space:pre-wrap}' +
+    '.sg-ask-answer a{display:block;margin-top:7px;color:#0a68d8;font-weight:700;text-decoration:none}';
+  document.head.appendChild(sgAskStyle);
+
+  var sgDirBuilt = false;
+  function sgNorm(u) {
+    return String(u || '').replace(/^https:\/\/topspeedserviceos\.com/, '').replace(/\/+$/, '') || '/';
+  }
+  function buildDirectory() {
+    if (sgDirBuilt) return;
+    sgDirBuilt = true;
+    var REG = window.TSOS_CUSTOMER_INDEX || window.REG;
+    if (!REG || !REG.length) return;
+    var seen = {};
+    var i, g, it;
+    for (i = 0; i < CATALOG.length; i++) {
+      for (g = 0; g < CATALOG[i].items.length; g++) seen[sgNorm(CATALOG[i].items[g].href)] = 1;
+    }
+    for (i = 0; i < MAIN_ROUTES.length; i++) seen[sgNorm(MAIN_ROUTES[i].href)] = 1;
+    var groups = {}, order = [];
+    for (i = 0; i < REG.length; i++) {
+      var e = REG[i];
+      if (!e || !e.url || !e.name) continue;
+      if (seen[sgNorm(e.url)]) continue;
+      seen[sgNorm(e.url)] = 1;
+      var title = 'Directory — ' + (e.group || 'More pages');
+      if (!groups[title]) { groups[title] = []; order.push(title); }
+      groups[title].push({ label: e.name, href: e.url.charAt(0) === '/' ? OS_ORIGIN + e.url : e.url, keys: (e.name + ' ' + (e.group || '')).toLowerCase() });
+    }
+    if (!order.length) return;
+    var html = '';
+    for (i = 0; i < order.length; i++) html += catGroup({ title: order[i], items: groups[order[i]] });
+    var wrap = document.createElement('div');
+    wrap.innerHTML = html;
+    var tourBtn = panel.querySelector('.sg-tour-btn');
+    while (wrap.firstChild) tourBtn.parentNode.insertBefore(wrap.firstChild, tourBtn);
+    sgCatGroups = panel.querySelectorAll('.sg-group');
+  }
+  btn.addEventListener('click', buildDirectory);
+  sgSearch.addEventListener('input', buildDirectory);
+
+  var sgAskInput = panel.querySelector('.sg-ask-input');
+  var sgAskBtn = panel.querySelector('.sg-ask-btn');
+  var sgAskAns = panel.querySelector('.sg-ask-answer');
+  function sgShowLinks(list, note) {
+    sgAskAns.textContent = '';
+    if (note) sgAskAns.appendChild(document.createTextNode(note));
+    list.forEach(function (lk) {
+      var a = document.createElement('a');
+      a.href = lk.href;
+      a.textContent = lk.label + ' \u2192';
+      sgAskAns.appendChild(a);
+    });
+    sgAskAns.hidden = false;
+  }
+  function sgLocalFallback(q) {
+    buildDirectory();
+    var words = q.toLowerCase().split(/\s+/).filter(function (w) { return !!w; });
+    var links = panel.querySelectorAll('.sg-cat-link');
+    var out = [];
+    for (var i = 0; i < links.length && out.length < 5; i++) {
+      var hay = links[i].getAttribute('data-keys') || '';
+      var ok = true;
+      for (var w = 0; w < words.length; w++) { if (hay.indexOf(words[w]) === -1) { ok = false; break; } }
+      if (ok) out.push({ label: links[i].textContent.replace(/\s*\u2192\s*$/, ''), href: links[i].href });
+    }
+    if (out.length) sgShowLinks(out, 'Guide AI service is unreachable right now — closest matches in the full directory:');
+    else { sgAskAns.textContent = 'Guide AI service is unreachable right now, and nothing in the directory matches that. Book and Call are always right above, and Speedy can help in chat.'; sgAskAns.hidden = false; }
+  }
+  function doGuideAsk() {
+    var q = (sgAskInput.value || '').trim();
+    if (!q) return;
+    sgAskAns.textContent = 'Guide AI is checking\u2026';
+    sgAskAns.hidden = false;
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
+    fetch('https://top-speed-service-os.vercel.app/api/v1/turbo-search/ask', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ question: q, audience: 'residential' }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) { return r.json(); }).then(function (data) {
+      if (timer) clearTimeout(timer);
+      if (!data || !data.ok) { sgLocalFallback(q); return; }
+      sgAskAns.textContent = '';
+      sgAskAns.appendChild(document.createTextNode(data.answer || ''));
+      var links = [];
+      (data.citations || []).slice(0, 3).forEach(function (c) { if (c && c.url) links.push({ label: c.title || c.url, href: c.url }); });
+      (data.recommendations || []).slice(0, 3).forEach(function (r2) { if (r2 && r2.a) links.push({ label: r2.t || 'Open', href: r2.a }); });
+      links.forEach(function (lk) {
+        var a = document.createElement('a');
+        a.href = lk.href;
+        a.textContent = lk.label + ' \u2192';
+        sgAskAns.appendChild(a);
+      });
+      sgAskAns.hidden = false;
+    }).catch(function () { if (timer) clearTimeout(timer); sgLocalFallback(q); });
+  }
+  sgAskBtn.addEventListener('click', doGuideAsk);
+  sgAskInput.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.keyCode === 13) { ev.preventDefault(); doGuideAsk(); } });
 
   /* ---- Signed-in doors: receiver-ready cross-host catalog links ride
      the multi-account handoff when the vault is present on this
