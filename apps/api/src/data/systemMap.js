@@ -2386,6 +2386,20 @@ export const SYSTEM_MAP_AREAS = [
     related: ['nearby', 'navigator'],
     keywords: ['top connect','top connect super os','topconnect','411','city directory','service requests','businesses','provider matching','lauderhill','area 161'],
   },
+  {
+    id: 'turbo-ai-circuits',
+    name: 'Turbo AI + CIRCUITS Integration (Area 162)',
+    group: 'Command & Consoles',
+    location: 'Service OS API — topspeedserviceos.com/api/v1/turbo-ai/*',
+    url: '/api/v1/turbo-ai/connectors',
+    purpose: 'The TURBO AI + CIRCUITS package integrated INTO the existing Turbo AI platform (PT-834, the Owner 2026-12-27: "integrate that with the existing Turbo AI platform — that\'s the whole purpose"; Pepper-authored from his package, read as specification only, never executed). One intelligence core: /turbo-ai/answer delegates to the existing turboAsk engine; /turbo-ai/search runs an honestly labelled DEMO provider until an authorized search connector passes its gates; the connector hub lists all 11 connectors (Google Search, Bing, DuckDuckGo, Google Ads, Meta Ads, Microsoft Advertising, Amazon Ads, Walmart Connect, Zillow, Realtor.com, AccuWeather) as PLANNED / NOT_CONFIGURED with their seven gates — nothing is faked as connected. CIRCUITS carries the sponsored-discovery lifecycle (draft \u2192 pending approval \u2192 approved \u2192 active \u2192 paused/ended/rejected) with per-route staff gates, a budget kill switch, and idempotent Service OS bridge events; sponsored candidates are always labelled and organic ranking is never touched by ad spend; performance reporting stays NOT_CONFIGURED until a real connector is authorized. TURBO Everywhere partners onboard staff-side with keys shown once and stored hashed only, status PENDING_DOMAIN_VERIFICATION. Leads are consent-aware (refused without explicit consent) and hand off to Service OS, which owns CRM, booking and dispatch.',
+    access: 'Public: connectors list, search, answer, sponsored decision, consent-gated lead intake. Staff roles (Platform Admin, Company Owner, Company Admin) per-route: partners, campaigns, events, kill switch, audit.',
+    accessLabel: 'MIXED — PUBLIC + STAFF API',
+    accessRoles: ['PLATFORM_ADMIN', 'COMPANY_OWNER', 'COMPANY_ADMIN'],
+    actions: ['Read the connector hub with true NOT_CONFIGURED states and gates', 'Ask the existing Turbo AI engine through /turbo-ai/answer', 'Run CIRCUITS campaigns through approval-gated lifecycle with the kill switch', 'Onboard TURBO Everywhere partners (key shown once, hash stored)', 'Send consent-aware leads into Service OS'],
+    related: ['ai-search-manager', 'applianceman', 'navigator'],
+    keywords: ['turbo ai', 'circuits', 'super search', 'turbo everywhere', 'sponsored', 'connector hub', 'partners', 'leads', 'area 162', 'pt-834'],
+  },
 ];
 
 
