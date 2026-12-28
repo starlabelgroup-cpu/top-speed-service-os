@@ -13,7 +13,7 @@
  * Bump CACHE_VERSION whenever the shell changes so old caches are purged
  * on activate.
  */
-const CACHE_VERSION = 'v299'; // PT-839 (Ramone 2026-12-27, APR-20261227-003): homepage title differentiated per deep-dive s3.2; favicon untouched (locked).
+const CACHE_VERSION = 'v300'; // PT-839 (Ramone 2026-12-27, APR-20261227-003): schema @id unified to #localbusiness (s3.3) + skip link added (audit #14); favicon untouched (locked).
 const SHELL_CACHE = `top-speed-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `top-speed-runtime-${CACHE_VERSION}`;
 
