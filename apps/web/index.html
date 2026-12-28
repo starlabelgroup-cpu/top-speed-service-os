@@ -2395,77 +2395,6 @@ function nhAsk(e){ e.preventDefault(); var t=(document.getElementById('nhAskInpu
 <!-- PT-779: Super Fly Stream player moved to the TOP of the header (Ramone 2026-12-22 21:04 EST) — one place only. -->
 <!-- Ad Updates slot (footer stream) --><div data-tops-updates data-placement="footer" data-layout="footer-banner"></div>
 
-<!-- PT-843 (Ramone 2026-12-27): SUPER FLY NETWORK OS + NEARBY LOCAL discovery layer at the footer. Additive only; existing footer untouched. -->
-<style>
-.sf-disc{background:#101014;color:#EDF3FF;padding:34px 18px 8px;border-top:3px solid #E94362;font-family:inherit}
-.sf-disc .sf-wrap{max-width:1180px;margin:0 auto}
-.sf-disc h2{margin:0 0 4px;font-size:24px;letter-spacing:.4px;color:#fff}
-.sf-disc h2 .sf-red{color:#E94362}
-.sf-disc .sf-sub{margin:0 0 18px;color:#B9C7DE;font-size:15px}
-.sf-disc .sf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:0 0 20px}
-.sf-disc a.sf-tile{display:block;background:#17171D;border:1px solid #2A2A33;border-radius:12px;padding:14px 12px;color:#EDF3FF;text-decoration:none}
-.sf-disc a.sf-tile b{display:block;font-size:16px;color:#fff;margin-bottom:3px}
-.sf-disc a.sf-tile span{font-size:13px;color:#B9C7DE;line-height:1.35;display:block}
-.sf-disc a.sf-tile:hover{border-color:#29A9E0}
-.sf-disc .sf-ask{background:#17171D;border:1px solid #2A2A33;border-radius:12px;padding:14px 12px;margin:0 0 26px}
-.sf-disc .sf-ask label{font-weight:700;color:#fff;display:block;margin-bottom:8px}
-.sf-disc .sf-askrow{display:flex;gap:8px;flex-wrap:wrap}
-.sf-disc .sf-askrow input{flex:1;min-width:200px;background:#101014;border:1px solid #2A2A33;border-radius:9px;color:#EDF3FF;padding:11px 12px;font-size:15px}
-.sf-disc .sf-askrow button{background:#E94362;color:#fff;border:0;border-radius:9px;padding:11px 18px;font-weight:700;font-size:15px;cursor:pointer}
-.sf-disc .sf-answer{margin-top:10px;color:#D7E4FA;font-size:15px;line-height:1.5;white-space:pre-wrap}
-.sf-disc .sf-band2{border-top:1px solid #2A2A33;padding-top:22px}
-.sf-disc h3{margin:0 0 4px;font-size:21px;color:#fff}
-.sf-disc h3 .sf-grn{color:#36B879}
-</style>
-<section class="sf-disc" aria-label="Discover Super Fly and Nearby Local">
-  <div class="sf-wrap">
-    <h2>SUPER FLY <span class="sf-red">NETWORK OS</span></h2>
-    <p class="sf-sub">The discovery layer of Top Speed — watch, search, and explore everything connected.</p>
-    <div class="sf-grid">
-      <a class="sf-tile" href="/super-fly-network"><b>Super Fly Stream</b><span>The three-column stream board — Discover, Video, Connect.</span></a>
-      <a class="sf-tile" href="/super-fly-tv"><b>Super Fly TV</b><span>The programmed channel, playing 24/7.</span></a>
-      <a class="sf-tile" href="/turbofind"><b>Super Fly Search</b><span>TurboFind — search services, guides, and answers.</span></a>
-      <a class="sf-tile" href="/web-ads"><b>Super Fly Ads</b><span>Offers and placements across the network.</span></a>
-      <a class="sf-tile" href="/super-fly"><b>Super Fly</b><span>The network home — every surface in one place.</span></a>
-      <a class="sf-tile" href="/book"><b>Book Service</b><span>Book a repair — $99 diagnostic, credited toward the job.</span></a>
-    </div>
-    <div class="sf-ask">
-      <label for="sfAskInput">Ask Super Fly — what do you need?</label>
-      <div class="sf-askrow">
-        <input id="sfAskInput" type="text" placeholder="Try: my fridge is not cooling" autocomplete="off">
-        <button type="button" id="sfAskBtn">Ask</button>
-      </div>
-      <div class="sf-answer" id="sfAskAnswer" aria-live="polite"></div>
-    </div>
-    <div class="sf-band2">
-      <h3>NEARBY <span class="sf-grn">LOCAL</span></h3>
-      <p class="sf-sub">Local discovery for South Florida — businesses, categories, and cities, with the Nearby Local App on the way.</p>
-      <div class="sf-grid">
-        <a class="sf-tile" href="/nearby-local"><b>Directory Preview</b><span>Explore the Nearby Local discovery layer.</span></a>
-        <a class="sf-tile" href="/nearby-local#categories"><b>Categories</b><span>12 local categories, from appliance repair to home services.</span></a>
-        <a class="sf-tile" href="/nearby-local#cities"><b>65 Cities</b><span>Broward, Palm Beach, and Miami-Dade coverage.</span></a>
-        <a class="sf-tile" href="/nearby-local#app"><b>Nearby Local App</b><span>The live local feed — real-time, near you, live.</span></a>
-        <a class="sf-tile" href="/book"><b>Book the Anchor</b><span>Top Speed Appliance — the anchor business on Nearby Local.</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-<script>
-(function(){
-  var btn=document.getElementById('sfAskBtn'), inp=document.getElementById('sfAskInput'), out=document.getElementById('sfAskAnswer');
-  if(!btn||!inp||!out) return;
-  function ask(){
-    var q=inp.value.trim(); if(!q){ out.textContent='Type a question first — for example, an appliance problem or a service you need.'; return; }
-    out.textContent='Asking Super Fly…';
-    fetch('https://top-speed-service-os.vercel.app/api/v1/turbo-search/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,audience:'residential'})})
-    .then(function(r){return r.json();})
-    .then(function(d){ var a=(d&&(d.answer||d.text||(d.data&&(d.data.answer||d.data.text))))||'No answer came back — try the Book Service tile above, or call (844) 460-7038.'; out.textContent=String(a); })
-    .catch(function(){ out.textContent='Super Fly Search could not answer just now — call (844) 460-7038 and we will help right away.'; });
-  }
-  btn.addEventListener('click',ask);
-  inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); ask(); } });
-})();
-</script>
 <footer>
   <div class="wrap">
     <div class="foot-grid">
@@ -2520,6 +2449,77 @@ function nhAsk(e){ e.preventDefault(); var t=(document.getElementById('nhAskInpu
     </div>
   </div>
 </div>
+<!-- PT-843 (Ramone 2026-12-27): SUPER FLY STREAM OS + NEARBY LOCAL WEB PORTAL discovery layer, placed BELOW the Flywheel advertising display (footerAdSlot) on Ramone order 2026-12-27 20:27 (PT-844). Moved from the pre-footer position; additive only. -->
+<style>
+.sf-disc{background:#101014;color:#EDF3FF;padding:34px 18px 8px;border-top:3px solid #E94362;font-family:inherit}
+.sf-disc .sf-wrap{max-width:1180px;margin:0 auto}
+.sf-disc h2{margin:0 0 4px;font-size:24px;letter-spacing:.4px;color:#fff}
+.sf-disc h2 .sf-red{color:#E94362}
+.sf-disc .sf-sub{margin:0 0 18px;color:#B9C7DE;font-size:15px}
+.sf-disc .sf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:0 0 20px}
+.sf-disc a.sf-tile{display:block;background:#17171D;border:1px solid #2A2A33;border-radius:12px;padding:14px 12px;color:#EDF3FF;text-decoration:none}
+.sf-disc a.sf-tile b{display:block;font-size:16px;color:#fff;margin-bottom:3px}
+.sf-disc a.sf-tile span{font-size:13px;color:#B9C7DE;line-height:1.35;display:block}
+.sf-disc a.sf-tile:hover{border-color:#29A9E0}
+.sf-disc .sf-ask{background:#17171D;border:1px solid #2A2A33;border-radius:12px;padding:14px 12px;margin:0 0 26px}
+.sf-disc .sf-ask label{font-weight:700;color:#fff;display:block;margin-bottom:8px}
+.sf-disc .sf-askrow{display:flex;gap:8px;flex-wrap:wrap}
+.sf-disc .sf-askrow input{flex:1;min-width:200px;background:#101014;border:1px solid #2A2A33;border-radius:9px;color:#EDF3FF;padding:11px 12px;font-size:15px}
+.sf-disc .sf-askrow button{background:#E94362;color:#fff;border:0;border-radius:9px;padding:11px 18px;font-weight:700;font-size:15px;cursor:pointer}
+.sf-disc .sf-answer{margin-top:10px;color:#D7E4FA;font-size:15px;line-height:1.5;white-space:pre-wrap}
+.sf-disc .sf-band2{border-top:1px solid #2A2A33;padding-top:22px}
+.sf-disc h3{margin:0 0 4px;font-size:21px;color:#fff}
+.sf-disc h3 .sf-grn{color:#36B879}
+</style>
+<section class="sf-disc" aria-label="Discover Super Fly and Nearby Local">
+  <div class="sf-wrap">
+    <h2>SUPER FLY <span class="sf-red">STREAM OS</span></h2>
+    <p class="sf-sub">The discovery layer of Top Speed — watch, search, and explore everything connected.</p>
+    <div class="sf-grid">
+      <a class="sf-tile" href="/super-fly-network"><b>Super Fly Stream</b><span>The three-column stream board — Discover, Video, Connect.</span></a>
+      <a class="sf-tile" href="/super-fly-tv"><b>Super Fly TV</b><span>The programmed channel, playing 24/7.</span></a>
+      <a class="sf-tile" href="/turbofind"><b>Super Fly Search</b><span>TurboFind — search services, guides, and answers.</span></a>
+      <a class="sf-tile" href="/web-ads"><b>Super Fly Ads</b><span>Offers and placements across the network.</span></a>
+      <a class="sf-tile" href="/super-fly"><b>Super Fly</b><span>The network home — every surface in one place.</span></a>
+      <a class="sf-tile" href="/book"><b>Book Service</b><span>Book a repair — $99 diagnostic, credited toward the job.</span></a>
+    </div>
+    <div class="sf-ask">
+      <label for="sfAskInput">Ask Super Fly — what do you need?</label>
+      <div class="sf-askrow">
+        <input id="sfAskInput" type="text" placeholder="Try: my fridge is not cooling" autocomplete="off">
+        <button type="button" id="sfAskBtn">Ask</button>
+      </div>
+      <div class="sf-answer" id="sfAskAnswer" aria-live="polite"></div>
+    </div>
+    <div class="sf-band2">
+      <h3>NEARBY LOCAL <span class="sf-grn">WEB PORTAL</span></h3>
+      <p class="sf-sub">Local discovery for South Florida — businesses, categories, and cities, with the Nearby Local App on the way.</p>
+      <div class="sf-grid">
+        <a class="sf-tile" href="/nearby-local"><b>Directory Preview</b><span>Explore the Nearby Local discovery layer.</span></a>
+        <a class="sf-tile" href="/nearby-local#categories"><b>Categories</b><span>12 local categories, from appliance repair to home services.</span></a>
+        <a class="sf-tile" href="/nearby-local#cities"><b>65 Cities</b><span>Broward, Palm Beach, and Miami-Dade coverage.</span></a>
+        <a class="sf-tile" href="/nearby-local#app"><b>Nearby Local App</b><span>The live local feed — real-time, near you, live.</span></a>
+        <a class="sf-tile" href="/book"><b>Book the Anchor</b><span>Top Speed Appliance — the anchor business on Nearby Local.</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var btn=document.getElementById('sfAskBtn'), inp=document.getElementById('sfAskInput'), out=document.getElementById('sfAskAnswer');
+  if(!btn||!inp||!out) return;
+  function ask(){
+    var q=inp.value.trim(); if(!q){ out.textContent='Type a question first — for example, an appliance problem or a service you need.'; return; }
+    out.textContent='Asking Super Fly…';
+    fetch('https://top-speed-service-os.vercel.app/api/v1/turbo-search/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,audience:'residential'})})
+    .then(function(r){return r.json();})
+    .then(function(d){ var a=(d&&(d.answer||d.text||(d.data&&(d.data.answer||d.data.text))))||'No answer came back — try the Book Service tile above, or call (844) 460-7038.'; out.textContent=String(a); })
+    .catch(function(){ out.textContent='Super Fly Search could not answer just now — call (844) 460-7038 and we will help right away.'; });
+  }
+  btn.addEventListener('click',ask);
+  inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); ask(); } });
+})();
+</script>
 <div style="max-width:1100px;margin:0 auto;padding:26px 24px 6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;"><div><h4 style="color:#fff;font-size:15px;margin-bottom:10px;">Repair Services</h4><a href="/appliance-repair" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Appliance Repair</a><a href="/refrigerator-repair" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Refrigerator Repair</a><a href="/washer-repair" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Washer Repair</a><a href="/dryer-repair" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Dryer Repair</a><a href="/dishwasher-repair" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Dishwasher Repair</a><a href="/oven-stove-repair" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Oven & Stove Repair</a><a href="/commercial" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Commercial Appliance Repair</a></div><div><h4 style="color:#fff;font-size:15px;margin-bottom:10px;">Service Locations</h4><a href="/locations/fort-lauderdale" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Fort Lauderdale</a><a href="/locations/lauderhill" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Appliance Repair in Lauderhill</a><a href="/locations/sunrise" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Appliance Repair in Sunrise</a><a href="/locations/miami" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Miami</a><a href="/locations/hollywood" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Hollywood</a><a href="/locations/plantation" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Plantation</a><a href="/locations/davie" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Davie</a><a href="/locations" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">All 65 Cities</a><a href="/service-areas" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Service Areas</a></div><div><h4 style="color:#fff;font-size:15px;margin-bottom:10px;">Customer Center</h4><a href="/schedule-service" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Schedule Service</a><a href="/request-a-quote" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Request a Quote</a><a href="/track" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Track My Tech</a><a href="/refer" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Refer & Earn</a><a href="/offers-rewards" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Offers & Promos</a><a href="/faqs" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">FAQs</a></div><div><h4 style="color:#fff;font-size:15px;margin-bottom:10px;">Top Speed</h4><a href="/turbo-search" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Turbo Search</a><a href="/ask-speedy" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Ask Speedy AI</a><a href="/tell-speedy" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Tell Speedy AI</a><a href="/top-speed-360" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Top Speed 360</a><a href="/about-us" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">About Us</a><a href="/reviews" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Reviews</a><a href="/our-technicians" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Our Technicians</a><a href="/contact-us" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Contact Us</a></div></div>
 <div style="text-align:center;padding:10px 12px 4px;font-size:12.5px;color:#8aa3c7;">Your business in this spot? <a href="/advertise" style="color:#cfe0f5;font-weight:700;text-decoration:underline;">Advertise on Top Speed</a></div>
 <p><a href="/features">Top Speed Features</a> · <a href="/offers">Offers</a> · <a href="/pepper-ads">Pepper Ads</a></p></footer>
