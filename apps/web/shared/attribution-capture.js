@@ -125,3 +125,18 @@
     } catch (e) { /* measurement must never break a booking */ }
   };
 })();
+
+/* PT-702 fleet wiring (2026-12-27): wherever the first-party
+   attribution capture rides, the first-party traffic beacon rides
+   too — page views + interactions counted on our own Service OS.
+   The beacon guards itself against double-loading, and this loader
+   must never break the page it rides on. */
+(function () {
+  try {
+    if (window.__tsTraffic) return;
+    var s = document.createElement('script');
+    s.src = 'https://topspeedserviceos.com/shared/traffic-beacon.js';
+    s.defer = true;
+    (document.head || document.documentElement).appendChild(s);
+  } catch (e) { /* measurement must never break a page */ }
+})();
