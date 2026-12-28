@@ -2470,18 +2470,67 @@ function nhAsk(e){ e.preventDefault(); var t=(document.getElementById('nhAskInpu
 .sf-disc .sf-band2{border-top:1px solid #2A2A33;padding-top:22px}
 .sf-disc h3{margin:0 0 4px;font-size:21px;color:#fff}
 .sf-disc h3 .sf-grn{color:#36B879}
+.sf-board{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:10px;margin:0 0 20px}
+@media(max-width:760px){.sf-board{grid-template-columns:1fr}}
+.sf-col{background:#17171D;border:1px solid #2A2A33;border-radius:12px;padding:12px;min-height:120px}
+.sf-col h4{margin:0 0 8px;font-size:12px;letter-spacing:1.6px;color:#8FA6C9}
+.sf-ad{border:1px solid #2A2A33;border-radius:10px;padding:12px;margin-bottom:10px;background:#101014}
+.sf-ad b{display:block;color:#fff;font-size:15px;margin-bottom:3px}
+.sf-ad span{font-size:13px;color:#B9C7DE;line-height:1.4;display:block}
+.sf-ad a{color:#29A9E0;font-size:13px;font-weight:700;text-decoration:none}
+.sf-tv{background:#000;border:1px solid #2A2A33;border-radius:12px;overflow:hidden}
+.sf-tv .sf-screen{position:relative;aspect-ratio:16/9;background:#000}
+.sf-tv .sf-screen img{width:100%;height:100%;object-fit:cover;display:block}
+.sf-tv .sf-live{position:absolute;top:10px;left:10px;background:#E94362;color:#fff;font-size:11px;font-weight:800;letter-spacing:1.2px;padding:4px 9px;border-radius:6px}
+.sf-tv .sf-cap{position:absolute;left:0;right:0;bottom:0;background:rgba(8,10,16,.82);color:#fff;padding:10px 12px}
+.sf-tv .sf-cap b{display:block;font-size:16px}
+.sf-tv .sf-cap span{font-size:13px;color:#C9D8F2}
+.sf-tv .sf-ctl{display:flex;gap:8px;align-items:center;padding:10px 12px;background:#17171D;flex-wrap:wrap}
+.sf-tv .sf-ctl button{background:#23232B;color:#EDF3FF;border:1px solid #3A3A44;border-radius:8px;padding:7px 13px;font-weight:700;cursor:pointer;font-size:13px}
+.sf-tv .sf-ctl a{margin-left:auto;background:#E94362;color:#fff;border-radius:8px;padding:8px 14px;font-weight:800;text-decoration:none;font-size:13px}
+.sf-line{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 12px;background:#17171D}
+.sf-line button{background:#101014;color:#B9C7DE;border:1px solid #2A2A33;border-radius:20px;padding:5px 11px;font-size:12px;cursor:pointer}
+.sf-line button.sf-on{border-color:#29A9E0;color:#fff}
+.nl-cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.nl-cats a{display:block;background:#17171D;border:1px solid #2A2A33;border-radius:12px;padding:12px;color:#EDF3FF;text-decoration:none;font-weight:700;font-size:14px}
+.nl-cats a span{display:block;font-weight:400;font-size:12.5px;color:#B9C7DE;margin-top:2px}
+.nl-anchor{background:#17171D;border:1px solid #36B879;border-radius:12px;padding:14px 12px;margin:0 0 20px}
+.nl-anchor b{color:#fff;font-size:16px}
+.nl-anchor p{margin:4px 0 10px;color:#B9C7DE;font-size:13.5px;line-height:1.45}
+.nl-anchor a{display:inline-block;background:#36B879;color:#08130C;border-radius:8px;padding:9px 15px;font-weight:800;text-decoration:none;font-size:13.5px;margin-right:8px}
+.nl-anchor a.nl-ghost{background:transparent;color:#EDF3FF;border:1px solid #3A3A44}
 </style>
 <section class="sf-disc" aria-label="Discover Super Fly and Nearby Local">
   <div class="sf-wrap">
     <h2>SUPER FLY <span class="sf-red">STREAM OS</span></h2>
     <p class="sf-sub">The discovery layer of Top Speed — watch, search, and explore everything connected.</p>
-    <div class="sf-grid">
-      <a class="sf-tile" href="/super-fly-network"><b>Super Fly Stream</b><span>The three-column stream board — Discover, Video, Connect.</span></a>
-      <a class="sf-tile" href="/super-fly-tv"><b>Super Fly TV</b><span>The programmed channel, playing 24/7.</span></a>
-      <a class="sf-tile" href="/turbofind"><b>Super Fly Search</b><span>TurboFind — search services, guides, and answers.</span></a>
-      <a class="sf-tile" href="/web-ads"><b>Super Fly Ads</b><span>Offers and placements across the network.</span></a>
-      <a class="sf-tile" href="/super-fly"><b>Super Fly</b><span>The network home — every surface in one place.</span></a>
-      <a class="sf-tile" href="/book"><b>Book Service</b><span>Book a repair — $99 diagnostic, credited toward the job.</span></a>
+    <div class="sf-board" id="sfBoard">
+      <div class="sf-col" aria-label="Left ad stream">
+        <h4>LEFT AD STREAM</h4>
+        <div class="sf-ad" data-sf-ad="0"><b>$99 Diagnostic — Credited</b><span>Credited toward your approved repair. $210 flat labor.</span><a href="/book">Book service</a></div>
+        <div class="sf-ad" data-sf-ad="1" style="display:none"><b>Refer &amp; Earn</b><span>Send a friend, earn credit when their job is done.</span><a href="/refer">See Refer &amp; Earn</a></div>
+        <div class="sf-ad" data-sf-ad="2" style="display:none"><b>Offers &amp; Rewards</b><span>Current promotions and rewards, all in one place.</span><a href="/offers-rewards">See offers</a></div>
+      </div>
+      <div class="sf-tv" aria-label="Super Fly video stream">
+        <div class="sf-screen">
+          <img id="sfTvImg" src="/photo-fridge-galanz.jpg" alt="Super Fly Stream — now playing">
+          <span class="sf-live">SUPER FLY STREAM</span>
+          <div class="sf-cap"><b id="sfTvTitle">Refrigerator Repair</b><span id="sfTvText">Not cooling, leaking, or making noise — diagnosed at your door for $99, credited toward the repair.</span></div>
+        </div>
+        <div class="sf-ctl">
+          <button type="button" id="sfPrev">Prev</button>
+          <button type="button" id="sfPlay">Pause</button>
+          <button type="button" id="sfNext">Next</button>
+          <a href="/book">Book Service</a>
+        </div>
+        <div class="sf-line" id="sfLine"></div>
+      </div>
+      <div class="sf-col" aria-label="Right ad stream">
+        <h4>RIGHT AD STREAM</h4>
+        <div class="sf-ad" data-sf-rad="0"><b>Super Fly Ads</b><span>Offers and placements across the Top Speed network.</span><a href="/web-ads">Browse the ads</a></div>
+        <div class="sf-ad" data-sf-rad="1" style="display:none"><b>Super Fly Search</b><span>TurboFind — services, guides, and answers in one search.</span><a href="/turbofind">Search now</a></div>
+        <div class="sf-ad" data-sf-rad="2" style="display:none"><b>65 Cities Served</b><span>Broward, Palm Beach, and Miami-Dade — Mon–Fri 8am–7pm.</span><a href="/service-areas">See the areas</a></div>
+      </div>
     </div>
     <div class="sf-ask">
       <label for="sfAskInput">Ask Super Fly — what do you need?</label>
@@ -2494,12 +2543,26 @@ function nhAsk(e){ e.preventDefault(); var t=(document.getElementById('nhAskInpu
     <div class="sf-band2">
       <h3>NEARBY LOCAL <span class="sf-grn">WEB PORTAL</span></h3>
       <p class="sf-sub">Local discovery for South Florida — businesses, categories, and cities, with the Nearby Local App on the way.</p>
-      <div class="sf-grid">
-        <a class="sf-tile" href="/nearby-local"><b>Directory Preview</b><span>Explore the Nearby Local discovery layer.</span></a>
-        <a class="sf-tile" href="/nearby-local#categories"><b>Categories</b><span>12 local categories, from appliance repair to home services.</span></a>
-        <a class="sf-tile" href="/nearby-local#cities"><b>65 Cities</b><span>Broward, Palm Beach, and Miami-Dade coverage.</span></a>
-        <a class="sf-tile" href="/nearby-local#app"><b>Nearby Local App</b><span>The live local feed — real-time, near you, live.</span></a>
-        <a class="sf-tile" href="/book"><b>Book the Anchor</b><span>Top Speed Appliance — the anchor business on Nearby Local.</span></a>
+      <div class="nl-cats">
+        <a href="/nearby-local#categories">Appliance Repair<span>Live now — the anchor category</span></a>
+        <a href="/nearby-local#categories">Plumbing<span>Businesses joining at launch</span></a>
+        <a href="/nearby-local#categories">Electrical<span>Businesses joining at launch</span></a>
+        <a href="/nearby-local#categories">HVAC &amp; Air<span>Businesses joining at launch</span></a>
+        <a href="/nearby-local#categories">Cleaning Services<span>Businesses joining at launch</span></a>
+        <a href="/nearby-local#categories">Locksmith<span>Businesses joining at launch</span></a>
+        <a href="/nearby-local#categories">Lawn &amp; Landscaping<span>Businesses joining at launch</span></a>
+        <a href="/nearby-local#categories">Handyman<span>Businesses joining at launch</span></a>
+        <a href="/nearby-local#categories">Moving &amp; Delivery<span>Businesses joining at launch</span></a>
+        <a href="/nearby-local#categories">Auto Repair<span>Businesses joining at launch</span></a>
+        <a href="/nearby-local#categories">Roofing<span>Businesses joining at launch</span></a>
+        <a href="/nearby-local#categories">Pest Control<span>Businesses joining at launch</span></a>
+      </div>
+      <div class="nl-anchor">
+        <b>Anchor Business — Top Speed Appliance</b>
+        <p>Appliance repair across 65 cities in Broward, Palm Beach, and Miami-Dade. $99 diagnostic credited toward your approved repair · $210 flat labor · 90-day warranty · Mon–Fri 8am–7pm. The Nearby Local App — the live local feed — is in build now.</p>
+        <a href="/book">Book Service</a>
+        <a class="nl-ghost" href="/nearby-local">Open the Full Portal</a>
+        <a class="nl-ghost" href="tel:+18444607038">Call (844) 460-7038</a>
       </div>
     </div>
   </div>
@@ -2518,6 +2581,28 @@ function nhAsk(e){ e.preventDefault(); var t=(document.getElementById('nhAskInpu
   }
   btn.addEventListener('click',ask);
   inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); ask(); } });
+})();
+(function(){
+  var segs=[
+    {img:'/photo-fridge-galanz.jpg',t:'Refrigerator Repair',x:'Not cooling, leaking, or making noise — diagnosed at your door for $99, credited toward the repair.'},
+    {img:'/photo-dryer.jpg',t:'Washer & Dryer Care',x:'No heat, no spin, long dry times — laundry experts for every brand, $210 flat labor.'},
+    {img:'/photo-fridge-builtin.jpg',t:'Book a Repair Online',x:'Real booking, real dispatch — Mon–Fri 8am–7pm across 65 South Florida cities.'},
+    {img:'/photo-compressor.jpg',t:'Inside the Machine',x:'Compressors, fans, boards and seals — tested with meters, quoted in writing before any work.'}
+  ];
+  var img=document.getElementById('sfTvImg'), ttl=document.getElementById('sfTvTitle'), txt=document.getElementById('sfTvText'), line=document.getElementById('sfLine');
+  if(!img||!ttl||!txt||!line) return;
+  var i=0, playing=true, timer=null;
+  for(var k=0;k<segs.length;k++){ (function(k){ var b=document.createElement('button'); b.type='button'; b.textContent='SEG '+(k+1); b.addEventListener('click',function(){ show(k); }); line.appendChild(b); })(k); }
+  function mark(){ var bs=line.children; for(var j=0;j<bs.length;j++){ bs[j].className=(j===i?'sf-on':''); } }
+  function show(n){ i=(n+segs.length)%segs.length; img.src=segs[i].img; ttl.textContent=segs[i].t; txt.textContent=segs[i].x; mark(); }
+  function ads(){ var L=document.querySelectorAll('[data-sf-ad]'), R=document.querySelectorAll('[data-sf-rad]'); for(var j=0;j<L.length;j++){ L[j].style.display=(j===(i%L.length))?'':'none'; } for(var m=0;m<R.length;m++){ R[m].style.display=(m===(i%R.length))?'':'none'; } }
+  function step(){ show(i+1); ads(); }
+  function run(){ if(timer) clearInterval(timer); timer=setInterval(function(){ if(playing) step(); },6000); }
+  var pb=document.getElementById('sfPlay');
+  document.getElementById('sfPrev').addEventListener('click',function(){ show(i-1); ads(); });
+  document.getElementById('sfNext').addEventListener('click',function(){ step(); });
+  pb.addEventListener('click',function(){ playing=!playing; pb.textContent=playing?'Pause':'Play'; });
+  show(0); ads(); run();
 })();
 </script>
 <div style="max-width:1100px;margin:0 auto;padding:26px 24px 6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;"><div><h4 style="color:#fff;font-size:15px;margin-bottom:10px;">Repair Services</h4><a href="/appliance-repair" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Appliance Repair</a><a href="/refrigerator-repair" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Refrigerator Repair</a><a href="/washer-repair" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Washer Repair</a><a href="/dryer-repair" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Dryer Repair</a><a href="/dishwasher-repair" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Dishwasher Repair</a><a href="/oven-stove-repair" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Oven & Stove Repair</a><a href="/commercial" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Commercial Appliance Repair</a></div><div><h4 style="color:#fff;font-size:15px;margin-bottom:10px;">Service Locations</h4><a href="/locations/fort-lauderdale" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Fort Lauderdale</a><a href="/locations/lauderhill" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Appliance Repair in Lauderhill</a><a href="/locations/sunrise" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Appliance Repair in Sunrise</a><a href="/locations/miami" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Miami</a><a href="/locations/hollywood" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Hollywood</a><a href="/locations/plantation" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Plantation</a><a href="/locations/davie" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Davie</a><a href="/locations" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">All 65 Cities</a><a href="/service-areas" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Service Areas</a></div><div><h4 style="color:#fff;font-size:15px;margin-bottom:10px;">Customer Center</h4><a href="/schedule-service" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Schedule Service</a><a href="/request-a-quote" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Request a Quote</a><a href="/track" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Track My Tech</a><a href="/refer" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Refer & Earn</a><a href="/offers-rewards" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Offers & Promos</a><a href="/faqs" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">FAQs</a></div><div><h4 style="color:#fff;font-size:15px;margin-bottom:10px;">Top Speed</h4><a href="/turbo-search" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Turbo Search</a><a href="/ask-speedy" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Ask Speedy AI</a><a href="/tell-speedy" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Tell Speedy AI</a><a href="/top-speed-360" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Top Speed 360</a><a href="/about-us" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">About Us</a><a href="/reviews" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Reviews</a><a href="/our-technicians" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Our Technicians</a><a href="/contact-us" style="display:block;color:#9db6d8;line-height:1.9;font-size:14px;text-decoration:none;">Contact Us</a></div></div>
