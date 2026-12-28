@@ -96,6 +96,12 @@ footer strong{color:#fff}
     </div>
 
     <div class="card white">
+      <h2><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg> Website traffic &amp; interactions — first-party (PT-702)</h2>
+      <p style="color:var(--muted);line-height:1.55;margin-bottom:14px;">Last 28 days, counted by Top Speed's own beacon on our own Service OS — no Google Analytics, no third-party trackers. A site appears only once its pages carry the beacon; counts are real events, never estimates.</p>
+      <div id="insTraffic"><p style="color:var(--muted);">Loading traffic…</p></div>
+    </div>
+
+    <div class="card white">
       <h2><svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5 4.5 13.5H11L9.8 21.5 18.5 10H12z"/></svg> Site speed — PageSpeed Insights</h2>
       <p style="color:var(--muted);line-height:1.55;margin-bottom:14px;">Latest stored snapshots from Google's PageSpeed Insights API (mobile, performance) for the portfolio homepages. A refresh fetches all eight live and stores every result — a site that cannot be reached is recorded as a failed fetch, never given an invented score.</p>
       <div id="insSpeed"><p style="color:var(--muted);">Loading snapshots…</p></div>
@@ -256,7 +262,7 @@ function insShow(){
   document.getElementById('insLogin').style.display='none';
   document.getElementById('insApp').style.display='';
   document.getElementById('insOut').style.display='';
-  insLoadOverview(); insLoadSpeed(); insLoadConns(); insLoadCalls();
+  insLoadOverview(); insLoadTraffic(); insLoadSpeed(); insLoadConns(); insLoadCalls();
 }
 function stat(label,value){ return '<div class="stat"><b>'+value+'</b><span>'+label+'</span></div>'; }
 function grpTable(rows){
@@ -264,6 +270,42 @@ function grpTable(rows){
   return '<div class="tblwrap"><table><thead><tr><th>Value</th><th class="num">Leads</th><th class="num">Bookings</th></tr></thead><tbody>'
     + rows.map(function(r){ return '<tr><td style="word-break:break-all;">'+esc(r.key)+'</td><td class="num">'+num(r.leads)+'</td><td class="num">'+num(r.bookings)+'</td></tr>'; }).join('')
     + '</tbody></table></div>';
+}
+
+function cntTable(rows, label){
+  if(!rows||!rows.length) return '<p style="color:var(--muted);">Nothing captured in this window yet.</p>';
+  return '<div class="tblwrap"><table><thead><tr><th>'+label+'</th><th class="num">Count</th></tr></thead><tbody>'
+    + rows.map(function(r){ return '<tr><td style="word-break:break-all;">'+esc(r.key)+'</td><td class="num">'+num(r.count)+'</td></tr>'; }).join('')
+    + '</tbody></table></div>';
+}
+function insLoadTraffic(){
+  var el=document.getElementById('insTraffic');
+  mf('/traffic/summary').then(function(j){
+    var d=j.data||{}, t=d.totals||{};
+    var html='<div class="stats">'
+      + stat('Page views (28 days)', num(t.pageviews))
+      + stat('Interactions (28 days)', num(t.interactions))
+      + '</div>';
+    var days=d.byDay||[];
+    var maxP=1; days.forEach(function(r){ if(r.pageviews>maxP)maxP=r.pageviews; });
+    html+='<h3 style="color:var(--navy);margin:16px 0 8px;">Page views by day</h3><div class="tblwrap"><table><thead><tr><th>Day</th><th style="min-width:170px;">Page views</th><th class="num">Interactions</th></tr></thead><tbody>'
+      + days.slice().reverse().map(function(r){
+          return '<tr><td style="white-space:nowrap;">'+esc(r.date)+'</td>'
+            + '<td><div style="display:flex;align-items:center;gap:8px;"><div class="bar" style="width:'+Math.round(r.pageviews/maxP*100)+'%"></div><span>'+num(r.pageviews)+'</span></div></td>'
+            + '<td class="num">'+num(r.interactions)+'</td></tr>';
+        }).join('')
+      + '</tbody></table></div>';
+    html+='<div class="row" style="margin-top:18px;">'
+      + '<div><h3 style="color:var(--navy);margin-bottom:8px;">By website</h3>'+cntTable(d.bySite,'Website')+'</div>'
+      + '<div><h3 style="color:var(--navy);margin-bottom:8px;">Top pages</h3>'+cntTable(d.topPages,'Page')+'</div>'
+      + '<div><h3 style="color:var(--navy);margin-bottom:8px;">Interactions by action</h3>'+cntTable(d.interactionsByAction,'Action')+'</div>'
+      + '</div>';
+    html+='<div class="row" style="margin-top:18px;">'
+      + '<div><h3 style="color:var(--navy);margin-bottom:8px;">By source (UTM)</h3>'+cntTable(d.topSources,'Source')+'</div>'
+      + '<div><h3 style="color:var(--navy);margin-bottom:8px;">Top referrer sites</h3>'+cntTable(d.topReferrers,'Referrer')+'</div>'
+      + '</div>';
+    el.innerHTML=html;
+  }).catch(function(e){ el.innerHTML='<p style="color:var(--muted);">Traffic failed to load: '+esc(e.message)+'</p>'; });
 }
 function insLoadOverview(){
   var el=document.getElementById('insOverview');
@@ -475,7 +517,7 @@ if(tok()){ insShow(); }
     if(document.hidden) return;
     if(document.getElementById('inWsOptBack').style.display==='flex') return;
     var app=document.getElementById('insApp'); if(!app||app.style.display==='none') return;
-    insLoadOverview(); insLoadSpeed(); insLoadConns(); insLoadCalls();
+    insLoadOverview(); insLoadTraffic(); insLoadSpeed(); insLoadConns(); insLoadCalls();
   },60000);
   syncSegs();
 })();
