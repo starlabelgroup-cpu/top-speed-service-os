@@ -24,7 +24,8 @@ import { STAFF_ROLES } from '../config/security.js';
 import {
   CONNECTIONS, PROVIDERS, TOOLS, tierForRoles,
   buildContext, insights, recommendations, predict,
-  searchIndex, runTool, dispatcherBoard, summary, catalogList, knowledgeIndex
+  searchIndex, runTool, dispatcherBoard, summary, catalogList, knowledgeIndex,
+  providerStates, mapGeocode, mapDirections
 } from '../services/intelligenceNetwork.js';
 
 const router = Router();
@@ -38,14 +39,14 @@ router.get('/intelligence/health', (req, res) => {
     service: 'top-speed-service-os-intelligence-network',
     role: 'INFODEX knowledge core + governed agent tools + intelligence cards',
     connections: { total: CONNECTIONS.length, connected: CONNECTIONS.filter(c => c.state === 'CONNECTED').length },
-    providers: PROVIDERS.map(p => ({ key: p.key, state: p.state })),
+    providers: providerStates().map(p => ({ key: p.key, state: p.state })),
     store: 'in-memory working store (starter index) + durable platform event feed write-through',
     identity: 'OS session (authenticate + STAFF_ROLES); tool tiers mapped from OS roles'
   });
 });
 
 router.get('/intelligence/connections', staffOnly, (req, res) => {
-  res.json({ connections: CONNECTIONS, providers: PROVIDERS });
+  res.json({ connections: CONNECTIONS, providers: providerStates() });
 });
 
 router.get('/intelligence/catalog', staffOnly, (req, res) => {
@@ -84,6 +85,21 @@ router.get('/intelligence/tools', staffOnly, (req, res) => {
 
 router.get('/intelligence/dispatcher-board', staffOnly, (req, res) => {
   res.json(dispatcherBoard());
+});
+
+router.post('/intelligence/maps/geocode', staffOnly, async (req, res) => {
+  const { q } = req.body || {};
+  if (typeof q !== 'string' || !q.trim() || q.length > 300) return res.status(400).json({ error: 'Invalid query' });
+  const out = await mapGeocode(q.trim());
+  res.status(out.status).json(out.body);
+});
+
+router.post('/intelligence/maps/directions', staffOnly, async (req, res) => {
+  const { from, to } = req.body || {};
+  const okCoord = (c) => Array.isArray(c) && c.length === 2 && c.every(n => typeof n === 'number' && Number.isFinite(n));
+  if (!okCoord(from) || !okCoord(to)) return res.status(400).json({ error: 'from and to must be [lng, lat] number pairs' });
+  const out = await mapDirections(from, to);
+  res.status(out.status).json(out.body);
 });
 
 router.get('/intelligence/summary', staffOnly, (req, res) => {

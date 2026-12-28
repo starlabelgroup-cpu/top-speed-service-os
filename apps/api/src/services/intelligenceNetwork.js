@@ -39,6 +39,7 @@
  */
 import { randomUUID } from 'node:crypto';
 import { appendEvent, store as osStore } from '../data/store.js';
+import { stripeConfigured, webhookConfigured } from './stripe.js';
 
 const id = (p) => p + '-' + randomUUID().slice(0, 8);
 const LOCKED_FACT_NUMBERS = [99, 210, 45, 185, 90, 65];
@@ -104,10 +105,54 @@ export const CONNECTIONS = [
 export const PROVIDERS = [
   { key: 'marcone', name: 'Marcone (parts supplier)', state: 'NOT_CONFIGURED' },
   { key: 'partstown', name: 'PartsTown (parts supplier)', state: 'NOT_CONFIGURED' },
-  { key: 'maps', name: 'Maps provider', state: 'NOT_CONFIGURED' },
-  { key: 'payments', name: 'Payments (this layer)', state: 'NOT_CONFIGURED', note: 'OWNER-tier payment tools never execute from this layer.' },
+  { key: 'mapbox', name: 'Mapbox (maps, geocoding, directions)', state: 'DYNAMIC', note: 'State is read live by providerStates(): CONFIGURED when the server env carries the Mapbox token (Ramone order 2026-12-28: maps to Mapbox). The token is used server-side only and never appears in any output.' },
+  { key: 'stripe', name: 'Stripe (Service OS payments)', state: 'DYNAMIC', note: 'State is read live from the OS Stripe service (Ramone order 2026-12-28: payments to Stripe). Charges and refunds execute only through the OS payments routes and the governed approval flow — this layer never executes payments directly.' },
   { key: 'openai', name: 'OpenAI (reasoning engine)', state: process.env.OPENAI_API_KEY ? 'CONFIGURED' : 'NOT_CONFIGURED', note: 'Reported by env-key presence only; the value is never read into output.' }
 ];
+
+
+// ---------------------------------------------------------- provider states
+// Read live at request time, never cached from boot: Stripe from the OS
+// payments service itself, Mapbox from the server env token presence.
+export function providerStates() {
+  return PROVIDERS.map(p => {
+    if (p.key === 'mapbox') {
+      return { key: p.key, name: p.name, state: process.env.MAPBOX_ACCESS_TOKEN ? 'CONFIGURED' : 'NOT_CONFIGURED', note: p.note };
+    }
+    if (p.key === 'stripe') {
+      let configured = false, webhook = false;
+      try { configured = !!stripeConfigured(); webhook = !!webhookConfigured(); } catch { /* read failure reports dark, never fake-lit */ }
+      return { key: p.key, name: p.name, state: configured ? 'CONNECTED' : 'NOT_CONFIGURED', webhookConfigured: webhook, note: p.note };
+    }
+    return { key: p.key, name: p.name, state: p.state, note: p.note || null };
+  });
+}
+
+// ---------------------------------------------------------------- Mapbox
+// Server-side Mapbox calls (geocoding + driving directions). The token
+// travels in the Mapbox access_token query parameter per Mapbox's own
+// API; it is never written to any response, log or event from this layer.
+export async function mapGeocode(q) {
+  const token = process.env.MAPBOX_ACCESS_TOKEN;
+  if (!token) return { status: 503, body: { error: 'MAPBOX_NOT_CONFIGURED' } };
+  const url = 'https://api.mapbox.com/geocoding/v5/mapbox.places/' + encodeURIComponent(String(q)) + '.json?limit=5&country=US&access_token=' + token;
+  const r = await fetch(url, { signal: AbortSignal.timeout(10000) });
+  if (!r.ok) return { status: 502, body: { error: 'MAPBOX_UPSTREAM_' + r.status } };
+  const j = await r.json();
+  return { status: 200, body: { results: (j.features || []).map(f => ({ place: f.place_name, center: f.center, relevance: f.relevance })) } };
+}
+export async function mapDirections(from, to) {
+  const token = process.env.MAPBOX_ACCESS_TOKEN;
+  if (!token) return { status: 503, body: { error: 'MAPBOX_NOT_CONFIGURED' } };
+  const coords = from.join(',') + ';' + to.join(',');
+  const url = 'https://api.mapbox.com/directions/v5/mapbox/driving/' + coords + '?overview=false&access_token=' + token;
+  const r = await fetch(url, { signal: AbortSignal.timeout(10000) });
+  if (!r.ok) return { status: 502, body: { error: 'MAPBOX_UPSTREAM_' + r.status } };
+  const j = await r.json();
+  const route = (j.routes || [])[0];
+  if (!route) return { status: 404, body: { error: 'NO_ROUTE' } };
+  return { status: 200, body: { distanceMeters: route.distance, durationSeconds: route.duration, summary: route.legs?.[0]?.summary || null } };
+}
 
 // ------------------------------------------------------------------- tools
 export const TOOLS = [
@@ -300,7 +345,7 @@ export function summary() {
   const ctx = buildContext();
   return {
     connections: { total: CONNECTIONS.length, connected: CONNECTIONS.filter(c => c.state === 'CONNECTED').length },
-    providers: PROVIDERS,
+    providers: providerStates(),
     catalog: { records: catalog.length, verified: catalog.filter(c => c.verificationStatus === 'VERIFIED').length },
     demand: ctx.demand,
     dispatcherBoard: dispatcherBoard().available ? 'READABLE' : 'UNAVAILABLE'
