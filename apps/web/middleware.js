@@ -6,12 +6,14 @@
 // always has a way through.
 //
 // Deliberate exemptions:
-// - Search crawlers (Googlebot and peers): Google crawls from
-//   outside Florida. Blocking them would erase the sites from
-//   Google search — the opposite of the business's SEO program.
+// - Search + AI crawlers (Googlebot, GPTBot, ClaudeBot,
+//   PerplexityBot, ChatGPT-User, and peers): the engines crawl
+//   from outside Florida. Blocking them would erase the sites
+//   from Google and from every AI engine's answers — the
+//   opposite of the business's discovery program.
 // - Machine paths: /api, robots.txt, sitemap.xml, icons, and
 //   static assets are not page visits.
-const CRAWLER_UA = /(googlebot|adsbot-google|mediapartners-google|google-inspectiontool|bingbot|duckduckbot|yandexbot|applebot|facebookexternalhit|twitterbot|linkedinbot|slackbot|telegrambot|whatsapp|petalbot)/i;
+const CRAWLER_UA = /(googlebot|adsbot-google|mediapartners-google|google-inspectiontool|google-extended|bingbot|duckduckbot|yandexbot|applebot|facebookexternalhit|twitterbot|linkedinbot|slackbot|telegrambot|whatsapp|petalbot|gptbot|oai-searchbot|chatgpt-user|claudebot|claude-web|anthropic-ai|perplexitybot|perplexity-user|ccbot|cohere-ai|meta-externalagent|amazonbot|bytespider)/i;
 const ASSET_PATH = /\.(js|css|png|jpe?g|svg|webp|gif|ico|json|txt|xml|woff2?|mp4|webmanifest|map)$/i;
 
 export function geoGateDecision({ path, ua, country, region }) {
