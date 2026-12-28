@@ -2428,6 +2428,20 @@ export const SYSTEM_MAP_AREAS = [
     related: ['consent-registry', 'navigator'],
     keywords: ['ai gateway', 'chatgpt', 'openai', 'intelligence integration', 'engines', 'approvals', 'governed actions', 'customer relations', 'area 174', 'pt-855'],
   },
+  {
+    id: 'intelligence-network',
+    name: 'Intelligence Network + Dispatcher Board (Area 175)',
+    group: 'Command & Consoles',
+    location: 'Service OS API — topspeedserviceos.com/api/v1/intelligence/*',
+    url: '/api/v1/intelligence/health',
+    purpose: 'The Top Speed Intelligence Network (PT-848, Pepper-authored from the Owner Intelligence Network blueprints, merged into the Service OS under APR-20261228-025 and deployed under APR-20261228-018/019/024), with the Dispatcher Board (PT-856) riding the same merge. INFODEX knowledge core: the starter index (manufacturers, appliance brands, devices, device models, parts, compatibility records PENDING by design, manuals, the FIRST_PARTY VERIFIED service catalog with the locked price facts) as the working store, with every governed action written through to the durable platform event feed. Thirteen evidence-first intelligence cards (business, revenue, customer, sales, marketing, SEO, dispatch, technician, inventory, financial, competitor, knowledge, executive): facts, estimates and unknowns stay separate, a number may appear in facts only if it traces to the context snapshot or the locked-facts list, and anything without a readable source is reported UNAVAILABLE, never zero — revenue and financial figures stay UNAVAILABLE while QuickBooks is built dark. Governed agent tools in three tiers mapped from the OS session (Owner = MASTER, Manager = MANAGER, Dispatcher = STAFF): READ tools run, ACTION tools create drafts only (a booking draft never confirms — the Service OS confirms), OWNER-tier tools (campaign launch, refunds) never execute from this layer and answer CONNECTOR_NOT_CONFIGURED. The Dispatcher Board reads the live OS booking store in the same process: totals, counts by status, assignments and the current board. Connection registry: 12 systems with honest states (Service OS, INFODEX, AI Gateway and Super Fly connected in-process; Nearby Local bridge receiver live pending the owner secret; the standalone systems marked STANDALONE as they deploy in the PT-776 queue; Appendix One LOCAL_BY_OWNER_ORDER, never on the OS). Providers Marcone, PartsTown, maps and payments are NOT_CONFIGURED; OpenAI presence is reported by env-key presence only.',
+    access: 'Staff roles per-route (Platform Admin, Company Owner, Company Admin, Dispatcher): connections, catalog, search, insights, recommendations, predict, tools, dispatcher board, summary. Health summary is public (status only). No customer access.',
+    accessLabel: 'STAFF API (+ PUBLIC HEALTH)',
+    accessRoles: ['PLATFORM_ADMIN', 'COMPANY_OWNER', 'COMPANY_ADMIN', 'DISPATCHER'],
+    actions: ['Read the 12-system connection registry and provider states', 'Search INFODEX (queries recorded; sponsored results labelled)', 'Read the thirteen intelligence cards with their evidence and unknowns', 'Read prioritized recommendations and the demand forecast (UNKNOWN until two days of search data exist)', 'Run a governed agent tool at your tier (drafts only; OWNER tier never executes here)', 'Open the Dispatcher Board: live booking totals, status counts, assignments and today\u2019s board'],
+    related: ['ai-gateway', 'consent-registry', 'navigator'],
+    keywords: ['intelligence network', 'infodex', 'dispatcher board', 'dispatch', 'agent tools', 'evidence', 'insights', 'recommendations', 'forecast', 'area 175', 'pt-848', 'pt-856'],
+  },
 ];
 
 
