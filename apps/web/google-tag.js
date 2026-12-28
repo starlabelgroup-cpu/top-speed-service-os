@@ -54,7 +54,7 @@ window.TSOS_MAPS_EMBED_KEY = window.TSOS_GOOGLE.MAPS_EMBED_API_KEY;
   /* Per-host GA4 properties: satellite domains served from this tree
      report into their OWN GA4 property; every other host (including
      topspeedserviceos.com) keeps the flagship ID above. */
-  var HOST_GA4_IDS = { 'pepperlists.com': 'G-FXGTDXFT9W', 'applianceconnectpro.com': 'G-GQYT9E2WBN' };
+  var HOST_GA4_IDS = { 'pepperlists.com': 'G-FXGTDXFT9W', 'applianceconnectpro.com': 'G-GQYT9E2WBN', 'topspeedapplianceservice.com': 'G-GTSL929SJN' };
   var ga4Id = HOST_GA4_IDS[String(location.hostname || '').replace(/^www\./, '')] || cfg.GA4_MEASUREMENT_ID;
 
   /* Search Console meta tag — fallback only (see header notes). */
