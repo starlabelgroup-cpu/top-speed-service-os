@@ -281,14 +281,21 @@ function cntTable(rows, label){
 function insLoadTraffic(){
   var el=document.getElementById('insTraffic');
   mf('/traffic/summary').then(function(j){
-    var d=j.data||{}, t=d.totals||{};
+    var d=j.data||{}, t=d.totals||{}, fl=d.southFlorida||{}, fo=d.floridaOther||{}, ex=d.excluded||{}, un=d.unknownGeo||{};
     var html='<div class="stats">'
-      + stat('Page views (28 days)', num(t.pageviews))
-      + stat('Interactions (28 days)', num(t.interactions))
+      + stat('Page views — South Florida (28 days)', num(fl.pageviews))
+      + stat('Interactions — South Florida (28 days)', num(fl.interactions))
+      + stat('Florida, outside service area — page views', num(fo.pageviews))
+      + stat('Excluded — non-Florida page views', num(ex.pageviews))
       + '</div>';
-    var days=d.byDay||[];
+    html+='<div class="row" style="margin-top:18px;">'
+      + '<div><h3 style="color:var(--navy);margin-bottom:8px;">South Florida top pages</h3>'+cntTable(fl.topPages,'Page')+'</div>'
+      + '<div><h3 style="color:var(--navy);margin-bottom:8px;">South Florida top cities</h3>'+cntTable(fl.topCities,'City')+'</div>'
+      + '<div><h3 style="color:var(--navy);margin-bottom:8px;">Excluded — top non-Florida cities</h3>'+cntTable(ex.byCity,'City')+'</div>'
+      + '</div>';
+    var days=fl.byDay||[];
     var maxP=1; days.forEach(function(r){ if(r.pageviews>maxP)maxP=r.pageviews; });
-    html+='<h3 style="color:var(--navy);margin:16px 0 8px;">Page views by day</h3><div class="tblwrap"><table><thead><tr><th>Day</th><th style="min-width:170px;">Page views</th><th class="num">Interactions</th></tr></thead><tbody>'
+    html+='<h3 style="color:var(--navy);margin:16px 0 8px;">South Florida page views by day</h3><div class="tblwrap"><table><thead><tr><th>Day</th><th style="min-width:170px;">Page views</th><th class="num">Interactions</th></tr></thead><tbody>'
       + days.slice().reverse().map(function(r){
           return '<tr><td style="white-space:nowrap;">'+esc(r.date)+'</td>'
             + '<td><div style="display:flex;align-items:center;gap:8px;"><div class="bar" style="width:'+Math.round(r.pageviews/maxP*100)+'%"></div><span>'+num(r.pageviews)+'</span></div></td>'

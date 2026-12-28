@@ -22,6 +22,8 @@ function dayKey(value) {
   return Number.isNaN(d.getTime()) ? null : d.toISOString().slice(0, 10);
 }
 
+const SOUTH_FLORIDA_CITIES = new Set(["aventura", "bal harbour", "belle glade", "boca raton", "boynton beach", "coconut creek", "cooper city", "coral gables", "coral springs", "cutler bay", "dania beach", "davie", "deerfield beach", "delray beach", "doral", "florida city", "fort lauderdale", "greenacres", "hallandale beach", "hialeah", "hialeah gardens", "hillsboro beach", "hollywood", "homestead", "jupiter", "key biscayne", "lake park", "lake worth beach", "lauderdale lakes", "lauderdale-by-the-sea", "lauderhill", "lazy lake", "lighthouse point", "margate", "miami", "miami beach", "miami gardens", "miramar", "north lauderdale", "north miami", "north miami beach", "north palm beach", "oakland park", "palm beach", "palm beach gardens", "palm springs", "parkland", "pembroke park", "pembroke pines", "plantation", "pompano beach", "riviera beach", "royal palm beach", "sea ranch lakes", "southwest ranches", "sunny isles beach", "sunrise", "surfside", "sweetwater", "tamarac", "wellington", "west palm beach", "west park", "weston", "wilton manors"]);
+
 function groupCounts(rows, pick, limit = 25) {
   const map = new Map();
   for (const row of rows) {
@@ -56,13 +58,22 @@ export function summarizeTraffic(rows, now = new Date()) {
     const d = details(r);
     return d.country === 'US' && d.region === 'FL';
   };
+  // South Florida = Ramone's tri-county service area: the 65 cities
+  // (Broward / Palm Beach / Miami-Dade). A Florida event whose city
+  // is outside that list — or carries no city — is NOT South Florida
+  // and never folds into the headline.
+  const isSouthFlorida = (r) => {
+    if (!isFlorida(r)) return false;
+    const city = details(r).city;
+    return typeof city === 'string' && SOUTH_FLORIDA_CITIES.has(city.trim().toLowerCase());
+  };
   const hasGeo = (r) => Boolean(details(r).country);
-  const flPv = pageviews.filter(isFlorida);
-  const flIx = interactions.filter(isFlorida);
+  const flPv = pageviews.filter(isSouthFlorida);
+  const flIx = interactions.filter(isSouthFlorida);
   return {
     window: { from: days[0], to: days[days.length - 1], days: WINDOW_DAYS },
     totals: { pageviews: pageviews.length, interactions: interactions.length },
-    florida: {
+    southFlorida: {
       pageviews: flPv.length,
       interactions: flIx.length,
       byDay: days.map((date) => ({
@@ -72,6 +83,11 @@ export function summarizeTraffic(rows, now = new Date()) {
       })),
       topPages: groupCounts(flPv, (r) => details(r).page),
       topCities: groupCounts(flPv, (r) => details(r).city),
+    },
+    floridaOther: {
+      pageviews: pageviews.filter((r) => isFlorida(r) && !isSouthFlorida(r)).length,
+      interactions: interactions.filter((r) => isFlorida(r) && !isSouthFlorida(r)).length,
+      topCities: groupCounts(pageviews.filter((r) => isFlorida(r) && !isSouthFlorida(r)), (r) => details(r).city),
     },
     excluded: {
       pageviews: pageviews.filter((r) => hasGeo(r) && !isFlorida(r)).length,
