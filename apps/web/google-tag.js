@@ -51,6 +51,12 @@ window.TSOS_MAPS_EMBED_KEY = window.TSOS_GOOGLE.MAPS_EMBED_API_KEY;
 (function () {
   var cfg = window.TSOS_GOOGLE || {};
 
+  /* Per-host GA4 properties: satellite domains served from this tree
+     report into their OWN GA4 property; every other host (including
+     topspeedserviceos.com) keeps the flagship ID above. */
+  var HOST_GA4_IDS = { 'pepperlists.com': 'G-FXGTDXFT9W', 'applianceconnectpro.com': 'G-GQYT9E2WBN' };
+  var ga4Id = HOST_GA4_IDS[String(location.hostname || '').replace(/^www\./, '')] || cfg.GA4_MEASUREMENT_ID;
+
   /* Search Console meta tag — fallback only (see header notes). */
   if (cfg.GSC_VERIFICATION) {
     var m = document.createElement('meta');
@@ -67,15 +73,15 @@ window.TSOS_MAPS_EMBED_KEY = window.TSOS_GOOGLE.MAPS_EMBED_API_KEY;
   /* GA4 (gtag.js) — loads only when a real Measurement ID is set, or
      when the Ads slot needs the tag. With the Ads slot empty (today)
      this is exactly the GA4-only behavior it replaces. */
-  if (!cfg.GA4_MEASUREMENT_ID && !adsSendTo) return;
+  if (!ga4Id && !adsSendTo) return;
   var s = document.createElement('script');
   s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(cfg.GA4_MEASUREMENT_ID || adsId);
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4Id || adsId);
   document.head.appendChild(s);
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
   window.gtag('js', new Date());
-  if (cfg.GA4_MEASUREMENT_ID) window.gtag('config', cfg.GA4_MEASUREMENT_ID);
+  if (ga4Id) window.gtag('config', ga4Id);
   if (adsSendTo) {
     window.gtag('config', adsId);
     /* Bridge: booking surfaces push {event:'booking_submitted'} onto
