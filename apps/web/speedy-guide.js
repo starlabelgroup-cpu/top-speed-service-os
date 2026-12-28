@@ -593,11 +593,30 @@
   /* PT-227 D-2 follow-up: the Offers pill mounts only after its promotions
      feed fetch returns, which can land after every retry above - and its
      mount is a subtree change the first observer window could miss. Watch
-     for the pill directly and re-run the layout the moment it exists. */
-  var pillWatch = setInterval(function () {
-    if (document.querySelector('.tsp-btn')) { detectRaise(); clearInterval(pillWatch); }
+     for the pill directly and re-run the layout the moment it exists.
+     PT-853 / P-250 (D-2026-12-28-01): the watch now covers the whole
+     left-corner stack. The signed-in account chip (#tsosAccountSwitcher -
+     the Owner pill when the Owner is signed in) renders only after the
+     async session check returns, which can land after every retry above,
+     and the body observer watches childList only, so a chip that appears
+     by a class/style change never re-ran the layout: the Guide stayed at
+     its signed-out height underneath the chip. The pill watch also no
+     longer clears on mere existence - the pill's own script can mount it
+     before docking it into the left corner, and only the corner geometry
+     counts. Each watch ends once its element has been measured in place,
+     or at the 45s safety stop, exactly as before. */
+  var pillSeen = false, chipSeen = false;
+  var stackWatch = setInterval(function () {
+    var pillW = document.querySelector('.tsp-btn');
+    if (pillW) {
+      if (pillW.getBoundingClientRect().left <= 40 && dockH(pillW) > 0) pillSeen = true;
+      detectRaise();
+    }
+    var chipW = document.getElementById('tsosAccountSwitcher');
+    if (chipW && dockH(chipW) > 0) { chipSeen = true; detectRaise(); }
+    if (pillSeen && chipSeen) clearInterval(stackWatch);
   }, 1200);
-  setTimeout(function () { clearInterval(pillWatch); }, 45000);
+  setTimeout(function () { clearInterval(stackWatch); }, 45000);
 
   /* ---- Activity tracking: pops only ever appear in a natural pause ---- */
   var lastAct = Date.now();
