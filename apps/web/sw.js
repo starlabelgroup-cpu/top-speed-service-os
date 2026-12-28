@@ -13,7 +13,7 @@
  * Bump CACHE_VERSION whenever the shell changes so old caches are purged
  * on activate.
  */
-const CACHE_VERSION = 'v298'; // PT-820 Guide AI (Ramone 2026-12-25): Speedy Guide AI — OpenAI ask + full customer-index knowledge; shell exposes TSOS_CUSTOMER_INDEX; favicon untouched (locked).
+const CACHE_VERSION = 'v299'; // PT-839 (Ramone 2026-12-27, APR-20261227-003): homepage title differentiated per deep-dive s3.2; favicon untouched (locked).
 const SHELL_CACHE = `top-speed-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `top-speed-runtime-${CACHE_VERSION}`;
 
