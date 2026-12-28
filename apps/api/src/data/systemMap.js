@@ -2414,6 +2414,20 @@ export const SYSTEM_MAP_AREAS = [
     related: ['turbo-ai-circuits', 'navigator'],
     keywords: ['consent', 'registry', 'evidence', 'revocation', 'privacy', 'opt-in', 'opt-out', 'area 173', 'pt-837'],
   },
+  {
+    id: 'ai-gateway',
+    name: 'AI Gateway — Service OS Intelligence Integration (Area 174)',
+    group: 'Command & Consoles',
+    location: 'Service OS API — topspeedserviceos.com/api/v1/ai-gateway/*',
+    url: '/api/v1/ai-gateway/health',
+    purpose: 'The Intelligence Integration layer (PT-855, Pepper-authored from the Owner Integration Blueprint v1, merged into the Service OS under APR-20261228-013 and deployed under APR-20261228-018/019): eight governed AI engines (Turbo, Book, Speedy Guide, Infodex, Marketing, Sales, Operations, Analytics) behind one gateway, assigned to ChatGPT/OpenAI through the Responses API with the model from OPENAI_MODEL (default gpt-4o, the Owner upgrade of 2026-12-28) and the key server-side only. The gateway is the general customer-relations manager layer: the customer-relations policy is prepended to every engine, and system updates run through the action policy — safe reversible drafts execute at once; consequential actions (booking confirm, campaign launch, ad spend, refunds, price commitments, bulk outreach, data exports, contracts, funds) become PENDING approvals that only the decider tiers may decide (Owner/Manager/Operations/Staff per APR-20261228-012, mapped from the OS session roles; customers never decide). Identity is the OS session — the standalone package header shim did not carry over. The five engine adapters (booking, CRM, dispatch, marketing, analytics) read NOT_CONFIGURED: executed actions land on the durable platform event feed as local ledger entries and are labelled external false, never presented as live integrations. Working state is the Consent Registry pattern (in-memory store + durable event-feed write-through). Without a server key the provider reports OPENAI_NOT_CONFIGURED and answers are labelled MOCK.',
+    access: 'Staff roles per-route (Platform Admin, Company Owner, Company Admin, Dispatcher): engines, ask, actions, approvals, events, summary. Health summary is public (status only). No customer access.',
+    accessLabel: 'STAFF API (+ PUBLIC HEALTH)',
+    accessRoles: ['PLATFORM_ADMIN', 'COMPANY_OWNER', 'COMPANY_ADMIN', 'DISPATCHER'],
+    actions: ['See the eight engines with their responsibilities and boundaries', 'Ask an engine through the governed chat endpoint (conversation recorded)', 'Run an AUTO action (drafts and requests) or file a consequential action as a pending approval', 'Decide a pending approval (decider tiers only) — an approved action executes and lands on the event feed', 'Ingest an integration event (idempotent by event id)', 'Read the gateway summary (conversations, approvals by status, provider and adapter states)'],
+    related: ['consent-registry', 'navigator'],
+    keywords: ['ai gateway', 'chatgpt', 'openai', 'intelligence integration', 'engines', 'approvals', 'governed actions', 'customer relations', 'area 174', 'pt-855'],
+  },
 ];
 
 
