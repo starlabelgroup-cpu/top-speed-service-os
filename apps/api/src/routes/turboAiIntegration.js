@@ -28,6 +28,8 @@
 import { Router } from 'express';
 import crypto from 'node:crypto';
 import { turboAsk } from '../services/turboSearch.js';
+import { grantConsent } from '../services/consentRegistry.js';
+import { appendEvent } from '../data/store.js';
 import { createStore, createCampaign, transition, killSwitch, decide, recordEvent } from '../services/turboAi/circuitsCore.js';
 import { listConnectors } from '../services/turboAi/connectorsCatalog.js';
 import { authenticate, requireRole } from '../middleware/auth.js';
@@ -169,6 +171,11 @@ router.post('/turbo-ai/leads', (req, res) => {
     createdAt: new Date().toISOString(),
   };
   leads.push(lead);
+  // PT-837 follow-on: the consent this lead was REQUIRED to give is now
+  // also recorded in the Consent Registry with its evidence, and lands
+  // on the durable platform event feed.
+  const consentRec = grantConsent({ subject: phone, type: 'SERVICE_MESSAGES', channel: 'WEB_FORM', evidence: { source: 'turbo-ai-leads', statement: String(b.consentStatement || 'Consent given with lead submission (consent=true)') } });
+  appendEvent('consent.granted', { source: 'consent-registry', actor: 'turbo-ai-leads', entityType: 'consent', entityId: consentRec.subject, details: { type: consentRec.type, channel: consentRec.channel, leadId: lead.id } });
   recordEvent(store, { type: 'lead.created', idempotencyKey: 'lead-' + lead.id, tenantId: lead.tenantId, data: { leadId: lead.id, source: lead.source } });
   return res.status(201).json({ ok: true, lead });
 });

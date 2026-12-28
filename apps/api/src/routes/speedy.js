@@ -8,6 +8,7 @@ import { normalizeCityName, resolveArea } from '../config/serviceAreas.js';
 import { geoFieldsFrom } from '../services/geoMatch.js';
 import { enrichGeoFields } from '../services/googleMaps.js';
 import { addBookingEvent, appendEvent, createId, createReferenceCode, PLATFORM_COMPANY_ID, store } from '../data/store.js';
+import { grantConsent } from '../services/consentRegistry.js';
 import { persistBooking, persistCustomer } from '../db/bookingsRepo.js';
 import { notifyBookingConfirmation, notifyBookingReceipt, notifyNewBooking, notifyPhotoDiagnosis } from '../services/notifications.js';
 import { attributionFields, normalizeAttribution } from '../services/attribution.js';
@@ -308,6 +309,14 @@ const guestBookingSchema = z.object({
   // uppercase) and resolved after the booking is created — an unknown
   // code never blocks a booking.
   referralCode: z.string().trim().max(32).transform((value) => value.toUpperCase()).optional(),
+  // PT-837 follow-on (APR-20261228-001): optional marketing opt-in given
+  // during booking. Recorded in the Consent Registry with evidence when
+  // present; absent = no record, no behaviour change.
+  marketingConsent: z.object({
+    sms: z.boolean().optional(),
+    email: z.boolean().optional(),
+    statement: z.string().trim().max(300).optional(),
+  }).optional(),
   // Chat capture: when this booking came out of a Speedy conversation,
   // the client passes the chat sessionId so the session is marked
   // converted in Chat Insights. Optional; never blocks a booking.
@@ -454,6 +463,20 @@ router.post('/speedy/book', intakeRateLimit('booking'), async (req, res) => {
   // from the first read. Fail-soft by design (the referral idiom).
   await applyCarePriority(booking);
   addBookingEvent(booking, 'BOOKING_CREATED', booking.source === 'SPEEDY_CHAT' ? 'speedy-chat' : 'web-form', { diagnosticFee: booking.diagnosticFee, feeStatus: booking.feeStatus, priority: booking.priority || false });
+  // PT-837: marketing opt-ins given with this booking land in the
+  // Consent Registry (evidence: this booking), never silently.
+  const mc = parsed.data.marketingConsent;
+  if (mc && (mc.sms || mc.email)) {
+    const statement = mc.statement || 'Customer opted in to marketing messages during booking';
+    if (mc.sms) {
+      const rec = grantConsent({ subject: customer.phone, type: 'MARKETING_SMS', channel: 'BOOKING', evidence: { source: 'speedy-book', statement } });
+      await appendEvent('consent.granted', { source: 'consent-registry', actor: 'speedy-book', entityType: 'consent', entityId: rec.subject, referenceCode: booking.referenceCode, details: { type: rec.type, channel: rec.channel } });
+    }
+    if (mc.email && customer.email) {
+      const rec = grantConsent({ subject: customer.email, type: 'MARKETING_EMAIL', channel: 'BOOKING', evidence: { source: 'speedy-book', statement } });
+      await appendEvent('consent.granted', { source: 'consent-registry', actor: 'speedy-book', entityType: 'consent', entityId: rec.subject, referenceCode: booking.referenceCode, details: { type: rec.type, channel: rec.channel } });
+    }
+  }
   addBookingEvent(booking, 'AREA_RESOLVED', 'service-book', {
     area: resolution.area,
     areaStatus: resolution.areaStatus,
