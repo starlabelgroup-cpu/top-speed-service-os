@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#040A17"><meta name="color-scheme" content="dark">
+<title>INFODEX Console — Top Speed Service OS</title>
+<meta name="description" content="Staff console: INFODEX — the Top Speed Intelligence Network knowledge core, governed agent tools, intelligence cards and the Dispatcher Board (PT-848 + PT-856).">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.ico">
+<script src="/shared/front-door.js" data-mode="signin"></script>
+<style>
+:root{--bg:#040A17;--bg2:#07142A;--panel:rgba(13,31,58,.86);--panel2:#081831;--line:#274B78;--line2:#173357;--ink:#F7F9FD;--muted:#B9CDE6;--faint:#93ABC9;--red:#E5161A;--red2:#FF4653;--lime:#8FE388;--gold:#FFC95C;--cyan:#6FD3FF;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 480px at 85% -10%,rgba(229,22,26,.20),transparent 60%),radial-gradient(1000px 560px at -10% 0%,rgba(38,96,180,.28),transparent 62%),linear-gradient(180deg,var(--bg2),var(--bg) 420px);min-height:100vh}
+.checker{height:10px;background:repeating-conic-gradient(#E9EEF6 0 25%,#0A1830 0 50%) 0 0/20px 20px;border-bottom:2px solid var(--red)}
+.wrap{max-width:1080px;margin:0 auto;padding:30px 16px 72px}
+.eyebrow{letter-spacing:.24em;font-size:12px;font-weight:800;color:var(--cyan);margin:0}
+h1{font-size:clamp(30px,5.4vw,50px);line-height:1.06;margin:10px 0 12px;letter-spacing:-.02em;font-weight:900}
+h1 .accent{background:linear-gradient(92deg,#fff 30%,var(--red2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);max-width:920px}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.links a{text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;border:1px solid var(--line);background:rgba(11,27,51,.7);border-radius:999px;padding:8px 15px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+.tile,.card{background:linear-gradient(160deg,rgba(21,47,86,.75),var(--panel));border:1px solid var(--line2);border-radius:18px;padding:18px;box-shadow:0 18px 44px rgba(0,0,0,.42)}
+.tile b{display:block;font-size:28px;line-height:1.15}.tile span{color:var(--muted);font-size:13.5px;font-weight:650}
+.card{margin:12px 0;position:relative}
+.card::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--red2),transparent 80%)}
+.card h3{font-size:17px;margin:0 0 6px}
+h2.sec{font-size:21px;margin:30px 0 6px}h2.sec span{color:var(--red2)}
+.meta{color:var(--muted);font-size:13.5px}
+.chip{display:inline-block;padding:1px 9px;border-radius:999px;font-size:11.5px;font-weight:800;border:1px solid var(--line)}
+.ok{color:var(--lime)}.bad{color:var(--red2)}.warn{color:var(--gold)}
+.err{background:#3A0E14;border:1px solid var(--red);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed var(--line2)}
+.kv:last-child{border-bottom:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+input,select{flex:1 1 200px;min-width:0;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:#081831;color:var(--ink);font:inherit}
+button{background:var(--red);border:0;border-radius:10px;color:#fff;padding:10px 16px;font:600 14.5px Inter,system-ui,sans-serif;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+pre{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-x:auto;font:12.5px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word}
+</style></head>
+<body>
+<div class="checker"></div>
+<div class="wrap">
+  <p class="eyebrow">STAFF CONSOLE · SYSTEM MAP AREA 175</p>
+  <h1>INFODEX <span class="accent">Console</span></h1>
+  <p class="sub">The Top Speed Intelligence Network (PT-848) live inside the Service OS: the INFODEX knowledge core, the 12-system connection registry, governed agent tools, thirteen evidence-first intelligence cards, and the Dispatcher Board (PT-856). Facts trace to the snapshot; anything without a readable source reads UNAVAILABLE — never zero.</p>
+  <div class="links"><a href="/intelligence">Top Speed Intelligence</a><a href="/navigator">System Navigator</a><a href="/workstation">Workstation</a></div>
+  <div id="err"></div>
+  <div class="tiles" id="tiles"></div>
+
+  <h2 class="sec">Providers <span>·</span> live states</h2>
+  <div id="providers"></div>
+
+  <h2 class="sec">Connection <span>registry</span></h2>
+  <div id="connections"></div>
+
+  <h2 class="sec">Catalog <span>·</span> knowledge index</h2>
+  <div id="catalog"></div>
+
+  <h2 class="sec">Search <span>INFODEX</span></h2>
+  <div class="card"><div class="row"><input id="q" placeholder="Search models, guides, services…" size="30"><button id="qGo" type="button">Search</button></div><div id="qOut"></div></div>
+
+  <h2 class="sec">Intelligence <span>cards</span></h2>
+  <div id="cards"></div>
+
+  <h2 class="sec">Recommendations <span>·</span> forecast</h2>
+  <div class="grid"><div class="card"><h3>Recommendations</h3><div id="recs"></div></div>
+  <div class="card"><h3>Demand forecast</h3><div id="predict"></div></div></div>
+
+  <h2 class="sec">Dispatcher <span>Board</span> · PT-856</h2>
+  <div id="board"></div>
+
+  <h2 class="sec">Agent <span>tools</span></h2>
+  <div class="card"><div id="tools"></div>
+    <div class="row"><input id="toolName" placeholder="Tool name (e.g. business.snapshot)" size="30"><label class="meta"><input type="checkbox" id="toolAuth" style="flex:none"> Authorized (ACTION tier)</label><button id="toolGo" type="button">Run tool</button></div>
+    <div id="toolOut"></div>
+  </div>
+
+  <h2 class="sec">Mapbox <span>tools</span></h2>
+  <div class="card"><div class="row"><input id="geoQ" placeholder="Place or address to geocode" size="30"><button id="geoGo" type="button">Geocode</button></div><div id="geoOut"></div>
+  <p class="meta">Directions run on coordinates from a geocode result: pick a result above, then “Directions to Fort Lauderdale HQ area” uses a fixed second point for a drive-time estimate.</p>
+  <div id="dirOut"></div></div>
+
+  <p class="note meta" id="note"></p>
+</div>
+<script>
+var API = 'https://top-speed-service-os.vercel.app/api/v1';
+function token(){ try { return localStorage.getItem('tsos_token') || ''; } catch(e){ return ''; } }
+function esc(x){ return String(x == null ? '' : x).replace(/</g,'&lt;'); }
+function chip(st){ var c = (st==='CONNECTED'||st==='CONFIGURED'||st==='VERIFIED'||st==='DELIVERED') ? 'ok' : ((st==='NOT_CONFIGURED') ? 'bad' : 'warn'); return '<span class="chip ' + c + '">' + esc(st) + '</span>'; }
+function api(path){ return fetch(API + path, { headers: { 'Authorization': 'Bearer ' + token() } }).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error || ('status ' + r.status)); return j; }); }); }
+function apiPost(path, body){ return fetch(API + path, { method: 'POST', headers: { 'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) }).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error || ('status ' + r.status)); return j; }); }); }
+function showErr(m){ document.getElementById('err').innerHTML = m ? '<div class="err">' + esc(m) + '</div>' : ''; }
+function needStaff(e){ if (String(e.message).indexOf('401') >= 0 || String(e.message).toLowerCase().indexOf('unauthor') >= 0) showErr('Staff sign-in required — sign in with a staff account, then reload this console.'); else showErr(e.message); }
+
+function loadHealth(){ return fetch(API + '/intelligence/health').then(function(r){ return r.json(); }).then(function(h){
+  document.getElementById('providers').innerHTML = '<div class="card">' + h.providers.map(function(p){ return '<div class="kv"><span>' + esc(p.key) + '</span>' + chip(p.state) + '</div>'; }).join('') + '</div>';
+  return h;
+}); }
+function loadSummary(){ return api('/intelligence/summary').then(function(s){
+  document.getElementById('tiles').innerHTML =
+    '<div class="tile"><b>' + esc(s.connections.total) + '</b><span>systems in registry</span></div>' +
+    '<div class="tile"><b>' + esc(s.connections.connected) + '</b><span>connected</span></div>' +
+    '<div class="tile"><b>' + esc(s.catalog.records) + '</b><span>catalog records</span></div>' +
+    '<div class="tile"><b>' + esc(s.catalog.verified) + '</b><span>verified records</span></div>' +
+    '<div class="tile"><b>' + esc(s.demand.searchesAllTime) + '</b><span>searches recorded</span></div>' +
+    '<div class="tile"><b>' + esc(s.dispatcherBoard) + '</b><span>dispatcher board</span></div>';
+}); }
+function loadConnections(){ return api('/intelligence/connections').then(function(d){
+  document.getElementById('connections').innerHTML = '<div class="card">' + d.connections.map(function(c){ return '<div class="kv"><span>' + esc(c.name) + '<br><span class="meta">' + esc(c.note || '') + '</span></span>' + chip(c.state) + '</div>'; }).join('') + '</div>';
+}); }
+function loadCatalog(){ return api('/intelligence/catalog').then(function(d){
+  var ix = d.index || {};
+  var compat = (ix.compatibility || []).map(function(c){ return '<div class="kv"><span>' + esc(c.model) + ' → ' + esc(c.target) + ' (' + esc(c.fit) + ')</span>' + chip(c.verificationStatus) + '</div>'; }).join('');
+  document.getElementById('catalog').innerHTML =
+    '<div class="card"><h3>Catalog records</h3>' + d.records.map(function(r){ return '<div class="kv"><span>' + esc(r.title) + ' · ' + esc(r.kind) + (r.sponsored ? ' · SPONSORED' : '') + '</span>' + chip(r.verificationStatus) + '</div>'; }).join('') + '</div>' +
+    '<div class="grid"><div class="card"><h3>Device models</h3>' + (ix.models || []).map(function(m){ return '<div class="kv"><span>' + esc(m.brand) + ' ' + esc(m.model) + '</span><span class="meta">' + esc(m.device) + '</span></div>'; }).join('') + '</div>' +
+    '<div class="card"><h3>Compatibility — PENDING by design</h3>' + compat + '</div></div>' +
+    '<div class="card"><h3>Services (locked facts)</h3>' + (ix.services || []).map(function(s){ return '<div class="kv"><span>' + esc(s.name) + '</span><span class="meta">' + esc(s.priceNote) + '</span></div>'; }).join('') + '</div>';
+}); }
+function loadCards(){ return api('/intelligence/insights').then(function(d){
+  document.getElementById('cards').innerHTML = '<div class="grid">' + d.cards.map(function(c){ return '<div class="card"><h3>' + esc(c.name) + '</h3><p>' + esc(c.finding) + '</p><p class="meta">Confidence: ' + esc(c.confidence) + ' · Approval: ' + esc(c.approvalRequired) + '<br>Next: ' + esc(c.recommendedNextStep) + '</p></div>'; }).join('') + '</div>' +
+  (d.validationProblems && d.validationProblems.length ? '<div class="err">Validator: ' + esc(d.validationProblems.join('; ')) + '</div>' : '');
+}); }
+function loadRecs(){ return api('/intelligence/recommendations').then(function(d){
+  document.getElementById('recs').innerHTML = d.recommendations.length ? d.recommendations.map(function(r){ return '<div class="kv"><span>' + esc(r.title) + '<br><span class="meta">' + esc(r.evidence) + '</span></span><span class="meta">P' + esc(r.priority) + '</span></div>'; }).join('') : '<p class="meta">No recommendations right now.</p>';
+}); }
+function loadPredict(){ return api('/intelligence/predict').then(function(d){
+  document.getElementById('predict').innerHTML = d.forecast ? '<p>Next-day searches: <b>' + esc(d.forecast.nextDaySearches) + '</b> <span class="chip warn">' + esc(d.label) + '</span></p><p class="meta">' + esc(d.method) + '</p>' : '<p><span class="chip warn">' + esc(d.label) + '</span></p><p class="meta">' + esc(d.reason) + '</p>';
+}); }
+function loadBoard(){ return api('/intelligence/dispatcher-board').then(function(d){
+  if (!d.available) { document.getElementById('board').innerHTML = '<div class="card"><p>' + chip(d.state) + ' ' + esc(d.note) + '</p></div>'; return; }
+  var byStatus = Object.keys(d.byStatus || {}).map(function(k){ return '<div class="kv"><span>' + esc(k) + '</span><b>' + esc(d.byStatus[k]) + '</b></div>'; }).join('');
+  var rows = (d.board || []).slice(0, 25).map(function(b){ return '<div class="kv"><span>' + esc(b.ref || '—') + ' · ' + esc(b.service || '') + ' · ' + esc(b.city || '') + '</span><span class="meta">' + esc(b.status || '') + (b.assignee ? ' · assigned' : ' · unassigned') + '</span></div>'; }).join('');
+  document.getElementById('board').innerHTML = '<div class="tiles"><div class="tile"><b>' + esc(d.totals.bookings) + '</b><span>bookings in store</span></div><div class="tile"><b>' + esc(d.totals.assigned) + '</b><span>assigned</span></div><div class="tile"><b>' + esc(d.totals.unassigned) + '</b><span>unassigned</span></div><div class="tile"><b>' + esc(d.todayCount) + '</b><span>scheduled today</span></div></div>' +
+    '<div class="grid"><div class="card"><h3>By status</h3>' + (byStatus || '<p class="meta">No bookings yet.</p>') + '</div><div class="card"><h3>Board (first 25)</h3>' + (rows || '<p class="meta">No bookings yet.</p>') + '</div></div>';
+}); }
+function loadTools(){ return api('/intelligence/tools').then(function(d){
+  document.getElementById('tools').innerHTML = '<p class="meta">Your tier: <b>' + esc(d.yourTier) + '</b></p>' + d.tools.map(function(t){ return '<div class="kv"><span>' + esc(t.name) + '<br><span class="meta">' + esc(t.description) + '</span></span>' + chip(t.tier) + '</div>'; }).join('');
+}); }
+
+document.getElementById('qGo').addEventListener('click', function(){
+  var q = document.getElementById('q').value;
+  apiPost('/intelligence/search', { q: q }).then(function(d){
+    document.getElementById('qOut').innerHTML = d.results.length ? d.results.map(function(r){ return '<div class="kv"><span>' + esc(r.title) + (r.sponsoredLabel ? ' · ' + esc(r.sponsoredLabel) : '') + '</span><span class="meta">' + esc(r.type) + '</span></div>'; }).join('') : '<p class="meta">No results in the starter index.</p>';
+  }).catch(needStaff);
+});
+document.getElementById('toolGo').addEventListener('click', function(){
+  var name = document.getElementById('toolName').value;
+  var auth = document.getElementById('toolAuth').checked;
+  apiPost('/intelligence/tools/run', { tool: name, params: {}, authorized: auth }).then(function(d){
+    document.getElementById('toolOut').innerHTML = '<pre>' + esc(JSON.stringify(d, null, 2)) + '</pre>';
+  }).catch(function(e){ document.getElementById('toolOut').innerHTML = '<div class="err">' + esc(e.message) + '</div>'; });
+});
+var lastCenter = null;
+document.getElementById('geoGo').addEventListener('click', function(){
+  var q = document.getElementById('geoQ').value;
+  apiPost('/intelligence/maps/geocode', { q: q }).then(function(d){
+    if (d.results && d.results.length) lastCenter = d.results[0].center;
+    document.getElementById('geoOut').innerHTML = d.results && d.results.length ? d.results.map(function(r){ return '<div class="kv"><span>' + esc(r.place) + '</span><span class="meta">' + esc(r.center.join(', ')) + '</span></div>'; }).join('') : '<p class="meta">No matches.</p>';
+    if (lastCenter) {
+      apiPost('/intelligence/maps/directions', { from: lastCenter, to: [-80.1373, 26.1224] }).then(function(dd){
+        document.getElementById('dirOut').innerHTML = '<p class="meta">Drive to the Fort Lauderdale area: ' + Math.round(dd.distanceMeters / 1609.34) + ' mi · ' + Math.round(dd.durationSeconds / 60) + ' min (' + esc(dd.summary || 'route') + ')</p>';
+      }).catch(function(e){ document.getElementById('dirOut').innerHTML = '<p class="meta">' + esc(e.message) + '</p>'; });
+    }
+  }).catch(function(e){ document.getElementById('geoOut').innerHTML = '<div class="err">' + esc(e.message) + '</div>'; });
+});
+
+loadHealth().catch(function(){});
+Promise.all([loadSummary(), loadConnections(), loadCatalog(), loadCards(), loadRecs(), loadPredict(), loadBoard(), loadTools()]).catch(needStaff);
+document.getElementById('note').textContent = 'INFODEX Console · PT-848 + PT-856 · System Map Area 175 · Data: live Service OS API. OWNER-tier tools never execute from this layer.';
+</script>
+</body></html>
