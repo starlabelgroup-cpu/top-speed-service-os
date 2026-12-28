@@ -48,9 +48,41 @@ export function summarizeTraffic(rows, now = new Date()) {
   const pageviews = rows.filter((r) => r.type === 'traffic.pageview' && inWindow(r));
   const interactions = rows.filter((r) => r.type === 'traffic.interaction' && inWindow(r));
   const details = (r) => (r && typeof r.details === 'object' && r.details) || {};
+  // Florida-only reporting (Ramone's standing rule): Florida is the
+  // headline; everything else is counted separately as excluded, and
+  // events with no geo signal are labelled unknown — never silently
+  // folded into Florida.
+  const isFlorida = (r) => {
+    const d = details(r);
+    return d.country === 'US' && d.region === 'FL';
+  };
+  const hasGeo = (r) => Boolean(details(r).country);
+  const flPv = pageviews.filter(isFlorida);
+  const flIx = interactions.filter(isFlorida);
   return {
     window: { from: days[0], to: days[days.length - 1], days: WINDOW_DAYS },
     totals: { pageviews: pageviews.length, interactions: interactions.length },
+    florida: {
+      pageviews: flPv.length,
+      interactions: flIx.length,
+      byDay: days.map((date) => ({
+        date,
+        pageviews: flPv.filter((r) => dayKey(r.at || r.createdAt) === date).length,
+        interactions: flIx.filter((r) => dayKey(r.at || r.createdAt) === date).length,
+      })),
+      topPages: groupCounts(flPv, (r) => details(r).page),
+      topCities: groupCounts(flPv, (r) => details(r).city),
+    },
+    excluded: {
+      pageviews: pageviews.filter((r) => hasGeo(r) && !isFlorida(r)).length,
+      interactions: interactions.filter((r) => hasGeo(r) && !isFlorida(r)).length,
+      byCountry: groupCounts(pageviews.filter((r) => hasGeo(r) && !isFlorida(r)), (r) => details(r).country),
+      byCity: groupCounts(pageviews.filter((r) => hasGeo(r) && !isFlorida(r)), (r) => details(r).city),
+    },
+    unknownGeo: {
+      pageviews: pageviews.filter((r) => !hasGeo(r)).length,
+      interactions: interactions.filter((r) => !hasGeo(r)).length,
+    },
     byDay: days.map((date) => ({
       date,
       pageviews: pageviews.filter((r) => dayKey(r.at || r.createdAt) === date).length,

@@ -53,11 +53,22 @@ router.post('/traffic/event', async (req, res) => {
       }
       details.action = action;
     }
+    // Florida-only rule (Ramone, standing since 2026-12-11): the
+    // visitor's geography is read from the Vercel edge headers on
+    // THIS request — server-side, no third-party geo service, no
+    // client fingerprinting — so the readout can count Florida
+    // traffic as the headline and hold everything else apart.
+    const country = clean(req.headers['x-vercel-ip-country'], 8);
+    if (country) details.country = country;
+    const region = clean(req.headers['x-vercel-ip-country-region'], 16);
+    if (region) details.region = region;
+    const city = clean(req.headers['x-vercel-ip-city'], 80);
+    if (city) details.city = city;
     const event = await appendEvent(
       kind === 'pageview' ? 'traffic.pageview' : 'traffic.interaction',
       { source: host || 'web', details },
     );
-    return res.status(202).json({ ok: true, id: event.id });
+    return res.status(202).json({ ok: true, id: event.id, country, region });
   } catch (error) {
     console.error('traffic event failed:', error);
     return res.status(500).json({ error: 'Traffic event failed' });
