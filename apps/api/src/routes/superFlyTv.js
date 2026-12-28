@@ -25,7 +25,7 @@
 import { Router } from 'express';
 import { authenticate, requireCompany, requireRole } from '../middleware/auth.js';
 import { SUPER_FLY_ADS } from '../data/superFlyAds.js';
-import { SUPER_FLY_FILMS } from '../assets/superFlyFilms.js';
+import { SUPER_FLY_FILMS } from '../assets/superFlyFilmsAll.js';
 
 const router = Router();
 const STAFF_ROLES = ['COMPANY_OWNER', 'ADMIN', 'MANAGER', 'DISPATCHER', 'CSR', 'TECH'];
@@ -44,17 +44,26 @@ const CHANNELS = [
 // Published 24-hour rundown for Fly TV One (linear only; start hours EST).
 const RUNDOWN = [
   { h: 0, t: 'Super Fly Video', d: 'Overnight programming on the Super Fly network.', film: 'ident.mp4' },
+  { h: 1, t: 'Top Speed Anthem', d: 'The Top Speed Appliance anthem — everything for appliances, everything connected.', film: 'promo-anthem.mp4' },
   { h: 2, t: 'Fly Home: Appliance Care Basics', d: 'Keep your appliances running — care tips from Top Speed Appliance.', film: 'care-basics.mp4' },
   { h: 4, t: 'Super Fly Video', d: 'Overnight programming on the Super Fly network.', film: 'ident.mp4' },
+  { h: 5, t: 'Top Speed Service Area: 65 Cities', d: 'Sixty-five South Florida cities, one Top Speed standard.', film: 'service-area.mp4' },
   { h: 6, t: 'Good Morning Top Speed', d: 'Start the day with Top Speed — services, offers and know-how.', film: 'morning.mp4' },
   { h: 8, t: 'Top Speed Service Show', d: 'Refrigerator, washer, dryer and oven repair know-how. $99 diagnostic credited toward $210 flat labor.', film: 'service-show.mp4' },
+  { h: 9, t: 'Demo: Fridge Not Cooling', d: 'Demonstration — how a Top Speed technician tracks down a warm refrigerator: coils, fan, sensors.', film: 'demo-fridge.mp4' },
   { h: 10, t: 'Fly Home: Refrigerator & Ice Maker', d: 'Fridge and ice maker problems explained — and how Top Speed fixes them.', film: 'fridge-ice.mp4' },
+  { h: 11, t: 'Fly Home: 10-Minute Appliance Care', d: 'Maintenance tutorial — ten minutes a month keeps appliances alive longer.', film: 'tutorial-care.mp4' },
   { h: 12, t: 'Top Speed Service Show', d: 'Midday repair programming from Top Speed Appliance. Book Mon–Fri 8am–7pm at (844) 460-7038.', film: 'service-show.mp4' },
+  { h: 13, t: 'How Top Speed Pricing Works', d: 'Educational — the $99 credited diagnostic, $210 flat labor, and parts quoted in writing.', film: 'edu-pricing.mp4' },
   { h: 14, t: 'Fly Home: Washer & Dryer', d: 'Washer and dryer repair know-how from the Top Speed team.', film: 'washer-dryer.mp4' },
+  { h: 15, t: 'Before & After: Range Restoration', d: 'Demonstration — a dead-igniter range restored, backed by the 90-day parts and labor warranty.', film: 'before-after.mp4' },
   { h: 16, t: 'Top Speed Service Show', d: 'Afternoon repair programming — book service at topspeedserviceos.com/book.', film: 'service-show.mp4' },
+  { h: 17, t: 'Meet the Top Speed Team', d: 'Technician introductions — field pros, network pros, commercial specialists and the service center.', film: 'meet-the-team.mp4' },
   { h: 18, t: 'Fly Entertainment: Prime Time', d: 'Evening entertainment on Fly TV One.', film: 'ident.mp4' },
+  { h: 19, t: 'Product Demo: French-Door Refrigerator', d: 'Product demonstration — twin cooling, door-in-door and smart diagnostics explained.', film: 'product-demo.mp4' },
   { h: 20, t: 'Engaged Overdrive TV', d: 'Overdrive programming on the Super Fly network.', film: 'overdrive' },
   { h: 22, t: 'Fly Music: Night Session', d: 'Music programming to close the day on Fly TV One.', film: 'ident.mp4' },
+  { h: 23, t: 'Top Speed Commercial', d: 'Commercial appliance service for restaurants, laundromats, hotels and property portfolios.', film: 'commercial.mp4' },
 ];
 
 // The Overdrive block cycles the six published Overdrive films (10s each).
