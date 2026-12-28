@@ -85,6 +85,7 @@ import campaignEngineRouter from './routes/campaignEngine.js';
 import pepperOpsRouter from './routes/pepperOps.js';
 import turboSearchRouter from './routes/turboSearch.js';
 import turboAiIntegrationRouter from './routes/turboAiIntegration.js';
+import consentRegistryRouter from './routes/consentRegistry.js';
 import turboFindRouter from './routes/turboFind.js';
 import megaMapReviewsRouter from './routes/megaMapReviews.js';
 import jobsOsRouter from './routes/jobsOs.js';
@@ -566,6 +567,7 @@ app.use('/api/v1', campaignEngineRouter);
 app.use('/api/v1', pepperOpsRouter);
 app.use('/api/v1', turboSearchRouter);
 app.use('/api/v1', turboAiIntegrationRouter);
+app.use('/api/v1', consentRegistryRouter);
 app.use('/api/v1', turboFindRouter);
 app.use('/api/v1', megaMapReviewsRouter);
 // Jobs OS apply (2026-12-11): public POST /jobs/apply + staff

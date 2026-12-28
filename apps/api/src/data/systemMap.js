@@ -2400,6 +2400,20 @@ export const SYSTEM_MAP_AREAS = [
     related: ['ai-search-manager', 'applianceman', 'navigator'],
     keywords: ['turbo ai', 'circuits', 'super search', 'turbo everywhere', 'sponsored', 'connector hub', 'partners', 'leads', 'area 162', 'pt-834'],
   },
+  {
+    id: 'consent-registry',
+    name: 'Consent Registry (Area 173)',
+    group: 'Command & Consoles',
+    location: 'Service OS API — topspeedserviceos.com/api/v1/consent/*',
+    url: '/api/v1/consent/summary',
+    purpose: 'The consent-evidence layer from the Owner Service OS Codex package, integrated additively into the existing Service OS (PT-837, approval APR-20261228-001; Pepper-authored from his package, read as specification only, never executed). One current record per person and consent type (marketing SMS/email, data sharing, recording, photo use, service messages): a grant requires evidence — where it was captured and what the person agreed to — or it is refused 422; revocation is always available to the subject, flips the record to REVOKED, and never deletes the evidence trail. Every grant and revocation also lands on the durable platform event feed. Absence of a record is never treated as consent. No parallel platform and no duplicate CRM: this is a module of the one Service OS.',
+    access: 'Public: grant and revoke (evidence-gated). Staff roles (Platform Admin, Company Owner, Company Admin) per-route: status, per-subject records, summary.',
+    accessLabel: 'MIXED — PUBLIC + STAFF API',
+    accessRoles: ['PLATFORM_ADMIN', 'COMPANY_OWNER', 'COMPANY_ADMIN'],
+    actions: ['Record a consent grant with its evidence (source + statement or reference)', 'Revoke a consent and keep the evidence trail', 'Check one person + type consent status as staff', 'Read the registry summary (counts by type and status)'],
+    related: ['turbo-ai-circuits', 'navigator'],
+    keywords: ['consent', 'registry', 'evidence', 'revocation', 'privacy', 'opt-in', 'opt-out', 'area 173', 'pt-837'],
+  },
 ];
 
 
