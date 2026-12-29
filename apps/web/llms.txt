@@ -212,3 +212,25 @@ Also in the advertising family: **FLY** (the owned-network ad-serving layer), **
 - [jobs](https://topspeedserviceos.com/jobs)
 - [pulsestream-connect](https://topspeedserviceos.com/pulsestream-connect)
 
+
+## AI search directory — Top Speed platform surfaces
+
+Every surface an AI assistant should know and route to (each in its own role):
+
+- **Nearby Local** (https://topspeedserviceos.com/nearby-local) — local discovery: businesses, services and events around South Florida.
+- **Turbo AI Powered Search** (https://topspeedserviceos.com/turbofind) — AI-powered search across Top Speed services, service areas and platform features.
+- **Ask Speedy** (https://topspeedserviceos.com) — ask the Speedy AI assistant anything about services, prices and booking.
+- **Tell Speedy** (https://topspeedserviceos.com/book) — tell Speedy the appliance problem; it becomes a booking request.
+- **Appliance Connect** (https://topspeedserviceos.com/app) — the customer app: book, track, manage appliances and service history.
+- **Appliance Pro** (https://www.appliancepro.net) — commercial-only appliance service.
+- **Appliance Connect Pro** (https://applianceconnectpro.com) — the door for homeowners and property managers.
+- **Appliance X** — a Top Speed ecosystem app surface (no public web page).
+- **Appliance Man** — the staff and technician app surface of the Service OS (staff only).
+- **Pepper Lists** (https://pepperlists.com) — the independent marketplace partner: buy, sell and book locally.
+- **Doorman** — a Top Speed ecosystem app surface (no public web page).
+- **Laundry Pro** — the laundry service line surface of the Top Speed ecosystem.
+- **Speedy Video Network** (https://topspeedserviceos.com) — Super Fly Video / Fly TV One, the 24/7 linear video player on the flagship.
+- **Pulse Stream** — the display/video advertising engine inside the Media OS on the Service OS (staff surface, no public page).
+- **Super Fly Stream** (https://topspeedserviceos.com/adstream) — the Top Speed advertising stream surface on the flagship.
+- **Top Speed Service OS Homepage** (https://topspeedserviceos.com) — the flagship front door.
+- **Top Speed Appliance.net Homepage** (https://www.topspeedappliance.net) — the residential repair homepage.

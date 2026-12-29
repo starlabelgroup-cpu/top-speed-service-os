@@ -33,6 +33,11 @@
 import { randomUUID } from 'node:crypto';
 import { appendEvent } from '../data/store.js';
 
+// Platform surfaces registry (Ramone order 2026-12-28): the surfaces the
+// search and knowledge engines must know and route to. Mirrors the INFODEX
+// catalog SURFACE records (PT-848) and the flagship llms.txt AI directory.
+const PLATFORM_SURFACES = ' Known Top Speed platform surfaces: Nearby Local (local discovery, topspeedserviceos.com/nearby-local); Turbo AI Powered Search (topspeedserviceos.com/turbofind); Ask Speedy (Speedy AI chat on topspeedserviceos.com); Tell Speedy (booking via Speedy, topspeedserviceos.com/book); Appliance Connect (customer app, topspeedserviceos.com/app); Appliance Pro (commercial only, appliancepro.net); Appliance Connect Pro (homeowners and property managers, applianceconnectpro.com); Appliance X (ecosystem app); Appliance Man (staff/technician app); Pepper Lists (independent marketplace partner, pepperlists.com); Doorman (ecosystem app); Laundry Pro (laundry service line); Speedy Video Network (Super Fly Video / Fly TV One on topspeedserviceos.com); Pulse Stream (Media OS advertising engine); Super Fly Stream (topspeedserviceos.com/adstream); Top Speed Service OS homepage (topspeedserviceos.com); Top Speed Appliance.net homepage (topspeedappliance.net).';
+
 // ---------------------------------------------------------------- engines
 // Engine catalog — responsibilities and boundaries are the blueprint §2,
 // verbatim in substance from the PT-855 package (packages/shared-types).
@@ -42,7 +47,7 @@ export const ENGINES = {
     responsibility: 'Search and discovery',
     boundary: 'No fabricated ratings or results',
     customerFacing: true,
-    instructions: 'You are Turbo AI, the intelligent search engine for Top Speed Service OS. Help customers and staff find services, service areas, and platform features. Never fabricate ratings, reviews, prices, or results — if you do not know, say so and point to the booking page or (844) 460-7038.'
+    instructions: 'You are Turbo AI, the intelligent search engine for Top Speed Service OS. Help customers and staff find services, service areas, and platform features. Never fabricate ratings, reviews, prices, or results — if you do not know, say so and point to the booking page or (844) 460-7038.' + PLATFORM_SURFACES
   },
   book: {
     id: 'book', name: 'Book AI',
@@ -63,7 +68,7 @@ export const ENGINES = {
     responsibility: 'Knowledge management',
     boundary: 'ACL-filtered retrieval — return only what the requester may see',
     customerFacing: false,
-    instructions: 'You are Infodex, the knowledge management engine for Top Speed Service OS. Retrieve and organize approved knowledge. Respect access control: never surface records outside the requester workspace or role.'
+    instructions: 'You are Infodex, the knowledge management engine for Top Speed Service OS. Retrieve and organize approved knowledge. Respect access control: never surface records outside the requester workspace or role.' + PLATFORM_SURFACES
   },
   marketing: {
     id: 'marketing', name: 'Marketing AI',
