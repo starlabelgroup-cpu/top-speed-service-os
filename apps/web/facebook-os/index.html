@@ -128,6 +128,10 @@ footer strong{color:#fff}
     <div class="panel">
       <h2>Stream queue — every post, every status</h2>
       <p class="note">The streaming feed of posts for the Page. A post becomes <b>Posted</b> only when its real Facebook URL is recorded — open a post to move it through its lifecycle.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">
+        <input id="streamSearch" type="search" placeholder="Search the queue by title…" style="flex:1;min-width:200px;">
+        <select id="streamStatus"><option value="">All statuses</option><option>DRAFT</option><option>PENDING_APPROVAL</option><option>SCHEDULED</option><option>POSTED</option><option>REJECTED</option><option>ARCHIVED</option></select>
+      </div>
       <div id="streamBody"></div>
     </div>
 
@@ -400,14 +404,24 @@ function postRow(p){
   POSTS[p.id]=p;
   return '<tr><td><b>'+esc(p.title)+'</b><br><span style="color:var(--muted);font-size:13px;">'+esc(fmtLabel(p.format))+(p.seriesWeek?' · '+esc(p.seriesKey||'')+' wk '+p.seriesWeek:'')+'</span></td><td>'+statusTag(p.status)+'</td><td>'+(p.scheduledFor?esc(when(p.scheduledFor)):'—')+'</td><td>'+(p.postedAt?esc(when(p.postedAt)):'—')+'</td><td>'+(p.facebookUrl?'<a href="'+esc(p.facebookUrl)+'" target="_blank" rel="noopener">Facebook post</a>':'—')+'</td><td><button class="btn ghost small" type="button" onclick="openPost(\''+p.id+'\')">Open</button></td></tr>';
 }
+var STREAM_ROWS=[];
+function renderStream(){
+  var q=((document.getElementById('streamSearch')||{}).value||'').toLowerCase();
+  var st=(document.getElementById('streamStatus')||{}).value||'';
+  var rows=STREAM_ROWS.filter(function(p){ return (!st||p.status===st)&&(!q||(p.title||'').toLowerCase().indexOf(q)>-1); });
+  var el=document.getElementById('streamBody');
+  if(!rows.length){ el.innerHTML='<div class="empty">No posts match the current search/filter. Clear them to see the whole queue.</div>'; return; }
+  el.innerHTML='<div style="overflow-x:auto;"><table><thead><tr><th>Post</th><th>Status</th><th>Scheduled</th><th>Posted</th><th>Link</th><th></th></tr></thead><tbody>'+rows.map(postRow).join('')+'</tbody></table></div><p class="note">Showing '+rows.length+' of '+STREAM_ROWS.length+' posts.</p>';
+}
 function loadStream(){
-  apiFetch('/facebook-os/stream?limit=200').then(function(j){
-    var rows=j.data||[];
-    var el=document.getElementById('streamBody');
-    if(!rows.length){ el.innerHTML='<div class="empty">The queue is empty. The weekly Top Speed Posts by Pepper production registers drafts here, and the New stream post form above adds one-offs.</div>'; return; }
-    el.innerHTML='<table><thead><tr><th>Post</th><th>Status</th><th>Scheduled</th><th>Posted</th><th>Link</th><th></th></tr></thead><tbody>'+rows.map(postRow).join('')+'</tbody></table>';
+  apiFetch('/facebook-os/stream?limit=500').then(function(j){
+    STREAM_ROWS=j.data||[];
+    if(!STREAM_ROWS.length){ document.getElementById('streamBody').innerHTML='<div class="empty">The queue is empty. The weekly Top Speed Posts by Pepper production registers drafts here, and the New stream post form above adds one-offs.</div>'; return; }
+    renderStream();
   }).catch(function(e){ document.getElementById('streamBody').innerHTML='<div class="empty">Could not load the stream: '+esc(e.message)+'</div>'; });
 }
+document.getElementById('streamSearch').addEventListener('input',renderStream);
+document.getElementById('streamStatus').addEventListener('change',renderStream);
 
 function loadSeries(){
   apiFetch('/facebook-os/series').then(function(j){
