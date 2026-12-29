@@ -36,6 +36,7 @@ import {
   transitionStreamPost,
 } from '../services/facebookOs.js';
 import { ingestCityPosts } from '../services/cityPosts.js';
+import { appendEvent } from '../data/store.js';
 import { claimCheckError, findClaimViolations } from '../services/claimCheck.js';
 
 /**
@@ -268,10 +269,38 @@ router.patch('/facebook-os/stream/:id', ...facebookOsStaff, async (req, res, nex
     const existing = await facebookOsPostsRepo.findById(req.params.id);
     if (!existing) return res.status(404).json({ error: 'Stream post not found', code: 'POST_NOT_FOUND' });
     if (existing.status === 'POSTED') {
-      return res.status(409).json({
-        error: 'A POSTED record is the Page\'s history — it cannot be edited, only archived',
-        code: 'POSTED_IMMUTABLE',
+      // Owner copy correction (PT-865, Ramone's order 2026-12-28,
+      // APR-20261228-034): a POSTED record stays immutable for
+      // everyone — except that the COMPANY_OWNER may correct the
+      // copy field alone, and only the copy field, with the
+      // correction logged (before/after) in the platform event
+      // feed. Title, status, schedule and the Facebook URL can
+      // never be changed on a POSTED record, by anyone.
+      const bodyKeys = Object.keys(req.body || {});
+      const isOwner = (req.user.roles || []).includes(ROLES.COMPANY_OWNER);
+      const copyOnly = bodyKeys.length === 1 && bodyKeys[0] === 'copy'
+        && typeof req.body.copy === 'string' && req.body.copy.trim().length > 0;
+      if (!(isOwner && copyOnly)) {
+        return res.status(409).json({
+          error: 'A POSTED record is the Page\'s history — it cannot be edited, only archived',
+          code: 'POSTED_IMMUTABLE',
+        });
+      }
+      const correctionViolations = findClaimViolations([
+        ['title', existing.title],
+        ['copy', req.body.copy],
+      ]);
+      if (correctionViolations.length) throw claimCheckError(correctionViolations);
+      const before = existing.copy;
+      const corrected = await facebookOsPostsRepo.update(req.params.id, { copy: req.body.copy }, req.user.id);
+      await appendEvent('FACEBOOK_OS_POSTED_COPY_CORRECTION', {
+        source: 'facebook-os',
+        actor: req.user.id,
+        entityType: 'facebookStreamPost',
+        entityId: req.params.id,
+        details: { title: existing.title, before, after: req.body.copy },
       });
+      return res.json({ data: corrected });
     }
     // Claim-check gate (Flywheel Item 6): edited copy passes the
     // same gate as newly created queue posts.

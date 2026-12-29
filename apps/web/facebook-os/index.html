@@ -536,6 +536,7 @@ function openPost(id){
     act+='<button class="btn blue small" type="button" onclick="pmPosted(\''+id+'\')">Record as Posted</button> '+btn('DRAFT','Back to draft')+' '+btn('ARCHIVED','Archive');
   }
   if(p.status==='POSTED'){
+    act+='<div style="margin:10px 0;"><button class="btn ghost small" type="button" onclick="pmShowCorrect(\''+id+'\')">Edit copy (owner correction)</button><div id="pmCorrectBox" style="display:none;margin-top:8px;"><label for="pmCopyEdit">Corrected copy — owner only; the correction is logged with before/after</label><textarea id="pmCopyEdit" rows="6" style="width:100%;">'+esc(p.copy||'')+'</textarea><div style="margin-top:6px;"><button class="btn blue small" type="button" onclick="pmCorrectCopy(\''+id+'\')">Save correction</button></div></div></div>';
     act+='<div style="margin:10px 0;"><label for="pmSurface">Syndicate to surface</label><select id="pmSurface"><option value="flagship-home">Flagship homepage</option><option value="city-pages">City pages</option><option value="customer-app">Customer app</option><option value="pepper-lists">Pepper Lists</option><option value="topspeedappliance-net">topspeedappliance.net</option><option value="topspeedapplianceservice-com">topspeedapplianceservice.com</option><option value="browardapplianceservice-com">browardapplianceservice.com</option><option value="totalhomeappliance-com">totalhomeappliance.com</option><option value="appliancepro-net">appliancepro.net</option><option value="ads-os-app">Ads OS app</option></select></div>';
     act+='<button class="btn blue small" type="button" onclick="pmSyndicate(\''+id+'\')">Mark carried LIVE</button> '+btn('ARCHIVED','Archive');
   }
@@ -556,6 +557,11 @@ function pmPosted(id){
   var v=document.getElementById('pmFbUrl').value.trim();
   if(!v){ pmFail(new Error('Paste the real Facebook post URL first — Posted exists only with it.')); return; }
   transition(id,'POSTED',{facebookUrl:v}).then(pmDone).catch(pmFail);
+}
+function pmShowCorrect(id){ var b=document.getElementById('pmCorrectBox'); if(b) b.style.display='block'; }
+function pmCorrectCopy(id){
+  var v=document.getElementById('pmCopyEdit').value;
+  apiFetch('/facebook-os/stream/'+id,{method:'PATCH',body:JSON.stringify({copy:v})}).then(pmDone).catch(pmFail);
 }
 function pmSyndicate(id){
   var p=POSTS[id]; var surface=document.getElementById('pmSurface').value;
