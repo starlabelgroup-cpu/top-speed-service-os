@@ -88,6 +88,7 @@ import turboAiIntegrationRouter from './routes/turboAiIntegration.js';
 import consentRegistryRouter from './routes/consentRegistry.js';
 import aiGatewayRouter from './routes/aiGateway.js';
 import intelligenceNetworkRouter from './routes/intelligenceNetwork.js';
+import mediaOsCompleteRouter from './routes/mediaOsComplete.js';
 import nearbyReceiverRouter from './routes/nearbyReceiver.js';
 import turboFindRouter from './routes/turboFind.js';
 import megaMapReviewsRouter from './routes/megaMapReviews.js';
@@ -577,6 +578,7 @@ app.use('/api/v1', consentRegistryRouter);
 app.use('/api/v1', nearbyReceiverRouter);
 app.use('/api/v1', aiGatewayRouter);
 app.use('/api/v1', intelligenceNetworkRouter);
+app.use('/api/v1', mediaOsCompleteRouter);
 app.use('/api/v1', turboFindRouter);
 app.use('/api/v1', megaMapReviewsRouter);
 // Jobs OS apply (2026-12-11): public POST /jobs/apply + staff

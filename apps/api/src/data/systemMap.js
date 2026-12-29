@@ -2442,6 +2442,20 @@ export const SYSTEM_MAP_AREAS = [
     related: ['ai-gateway', 'consent-registry', 'navigator'],
     keywords: ['intelligence network', 'infodex', 'dispatcher board', 'dispatch', 'agent tools', 'evidence', 'insights', 'recommendations', 'forecast', 'area 175', 'pt-848', 'pt-856'],
   },
+  {
+    id: 'media-os',
+    name: 'Top Speed Media OS (Area 176)',
+    group: 'Marketing, Media & Ads',
+    location: 'Service OS API — topspeedserviceos.com/api/v1/media-os-complete/*',
+    url: '/api/v1/media-os-complete/health',
+    purpose: 'The Top Speed Media OS (PT-861, Pepper-authored from the Master Blueprint + Complete Blueprint; core approved APR-20261228-021, COMPLETE upgrade APR-20261228-023, deployed onto the Service OS ahead of the PT-776 queue under APR-20261228-028) running inside the Service OS under the /media-os-complete prefix — beside, never over, the Phase 1 Media OS API (2026-11-13 blueprint) that already serves /media-os/* for the /media console on the in-memory working store with appendEvent write-through. Fly Media Cloud registry: sixteen registered films (FLY-VID ids — the seven originals plus the nine PT-860 films), four channels, playlists, screens and distribution jobs, with the Rights engine enforcing takedowns (a taken-down asset leaves the stream and refuses distribution). Super Fly player config and stream descriptors. Pulse Stream ad decisioning: placement and publisher-site verification, campaign status/schedule/budget/frequency/consent gates, approved-creative requirement, house demand serving with every fill labelled Advertisement, and external demand (Google Ad Manager, External Providers A/B/C) honestly NOT_CONFIGURED. Event tracking deduplicates by event id, flags velocity abuse, and accrues spend and the publisher revenue split ONLY on verified impressions. The ad server runs advertisers, campaigns (a campaign cannot go ACTIVE without an APPROVED creative), creative review, placements, and publisher site verification by token. The COMPLETE layer adds the universal content registry (FLY-CNT ids) with the editorial lifecycle DRAFT to IN_REVIEW to APPROVED to PUBLISHED, corrections and versioning, and archive; approval enforces the five-flag checklist, NEWS separation of duties (approver differs from author), sponsored-disclosure and rights-CLEARED gates at both approval and distribution; the twelve-brand registry with distribution enabled only for the eight owned Top Speed family brands (FreshRoute, LinkAI, Nearby Local and SalonExpress stay DISABLED — no automatic distribution to unrelated brands); syndication with idempotency keys and receipts; publications (SpeedPress), creators, newsletters (Top Speed Insider), brand feeds in the section-25 card schema, KPI counts (registry facts, never estimates) and a full audit log whose actor is the OS session.',
+    access: 'Staff roles per-route (Platform Admin, Company Owner, Company Admin, Dispatcher) for every registry, decisioning, ad-server and content route. Health is public (status only). No customer access.',
+    accessLabel: 'STAFF API (+ PUBLIC HEALTH)',
+    accessRoles: ['PLATFORM_ADMIN', 'COMPANY_OWNER', 'COMPANY_ADMIN', 'DISPATCHER'],
+    actions: ['Read the media health: provider states and the registry summary', 'Register, search and take down media assets (FLY-VID registry) and manage channels, playlists and screens', 'Run a Pulse ad decision or record a tracking event (verified impressions accrue spend and publisher share)', 'Manage advertisers, campaigns, creative review and placements; verify a publisher site by its token', 'Run the content lifecycle: create, submit for review, approve against the checklist gates, publish, derive, correct and archive', 'Distribute approved content to distribution-enabled brands (idempotent, receipted) and read brand feeds, KPIs, the audit log and the platform overview'],
+    related: ['intelligence-network', 'ai-gateway', 'navigator'],
+    keywords: ['media os', 'super fly stream', 'fly video', 'pulse stream', 'ad server', 'fly vid', 'content registry', 'syndication', 'brands', 'speedpress', 'area 176', 'pt-861'],
+  },
 ];
 
 
