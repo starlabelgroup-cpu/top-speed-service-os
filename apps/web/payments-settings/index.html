@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/shared/front-door.js" data-mode="signin"></script><style>.fxi{width:1.12em;height:1.12em;vertical-align:-.16em;flex:none;filter:drop-shadow(0 0 2.5px rgba(18,128,255,.45))}</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payments Settings (Owner) — Top Speed Service OS</title>
+<meta name="description" content="Owner-only payments settings for the Top Speed Service OS: the marketplace Connect fee, Connect activation state and gift card denominations. Setting a fee never activates payments.">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#071d47">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<style>
+:root{--navy:#051739;--navy2:#071d47;--blue:#0a5fe0;--red:#c8111a;--light:#e3ebf6;--ink:#12233d;--muted:#44546c;--green:#0f7a3d;--line:#bccfec}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,Arial,Helvetica,sans-serif;color:var(--ink);background:#eef3fa}
+a{text-decoration:none}
+header{background:var(--navy);color:#fff;display:flex;align-items:center;gap:16px;padding:12px 28px;flex-wrap:wrap}
+header nav{margin-left:auto;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header nav a{color:#cfe0f5;font-size:15px}
+.btn{background:var(--red);color:#fff;padding:11px 20px;border-radius:8px;font-weight:700;display:inline-block;border:none;cursor:pointer;font-size:15px;font-family:inherit}
+.btn.blue{background:var(--blue)}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid #a9c2e2}
+.btn.small{padding:7px 12px;font-size:13.5px;border-radius:7px}
+.wrap{max-width:900px;margin:0 auto;padding:26px 20px 54px}
+h1{font-size:30px;color:var(--navy)}
+.sub{color:var(--muted);margin:6px 0 20px;line-height:1.55;max-width:820px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px}
+.panel h2{font-size:20px;color:var(--navy);margin-bottom:6px}
+.panel p.note{color:var(--muted);font-size:14.5px;line-height:1.55}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat small{display:block;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.stat b{font-family:'Space Mono',monospace;font-size:21px;color:var(--navy)}
+.tag{display:inline-block;background:#dcebfd;color:var(--navy2);font-weight:800;font-size:11.5px;border-radius:99px;padding:3px 9px}
+.tag.green{background:#dcf2e4;color:#0b5c2d}
+.tag.red{background:#fde3e3;color:#8c1216}
+.tag.amber{background:#fdf0d5;color:#7a5200}
+label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:12px 0 5px}
+input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;font-family:inherit}
+.msg{margin-top:12px;font-size:14.5px;line-height:1.5}
+.msg.err{color:#8c1216}
+.msg.ok{color:#0b5c2d}
+</style>
+</head>
+<body>
+<header>
+  <b style="font-size:17px;">Top Speed Service OS</b>
+  <nav>
+    <a href="/finance">Finance</a>
+    <a href="/manager">Manager</a>
+    <a href="/navigator">Workstation</a>
+    <a href="/portal">Portal</a>
+  </nav>
+</header>
+<div class="wrap">
+  <h1>Payments Settings — Owner</h1>
+  <p class="sub">The platform payments settings behind the marketplace Connect rails (Pepper Lists protected payments) and gift cards. This page is owner-only: it loads and saves through the owner settings route, and it works only in a COMPANY_OWNER or PLATFORM_ADMIN session. <b>Setting the fee does not activate payments</b> — Connect stays off, and sellers still complete Stripe onboarding, until the owner flips activation as its own step.</p>
+
+  <div class="stats">
+    <div class="stat"><small>Connect payments</small><b id="stEnabled">…</b></div>
+    <div class="stat"><small>Connect fee</small><b id="stFee">…</b></div>
+    <div class="stat"><small>Fee configured</small><b id="stFeeSet">…</b></div>
+    <div class="stat"><small>Last updated</small><b id="stUpdated" style="font-size:15px;">…</b></div>
+  </div>
+
+  <div class="panel">
+    <h2>Marketplace Connect fee</h2>
+    <p class="note">The platform fee taken on a completed marketplace sale, in percent. The adopted fee is <b>3%</b> (300 bps) with the $0.50 minimum already coded in the fee calculation. Saving writes only the fee — it never switches Connect on.</p>
+    <label for="feePct">Connect fee (percent)</label>
+    <input id="feePct" type="number" min="0" max="30" step="0.01" value="3.00">
+    <div style="margin-top:14px;"><button class="btn blue" type="button" id="saveFeeBtn">Save fee</button></div>
+    <p class="msg" id="feeMsg"></p>
+  </div>
+
+  <div class="panel">
+    <h2>Gift card denominations</h2>
+    <p class="note" id="denomsBody">Loading…</p>
+  </div>
+
+  <div class="panel">
+    <h2>How this fits together</h2>
+    <p class="note">Checkout refuses honestly until every piece is in place: no owner-set fee → “pricing not set”; Connect off → “protected payments coming”. The public status of the rails is at <span style="font-family:'Space Mono',monospace;">/api/v1/pepper-lists/protected-payments/status</span> — it reports whether a fee is configured without exposing the settings themselves.</p>
+  </div>
+</div>
+<script>
+var API='/api/v1';
+function tok(){ try{ return localStorage.getItem('tsos_token')||''; }catch(e){ return ''; } }
+function esc(t){ return String(t==null?'':t).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function when(iso){ if(!iso) return '—'; try{ return new Date(iso).toLocaleString(); }catch(e){ return iso; } }
+function sessionExpired(){
+  try { if (window.TSOSVault && TSOSVault.expireActive) TSOSVault.expireActive(); } catch(e){}
+  try { localStorage.removeItem('tsos_token'); }catch(e){}
+  location.reload();
+}
+function apiFetch(path,opts){
+  opts=opts||{}; opts.headers=Object.assign({'Content-Type':'application/json','Authorization':'Bearer '+tok()},opts.headers||{});
+  return fetch(API+path,opts).then(function(r){ if(r.status===401){ sessionExpired(); throw new Error('session expired'); } return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok) throw new Error(j.error||('Request failed ('+r.status+')')); return j; }); });
+}
+function render(s){
+  document.getElementById('stEnabled').innerHTML = s.connectEnabled ? '<span class="tag green">ON</span>' : '<span class="tag red">OFF</span>';
+  document.getElementById('stFee').textContent = (s.connectFeeBps==null) ? 'Not set' : (s.connectFeeBps/100).toFixed(2)+'% ('+s.connectFeeBps+' bps)';
+  document.getElementById('stFeeSet').innerHTML = (s.connectFeeBps==null) ? '<span class="tag amber">NO</span>' : '<span class="tag green">YES</span>';
+  document.getElementById('stUpdated').textContent = when(s.updatedAt);
+  if(s.connectFeeBps!=null) document.getElementById('feePct').value=(s.connectFeeBps/100).toFixed(2);
+  var d=s.giftCardDenominationsCents||[];
+  document.getElementById('denomsBody').textContent = d.length ? ('On sale: '+d.map(function(c){ return '$'+(c/100).toFixed(2); }).join(', ')+'.') : 'No denominations are on sale. Gift card purchase stays off until the owner sets denominations.';
+}
+function loadSettings(){
+  apiFetch('/admin/payments/settings').then(function(j){ render((j.data||{}).settings||{}); })
+  .catch(function(e){
+    document.getElementById('stEnabled').textContent='—';
+    document.getElementById('stFee').textContent='—';
+    document.getElementById('stFeeSet').textContent='—';
+    document.getElementById('stUpdated').textContent='—';
+    var m=document.getElementById('feeMsg'); m.className='msg err';
+    m.textContent='Could not load the payments settings: '+e.message+'. This page needs an owner (COMPANY_OWNER) session — sign in as the owner and reload.';
+    document.getElementById('denomsBody').textContent='Unavailable without an owner session.';
+  });
+}
+document.getElementById('saveFeeBtn').addEventListener('click',function(){
+  var m=document.getElementById('feeMsg'); m.className='msg'; m.textContent='';
+  var pct=parseFloat(document.getElementById('feePct').value);
+  if(isNaN(pct)||pct<0||pct>30){ m.className='msg err'; m.textContent='Enter a fee between 0% and 30%.'; return; }
+  var bps=Math.round(pct*100);
+  var btn=document.getElementById('saveFeeBtn'); btn.disabled=true;
+  apiFetch('/admin/payments/settings',{method:'PATCH',body:JSON.stringify({connectFeeBps:bps})}).then(function(j){
+    render((j.data||{}).settings||{});
+    m.className='msg ok'; m.textContent='Saved and read back: the Connect fee is now '+((bps/100).toFixed(2))+'% ('+bps+' bps). Connect payments remain OFF — setting the fee does not activate them.';
+    btn.disabled=false;
+  }).catch(function(e){ m.className='msg err'; m.textContent='Save failed: '+e.message; btn.disabled=false; });
+});
+loadSettings();
+</script>
+</body>
+</html>
