@@ -117,6 +117,8 @@
     + '.tsb-headline{font-size:22px;font-weight:800;line-height:1.22;margin:14px 0 6px}'
     + '.tsb-close{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.08);border:0;color:#fff;width:30px;height:30px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center}'
     + '.tsb-right .tsb-close{right:auto;left:12px}'
+    + '.tsb-left .tsb-brand{padding-right:42px}'
+    + '.tsb-right .tsb-brand{padding-left:42px}'
     /* stream blocks */
     + '.tsb-stream{margin-top:12px;border-radius:14px;overflow:hidden;background:#060a12}'
     + '.tsb-stream .tsb-sbar{display:flex;align-items:center;gap:7px;padding:8px 11px;font-size:11px;font-weight:800;letter-spacing:.12em;color:#fff}'
@@ -167,7 +169,10 @@
     if (cfg.side === 'left') {
       return '<div class="tsb-stream" style="border:1px solid rgba(255,59,71,.45)">'
         + '<div class="tsb-sbar" style="background:rgba(255,59,71,.14)"><span class="tsb-live"></span>SUPER FLY STREAM</div>'
-        + '<div class="tsb-sbody" id="tsb-sfs"><p>Loading the live stream\u2026</p></div></div>';
+        + '<div class="tsb-sbody" id="tsb-sfs"><p>Loading the live stream\u2026</p></div></div>'
+        + '<div class="tsb-stream" style="border:1px solid rgba(54,184,121,.5);margin-top:12px">'
+        + '<div class="tsb-sbar" style="background:rgba(54,184,121,.13)"><span class="tsb-live"></span>NEARBY LOCAL</div>'
+        + '<div class="tsb-sbody" id="tsb-nearby"><p>Loading Nearby Local\u2026</p></div></div>';
     }
     return '<div class="tsb-stream" style="border:1px solid rgba(53,182,255,.45)">'
       + '<div class="tsb-sbar" style="background:rgba(53,182,255,.13)"><span class="tsb-live"></span>FLY LIVE \u2022 FLY TV ONE</div>'
@@ -205,7 +210,7 @@
       function show() {
         var ad = ads[idx % ads.length]; idx++;
         box.innerHTML = '<h5>' + esc(ad.headline) + '</h5><p>' + esc(ad.body) + '</p>'
-          + '<a class="tsb-sbtn" href="' + esc(ad.clickUrl || '/book') + '">BOOK SERVICE</a>'
+          + '<a class="tsb-sbtn" href="' + esc(ad.clickUrl || '/book') + '">' + (ad.url ? 'OPEN NEARBY LOCAL' : 'BOOK SERVICE') + '</a>'
           + '<p style="margin:9px 0 0;font-size:10.5px;color:#7e93ad">' + esc(ad.label || 'Sponsored') + ' \u2022 ' + esc(ad.campaign || '') + (ads.length > 1 ? ' \u2022 Next spot in ' + (ad.durationSec || 30) + 's' : '') + '</p>';
         if (ads.length > 1) { clearTimeout(timer); timer = setTimeout(show, (ad.durationSec || 30) * 1000); }
       }
@@ -215,6 +220,28 @@
 
   /* --- Fly Live (right): play the current Fly TV One program film --- */
   var flyStarted = false;
+  var nearbyStarted = false;
+  function startNearby() {
+    if (nearbyStarted) return; nearbyStarted = true;
+    var box = document.getElementById('tsb-nearby');
+    if (!box) return;
+    var cards = [
+      { t: 'Local discovery for South Florida', d: 'Businesses, services and events around you \u2014 the local discovery layer of the Top Speed network.', b: 'EXPLORE NEARBY', u: '/nearby-local' },
+      { t: 'Directory categories', d: 'Appliance Repair \u2022 Plumbing \u2022 Electrical \u2022 Cleaning Services \u2022 Locksmith \u2022 Handyman \u2022 Auto Repair \u2022 Roofing \u2022 Pest Control.', b: 'BROWSE CATEGORIES', u: '/nearby-local#categories' },
+      { t: '65 cities near you', d: 'Broward \u2022 Palm Beach \u2022 Miami-Dade \u2014 see the local feed for your city.', b: 'VIEW CITIES', u: '/nearby-local#cities' },
+      { t: 'The Nearby Local App', d: 'The live local feed in your pocket \u2014 get the Nearby Local app.', b: 'GET THE APP', u: '/nearby-local#app' }
+    ];
+    var idx = 0;
+    function show() {
+      var c = cards[idx % cards.length]; idx++;
+      box.innerHTML = '<h5>' + esc(c.t) + '</h5><p>' + esc(c.d) + '</p>'
+        + '<a class="tsb-sbtn" style="background:#36B879" href="' + esc(c.u) + '">' + esc(c.b) + '</a>'
+        + '<p style="margin:9px 0 0;font-size:10.5px;color:#7e93ad">Nearby Local \u2022 Top Speed network</p>';
+      setTimeout(show, 12000);
+    }
+    show();
+  }
+
   function startFly() {
     if (flyStarted) return; flyStarted = true;
     var vid = document.getElementById('tsb-flyvid');
@@ -285,7 +312,7 @@
       var L = document.getElementById('tsb-left'), R = document.getElementById('tsb-right');
       var tL = document.getElementById('tsb-tab-left'), tR = document.getElementById('tsb-tab-right');
       if (desk.matches) {
-        if (!L.dataset.userClosed) { L.classList.remove('tsb-closed-l'); tL.hidden = true; startSfs(); }
+        if (!L.dataset.userClosed) { L.classList.remove('tsb-closed-l'); tL.hidden = true; startSfs(); startNearby(); }
         if (!R.dataset.userClosed) { R.classList.remove('tsb-closed-r'); tR.hidden = true; startFly(); }
       } else {
         L.classList.add('tsb-closed-l'); R.classList.add('tsb-closed-r');
@@ -299,7 +326,7 @@
       rail.classList.remove(side === 'left' ? 'tsb-closed-l' : 'tsb-closed-r');
       delete rail.dataset.userClosed;
       document.getElementById('tsb-tab-' + side).hidden = true;
-      if (side === 'left') startSfs(); else startFly();
+      if (side === 'left') { startSfs(); startNearby(); } else startFly();
       if (!desk.matches) backdrop.classList.add('tsb-on');
       syncPush();
     }
