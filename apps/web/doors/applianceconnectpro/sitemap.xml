@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.applianceconnectpro.com/</loc></url>
+  <url><loc>https://applianceconnectpro.com/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://applianceconnectpro.com/homeowners</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://applianceconnectpro.com/property-managers</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://applianceconnectpro.com/appliance-registry</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://applianceconnectpro.com/service-history</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://applianceconnectpro.com/track-my-tech</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://applianceconnectpro.com/pricing</loc><lastmod>2026-12-29</lastmod></url>
 </urlset>

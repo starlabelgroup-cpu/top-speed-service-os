@@ -1272,6 +1272,138 @@
       "permanent": false
     },
     {
+      "source": "/homeowners",
+      "has": [
+        {
+          "type": "host",
+          "value": "applianceconnectpro.com"
+        }
+      ],
+      "destination": "/connect-pro-site/homeowners",
+      "permanent": false
+    },
+    {
+      "source": "/property-managers",
+      "has": [
+        {
+          "type": "host",
+          "value": "applianceconnectpro.com"
+        }
+      ],
+      "destination": "/connect-pro-site/property-managers",
+      "permanent": false
+    },
+    {
+      "source": "/appliance-registry",
+      "has": [
+        {
+          "type": "host",
+          "value": "applianceconnectpro.com"
+        }
+      ],
+      "destination": "/connect-pro-site/appliance-registry",
+      "permanent": false
+    },
+    {
+      "source": "/service-history",
+      "has": [
+        {
+          "type": "host",
+          "value": "applianceconnectpro.com"
+        }
+      ],
+      "destination": "/connect-pro-site/service-history",
+      "permanent": false
+    },
+    {
+      "source": "/track-my-tech",
+      "has": [
+        {
+          "type": "host",
+          "value": "applianceconnectpro.com"
+        }
+      ],
+      "destination": "/connect-pro-site/track-my-tech",
+      "permanent": false
+    },
+    {
+      "source": "/pricing",
+      "has": [
+        {
+          "type": "host",
+          "value": "applianceconnectpro.com"
+        }
+      ],
+      "destination": "/connect-pro-site/pricing",
+      "permanent": false
+    },
+    {
+      "source": "/homeowners",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.applianceconnectpro.com"
+        }
+      ],
+      "destination": "/connect-pro-site/homeowners",
+      "permanent": false
+    },
+    {
+      "source": "/property-managers",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.applianceconnectpro.com"
+        }
+      ],
+      "destination": "/connect-pro-site/property-managers",
+      "permanent": false
+    },
+    {
+      "source": "/appliance-registry",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.applianceconnectpro.com"
+        }
+      ],
+      "destination": "/connect-pro-site/appliance-registry",
+      "permanent": false
+    },
+    {
+      "source": "/service-history",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.applianceconnectpro.com"
+        }
+      ],
+      "destination": "/connect-pro-site/service-history",
+      "permanent": false
+    },
+    {
+      "source": "/track-my-tech",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.applianceconnectpro.com"
+        }
+      ],
+      "destination": "/connect-pro-site/track-my-tech",
+      "permanent": false
+    },
+    {
+      "source": "/pricing",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.applianceconnectpro.com"
+        }
+      ],
+      "destination": "/connect-pro-site/pricing",
+      "permanent": false
+    },
+    {
       "source": "/",
       "has": [
         {
