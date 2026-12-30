@@ -1338,6 +1338,49 @@
       "permanent": false
     },
     {
+      "source": "/overview",
+      "has": [{"type": "host", "value": "applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/overview",
+      "permanent": false
+    },
+    {
+      "source": "/service-requests",
+      "has": [{"type": "host", "value": "applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/service-requests",
+      "permanent": false
+    },
+    {
+      "source": "/properties-units",
+      "has": [{"type": "host", "value": "applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/properties-units",
+      "permanent": false
+    },
+    {
+      "source": "/maintenance",
+      "has": [{"type": "host", "value": "applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/maintenance",
+      "permanent": false
+    },
+    {
+      "source": "/warranties",
+      "has": [{"type": "host", "value": "applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/warranties",
+      "permanent": false
+    },
+    {
+      "source": "/payments-billing",
+      "has": [{"type": "host", "value": "applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/payments-billing",
+      "permanent": false
+    },
+    {
+      "source": "/documents",
+      "has": [{"type": "host", "value": "applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/documents",
+      "permanent": false
+    },
+
+    {
       "source": "/homeowners",
       "has": [
         {
@@ -1403,6 +1446,49 @@
       "destination": "/connect-pro-site/pricing",
       "permanent": false
     },
+    {
+      "source": "/overview",
+      "has": [{"type": "host", "value": "www.applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/overview",
+      "permanent": false
+    },
+    {
+      "source": "/service-requests",
+      "has": [{"type": "host", "value": "www.applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/service-requests",
+      "permanent": false
+    },
+    {
+      "source": "/properties-units",
+      "has": [{"type": "host", "value": "www.applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/properties-units",
+      "permanent": false
+    },
+    {
+      "source": "/maintenance",
+      "has": [{"type": "host", "value": "www.applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/maintenance",
+      "permanent": false
+    },
+    {
+      "source": "/warranties",
+      "has": [{"type": "host", "value": "www.applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/warranties",
+      "permanent": false
+    },
+    {
+      "source": "/payments-billing",
+      "has": [{"type": "host", "value": "www.applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/payments-billing",
+      "permanent": false
+    },
+    {
+      "source": "/documents",
+      "has": [{"type": "host", "value": "www.applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/documents",
+      "permanent": false
+    },
+
     {
       "source": "/",
       "has": [

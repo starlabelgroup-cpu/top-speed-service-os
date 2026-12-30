@@ -1,10 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://applianceconnectpro.com/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://applianceconnectpro.com/homeowners</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://applianceconnectpro.com/property-managers</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://applianceconnectpro.com/appliance-registry</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://applianceconnectpro.com/service-history</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://applianceconnectpro.com/track-my-tech</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://applianceconnectpro.com/pricing</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://applianceconnectpro.com/</loc></url>
+  <url><loc>https://applianceconnectpro.com/homeowners</loc></url>
+  <url><loc>https://applianceconnectpro.com/property-managers</loc></url>
+  <url><loc>https://applianceconnectpro.com/appliance-registry</loc></url>
+  <url><loc>https://applianceconnectpro.com/service-history</loc></url>
+  <url><loc>https://applianceconnectpro.com/track-my-tech</loc></url>
+  <url><loc>https://applianceconnectpro.com/pricing</loc></url>
+  <url><loc>https://applianceconnectpro.com/overview</loc></url>
+  <url><loc>https://applianceconnectpro.com/service-requests</loc></url>
+  <url><loc>https://applianceconnectpro.com/properties-units</loc></url>
+  <url><loc>https://applianceconnectpro.com/maintenance</loc></url>
+  <url><loc>https://applianceconnectpro.com/warranties</loc></url>
+  <url><loc>https://applianceconnectpro.com/payments-billing</loc></url>
+  <url><loc>https://applianceconnectpro.com/documents</loc></url>
 </urlset>
