@@ -1008,7 +1008,7 @@
             bk.window = state.winLabel;
             bk.date = state.date;
             bk.photo = !!state.photoSrc;
-            try { if (window.TSOSBookingSubmitted) window.TSOSBookingSubmitted(bk.ref); } catch (e) { /* tracking is best-effort */ }
+            try { if (window.TSOSBookingSubmitted) window.TSOSBookingSubmitted(bk.ref, { service_category: bk.appliance || null, city: payload.city || null }); } catch (e) { /* tracking is best-effort */ }
             if (window.stageForBooking) window.stageIdx = window.stageForBooking(j.data);
             if (window.FEED) window.FEED.push({ time: 'Now', text: '<b>Top Speed:</b> New booking ' + bk.ref + ' received. A Service Setter will confirm by text shortly.' });
             setBtn('Confirm booking', true);
@@ -1201,7 +1201,7 @@
           areaStatus: x.j.data.areaStatus || '',
           areaMessage: x.j.data.areaMessage || ''
         };
-        try { if (window.TSOSBookingSubmitted) window.TSOSBookingSubmitted(x.j.data.referenceCode); } catch (e) { /* tracking is best-effort */ }
+        try { if (window.TSOSBookingSubmitted) window.TSOSBookingSubmitted(x.j.data.referenceCode, { service_category: state.appliance || null, city: (function () { try { return finalCity(); } catch (e) { return null; } })() }); } catch (e) { /* tracking is best-effort */ }
         render();
       }).catch(function (e) {
         setErr(e.message + ' You can also book by chat \u2014 tap Ask Speedy below \u2014 or call 844-460-7038.');

@@ -427,7 +427,7 @@
     try { var refCode = sessionStorage.getItem('tsos_referral_code'); if (refCode) bookPayload.referralCode = refCode; } catch (e) {}
     try {
       var atStored = (window.TSOSAttribution && TSOSAttribution.get()) || JSON.parse(localStorage.getItem('tsos_attribution') || 'null');
-      if (atStored) ['page', 'via', 'utmSource', 'utmMedium', 'utmCampaign', 'gclid', 'fbclid', 'msclkid'].forEach(function (k) { if (atStored[k] && !(k in bookPayload)) bookPayload[k] = atStored[k]; });
+      if (atStored) ['page', 'via', 'utmSource', 'utmMedium', 'utmCampaign', 'gclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid'].forEach(function (k) { if (atStored[k] && !(k in bookPayload)) bookPayload[k] = atStored[k]; });
     } catch (e) {}
     /* Tracking numbers (2026-11-19): when this widget runs on a
        satellite host served by this deployment, name that host as
@@ -444,7 +444,7 @@
     post('/speedy/book', bookPayload).then(function (j) {
       bookedRef = j.data.referenceCode;
       bookedPhone = d.phone;
-      try { if (window.TSOSBookingSubmitted) { TSOSBookingSubmitted(bookedRef); } else { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'booking_submitted', reference_code: bookedRef }); } } catch (e) {}
+      try { if (window.TSOSBookingSubmitted) { TSOSBookingSubmitted(bookedRef, { service_category: d.appliance || null, city: d.city || null }); } else { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'booking_submitted', reference_code: bookedRef }); } } catch (e) {}
       var card = document.createElement('div');
       card.className = 'tsw-msg bot tsw-book';
       card.innerHTML = '<svg class="fxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 12.4l2.8 2.8L16.4 9.4" stroke="#d61f26"/></svg> <b>Booked!</b> Your reference is <b>' + esc(bookedRef) + '</b>. A Service Setter will text ' + esc(d.phone) + ' to confirm your window.' +

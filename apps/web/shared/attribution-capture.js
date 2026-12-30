@@ -23,10 +23,12 @@
     ['utm_term', 'utmTerm'],
     ['utm_content', 'utmContent'],
     ['gclid', 'gclid'],
+    ['gbraid', 'gbraid'],
+    ['wbraid', 'wbraid'],
     ['fbclid', 'fbclid'],
     ['msclkid', 'msclkid'],
   ];
-  var KEYS = ['page', 'utmSource', 'utmMedium', 'utmCampaign', 'utmTerm', 'utmContent', 'gclid', 'fbclid', 'msclkid', 'adService', 'adId', 'adToken'];
+  var KEYS = ['page', 'utmSource', 'utmMedium', 'utmCampaign', 'utmTerm', 'utmContent', 'gclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid', 'adService', 'adId', 'adToken'];
 
   function read() {
     try {
@@ -118,10 +120,13 @@
      layer (Google Tag Manager / gtag, whenever the Owner connects one)
      sees one consistent event with the booking reference. A no-op
      beyond the dataLayer push itself — no tag is loaded by this. */
-  window.TSOSBookingSubmitted = function (referenceCode) {
+  window.TSOSBookingSubmitted = function (referenceCode, extra) {
     try {
       window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: 'booking_submitted', reference_code: referenceCode || null });
+      /* PT-903 (2026-12-30): extra carries non-PII context only
+         (service category + city) for the booking_confirmed event;
+         never name, phone or address. */
+      window.dataLayer.push({ event: 'booking_submitted', reference_code: referenceCode || null, service_category: (extra && extra.service_category) || null, city: (extra && extra.city) || null });
     } catch (e) { /* measurement must never break a booking */ }
   };
 })();

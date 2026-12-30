@@ -28,7 +28,7 @@ import { z } from 'zod';
  * intake_attribution + booking_utm_term_content migrations).
  *
  * Top Speed Ads (2026-11-17): the platform click IDs ride along —
- * gclid (Google), fbclid (Meta), msclkid (Microsoft) — captured
+ * gclid / gbraid / wbraid (Google), fbclid (Meta), msclkid (Microsoft) — captured
  * first-touch on the landing page by shared/attribution-capture.js
  * and stored in the matching ServiceRequest columns (see the
  * top_speed_ads migration). The click-id fields are deliberately
@@ -54,6 +54,8 @@ export const attributionFields = {
   utmContent: shortText(200),
   utm_content: shortText(200),
   gclid: clickId,
+  gbraid: clickId,
+  wbraid: clickId,
   fbclid: clickId,
   msclkid: clickId,
   // Precise ad-service tracking (2026-12-16): service/ad/token issued
@@ -108,6 +110,8 @@ function parseRawUtm(raw) {
     found.utmTerm = clean(params.get('utm_term'));
     found.utmContent = clean(params.get('utm_content'));
     found.gclid = clean(params.get('gclid'));
+    found.gbraid = clean(params.get('gbraid'));
+    found.wbraid = clean(params.get('wbraid'));
     found.fbclid = clean(params.get('fbclid'));
     found.msclkid = clean(params.get('msclkid'));
     found.adService = clean(params.get('ad_service'));
@@ -136,6 +140,8 @@ export function normalizeAttribution(data) {
   const utmTerm = clean(data.utmTerm ?? data.utm_term) ?? fromRaw.utmTerm;
   const utmContent = clean(data.utmContent ?? data.utm_content) ?? fromRaw.utmContent;
   const gclid = clean(data.gclid) ?? fromRaw.gclid;
+  const gbraid = clean(data.gbraid) ?? fromRaw.gbraid;
+  const wbraid = clean(data.wbraid) ?? fromRaw.wbraid;
   const fbclid = clean(data.fbclid) ?? fromRaw.fbclid;
   const msclkid = clean(data.msclkid) ?? fromRaw.msclkid;
   const adService = clean(data.adService ?? data.ad_service) ?? fromRaw.adService;
@@ -149,6 +155,8 @@ export function normalizeAttribution(data) {
   if (utmTerm) attribution.utmTerm = utmTerm;
   if (utmContent) attribution.utmContent = utmContent;
   if (gclid) attribution.gclid = gclid;
+  if (gbraid) attribution.gbraid = gbraid;
+  if (wbraid) attribution.wbraid = wbraid;
   if (fbclid) attribution.fbclid = fbclid;
   if (msclkid) attribution.msclkid = msclkid;
   if (adService) attribution.adService = adService.toLowerCase();

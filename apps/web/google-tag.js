@@ -36,6 +36,9 @@
  *     Empty (today) = fully inert — no Ads tag, no conversion calls.
  *     The offline CSV export (GET /api/v1/admin/conversions/export)
  *     works either way; this slot is only the in-browser signal.
+ *     PT-903 (2026-12-30): the dataLayer bridge below also fires the
+ *     GA4 'booking_confirmed' event on every booking_submitted push,
+ *     Ads slot or not — GA4 is the live conversion record today.
  */
 window.TSOS_GOOGLE = {
   GA4_MEASUREMENT_ID: 'G-30WFYN49DP',
@@ -82,21 +85,27 @@ window.TSOS_MAPS_EMBED_KEY = window.TSOS_GOOGLE.MAPS_EMBED_API_KEY;
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
   window.gtag('js', new Date());
   if (ga4Id) window.gtag('config', ga4Id);
-  if (adsSendTo) {
-    window.gtag('config', adsId);
-    /* Bridge: booking surfaces push {event:'booking_submitted'} onto
-       the dataLayer (TSOSBookingSubmitted); translate exactly those
-       into the Ads conversion, keyed by the booking reference. */
-    var dl = window.dataLayer;
-    var origPush = dl.push.bind(dl);
-    dl.push = function () {
-      for (var i = 0; i < arguments.length; i++) {
-        var item = arguments[i];
-        if (item && item.event === 'booking_submitted') {
+  if (adsSendTo) window.gtag('config', adsId);
+  /* Bridge (PT-903, 2026-12-30): booking surfaces push
+     {event:'booking_submitted'} onto the dataLayer
+     (TSOSBookingSubmitted); translate exactly those into
+     (a) the GA4 'booking_confirmed' event — the primary conversion,
+     non-PII params only (reference, service category, city) — and
+     (b) when the Ads slot above is configured, the Google Ads
+     conversion keyed by the booking reference. With the Ads slot
+     empty (today), (b) does not fire: no errors, no fake fires. */
+  var dl = window.dataLayer;
+  var origPush = dl.push.bind(dl);
+  dl.push = function () {
+    for (var i = 0; i < arguments.length; i++) {
+      var item = arguments[i];
+      if (item && item.event === 'booking_submitted') {
+        try { window.gtag('event', 'booking_confirmed', { reference_code: item.reference_code || '', service_category: item.service_category || '', city: item.city || '' }); } catch (e) { /* never break a booking */ }
+        if (adsSendTo) {
           try { window.gtag('event', 'conversion', { send_to: adsSendTo, transaction_id: item.reference_code || '' }); } catch (e) { /* never break a booking */ }
         }
       }
-      return origPush.apply(null, arguments);
-    };
-  }
+    }
+    return origPush.apply(null, arguments);
+  };
 })();
