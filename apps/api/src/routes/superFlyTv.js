@@ -94,7 +94,7 @@ const ON_DEMAND = [
   { t: 'Engaged Overdrive TV', d: 'Overdrive programming on the Super Fly network.', film: null, url: 'https://topspeedserviceos.com/overdrive/overdrive-film-v2.mp4', durationSeconds: 10 },
 ];
 
-// PT-874 (Ramone, 2026-12-29): FLY VIDEOS — the programmed stream of appliance
+// PT-874 (Ramone, 2026-12-29): FLY LIVE — the programmed stream of appliance
 // and appliance-repair videos from the YouTube library. Every entry was
 // verified live through YouTube oEmbed on 2026-12-29 (title + author as
 // returned by YouTube). Fly TV One plays this library all day; the pick
@@ -117,7 +117,7 @@ const YOUTUBE_LIBRARY = [
   { id: '1uATa6kjNe0', category: 'Dishwasher', title: 'How to Fix Bosch Dishwasher Error E61 03 - Water Not Draining, Reset and Fix Steps', author: 'Checkmark Tutorial' },
 ];
 
-// PT-874 categories (Ramone, 2026-12-29): the Fly Videos category system,
+// PT-874 categories (Ramone, 2026-12-29): the Fly Live category system,
 // powered by Speedy AI on OpenAI GPT-4o, designed to upgrade to OpenAI 6 at
 // the AI Gateway (PT-855) without changing the categories. Speedy curates
 // which library videos sit in each category, writes the on-air descriptions,
@@ -127,7 +127,7 @@ const POWERED_BY = {
   provider: 'OpenAI',
   model: 'GPT-4o',
   upgradePath: 'OpenAI 6',
-  note: 'Category curation, descriptions and rotation are powered by Speedy AI (OpenAI GPT-4o today). The model upgrades at the AI Gateway; the category system does not change.',
+  note: 'Category curation, descriptions and rotation are powered by Speedy AI (OpenAI GPT-4o today). The model upgrades at the AI Gateway; the category system does not change. Curation standard (Ramone, 2026-12-29): videos must be playing for viewer attraction — appliance videos that show offers, ideas, techniques, tips, deals, info, sales, training, education, business, skills and more.',
 };
 const VIDEO_CATEGORIES = [
   { name: 'Refrigerator & Ice Maker', kind: 'appliance', about: 'Cooling, ice, frost and airflow repairs.', videoIds: ['45fPPzee364'], feeds: [] },
@@ -148,6 +148,9 @@ const VIDEO_CATEGORIES = [
   { name: 'Commercial Appliances', kind: 'speedy', about: 'NEW — restaurant, laundromat and property-portfolio appliance programming.', videoIds: [], feeds: [] },
   { name: 'Smart Appliance Diagnostics', kind: 'speedy', about: 'NEW — connected appliances, sensors and smart error reporting.', videoIds: [], feeds: [] },
   { name: 'Seasonal Ready — South Florida', kind: 'speedy', about: 'NEW — hurricane season, heat waves and holiday loads: keep appliances ready.', videoIds: ['2LK6mbsp2uc'], feeds: [] },
+  { name: 'Offers & Deals', kind: 'speedy', about: 'NEW — appliance offers, deals and money-saving ideas for viewers.', videoIds: [], feeds: [] },
+  { name: 'Tips & Techniques', kind: 'speedy', about: 'NEW — the techniques and tips that make repairs faster and safer.', videoIds: ['2LK6mbsp2uc', 'GJH498BtqR0'], feeds: [] },
+  { name: 'Training, Education & Skills', kind: 'speedy', about: 'NEW — training and education that build real appliance-repair skills and business know-how.', videoIds: ['6gWVmk2eyUE', 'QFIh7Dng8XE'], feeds: [] },
 ];
 function libraryTotals() {
   const feedVideos = VIDEO_CATEGORIES.reduce((n, c) => n + c.feeds.reduce((m, f) => m + (f.videoCount || 0), 0), 0);
@@ -158,7 +161,7 @@ function youtubePick() {
   const idx = Math.floor(Date.now() / 3600000) % YOUTUBE_LIBRARY.length;
   const v = YOUTUBE_LIBRARY[idx];
   return {
-    stream: 'Fly Videos',
+    stream: 'Fly Live',
     videoId: v.id,
     title: v.title,
     author: v.author,
@@ -258,7 +261,7 @@ router.get('/super-fly-tv/guide', (_req, res) => {
       film: g.film,
       offsetSeconds: Math.round(g.offsetSeconds * 10) / 10,
       break: { atBlockStartSeconds: BREAK_SECONDS, filledBy: 'Super Fly Stream by AdStream', playlistUrl: '/api/v1/super-fly/playlist' },
-      stream: { name: 'Fly Videos', about: 'Program streaming of all videos — the appliance and appliance-repair YouTube library, playing all day on Fly TV One.' },
+      stream: { name: 'Fly Live', about: 'Program streaming of all videos — the appliance and appliance-repair YouTube library, playing all day on Fly TV One.' },
       youtube: youtubePick(),
       mode: 'programmed-linear — Fly TV One plays appliance and appliance-repair programming only; Top Speed Appliance videos are on demand by viewer choice at /api/v1/super-fly-tv/on-demand',
     },
@@ -268,7 +271,7 @@ router.get('/super-fly-tv/guide', (_req, res) => {
 router.get('/super-fly-tv/youtube-library', (_req, res) => {
   res.json({
     data: {
-      stream: 'Fly Videos',
+      stream: 'Fly Live',
       about: 'Program streaming of all videos — appliance and appliance-repair videos from the YouTube library, verified via YouTube oEmbed on 2026-12-29.',
       nowPlaying: youtubePick(),
       library: YOUTUBE_LIBRARY.map((v) => ({
@@ -283,7 +286,7 @@ router.get('/super-fly-tv/youtube-library', (_req, res) => {
 router.get('/super-fly-tv/categories', (_req, res) => {
   res.json({
     data: {
-      stream: 'Fly Videos',
+      stream: 'Fly Live',
       platform: 'Super Fly Video — 24-hour super advanced video and ads streaming platform',
       poweredBy: POWERED_BY,
       totals: libraryTotals(),
@@ -302,8 +305,8 @@ router.get('/super-fly-tv/categories', (_req, res) => {
 router.get('/super-fly-tv/sources', (_req, res) => {
   res.json({
     data: {
-      stream: 'Fly Videos',
-      platform: 'Super Fly Video — 24-hour super advanced video and ads streaming platform (video: Fly Videos library + Top Speed films; ads: Super Fly Stream by AdStream)',
+      stream: 'Fly Live',
+      platform: 'Super Fly Video — 24-hour super advanced video and ads streaming platform (video: Fly Live library + Top Speed films; ads: Super Fly Stream by AdStream)',
       links: {
         guide: '/api/v1/super-fly-tv/guide',
         youtubeLibrary: '/api/v1/super-fly-tv/youtube-library',
