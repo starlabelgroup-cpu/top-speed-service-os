@@ -2470,6 +2470,20 @@ export const SYSTEM_MAP_AREAS = [
     related: ['intelligence-network', 'ai-gateway', 'navigator'],
     keywords: ['media os', 'super fly stream', 'fly video', 'pulse stream', 'ad server', 'fly vid', 'content registry', 'syndication', 'brands', 'speedpress', 'area 176', 'pt-861'],
   },
+  {
+    id: 'spider-web-ad-networks',
+    name: 'Spider Web Ad Networks (Area 177)',
+    group: 'Marketing, Media & Ads',
+    location: 'Service OS API — topspeedserviceos.com/api/v1/spider-web/* + /api/v1/spider-web-hooks/*',
+    url: '/api/v1/spider-web/health',
+    purpose: 'The Spider Web Ad Networks (PT-893, Ramone directives 2026-12-30: "Now all these ads systems must have connectors for other providers and partners integrations on their platforms and on service OS" + the name Spider Web Ad Networks + "It covers all ad systems and platforms" + "Including flywheel ai advertising and advertising services"): the connector layer that ties every Top Speed ad system to other providers and partners, on each system\'s own platform and on the Service OS. Seven systems are registered — Super Fly AdStream (Google Ads system), Ad Visuals (incl. Ad Updates), PulseStream X, Low Fly Stream, Retargeting Ad OS (Rebook AI + Rebuy AI), Flywheel AI Advertising, and Advertising Services (PT-864) — each with its provider/partner connectors, its true state, and the exact gate on anything not connected (Google Ads developer token + OAuth, Zillow/Realtor/AccuWeather accounts, PulseStream keys + database, Low Fly partner agreements, Retargeting Google/Meta adapters + hosting, the Flywheel PT-803 repo, the PT-864 deployment word). The registry also registers every platform Top Speed ads run on (flagship, satellite doors, .net, partner websites, the shop, Pepper Lists, the apps, the standalone Retargeting/Flywheel/Advertising Services platforms, the PT-832 pair) and names each coverage gap with its gate instead of narrowing coverage. Per system, credentialed event + creative/campaign intake and HMAC-signed webhooks follow the estate pattern (scoped credentials that fail closed at 503 until set in the API environment, idempotent ingestion, durable event records). NO MIXING (Ramone, 2026-12-30: "Never mix ads systems unless authorized"): each connector serves its own system only; intake is recorded for staff review and never publishes, launches, or spends. Health is public (counts only); the registry and per-system connector detail are staff-only.',
+    access: 'Staff roles for the registry and per-system connector detail. Health is public (status counts only). Intake and webhook endpoints answer only to that system\'s own scoped credential or signature — never to a session.',
+    accessLabel: 'STAFF API (+ PUBLIC HEALTH)',
+    accessRoles: ['PLATFORM_ADMIN', 'COMPANY_OWNER', 'COMPANY_ADMIN', 'DISPATCHER'],
+    actions: ['Read the Spider Web health: system, connector, platform and named-gap counts', 'Read the full connector registry: every system, every provider/partner connector with its true state and exact gate', 'Read one system\'s connectors and its connector-layer credential state', 'See every platform Top Speed ads run on and the named gap on any surface not yet wired'],
+    related: ['media-os', 'super-fly-stream', 'low-fly-stream', 'retargeting', 'intelligence-network'],
+    keywords: ['spider web', 'ad networks', 'connectors', 'providers', 'partners', 'integrations', 'ad systems', 'area 177', 'pt-893'],
+  },
 ];
 
 

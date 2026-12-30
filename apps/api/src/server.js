@@ -90,6 +90,7 @@ import aiGatewayRouter from './routes/aiGateway.js';
 import intelligenceNetworkRouter from './routes/intelligenceNetwork.js';
 import mediaOsCompleteRouter from './routes/mediaOsComplete.js';
 import nearbyReceiverRouter from './routes/nearbyReceiver.js';
+import spiderWebAdsRouter from './routes/spiderWebAds.js';
 import turboFindRouter from './routes/turboFind.js';
 import megaMapReviewsRouter from './routes/megaMapReviews.js';
 import jobsOsRouter from './routes/jobsOs.js';
@@ -387,6 +388,7 @@ app.use('/api/v1/flyers/upload', express.json({ limit: '8mb' }));
 // PT-829 Nearby bridge: the receiver verifies an HMAC over the RAW
 // body, so its path gets a raw parser ahead of the global JSON parser.
 app.use('/api/v1/nearby/events', express.raw({ type: 'application/json', limit: '256kb' }));
+app.use('/api/v1/spider-web-hooks', express.raw({ type: 'application/json', limit: '256kb' }));
 app.use(express.json({ limit: '100kb' }));
 app.use('/api/v1', generalRateLimit);
 app.use('/api/v1/auth', authRateLimit);
@@ -576,6 +578,7 @@ app.use('/api/v1', turboSearchRouter);
 app.use('/api/v1', turboAiIntegrationRouter);
 app.use('/api/v1', consentRegistryRouter);
 app.use('/api/v1', nearbyReceiverRouter);
+app.use('/api/v1', spiderWebAdsRouter); // Spider Web Ad Networks (PT-893): per-system connector registry + credentialed intake + signed webhooks for every ad system — scoped paths only (/spider-web, /spider-web-hooks), no unscoped gate
 app.use('/api/v1', aiGatewayRouter);
 app.use('/api/v1', intelligenceNetworkRouter);
 app.use('/api/v1', mediaOsCompleteRouter);
