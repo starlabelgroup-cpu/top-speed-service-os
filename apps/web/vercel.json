@@ -1379,6 +1379,61 @@
       "destination": "/connect-pro-site/documents",
       "permanent": false
     },
+    {
+      "source": "/appliances-parts",
+      "has": [{"type": "host", "value": "applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/appliances-parts",
+      "permanent": false
+    },
+    {
+      "source": "/livesphere",
+      "has": [{"type": "host", "value": "applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/livesphere",
+      "permanent": false
+    },
+    {
+      "source": "/fly-stream",
+      "has": [{"type": "host", "value": "applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/fly-stream",
+      "permanent": false
+    },
+    {
+      "source": "/ask-speedy",
+      "has": [{"type": "host", "value": "applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/ask-speedy",
+      "permanent": false
+    },
+    {
+      "source": "/help-center",
+      "has": [{"type": "host", "value": "applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/help-center",
+      "permanent": false
+    },
+    {
+      "source": "/contact",
+      "has": [{"type": "host", "value": "applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/contact",
+      "permanent": false
+    },
+    {
+      "source": "/about",
+      "has": [{"type": "host", "value": "applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/about",
+      "permanent": false
+    },
+    {
+      "source": "/privacy",
+      "has": [{"type": "host", "value": "applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/privacy",
+      "permanent": false
+    },
+    {
+      "source": "/terms",
+      "has": [{"type": "host", "value": "applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/terms",
+      "permanent": false
+    },
+
 
     {
       "source": "/homeowners",
@@ -1488,6 +1543,61 @@
       "destination": "/connect-pro-site/documents",
       "permanent": false
     },
+    {
+      "source": "/appliances-parts",
+      "has": [{"type": "host", "value": "www.applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/appliances-parts",
+      "permanent": false
+    },
+    {
+      "source": "/livesphere",
+      "has": [{"type": "host", "value": "www.applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/livesphere",
+      "permanent": false
+    },
+    {
+      "source": "/fly-stream",
+      "has": [{"type": "host", "value": "www.applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/fly-stream",
+      "permanent": false
+    },
+    {
+      "source": "/ask-speedy",
+      "has": [{"type": "host", "value": "www.applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/ask-speedy",
+      "permanent": false
+    },
+    {
+      "source": "/help-center",
+      "has": [{"type": "host", "value": "www.applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/help-center",
+      "permanent": false
+    },
+    {
+      "source": "/contact",
+      "has": [{"type": "host", "value": "www.applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/contact",
+      "permanent": false
+    },
+    {
+      "source": "/about",
+      "has": [{"type": "host", "value": "www.applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/about",
+      "permanent": false
+    },
+    {
+      "source": "/privacy",
+      "has": [{"type": "host", "value": "www.applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/privacy",
+      "permanent": false
+    },
+    {
+      "source": "/terms",
+      "has": [{"type": "host", "value": "www.applianceconnectpro.com"}],
+      "destination": "/connect-pro-site/terms",
+      "permanent": false
+    },
+
 
     {
       "source": "/",
