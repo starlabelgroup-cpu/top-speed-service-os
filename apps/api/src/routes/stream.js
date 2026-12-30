@@ -44,6 +44,8 @@ const ADS = [
   { id: 'PHOTO-WASHER', name: 'Washer Repair — real repair photo', link: 'https://topspeedserviceos.com/book', cta: 'Book Washer Repair', artAbs: 'https://top-speed-service-os.vercel.app/api/v1/ads-os/img/photo-washer-repair-master.jpg' },
   { id: 'PHOTO-DRYER', name: 'Dryer Repair — real repair photo', link: 'https://topspeedserviceos.com/book', cta: 'Book Dryer Repair', artAbs: 'https://top-speed-service-os.vercel.app/api/v1/ads-os/img/photo-dryer-repair-master.jpg' },
   { id: 'PHOTO-OVEN', name: 'Oven & Range Repair — real repair photo', link: 'https://topspeedserviceos.com/book', cta: 'Book Oven Repair', artAbs: 'https://top-speed-service-os.vercel.app/api/v1/ads-os/img/photo-oven-range-repair-master.jpg' },
+  // PT-881 (Ramone, 2026-12-29): Nearby Local sponsored spot in the stream rotation.
+  { id: 'RA-13', name: 'Nearby Local — Find Local Services Near You', link: 'https://topspeedserviceos.com/nearby-local', cta: 'Explore Nearby', artAbs: 'https://topspeedserviceos.com/api/v1/app/logo-images/nearby-local-badge' },
 ].map((a) => ({
   ...a,
   callLink: 'tel:+18444607038',

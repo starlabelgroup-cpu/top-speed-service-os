@@ -51,6 +51,18 @@ export const SUPER_FLY_ADS = [
     campaign: 'Campaign 01',
     durationSec: 30,
   },
+  {
+    // PT-881 (Ramone, 2026-12-29): Nearby Local joins the Super Fly Stream
+    // rotation as a sponsored spot; url entries leave the network on click.
+    slug: 'nearby-local-discovery',
+    headline: 'Nearby Local \u2014 Find Local Services Near You',
+    body: 'Plumbing, electrical, cleaning, locksmith, handyman, auto repair, roofing and pest control \u2014 local discovery for South Florida, powered by the Top Speed network.',
+    city: 'South Florida',
+    service: 'Local Discovery',
+    campaign: 'Campaign 01',
+    durationSec: 30,
+    url: 'https://topspeedserviceos.com/nearby-local',
+  },
 ];
 
 export function findSuperFlyAd(slug) {

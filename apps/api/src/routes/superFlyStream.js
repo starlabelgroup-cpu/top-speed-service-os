@@ -56,6 +56,7 @@ function adPayload(ad) {
     label: 'Sponsored',
     clickUrl: `/api/v1/super-fly/go/${ad.slug}`,
     landingUrl: `/api/v1/super-fly/ad/${ad.slug}`,
+    url: ad.url || null,
   };
 }
 
@@ -82,11 +83,12 @@ router.get('/super-fly/go/:slug', (req, res) => {
       stream: 'super-fly-stream',
       type: 'click',
       adId: ad.slug,
-      link: `/api/v1/super-fly/ad/${ad.slug}`,
+      link: ad.url || `/api/v1/super-fly/ad/${ad.slug}`,
       surface: 'super-fly/go',
       ts: new Date().toISOString(),
     });
   } catch { /* tracking never breaks the click */ }
+  if (ad.url) return res.redirect(302, ad.url);
   return res.redirect(302, `/api/v1/super-fly/ad/${ad.slug}`);
 });
 
@@ -97,6 +99,7 @@ function esc(t) {
 router.get('/super-fly/ad/:slug', (req, res) => {
   const ad = findSuperFlyAd(req.params.slug);
   if (!ad) return res.status(404).send('Ad not found');
+  if (ad.url) return res.redirect(302, ad.url);
   try {
     recordAdGpsEvent({
       stream: 'super-fly-stream',
