@@ -104,7 +104,7 @@
 
   var css = ''
     + 'body{transition:padding .28s ease}'
-    + '.tsb-rail{position:fixed;top:0;bottom:0;width:296px;max-width:88vw;background:#0b0e14;color:#fff;z-index:9000;overflow-y:auto;overscroll-behavior:contain;font-family:inherit;box-shadow:0 0 40px rgba(0,0,0,.5);transition:transform .28s ease;scrollbar-width:thin}'
+    + '.tsb-rail{position:fixed;top:calc(68px + var(--tsiq-h,0px));bottom:0;width:296px;max-width:88vw;background:#0b0e14;color:#fff;z-index:900;overflow-y:auto;overscroll-behavior:contain;font-family:inherit;box-shadow:0 0 40px rgba(0,0,0,.5);transition:transform .28s ease;scrollbar-width:thin}'
     + '.tsb-rail.tsb-left{left:0;border-right:1px solid rgba(255,59,71,.35)}'
     + '.tsb-rail.tsb-right{right:0;border-left:1px solid rgba(53,182,255,.35)}'
     + '.tsb-rail.tsb-closed-l{transform:translateX(-105%)}.tsb-rail.tsb-closed-r{transform:translateX(105%)}'
@@ -138,18 +138,18 @@
     + '.tsb-foot{margin-top:20px;border-top:1px solid rgba(255,255,255,.09);padding-top:14px}'
     + '.tsb-foot .f1{font-size:11.5px;font-weight:800;letter-spacing:.1em}'
     + '.tsb-foot .f2{font-size:12px;color:#9fb2c8;margin-top:6px;line-height:1.5}'
-    + '.tsb-tab{position:fixed;top:44%;z-index:8999;border:0;cursor:pointer;color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.08em;padding:12px 7px;writing-mode:vertical-rl;box-shadow:0 4px 18px rgba(0,0,0,.45)}'
+    + '.tsb-tab{position:fixed;top:44%;z-index:890;border:0;cursor:pointer;color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.08em;padding:12px 7px;writing-mode:vertical-rl;box-shadow:0 4px 18px rgba(0,0,0,.45)}'
     + '.tsb-tab.tsb-tab-l{left:0;border-radius:0 10px 10px 0;background:linear-gradient(180deg,#d9232e,#a3121c)}'
     + '.tsb-tab.tsb-tab-r{right:0;border-radius:10px 0 0 10px;background:linear-gradient(180deg,#0f7fd4,#0a5da0)}'
     + '.tsb-tab[hidden]{display:none}'
-    + '.tsb-backdrop{position:fixed;inset:0;background:rgba(2,6,12,.6);z-index:8998;opacity:0;pointer-events:none;transition:opacity .25s}'
+    + '.tsb-backdrop{position:fixed;inset:0;background:rgba(2,6,12,.6);z-index:880;opacity:0;pointer-events:none;transition:opacity .25s}'
     + '.tsb-backdrop.tsb-on{opacity:1;pointer-events:auto}'
     /* Box layout (desktop, Ramone illustration 2026-12-29 23:09): three boxes fill
        the width under the header — LEFT SIDEBAR box | MAIN SCREEN | RIGHT SIDEBAR box —
        14px outer padding, 12px gaps, Super Fly Stream box styling. The center moves
        over for an open box; nothing is covered and no space is left open. */
     + '@media (min-width:1024px){'
-    + '.tsb-rail{top:76px;bottom:10px;width:300px;border-radius:18px}'
+    + '.tsb-rail{bottom:10px;width:300px;border-radius:18px}'
     + '.tsb-rail.tsb-left{left:10px;border:1px solid rgba(255,59,71,.5)}'
     + '.tsb-rail.tsb-right{right:10px;border:1px solid rgba(53,182,255,.5)}'
     + '.tsb-tab.tsb-tab-l{left:10px}'
