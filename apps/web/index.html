@@ -2629,13 +2629,13 @@ function nhAsk(e){ e.preventDefault(); var t=(document.getElementById('nhAskInpu
       </div>
       <div class="sf-col" aria-label="Right ad stream">
         <h4>RIGHT AD STREAM</h4>
-        <div class="sf-ad" data-sf-rad="0"><b>Super Fly Ads</b><span>Offers and placements across the Top Speed network.</span><a href="/web-ads">Browse the ads</a></div>
-        <div class="sf-ad" data-sf-rad="1" style="display:none"><b>Super Fly Search</b><span>TurboFind — services, guides, and answers in one search.</span><a href="/turbofind">Search now</a></div>
+        <div class="sf-ad" data-sf-rad="0"><b>Top Speed Web Ads</b><span>Offers and placements across the Top Speed network.</span><a href="/web-ads">Browse the ads</a></div>
+        <div class="sf-ad" data-sf-rad="1" style="display:none"><b>TurboFind</b><span>TurboFind — services, guides, and answers in one search.</span><a href="/turbofind">Search now</a></div>
         <div class="sf-ad" data-sf-rad="2" style="display:none"><b>65 Cities Served</b><span>Broward, Palm Beach, and Miami-Dade — Mon–Fri 8am–7pm.</span><a href="/service-areas">See the areas</a></div>
       </div>
     </div>
     <div class="sf-ask">
-      <label for="sfAskInput">Ask Super Fly — what do you need?</label>
+      <label for="sfAskInput">Ask TurboFind — what do you need?</label>
       <div class="sf-askrow">
         <input id="sfAskInput" type="text" placeholder="Try: my fridge is not cooling" autocomplete="off">
         <button type="button" id="sfAskBtn">Ask</button>
@@ -2675,11 +2675,11 @@ function nhAsk(e){ e.preventDefault(); var t=(document.getElementById('nhAskInpu
   if(!btn||!inp||!out) return;
   function ask(){
     var q=inp.value.trim(); if(!q){ out.textContent='Type a question first — for example, an appliance problem or a service you need.'; return; }
-    out.textContent='Asking Super Fly…';
+    out.textContent='Asking TurboFind…';
     fetch('https://top-speed-service-os.vercel.app/api/v1/turbo-search/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,audience:'residential'})})
     .then(function(r){return r.json();})
     .then(function(d){ var a=(d&&(d.answer||d.text||(d.data&&(d.data.answer||d.data.text))))||'No answer came back — try the Book Service tile above, or call (844) 460-7038.'; out.textContent=String(a); })
-    .catch(function(){ out.textContent='Super Fly Search could not answer just now — call (844) 460-7038 and we will help right away.'; });
+    .catch(function(){ out.textContent='TurboFind could not answer just now — call (844) 460-7038 and we will help right away.'; });
   }
   btn.addEventListener('click',ask);
   inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); ask(); } });
