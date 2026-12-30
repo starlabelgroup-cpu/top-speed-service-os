@@ -144,19 +144,21 @@
     + '.tsb-tab[hidden]{display:none}'
     + '.tsb-backdrop{position:fixed;inset:0;background:rgba(2,6,12,.6);z-index:8998;opacity:0;pointer-events:none;transition:opacity .25s}'
     + '.tsb-backdrop.tsb-on{opacity:1;pointer-events:auto}'
-    /* push layout + precision placement (desktop): the sidebars anchor to the edges
-       of a centered 1320px group (296 rail + 728 center + 296 rail) and the center
-       moves over flush — no open space between a sidebar and the main stream column */
-    + '@media (min-width:1280px){'
-    + '.tsb-rail.tsb-left{left:max(0px,calc(50% - 660px))}'
-    + '.tsb-rail.tsb-right{right:max(0px,calc(50% - 660px))}'
-    + '.tsb-tab.tsb-tab-l{left:max(0px,calc(50% - 660px))}'
-    + '.tsb-tab.tsb-tab-r{right:max(0px,calc(50% - 660px))}'
-    + 'html.tsb-push-l body{padding-left:max(296px,calc(50vw - 364px))}'
-    + 'html.tsb-push-r body{padding-right:max(296px,calc(50vw - 364px))}'
-    + 'html.tsb-push-l body.fp-float #fpBar{left:max(306px,calc(50vw - 354px))!important}'
-    + 'html.tsb-push-l #fpDrop{left:max(306px,calc(50vw - 354px))!important;right:auto!important}'
-    + 'html.tsb-push-r #speedy-fab,html.tsb-push-r .speedy-launcher,html.tsb-push-r #speedy-widget-button{right:max(312px,calc(50vw - 348px))!important}'
+    /* Box layout (desktop, Ramone illustration 2026-12-29 23:09): three boxes fill
+       the width under the header — LEFT SIDEBAR box | MAIN SCREEN | RIGHT SIDEBAR box —
+       14px outer padding, 12px gaps, Super Fly Stream box styling. The center moves
+       over for an open box; nothing is covered and no space is left open. */
+    + '@media (min-width:1024px){'
+    + '.tsb-rail{top:76px;bottom:10px;width:300px;border-radius:18px}'
+    + '.tsb-rail.tsb-left{left:10px;border:1px solid rgba(255,59,71,.5)}'
+    + '.tsb-rail.tsb-right{right:10px;border:1px solid rgba(53,182,255,.5)}'
+    + '.tsb-tab.tsb-tab-l{left:10px}'
+    + '.tsb-tab.tsb-tab-r{right:10px}'
+    + 'html.tsb-push-l body{padding-left:318px}'
+    + 'html.tsb-push-r body{padding-right:318px}'
+    + 'html.tsb-push-l body.fp-float #fpBar{left:328px!important}'
+    + 'html.tsb-push-l #fpDrop{left:328px!important;right:auto!important}'
+    + 'html.tsb-push-r #speedy-fab,html.tsb-push-r .speedy-launcher,html.tsb-push-r #speedy-widget-button{right:332px!important}'
     + '}'
     + '@media (max-width:340px){.tsb-headline{font-size:20px}.tsb-item{font-size:14.5px}}';
 
@@ -265,7 +267,7 @@
       document.body.appendChild(tab);
     });
 
-    var desk = window.matchMedia('(min-width: 1280px)');
+    var desk = window.matchMedia('(min-width: 1024px)');
     function isOpen(side) {
       return !document.getElementById('tsb-' + side).classList.contains(side === 'left' ? 'tsb-closed-l' : 'tsb-closed-r');
     }
