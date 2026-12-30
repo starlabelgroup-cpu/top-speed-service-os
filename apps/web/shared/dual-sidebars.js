@@ -1,9 +1,11 @@
-/* Top Speed Service OS — Dual Sidebar System (PT-878, Ramone 2026-12-29)
-   LEFT: Speedy — Customer Engagement (red). RIGHT: Pepper Assist — Customer Care (blue).
-   Two independent customer-facing navigation systems. Sidebars only — the center/main
-   area of every page is untouched. Desktop: rails frame the page when the viewport is
-   wide enough, collapsible to edge tabs. Smaller screens: each sidebar opens as its
-   own slide-out drawer. Every item lands on a real, verified Service OS surface. */
+/* Top Speed Service OS — Dual Sidebar System (PT-878, Ramone 2026-12-29; rev 2 same night)
+   LEFT: Speedy Assist — Customer Engagement (red), streaming Super Fly Stream.
+   RIGHT: Pepper Assist — Customer Care (blue), streaming Fly Live (Fly TV One).
+   Two independent customer-facing navigation systems. On desktop the sidebars sit in
+   the page layout: when a sidebar is open the center content MOVES OVER for it (the
+   shell menu pill and the Engage Overdrive TV section shift with the page) — nothing
+   is covered. On smaller screens each sidebar opens as its own slide-out drawer.
+   Every item lands on a real, verified Service OS surface. */
 (function () {
   if (window.__tsbDualLoaded) return;
   window.__tsbDualLoaded = true;
@@ -55,10 +57,11 @@
   function icon(name, color) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="' + color + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[name] || IC.tag) + '</svg>';
   }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 
   var RED = '#ff3b47', BLUE = '#35b6ff';
   var LEFT = {
-    side: 'left', brand: 'SPEEDY', pill: 'AI powered', color: RED, icon: 'zap',
+    side: 'left', brand: 'SPEEDY ASSIST', pill: 'AI powered', color: RED, icon: 'zap',
     headline: 'Discover More. Save More. Earn More.',
     foot1: 'POWERED BY SPEEDY + SUPER FLY STREAM',
     foot2: 'Speedy AI \u2022 Turbo AI \u2022 Infodex \u2022 Top Speed Ad Network',
@@ -100,6 +103,7 @@
   };
 
   var css = ''
+    + 'body{transition:padding .28s ease}'
     + '.tsb-rail{position:fixed;top:0;bottom:0;width:296px;max-width:88vw;background:#0b0e14;color:#fff;z-index:9000;overflow-y:auto;overscroll-behavior:contain;font-family:inherit;box-shadow:0 0 40px rgba(0,0,0,.5);transition:transform .28s ease;scrollbar-width:thin}'
     + '.tsb-rail.tsb-left{left:0;border-right:1px solid rgba(255,59,71,.35)}'
     + '.tsb-rail.tsb-right{right:0;border-left:1px solid rgba(53,182,255,.35)}'
@@ -108,11 +112,23 @@
     + '.tsb-brand{display:flex;align-items:center;gap:10px}'
     + '.tsb-brand .tsb-bicon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}'
     + '.tsb-brand .tsb-bicon svg{width:22px;height:22px}'
-    + '.tsb-brand b{font-size:17px;letter-spacing:.06em;line-height:1.1}'
+    + '.tsb-brand b{font-size:16.5px;letter-spacing:.05em;line-height:1.1}'
     + '.tsb-pill{margin-left:auto;background:#123d24;color:#3ddc84;font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}'
-    + '.tsb-headline{font-size:23px;font-weight:800;line-height:1.22;margin:16px 0 6px}'
-    + '.tsb-close{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.08);border:0;color:#fff;width:30px;height:30px;border-radius:8px;font-size:16px;cursor:pointer;line-height:1}'
+    + '.tsb-headline{font-size:22px;font-weight:800;line-height:1.22;margin:14px 0 6px}'
+    + '.tsb-close{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.08);border:0;color:#fff;width:30px;height:30px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center}'
     + '.tsb-right .tsb-close{right:auto;left:12px}'
+    /* stream blocks */
+    + '.tsb-stream{margin-top:12px;border-radius:14px;overflow:hidden;background:#060a12}'
+    + '.tsb-stream .tsb-sbar{display:flex;align-items:center;gap:7px;padding:8px 11px;font-size:11px;font-weight:800;letter-spacing:.12em;color:#fff}'
+    + '.tsb-live{width:8px;height:8px;border-radius:50%;background:#ff3b47;box-shadow:0 0 8px #ff3b47;flex:none}'
+    + '.tsb-stream .tsb-sbody{padding:11px 13px 13px}'
+    + '.tsb-stream h5{margin:0 0 5px;font-size:16.5px;line-height:1.3;color:#fff}'
+    + '.tsb-stream p{margin:0 0 10px;font-size:12.5px;line-height:1.5;color:#a9bdd4}'
+    + '.tsb-sbtn{display:inline-block;background:#e5161a;color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.05em;padding:8px 14px;border-radius:9px;text-decoration:none}'
+    + '.tsb-stream video{width:100%;display:block;background:#000;aspect-ratio:16/9}'
+    + '.tsb-prog{padding:9px 12px 11px}'
+    + '.tsb-prog .now{font-size:13.5px;font-weight:700;color:#fff;line-height:1.35}'
+    + '.tsb-prog .next{font-size:11.5px;color:#8fa8c4;margin-top:3px}'
     + '.tsb-group{margin-top:18px;border-top:1px solid rgba(255,255,255,.09);padding-top:14px}'
     + '.tsb-group h4{margin:0 0 8px;font-size:12px;letter-spacing:.14em;font-weight:800}'
     + '.tsb-item{display:flex;align-items:center;gap:12px;padding:9px 8px;border-radius:10px;color:#fff;text-decoration:none;font-size:15.5px;font-weight:600}'
@@ -128,11 +144,33 @@
     + '.tsb-tab[hidden]{display:none}'
     + '.tsb-backdrop{position:fixed;inset:0;background:rgba(2,6,12,.6);z-index:8998;opacity:0;pointer-events:none;transition:opacity .25s}'
     + '.tsb-backdrop.tsb-on{opacity:1;pointer-events:auto}'
+    /* push layout: the center moves over for an open sidebar (desktop) */
+    + '@media (min-width:1280px){'
+    + 'html.tsb-push-l body{padding-left:296px}'
+    + 'html.tsb-push-r body{padding-right:296px}'
+    + 'html.tsb-push-l body.fp-float #fpBar{left:306px!important}'
+    + 'html.tsb-push-l #fpDrop{left:306px!important;right:auto!important}'
+    + 'html.tsb-push-r #speedy-fab,html.tsb-push-r .speedy-launcher,html.tsb-push-r #speedy-widget-button{right:312px!important}'
+    + '}'
     + '@media (max-width:340px){.tsb-headline{font-size:20px}.tsb-item{font-size:14.5px}}';
+
+  function streamHTML(cfg) {
+    if (cfg.side === 'left') {
+      return '<div class="tsb-stream" style="border:1px solid rgba(255,59,71,.45)">'
+        + '<div class="tsb-sbar" style="background:rgba(255,59,71,.14)"><span class="tsb-live"></span>SUPER FLY STREAM</div>'
+        + '<div class="tsb-sbody" id="tsb-sfs"><p>Loading the live stream\u2026</p></div></div>';
+    }
+    return '<div class="tsb-stream" style="border:1px solid rgba(53,182,255,.45)">'
+      + '<div class="tsb-sbar" style="background:rgba(53,182,255,.13)"><span class="tsb-live"></span>FLY LIVE \u2022 FLY TV ONE</div>'
+      + '<video id="tsb-flyvid" muted autoplay playsinline preload="auto"></video>'
+      + '<div class="tsb-prog" id="tsb-flyprog"><div class="now">Loading Fly Live\u2026</div></div></div>';
+  }
 
   function railHTML(cfg) {
     var h = '<div class="tsb-inner"><button class="tsb-close" data-tsb-close="' + cfg.side + '" aria-label="Close ' + cfg.brand + ' sidebar"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>'
-      + '<div class="tsb-brand"><span class="tsb-bicon" style="background:' + cfg.color + '22;border:1px solid ' + cfg.color + '55">' + icon(cfg.icon, cfg.color) + '</span><b>' + cfg.brand + '</b><span class="tsb-pill">' + cfg.pill + '</span></div>'      + '<div class="tsb-headline" style="color:' + cfg.color + '">' + cfg.headline + '</div>';
+      + '<div class="tsb-brand"><span class="tsb-bicon" style="background:' + cfg.color + '22;border:1px solid ' + cfg.color + '55">' + icon(cfg.icon, cfg.color) + '</span><b>' + cfg.brand + '</b><span class="tsb-pill">' + cfg.pill + '</span></div>'
+      + '<div class="tsb-headline" style="color:' + cfg.color + '">' + cfg.headline + '</div>'
+      + streamHTML(cfg);
     cfg.groups.forEach(function (g) {
       h += '<div class="tsb-group"><h4 style="color:' + cfg.color + '">' + g.title + '</h4>';
       g.items.forEach(function (it) {
@@ -143,6 +181,55 @@
     });
     h += '<div class="tsb-foot"><div class="f1" style="color:' + cfg.color + '">' + cfg.foot1 + '</div><div class="f2">' + cfg.foot2 + '</div></div></div>';
     return h;
+  }
+
+  /* --- Super Fly Stream (left): rotate the live sponsored playlist --- */
+  var sfsStarted = false;
+  function startSfs() {
+    if (sfsStarted) return; sfsStarted = true;
+    var box = document.getElementById('tsb-sfs');
+    if (!box) return;
+    fetch('/api/v1/super-fly/playlist').then(function (r) { return r.json(); }).then(function (j) {
+      var ads = (j && j.data && j.data.ads) || [];
+      if (!ads.length) { box.innerHTML = '<p>Stream is live \u2014 new sponsored spots loading.</p>'; return; }
+      var idx = 0, timer = null;
+      function show() {
+        var ad = ads[idx % ads.length]; idx++;
+        box.innerHTML = '<h5>' + esc(ad.headline) + '</h5><p>' + esc(ad.body) + '</p>'
+          + '<a class="tsb-sbtn" href="' + esc(ad.clickUrl || '/book') + '">BOOK SERVICE</a>'
+          + '<p style="margin:9px 0 0;font-size:10.5px;color:#7e93ad">' + esc(ad.label || 'Sponsored') + ' \u2022 ' + esc(ad.campaign || '') + (ads.length > 1 ? ' \u2022 Next spot in ' + (ad.durationSec || 30) + 's' : '') + '</p>';
+        if (ads.length > 1) { clearTimeout(timer); timer = setTimeout(show, (ad.durationSec || 30) * 1000); }
+      }
+      show();
+    }).catch(function () { box.innerHTML = '<p>Stream is live \u2014 new sponsored spots loading.</p>'; });
+  }
+
+  /* --- Fly Live (right): play the current Fly TV One program film --- */
+  var flyStarted = false;
+  function startFly() {
+    if (flyStarted) return; flyStarted = true;
+    var vid = document.getElementById('tsb-flyvid');
+    var prog = document.getElementById('tsb-flyprog');
+    if (!vid || !prog) return;
+    function loadGuide() {
+      fetch('/api/v1/super-fly-tv/guide').then(function (r) { return r.json(); }).then(function (j) {
+        var d = (j && j.data) || {};
+        var cur = d.program || {};
+        var nxt = d.next || {};
+        prog.innerHTML = '<div class="now">' + esc(cur.t || 'Fly TV One') + '</div>'
+          + (nxt.t ? '<div class="next">Next: ' + esc(nxt.t) + '</div>' : '');
+        if (cur.film) {
+          var src = '/api/v1/super-fly-tv/film/' + encodeURIComponent(cur.film);
+          if (!vid.src || vid.src.indexOf(src) === -1) { vid.src = src; }
+          var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {});
+        }
+      }).catch(function () {
+        prog.innerHTML = '<div class="now">Fly TV One</div><div class="next">Stream reconnecting\u2026</div>';
+      });
+    }
+    vid.addEventListener('ended', loadGuide);
+    loadGuide();
+    setInterval(loadGuide, 5 * 60 * 1000);
   }
 
   function build() {
@@ -167,40 +254,53 @@
       var tab = document.createElement('button');
       tab.className = 'tsb-tab tsb-tab-' + cfg.side[0];
       tab.id = 'tsb-tab-' + cfg.side;
-      tab.textContent = cfg.side === 'left' ? 'SPEEDY' : 'PEPPER ASSIST';
+      tab.textContent = cfg.brand;
       tab.setAttribute('aria-label', 'Open ' + cfg.brand + ' sidebar');
       document.body.appendChild(tab);
     });
 
-    var wide = window.matchMedia('(min-width: 1560px)');
+    var desk = window.matchMedia('(min-width: 1280px)');
+    function isOpen(side) {
+      return !document.getElementById('tsb-' + side).classList.contains(side === 'left' ? 'tsb-closed-l' : 'tsb-closed-r');
+    }
+    function syncPush() {
+      var root = document.documentElement;
+      if (desk.matches) {
+        root.classList.toggle('tsb-push-l', isOpen('left'));
+        root.classList.toggle('tsb-push-r', isOpen('right'));
+      } else {
+        root.classList.remove('tsb-push-l'); root.classList.remove('tsb-push-r');
+      }
+    }
     function layout() {
       var L = document.getElementById('tsb-left'), R = document.getElementById('tsb-right');
       var tL = document.getElementById('tsb-tab-left'), tR = document.getElementById('tsb-tab-right');
-      if (wide.matches) {
-        if (!L.dataset.userClosed) { L.classList.remove('tsb-closed-l'); tL.hidden = true; }
-        if (!R.dataset.userClosed) { R.classList.remove('tsb-closed-r'); tR.hidden = true; }
+      if (desk.matches) {
+        if (!L.dataset.userClosed) { L.classList.remove('tsb-closed-l'); tL.hidden = true; startSfs(); }
+        if (!R.dataset.userClosed) { R.classList.remove('tsb-closed-r'); tR.hidden = true; startFly(); }
       } else {
         L.classList.add('tsb-closed-l'); R.classList.add('tsb-closed-r');
         tL.hidden = false; tR.hidden = false;
         backdrop.classList.remove('tsb-on');
       }
+      syncPush();
     }
     function open(side) {
       var rail = document.getElementById('tsb-' + side);
       rail.classList.remove(side === 'left' ? 'tsb-closed-l' : 'tsb-closed-r');
       delete rail.dataset.userClosed;
       document.getElementById('tsb-tab-' + side).hidden = true;
-      if (!wide.matches) backdrop.classList.add('tsb-on');
+      if (side === 'left') startSfs(); else startFly();
+      if (!desk.matches) backdrop.classList.add('tsb-on');
+      syncPush();
     }
     function close(side, byUser) {
       var rail = document.getElementById('tsb-' + side);
       rail.classList.add(side === 'left' ? 'tsb-closed-l' : 'tsb-closed-r');
-      if (byUser && wide.matches) rail.dataset.userClosed = '1';
+      if (byUser && desk.matches) rail.dataset.userClosed = '1';
       document.getElementById('tsb-tab-' + side).hidden = false;
-      if (document.getElementById('tsb-left').classList.contains('tsb-closed-l')
-        && document.getElementById('tsb-right').classList.contains('tsb-closed-r')) {
-        backdrop.classList.remove('tsb-on');
-      }
+      if (!isOpen('left') && !isOpen('right')) backdrop.classList.remove('tsb-on');
+      syncPush();
     }
     document.addEventListener('click', function (e) {
       var t = e.target;
@@ -218,13 +318,13 @@
           if (launcher) { launcher.click(); } else { location.href = '/speedy'; }
           return;
         }
-        if (!wide.matches) { close('left', false); close('right', false); }
+        if (!desk.matches) { close('left', false); close('right', false); }
       }
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { close('left', false); close('right', false); }
     });
-    if (wide.addEventListener) wide.addEventListener('change', layout);
+    if (desk.addEventListener) desk.addEventListener('change', layout);
     layout();
   }
 
