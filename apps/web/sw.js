@@ -13,7 +13,7 @@
  * Bump CACHE_VERSION whenever the shell changes so old caches are purged
  * on activate.
  */
-const CACHE_VERSION = 'v315'; // PT-843 (Ramone 2026-12-27): Super Fly Network OS + Nearby Local discovery layer added at the footer (additive; existing footer untouched) + /nearby-local preview page; favicon untouched (locked).
+const CACHE_VERSION = 'v316'; // PT-874/PT-875 (Ramone 2026-12-29): Fly TV One appliance-only rundown + Fly Videos YouTube library stage + Top Speed on-demand row; Track-section flag image locked to true proportions. Favicon untouched (locked).
 const SHELL_CACHE = `top-speed-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `top-speed-runtime-${CACHE_VERSION}`;
 

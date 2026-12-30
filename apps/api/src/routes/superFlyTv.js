@@ -32,7 +32,7 @@ const STAFF_ROLES = ['COMPANY_OWNER', 'ADMIN', 'MANAGER', 'DISPATCHER', 'CSR', '
 const staffGate = [authenticate, requireCompany, requireRole(...STAFF_ROLES)];
 
 const CHANNELS = [
-  { number: 100, name: 'Fly TV One', about: 'General entertainment — the main Super Fly channel.' },
+  { number: 100, name: 'Fly TV One', about: 'Appliance and appliance-repair programming around the clock — the main Super Fly channel.' },
   { number: 101, name: 'Fly News 101', about: 'Top Speed news, offers and announcements.' },
   { number: 102, name: 'Fly Entertainment 102', about: 'Shows and features from the Top Speed network.' },
   { number: 103, name: 'Fly Home 103', about: 'Home appliance care, repair and know-how.' },
@@ -42,28 +42,34 @@ const CHANNELS = [
 ];
 
 // Published 24-hour rundown for Fly TV One (linear only; start hours EST).
+// PT-874 (Ramone, 2026-12-29): Fly TV One linear carries ONLY appliance and
+// appliance-repair programming, rotating all day. Top Speed Appliance videos
+// are NOT in this rundown — they are on demand by viewer choice (ON_DEMAND).
 const RUNDOWN = [
-  { h: 0, t: 'Super Fly Video', d: 'Overnight programming on the Super Fly network.', film: 'ident.mp4' },
-  { h: 1, t: 'Top Speed Anthem', d: 'The Top Speed Appliance anthem — everything for appliances, everything connected.', film: 'promo-anthem.mp4' },
-  { h: 2, t: 'Fly Home: Appliance Care Basics', d: 'Keep your appliances running — care tips from Top Speed Appliance.', film: 'care-basics.mp4' },
-  { h: 4, t: 'Super Fly Video', d: 'Overnight programming on the Super Fly network.', film: 'ident.mp4' },
-  { h: 5, t: 'Top Speed Service Area: 65 Cities', d: 'Sixty-five South Florida cities, one Top Speed standard.', film: 'service-area.mp4' },
-  { h: 6, t: 'Good Morning Top Speed', d: 'Start the day with Top Speed — services, offers and know-how.', film: 'morning.mp4' },
-  { h: 8, t: 'Top Speed Service Show', d: 'Refrigerator, washer, dryer and oven repair know-how. $99 diagnostic credited toward $210 flat labor.', film: 'service-show.mp4' },
-  { h: 9, t: 'Demo: Fridge Not Cooling', d: 'Demonstration — how a Top Speed technician tracks down a warm refrigerator: coils, fan, sensors.', film: 'demo-fridge.mp4' },
-  { h: 10, t: 'Fly Home: Refrigerator & Ice Maker', d: 'Fridge and ice maker problems explained — and how Top Speed fixes them.', film: 'fridge-ice.mp4' },
-  { h: 11, t: 'Fly Home: 10-Minute Appliance Care', d: 'Maintenance tutorial — ten minutes a month keeps appliances alive longer.', film: 'tutorial-care.mp4' },
-  { h: 12, t: 'Top Speed Service Show', d: 'Midday repair programming from Top Speed Appliance. Book Mon–Fri 8am–7pm at (844) 460-7038.', film: 'service-show.mp4' },
-  { h: 13, t: 'How Top Speed Pricing Works', d: 'Educational — the $99 credited diagnostic, $210 flat labor, and parts quoted in writing.', film: 'edu-pricing.mp4' },
-  { h: 14, t: 'Fly Home: Washer & Dryer', d: 'Washer and dryer repair know-how from the Top Speed team.', film: 'washer-dryer.mp4' },
-  { h: 15, t: 'Before & After: Range Restoration', d: 'Demonstration — a dead-igniter range restored, backed by the 90-day parts and labor warranty.', film: 'before-after.mp4' },
-  { h: 16, t: 'Top Speed Service Show', d: 'Afternoon repair programming — book service at topspeedserviceos.com/book.', film: 'service-show.mp4' },
-  { h: 17, t: 'Meet the Top Speed Team', d: 'Technician introductions — field pros, network pros, commercial specialists and the service center.', film: 'meet-the-team.mp4' },
-  { h: 18, t: 'Fly Entertainment: Prime Time', d: 'Evening entertainment on Fly TV One.', film: 'ident.mp4' },
-  { h: 19, t: 'Product Demo: French-Door Refrigerator', d: 'Product demonstration — twin cooling, door-in-door and smart diagnostics explained.', film: 'product-demo.mp4' },
-  { h: 20, t: 'Engaged Overdrive TV', d: 'Overdrive programming on the Super Fly network.', film: 'overdrive' },
-  { h: 22, t: 'Fly Music: Night Session', d: 'Music programming to close the day on Fly TV One.', film: 'ident.mp4' },
-  { h: 23, t: 'Top Speed Commercial', d: 'Commercial appliance service for restaurants, laundromats, hotels and property portfolios.', film: 'commercial.mp4' },
+  { h: 0, t: 'Fly Home: Appliance Care Basics', d: 'Keep your appliances running — care tips from Top Speed Appliance.', film: 'care-basics.mp4' },
+  { h: 1, t: 'Demo: Fridge Not Cooling', d: 'Demonstration — how a Top Speed technician tracks down a warm refrigerator: coils, fan, sensors.', film: 'demo-fridge.mp4' },
+  { h: 2, t: 'Fly Home: Refrigerator & Ice Maker', d: 'Fridge and ice maker problems explained — and how Top Speed fixes them.', film: 'fridge-ice.mp4' },
+  { h: 3, t: 'Fly Home: 10-Minute Appliance Care', d: 'Maintenance tutorial — ten minutes a month keeps appliances alive longer.', film: 'tutorial-care.mp4' },
+  { h: 4, t: 'Fly Home: Washer & Dryer', d: 'Washer and dryer repair know-how from the Top Speed team.', film: 'washer-dryer.mp4' },
+  { h: 5, t: 'Before & After: Range Restoration', d: 'Demonstration — a dead-igniter range restored, backed by the 90-day parts and labor warranty.', film: 'before-after.mp4' },
+  { h: 6, t: 'Product Demo: French-Door Refrigerator', d: 'Product demonstration — twin cooling, door-in-door and smart diagnostics explained.', film: 'product-demo.mp4' },
+  { h: 7, t: 'Fly Home: Appliance Care Basics', d: 'Keep your appliances running — care tips from Top Speed Appliance.', film: 'care-basics.mp4' },
+  { h: 8, t: 'Demo: Fridge Not Cooling', d: 'Demonstration — how a Top Speed technician tracks down a warm refrigerator: coils, fan, sensors.', film: 'demo-fridge.mp4' },
+  { h: 9, t: 'Fly Home: Refrigerator & Ice Maker', d: 'Fridge and ice maker problems explained — and how Top Speed fixes them.', film: 'fridge-ice.mp4' },
+  { h: 10, t: 'Fly Home: 10-Minute Appliance Care', d: 'Maintenance tutorial — ten minutes a month keeps appliances alive longer.', film: 'tutorial-care.mp4' },
+  { h: 11, t: 'Fly Home: Washer & Dryer', d: 'Washer and dryer repair know-how from the Top Speed team.', film: 'washer-dryer.mp4' },
+  { h: 12, t: 'Before & After: Range Restoration', d: 'Demonstration — a dead-igniter range restored, backed by the 90-day parts and labor warranty.', film: 'before-after.mp4' },
+  { h: 13, t: 'Product Demo: French-Door Refrigerator', d: 'Product demonstration — twin cooling, door-in-door and smart diagnostics explained.', film: 'product-demo.mp4' },
+  { h: 14, t: 'Fly Home: Appliance Care Basics', d: 'Keep your appliances running — care tips from Top Speed Appliance.', film: 'care-basics.mp4' },
+  { h: 15, t: 'Demo: Fridge Not Cooling', d: 'Demonstration — how a Top Speed technician tracks down a warm refrigerator: coils, fan, sensors.', film: 'demo-fridge.mp4' },
+  { h: 16, t: 'Fly Home: Refrigerator & Ice Maker', d: 'Fridge and ice maker problems explained — and how Top Speed fixes them.', film: 'fridge-ice.mp4' },
+  { h: 17, t: 'Fly Home: 10-Minute Appliance Care', d: 'Maintenance tutorial — ten minutes a month keeps appliances alive longer.', film: 'tutorial-care.mp4' },
+  { h: 18, t: 'Fly Home: Washer & Dryer', d: 'Washer and dryer repair know-how from the Top Speed team.', film: 'washer-dryer.mp4' },
+  { h: 19, t: 'Before & After: Range Restoration', d: 'Demonstration — a dead-igniter range restored, backed by the 90-day parts and labor warranty.', film: 'before-after.mp4' },
+  { h: 20, t: 'Product Demo: French-Door Refrigerator', d: 'Product demonstration — twin cooling, door-in-door and smart diagnostics explained.', film: 'product-demo.mp4' },
+  { h: 21, t: 'Fly Home: Appliance Care Basics', d: 'Keep your appliances running — care tips from Top Speed Appliance.', film: 'care-basics.mp4' },
+  { h: 22, t: 'Demo: Fridge Not Cooling', d: 'Demonstration — how a Top Speed technician tracks down a warm refrigerator: coils, fan, sensors.', film: 'demo-fridge.mp4' },
+  { h: 23, t: 'Fly Home: Refrigerator & Ice Maker', d: 'Fridge and ice maker problems explained — and how Top Speed fixes them.', film: 'fridge-ice.mp4' },
 ];
 
 // The Overdrive block cycles the six published Overdrive films (10s each).
@@ -75,6 +81,57 @@ const OVERDRIVE_FILMS = [
   'https://topspeedserviceos.com/overdrive/overdrive-film-v5.mp4',
   'https://topspeedserviceos.com/overdrive/overdrive-film-v6.mp4',
 ];
+// PT-874 (Ramone, 2026-12-29): Top Speed Appliance videos are ON DEMAND ONLY —
+// they play when a viewer chooses one, never in the Fly TV One linear rundown.
+const ON_DEMAND = [
+  { t: 'Top Speed Anthem', d: 'The Top Speed Appliance anthem — everything for appliances, everything connected.', film: 'promo-anthem.mp4' },
+  { t: 'Good Morning Top Speed', d: 'Start the day with Top Speed — services, offers and know-how.', film: 'morning.mp4' },
+  { t: 'Top Speed Service Show', d: 'Refrigerator, washer, dryer and oven repair know-how. $99 diagnostic credited toward $210 flat labor.', film: 'service-show.mp4' },
+  { t: 'How Top Speed Pricing Works', d: 'Educational — the $99 credited diagnostic, $210 flat labor, and parts quoted in writing.', film: 'edu-pricing.mp4' },
+  { t: 'Top Speed Service Area: 65 Cities', d: 'Sixty-five South Florida cities, one Top Speed standard.', film: 'service-area.mp4' },
+  { t: 'Meet the Top Speed Team', d: 'Technician introductions — field pros, network pros, commercial specialists and the service center.', film: 'meet-the-team.mp4' },
+  { t: 'Top Speed Commercial', d: 'Commercial appliance service for restaurants, laundromats, hotels and property portfolios.', film: 'commercial.mp4' },
+  { t: 'Engaged Overdrive TV', d: 'Overdrive programming on the Super Fly network.', film: null, url: 'https://topspeedserviceos.com/overdrive/overdrive-film-v2.mp4', durationSeconds: 10 },
+];
+
+// PT-874 (Ramone, 2026-12-29): FLY VIDEOS — the programmed stream of appliance
+// and appliance-repair videos from the YouTube library. Every entry was
+// verified live through YouTube oEmbed on 2026-12-29 (title + author as
+// returned by YouTube). Fly TV One plays this library all day; the pick
+// rotates hourly. Top Speed Appliance videos are never in this library —
+// they are on demand only (ON_DEMAND above).
+const YOUTUBE_LIBRARY = [
+  { id: '45fPPzee364', category: 'Refrigerator', title: 'Refrigerator Isn’t Cooling — Refrigerator Troubleshooting', author: 'RepairClinic.com' },
+  { id: 'GJH498BtqR0', category: 'Washer', title: 'Washer Won’t Spin/Drain? Two Terminal Switch Testing, Repair', author: 'RepairClinic.com' },
+  { id: '6gWVmk2eyUE', category: 'Washer', title: 'Mastering Bosch classixx washing machine, Dismantling and Troubleshooting on WAE24364 To Take Apart', author: 'how-2-repair.com' },
+  { id: 'QFIh7Dng8XE', category: 'Washer', title: '🔧 Samsung EcoBubble Washing Machine Repair Guide 🔧 Dismantling To Take Apart', author: 'how-2-repair.com' },
+  { id: 's1HlZdt7dFc', category: 'Washer', title: 'Como reparar una lavadoa General Electric que tiene pegada la transmisión y el motor', author: 'Aprendiendo con Alicia' },
+  { id: 'Tq6HjCRtGmY', category: 'Washer', title: 'Reparación de lavadora Acros que escurre agua y lava muy lento', author: 'Oficios Tips y Mas' },
+  { id: 'zHWhZMwV5W0', category: 'Washer', title: 'Reparando una lavadora automática Mabe que drena el agua pero no exprime la ropa y sale mojada', author: 'Oficios Tips y Mas' },
+  { id: 'Ukho3M6W_f0', category: 'Washer', title: 'Cambio de baleros y sello de agua de transmisión de lavadora Mabe Aqua Saver | VIDEO COMPLETO', author: 'Oficios Tips y Mas' },
+  { id: '2LK6mbsp2uc', category: 'Dryer', title: 'Dryer Maintenance Tips', author: 'RepairClinic.com' },
+  { id: 'bEgjUyB3vng', category: 'Dryer', title: 'How To Repair A GE Gas Dryer That Has No Heat', author: 'TheDIYGuyDOTnet' },
+  { id: 'I7kVsp4GduM', category: 'Oven & Range', title: 'Oven Not Heating? Igniter Testing – Gas Oven Troubleshooting', author: 'RepairClinic.com' },
+  { id: '5iGsEb4gQIM', category: 'Oven & Range', title: 'GE OVEN BAKE NOT WORKING (FIXED) 🔥', author: 'Quick and Easy - 5 Minute Appliance Fixes' },
+  { id: 'ULjcb13vhvQ', category: 'Oven & Range', title: '✨ Gas Oven Won’t Heat Up - Save $$$ By Fixing It Yourself ✨', author: 'Scott The Fix-It Guy' },
+  { id: '1uATa6kjNe0', category: 'Dishwasher', title: 'How to Fix Bosch Dishwasher Error E61 03 - Water Not Draining, Reset and Fix Steps', author: 'Checkmark Tutorial' },
+];
+
+function youtubePick() {
+  const idx = Math.floor(Date.now() / 3600000) % YOUTUBE_LIBRARY.length;
+  const v = YOUTUBE_LIBRARY[idx];
+  return {
+    stream: 'Fly Videos',
+    videoId: v.id,
+    title: v.title,
+    author: v.author,
+    category: v.category,
+    embedUrl: 'https://www.youtube-nocookie.com/embed/' + v.id,
+    playlist: YOUTUBE_LIBRARY.map((x) => x.id).join(','),
+    librarySize: YOUTUBE_LIBRARY.length,
+  };
+}
+
 const BREAK_SECONDS = 12; // branded break bumper at the start of every block
 
 function guideNow() {
@@ -164,7 +221,24 @@ router.get('/super-fly-tv/guide', (_req, res) => {
       film: g.film,
       offsetSeconds: Math.round(g.offsetSeconds * 10) / 10,
       break: { atBlockStartSeconds: BREAK_SECONDS, filledBy: 'Super Fly Stream by AdStream', playlistUrl: '/api/v1/super-fly/playlist' },
-      mode: 'programmed-linear — the schedule controls what plays; no on-demand selection',
+      stream: { name: 'Fly Videos', about: 'Program streaming of all videos — the appliance and appliance-repair YouTube library, playing all day on Fly TV One.' },
+      youtube: youtubePick(),
+      mode: 'programmed-linear — Fly TV One plays appliance and appliance-repair programming only; Top Speed Appliance videos are on demand by viewer choice at /api/v1/super-fly-tv/on-demand',
+    },
+  });
+});
+
+router.get('/super-fly-tv/youtube-library', (_req, res) => {
+  res.json({
+    data: {
+      stream: 'Fly Videos',
+      about: 'Program streaming of all videos — appliance and appliance-repair videos from the YouTube library, verified via YouTube oEmbed on 2026-12-29.',
+      nowPlaying: youtubePick(),
+      library: YOUTUBE_LIBRARY.map((v) => ({
+        videoId: v.id, title: v.title, author: v.author, category: v.category,
+        watchUrl: 'https://www.youtube.com/watch?v=' + v.id,
+        embedUrl: 'https://www.youtube-nocookie.com/embed/' + v.id,
+      })),
     },
   });
 });
@@ -197,12 +271,29 @@ router.get('/super-fly-tv/film/:name', (req, res) => {
   return res.end(buf);
 });
 
+router.get('/super-fly-tv/on-demand', (_req, res) => {
+  res.json({
+    data: {
+      channel: { number: 100, name: 'Fly TV One' },
+      mode: 'on-demand — Top Speed Appliance videos play only when a viewer chooses one; they never interrupt the Fly TV One appliance rundown',
+      items: ON_DEMAND.map((it) => {
+        const f = it.film ? SUPER_FLY_FILMS[it.film] : null;
+        return {
+          t: it.t, d: it.d, film: it.film,
+          url: it.url || ('/api/v1/super-fly-tv/film/' + it.film),
+          durationSeconds: it.durationSeconds || (f ? f.durationSeconds : null),
+        };
+      }),
+    },
+  });
+});
+
 router.get('/super-fly-tv/summary', staffGate, (_req, res) => {
   const nn = nowNext();
   res.json({
     data: {
       name: 'Super Fly Video Player',
-      platform: 'Super Fly video platform (PT-792) — 24-hour programmed broadcast, linear only, no on-demand library.',
+      platform: 'Super Fly video platform (PT-792) — 24-hour programmed broadcast of appliance and appliance-repair programming on Fly TV One (PT-874); Top Speed Appliance videos are on demand by viewer choice, never in the linear rundown.',
       viewer: 'https://topspeedserviceos.com/#sf-live-screen',
       console: 'https://topspeedserviceos.com/super-fly-tv-console',
       channels: CHANNELS,

@@ -931,6 +931,7 @@ body .sg-btn.pt567-dragging{cursor:grabbing}
       </div>
       <div style="margin-top:12px;border:1px solid #26314d;border-radius:12px;overflow:hidden;background:#000;position:relative">
         <video id="sfv-player" playsinline muted autoplay loop preload="auto" poster="/visual-hero.jpg" style="display:block;width:100%;aspect-ratio:16/9;background:#000"></video>
+        <iframe id="sfv-yt" title="Fly Videos — appliance and appliance-repair video stream" style="display:none;width:100%;aspect-ratio:16/9;border:0;background:#000" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
         <span id="sfv-state" style="position:absolute;left:10px;top:10px;background:#E94362;color:#fff;border-radius:6px;padding:4px 10px;font-size:10px;font-weight:900;letter-spacing:.12em">&#9679; LIVE</span>
         <button type="button" id="sfv-sound" style="position:absolute;left:10px;bottom:10px;background:rgba(5,7,12,.78);color:#eef2fa;border:1px solid #3a4a6b;border-radius:6px;padding:5px 12px;font-size:10px;font-weight:800;letter-spacing:.1em;cursor:pointer">SOUND: OFF</button>
         <span style="position:absolute;right:10px;bottom:10px;background:rgba(5,7,12,.72);color:#eef2fa;border-radius:6px;padding:4px 10px;font-size:10px;font-weight:800;letter-spacing:.1em">FLY TV ONE &middot; CH 100</span>
@@ -971,6 +972,38 @@ body .sg-btn.pt567-dragging{cursor:grabbing}
         <span style="background:#161e30;color:#c7d2e8;border:1px solid #2c3a58;border-radius:7px;padding:4px 9px;font-size:10.5px;font-weight:700">CH 105 FLY SHOPPING</span>
         <span style="background:#161e30;color:#c7d2e8;border:1px solid #2c3a58;border-radius:7px;padding:4px 9px;font-size:10.5px;font-weight:700">CH 106 ENGAGED OVERDRIVE TV</span>
       </div>
+      <div style="margin-top:14px;background:#0b1120;border:1px solid #26314d;border-radius:12px;padding:12px 14px">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="color:#fff;font-weight:900;letter-spacing:.1em;font-size:11px">FLY VIDEOS</span><span style="color:#8FA5C4;font-size:11.5px">Program streaming of all videos — Fly TV One plays the appliance &amp; appliance-repair video library all day.</span></div>
+        <div style="margin-top:10px;color:#ffb020;font-weight:900;letter-spacing:.12em;font-size:10px">TOP SPEED APPLIANCE — ON DEMAND · PLAYS ONLY WHEN YOU CHOOSE ONE</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          <button type="button" data-od-url="/api/v1/super-fly-tv/film/promo-anthem.mp4" data-od-title="Top Speed Anthem" style="background:#161e30;color:#eef2fa;border:1.5px solid #3a4a6b;border-radius:9px;padding:9px 14px;font-weight:700;font-size:12.5px;cursor:pointer">Top Speed Anthem</button>
+          <button type="button" data-od-url="/api/v1/super-fly-tv/film/morning.mp4" data-od-title="Good Morning Top Speed" style="background:#161e30;color:#eef2fa;border:1.5px solid #3a4a6b;border-radius:9px;padding:9px 14px;font-weight:700;font-size:12.5px;cursor:pointer">Good Morning Top Speed</button>
+          <button type="button" data-od-url="/api/v1/super-fly-tv/film/service-show.mp4" data-od-title="Top Speed Service Show" style="background:#161e30;color:#eef2fa;border:1.5px solid #3a4a6b;border-radius:9px;padding:9px 14px;font-weight:700;font-size:12.5px;cursor:pointer">Top Speed Service Show</button>
+          <button type="button" data-od-url="/api/v1/super-fly-tv/film/edu-pricing.mp4" data-od-title="How Top Speed Pricing Works" style="background:#161e30;color:#eef2fa;border:1.5px solid #3a4a6b;border-radius:9px;padding:9px 14px;font-weight:700;font-size:12.5px;cursor:pointer">How Top Speed Pricing Works</button>
+          <button type="button" data-od-url="/api/v1/super-fly-tv/film/service-area.mp4" data-od-title="Service Area: 65 Cities" style="background:#161e30;color:#eef2fa;border:1.5px solid #3a4a6b;border-radius:9px;padding:9px 14px;font-weight:700;font-size:12.5px;cursor:pointer">Service Area: 65 Cities</button>
+          <button type="button" data-od-url="/api/v1/super-fly-tv/film/meet-the-team.mp4" data-od-title="Meet the Top Speed Team" style="background:#161e30;color:#eef2fa;border:1.5px solid #3a4a6b;border-radius:9px;padding:9px 14px;font-weight:700;font-size:12.5px;cursor:pointer">Meet the Top Speed Team</button>
+          <button type="button" data-od-url="/api/v1/super-fly-tv/film/commercial.mp4" data-od-title="Top Speed Commercial" style="background:#161e30;color:#eef2fa;border:1.5px solid #3a4a6b;border-radius:9px;padding:9px 14px;font-weight:700;font-size:12.5px;cursor:pointer">Top Speed Commercial</button>
+          <button type="button" data-od-url="https://topspeedserviceos.com/overdrive/overdrive-film-v2.mp4" data-od-title="Engaged Overdrive TV" style="background:#161e30;color:#eef2fa;border:1.5px solid #3a4a6b;border-radius:9px;padding:9px 14px;font-weight:700;font-size:12.5px;cursor:pointer">Engaged Overdrive TV</button>
+        </div>
+        <button type="button" id="sfv-live-btn" style="display:none;margin-top:10px;background:#E94362;color:#fff;border:0;border-radius:9px;padding:10px 16px;font-weight:800;font-size:13px;cursor:pointer">RETURN TO FLY TV ONE — LIVE</button>
+      </div>
+      <script>
+      (function(){
+        var liveBtn = document.getElementById('sfv-live-btn');
+        function arm(b){ b.addEventListener('click', function(){
+          window.__sfvOD = { url: b.getAttribute('data-od-url'), title: b.getAttribute('data-od-title') || '' };
+          if(liveBtn) liveBtn.style.display = 'inline-block';
+          if(window.__sfvApply) window.__sfvApply();
+        }); }
+        var btns = document.querySelectorAll('[data-od-url]');
+        for(var i = 0; i < btns.length; i++) arm(btns[i]);
+        if(liveBtn) liveBtn.addEventListener('click', function(){
+          window.__sfvOD = null;
+          liveBtn.style.display = 'none';
+          if(window.__sfvApply) window.__sfvApply();
+        });
+      })();
+      </script>
       <a id="sfc-break" href="#" style="display:none;margin-top:12px;background:#0b1120;border:1px dashed #3a4a6b;border-radius:9px;padding:9px 12px;color:#c7d2e8;font-size:12.5px;text-decoration:none"><span style="color:#ffb020;font-weight:900;letter-spacing:.12em;font-size:10px">SPONSORED BREAK</span> &middot; <span id="sfc-break-text"></span></a>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
         
@@ -983,18 +1016,30 @@ body .sg-btn.pt567-dragging{cursor:grabbing}
   <script>
   (function(){
     var PROGRAMS = [
-      {h:0,  t:'Super Fly Video', d:'Overnight programming on the Super Fly network.'},
-      {h:2,  t:'Fly Home: Appliance Care Basics', d:'Keep your appliances running — care tips from Top Speed Appliance.'},
-      {h:4,  t:'Super Fly Video', d:'Overnight programming on the Super Fly network.'},
-      {h:6,  t:'Good Morning Top Speed', d:'Start the day with Top Speed — services, offers and know-how.'},
-      {h:8,  t:'Top Speed Service Show', d:'Refrigerator, washer, dryer and oven repair know-how. $99 diagnostic credited toward $210 flat labor.'},
-      {h:10, t:'Fly Home: Refrigerator & Ice Maker', d:'Fridge and ice maker problems explained — and how Top Speed fixes them.'},
-      {h:12, t:'Top Speed Service Show', d:'Midday repair programming from Top Speed Appliance. Book Mon\u2013Fri 8am\u20137pm at (844) 460-7038.'},
-      {h:14, t:'Fly Home: Washer & Dryer', d:'Washer and dryer repair know-how from the Top Speed team.'},
-      {h:16, t:'Top Speed Service Show', d:'Afternoon repair programming — book service at topspeedserviceos.com/book.'},
-      {h:18, t:'Fly Entertainment: Prime Time', d:'Evening entertainment on Fly TV One.'},
-      {h:20, t:'Engaged Overdrive TV', d:'Overdrive programming on the Super Fly network.'},
-      {h:22, t:'Fly Music: Night Session', d:'Music programming to close the day on Fly TV One.'}
+      {h:0, t:'Fly Home: Appliance Care Basics', d:'Keep your appliances running — care tips from Top Speed Appliance.'},
+      {h:1, t:'Demo: Fridge Not Cooling', d:'Demonstration — how a Top Speed technician tracks down a warm refrigerator: coils, fan, sensors.'},
+      {h:2, t:'Fly Home: Refrigerator & Ice Maker', d:'Fridge and ice maker problems explained — and how Top Speed fixes them.'},
+      {h:3, t:'Fly Home: 10-Minute Appliance Care', d:'Maintenance tutorial — ten minutes a month keeps appliances alive longer.'},
+      {h:4, t:'Fly Home: Washer & Dryer', d:'Washer and dryer repair know-how from the Top Speed team.'},
+      {h:5, t:'Before & After: Range Restoration', d:'Demonstration — a dead-igniter range restored, backed by the 90-day parts and labor warranty.'},
+      {h:6, t:'Product Demo: French-Door Refrigerator', d:'Product demonstration — twin cooling, door-in-door and smart diagnostics explained.'},
+      {h:7, t:'Fly Home: Appliance Care Basics', d:'Keep your appliances running — care tips from Top Speed Appliance.'},
+      {h:8, t:'Demo: Fridge Not Cooling', d:'Demonstration — how a Top Speed technician tracks down a warm refrigerator: coils, fan, sensors.'},
+      {h:9, t:'Fly Home: Refrigerator & Ice Maker', d:'Fridge and ice maker problems explained — and how Top Speed fixes them.'},
+      {h:10, t:'Fly Home: 10-Minute Appliance Care', d:'Maintenance tutorial — ten minutes a month keeps appliances alive longer.'},
+      {h:11, t:'Fly Home: Washer & Dryer', d:'Washer and dryer repair know-how from the Top Speed team.'},
+      {h:12, t:'Before & After: Range Restoration', d:'Demonstration — a dead-igniter range restored, backed by the 90-day parts and labor warranty.'},
+      {h:13, t:'Product Demo: French-Door Refrigerator', d:'Product demonstration — twin cooling, door-in-door and smart diagnostics explained.'},
+      {h:14, t:'Fly Home: Appliance Care Basics', d:'Keep your appliances running — care tips from Top Speed Appliance.'},
+      {h:15, t:'Demo: Fridge Not Cooling', d:'Demonstration — how a Top Speed technician tracks down a warm refrigerator: coils, fan, sensors.'},
+      {h:16, t:'Fly Home: Refrigerator & Ice Maker', d:'Fridge and ice maker problems explained — and how Top Speed fixes them.'},
+      {h:17, t:'Fly Home: 10-Minute Appliance Care', d:'Maintenance tutorial — ten minutes a month keeps appliances alive longer.'},
+      {h:18, t:'Fly Home: Washer & Dryer', d:'Washer and dryer repair know-how from the Top Speed team.'},
+      {h:19, t:'Before & After: Range Restoration', d:'Demonstration — a dead-igniter range restored, backed by the 90-day parts and labor warranty.'},
+      {h:20, t:'Product Demo: French-Door Refrigerator', d:'Product demonstration — twin cooling, door-in-door and smart diagnostics explained.'},
+      {h:21, t:'Fly Home: Appliance Care Basics', d:'Keep your appliances running — care tips from Top Speed Appliance.'},
+      {h:22, t:'Demo: Fridge Not Cooling', d:'Demonstration — how a Top Speed technician tracks down a warm refrigerator: coils, fan, sensors.'},
+      {h:23, t:'Fly Home: Refrigerator & Ice Maker', d:'Fridge and ice maker problems explained — and how Top Speed fixes them.'},
     ];
     function estNow(){ return new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'})); }
     function fmt(h){ var hh = ((h % 24) + 24) % 24; var ap = hh >= 12 ? 'PM' : 'AM'; var h12 = hh % 12; if(h12 === 0) h12 = 12; return h12 + ':00 ' + ap; }
@@ -1057,13 +1102,38 @@ body .sg-btn.pt567-dragging{cursor:grabbing}
     // picking — the schedule controls what plays.
     var vid = document.getElementById('sfv-player'); if(!vid) return;
     var badge = document.getElementById('sfv-state');
-    var guide = null, guideAt = 0, curSrc = '';
+    var guide = null, guideAt = 0, curSrc = ''; var curYt = '';
     function expected(){
       if(!guide) return null;
       return { film: guide.film, state: guide.state, off: guide.offsetSeconds + (Date.now() - guideAt) / 1000 };
     }
     function applyGuide(){
+      var ytEl = document.getElementById('sfv-yt');
+      if(window.__sfvOD){
+        if(badge) badge.textContent = '\u25cf ON DEMAND';
+        if(ytEl) ytEl.style.display = 'none';
+        vid.style.display = 'block';
+        if(window.__sfvOD.url && window.__sfvOD.url !== curSrc){
+          curSrc = window.__sfvOD.url;
+          vid.src = curSrc; vid.loop = true;
+          var pr0 = vid.play(); if(pr0 && pr0.catch) pr0.catch(function(){});
+        }
+        return;
+      }
       var e = expected(); if(!e || !e.film) return;
+      var y = (guide && guide.youtube) ? guide.youtube : null;
+      if(e.state !== 'break' && y && y.videoId && ytEl){
+        if(badge) badge.textContent = '\u25cf LIVE';
+        ytEl.style.display = 'block';
+        vid.style.display = 'none';
+        if(curYt !== y.videoId){
+          curYt = y.videoId;
+          ytEl.src = 'https://www.youtube-nocookie.com/embed/' + y.videoId + '?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&loop=1&playlist=' + (y.playlist || y.videoId);
+        }
+        return;
+      }
+      if(ytEl) ytEl.style.display = 'none';
+      vid.style.display = 'block';
       if(badge) badge.textContent = e.state === 'break' ? '\u25cf COMMERCIAL BREAK' : '\u25cf LIVE';
       if(e.film.url && e.film.url !== curSrc){
         curSrc = e.film.url;
@@ -1076,6 +1146,7 @@ body .sg-btn.pt567-dragging{cursor:grabbing}
         var pr = vid.play(); if(pr && pr.catch) pr.catch(function(){});
       }
     }
+    window.__sfvApply = function(){ fetchGuide(); };
     function fetchGuide(){
       fetch('/api/v1/super-fly-tv/guide').then(function(r){ return r.json(); }).then(function(j){
         if(j && j.data){ guide = j.data; guideAt = Date.now(); applyGuide(); }
@@ -2031,7 +2102,7 @@ function nhAsk(e){ e.preventDefault(); var t=(document.getElementById('nhAskInpu
       <p>No more four-hour guessing games. Enter the booking reference from your confirmation (it looks like TS-XXXXXX) and the phone number on the booking — your real job status appears here, the same record our dispatch team works from.</p>
     </div>
     <div class="track-grid reveal">
-      <div class="mapbox" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:26px;text-align:center"><a href="/app" style="display:block;width:100%"><img width="1200" height="800" src="/api/v1/app/platform-images/live-tracking.webp" alt="Illustration: a customer on the couch watching live technician tracking on a phone map — Track My Tech live tracking in the app" style="width:100%;height:auto;border-radius:12px;display:block" loading="lazy"></a><img width="500" height="558" src="/flag.jpg" alt="Top Speed Appliance checkered flag" style="width:120px;border-radius:12px" onerror="this.style.display='none'"><b style="font-size:19px">Live tracking, stage by stage</b><p style="margin:0;max-width:340px">When your job is live, this section fills with your technician's real stage updates — and at the en-route stage, a live location link from the technician's phone.</p><div class="eta-pill" id="etaPill">Enter your booking reference to see live status</div></div>
+      <div class="mapbox" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:26px;text-align:center"><a href="/app" style="display:block;width:100%"><img width="1200" height="800" src="/api/v1/app/platform-images/live-tracking.webp" alt="Illustration: a customer on the couch watching live technician tracking on a phone map — Track My Tech live tracking in the app" style="width:100%;height:auto;border-radius:12px;display:block" loading="lazy"></a><img width="500" height="558" src="/flag.jpg" alt="Top Speed Appliance checkered flag" style="width:120px!important;height:134px!important;object-fit:contain!important;flex:none!important;align-self:center;border-radius:12px" onerror="this.style.display='none'"><b style="font-size:19px">Live tracking, stage by stage</b><p style="margin:0;max-width:340px">When your job is live, this section fills with your technician's real stage updates — and at the en-route stage, a live location link from the technician's phone.</p><div class="eta-pill" id="etaPill">Enter your booking reference to see live status</div></div>
       <div class="card" style="padding:20px">
         <div style="display:grid;gap:10px;margin-bottom:14px">
           <input id="trkRef" placeholder="Booking reference — e.g. TS-AEVEQH" style="padding:12px;border:1px solid #B9CFEA;border-radius:10px;font-size:15px;text-transform:uppercase">
