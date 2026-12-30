@@ -26,6 +26,7 @@ import { Router } from 'express';
 import { authenticate, requireCompany, requireRole } from '../middleware/auth.js';
 import { SUPER_FLY_ADS } from '../data/superFlyAds.js';
 import { SUPER_FLY_FILMS } from '../assets/superFlyFilmsAll.js';
+import { FLY_TV_ONE_TIPS, NETWORK_TIPS, NETWORK_REPAIR } from '../data/flyLiveVideos.js';
 
 const router = Router();
 const STAFF_ROLES = ['COMPANY_OWNER', 'ADMIN', 'MANAGER', 'DISPATCHER', 'CSR', 'TECH'];
@@ -111,6 +112,9 @@ const YOUTUBE_LIBRARY = [
   { id: '5iGsEb4gQIM', category: 'Oven & Range', title: 'GE OVEN BAKE NOT WORKING (FIXED) 🔥', author: 'Quick and Easy - 5 Minute Appliance Fixes' },
   { id: 'ULjcb13vhvQ', category: 'Oven & Range', title: '✨ Gas Oven Won’t Heat Up - Save $$$ By Fixing It Yourself ✨', author: 'Scott The Fix-It Guy' },
   { id: '1uATa6kjNe0', category: 'Dishwasher', title: 'How to Fix Bosch Dishwasher Error E61 03 - Water Not Draining, Reset and Fix Steps', author: 'Checkmark Tutorial' },
+  // PT-895 (Ramone, 2026-12-30): 1,000 appliance tips + maintenance videos
+  // ordered for Fly TV One — data module apps/api/src/data/flyLiveVideos.js.
+  ...FLY_TV_ONE_TIPS,
 ];
 
 // PT-874 categories (Ramone, 2026-12-29): the Fly Live category system,
@@ -147,6 +151,26 @@ const VIDEO_CATEGORIES = [
   { name: 'Tips & Techniques', kind: 'speedy', about: 'NEW — the techniques and tips that make repairs faster and safer.', videoIds: ['2LK6mbsp2uc', 'GJH498BtqR0'], feeds: [] },
   { name: 'Training, Education & Skills', kind: 'speedy', about: 'NEW — training and education that build real appliance-repair skills and business know-how.', videoIds: ['6gWVmk2eyUE', 'QFIh7Dng8XE'], feeds: [] },
 ];
+// PT-895 (Ramone, 2026-12-30): programme the tips & maintenance expansion
+// into the Fly Live category system — each video joins its appliance
+// category and the Tips & Maintenance collection. Repair videos are NOT
+// here: they live in the Speedy Video Network library only (portal + app).
+const PT895_CAT_BY_LABEL = { Refrigerator: 'Refrigerator & Ice Maker', Washer: 'Washer', Dryer: 'Dryer', 'Oven & Range': 'Oven & Range', Dishwasher: 'Dishwasher', Microwave: 'Microwave' };
+(function programmePt895() {
+  const byName = new Map(VIDEO_CATEGORIES.map((c) => [c.name, c]));
+  const ensure = (name, kind, about) => {
+    if (!byName.has(name)) { const c = { name, kind, about, videoIds: [], feeds: [] }; VIDEO_CATEGORIES.push(c); byName.set(name, c); }
+    return byName.get(name);
+  };
+  ensure('Microwave', 'appliance', 'NEW — PT-895: microwave care, tips and maintenance.');
+  const tips = ensure('Tips & Maintenance', 'speedy', 'NEW — PT-895: the appliance tips and maintenance collection Ramone ordered for Fly TV One — every video verified via YouTube oEmbed.');
+  for (const v of FLY_TV_ONE_TIPS) {
+    const catName = PT895_CAT_BY_LABEL[v.category];
+    if (catName) byName.get(catName).videoIds.push(v.id);
+    tips.videoIds.push(v.id);
+  }
+})();
+
 function libraryTotals() {
   const feedVideos = VIDEO_CATEGORIES.reduce((n, c) => n + c.feeds.reduce((m, f) => m + (f.videoCount || 0), 0), 0);
   return { individualVideos: YOUTUBE_LIBRARY.length, feedVideos, totalVideos: YOUTUBE_LIBRARY.length + feedVideos, targetVideos: 1500 };
@@ -267,13 +291,33 @@ router.get('/super-fly-tv/youtube-library', (_req, res) => {
   res.json({
     data: {
       stream: 'Fly Live',
-      about: 'Program streaming of all videos — appliance and appliance-repair videos from the YouTube library, verified via YouTube oEmbed on 2026-12-29.',
+      about: 'Program streaming of all videos — appliance and appliance-repair videos from the YouTube library, verified via YouTube oEmbed (PT-874, 2026-12-29; PT-895 tips & maintenance expansion, 2026-12-30).',
       nowPlaying: youtubePick(),
       library: YOUTUBE_LIBRARY.map((v) => ({
         videoId: v.id, title: v.title, author: v.author, category: v.category,
         watchUrl: 'https://www.youtube.com/watch?v=' + v.id,
         embedUrl: 'https://www.youtube-nocookie.com/embed/' + v.id,
       })),
+    },
+  });
+});
+
+// PT-895 (Ramone, 2026-12-30): the Speedy Video Network library — BOTH
+// categories (appliance tips & maintenance AND appliance repair) for the
+// Speedy Video Network portal and the Speedy Video app ONLY. Repair videos
+// served here never enter the Fly TV One linear rotation above.
+router.get('/super-fly-tv/network-library', (_req, res) => {
+  const shape = (v) => ({
+    videoId: v.id, title: v.title, author: v.author, category: v.category, group: v.group,
+    watchUrl: 'https://www.youtube.com/watch?v=' + v.id,
+    embedUrl: 'https://www.youtube-nocookie.com/embed/' + v.id,
+  });
+  res.json({
+    data: {
+      network: 'Speedy Video Network',
+      about: 'Appliance tips, maintenance and repair videos for the Speedy Video Network portal and app — every video verified via YouTube oEmbed on 2026-12-30, English only, appliance only.',
+      totals: { tipsMaintenance: NETWORK_TIPS.length, repair: NETWORK_REPAIR.length, total: NETWORK_TIPS.length + NETWORK_REPAIR.length },
+      videos: [...NETWORK_TIPS.map(shape), ...NETWORK_REPAIR.map(shape)],
     },
   });
 });

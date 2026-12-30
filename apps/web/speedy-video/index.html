@@ -274,6 +274,23 @@
   }).catch(function(){
     $('brainNote').textContent = 'The library is warming up — the live channel above is playing now.';
   });
+  /* PT-895: Speedy Video Network library — appliance tips & maintenance
+     plus appliance repair videos, from the verified network library. */
+  fetch(API + '/super-fly-tv/network-library').then(function(r){ return r.json(); }).then(function(j){
+    var d = j && j.data;
+    if (!d || !d.videos) return;
+    var have = {};
+    videos.forEach(function(v){ have[v.id] = 1; });
+    d.videos.forEach(function(nv){
+      var id = 'yt-' + nv.videoId;
+      if (have[id]) return;
+      videos.push({ id: id, ytId: nv.videoId, title: nv.title,
+        sub: (nv.group === 'repair' ? 'Appliance repair' : 'Tips & maintenance') + ' · ' + nv.category,
+        kind: 'yt', from: nv.author + ' · via YouTube',
+        categories: [nv.category, nv.group === 'repair' ? 'Repair How-To' : 'Tips & Maintenance'] });
+    });
+    renderGrid();
+  }).catch(function(){});
   $('libQ').addEventListener('input', renderGrid);
 
   /* ---------- ask speedy ---------- */

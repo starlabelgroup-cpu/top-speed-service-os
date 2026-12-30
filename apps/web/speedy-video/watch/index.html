@@ -208,9 +208,20 @@
 
   var catP = fetch(API + '/media-os/video-catalog').then(function(r){ return r.json(); });
   var epgP = fetch(API + '/media-os/channels/appliance-tv/epg').then(function(r){ return r.json(); }).catch(function(){ return null; });
-  Promise.all([catP, epgP]).then(function(res){
+  var netP = fetch(API + '/super-fly-tv/network-library').then(function(r){ return r.json(); }).catch(function(){ return null; });
+  Promise.all([catP, epgP, netP]).then(function(res){
     var d = res[0] && res[0].data;
     videos = (d && d.videos) || [];
+    var nd = res[2] && res[2].data;
+    if (nd && nd.videos) {
+      var have = {};
+      videos.forEach(function(v){ have[v.id] = 1; });
+      nd.videos.forEach(function(nv){
+        var id = 'yt-' + nv.videoId;
+        YT[id] = 'https://www.youtube.com/embed/' + nv.videoId;
+        if (!have[id]) videos.push({ id: id, title: nv.title, sub: (nv.group === 'repair' ? 'Appliance repair' : 'Tips & maintenance') + ' · ' + nv.category, kind: 'yt', from: nv.author + ' · via YouTube', categories: [nv.category] });
+      });
+    }
     picks = (d && d.picks) || [];
     var ed = res[1] && res[1].data;
     var list = (ed && (ed.programs || ed.rotation || ed.epg)) || [];
