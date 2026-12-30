@@ -117,6 +117,43 @@ const YOUTUBE_LIBRARY = [
   { id: '1uATa6kjNe0', category: 'Dishwasher', title: 'How to Fix Bosch Dishwasher Error E61 03 - Water Not Draining, Reset and Fix Steps', author: 'Checkmark Tutorial' },
 ];
 
+// PT-874 categories (Ramone, 2026-12-29): the Fly Videos category system,
+// powered by Speedy AI on OpenAI GPT-4o, designed to upgrade to OpenAI 6 at
+// the AI Gateway (PT-855) without changing the categories. Speedy curates
+// which library videos sit in each category, writes the on-air descriptions,
+// and answers viewer questions about every category in Ask Speedy.
+const POWERED_BY = {
+  engine: 'Speedy AI',
+  provider: 'OpenAI',
+  model: 'GPT-4o',
+  upgradePath: 'OpenAI 6',
+  note: 'Category curation, descriptions and rotation are powered by Speedy AI (OpenAI GPT-4o today). The model upgrades at the AI Gateway; the category system does not change.',
+};
+const VIDEO_CATEGORIES = [
+  { name: 'Refrigerator & Ice Maker', kind: 'appliance', about: 'Cooling, ice, frost and airflow repairs.', videoIds: ['45fPPzee364'], feeds: [] },
+  { name: 'Washer', kind: 'appliance', about: 'Spin, drain, agitate, bearings and seals.', videoIds: ['GJH498BtqR0', '6gWVmk2eyUE', 'QFIh7Dng8XE', 's1HlZdt7dFc', 'Tq6HjCRtGmY', 'zHWhZMwV5W0', 'Ukho3M6W_f0'], feeds: [] },
+  { name: 'Dryer', kind: 'appliance', about: 'No-heat, no-start, belts, vents and maintenance.', videoIds: ['2LK6mbsp2uc', 'bEgjUyB3vng'], feeds: [] },
+  { name: 'Oven & Range', kind: 'appliance', about: 'Igniters, bake and broil elements, temperature faults.', videoIds: ['I7kVsp4GduM', '5iGsEb4gQIM', 'ULjcb13vhvQ'], feeds: [] },
+  { name: 'Dishwasher', kind: 'appliance', about: 'Draining, leaks, racks, pumps and error codes.', videoIds: ['1uATa6kjNe0'], feeds: [] },
+  { name: 'Appliance Repair — Full Library Feed', kind: 'feed', about: 'The Appliance Repair Videos playlist: refrigerators, washers, dryers, stoves, dishwashers and microwaves.', videoIds: [], feeds: [{ title: 'Appliance Repair Videos', url: 'https://www.youtube.com/playlist?list=PLzMQZSxC-ydsJxsbJSYWQ-65gK6Sh9Lgj', playlistId: 'PLzMQZSxC-ydsJxsbJSYWQ-65gK6Sh9Lgj', videoCount: 72, countVerified: 'Enumerated on the playlist page, 2026-12-29' }] },
+  { name: 'Speedy Quick Fix', kind: 'speedy', about: 'NEW — fixes that take five minutes or less, picked by Speedy AI.', videoIds: [], feeds: [] },
+  { name: 'Not Cooling — Fridge Emergencies', kind: 'speedy', about: 'NEW — symptom-first programming for warm refrigerators and freezers.', videoIds: ['45fPPzee364'], feeds: [] },
+  { name: 'No Heat — Dryers & Ovens', kind: 'speedy', about: 'NEW — igniters, elements, fuses and gas valves, by symptom.', videoIds: ['bEgjUyB3vng', 'I7kVsp4GduM', 'ULjcb13vhvQ'], feeds: [] },
+  { name: 'Won’t Spin, Won’t Drain', kind: 'speedy', about: 'NEW — washer and dishwasher drain and spin faults.', videoIds: ['GJH498BtqR0', 'zHWhZMwV5W0', '1uATa6kjNe0'], feeds: [] },
+  { name: 'Error Codes Decoded', kind: 'speedy', about: 'NEW — what the code on the display actually means and what to check first.', videoIds: ['1uATa6kjNe0'], feeds: [] },
+  { name: 'Know Your Appliance', kind: 'speedy', about: 'NEW — how compressors, igniters, pumps and motors actually work.', videoIds: ['6gWVmk2eyUE', 'QFIh7Dng8XE'], feeds: [] },
+  { name: 'Test It Like a Tech', kind: 'speedy', about: 'NEW — multimeter and continuity testing, the way technicians diagnose.', videoIds: ['GJH498BtqR0', 'I7kVsp4GduM'], feeds: [] },
+  { name: 'Before You Call', kind: 'speedy', about: 'NEW — the checks to run before booking a technician, chosen by Speedy AI.', videoIds: ['2LK6mbsp2uc', '45fPPzee364'], feeds: [] },
+  { name: 'Reparaciones en Español', kind: 'speedy', about: 'NEW — appliance repair videos in Spanish for South Florida.', videoIds: ['s1HlZdt7dFc', 'Tq6HjCRtGmY', 'zHWhZMwV5W0', 'Ukho3M6W_f0'], feeds: [] },
+  { name: 'Commercial Appliances', kind: 'speedy', about: 'NEW — restaurant, laundromat and property-portfolio appliance programming.', videoIds: [], feeds: [] },
+  { name: 'Smart Appliance Diagnostics', kind: 'speedy', about: 'NEW — connected appliances, sensors and smart error reporting.', videoIds: [], feeds: [] },
+  { name: 'Seasonal Ready — South Florida', kind: 'speedy', about: 'NEW — hurricane season, heat waves and holiday loads: keep appliances ready.', videoIds: ['2LK6mbsp2uc'], feeds: [] },
+];
+function libraryTotals() {
+  const feedVideos = VIDEO_CATEGORIES.reduce((n, c) => n + c.feeds.reduce((m, f) => m + (f.videoCount || 0), 0), 0);
+  return { individualVideos: YOUTUBE_LIBRARY.length, feedVideos, totalVideos: YOUTUBE_LIBRARY.length + feedVideos, targetVideos: 1500 };
+}
+
 function youtubePick() {
   const idx = Math.floor(Date.now() / 3600000) % YOUTUBE_LIBRARY.length;
   const v = YOUTUBE_LIBRARY[idx];
@@ -239,6 +276,46 @@ router.get('/super-fly-tv/youtube-library', (_req, res) => {
         watchUrl: 'https://www.youtube.com/watch?v=' + v.id,
         embedUrl: 'https://www.youtube-nocookie.com/embed/' + v.id,
       })),
+    },
+  });
+});
+
+router.get('/super-fly-tv/categories', (_req, res) => {
+  res.json({
+    data: {
+      stream: 'Fly Videos',
+      platform: 'Super Fly Video — 24-hour super advanced video and ads streaming platform',
+      poweredBy: POWERED_BY,
+      totals: libraryTotals(),
+      categories: VIDEO_CATEGORIES.map((c) => ({
+        name: c.name, kind: c.kind, about: c.about,
+        videos: c.videoIds.map((id) => {
+          const v = YOUTUBE_LIBRARY.find((x) => x.id === id);
+          return v ? { videoId: v.id, title: v.title, author: v.author, watchUrl: 'https://www.youtube.com/watch?v=' + v.id } : { videoId: id };
+        }),
+        feeds: c.feeds,
+      })),
+    },
+  });
+});
+
+router.get('/super-fly-tv/sources', (_req, res) => {
+  res.json({
+    data: {
+      stream: 'Fly Videos',
+      platform: 'Super Fly Video — 24-hour super advanced video and ads streaming platform (video: Fly Videos library + Top Speed films; ads: Super Fly Stream by AdStream)',
+      links: {
+        guide: '/api/v1/super-fly-tv/guide',
+        youtubeLibrary: '/api/v1/super-fly-tv/youtube-library',
+        categories: '/api/v1/super-fly-tv/categories',
+        topSpeedOnDemand: '/api/v1/super-fly-tv/on-demand',
+        adsPlaylist: '/api/v1/super-fly/playlist',
+        adsClickPath: '/api/v1/super-fly/go/<slug>',
+      },
+      videoSources: YOUTUBE_LIBRARY.map((v) => ({ title: v.title, author: v.author, category: v.category, watchUrl: 'https://www.youtube.com/watch?v=' + v.id })),
+      feedSources: VIDEO_CATEGORIES.flatMap((c) => c.feeds.map((f) => ({ title: f.title, url: f.url, videoCount: f.videoCount }))),
+      filmSources: ON_DEMAND.map((it) => ({ title: it.t, url: it.url || ('https://topspeedserviceos.com/api/v1/super-fly-tv/film/' + it.film) })),
+      totals: libraryTotals(),
     },
   });
 });
