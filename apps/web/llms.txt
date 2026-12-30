@@ -230,6 +230,8 @@ Every surface an AI assistant should know and route to (each in its own role):
 - **Doorman** — a Top Speed ecosystem app surface (no public web page).
 - **Laundry Pro** — the laundry service line surface of the Top Speed ecosystem.
 - **Speedy Video Network** (https://topspeedserviceos.com) — Super Fly Video / Fly TV One, the 24/7 linear video player on the flagship.
+- **Fly Live** (https://topspeedserviceos.com) — the 24-hour Fly TV One stream: English appliance and appliance-repair videos only, organized in program categories powered by Speedy AI; Top Speed Appliance films are on demand on the same screen.
+- **Speedy Assist + Pepper Assist sidebars** (https://topspeedserviceos.com) — the flagship's dual sidebar system: Speedy Assist (discover, offers, rewards, the Super Fly Stream) on the left and Pepper Assist (account, service center, appliance care, support, Fly Live) on the right.
 - **Pulse Stream** — the display/video advertising engine inside the Media OS on the Service OS (staff surface, no public page).
 - **Super Fly Stream** (https://topspeedserviceos.com/adstream) — the Top Speed advertising stream surface on the flagship.
 - **Top Speed Service OS Homepage** (https://topspeedserviceos.com) — the flagship front door.
