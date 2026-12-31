@@ -80,6 +80,13 @@ stores. Public and staff systems include:
   and prediction line (Digital Twin 12.0, Ignition X 13.0, Universal 15.0).
 - **Turbo AI Powered Search** and **Speedy** (above).
 
+- **Fly Live** — the 24-hour Fly TV One stream on the flagship: English appliance and
+  appliance-repair videos only, organized in program categories powered by Speedy AI;
+  Top Speed Appliance films are on demand on the same screen.
+- **Speedy Assist + Pepper Assist sidebars** — the flagship's dual sidebar system:
+  Speedy Assist (discover, offers, rewards, the Super Fly Stream) on the left and
+  Pepper Assist (account, service center, appliance care, support, Fly Live) on the right.
+
 ## The apps
 
 - **Appliance Connect** — the customer app for homeowners and property managers: book,
