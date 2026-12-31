@@ -51,6 +51,7 @@ export const NOTIFICATION_TEMPLATES = {
   REVIEW_REQUEST: 'REVIEW_REQUEST',
   REVIEW_REMINDER: 'REVIEW_REMINDER',
   REVIEW_FOLLOWUP: 'REVIEW_FOLLOWUP',
+  REBOOK_REMINDER: 'REBOOK_REMINDER',
   APPOINTMENT_REMINDER: 'APPOINTMENT_REMINDER',
   REFERRAL_CODE: 'REFERRAL_CODE',
   REFERRAL_INVITE: 'REFERRAL_INVITE',
@@ -139,6 +140,7 @@ const CUSTOMER_EMAIL_TEMPLATES = new Set([
   NOTIFICATION_TEMPLATES.REVIEW_REQUEST,
   NOTIFICATION_TEMPLATES.REVIEW_REMINDER,
   NOTIFICATION_TEMPLATES.REVIEW_FOLLOWUP,
+  NOTIFICATION_TEMPLATES.REBOOK_REMINDER,
   NOTIFICATION_TEMPLATES.REFERRAL_CODE,
   NOTIFICATION_TEMPLATES.REFERRAL_INVITE,
   NOTIFICATION_TEMPLATES.REFERRAL_BOOKED,
@@ -2206,6 +2208,54 @@ export function notifyReviewFollowUp(booking, source = null) {
  * never an invented paid state. One channel per call, queued through
  * the same outbox as every other platform message.
  */
+/**
+ * The completion loop's rebook reminder (PT-857): queued by
+ * services/rebookReminder.js's sweep when a completed job reaches the
+ * rebook delay with no later booking from the customer. Copy is
+ * composed only from the recorded job — appliance, city, and the real
+ * elapsed months — with no invented prices or offers; the way back in
+ * is the booking link and the business number. The eventKey makes it
+ * exactly-once per channel however often the sweep runs.
+ */
+function rebookReminderMessage(booking, channel, monthsSince) {
+  const first = firstNameOf(booking.customer?.name);
+  const appliance = booking.appliance || 'appliance';
+  const elapsed = monthsSince
+    ? `it has been about ${monthsSince} month${monthsSince === 1 ? '' : 's'} since we serviced your ${appliance}`
+    : `thanks again for trusting us with your ${appliance}`;
+  if (channel === 'sms') {
+    return `Top Speed Appliance: Hi ${first}, ${elapsed}. A seasonal check keeps it running strong \u2014 book any time: ${REACH_LINKS.book} Reply STOP to opt out.`;
+  }
+  return (
+    `Hi ${first},\n\n${elapsed.charAt(0).toUpperCase() + elapsed.slice(1)} in ${booking.city || 'your home'}. Appliances run best with a periodic check \u2014 if anything sounds off, feels off, or just needs a look, we are here.\n\nBook your visit any time: ${REACH_LINKS.book}\nOr call us at ${PLATFORM_CONSTANTS.phoneDisplay}.`
+  );
+}
+
+export function notifyRebookReminder(booking, source = null) {
+  const completedMs = booking.completedAt ? new Date(booking.completedAt).getTime() : NaN;
+  const monthsSince = Number.isNaN(completedMs)
+    ? null
+    : Math.max(1, Math.round((Date.now() - completedMs) / (30 * 24 * 3600 * 1000)));
+  return customerChannels(booking).map(({ channel, to }) =>
+    queueNotification({
+      channel,
+      template: NOTIFICATION_TEMPLATES.REBOOK_REMINDER,
+      to,
+      source,
+      eventKey: `booking:${booking.id}:rebook-reminder:${channel}`,
+      eventType: 'BOOKING',
+      payload: {
+        bookingId: booking.id,
+        referenceCode: booking.referenceCode || null,
+        customerName: booking.customer?.name,
+        appliance: booking.appliance,
+        monthsSince,
+        message: rebookReminderMessage(booking, channel, monthsSince),
+      },
+    }),
+  );
+}
+
 export function notifyBookingReceipt(booking, channel, source = null) {
   const paid = booking.payment?.status === 'PAID';
   const isCleanout = booking.attribution?.via === 'cleanoutvents.com';
