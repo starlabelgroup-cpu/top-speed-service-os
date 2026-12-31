@@ -13,7 +13,7 @@
  * Bump CACHE_VERSION whenever the shell changes so old caches are purged
  * on activate.
  */
-const CACHE_VERSION = 'v333'; // PT-874/PT-875 (Ramone 2026-12-29): Fly TV One appliance-only rundown + Fly Videos YouTube library stage + Top Speed on-demand row + Speedy AI category chips + sources links; Track-section flag image locked to true proportions. Favicon untouched (locked). PT-892 (Ramone 2026-12-30): Ad Visuals footer-only separation — footer band box retitled AD VISUALS, duplicate end-of-body Ad Visuals mount removed; Super Fly Stream OS carries only the Google Ads system playlist. PT-892 label rename (Ramone 2026-12-30, Approve all): footer discovery tiles/labels renamed to destination names - Top Speed Web Ads, TurboFind, Ask TurboFind.
+const CACHE_VERSION = 'v334'; // PT-874/PT-875 (Ramone 2026-12-29): Fly TV One appliance-only rundown + Fly Videos YouTube library stage + Top Speed on-demand row + Speedy AI category chips + sources links; Track-section flag image locked to true proportions. Favicon untouched (locked). PT-892 (Ramone 2026-12-30): Ad Visuals footer-only separation — footer band box retitled AD VISUALS, duplicate end-of-body Ad Visuals mount removed; Super Fly Stream OS carries only the Google Ads system playlist. PT-892 label rename (Ramone 2026-12-30, Approve all): footer discovery tiles/labels renamed to destination names - Top Speed Web Ads, TurboFind, Ask TurboFind.
 const SHELL_CACHE = `top-speed-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `top-speed-runtime-${CACHE_VERSION}`;
 
