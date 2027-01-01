@@ -5,6 +5,7 @@ import { notifyStaffAlert } from '../services/notifications.js';
 import { logInboundContact } from '../services/trackingNumbers.js';
 import { attachCallTranscript, recordCallRecording } from '../db/callRecordingsRepo.js';
 import { afterHoursAiConfig, afterHoursEntryTwiml, handleAfterHoursStep, shouldRouteToMessageService } from '../services/afterHours.js';
+import { pepperVoiceConfig, pepperVoiceEntryTwiml, pepperVoicemailTwiml, handlePepperVoiceStep } from '../services/pepperVoice.js';
 
 /**
  * Twilio Voice — inbound call forwarding for the toll-free business line.
@@ -121,16 +122,26 @@ function handleIncoming(req, res) {
         `${publicBase(req)}/api/v1/twilio/voice/call-recording`,
       )}" recordingStatusCallbackMethod="POST"`
     : '';
-  const body =
-    consentAnnouncement +
-    `<Dial callerId="${xmlEscape(callerId)}" timeout="${dialTimeoutSeconds}"${dialRecording}>` +
-    `<Number>${xmlEscape(forwardTo)}</Number></Dial>` +
+  // Pepper Assist AI (PT-907, 2026-12-31) — additive branch, ships
+  // dark: while PEPPER_VOICE_ENABLED is off, the document below is
+  // byte-identical to the pre-existing flow (dial, then the voicemail
+  // tail). With the flag on, the voicemail tail is replaced by a
+  // redirect into the Pepper voice conversation, which books the
+  // caller or falls back to this same voicemail document.
+  const voicemailTail =
     `<Say voice="Polly.Joanna">Thanks for calling Top Speed Appliance. ` +
     `We&apos;re with another customer right now — please leave your name, number, ` +
     `and what appliance needs help, or book anytime at topspeedserviceos.com.</Say>` +
     `<Record maxLength="120" playBeep="true" method="POST" ` +
     `recordingStatusCallback="${xmlEscape(recordingCallback)}" recordingStatusCallbackMethod="POST"/>` +
     `<Say voice="Polly.Joanna">Thank you — we&apos;ll get back to you shortly. Goodbye.</Say>`;
+  const body =
+    consentAnnouncement +
+    `<Dial callerId="${xmlEscape(callerId)}" timeout="${dialTimeoutSeconds}"${dialRecording}>` +
+    `<Number>${xmlEscape(forwardTo)}</Number></Dial>` +
+    (pepperVoiceConfig().enabled
+      ? `<Redirect method="POST">${xmlEscape(`${publicBase(req)}/api/v1/twilio/voice/pepper`)}</Redirect>`
+      : voicemailTail);
   // Tracking-number attribution (2026-11-19): the response above is
   // fully computed; record which number was dialed as a
   // fire-and-forget side effect. logInboundContact never throws and
@@ -176,6 +187,50 @@ async function handleAfterHoursStepRoute(req, res) {
 
 router.post('/twilio/voice/after-hours/step', handleAfterHoursStepRoute);
 router.get('/twilio/voice/after-hours/step', handleAfterHoursStepRoute);
+
+/**
+ * Pepper Assist AI routes (PT-907). Inert unless PEPPER_VOICE_ENABLED
+ * is on: the entry answers the voicemail document while disabled (so
+ * a stray hit can never start a conversation the owner has not
+ * activated), and the step endpoint answers an empty TwiML document,
+ * mirroring the after-hours routes' ships-dark discipline. A step
+ * failure closes politely into voicemail — a caller is never stranded.
+ */
+function handlePepperEntry(req, res) {
+  if (!signatureOk(req)) return rejectBadSignature(res);
+  if (!pepperVoiceConfig().enabled) {
+    return res.type('text/xml').send(pepperVoicemailTwiml(publicBase(req)));
+  }
+  const inboundFrom = String((req.body || {}).From || '').trim();
+  return res.type('text/xml').send(pepperVoiceEntryTwiml(publicBase(req), inboundFrom));
+}
+
+router.post('/twilio/voice/pepper', handlePepperEntry);
+router.get('/twilio/voice/pepper', handlePepperEntry);
+
+async function handlePepperStepRoute(req, res) {
+  if (!signatureOk(req)) return rejectBadSignature(res);
+  if (!pepperVoiceConfig().enabled) return emptyTwiml(res);
+  try {
+    const document = await handlePepperVoiceStep(req, publicBase(req));
+    return res.type('text/xml').send(document);
+  } catch (error) {
+    console.error(JSON.stringify({ level: 'error', message: 'pepper voice step failed', error: String(error?.message || error) }));
+    return res.type('text/xml').send(pepperVoicemailTwiml(publicBase(req)));
+  }
+}
+
+router.post('/twilio/voice/pepper/step', handlePepperStepRoute);
+router.get('/twilio/voice/pepper/step', handlePepperStepRoute);
+
+router.post('/twilio/voice/pepper/voicemail', (req, res) => {
+  if (!signatureOk(req)) return rejectBadSignature(res);
+  return res.type('text/xml').send(pepperVoicemailTwiml(publicBase(req)));
+});
+router.get('/twilio/voice/pepper/voicemail', (req, res) => {
+  if (!signatureOk(req)) return rejectBadSignature(res);
+  return res.type('text/xml').send(pepperVoicemailTwiml(publicBase(req)));
+});
 
 /**
  * Recording status callback: when a voicemail finishes recording, alert
