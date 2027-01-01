@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Speedy Video — Top Speed's Video Network</title>
+<title>Speedy Video Platform — Top Speed's Video Platform</title>
 <meta name="description" content="Speedy Video: live channels, repair know-how and the Top Speed film library — organized and recommended by Speedy AI.">
 <meta name="theme-color" content="#060D1D">
 <link rel="icon" href="/favicon.ico">
@@ -111,7 +111,7 @@
 <main class="wrap">
   <div class="hero">
     <div class="kicker">Speedy Video</div>
-    <h1>The Top Speed video network.</h1>
+    <h1>The Speedy Video Platform.</h1>
     <p class="lede">Live channels, the Top Speed film library and real repair know-how — organized and recommended by Speedy AI. Tell Speedy what's wrong and it finds the video that helps.</p>
     <div class="livenow"><span class="dot"></span><span>ON AIR NOW</span><span class="onair" id="onAir">Tuning the channel…</span></div>
     <div class="player"><iframe id="liveFrame" title="Overdrive Appliance TV — live channel" loading="lazy" allowfullscreen></iframe></div>
@@ -122,9 +122,7 @@
     <p class="sub">Seven channels on the network. One is broadcasting live today; the rest are in production and say so honestly.</p>
     <div class="chrow" id="chRow"></div>
   </section>
-<!-- Ad Updates slot (in-content rectangle) --><div data-tops-updates data-placement="home" data-layout="medium-rectangle" style="margin:18px auto;padding:0 16px"></div>
-
-  <section>
+<section>
     <h2>Ask Speedy</h2>
     <p class="sub">Describe the problem in plain words — “my dryer is not heating” — and Speedy picks the video.</p>
     <div class="ask">
@@ -147,12 +145,9 @@
     <div class="searchrow"><input id="libQ" type="text" placeholder="Search the library…" autocomplete="off"></div>
     <div class="grid" id="libGrid"></div>
     <div class="empty" id="libEmpty">No video matches that yet. Try Ask Speedy above — or book a tech and we'll handle it in person.</div>
-    <div data-tops-updates data-placement="speedy-video-empty" data-layout="card"></div>
-  </section>
-<div data-tops-updates data-placement="speedy-video-shop" data-layout="leaderboard" style="max-width:1060px;margin:0 auto;padding:0 16px 20px"></div>
+    </section>
 </main>
 
-<!-- Ad Updates slot (footer stream) --><div data-tops-updates data-placement="footer" data-layout="footer-banner"></div>
 <footer>
   <div class="wrap">
     <div class="cta-row">
@@ -274,7 +269,7 @@
   }).catch(function(){
     $('brainNote').textContent = 'The library is warming up — the live channel above is playing now.';
   });
-  /* PT-895: Speedy Video Network library — appliance tips & maintenance
+  /* PT-895: Speedy Video Platform library — appliance tips & maintenance
      plus appliance repair videos, from the verified network library. */
   fetch(API + '/super-fly-tv/network-library').then(function(r){ return r.json(); }).then(function(j){
     var d = j && j.data;
@@ -343,9 +338,5 @@
 })();
 </script>
 <script src="/turbo-search-embed.js" defer></script>
-<!-- Streaming ads APR-20261213-040: live streaming ads on every page -->
-<div data-fly-rotation></div><script async src="https://speed-flyers-flyos.vercel.app/rotation-embed.js"></script>
-<script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script><!-- Interface menu dropdown-only + micrhoma mono (the Owner 2026-12-15): Book OS /book-os and BookPOS /bookpos separate in Menu; page design otherwise kept -->
-<script src="/tops-updates-embed.js" defer></script>
-</body>
+<script src="/fullpkg-shell.js" data-fp-menu-only="1" defer></script></body>
 </html>
