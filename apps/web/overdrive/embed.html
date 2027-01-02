@@ -39,6 +39,22 @@
   .ode-foot{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;padding-top:11px;border-top:1px solid #1b2947}
   .ode-foot a{color:#7db4ff;font-size:11px;text-decoration:none;font-weight:700}
   .ode-foot .mut{color:#8fa3c8;font-size:10px;margin-left:auto}
+  .sd-break{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;background:radial-gradient(120% 120% at 50% 0%,#2a0d12 0%,#12060a 72%);z-index:5}
+  .sd-break.show{display:flex}
+  .sd-top{display:flex;gap:9px;align-items:center;margin-bottom:12px}
+  .sd-brand{font-size:11px;font-weight:700;letter-spacing:.22em;color:#fff;background:#f22f39;border:1px solid #ff5050;border-radius:999px;padding:5px 13px}
+  .sd-spon{font-size:9px;letter-spacing:.18em;color:#ffb3b3;border:1px solid #5a2326;border-radius:999px;padding:5px 10px}
+  .sd-head{font-size:clamp(17px,3.6vw,26px);margin-bottom:9px;color:#fff}
+  .sd-body{font-size:clamp(11px,2.1vw,13.5px);color:#e8c9cd;line-height:1.65;max-width:540px}
+  .sd-ctas{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+  .sd-ctas a{text-decoration:none;font-size:11.5px;font-weight:700;letter-spacing:.05em;border-radius:999px;padding:10px 19px}
+  .sd-book{background:#f22f39;color:#fff;border:1px solid #ff5050}
+  .sd-ask{background:transparent;color:#ffd7da;border:1px solid #7a3038}
+  .sd-prog{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.14)}
+  .sd-prog span{display:block;height:100%;width:0;background:#f22f39}
+  .sd-skip{position:absolute;right:12px;bottom:16px;display:none;background:rgba(6,10,20,.82);color:#fff;border:1px solid #7a3038;border-radius:8px;padding:8px 14px;font-size:11px;font-family:inherit;cursor:pointer}
+  .sd-skip.show{display:block}
+  .sd-count{position:absolute;left:12px;bottom:16px;font-size:10px;letter-spacing:.12em;color:#ffb3b3}
 </style>
 </head>
 <body>
@@ -55,6 +71,15 @@
       <h2 id="ode-slate-name"></h2>
       <p id="ode-slate-desc"></p>
       <span class="prod">IN PRODUCTION — FIRST PROGRAMS IN THE MEDIA OS STUDIO PIPELINE</span>
+    </div>
+    <div class="sd-break" id="sd-break" role="dialog" aria-label="Speed Drive advertisement">
+      <div class="sd-top"><span class="sd-brand">SPEED DRIVE</span><span class="sd-spon">SPONSORED</span></div>
+      <h3 class="sd-head" id="sd-head"></h3>
+      <p class="sd-body" id="sd-body"></p>
+      <div class="sd-ctas"><a class="sd-book" href="https://topspeedserviceos.com/book" target="_top" rel="noopener">Book Service</a><a class="sd-ask" href="https://topspeedserviceos.com/speedy" target="_top" rel="noopener">Ask Speedy</a></div>
+      <div class="sd-count" id="sd-count"></div>
+      <button type="button" class="sd-skip" id="sd-skip">Skip Ad &#9656;</button>
+      <div class="sd-prog"><span id="sd-prog-fill"></span></div>
     </div>
   </div>
   <div class="ode-now">
@@ -99,6 +124,7 @@
     nowTitle.textContent = FILMS[idx].title;
   }
   function playFilm(i){
+    if (typeof sdActive !== 'undefined' && sdActive) return;
     setFilm(i);
     bigplay.style.display = 'none';
     var pr = video.play(); if (pr && pr.catch) pr.catch(function(){ bigplay.style.display = 'flex'; });
@@ -133,7 +159,57 @@
   bigplay.addEventListener('click', function(){ playFilm(idx); });
   document.getElementById('ode-next').addEventListener('click', function(){ if (current === 'appliance-tv') playFilm(idx + 1); });
   document.getElementById('ode-prev').addEventListener('click', function(){ if (current === 'appliance-tv') playFilm(idx - 1); });
-  video.addEventListener('ended', function(){ playFilm(idx + 1); });
+  video.addEventListener('ended', function(){ sdMaybeBreak(function(){ playFilm(idx + 1); }); });
+  /* ---------- PT-918 SPEED DRIVE AI ADS (Ramone 2027-01-02): the Speedy Video
+     Platform's OWN video ad system. Active ONLY when this embed is opened with
+     surface=speedy-video (the platform's player). Breaks play between films on
+     the live channel: the first break after the first film, then every 4 films.
+     Spots come from the platform's own API playlist; if it cannot be reached,
+     no breaks play and the channel simply continues. No Fly Stream, no
+     AdStream, no foreign ad system runs here. ---------- */
+  var SD_ON = new URLSearchParams(location.search).get('surface') === 'speedy-video';
+  var sdSpots = [], sdSpotIdx = 0, sdFilmsEnded = 0, sdNextBreakAt = 1, sdActive = false, sdTimer = null;
+  var sdBox = document.getElementById('sd-break'),
+      sdHead = document.getElementById('sd-head'),
+      sdBody = document.getElementById('sd-body'),
+      sdSkip = document.getElementById('sd-skip'),
+      sdFill = document.getElementById('sd-prog-fill'),
+      sdCount = document.getElementById('sd-count');
+  function sdEndBreak(resume){
+    if (sdTimer) { clearInterval(sdTimer); sdTimer = null; }
+    sdBox.classList.remove('show'); sdSkip.classList.remove('show');
+    sdActive = false;
+    if (resume) resume();
+  }
+  function sdPlayBreak(resume){
+    var spot = sdSpots[sdSpotIdx % sdSpots.length]; sdSpotIdx++;
+    sdActive = true;
+    video.pause(); bigplay.style.display = 'none';
+    sdHead.textContent = spot.headline; sdBody.textContent = spot.body;
+    sdFill.style.width = '0%'; sdCount.textContent = 'SPEED DRIVE AD';
+    sdBox.classList.add('show');
+    var total = Math.max(6, spot.durationSec || 12), left = total;
+    sdTimer = setInterval(function(){
+      left = Math.max(0, left - 0.25);
+      sdFill.style.width = String(((total - left) / total) * 100) + '%';
+      if (total - left >= 5) { sdSkip.classList.add('show'); sdCount.textContent = 'SPEED DRIVE AD'; }
+      if (left <= 0) sdEndBreak(resume);
+    }, 250);
+    sdSkip.onclick = function(){ if (total - left >= 5) sdEndBreak(resume); };
+  }
+  function sdMaybeBreak(done){
+    if (!SD_ON || !sdSpots.length || current !== 'appliance-tv' || sdActive) { done(); return; }
+    sdFilmsEnded++;
+    if (sdFilmsEnded < sdNextBreakAt) { done(); return; }
+    sdNextBreakAt = sdFilmsEnded + 4;
+    sdPlayBreak(done);
+  }
+  if (SD_ON) {
+    fetch('https://top-speed-service-os.vercel.app/api/v1/super-fly-tv/speed-drive')
+      .then(function(r){ return r.json(); })
+      .then(function(j){ if (j && j.data && j.data.spots && j.data.spots.length) sdSpots = j.data.spots; })
+      .catch(function(){ sdSpots = []; });
+  }
   var q = new URLSearchParams(location.search).get('channel');
   selectChannel(q && CHANNELS.some(function(c){ return c.id === q; }) ? q : 'appliance-tv');
 })();

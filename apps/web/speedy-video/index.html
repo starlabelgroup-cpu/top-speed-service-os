@@ -38,6 +38,15 @@
   .livenow .onair{color:var(--soft);font-weight:600}
   .player{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#000}
   .player iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+  .sdstrip{margin-top:12px;border:1px solid #5a2326;border-radius:16px;padding:14px 16px;background:linear-gradient(135deg,#1c0a10 0%,#0a1428 78%)}
+  .sdstrip .sd-brand{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+  .sdstrip .sd-mark{font-size:11px;font-weight:700;letter-spacing:.22em;color:#fff;background:#f22f39;border:1px solid #ff5050;border-radius:999px;padding:5px 13px}
+  .sdstrip .sd-sub{font-size:9.5px;letter-spacing:.14em;color:#ffb3b3}
+  .sdstrip .sd-line{margin-top:9px;font-size:12px;line-height:1.65;color:#d9e2f5}
+  .sdstrip .sd-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:11px}
+  .sdstrip .sd-cta a{text-decoration:none;font-size:11.5px;font-weight:700;border-radius:999px;padding:9px 17px}
+  .sdstrip .sd-book{background:#f22f39;color:#fff;border:1px solid #ff5050}
+  .sdstrip .sd-call{background:transparent;color:#ffd7da;border:1px solid #7a3038}
   /* channels */
   section{padding:26px 0 4px}
   h2{font-family:Michroma,sans-serif;font-weight:400;font-size:19px;letter-spacing:.04em;margin:0 0 6px}
@@ -142,6 +151,12 @@
     <p class="lede">Live channels, the Top Speed film library and real repair know-how — organized and recommended by Speedy AI. Tell Speedy what's wrong and it finds the video that helps.</p>
     <div class="livenow"><span class="dot"></span><span>ON AIR NOW</span><span class="onair" id="onAir">Tuning the channel…</span><button type="button" class="livereset" id="liveReset">Back to live TV</button></div>
     <div class="player" id="playerBox"><iframe id="liveFrame" title="Overdrive Appliance TV — live channel" loading="lazy" allowfullscreen></iframe></div>
+    <!-- PT-918 (Ramone 2027-01-02): Speed Drive AI Ads — this platform's OWN video ad system. Breaks in the player above are filled by Speed Drive only. No Fly Stream, no AdStream on this platform. -->
+    <div class="sdstrip" id="speedDrive">
+      <div class="sd-brand"><span class="sd-mark">SPEED DRIVE</span><span class="sd-sub">AI ADS &middot; THIS PLATFORM'S OWN VIDEO AD SYSTEM</span></div>
+      <p class="sd-line">Between programs, Speed Drive plays short Top Speed video spots inside the player: the $90 diagnostic special, our $99 diagnostic credited toward repair with $210 flat labor, and Refer &amp; Earn. Skippable after 5 seconds, always Top Speed's own system, never a foreign ad panel.</p>
+      <div class="sd-cta"><a class="sd-book" href="/book">Book Service</a><a class="sd-call" href="tel:+18444607038">Call (844) 460-7038</a></div>
+    </div>
     <div class="chips top" id="chipRow"></div>
   </div>
 
@@ -234,7 +249,7 @@
       '<span class="badge ' + (c.live ? 'live' : 'soon') + '">' + (c.live ? '● LIVE NOW' : 'IN PRODUCTION') + '</span>' +
       '<div class="nm">' + esc(c.name) + '</div><div class="ds">' + esc(c.desc) + '</div></a>';
   }).join('');
-  $('liveFrame').src = '/overdrive/embed?channel=appliance-tv';
+  $('liveFrame').src = '/overdrive/embed?channel=appliance-tv&surface=speedy-video';
 
   /* ---------- live state ---------- */
   fetch(API + '/media-os/channels/appliance-tv/live').then(function(r){ return r.json(); }).then(function(j){
@@ -267,7 +282,7 @@
   }
   $('liveReset').addEventListener('click', function(){
     chosen = false;
-    $('playerBox').innerHTML = '<iframe id="liveFrame" title="Overdrive Appliance TV — live channel" loading="lazy" allowfullscreen src="/overdrive/embed?channel=appliance-tv" style="display:block;width:100%;aspect-ratio:16/9;border:0"></iframe>';
+    $('playerBox').innerHTML = '<iframe id="liveFrame" title="Overdrive Appliance TV — live channel" loading="lazy" allowfullscreen src="/overdrive/embed?channel=appliance-tv&surface=speedy-video" style="display:block;width:100%;aspect-ratio:16/9;border:0"></iframe>';
     $('liveReset').classList.remove('on');
     $('onAir').textContent = 'Overdrive Appliance TV';
   });

@@ -252,6 +252,57 @@ function adstreamState() {
   };
 }
 
+// ------------------------------------------------------------------
+// PT-918 SPEED DRIVE AI ADS (Ramone's order, 2027-01-02): the Speedy Video
+// Platform's OWN video ad system — "Speed Drive". It serves ONLY the Speedy
+// Video Platform surface. It is a separate system from Super Fly Stream by
+// AdStream (which fills the flagship broadcast breaks and is untouched by
+// this block): no Fly Stream or AdStream code, catalog or playlist is used
+// here. Spots carry locked facts only ($90 diagnostic special; $99 diagnostic
+// credited toward repair / $210 flat labor; Mon-Fri 8am-7pm; (844) 460-7038).
+const SPEED_DRIVE_SPOTS = [
+  {
+    slug: 'diagnostic-special',
+    headline: '$90 Diagnostic Special',
+    body: 'Appliance trouble? Book a diagnostic for $90, credited toward your repair. Mon-Fri 8am-7pm.',
+    durationSec: 12,
+  },
+  {
+    slug: 'rate-card',
+    headline: '$99 Diagnostic - $210 Flat Labor',
+    body: 'Our standard rate card: $99 diagnostic credited toward repair, $210 flat labor, parts separate. 90-day parts and labor warranty.',
+    durationSec: 12,
+  },
+  {
+    slug: 'refer-earn',
+    headline: 'Refer & Earn',
+    body: 'Tell a neighbor about Top Speed Appliance and earn credit toward future service when they book.',
+    durationSec: 12,
+  },
+];
+
+function speedDriveState() {
+  return {
+    system: 'Speed Drive AI Ads',
+    platform: 'Speedy Video Platform',
+    about: 'The Speedy Video Platform\'s own video ad system (PT-918, Ramone 2027-01-02). Breaks on the platform are filled by Speed Drive only - no Fly Stream, no AdStream.',
+    playlistUrl: '/api/v1/super-fly-tv/speed-drive',
+    spots: SPEED_DRIVE_SPOTS.map((s) => ({
+      slug: s.slug,
+      headline: s.headline,
+      body: s.body,
+      durationSec: s.durationSec,
+      bookUrl: 'https://topspeedserviceos.com/book',
+      callUrl: 'tel:+18444607038',
+      phone: '(844) 460-7038',
+    })),
+  };
+}
+
+router.get('/super-fly-tv/speed-drive', (_req, res) => {
+  res.json({ data: speedDriveState() });
+});
+
 router.get('/super-fly-tv/health', (_req, res) => {
   const nn = nowNext();
   res.json({
@@ -264,6 +315,7 @@ router.get('/super-fly-tv/health', (_req, res) => {
     nowPlaying: nn.now.t,
     nextProgram: nn.next.t,
     adstream: { integrated: true, system: 'Super Fly Stream by AdStream Technologies', ads: SUPER_FLY_ADS.length },
+    speedDrive: { system: 'Speed Drive AI Ads', platform: 'Speedy Video Platform', spots: SPEED_DRIVE_SPOTS.length, playlistUrl: '/api/v1/super-fly-tv/speed-drive' },
     playout: 'LIVE programmed playout on the flagship homepage video screen: GET /super-fly-tv/guide is the broadcast clock (program, film, offset); films serve at /super-fly-tv/film/:name with Range support; the screen joins at the live offset. The standalone platform HLS origin remains on the PT-776 hosting gate.',
   });
 });
