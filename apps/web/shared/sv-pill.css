@@ -1,0 +1,27 @@
+/* PT-909 Stage 2 / PT-917 — Speedy Video main-attraction pill (shared).
+   One treatment for every Speedy Video entry: futuristic icon, the full
+   network line, and the current promotions. Ramone's order 2027-01-02:
+   "Make it the main attraction... with all promotions... Build it for all." */
+.svpill{display:flex;align-items:center;gap:16px;text-decoration:none;color:#fff;
+  background:linear-gradient(120deg,#101014 0%,#0a1a33 55%,#101014 100%);
+  border:1.5px solid #29A9E0;border-radius:20px;padding:20px 22px;margin:14px 0;
+  box-shadow:0 0 0 1px rgba(247,148,29,.35),0 14px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);
+  position:relative;overflow:hidden}
+.svpill:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.10) 48%,transparent 62%);pointer-events:none}
+.svpill:hover{border-color:#F7941D}
+.svpill-ic{flex:0 0 auto;width:64px;height:64px;filter:drop-shadow(0 4px 14px rgba(41,169,224,.45))}
+.svpill-ic svg{width:64px;height:64px;display:block}
+.svpill-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.svpill-k{font-size:11px;font-weight:800;letter-spacing:.22em;color:#FFD51D;text-transform:uppercase}
+.svpill-t{font-size:27px;font-weight:800;letter-spacing:.02em;line-height:1.1;color:#fff}
+.svpill-s{font-size:14.5px;line-height:1.45;color:#B9C9D8}
+.svpill-promos{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.svpill-chip{font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;background:rgba(247,148,29,.16);border:1px solid #F7941D;color:#FFD51D}
+.svpill-chip:first-child{background:#E94362;border-color:#E94362;color:#fff}
+.svpill-go{flex:0 0 auto;font-weight:800;font-size:15px;color:#fff;background:#d61f26;border-radius:999px;padding:11px 18px;white-space:nowrap}
+@media (max-width:640px){ .svpill{flex-wrap:wrap;padding:16px} .svpill-ic{width:52px;height:52px} .svpill-ic svg{width:52px;height:52px} .svpill-t{font-size:23px} .svpill-go{width:100%;text-align:center} }
+a.card.svpill-card, a.svpill-card{border:1.5px solid #29A9E0 !important;box-shadow:0 0 0 1px rgba(247,148,29,.35),0 10px 26px rgba(0,0,0,.28)}
+.svpill-card .svpill-promos{margin-top:10px}
+a.tse-item.svpill-item{border:1.5px solid #29A9E0 !important;box-shadow:0 0 0 1px rgba(247,148,29,.35)}
+.svpill-mini-promo{display:block;margin-top:3px;font-size:12px;font-weight:800;color:#E94362}
+a.btn.svpill-btn{background:linear-gradient(120deg,#0a1a33,#101014) !important;border:1.5px solid #29A9E0 !important;color:#fff !important;box-shadow:0 0 0 1px rgba(247,148,29,.35),0 10px 24px rgba(0,0,0,.35)}
