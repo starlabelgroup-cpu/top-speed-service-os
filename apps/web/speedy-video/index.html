@@ -47,6 +47,7 @@
   .sdstrip .sd-cta a{text-decoration:none;font-size:11.5px;font-weight:700;border-radius:999px;padding:9px 17px}
   .sdstrip .sd-book{background:#f22f39;color:#fff;border:1px solid #ff5050}
   .sdstrip .sd-call{background:transparent;color:#ffd7da;border:1px solid #7a3038}
+  .buildmark{margin-top:9px;font-size:9.5px;letter-spacing:.16em;color:#8fa3c8}
   /* channels */
   section{padding:26px 0 4px}
   h2{font-family:Michroma,sans-serif;font-weight:400;font-size:19px;letter-spacing:.04em;margin:0 0 6px}
@@ -157,6 +158,7 @@
       <p class="sd-line">Between programs, Speed Drive plays short Top Speed video spots inside the player: the $90 diagnostic special, our $99 diagnostic credited toward repair with $210 flat labor, and Refer &amp; Earn. Skippable after 5 seconds, always Top Speed's own system, never a foreign ad panel.</p>
       <div class="sd-cta"><a class="sd-book" href="/book">Book Service</a><a class="sd-call" href="tel:+18444607038">Call (844) 460-7038</a></div>
     </div>
+    <div class="buildmark" id="buildMark" aria-label="Platform build"></div>
     <div class="chips top" id="chipRow"></div>
   </div>
 
@@ -442,6 +444,13 @@
     };
     box.style.display = 'block';
   }
+  /* MS-26 FIX (Ramone 2027-01-02): visible build marker. Reads the live
+     service-worker version so any screenshot of this platform names the build
+     it shows; a pre-marker cached page shows no marker at all. */
+  fetch('/sw.js').then(function(r){ return r.text(); }).then(function(tx){
+    var m = tx.match(/CACHE_VERSION\s*=\s*'([^']+)'/);
+    if (m) $('buildMark').textContent = 'SPEEDY VIDEO PLATFORM \u00B7 BUILD ' + m[1].toUpperCase();
+  }).catch(function(){});
   $('askBtn').addEventListener('click', ask);
   $('askQ').addEventListener('keydown', function(ev){ if (ev.key === 'Enter') ask(); });
 })();
