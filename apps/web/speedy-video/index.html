@@ -91,6 +91,19 @@
   footer .cta-row a{text-decoration:none;font-weight:800;font-size:14.5px;padding:12px 20px;border-radius:999px}
   footer .cta-row a.b{background:var(--red);color:#fff}
   footer .cta-row a.c{border:1px solid var(--line);color:var(--ink)}
+  /* PT-915 Speedy Video Ads — the platform's own sponsored spots */
+  .svad-badge{background:var(--orange);color:#131313;font-size:11px;font-weight:800;letter-spacing:.09em;padding:4px 10px;border-radius:999px;white-space:nowrap}
+  .svad-badge.playing{background:var(--panel2);color:var(--soft);border:1px solid var(--line)}
+  .svad-bar{display:none;padding:13px 16px;border-top:1px solid var(--line);background:var(--panel2)}
+  .svad-bar.on{display:block}
+  .svad-line{font-weight:800;font-size:15px;line-height:1.35}
+  .svad-sub{color:var(--soft);font-size:13.5px;margin-top:3px;line-height:1.45}
+  .svad-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:11px;align-items:center}
+  .svad-row a{text-decoration:none;font-weight:800;font-size:13.5px;padding:9px 16px;border-radius:999px}
+  .svad-row a.b{background:var(--red);color:#fff}
+  .svad-row a.c{border:1px solid var(--line);color:var(--ink)}
+  .svad-skip{margin-left:auto;background:transparent;color:var(--soft);border:1px solid var(--line);border-radius:999px;font:inherit;font-weight:800;font-size:13px;padding:9px 15px;cursor:pointer}
+  .svad-skip[disabled]{opacity:.55;cursor:default}
   @media (max-width:640px){ .topbar img.logo{height:32px} .topnav a{padding:8px 11px;font-size:12.5px} }
 </style>
 <link rel="stylesheet" href="/gloss.css">
@@ -209,8 +222,134 @@
   /* ---------- watch page ---------- */
   function playVideo(v){
     if (!v) return;
+    if (window.__svAds && window.__svAds.play(v)) return;
     window.location.href = '/speedy-video/watch?v=' + encodeURIComponent(v.id);
   }
+
+  /* ---------- PT-915 Speedy Video Ads ----------
+     The platform's OWN ad system: a sponsored spot plays inside the
+     platform player before the chosen video. House spots only (Top Speed's
+     own service films from the network library), matched to the video's
+     category, always labeled Sponsored, skippable after 5 seconds, with
+     Book Service and Ask Speedy on the spot. No foreign ad system runs on
+     this platform. */
+  var SV_SPOTS = [
+    { src:'/overdrive/overdrive-film-v6.mp4', name:'The Overdrive Film' },
+    { src:'/overdrive/overdrive-film-v5.mp4', name:'Overdrive — Guided Arrival' },
+    { src:'/overdrive/overdrive-film-v4.mp4', name:'Overdrive — The Greeting' },
+    { src:'/overdrive/overdrive-film-v3.mp4', name:'Overdrive — The Branded Crew' }
+  ];
+  var SV_LINES = [
+    { k:['refrigerator','fridge','freezer','ice'], line:'Refrigerator trouble? Top Speed fixes it in your home.', sub:'$99 diagnostic credited toward the repair · $210 flat labor · Mon–Fri 8am–7pm' },
+    { k:['washer','dryer','laundry'], line:'Washer or dryer down? Top Speed gets laundry day back.', sub:'$99 diagnostic credited toward the repair · $210 flat labor · Mon–Fri 8am–7pm' },
+    { k:['oven','stove','range','cooktop'], line:'Oven or range out? Top Speed gets you cooking again.', sub:'$99 diagnostic credited toward the repair · $210 flat labor · Mon–Fri 8am–7pm' },
+    { k:['dishwasher'], line:'Dishwasher leaking or not cleaning? Top Speed handles it.', sub:'$99 diagnostic credited toward the repair · $210 flat labor · Mon–Fri 8am–7pm' },
+    { k:['install'], line:'New appliance going in? Top Speed installs it right.', sub:'Book the visit and we handle the rest · Mon–Fri 8am–7pm · (844) 460-7038' }
+  ];
+  var SV_DEFAULT = { line:'Top Speed Appliance — the faster, the better.', sub:'$99 diagnostic credited toward the repair · $210 flat labor · Mon–Fri 8am–7pm · (844) 460-7038' };
+  var svSpotIx = 0, svTimer = null, svCleanup = null;
+  function svSpotLine(v){
+    var hay = ((v.title || '') + ' ' + (v.sub || '') + ' ' + ((v.categories || []).join(' '))).toLowerCase();
+    for (var i = 0; i < SV_LINES.length; i++)
+      for (var j = 0; j < SV_LINES[i].k.length; j++)
+        if (hay.indexOf(SV_LINES[i].k[j]) >= 0) return SV_LINES[i];
+    return SV_DEFAULT;
+  }
+  function svTarget(v){
+    if (v.ytId) return { type:'yt', url:'https://www.youtube.com/embed/' + v.ytId + '?rel=0&autoplay=1' };
+    if (YT[v.id]) return { type:'yt', url: YT[v.id] + (YT[v.id].indexOf('?') >= 0 ? '&' : '?') + 'autoplay=1' };
+    if (v.src && /\.mp4(\?|$)/i.test(v.src)) return { type:'film', url: v.src };
+    if (filmUrl[v.id]) return { type:'film', url: filmUrl[v.id] };
+    return null;
+  }
+  function svBuild(){
+    var m = document.createElement('div');
+    m.className = 'modal'; m.id = 'svModal';
+    m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', 'Speedy Video player');
+    var box = document.createElement('div'); box.className = 'mbox';
+    var head = document.createElement('div'); head.className = 'mhead';
+    var badge = document.createElement('span'); badge.className = 'svad-badge'; badge.id = 'svBadge'; badge.textContent = 'SPONSORED';
+    var t = document.createElement('div'); t.className = 't'; t.id = 'svTitle';
+    var x = document.createElement('button'); x.type = 'button'; x.textContent = 'Close'; x.id = 'svClose';
+    head.appendChild(badge); head.appendChild(t); head.appendChild(x);
+    var frame = document.createElement('div'); frame.className = 'mframe'; frame.id = 'svFrame';
+    var bar = document.createElement('div'); bar.className = 'svad-bar'; bar.id = 'svBar';
+    var line = document.createElement('div'); line.className = 'svad-line'; line.id = 'svLine';
+    var sub = document.createElement('div'); sub.className = 'svad-sub'; sub.id = 'svSub';
+    var row = document.createElement('div'); row.className = 'svad-row';
+    var bk = document.createElement('a'); bk.className = 'b'; bk.href = 'https://topspeedserviceos.com/book'; bk.textContent = 'Book Service';
+    var ask = document.createElement('a'); ask.className = 'c'; ask.href = 'https://topspeedserviceos.com/speedy'; ask.textContent = 'Ask Speedy';
+    var skip = document.createElement('button'); skip.type = 'button'; skip.className = 'svad-skip'; skip.id = 'svSkip'; skip.textContent = 'Skip in 5';
+    row.appendChild(bk); row.appendChild(ask); row.appendChild(skip);
+    bar.appendChild(line); bar.appendChild(sub); bar.appendChild(row);
+    box.appendChild(head); box.appendChild(frame); box.appendChild(bar);
+    m.appendChild(box); document.body.appendChild(m);
+    return m;
+  }
+  function svTeardown(){
+    if (svTimer) { clearInterval(svTimer); svTimer = null; }
+    if (svCleanup) { var c = svCleanup; svCleanup = null; c(); }
+    var m = $('svModal'); if (m) m.classList.remove('open');
+    var f = $('svFrame'); if (f) f.innerHTML = '';
+  }
+  window.__svAds = {
+    play: function(v){
+      var target = svTarget(v);
+      if (!target) return false;
+      var m = $('svModal') || svBuild();
+      var frame = $('svFrame'), badge = $('svBadge'), title = $('svTitle'),
+          bar = $('svBar'), line = $('svLine'), sub = $('svSub'), skip = $('svSkip');
+      svTeardown();
+      m.classList.add('open');
+      var spot = SV_SPOTS[svSpotIx % SV_SPOTS.length]; svSpotIx++;
+      var sl = svSpotLine(v);
+      badge.textContent = 'SPONSORED'; badge.classList.remove('playing');
+      title.textContent = 'Speedy Video Ads · ' + spot.name;
+      line.textContent = sl.line; sub.textContent = sl.sub;
+      bar.classList.add('on');
+      var vid = document.createElement('video');
+      vid.src = spot.src; vid.playsInline = true; vid.setAttribute('playsinline', '');
+      vid.style.width = '100%'; vid.style.height = '100%';
+      frame.appendChild(vid);
+      var remain = 5;
+      skip.disabled = true; skip.textContent = 'Skip in ' + remain;
+      svTimer = setInterval(function(){
+        remain--;
+        if (remain <= 0) { clearInterval(svTimer); svTimer = null; skip.disabled = false; skip.textContent = 'Skip ad'; }
+        else skip.textContent = 'Skip in ' + remain;
+      }, 1000);
+      var done = false;
+      function toVideo(){
+        if (done) return; done = true;
+        if (svTimer) { clearInterval(svTimer); svTimer = null; }
+        try { vid.pause(); } catch (e) {}
+        frame.innerHTML = '';
+        badge.textContent = 'NOW PLAYING'; badge.classList.add('playing');
+        title.textContent = v.title || 'Now playing';
+        bar.classList.remove('on');
+        if (target.type === 'yt') {
+          var f = document.createElement('iframe');
+          f.src = target.url; f.title = v.title || 'Video';
+          f.setAttribute('allow', 'accelerometer; autoplay; encrypted-media; picture-in-picture');
+          f.setAttribute('allowfullscreen', ''); f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+          frame.appendChild(f);
+        } else {
+          var pv = document.createElement('video');
+          pv.src = target.url; pv.controls = true; pv.playsInline = true; pv.setAttribute('playsinline', '');
+          pv.style.width = '100%'; pv.style.height = '100%';
+          frame.appendChild(pv);
+          var pr = pv.play(); if (pr && pr.catch) pr.catch(function(){});
+        }
+      }
+      vid.addEventListener('ended', toVideo);
+      vid.addEventListener('error', toVideo);
+      skip.onclick = function(){ if (!skip.disabled) toVideo(); };
+      svCleanup = function(){ try { vid.pause(); } catch (e) {} };
+      $('svClose').onclick = svTeardown;
+      var pr2 = vid.play(); if (pr2 && pr2.catch) pr2.catch(function(){});
+      return true;
+    }
+  };
 
   /* ---------- library ---------- */
   function renderGrid(){
