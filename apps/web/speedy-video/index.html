@@ -290,7 +290,7 @@
   function thumbFor(v){
     var yid = ytIdFor(v);
     if (yid) return '<img src="https://i.ytimg.com/vi/' + esc(yid) + '/hqdefault.jpg" alt="" loading="lazy">';
-    return '<span class="poster">' + esc(v.kind === 'live' ? 'LIVE SHOW' : 'TOP SPEED FILM') + '</span>';
+    return '<span class="poster">' + esc(v.kind === 'live' ? 'LIVE SHOW' : (v.kind === 'ytlist' ? 'PLAYLIST' : (v.kind === 'yt' ? 'VIDEO' : 'TOP SPEED FILM'))) + '</span>';
   }
   function kindLabel(v){ return v.kind === 'yt' || v.kind === 'ytlist' ? 'Partner library' : v.kind === 'live' ? 'Live show' : 'Top Speed film'; }
   function cardHTML(v, cls){
@@ -341,7 +341,9 @@
   fetch(API + '/media-os/video-catalog').then(function(r){ return r.json(); }).then(function(j){
     var d = j && j.data;
     if (!d) throw new Error('no catalog');
-    videos = d.videos || [];
+    var have0 = {};
+    videos.forEach(function(v){ have0[v.id] = 1; });
+    (d.videos || []).forEach(function(cv){ if (!have0[cv.id]) videos.push(cv); });
     picks = d.picks || [];
     $('brainNote').textContent = d.brain === 'openai'
       ? 'Categories and picks by Speedy AI (OpenAI), from the real library.'
