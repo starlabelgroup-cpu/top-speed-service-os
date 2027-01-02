@@ -280,8 +280,16 @@
   });
 
   /* ---------- library ---------- */
+  function ytIdFor(v){
+    if (v.ytId) return v.ytId;
+    var u = YT[v.id] || v.embedUrl || v.src || '';
+    var m = String(u).match(/youtube(?:-nocookie)?\.com\/embed\/([A-Za-z0-9_-]{6,})/);
+    if (m && m[1] !== 'videoseries') return m[1];
+    return null;
+  }
   function thumbFor(v){
-    if (v.ytId) return '<img src="https://i.ytimg.com/vi/' + esc(v.ytId) + '/hqdefault.jpg" alt="" loading="lazy">';
+    var yid = ytIdFor(v);
+    if (yid) return '<img src="https://i.ytimg.com/vi/' + esc(yid) + '/hqdefault.jpg" alt="" loading="lazy">';
     return '<span class="poster">' + esc(v.kind === 'live' ? 'LIVE SHOW' : 'TOP SPEED FILM') + '</span>';
   }
   function kindLabel(v){ return v.kind === 'yt' || v.kind === 'ytlist' ? 'Partner library' : v.kind === 'live' ? 'Live show' : 'Top Speed film'; }
@@ -312,7 +320,7 @@
   }
   function renderForYou(){
     var row = $('forYouRow'); if (!row) return;
-    var fy = videos.filter(function(v){ return v.ytId; }).slice(0, 12);
+    var fy = videos.filter(function(v){ return ytIdFor(v); }).slice(0, 12);
     if (!fy.length) { $('forYouSec').style.display = 'none'; return; }
     $('forYouSec').style.display = '';
     row.innerHTML = fy.map(function(v){ return cardHTML(v, 'fycard'); }).join('');
